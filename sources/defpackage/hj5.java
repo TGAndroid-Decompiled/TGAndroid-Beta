@@ -1,16 +1,32 @@
 package defpackage;
-public final class hj5 {
-    public final long a;
-    public final boolean b;
-    public final long c;
-    public final long d;
-    public final boolean e;
 
-    public hj5(long j, boolean z, long j2, long j3, boolean z2) {
-        this.a = j;
-        this.b = z;
-        this.c = j2;
-        this.d = j3;
-        this.e = z2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class hj5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final lj5 b;
+
+    public hj5(lj5 lj5Var, byte b) {
+        this.a = b;
+        this.b = lj5Var;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lj5 lj5Var = this.b;
+        switch (b) {
+            case 0:
+                lj5Var.d = null;
+                tb5 tb5Var = new tb5(this, (byte) 11);
+                lj5Var.e = tb5Var;
+                gl.e3(tb5Var, lj5Var.w);
+                return;
+            default:
+                lj5Var.setVisibility(4);
+                lj5Var.c = null;
+                lj5Var.d = null;
+                return;
+        }
     }
 }

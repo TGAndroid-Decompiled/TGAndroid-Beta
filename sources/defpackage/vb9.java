@@ -1,97 +1,164 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.recyclerview.widget.RecyclerView;
-public final class vb9 extends r4 {
-    public final byte d = 1;
-    public final Object e;
+public class vb9 extends unc {
+    public final tpa W;
+    public boolean a0;
+    public View b0;
+    public View c0;
 
-    public vb9(wb9 wb9Var) {
-        this.e = wb9Var;
+    public vb9(Context context, vsb vsbVar, tpa tpaVar) {
+        super(context, vsbVar);
+        this.W = tpaVar;
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     @Override
-    public final void b(android.view.View r2, android.view.accessibility.AccessibilityEvent r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vb9.b(android.view.View, android.view.accessibility.AccessibilityEvent):void");
+    public final void A(int i) {
+        tpa tpaVar = this.W;
+        tpaVar.g("PAGER_TAB_END");
+        tpaVar.s();
     }
 
     @Override
-    public final void c(View view, v4 v4Var) {
-        boolean z;
-        byte b = this.d;
-        Object obj = this.e;
-        View.AccessibilityDelegate accessibilityDelegate = this.a;
-        switch (b) {
-            case 0:
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-                wb9 wb9Var = (wb9) obj;
-                boolean e = wb9Var.e();
-                RecyclerView recyclerView = wb9Var.d;
-                if (!e && recyclerView.getLayoutManager() != null) {
-                    recyclerView.getLayoutManager().T(view, v4Var);
-                    return;
-                }
-                return;
-            default:
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                v4Var.i(emc.class.getName());
-                emc emcVar = (emc) obj;
-                yx7 yx7Var = emcVar.e;
-                if (yx7Var != null && yx7Var.b() > 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                accessibilityNodeInfo.setScrollable(z);
-                if (emcVar.canScrollHorizontally(1)) {
-                    v4Var.a(4096);
-                }
-                if (emcVar.canScrollHorizontally(-1)) {
-                    v4Var.a(8192);
-                    return;
-                }
-                return;
+    public final boolean B(MotionEvent motionEvent) {
+        boolean z = this.I;
+        boolean B = super.B(motionEvent);
+        if (z && !this.I && motionEvent != null && motionEvent.getActionMasked() == 2) {
+            View[] viewPages = getViewPages();
+            View view = viewPages[0];
+            View view2 = viewPages[1];
+            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
+                this.b0 = view;
+                this.c0 = view2;
+                tpa tpaVar = this.W;
+                tpaVar.g("PAGER_DRAG_ABORTED");
+                tpaVar.s();
+            }
+        }
+        return B;
+    }
+
+    @Override
+    public final void F(View view, float f) {
+        if (view.getTranslationX() == f) {
+            return;
+        }
+        super.F(view, f);
+        invalidate();
+    }
+
+    public final void L(View view) {
+        this.b0 = null;
+        this.c0 = null;
+        tpa tpaVar = this.W;
+        tpaVar.f("PAGE_BOUND", view, 0, 0, true);
+        if (tpaVar.P == null) {
+            return;
+        }
+        if (tpaVar.e0) {
+            tpaVar.i("page_bound");
+        }
+        RecyclerView f = tpaVar.P.f(view);
+        tpaVar.b(f);
+        tpaVar.P.p(f);
+        tpaVar.s();
+    }
+
+    public final void M(MotionEvent motionEvent) {
+        String str;
+        if (motionEvent != null && motionEvent.getActionMasked() == 0) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            tpa tpaVar = this.W;
+            boolean o = tpaVar.o(x, y);
+            this.a0 = o;
+            if (o) {
+                str = "PAGER_DOWN_COMMON";
+            } else {
+                str = "PAGER_DOWN_PAGE";
+            }
+            tpaVar.g(str);
         }
     }
 
     @Override
-    public final boolean d(View view, int i, Bundle bundle) {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                wb9 wb9Var = (wb9) obj;
-                if (super.d(view, i, bundle)) {
-                    return true;
-                }
-                boolean e = wb9Var.e();
-                RecyclerView recyclerView = wb9Var.d;
-                if (!e && recyclerView.getLayoutManager() != null) {
-                    xh2 xh2Var = recyclerView.getLayoutManager().b.b;
-                }
-                return false;
-            default:
-                emc emcVar = (emc) obj;
-                if (super.d(view, i, bundle)) {
-                    return true;
-                }
-                if (i != 4096) {
-                    if (i == 8192 && emcVar.canScrollHorizontally(-1)) {
-                        emcVar.setCurrentItem(emcVar.f - 1);
-                        return true;
-                    }
-                } else if (emcVar.canScrollHorizontally(1)) {
-                    emcVar.setCurrentItem(emcVar.f + 1);
-                    return true;
-                }
-                return false;
+    public final boolean c(MotionEvent motionEvent) {
+        if (!this.a0 && this.W.c()) {
+            return true;
         }
+        return false;
     }
 
-    public vb9(emc emcVar) {
-        this.e = emcVar;
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int save = canvas.save();
+        float x = view.getX();
+        tpa tpaVar = this.W;
+        canvas.clipRect(x, -tpaVar.getTopBleed(), view.getX() + view.getWidth(), tpaVar.getBottomBleed() + getHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
+    }
+
+    @Override
+    public float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth());
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        M(motionEvent);
+        if (!this.a0 && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        String str;
+        tpa tpaVar = this.W;
+        if (motionEvent == null) {
+            tpaVar.g("PAGER_CANCEL_NULL");
+            this.a0 = false;
+            return B(null);
+        }
+        M(motionEvent);
+        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            if (motionEvent.getActionMasked() == 1) {
+                str = "PAGER_UP";
+            } else {
+                str = "PAGER_CANCEL";
+            }
+            tpaVar.g(str);
+        }
+        if (this.a0 || !B(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void t() {
+        tpa tpaVar = this.W;
+        tpaVar.g("PAGER_SCROLL_END");
+        tpaVar.s();
+    }
+
+    @Override
+    public final void u() {
+        this.b0 = null;
+        this.c0 = null;
+    }
+
+    @Override
+    public final void v(boolean z) {
+        this.W.s();
     }
 }

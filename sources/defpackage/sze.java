@@ -1,32 +1,36 @@
 package defpackage;
 
-import android.os.Build;
-import java.lang.reflect.Field;
+import j$.util.Objects;
+import java.util.ArrayList;
 public abstract class sze {
-    public static Boolean a;
-    public static int b;
-
-    public static boolean a() {
-        Boolean bool;
-        int intValue;
-        Boolean bool2 = a;
-        if (bool2 != null) {
-            return bool2.booleanValue();
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((y6c) obj).a.g.t;
+            if (oj7.m(str2)) {
+                return "video/mp4";
+            }
+            if (oj7.i(str2)) {
+                z = true;
+            } else if (oj7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
         }
-        try {
-            Field declaredField = Build.VERSION.class.getDeclaredField("SEM_PLATFORM_INT");
-            declaredField.setAccessible(true);
-            intValue = ((Integer) declaredField.get(null)).intValue();
-        } catch (Exception unused) {
-            bool = Boolean.FALSE;
-            a = bool;
+        if (z) {
+            return "audio/mp4";
         }
-        if (intValue < 100000) {
-            return false;
+        if (str != null) {
+            return str;
         }
-        b = intValue - 90000;
-        bool = Boolean.TRUE;
-        a = bool;
-        return bool.booleanValue();
+        return "application/mp4";
     }
 }

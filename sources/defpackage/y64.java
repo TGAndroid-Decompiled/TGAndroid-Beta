@@ -1,102 +1,54 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.SurfaceHolder;
-import android.view.TextureView;
-import java.util.ArrayList;
-public final class y64 implements ujc, o30, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
-    public final d74 a;
+import android.media.MediaDataSource;
+import java.io.DataInputStream;
+import java.io.IOException;
+public final class y64 extends MediaDataSource {
+    public long a;
+    public final d74 b;
 
     public y64(d74 d74Var) {
-        this.a = d74Var;
+        this.b = d74Var;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        d74 d74Var = this.a;
-        ze2 ze2Var = d74Var.s0;
-        if (ze2Var != null) {
-            ze2Var.execute(new cq1(this, surfaceTexture, i, i2, (byte) 5));
-            return;
+    public final long getSize() {
+        return -1L;
+    }
+
+    @Override
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        d74 d74Var = this.b;
+        DataInputStream dataInputStream = d74Var.a;
+        if (i2 == 0) {
+            return 0;
         }
-        Surface surface = new Surface(surfaceTexture);
-        d74Var.q1(surface);
-        d74Var.U = surface;
-        d74Var.f1(i, i2);
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        d74 d74Var = this.a;
-        ArrayList arrayList = d74Var.t0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((jjc) ((bjc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
-                return false;
+        if (j >= 0) {
+            try {
+                long j2 = this.a;
+                if (j2 != j) {
+                    if (j2 < 0 || j < j2 + dataInputStream.available()) {
+                        d74Var.b(j);
+                        this.a = j;
+                    }
+                }
+                if (i2 > dataInputStream.available()) {
+                    i2 = dataInputStream.available();
+                }
+                int read = d74Var.read(bArr, i, i2);
+                if (read >= 0) {
+                    this.a += read;
+                    return read;
+                }
+            } catch (IOException unused) {
             }
+            this.a = -1L;
+            return -1;
         }
-        ze2 ze2Var = d74Var.s0;
-        if (ze2Var != null) {
-            ze2Var.execute(new xw3(this, surfaceTexture));
-            return true;
-        }
-        d74Var.q1(null);
-        d74Var.f1(0, 0);
-        return true;
+        return -1;
     }
 
     @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        d74 d74Var = this.a;
-        ze2 ze2Var = d74Var.s0;
-        if (ze2Var != null) {
-            ze2Var.execute(new at(this, surfaceTexture, i, i2));
-        } else {
-            d74Var.f1(i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        d74 d74Var = this.a;
-        ze2 ze2Var = d74Var.s0;
-        if (ze2Var != null) {
-            ze2Var.execute(new hy3(this, surfaceTexture, (byte) 10));
-            return;
-        }
-        ArrayList arrayList = d74Var.t0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((jjc) ((bjc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
-        }
-    }
-
-    @Override
-    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
-        this.a.f1(i2, i3);
-    }
-
-    @Override
-    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
-        d74 d74Var = this.a;
-        if (d74Var.W) {
-            d74Var.q1(surfaceHolder.getSurface());
-        }
-    }
-
-    @Override
-    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
-        d74 d74Var = this.a;
-        if (d74Var.W) {
-            d74Var.q1(null);
-        }
-        d74Var.f1(0, 0);
+    public final void close() {
     }
 }

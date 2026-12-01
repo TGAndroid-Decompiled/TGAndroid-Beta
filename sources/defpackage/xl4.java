@@ -1,74 +1,68 @@
 package defpackage;
+public final class xl4 {
+    public boolean c;
+    public int e;
+    public long h;
+    public final vl4 i;
+    public wl4 a = new wl4();
+    public wl4 b = new wl4();
+    public long d = -9223372036854775807L;
+    public float f = -1.0f;
+    public float g = -1.0f;
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public abstract class xl4 extends k2a {
-    public final boolean d;
-
-    public xl4(boolean z) {
-        this.d = z;
+    public xl4(vl4 vl4Var) {
+        this.i = vl4Var;
     }
 
-    @Override
-    public final boolean a() {
-        if (k() > j()) {
-            return true;
+    public final long a() {
+        if (this.a.a()) {
+            wl4 wl4Var = this.a;
+            long j = wl4Var.e;
+            if (j == 0) {
+                return 0L;
+            }
+            return wl4Var.f / j;
         }
-        return false;
+        return -9223372036854775807L;
     }
 
-    @Override
-    public final boolean b() {
-        if (k() < i()) {
-            return true;
+    public final void b(long r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xl4.b(long):void");
+    }
+
+    public final void c() {
+        float f;
+        float f2;
+        boolean a = this.a.a();
+        if (a) {
+            wl4 wl4Var = this.a;
+            long j = wl4Var.e;
+            long j2 = 0;
+            if (j != 0) {
+                j2 = wl4Var.f / j;
+            }
+            f = (float) (1.0E9d / j2);
+        } else {
+            f = this.f;
         }
-        return false;
-    }
-
-    @Override
-    public final void c(boolean z) {
-        float h = h();
-        if (z) {
-            h *= -1.0f;
+        float f3 = this.g;
+        if (f != f3) {
+            if (f != -1.0f) {
+                if (f3 != -1.0f) {
+                    if (a && this.a.f >= 5000000000L) {
+                        f2 = 0.1f;
+                    } else {
+                        f2 = 1.0f;
+                    }
+                    if (Math.abs(f - f3) < f2) {
+                        return;
+                    }
+                }
+            } else if (this.e < 30) {
+                return;
+            }
+            this.g = f;
+            this.i.g(f);
         }
-        l(Math.min(i(), Math.max(j(), k() + h)));
     }
-
-    @Override
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.e(view, accessibilityNodeInfo);
-        if (this.d) {
-            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
-            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
-        }
-    }
-
-    @Override
-    public final boolean g(View view, int i, Bundle bundle) {
-        if (super.g(view, i, bundle)) {
-            return true;
-        }
-        if (i == s4.j.a()) {
-            l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
-            return true;
-        }
-        return false;
-    }
-
-    public float h() {
-        return 0.05f;
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.0f;
-    }
-
-    public abstract float k();
-
-    public abstract void l(float f);
 }

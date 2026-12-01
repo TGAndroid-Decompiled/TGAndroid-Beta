@@ -1,44 +1,69 @@
 package defpackage;
-
-import android.text.TextUtils;
 public final class zo6 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public int E;
+    public float F;
+    public float G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public float M;
+    public float N;
+    public float O;
+    public byte[] P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public long U;
+    public long V;
+    public fbc W;
+    public boolean X;
+    public boolean Y;
+    public boolean Z;
+    public boolean a;
+    public boolean a0;
+    public String b;
+    public boolean b0;
+    public String c;
+    public String c0;
+    public int d;
+    public x6c d0;
+    public long e;
+    public jq4 e0;
+    public int f;
+    public int f0;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public byte[] k;
+    public w6c l;
+    public byte[] m;
+    public os3 n;
+    public int o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
+    public float v;
+    public float w;
+    public float x;
+    public byte[] y;
+    public int z;
 
-    public zo6(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && obj.getClass() == zo6.class) {
-                zo6 zo6Var = (zo6) obj;
-                if (TextUtils.equals(this.a, zo6Var.a) && this.b == zo6Var.b && this.c == zo6Var.c) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final byte[] a(String str) {
+        byte[] bArr = this.m;
+        if (bArr != null) {
+            return bArr;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int j = ls2.j(31, 31, this.a);
-        int i2 = 1237;
-        if (this.b) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        int i3 = (j + i) * 31;
-        if (this.c) {
-            i2 = 1231;
-        }
-        return i3 + i2;
+        throw m28.a("Missing CodecPrivate for codec " + str, null);
     }
 }

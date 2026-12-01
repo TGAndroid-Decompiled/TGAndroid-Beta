@@ -1,32 +1,26 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class if4 implements DialogInterface.OnDismissListener {
+public final class if4 implements Runnable {
     public final byte a;
-    public final EditTextBoldCursor b;
+    public final kf4 b;
+    public final int[] c;
 
-    public if4(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public if4(kf4 kf4Var, int[] iArr, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.b = kf4Var;
+        this.c = iArr;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        int[] iArr = this.c;
+        kf4 kf4Var = this.b;
         switch (b) {
             case 0:
-                hl.u1(editTextBoldCursor);
-                return;
-            case 1:
-                hl.u1(editTextBoldCursor);
-                return;
-            case 2:
-                hl.u1(editTextBoldCursor);
+                kf4Var.q.add(Integer.valueOf(iArr[0]));
                 return;
             default:
-                hl.u1(editTextBoldCursor);
+                kf4Var.q.remove(Integer.valueOf(iArr[0]));
                 return;
         }
     }

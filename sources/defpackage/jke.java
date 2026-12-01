@@ -1,3 +1,8 @@
 package defpackage;
-public final class jke extends zrd {
+public abstract class jke {
+    public static final int a = 0;
+
+    static {
+        oke okeVar = oke.c;
+    }
 }

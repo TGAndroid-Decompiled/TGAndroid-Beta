@@ -1,17 +1,15 @@
 package defpackage;
-public final class gsd implements cu7 {
-    public static final gsd a = new Object();
+public final class gsd {
+    public static final gsd a;
+    public static final gsd[] b;
 
     static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)), 5)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new gsd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static gsd[] values() {
+        return (gsd[]) b.clone();
     }
 }

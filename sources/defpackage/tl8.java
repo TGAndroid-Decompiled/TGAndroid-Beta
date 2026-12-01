@@ -1,55 +1,53 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-public final class tl8 extends fc2 {
-    public final byte Md;
-    public final int Nd;
-    public final int Od;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class tl8 extends ll8 {
+    public final z77 b;
+    public final RadialProgress2 c;
 
-    public tl8(Context context, int i, trb trbVar, int i2, int i3, byte b) {
-        super(context, i, false, null, trbVar);
-        this.Md = b;
-        this.Nd = i2;
-        this.Od = i3;
-    }
-
-    @Override
-    public final void j1(Canvas canvas) {
-        switch (this.Md) {
-            case 0:
-                this.S4 = 0;
-                this.T4 = this.Q4.size() - 1;
-                super.j1(canvas);
-                return;
-            default:
-                this.S4 = 0;
-                this.T4 = this.Q4.size() - 1;
-                super.j1(canvas);
-                return;
+    public tl8(z77 z77Var) {
+        this.b = z77Var;
+        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
+        this.c = radialProgress2;
+        TLRPC.Document F0 = z77Var.F0();
+        if (z77.W2(F0)) {
+            TLRPC.PhotoSize x = ud4.x(F0.thumbs, gl.M(22.0f), true, null, false);
+            radialProgress2.j(ud4.x(F0.thumbs, gl.M(44.0f), true, x, true), x, F0, z77Var);
+        } else {
+            String t0 = z77.t0(F0, true);
+            if (!TextUtils.isEmpty(t0)) {
+                radialProgress2.h(t0);
+            } else {
+                radialProgress2.i(null, null, null);
+            }
         }
+        radialProgress2.g(zsb.Ze, zsb.af, zsb.ld, zsb.md);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.Md) {
-            case 0:
-                setMeasuredDimension(this.Nd, this.Od);
-                return;
-            default:
-                setMeasuredDimension(this.Nd, this.Od);
-                return;
-        }
+    public final void a(View view) {
+        super.a(view);
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.m(view);
+        radialProgress2.e();
+        radialProgress2.setIcon(0, false, false);
     }
 
     @Override
-    public final void setPressed(boolean z) {
-        byte b = this.Md;
+    public final void b() {
+        super.b();
+        this.c.f();
     }
 
-    private final void h4(boolean z) {
-    }
-
-    private final void i4(boolean z) {
+    @Override
+    public final void c(Canvas canvas, int i, int i2) {
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.setCircleRadius(i / 2);
+        radialProgress2.p(0, 0, i, i2);
+        radialProgress2.draw(canvas);
     }
 }

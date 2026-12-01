@@ -1,17 +1,32 @@
 package defpackage;
-public final class xqd implements cu7 {
-    public static final xqd a = new Object();
+
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class xqd {
+    public static final int a = 0;
 
     static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
+        xqd.class.getClassLoader();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        throw new ClassCastException();
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(jm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+    }
+
+    public static void c(Parcel parcel, IInterface iInterface) {
+        parcel.writeStrongBinder(iInterface.asBinder());
     }
 }

@@ -1,20 +1,85 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
-public final class ys2 extends jk6 {
-    public final TimeUnit j;
+import android.view.View;
+import java.util.HashMap;
+public abstract class ys2 {
+    public int a = 1;
+    public Object b;
+    public Object c;
 
-    public ys2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
-        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
-        this.j = timeUnit;
+    public abstract int a(View view);
+
+    public abstract int b(View view);
+
+    public abstract int c(View view);
+
+    public abstract int d(View view);
+
+    public abstract int e();
+
+    public abstract int f();
+
+    public abstract int g();
+
+    public abstract int h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract int k();
+
+    public abstract int l(View view);
+
+    public abstract int m(View view);
+
+    public final void n() {
+        this.a = 2;
     }
 
-    public final long g(TimeUnit timeUnit) {
-        return timeUnit.convert(f(), this.j);
+    public final void o(String str) {
+        this.b = str;
     }
 
-    public final String toString() {
-        return this.a + "=" + f() + " " + this.j;
+    public abstract void p(int i);
+
+    public final void q(mt2 mt2Var, bt2 bt2Var) {
+        String str = (String) this.c;
+        if (str != null && !str.isEmpty()) {
+            bt2Var.b = (String) this.c;
+        }
+        HashMap hashMap = mt2Var.a;
+        String str2 = bt2Var.a;
+        if (!hashMap.containsKey(str2)) {
+            if (mt2Var.b.add(bt2Var.e())) {
+                hashMap.put(str2, bt2Var);
+                return;
+            } else {
+                a95.n(bt2Var.e(), "Config storage key used twice: ");
+                return;
+            }
+        }
+        nmb.g(m00.i("Config key registered twice: ", str2));
+    }
+
+    public final void r(boolean z, Number number) {
+        if (z) {
+            return;
+        }
+        String s = s();
+        throw new IllegalStateException("Config key " + s + ": default " + number + " is outside its range");
+    }
+
+    public final String s() {
+        String str = (String) this.b;
+        if (str != null && !str.isEmpty()) {
+            return (String) this.b;
+        }
+        nmb.g("Config key without a name");
+        return null;
+    }
+
+    public final void t(String str) {
+        this.c = str;
     }
 }

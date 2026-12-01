@@ -1,237 +1,208 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class ke1 extends e {
-    public je1 a;
-    public je1 b;
-    public r7 c;
-    public trb d;
+import java.util.Collections;
+import java.util.List;
+public final class ke1 extends re1 {
+    public final byte i;
+    public final boolean j;
+    public final boolean k;
+    public List o;
+    public List p;
+    public byte q;
+    public byte r;
+    public boolean s;
+    public boolean t;
+    public byte u;
+    public byte v;
+    public boolean x;
+    public long y;
+    public static final int[] z = {11, 1, 3, 12, 14, 5, 7, 9};
+    public static final int[] A = {0, 4, 8, 12, 16, 20, 24, 28};
+    public static final int[] B = {-1, -16711936, -16776961, -16711681, -65536, -256, -65281};
+    public static final int[] C = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 225, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 233, 93, 237, 243, 250, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 231, 247, 209, 241, 9632};
+    public static final int[] D = {174, 176, 189, 191, 8482, 162, 163, 9834, 224, 32, 232, 226, 234, 238, 244, 251};
+    public static final int[] E = {193, 201, 211, 218, 220, 252, 8216, 161, 42, 39, 8212, 169, 8480, 8226, 8220, 8221, 192, 194, 199, 200, 202, 203, 235, 206, 207, 239, 212, 217, 249, 219, 171, 187};
+    public static final int[] F = {195, 227, 205, 204, 236, 210, 242, 213, 245, 123, 125, 92, 94, 95, 124, 126, 196, 228, 214, 246, 223, 165, 164, 9474, 197, 229, 216, 248, 9484, 9488, 9492, 9496};
+    public static final boolean[] G = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
+    public final j28 h = new j28();
+    public final ArrayList m = new ArrayList();
+    public je1 n = new je1(0, 4);
+    public int w = 0;
+    public final long l = 16000000;
 
-    public final void Y() {
-        String str;
-        TLRPC.User f = wec.h(this.currentAccount).f();
-        if (f != null && this.b.getText() != null && this.a.getText() != null) {
-            String obj = this.a.getText().toString();
-            String obj2 = this.b.getText().toString();
-            String str2 = f.first_name;
-            if (str2 == null || !str2.equals(obj) || (str = f.last_name) == null || !str.equals(obj2)) {
-                TL_account.updateProfile updateprofile = new TL_account.updateProfile();
-                updateprofile.flags = 3;
-                updateprofile.first_name = obj;
-                f.first_name = obj;
-                updateprofile.last_name = obj2;
-                f.last_name = obj2;
-                TLRPC.User X1 = ef7.s1(this.currentAccount).X1(Long.valueOf(wec.h(this.currentAccount).e()));
-                if (X1 != null) {
-                    X1.first_name = updateprofile.first_name;
-                    X1.last_name = updateprofile.last_name;
-                }
-                wec.h(this.currentAccount).u(true);
-                lq7.f(this.currentAccount).k(lq7.j0, new Object[0]);
-                lq7.f(this.currentAccount).k(2, 1);
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(updateprofile, new hf2((byte) 0));
-            }
-        }
-    }
-
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xrb.t8));
-        hashSet.add(Integer.valueOf(xrb.A8));
-        hashSet.add(Integer.valueOf(xrb.s8));
-        hashSet.add(Integer.valueOf(xrb.d6));
-    }
-
-    @Override
-    public final View createView(Context context) {
-        int i;
-        int i2;
-        trb trbVar = this.d;
-        vsb.l(this.actionBar, 3, xrb.f8, trbVar);
-        vsb.l(this.actionBar, 1, xrb.v8, trbVar);
-        this.actionBar.setBackButtonImage(2131231246);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(xd6.M0(2131751221, null));
-        this.actionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 18));
-        this.c = this.actionBar.t().h(1, 2131231248, hl.M(56.0f), xd6.M0(2131751311, null));
-        TLRPC.User X1 = ef7.s1(this.currentAccount).X1(Long.valueOf(wec.h(this.currentAccount).e()));
-        if (X1 == null) {
-            X1 = wec.h(this.currentAccount).f();
-        }
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.fragmentView = linearLayout;
-        linearLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
-        ((LinearLayout) this.fragmentView).setOrientation(1);
-        this.fragmentView.setOnTouchListener(new p8((byte) 22));
-        je1 je1Var = new je1(this, context, (byte) 0);
-        this.a = je1Var;
-        je1Var.setTextSize(1, 18.0f);
-        je1 je1Var2 = this.a;
-        int i3 = xrb.H6;
-        vsb.D(je1Var2, i3, trbVar);
-        je1 je1Var3 = this.a;
-        int i4 = xrb.G6;
-        vsb.X(je1Var3, i4, trbVar);
-        this.a.setBackgroundDrawable(null);
-        je1 je1Var4 = this.a;
-        int i5 = xrb.k6;
-        int i6 = xrb.l6;
-        int i7 = xrb.p7;
-        vsb.F(je1Var4, i5, i6, i7, trbVar);
-        this.a.setMaxLines(1);
-        this.a.setLines(1);
-        this.a.setSingleLine(true);
-        je1 je1Var5 = this.a;
-        if (xd6.a0) {
-            i = 5;
+    public ke1(String str, int i) {
+        byte b;
+        if ("application/x-mp4-cea-608".equals(str)) {
+            b = 2;
         } else {
-            i = 3;
+            b = 3;
         }
-        je1Var5.setGravity(i);
-        this.a.setInputType(49152);
-        this.a.setImeOptions(5);
-        this.a.setHint(xd6.M0(2131750646, null));
-        vsb.v(this.a, i4, trbVar);
-        this.a.setCursorSize(hl.M(20.0f));
-        this.a.setCursorWidth(1.5f);
-        linearLayout.addView(this.a, rwe.k(24.0f, 24.0f, 24.0f, 0.0f, -1, 36));
-        this.a.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
-            public final ke1 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final boolean onEditorAction(TextView textView, int i8, KeyEvent keyEvent) {
-                byte b = r2;
-                ke1 ke1Var = this.b;
-                switch (b) {
-                    case 0:
-                        if (i8 != 5) {
-                            return false;
-                        }
-                        ke1Var.b.requestFocus();
-                        je1 je1Var6 = ke1Var.b;
-                        je1Var6.setSelection(je1Var6.length());
-                        return true;
-                    default:
-                        if (i8 != 6) {
-                            return false;
-                        }
-                        ke1Var.c.performClick();
-                        return true;
+        this.i = b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        xkd.f("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
+                        this.k = false;
+                        this.j = false;
+                    } else {
+                        this.k = true;
+                        this.j = true;
+                    }
+                } else {
+                    this.k = false;
+                    this.j = true;
                 }
+            } else {
+                this.k = true;
+                this.j = false;
             }
-        });
-        je1 je1Var6 = new je1(this, context, (byte) 1);
-        this.b = je1Var6;
-        je1Var6.setTextSize(1, 18.0f);
-        vsb.D(this.b, i3, trbVar);
-        vsb.X(this.b, i4, trbVar);
-        this.b.setBackgroundDrawable(null);
-        vsb.F(this.b, i5, i6, i7, trbVar);
-        this.b.setMaxLines(1);
-        this.b.setLines(1);
-        this.b.setSingleLine(true);
-        je1 je1Var7 = this.b;
-        if (xd6.a0) {
-            i2 = 5;
         } else {
-            i2 = 3;
+            this.k = false;
+            this.j = false;
         }
-        je1Var7.setGravity(i2);
-        this.b.setInputType(49152);
-        this.b.setImeOptions(6);
-        this.b.setHint(xd6.M0(2131748778, null));
-        vsb.v(this.b, i4, trbVar);
-        this.b.setCursorSize(hl.M(20.0f));
-        this.b.setCursorWidth(1.5f);
-        linearLayout.addView(this.b, rwe.k(24.0f, 16.0f, 24.0f, 0.0f, -1, 36));
-        this.b.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
-            public final ke1 b;
+        l(0);
+        k();
+        this.x = true;
+        this.y = -9223372036854775807L;
+    }
 
-            {
-                this.b = this;
+    @Override
+    public final l25 f() {
+        List list = this.o;
+        this.p = list;
+        list.getClass();
+        return new l25(list);
+    }
+
+    @Override
+    public final void flush() {
+        super.flush();
+        this.o = null;
+        this.p = null;
+        l(0);
+        this.r = (byte) 4;
+        this.n.h = (byte) 4;
+        k();
+        this.s = false;
+        this.t = false;
+        this.u = (byte) 0;
+        this.v = (byte) 0;
+        this.w = 0;
+        this.x = true;
+        this.y = -9223372036854775807L;
+    }
+
+    @Override
+    public final void g(defpackage.pe1 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ke1.g(pe1):void");
+    }
+
+    @Override
+    public final String getName() {
+        return "Cea608Decoder";
+    }
+
+    @Override
+    public final ojb c() {
+        ojb ojbVar;
+        ojb c = super.c();
+        if (c != null) {
+            return c;
+        }
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.y;
+            if (j2 != -9223372036854775807L && this.e - j2 >= j && (ojbVar = (ojb) this.b.pollFirst()) != null) {
+                this.o = Collections.EMPTY_LIST;
+                this.y = -9223372036854775807L;
+                l25 f = f();
+                long j3 = this.e;
+                ojbVar.timeUs = j3;
+                ojbVar.a = f;
+                ojbVar.b = j3;
+                return ojbVar;
             }
+            return null;
+        }
+        return null;
+    }
 
-            @Override
-            public final boolean onEditorAction(TextView textView, int i8, KeyEvent keyEvent) {
-                byte b = r2;
-                ke1 ke1Var = this.b;
-                switch (b) {
-                    case 0:
-                        if (i8 != 5) {
-                            return false;
-                        }
-                        ke1Var.b.requestFocus();
-                        je1 je1Var62 = ke1Var.b;
-                        je1Var62.setSelection(je1Var62.length());
-                        return true;
-                    default:
-                        if (i8 != 6) {
-                            return false;
-                        }
-                        ke1Var.c.performClick();
-                        return true;
+    @Override
+    public final boolean i() {
+        if (this.o != this.p) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ArrayList j() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        ArrayList arrayList2 = new ArrayList(size);
+        int i = 2;
+        for (int i2 = 0; i2 < size; i2++) {
+            s53 c = ((je1) arrayList.get(i2)).c(Integer.MIN_VALUE);
+            arrayList2.add(c);
+            if (c != null) {
+                i = Math.min(i, c.i);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList(size);
+        for (int i3 = 0; i3 < size; i3++) {
+            s53 s53Var = (s53) arrayList2.get(i3);
+            if (s53Var != null) {
+                if (s53Var.i != i) {
+                    s53Var = ((je1) arrayList.get(i3)).c(i);
+                    s53Var.getClass();
                 }
+                arrayList3.add(s53Var);
             }
-        });
-        if (X1 != null) {
-            this.a.setText(X1.first_name);
-            je1 je1Var8 = this.a;
-            je1Var8.setSelection(je1Var8.length());
-            this.b.setText(X1.last_name);
         }
-        return this.fragmentView;
+        return arrayList3;
     }
 
-    @Override
-    public final trb getResourceProvider() {
-        return this.d;
+    public final void k() {
+        je1 je1Var = this.n;
+        je1Var.g = this.q;
+        je1Var.a.clear();
+        je1Var.b.clear();
+        je1Var.c.setLength(0);
+        je1Var.d = 15;
+        je1Var.e = 0;
+        je1Var.f = 0;
+        ArrayList arrayList = this.m;
+        arrayList.clear();
+        arrayList.add(this.n);
     }
 
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        je1 je1Var = this.a;
-        int i = xrb.k6;
-        arrayList.add(new xsb(je1Var, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i));
-        je1 je1Var2 = this.a;
-        int i2 = xrb.l6;
-        arrayList.add(new xsb(je1Var2, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i2));
-        arrayList.add(new xsb(this.b, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i));
-        arrayList.add(new xsb(this.b, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i2));
-        return arrayList;
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        if (!ef7.e1().getBoolean("view_animations", true)) {
-            this.a.requestFocus();
-            hl.F3(this.a);
+    public final void l(int i) {
+        byte b = this.q;
+        if (b != i) {
+            this.q = i;
+            if (i == 3) {
+                int i2 = 0;
+                while (true) {
+                    ArrayList arrayList = this.m;
+                    if (i2 < arrayList.size()) {
+                        ((je1) arrayList.get(i2)).g = i;
+                        i2++;
+                    } else {
+                        return;
+                    }
+                }
+            } else {
+                k();
+                if (b != 3 && i != 1 && i != 0) {
+                    return;
+                }
+                this.o = Collections.EMPTY_LIST;
+            }
         }
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (z) {
-            hl.e3(new fv0(this, (byte) 22), 100L);
-        }
+    public final void release() {
     }
 }

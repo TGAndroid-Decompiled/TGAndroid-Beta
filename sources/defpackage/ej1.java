@@ -1,42 +1,38 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class ej1 extends FrameLayout {
-    public final odc a;
-    public final trb b;
-    public final int c;
-    public final int d;
-    public final zd e;
-    public final gj1 f;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ej1 implements Runnable {
+    public final byte a;
+    public final wj1 b;
+    public final s6b c;
+    public final TwoStepVerificationActivity d;
 
-    public ej1(gj1 gj1Var, Activity activity, int i, int i2, int i3, zd zdVar, trb trbVar) {
-        super(activity);
-        this.f = gj1Var;
-        this.d = i;
-        this.c = i2;
-        this.b = trbVar;
-        this.e = zdVar;
-        odc odcVar = new odc(activity, i2, i3, true, new c(this, (byte) 25), new ce1(this, (byte) 2), null, trbVar);
-        this.a = odcVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        odcVar.setClipToPadding(false);
-        odcVar.v1(hl.M(12.0f), hl.M(16.0f), false);
-        odcVar.g3.r = false;
-        odcVar.setCaptureSectionsDecoratorAllowed(true);
-        odcVar.setOverScrollMode(0);
-        addView(odcVar, rwe.c(-1.0f, -1));
-        odcVar.setOnScrollListener(new dj1(this, zdVar, (byte) 0));
-        n05 n05Var = gj1Var.x.d1;
-        if (n05Var != null) {
-            n05Var.b(odcVar);
-        }
+    public ej1(wj1 wj1Var, s6b s6bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = wj1Var;
+        this.c = s6bVar;
+        this.d = twoStepVerificationActivity;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.g3.O(false);
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        s6b s6bVar = this.c;
+        wj1 wj1Var = this.b;
+        switch (b) {
+            case 0:
+                wj1Var.A0.setLoading(false);
+                s6bVar.presentFragment(twoStepVerificationActivity);
+                return;
+            case 1:
+                wj1Var.G0.setLoading(false);
+                s6bVar.presentFragment(twoStepVerificationActivity);
+                return;
+            default:
+                wj1Var.G0.setLoading(false);
+                s6bVar.presentFragment(twoStepVerificationActivity);
+                return;
+        }
     }
 }

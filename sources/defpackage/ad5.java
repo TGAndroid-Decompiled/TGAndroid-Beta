@@ -1,33 +1,30 @@
 package defpackage;
-public final class ad5 implements Runnable {
-    public final byte a;
-    public final bd5 b;
 
-    public ad5(bd5 bd5Var, byte b) {
-        this.a = b;
-        this.b = bd5Var;
+import android.graphics.RenderNode;
+import android.view.View;
+import android.view.ViewGroup;
+public final class ad5 extends wc5 {
+    public final dd5 h;
+
+    public ad5(dd5 dd5Var) {
+        this.h = dd5Var;
+        this.e = -1;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        bd5 bd5Var = this.b;
-        switch (b) {
-            case 0:
-                int width = bd5Var.getWidth();
-                int height = bd5Var.getHeight();
-                if (bd5Var.w && !bd5Var.y && width > 0 && height > 0 && !bd5Var.a.isEmpty() && bd5Var.F > 0.0f && bd5Var.b() && Math.abs(Math.log((width / height) / bd5Var.F)) > 0.06d) {
-                    bd5Var.f(true);
-                    return;
-                }
-                return;
-            default:
-                if (bd5Var.y) {
-                    bd5Var.g();
-                    bd5Var.post(new ad5(bd5Var, (byte) 0));
-                    return;
-                }
-                return;
-        }
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        vc5 vc5Var = new vc5(viewGroup.getContext());
+        vc5Var.setPadding(gl.M(22.0f), 0, gl.M(22.0f), 0);
+        uc5 uc5Var = new uc5(vc5Var);
+        dd5 dd5Var = this.h;
+        View view = dd5Var.X0;
+        RenderNode renderNode = dd5Var.V0;
+        float f = dd5Var.W0;
+        vc5 vc5Var2 = uc5Var.v;
+        vc5Var2.H = view;
+        vc5Var2.F = renderNode;
+        vc5Var2.G = f;
+        vc5Var2.setDelegate(dd5Var.Z0);
+        return uc5Var;
     }
 }

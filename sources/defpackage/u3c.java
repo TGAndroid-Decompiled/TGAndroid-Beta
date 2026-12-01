@@ -1,54 +1,54 @@
 package defpackage;
 
-import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class u3c implements fa9 {
-    public final x3c a;
+public final class u3c implements c02, rf7, rv7, hb9 {
+    public final t4c a;
 
-    public u3c(x3c x3cVar) {
-        this.a = x3cVar;
+    public u3c(t4c t4cVar) {
+        this.a = t4cVar;
     }
 
     @Override
-    public final void d(int i, View view) {
-        x3c x3cVar = this.a;
-        ArrayList arrayList = x3cVar.d;
-        if (((w3c) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -x3cVar.c);
-            bundle.putBoolean("for_select", true);
-            r3c r3cVar = new r3c(bundle);
-            r3cVar.B0 = x3cVar.e;
-            r3cVar.w = new s3c(this);
-            x3cVar.presentFragment(r3cVar);
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.J0(tL_error);
+    }
+
+    @Override
+    public final void e(boolean z, boolean z2) {
+        t4c t4cVar = this.a;
+        t4cVar.V0.j(t4cVar.S0.b(), z, z2);
+    }
+
+    @Override
+    public final boolean mo21h(float f, float f2, int i, View view) {
+        return this.a.I0(view, f);
+    }
+
+    @Override
+    public final b8d q0(View view, b8d b8dVar) {
+        int i = b8dVar.a.f(519).d;
+        t4c t4cVar = this.a;
+        t4cVar.h1 = i;
+        p4c p4cVar = t4cVar.s0;
+        if (p4cVar != null) {
+            p4cVar.setPadding(0, 0, 0, i);
         }
-        if (((w3c) arrayList.get(i)).a == 2) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((w3c) arrayList.get(i)).c;
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", x3cVar.c);
-            bundle2.putLong("topic_id", tL_forumTopic.id);
-            bundle2.putBoolean("exception", false);
-            oy8 oy8Var = new oy8(bundle2, null);
-            oy8Var.s = new t3c(this, tL_forumTopic);
-            x3cVar.presentFragment(oy8Var);
+        w2c w2cVar = t4cVar.n;
+        if (w2cVar != null) {
+            ((TextView) w2cVar.d).setTranslationY((-t4cVar.h1) - t4cVar.g1);
         }
-        if (((w3c) arrayList.get(i)).a == 4) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(x3cVar.getParentActivity());
-            String M0 = xd6.M0(2131747632, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = xd6.M0(2131747633, null);
-            alertDialog$Builder.j(xd6.M0(2131751555, null), new s3c(this));
-            alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-            x3cVar.showDialog(idVar);
-            TextView textView = (TextView) idVar.c(-1);
-            if (textView != null) {
-                vsb.X(textView, xrb.q7, null);
-            }
-        }
+        t4cVar.h.setTranslationY(((-t4cVar.Y0) - t4cVar.h1) - t4cVar.g1);
+        t4cVar.B0();
+        return b8d.b;
+    }
+
+    @Override
+    public final void g() {
+    }
+
+    @Override
+    public final void l(float f) {
     }
 }

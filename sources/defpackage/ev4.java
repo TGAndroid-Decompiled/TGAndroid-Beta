@@ -1,62 +1,38 @@
 package defpackage;
+public final class ev4 implements Runnable {
+    public final byte a;
+    public final fv4 b;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class ev4 extends AbstractList implements RandomAccess {
-    public final ou4[] a;
-    public final zh4 b;
-
-    public ev4(ou4[] ou4VarArr, zh4 zh4Var) {
-        this.a = ou4VarArr;
-        this.b = zh4Var;
+    public ev4(fv4 fv4Var, byte b) {
+        this.a = b;
+        this.b = fv4Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.b.M(this.a[i]);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        ou4 ou4Var;
-        if (obj instanceof uq6) {
-            ou4Var = this.b.O((uq6) obj);
-        } else {
-            ou4Var = null;
-        }
-        if (ou4Var != null) {
-            p03 p03Var = ou4.k;
-            ou4[] ou4VarArr = this.a;
-            int binarySearch = Arrays.binarySearch(ou4VarArr, ou4Var, p03Var);
-            if (binarySearch >= 0 && ou4VarArr[binarySearch] == ou4Var) {
-                return binarySearch;
-            }
-            for (int i = 0; i < ou4VarArr.length; i++) {
-                if (ou4VarArr[i].a == ou4Var.a) {
-                    return i;
+    public final void run() {
+        byte b = this.a;
+        fv4 fv4Var = this.b;
+        switch (b) {
+            case 0:
+                if (fv4Var.d.K == fv4Var) {
+                    fv4Var.d.a0 = false;
+                    fv4Var.d.b0 = null;
+                    fv4Var.d.h();
+                    return;
                 }
-            }
-            return -1;
+                return;
+            default:
+                if (fv4Var.d.K == fv4Var && !fv4Var.b) {
+                    fv4Var.d.a0 = true;
+                    Runnable runnable = fv4Var.d.b0;
+                    fv4Var.d.b0 = null;
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return -1;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
-    }
-
-    @Override
-    public final int size() {
-        return this.a.length;
     }
 }

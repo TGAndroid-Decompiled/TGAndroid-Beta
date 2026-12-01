@@ -1,226 +1,88 @@
 package defpackage;
 
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ve7 {
-    public final boolean a;
-    public final int b;
-    public final ArrayList c = new ArrayList();
-    public final ik6 d = new ik6();
+public final class ve7 implements RequestDelegate {
+    public final byte a = 0;
+    public final long b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public ve7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public ve7(fg7 fg7Var, TLRPC.User user, long j, phc phcVar, int i) {
+        this.d = fg7Var;
+        this.e = user;
+        this.b = j;
+        this.f = phcVar;
+        this.c = i;
     }
 
-    public static defpackage.ve7 b(int r19, java.lang.String r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ve7.b(int, java.lang.String):ve7");
-    }
-
-    public static ve7 c(int i, TLRPC.TL_help_peerColors tL_help_peerColors) {
-        boolean z;
-        try {
-            ve7 ve7Var = new ve7(i, tL_help_peerColors.hash);
-            for (int i2 = 0; i2 < tL_help_peerColors.colors.size(); i2++) {
-                ue7 b = ue7.b(tL_help_peerColors.colors.get(i2));
-                if (b != null) {
-                    if (b.c < 7 && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    b.b = z;
-                    if (!b.d) {
-                        ve7Var.c.add(b);
-                    }
-                    ve7Var.d.k(b.c, b);
-                }
-            }
-            return ve7Var;
-        } catch (Exception e) {
-            ed4.g(e, true);
-            return null;
-        }
-    }
-
-    public final int a(int i, boolean z) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                ue7 ue7Var = (ue7) arrayList.get(i2);
-                if (!ue7Var.d && i >= ue7Var.l(z)) {
-                    i3++;
-                }
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final ue7 d(int i) {
-        return (ue7) this.d.f(i);
-    }
-
-    public final int e(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                ue7 ue7Var = (ue7) arrayList.get(i);
-                if (!ue7Var.d) {
-                    i2 = Math.max(i2, ue7Var.l(z));
-                }
-                i++;
-            } else {
-                return i2;
-            }
-        }
-    }
-
-    public final int f() {
-        int i = 0;
-        int e = e(false);
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                ue7 ue7Var = (ue7) arrayList.get(i);
-                if (!ue7Var.d) {
-                    e = Math.min(e, ue7Var.e);
-                }
-                i++;
-            } else {
-                return e;
-            }
-        }
-    }
-
-    public final boolean g() {
-        ArrayList arrayList;
-        boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (((ue7) arrayList.get(i)).e > 0) {
-                z = false;
-            }
-            if (((ue7) arrayList.get(i)).c < 7) {
-                z2 = true;
-            }
-            i++;
-        }
-        boolean z3 = this.a;
-        if (z3 && !z) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    if (((ue7) obj).f > 0) {
-                        z = false;
-                        break;
-                    }
-                } else {
-                    z = true;
-                    break;
-                }
-            }
-        }
-        if (z || (!z3 && !z2)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int i = this.b;
-        if (i != 0) {
-            sb.append("@");
-            sb.append(i);
-            sb.append("^");
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                ue7 ue7Var = (ue7) arrayList.get(i2);
-                if (i2 > 0) {
-                    sb.append(";");
-                }
-                int[] iArr = ue7Var.h;
-                int[] iArr2 = ue7Var.g;
-                sb.append("#");
-                if (ue7Var.d) {
-                    sb.append("H");
-                }
-                if (ue7Var.e != 0 || ue7Var.f != 0) {
-                    sb.append("[");
-                    sb.append(ue7Var.e);
-                    sb.append(",");
-                    sb.append(ue7Var.f);
-                    sb.append("]");
-                }
-                sb.append(ue7Var.c);
-                sb.append("{");
-                sb.append(iArr2[0]);
-                if (iArr2[1] != iArr2[0]) {
-                    sb.append(",");
-                    sb.append(iArr2[1]);
-                    int i3 = iArr2[2];
-                    int i4 = iArr2[0];
-                    if (i3 != i4 || iArr2[3] != i4) {
-                        sb.append(",");
-                        sb.append(iArr2[2]);
-                        sb.append(",");
-                        sb.append(iArr2[3]);
-                        int i5 = iArr2[4];
-                        int i6 = iArr2[0];
-                        if (i5 != i6 || iArr2[5] != i6) {
-                            sb.append(",");
-                            sb.append(iArr2[4]);
-                            sb.append(",");
-                            sb.append(iArr2[5]);
-                        }
-                    }
-                }
-                if (iArr[0] != iArr2[0] || iArr[1] != iArr2[1] || iArr[2] != iArr2[2]) {
-                    sb.append("@");
-                    sb.append(iArr[0]);
-                    if (iArr[1] != iArr[0]) {
-                        sb.append(",");
-                        sb.append(iArr[1]);
-                        int i7 = iArr[2];
-                        int i8 = iArr[0];
-                        if (i7 != i8 || iArr[3] != i8) {
-                            sb.append(",");
-                            sb.append(iArr[2]);
-                            sb.append(",");
-                            sb.append(iArr[3]);
-                            int i9 = iArr[4];
-                            int i10 = iArr[0];
-                            if (i9 != i10 || iArr[5] != i10) {
-                                sb.append(",");
-                                sb.append(iArr[4]);
-                                sb.append(",");
-                                sb.append(iArr[5]);
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                fg7 fg7Var = (fg7) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                phc phcVar = (phc) obj;
+                ConcurrentHashMap concurrentHashMap = fg7Var.j1;
+                if (tL_error == null) {
+                    TLRPC.TL_users_userFull tL_users_userFull = (TLRPC.TL_users_userFull) tLObject;
+                    TLRPC.UserFull userFull = tL_users_userFull.full_user;
+                    int size = tL_users_userFull.users.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            TLRPC.User user2 = tL_users_userFull.users.get(i);
+                            if (user2 != null) {
+                                long j = user2.id;
+                                if (j == user.id && user2.bot && !user2.min) {
+                                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(j));
+                                    if (num == null || user2.bot_info_version > num.intValue()) {
+                                        concurrentHashMap.put(Long.valueOf(user2.id), Integer.valueOf(user2.bot_info_version));
+                                    }
+                                }
                             }
+                            i++;
                         }
                     }
+                    fg7Var.j4(tL_users_userFull.users, false);
+                    fg7Var.c4(tL_users_userFull.chats, false);
+                    TLRPC.UserFull userFull2 = tL_users_userFull.full_user;
+                    userFull2.user = fg7Var.X1(Long.valueOf(userFull2.id));
+                    fg7Var.getMessagesStorage().l2(userFull, false);
+                    fg7Var.O1().p0(this.b, userFull.stories);
+                    dg2 e = dg2.e(fg7Var.currentAccount);
+                    TLRPC.UserFull userFull3 = tL_users_userFull.full_user;
+                    e.p(userFull3.id, userFull3.wallpaper);
+                    if (phcVar != null) {
+                        phcVar.a(userFull);
+                    }
+                    gl.d3(new ks6(fg7Var, userFull, user, this.c, (byte) 1));
+                    return;
                 }
-                sb.append("}");
-                i2++;
-            } else {
-                return sb.toString();
-            }
+                gl.d3(new pa7(fg7Var, user, (byte) 1));
+                return;
+            default:
+                ix8 ix8Var = (ix8) obj3;
+                ix8Var.getClass();
+                gl.d3(new ge(ix8Var, tLObject, (ui7) obj2, this.b, this.c, (ArrayList) obj));
+                return;
         }
+    }
+
+    public ve7(ix8 ix8Var, ui7 ui7Var, long j, int i, ArrayList arrayList) {
+        this.d = ix8Var;
+        this.e = ui7Var;
+        this.b = j;
+        this.c = i;
+        this.f = arrayList;
     }
 }

@@ -1,37 +1,27 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.util.HashMap;
-public abstract class dq8 {
-    public static final SparseArray a = new SparseArray();
-    public static final HashMap b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.TextView;
+public final class dq8 extends sq8 {
+    public final eq8 O;
 
-    static {
-        HashMap hashMap = new HashMap();
-        b = hashMap;
-        hashMap.put(cq8.a, 0);
-        hashMap.put(cq8.b, 1);
-        hashMap.put(cq8.c, 2);
-        for (cq8 cq8Var : hashMap.keySet()) {
-            a.append(((Integer) b.get(cq8Var)).intValue(), cq8Var);
-        }
+    public dq8(eq8 eq8Var, Context context) {
+        super(context);
+        this.O = eq8Var;
     }
 
-    public static int a(cq8 cq8Var) {
-        Integer num = (Integer) b.get(cq8Var);
-        if (num != null) {
-            return num.intValue();
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        fq8 fq8Var = this.O.d;
+        TextView textView = this.r;
+        if (textView.getVisibility() == 0) {
+            RectF rectF = gl.P;
+            rectF.set(textView.getLeft(), textView.getTop(), textView.getRight(), textView.getBottom());
+            fq8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, fq8Var.n.P);
+            canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), fq8Var.n.o0.f);
         }
-        oj4.h(cq8Var, "PriorityMapping is missing known Priority value ");
-        return 0;
-    }
-
-    public static cq8 b(int i) {
-        cq8 cq8Var = (cq8) a.get(i);
-        if (cq8Var != null) {
-            return cq8Var;
-        }
-        wd6.i(jl9.j(i, "Unknown Priority for value "));
-        return null;
+        super.dispatchDraw(canvas);
     }
 }

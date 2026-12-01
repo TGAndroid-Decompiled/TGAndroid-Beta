@@ -1,36 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class eg4 extends in {
-    public final Paint s;
-    public final fg4 w;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class eg4 implements TextWatcher {
+    public final byte a;
+    public boolean b;
+    public final EditTextBoldCursor c;
 
-    public eg4(fg4 fg4Var, Context context) {
-        super(context, false, true, true);
-        this.w = fg4Var;
-        this.s = new Paint(1);
+    public eg4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.c = editTextBoldCursor;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        fg4 fg4Var = this.w;
-        int a = fg4Var.x.a(fg4Var.w, false);
-        setTextColor(a);
-        if (xrb.I.o()) {
-            f = 0.2f;
-        } else {
-            f = 0.1f;
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        switch (b) {
+            case 0:
+                if (!this.b && editable.length() > 32) {
+                    this.b = true;
+                    editable.delete(32, editable.length());
+                    gl.A3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    this.b = false;
+                    return;
+                }
+                return;
+            default:
+                if (!this.b && editable.length() > 40) {
+                    this.b = true;
+                    editable.delete(40, editable.length());
+                    gl.A3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused2) {
+                    }
+                    this.b = false;
+                    return;
+                }
+                return;
         }
-        int p1 = xrb.p1(f, a);
-        Paint paint = this.s;
-        paint.setColor(p1);
-        RectF rectF = hl.P;
-        rectF.set((getWidth() - getDrawable().c()) - hl.O(9.32f), (getHeight() - hl.O(14.66f)) / 2.0f, getWidth(), (hl.O(14.66f) + getHeight()) / 2.0f);
-        canvas.drawRoundRect(rectF, hl.M(4.0f), hl.M(4.0f), paint);
-        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

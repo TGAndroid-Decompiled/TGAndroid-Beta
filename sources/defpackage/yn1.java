@@ -1,29 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class yn1 implements Runnable {
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.function.ToIntFunction;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ProfileActivity;
+public final class yn1 implements ToIntFunction {
     public final byte a;
-    public final cv1 b;
-    public final TLRPC.User c;
+    public final Object b;
 
-    public yn1(cv1 cv1Var, TLRPC.User user, byte b) {
+    public yn1(Object obj, byte b) {
         this.a = b;
-        this.b = cv1Var;
-        this.c = user;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
+    public final int applyAsInt(Object obj) {
         byte b = this.a;
-        TLRPC.User user = this.c;
-        cv1 cv1Var = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                cv1Var.presentFragment(cv1.fa(user.id));
-                return;
+                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
+            case 1:
+                RectF rectF = ProfileActivity.Z6;
+                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
+            case 2:
+                return ((SpannableStringBuilder) obj2).getSpanStart((tp9) obj);
             default:
-                cv1Var.Ba(user);
-                return;
+                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
         }
     }
 }

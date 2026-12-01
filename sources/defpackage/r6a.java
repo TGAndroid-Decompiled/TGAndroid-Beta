@@ -1,45 +1,35 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
 import android.view.View;
-import java.util.ArrayList;
-public final class r6a extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ArrayList b;
-    public final s6a c;
+public final class r6a extends View {
+    public final Paint a;
+    public int b;
+    public LinearGradient c;
+    public final t6a d;
 
-    public r6a(s6a s6aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = s6aVar;
-        this.b = arrayList;
+    public r6a(t6a t6aVar, Context context) {
+        super(context);
+        this.d = t6aVar;
+        this.a = new Paint(1);
+        this.b = zsb.v0(zsb.h5, t6aVar.H0);
+        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(68.0f), new int[]{zsb.p1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        s6a s6aVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    s6aVar.removeView((View) arrayList.get(i));
-                }
-                s6aVar.getClass();
-                s6aVar.h.clear();
-                s6aVar.b = null;
-                s6aVar.c = false;
-                ((t6a) s6aVar.n).b.setAllowDrawCursor(true);
-                return;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    s6aVar.removeView((View) arrayList.get(i2));
-                }
-                s6aVar.h.clear();
-                s6aVar.b = null;
-                s6aVar.c = false;
-                ((t6a) s6aVar.n).b.setAllowDrawCursor(true);
-                return;
+    public final void onDraw(Canvas canvas) {
+        int v0 = zsb.v0(zsb.h5, this.d.H0);
+        if (v0 != this.b) {
+            this.b = v0;
+            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(68.0f), new int[]{zsb.p1(0.0f, v0), v0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
         }
+        LinearGradient linearGradient = this.c;
+        Paint paint = this.a;
+        paint.setShader(linearGradient);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

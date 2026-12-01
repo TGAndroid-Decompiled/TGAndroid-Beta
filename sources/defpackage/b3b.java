@@ -1,21 +1,32 @@
 package defpackage;
+public final class b3b implements Runnable {
+    public final byte a;
+    public final Runnable b;
+    public final Runnable c;
 
-import android.content.Context;
-import android.view.View;
-public final class b3b extends zbc {
-    public static final int b = 0;
-
-    static {
-        zbc.h(new zbc());
+    public b3b(Runnable runnable, Runnable runnable2, byte b) {
+        this.a = b;
+        this.b = runnable;
+        this.c = runnable2;
     }
 
     @Override
-    public final void b(android.view.View r32, defpackage.acc r33, boolean r34, defpackage.jdc r35, defpackage.odc r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b3b.b(android.view.View, acc, boolean, jdc, odc):void");
-    }
-
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new c3b(i, trbVar, context);
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        Runnable runnable2 = this.b;
+        switch (b) {
+            case 0:
+                runnable2.run();
+                runnable.run();
+                return;
+            default:
+                hsb.b(runnable2);
+                if (runnable != null) {
+                    gl.d3(runnable);
+                    return;
+                }
+                return;
+        }
     }
 }

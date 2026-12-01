@@ -1,93 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class h28 extends FrameLayout {
-    public final ImageView a;
-    public final TextView b;
-    public final TextView c;
+import android.os.Bundle;
+import android.os.Parcelable;
+import androidx.versionedparcelable.ParcelImpl;
+public abstract class h28 {
+    public static final rx6 a = new rx6((byte) 5);
 
-    public h28(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131231195);
-        addView(imageView, rwe.e(-1, -1, 119));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTypeface(hl.o());
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 26.0f);
-        textView.setGravity(17);
-        addView(textView, rwe.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setTypeface(hl.o());
-        textView2.setTextSize(1, 10.0f);
-        textView2.setTextColor(Integer.MAX_VALUE);
-        textView2.setGravity(17);
-        addView(textView2, rwe.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
+    public static defpackage.do2 a(defpackage.poe r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h28.a(poe, boolean):do2");
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    public void setImage(int i) {
-        ImageView imageView = this.a;
-        imageView.setVisibility(0);
-        this.b.setVisibility(8);
-        this.c.setVisibility(8);
-        imageView.setImageResource(i);
-    }
-
-    public void setNum(int i) {
-        String str;
-        this.a.setVisibility(8);
-        TextView textView = this.b;
-        textView.setVisibility(0);
-        TextView textView2 = this.c;
-        textView2.setVisibility(0);
-        textView.setText(String.valueOf(i));
-        if (i != 0) {
-            switch (i) {
-                case 2:
-                    str = "ABC";
-                    break;
-                case 3:
-                    str = "DEF";
-                    break;
-                case 4:
-                    str = "GHI";
-                    break;
-                case 5:
-                    str = "JKL";
-                    break;
-                case 6:
-                    str = "MNO";
-                    break;
-                case 7:
-                    str = "PQRS";
-                    break;
-                case 8:
-                    str = "TUV";
-                    break;
-                case 9:
-                    str = "WXYZ";
-                    break;
-                default:
-                    str = "";
-                    break;
+    public static bjc b(Bundle bundle) {
+        try {
+            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
+            if (bundle2 != null) {
+                bundle2.setClassLoader(h28.class.getClassLoader());
+                Parcelable parcelable = bundle2.getParcelable("a");
+                if (parcelable instanceof ParcelImpl) {
+                    return ((ParcelImpl) parcelable).a;
+                }
+                throw new IllegalArgumentException("Invalid parcel");
             }
-        } else {
-            str = "+";
+            return null;
+        } catch (RuntimeException unused) {
+            return null;
         }
-        textView2.setText(str);
     }
 }

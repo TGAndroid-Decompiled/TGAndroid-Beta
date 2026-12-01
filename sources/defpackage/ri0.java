@@ -1,38 +1,27 @@
 package defpackage;
-public final class ri0 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final CharSequence c;
-    public final bj0 d;
+public final class ri0 {
+    public int a;
+    public int b;
+    public String c;
 
-    public ri0(bj0 bj0Var, int i, CharSequence charSequence, byte b) {
-        this.a = b;
-        this.d = bj0Var;
-        this.b = i;
-        this.c = charSequence;
+    public static h1 a() {
+        ?? obj = new Object();
+        obj.b = 0;
+        obj.c = "";
+        return obj;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        CharSequence charSequence = this.c;
-        int i = this.b;
-        bj0 bj0Var = this.d;
-        switch (b) {
-            case 0:
-                mj0 mj0Var = bj0Var.m0;
-                mxd mxdVar = mj0Var.c;
-                mxd mxdVar2 = mxdVar;
-                if (mxdVar == null) {
-                    ?? obj = new Object();
-                    mj0Var.c = obj;
-                    mxdVar2 = obj;
-                }
-                mxdVar2.a(i, charSequence);
-                return;
-            default:
-                bj0Var.U(i, charSequence);
-                return;
+    public final String toString() {
+        nld nldVar;
+        int i = this.a;
+        int i2 = drd.a;
+        xsd xsdVar = nld.c;
+        Integer valueOf = Integer.valueOf(i);
+        if (!xsdVar.containsKey(valueOf)) {
+            nldVar = nld.RESPONSE_CODE_UNSPECIFIED;
+        } else {
+            nldVar = (nld) xsdVar.get(valueOf);
         }
+        return nf4.r("Response Code: ", nldVar.toString(), ", Debug Message: ", this.c);
     }
 }

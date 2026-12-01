@@ -1,154 +1,208 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.messenger.video.VideoAds;
+import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ou9 extends d6 {
-    public final vu9 a;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.WallpapersListActivity;
+public final class ou9 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
 
-    public ou9(vu9 vu9Var) {
-        this.a = vu9Var;
+    public ou9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void b(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        String str;
-        final vu9 vu9Var = this.a;
-        ed2 ed2Var = vu9Var.c;
-        vu9Var.j();
-        if (i == -1) {
-            vu9Var.onBackPressed();
-        } else if (i == 1) {
-            av9.e(vu9Var.a);
-        } else if (i == 9) {
-            vu9Var.f();
-        } else if (i == 10) {
-            AlertDialog$Builder c = vu9Var.c();
-            id idVar = c.a;
-            if (gd2.W(vu9Var.d)) {
-                i5 = 2131743097;
-            } else {
-                i5 = 2131742964;
-            }
-            idVar.S = xd6.M0(i5, null);
-            TLRPC.Chat chat = vu9Var.d;
-            if (chat != null) {
-                str = chat.title;
-            } else {
-                str = "";
-            }
-            final EditTextBoldCursor d = vu9Var.d(c, str);
-            d.setFilters(new InputFilter[]{new InputFilter.LengthFilter(40)});
-            if (!TextUtils.isEmpty(ed2Var.b.title)) {
-                d.setText(ed2Var.b.title);
-                d.setSelection(d.length());
-            }
-            c.j(xd6.M0(2131745666, null), new fd() {
-                @Override
-                public final void u(id idVar2, int i6) {
-                    byte b = r3;
-                    EditTextBoldCursor editTextBoldCursor = d;
-                    vu9 vu9Var2 = vu9Var;
-                    switch (b) {
-                        case 0:
-                            hl.u1(editTextBoldCursor);
-                            vu9Var2.c.C(2, editTextBoldCursor.getText().toString());
-                            vu9Var2.J.j(100, 0L, null);
-                            if (VoIPService.getSharedInstance() != null) {
-                                VoIPService.getSharedInstance().playStartRecordSound();
-                                return;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo;
+        String G;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                tu9 tu9Var = (tu9) obj;
+                int i2 = tu9Var.e;
+                if (tLObject instanceof TL_phone.groupCall) {
+                    TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+                    fg7.s1(i2).j4(groupcall.users, false);
+                    fg7.s1(i2).c4(groupcall.chats, false);
+                    if (tu9Var.P != null && !tu9Var.w) {
+                        while (true) {
+                            if (i < groupcall.participants.size()) {
+                                if (bh3.n(groupcall.participants.get(i).peer) == tu9Var.b) {
+                                    tu9Var.y = groupcall.participants.get(i);
+                                } else {
+                                    i++;
+                                }
                             }
+                        }
+                        TLRPC.GroupCallParticipant groupCallParticipant = tu9Var.y;
+                        if (groupCallParticipant != null && (tL_groupCallParticipantVideo = groupCallParticipant.video) != null) {
+                            NativeInstance nativeInstance = tu9Var.P;
+                            String str = tL_groupCallParticipantVideo.endpoint;
+                            NativeInstance.SsrcGroup[] J = tu9.J(tL_groupCallParticipantVideo);
+                            tu9Var.K(J);
+                            nativeInstance.addIncomingVideoOutput(2, str, J, tu9Var.Q, bh3.n(tu9Var.y.peer));
+                            gl.d3(new fq9(tu9Var, tu9Var.y.video.endpoint, (byte) 11));
                             return;
-                        default:
-                            hl.u1(editTextBoldCursor);
-                            vu9Var2.c.z(editTextBoldCursor.getText().toString());
-                            return;
+                        }
+                        gl.d3(new nu9(tu9Var, (byte) 2));
+                        return;
                     }
+                    return;
                 }
-            });
-            c.g(xd6.M0(2131752562, null), new ff4(d, (byte) 4));
-            idVar.setOnShowListener(new hf4(d, (byte) 2));
-            d.setOnEditorActionListener(new ju9(idVar, (byte) 0));
-            vu9.o(idVar);
-        } else if (i == 11) {
-            AlertDialog$Builder c2 = vu9Var.c();
-            id idVar2 = c2.a;
-            if (ed2Var.w) {
-                boolean z = ed2Var.b.record_video_active;
-                idVar2.S = xd6.M0(2131742965, null);
-                if (gd2.W(vu9Var.d)) {
-                    i4 = 2131743098;
-                } else {
-                    i4 = 2131742966;
-                }
-                idVar2.U = xd6.M0(i4, null);
-                c2.j(xd6.M0(2131744490, null), new u41((byte) 13, vu9Var, z));
-                c2.g(xd6.M0(2131752562, null), null);
-                vu9.o(idVar2);
                 return;
-            }
-            idVar2.S = xd6.M0(2131742970, null);
-            idVar2.U = xd6.M0(2131742972, null);
-            final EditTextBoldCursor d2 = vu9Var.d(c2, xd6.M0(2131742987, null));
-            c2.j(xd6.M0(2131744564, null), new fd() {
-                @Override
-                public final void u(id idVar22, int i6) {
-                    byte b = r3;
-                    EditTextBoldCursor editTextBoldCursor = d2;
-                    vu9 vu9Var2 = vu9Var;
-                    switch (b) {
-                        case 0:
-                            hl.u1(editTextBoldCursor);
-                            vu9Var2.c.C(2, editTextBoldCursor.getText().toString());
-                            vu9Var2.J.j(100, 0L, null);
-                            if (VoIPService.getSharedInstance() != null) {
-                                VoIPService.getSharedInstance().playStartRecordSound();
-                                return;
-                            }
-                            return;
-                        default:
-                            hl.u1(editTextBoldCursor);
-                            vu9Var2.c.z(editTextBoldCursor.getText().toString());
-                            return;
-                    }
+            case 1:
+                gl.d3(new fq9((i6a) obj, tLObject, (byte) 25));
+                return;
+            case 2:
+                gl.d3(new ls9((pma) obj, tL_error, tLObject, (byte) 20));
+                return;
+            case 3:
+                gl.d3(new yba(tLObject, (hm9) obj, (byte) 28));
+                return;
+            case 4:
+                gl.d3(new v1b((w1b) obj, tLObject, (byte) 0));
+                return;
+            case 5:
+                z4b z4bVar = (z4b) obj;
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    ui7.a0(z4bVar.i1).k1(new ArrayList(Arrays.asList(z4bVar.B1.k)), true, true, true, 0, false, 0, 0L);
+                    return;
                 }
-            });
-            c2.g(xd6.M0(2131752562, null), new ff4(d2, (byte) 3));
-            idVar2.setOnShowListener(new hf4(d2, (byte) 2));
-            d2.setOnEditorActionListener(new ju9(idVar2, (byte) 0));
-            vu9.o(idVar2);
-        } else if (i == 12) {
-            AlertDialog$Builder c3 = vu9Var.c();
-            id idVar3 = c3.a;
-            boolean W = gd2.W(vu9Var.d);
-            if (W) {
-                i2 = 2131743126;
-            } else {
-                i2 = 2131743025;
-            }
-            idVar3.S = xd6.M0(i2, null);
-            if (W) {
-                i3 = 2131743127;
-            } else {
-                i3 = 2131743026;
-            }
-            idVar3.U = xd6.M0(i3, null);
-            c3.j(xd6.M0(2131743027, null), new iu9(vu9Var));
-            c3.g(xd6.M0(2131752562, null), null);
-            vu9.o(idVar3);
-            View c4 = idVar3.c(-1);
-            if (c4 instanceof TextView) {
-                ((TextView) c4).setTextColor(xrb.w0(null, xrb.mh, false));
-            }
+                return;
+            case 6:
+                gl.d3(new v8b((StickersActivity) obj, (byte) 1));
+                return;
+            case 7:
+                gl.d3(new mxa((q9b) obj, tL_error, tLObject, (byte) 10));
+                return;
+            case 8:
+                gl.d3(new v1b((lw1) obj, tL_error, (byte) 8));
+                return;
+            case 9:
+                gl.d3(new lna((geb) obj, (byte) 28));
+                return;
+            case 10:
+                gl.d3(new v1b((oab) obj, tLObject, (byte) 9));
+                return;
+            case 11:
+                gl.d3(new v1b((pab) obj, tLObject, (byte) 11));
+                return;
+            case 12:
+                gl.d3(new v1b((zcb) obj, tLObject, (byte) 27));
+                return;
+            case 13:
+                gl.d3(new v1b((odb) obj, tLObject, (byte) 28));
+                return;
+            case 14:
+                c2c c2cVar = (c2c) obj;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
+                    ArrayList arrayList = new ArrayList();
+                    for (int i3 = 0; i3 < tL_messages_inactiveChats.chats.size(); i3++) {
+                        TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i3);
+                        int currentTime = (c2cVar.getConnectionsManager().getCurrentTime() - tL_messages_inactiveChats.dates.get(i3).intValue()) / 86400;
+                        if (currentTime < 30) {
+                            G = ue6.G(currentTime, "Days", new Object[0]);
+                        } else if (currentTime < 365) {
+                            G = ue6.G(currentTime / 30, "Months", new Object[0]);
+                        } else {
+                            G = ue6.G(currentTime / 365, "Years", new Object[0]);
+                        }
+                        if (ae2.n0(chat)) {
+                            arrayList.add(ue6.a0("InactiveChatSignature", null, 2131748957, ue6.G(chat.participants_count, "Members", new Object[0]), G));
+                        } else if (ae2.T(chat)) {
+                            arrayList.add(ue6.a0("InactiveChannelSignature", null, 2131748958, G));
+                        } else {
+                            arrayList.add(ue6.a0("InactiveChatSignature", null, 2131748957, ue6.G(chat.participants_count, "Members", new Object[0]), G));
+                        }
+                    }
+                    gl.d3(new gyb(c2cVar, arrayList, tL_messages_inactiveChats, (byte) 1));
+                    return;
+                }
+                return;
+            case 15:
+                s3c s3cVar = (s3c) obj;
+                if (tLObject != null) {
+                    s3cVar.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    return;
+                } else {
+                    s3cVar.getClass();
+                    return;
+                }
+            case 16:
+                l6c l6cVar = (l6c) obj;
+                if (tLObject != null) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    fg7.s1(l6cVar.e).Y3(updates, false);
+                    if (!updates.chats.isEmpty()) {
+                        gl.e3(new pdb(l6cVar, updates, (byte) 24), 1000L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 17:
+                gl.d3(new pdb((r8c) obj, tLObject, (byte) 27));
+                return;
+            case 18:
+                bbc bbcVar = (bbc) obj;
+                bbcVar.getClass();
+                gl.d3(new gyb(bbcVar, tL_error, tLObject, (byte) 5));
+                return;
+            case 19:
+                int i4 = UndoView.j0;
+                gl.d3(new ubc((UndoView) obj, tLObject, (byte) 5));
+                return;
+            case 20:
+                yfc yfcVar = (yfc) obj;
+                yfcVar.getClass();
+                gl.d3(new ubc(yfcVar, tLObject, (byte) 7));
+                return;
+            case 21:
+                cgc cgcVar = (cgc) obj;
+                cgcVar.getClass();
+                gl.d3(new ubc(cgcVar, tLObject, (byte) 8));
+                return;
+            case 22:
+                gl.d3(new ubc((sgc) obj, tLObject, (byte) 9));
+                return;
+            case 23:
+                ((VideoAds) obj).lambda$load$1(tLObject, tL_error);
+                return;
+            case 24:
+                VoIPService.lambda$updateServerConfig$104((SharedPreferences) obj, tLObject, tL_error);
+                return;
+            case 25:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                wallpapersListActivity.getClass();
+                gl.d3(new gpc(wallpapersListActivity, (byte) 24));
+                return;
+            case 26:
+                p1d p1dVar = (p1d) obj;
+                if (tLObject != null) {
+                    gl.d3(new uzc(p1dVar, tLObject, (byte) 3));
+                    return;
+                }
+                return;
+            case 27:
+                gl.d3(new uzc((e3d) obj, tLObject, (byte) 8));
+                return;
+            default:
+                gl.d3(new uzc(tLObject, (z5d) obj, (byte) 19));
+                return;
         }
     }
 }

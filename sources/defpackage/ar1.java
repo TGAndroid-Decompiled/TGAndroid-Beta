@@ -1,63 +1,48 @@
 package defpackage;
-public final class ar1 extends jb2 {
-    public Runnable W;
-    public final cv1 X;
 
-    public ar1(cv1 cv1Var, cv1 cv1Var2, yq1 yq1Var, trb trbVar) {
-        super(cv1Var2, yq1Var, trbVar);
-        this.X = cv1Var;
+import org.telegram.tgnet.TLRPC;
+public final class ar1 implements oi7 {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+
+    public ar1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
     @Override
-    public final void F() {
-        cv1 cv1Var = this.X;
-        if (cv1Var.ga == -1) {
-            cv1Var.ga = cv1Var.getNotificationCenter().p(cv1.Kd, cv1Var.ga, false);
+    public final void a(int i) {
+        o31 o31Var;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ov1 ov1Var = ((cr1) obj).b;
+                if (i > 0 && ov1Var.getParentActivity() != null) {
+                    p31 b0 = p31.b0(ov1Var);
+                    if (this.b) {
+                        o31Var = o31.H;
+                    } else {
+                        o31Var = o31.J;
+                    }
+                    b0.m(o31Var, i, 0, 0, ov1Var.Da).j();
+                    return;
+                }
+                return;
+            default:
+                br1 br1Var = (br1) obj;
+                ov1 ov1Var2 = br1Var.b.b;
+                if (i >= 50) {
+                    TLRPC.Chat chat = ov1Var2.e;
+                    TLRPC.User user = ov1Var2.f;
+                    boolean z = this.b;
+                    ij.r(ov1Var2, true, chat, user, false, false, false, z, new fe1(br1Var, z));
+                    return;
+                }
+                ov1Var2.Ga(ov1Var2.s4, true);
+                return;
         }
-    }
-
-    @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hl.r(runnable);
-            this.W = null;
-        }
-        zq1 zq1Var = new zq1(this, (byte) 1);
-        this.W = zq1Var;
-        hl.d3(zq1Var);
-    }
-
-    @Override
-    public final void V() {
-        cv1 cv1Var = this.X;
-        cv1Var.ga = cv1Var.getNotificationCenter().p(cv1.Kd, cv1Var.ga, false);
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hl.r(runnable);
-            this.W = null;
-        }
-        if (g11.a) {
-            ed4.b("chatItemAnimator disable notifications");
-        }
-        p1 p1Var = cv1Var.a0.getAdjustPanLayoutHelper().h;
-        hl.r(p1Var);
-        p1Var.run();
-        gx1 gx1Var = cv1Var.a0.M4;
-        hl.r(gx1Var);
-        gx1Var.run();
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hl.r(runnable);
-        }
-        zq1 zq1Var = new zq1(this, (byte) 0);
-        this.W = zq1Var;
-        hl.d3(zq1Var);
     }
 }

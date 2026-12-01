@@ -1,19 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class wka implements View.OnLayoutChangeListener {
-    public final yma a;
+import android.content.Context;
+public final class wka extends zna {
+    public final coa H;
 
-    public wka(yma ymaVar) {
-        this.a = ymaVar;
+    public wka(coa coaVar, Context context) {
+        super(coaVar, context, 0, true);
+        this.H = coaVar;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        r7 r7Var = this.a.q0;
-        if (r7Var == null) {
-            return;
+    public final void f() {
+        boolean z;
+        super.f();
+        coa coaVar = this.H;
+        wma P = coaVar.P(9);
+        if (P != null && P.n.getVisibility() == 0) {
+            coaVar.i0.f();
         }
-        r7Var.setTranslationX(((View) r7Var.getParent()).getMeasuredWidth() - r7Var.getRight());
+        if (P != null) {
+            sla slaVar = P.w;
+            tab tabVar = this.s;
+            if (tabVar != null && (tabVar.k() || (coaVar.d0() && this.s.g() > 0))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            slaVar.e(z, true);
+        }
     }
 }

@@ -1,12 +1,18 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class he9 implements Comparable {
-    public long b = -9223372036854775807L;
-    public final ArrayList a = new ArrayList();
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+public final class he9 implements Executor {
+    public final ExecutorService a;
+    public final a95 b;
+
+    public he9(ExecutorService executorService, a95 a95Var) {
+        this.a = executorService;
+        this.b = a95Var;
+    }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.b, ((he9) obj).b);
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

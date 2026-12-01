@@ -1,23 +1,32 @@
 package defpackage;
 
-import java.util.Date;
-import org.json.JSONObject;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
 public abstract class b5f {
-    public static er9 a(String str) {
-        String str2;
-        JSONObject jSONObject = new JSONObject(str);
-        String a = a4f.a(jSONObject.getString("id"));
-        long j = jSONObject.getLong("created");
-        jSONObject.getBoolean("livemode");
-        if ("card".equals(a4f.a(jSONObject.getString("type")))) {
-            str2 = "card";
-        } else {
-            str2 = null;
+    public static HashMap a(nd1 nd1Var) {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("number", e5f.e((String) nd1Var.a));
+        hashMap2.put("cvc", e5f.e((String) nd1Var.b));
+        hashMap2.put("exp_month", (Integer) nd1Var.m);
+        hashMap2.put("exp_year", (Integer) nd1Var.n);
+        hashMap2.put("name", e5f.e((String) nd1Var.c));
+        hashMap2.put("currency", e5f.e((String) nd1Var.l));
+        hashMap2.put("address_line1", e5f.e((String) nd1Var.d));
+        hashMap2.put("address_line2", e5f.e((String) nd1Var.e));
+        hashMap2.put("address_city", e5f.e((String) nd1Var.f));
+        hashMap2.put("address_zip", e5f.e((String) nd1Var.h));
+        hashMap2.put("address_state", e5f.e((String) nd1Var.g));
+        hashMap2.put("address_country", e5f.e((String) nd1Var.i));
+        Iterator it = new HashSet(hashMap2.keySet()).iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (hashMap2.get(str) == null) {
+                hashMap2.remove(str);
+            }
         }
-        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
-        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
-        bd1 bd1Var = new bd1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, a4f.a(jSONObject2.optString("name")), a4f.a(jSONObject2.optString("address_line1")), a4f.a(jSONObject2.optString("address_line2")), a4f.a(jSONObject2.optString("address_city")), a4f.a(jSONObject2.optString("address_state")), a4f.a(jSONObject2.optString("address_zip")), a4f.a(jSONObject2.optString("address_country")), c4f.a(a4f.a(jSONObject2.optString("brand"))), a4f.a(jSONObject2.optString("last4")), a4f.a(jSONObject2.optString("fingerprint")), c4f.b(a4f.a(jSONObject2.optString("funding"))), a4f.a(jSONObject2.optString("country")), a4f.a(jSONObject2.optString("currency")));
-        new Date(j * 1000);
-        return new er9(a, valueOf, bd1Var, str2);
+        hashMap.put("card", hashMap2);
+        return hashMap;
     }
 }

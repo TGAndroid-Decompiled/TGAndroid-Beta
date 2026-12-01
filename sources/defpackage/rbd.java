@@ -1,43 +1,19 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Message;
-import android.util.Log;
-public final class rbd extends qc9 {
-    public final Context a;
-    public final z15 b;
+import java.lang.ref.WeakReference;
+public final class rbd extends h9f {
+    public final WeakReference a;
 
-    public rbd(defpackage.z15 r2, android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rbd.<init>(z15, android.content.Context):void");
+    public rbd(sbd sbdVar) {
+        this.a = new WeakReference(sbdVar);
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        PendingIntent activity;
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
+    public final void a() {
+        sbd sbdVar = (sbd) this.a.get();
+        if (sbdVar == null) {
             return;
         }
-        int i2 = a25.a;
-        z15 z15Var = this.b;
-        Context context = this.a;
-        int c = z15Var.c(context, i2);
-        int i3 = u25.e;
-        if (c != 1 && c != 2 && c != 3 && c != 9) {
-            return;
-        }
-        Intent a = z15Var.a(c, context, "n");
-        if (a == null) {
-            activity = null;
-        } else {
-            activity = PendingIntent.getActivity(context, 0, a, 201326592);
-        }
-        z15Var.g(context, c, activity);
+        sbdVar.g();
     }
 }

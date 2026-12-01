@@ -1,65 +1,50 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class y82 extends f5a {
-    public boolean f2;
-    public final a92 g2;
+import java.util.concurrent.atomic.AtomicReference;
+public final class y82 implements Runnable {
+    public final byte a;
+    public final g92 b;
 
-    public y82(a92 a92Var, a92 a92Var2, Activity activity, trb trbVar, int i) {
-        super(a92Var2, activity, false, null, 6, false, trbVar, 16, i);
-        this.g2 = a92Var;
-        this.f2 = true;
-        setDrawBackground(false);
+    public y82(g92 g92Var, byte b) {
+        this.a = b;
+        this.b = g92Var;
     }
 
     @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        a92 a92Var = this.g2;
-        int i = a92Var.O;
-        ArrayList arrayList = a92Var.J;
-        LinkedHashMap linkedHashMap = a92Var.I;
-        if (linkedHashMap.containsKey(l)) {
-            arrayList.remove(l);
-            hm hmVar = (hm) linkedHashMap.remove(l);
-            hmVar.setRemoved(new gy1(this, hmVar, (byte) 24));
-            a92Var.b0(hmVar);
-            a92Var.b.x(l, true);
-            a92Var.d0(false);
-        } else if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
-            e31.b0(a92Var).t(xd6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
-        } else {
-            try {
-                int editTextSelectionEnd = a92Var.h.getEditTextSelectionEnd();
-                SpannableString spannableString = new SpannableString("b");
-                hm e = n89.e(document, l, a92Var.h.getFontMetricsInt());
-                e.cacheType = wl.f();
-                e.setAdded();
-                arrayList.add(xxe.b(editTextSelectionEnd, 0, arrayList.size()), l);
-                linkedHashMap.put(l, e);
-                spannableString.setSpan(e, 0, spannableString.length(), 33);
-                a92Var.h.getText().insert(editTextSelectionEnd, spannableString);
-                a92Var.h.setSelection(editTextSelectionEnd + spannableString.length());
-                a92Var.b.x(l, true);
-                a92Var.d0(true);
-                a92Var.b0(e);
-            } catch (Exception e2) {
-                ed4.g(e2, true);
-            }
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.b.r(null);
+    public final void run() {
+        byte b = this.a;
+        g92 g92Var = this.b;
+        switch (b) {
+            case 0:
+                AtomicReference atomicReference = g92Var.n;
+                ara araVar = (ara) atomicReference.get();
+                if (araVar != null) {
+                    g92Var.removeView(araVar);
+                    atomicReference.set(null);
+                    return;
+                }
+                return;
+            case 1:
+                AtomicReference atomicReference2 = g92Var.w;
+                ara araVar2 = (ara) atomicReference2.get();
+                if (araVar2 != null) {
+                    g92Var.removeView(araVar2);
+                    atomicReference2.set(null);
+                    if (!g92Var.b) {
+                        g92Var.setClipChildren(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                g92Var.k0 = false;
+                g92Var.i0.c(false);
+                if (g92Var.a()) {
+                    g92Var.f();
+                    return;
+                }
+                return;
         }
     }
 }

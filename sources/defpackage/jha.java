@@ -1,77 +1,45 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class jha implements TextWatcher {
-    public final byte a;
-    public final dia b;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import java.util.HashMap;
+public final class jha {
+    public int a;
+    public HashMap b;
 
-    public jha(dia diaVar, byte b) {
-        this.a = b;
-        this.b = diaVar;
+    public static void a(int i, int i2) {
+        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                hl.d3(new q0a(this, (byte) 19));
-                return;
-            default:
-                dia diaVar = this.b;
-                wha whaVar = diaVar.F1;
-                u6b u6bVar = diaVar.L1;
-                tr4 tr4Var = diaVar.t2;
-                if (!TextUtils.isEmpty(tr4Var.r.getText())) {
-                    diaVar.E0(false);
-                }
-                if (diaVar.v2) {
-                    String obj = tr4Var.r.getText().toString();
-                    if (obj.length() != 0) {
-                        if (u6bVar != null) {
-                            u6bVar.d.setText(xd6.M0(2131747890, null));
-                        }
-                    } else if (diaVar.A1.getAdapter() != whaVar) {
-                        int I0 = diaVar.I0();
-                        u6bVar.d.setText(xd6.M0(2131747890, null));
-                        u6bVar.e(false, true);
-                        diaVar.E0(false);
-                        whaVar.f();
-                        if (I0 > 0) {
-                            diaVar.C1.g1(0, -I0);
-                        }
-                    }
-                    aia aiaVar = diaVar.H1;
-                    if (aiaVar != null) {
-                        aiaVar.E(obj);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public static z49 b(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] == 0 && r11.a) {
+            zd4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+        }
+        int i2 = iArr[0];
+        z49 z49Var = new z49((byte) 5);
+        z49Var.b = glCreateShader;
+        z49Var.c = i2;
+        return z49Var;
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i != 0) {
+            GLES20.glDeleteShader(i);
+        }
+        if (i2 != 0) {
+            GLES20.glDeleteShader(i2);
+        }
+        if (i3 != 0) {
+            GLES20.glDeleteProgram(i);
         }
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final int d(String str) {
+        return ((Integer) this.b.get(str)).intValue();
     }
 }

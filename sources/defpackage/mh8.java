@@ -1,226 +1,330 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.TextureView;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Point;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class mh8 extends FrameLayout {
+import java.util.ArrayList;
+public final class mh8 extends FrameLayout implements gr7 {
     public final FrameLayout a;
-    public final TextureView b;
-    public final ix c;
-    public final de0 d;
-    private Path e;
-    public final nh8 f;
+    public final b6 b;
+    public final ara[] c;
+    public final hn d;
+    public AnimatorSet e;
+    public AnimatorSet f;
+    public boolean h;
+    public ValueAnimator n;
+    public float r;
+    public int s;
 
-    public mh8(nh8 nh8Var, Context context) {
-        super(context);
-        this.f = nh8Var;
-        this.e = new Path();
-        new Paint(1);
-        FrameLayout frameLayout = new FrameLayout(context);
+    public mh8(Activity activity) {
+        super(activity);
+        FrameLayout frameLayout = new FrameLayout(activity);
         this.a = frameLayout;
-        frameLayout.setOutlineProvider(new yi((byte) 10));
-        frameLayout.setClipToOutline(true);
-        de0 de0Var = new de0(context);
-        this.d = de0Var;
-        frameLayout.addView(de0Var);
-        frameLayout.setWillNotDraw(false);
-        ix ixVar = new ix(context);
-        this.c = ixVar;
-        ixVar.setBackgroundColor(0);
-        frameLayout.addView(ixVar, rwe.e(-1, -1, 17));
-        TextureView textureView = new TextureView(context);
-        this.b = textureView;
-        textureView.setOpaque(false);
-        ixVar.addView(textureView, rwe.c(-1.0f, -1));
-        addView(frameLayout, rwe.c(-2.0f, -2));
-        setWillNotDraw(false);
+        frameLayout.setPadding(gl.M(56.0f), 0, 0, 0);
+        addView(frameLayout, rxe.e(-1, -1, 119));
+        b6 b6Var = new b6(activity, (byte) 25);
+        this.b = b6Var;
+        b6Var.setPivotX(gl.M(16.0f));
+        b6Var.setPadding(gl.M(16.0f), 0, 0, 0);
+        b6Var.setClipToPadding(false);
+        frameLayout.addView(b6Var, rxe.e(-1, -1, 119));
+        this.c = new ara[2];
+        for (int i = 0; i < 2; i++) {
+            this.c[i] = new ara(activity);
+            this.c[i].setGravity(19);
+            this.c[i].setTextColor(-1);
+            this.c[i].setTextSize(20);
+            this.c[i].setTypeface(gl.o());
+            this.c[i].setDrawablePadding(gl.M(4.0f));
+            this.c[i].setScrollNonFitText(true);
+            this.b.addView(this.c[i], rxe.e(-1, -2, 19));
+        }
+        hn hnVar = new hn(activity, true, false, false);
+        this.d = hnVar;
+        hnVar.b(0.4f, 320L, q53.h);
+        hnVar.setTextSize(gl.M(14.0f));
+        hnVar.setGravity(19);
+        hnVar.setTextColor(-1);
+        hnVar.setEllipsizeByGradient(true);
+        hnVar.setImportantForAccessibility(1);
+        hnVar.setAccessibilityLiveRegion(1);
+        this.a.addView(hnVar, rxe.d(-1, 20.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f));
     }
 
-    public final void a(Canvas canvas) {
+    public final void a(CharSequence charSequence, boolean z) {
+        boolean z2;
+        int i;
+        int i2;
         float f;
         float f2;
-        Path path;
-        Path path2;
-        Path path3;
-        nh8 nh8Var = this.f;
-        float[] fArr = nh8Var.m;
-        hta htaVar = nh8Var.j;
-        if (nh8Var.n && nh8Var.e != null && nh8Var.a != null) {
-            nh8Var.i();
-            float left = nh8Var.o - getLeft();
-            float top = nh8Var.p - getTop();
-            canvas.save();
-            float f3 = nh8Var.O;
-            float f4 = nh8Var.A;
-            float f5 = ((f3 * f4) + 1.0f) - f4;
-            canvas.scale(f5, f5, nh8Var.s + left, nh8Var.t + top);
-            float f6 = nh8Var.J;
-            float f7 = nh8Var.A;
-            canvas.translate((f6 * f7) + left, (nh8Var.K * f7) + top);
-            ImageReceiver imageReceiver = nh8Var.g;
-            if (imageReceiver != null && imageReceiver.E()) {
-                float f8 = nh8Var.B;
-                if (f8 != 1.0f) {
-                    float f9 = f8 + 0.10666667f;
-                    nh8Var.B = f9;
-                    if (f9 > 1.0f) {
-                        nh8Var.B = 1.0f;
-                    } else {
-                        nh8Var.f();
-                    }
-                }
-                nh8Var.g.setAlpha(nh8Var.B);
+        float f3;
+        float f4;
+        boolean isEmpty = TextUtils.isEmpty(charSequence);
+        boolean z3 = !isEmpty;
+        boolean z4 = this.h;
+        hn hnVar = this.d;
+        if (z3 != z4) {
+            this.h = z3;
+            AnimatorSet animatorSet = this.f;
+            if (animatorSet != null) {
+                animatorSet.cancel();
             }
-            float f10 = nh8Var.u;
-            float f11 = nh8Var.v;
-            float f12 = nh8Var.w;
-            float f13 = nh8Var.y;
-            if (f12 == f13 && nh8Var.x == nh8Var.z) {
-                f2 = 1.0f;
+            Point point = gl.q;
+            if (point.x > point.y) {
+                z2 = true;
             } else {
-                if (f5 < 1.0f) {
-                    f = 0.0f;
-                } else if (f5 < 1.4f) {
-                    f = (f5 - 1.0f) / 0.4f;
+                z2 = false;
+            }
+            if (!isEmpty) {
+                i = 30;
+            } else {
+                i = 33;
+            }
+            if (z2) {
+                i2 = 6;
+            } else {
+                i2 = 0;
+            }
+            int M = gl.M(i - i2);
+            float f5 = 0.87f;
+            float f6 = 0.0f;
+            b6 b6Var = this.b;
+            if (z) {
+                ArrayList arrayList = new ArrayList();
+                if (!isEmpty) {
+                    f3 = 1.0f;
                 } else {
+                    f3 = 0.0f;
+                }
+                arrayList.add(ObjectAnimator.ofFloat(hnVar, View.ALPHA, f3));
+                float[] fArr = {M};
+                Property property = View.TRANSLATION_Y;
+                arrayList.add(ObjectAnimator.ofFloat(hnVar, property, fArr));
+                if (!isEmpty) {
+                    f6 = gl.M(-12.0f);
+                }
+                arrayList.add(ObjectAnimator.ofFloat(b6Var, property, f6));
+                if (!isEmpty) {
+                    f4 = 0.87f;
+                } else {
+                    f4 = 1.0f;
+                }
+                arrayList.add(ObjectAnimator.ofFloat(b6Var, View.SCALE_X, f4));
+                if (isEmpty) {
+                    f5 = 1.0f;
+                }
+                arrayList.add(ObjectAnimator.ofFloat(b6Var, View.SCALE_Y, f5));
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                this.f = animatorSet2;
+                animatorSet2.playTogether(arrayList);
+                this.f.setInterpolator(q53.h);
+                this.f.start();
+            } else {
+                if (!isEmpty) {
                     f = 1.0f;
-                }
-                float f14 = nh8Var.z;
-                f2 = 1.0f;
-                float f15 = nh8Var.x;
-                float f16 = ((f14 - f15) / 2.0f) * f;
-                f10 -= f16;
-                float f17 = ((f13 - f12) / 2.0f) * f;
-                f11 -= f17;
-                ImageReceiver imageReceiver2 = nh8Var.f;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.i0(f10, f11, (f16 * 2.0f) + f15, (f17 * 2.0f) + f12);
-                }
-            }
-            if (!nh8Var.R) {
-                ImageReceiver imageReceiver3 = nh8Var.f;
-                if (imageReceiver3 != null) {
-                    if (nh8Var.B != f2) {
-                        if (imageReceiver3.y() != null || nh8Var.f.m() != null || nh8Var.g.y() != null || nh8Var.g.m() != null) {
-                            invalidate();
-                        }
-                        nh8Var.f.h(canvas, null);
-                        ImageReceiver imageReceiver4 = nh8Var.g;
-                        ImageReceiver imageReceiver5 = nh8Var.f;
-                        imageReceiver4.i0(imageReceiver5.L0, imageReceiver5.M0, imageReceiver5.N0, imageReceiver5.O0);
-                        nh8Var.g.h(canvas, null);
-                    } else {
-                        nh8Var.g.i0(imageReceiver3.L0, imageReceiver3.M0, imageReceiver3.N0, imageReceiver3.O0);
-                        nh8Var.g.h(canvas, null);
-                        if (nh8Var.g.y() != null || nh8Var.g.m() != null) {
-                            invalidate();
-                        }
-                    }
-                }
-            } else {
-                float f18 = nh8Var.s - nh8Var.u;
-                FrameLayout frameLayout = this.a;
-                frameLayout.setPivotX(f18);
-                frameLayout.setPivotY(nh8Var.t - nh8Var.v);
-                frameLayout.setScaleY(f5);
-                frameLayout.setScaleX(f5);
-                frameLayout.setTranslationX((nh8Var.J * f5 * nh8Var.A) + f10 + left);
-                frameLayout.setTranslationY((nh8Var.K * f5 * nh8Var.A) + f11 + top);
-            }
-            if (nh8Var.i) {
-                nh8Var.h.setAlpha(nh8Var.f.getAlpha());
-                nh8Var.h.s0(nh8Var.f.z());
-                ImageReceiver imageReceiver6 = nh8Var.h;
-                ImageReceiver imageReceiver7 = nh8Var.f;
-                imageReceiver6.i0(imageReceiver7.L0, imageReceiver7.M0, imageReceiver7.N0, imageReceiver7.O0);
-                nh8Var.h.h(canvas, null);
-                int[] z = nh8Var.f.z();
-                float f19 = z[0];
-                fArr[1] = f19;
-                fArr[0] = f19;
-                float f20 = z[1];
-                fArr[3] = f20;
-                fArr[2] = f20;
-                float f21 = z[2];
-                fArr[5] = f21;
-                fArr[4] = f21;
-                float f22 = z[3];
-                fArr[7] = f22;
-                fArr[6] = f22;
-                RectF rectF = hl.P;
-                ImageReceiver imageReceiver8 = nh8Var.f;
-                rectF.set(imageReceiver8.L0, imageReceiver8.M0, imageReceiver8.w(), nh8Var.f.x());
-                path = nh8Var.l;
-                path.rewind();
-                path2 = nh8Var.l;
-                path2.addRoundRect(rectF, fArr, Path.Direction.CW);
-                canvas.save();
-                path3 = nh8Var.l;
-                canvas.clipPath(path3);
-                if (nh8Var.k != null) {
-                    ImageReceiver imageReceiver9 = nh8Var.f;
-                    canvas.translate(imageReceiver9.L0, imageReceiver9.M0);
-                    gta gtaVar = nh8Var.k;
-                    mh8 mh8Var = nh8Var.d;
-                    ImageReceiver imageReceiver10 = nh8Var.f;
-                    gtaVar.c(canvas, mh8Var, (int) imageReceiver10.N0, (int) imageReceiver10.O0, 1.0f, false);
                 } else {
-                    htaVar.i(fn2.o(-1, (int) (nh8Var.f.getAlpha() * 82.875f)));
-                    ImageReceiver imageReceiver11 = nh8Var.f;
-                    htaVar.setBounds((int) imageReceiver11.L0, (int) imageReceiver11.M0, (int) imageReceiver11.w(), (int) nh8Var.f.x());
-                    htaVar.draw(canvas);
+                    f = 0.0f;
                 }
-                canvas.restore();
-                invalidate();
+                hnVar.setAlpha(f);
+                hnVar.setTranslationY(M);
+                if (!isEmpty) {
+                    f6 = gl.M(-12.0f);
+                }
+                b6Var.setTranslationY(f6);
+                if (!isEmpty) {
+                    f2 = 0.87f;
+                } else {
+                    f2 = 1.0f;
+                }
+                b6Var.setScaleX(f2);
+                if (isEmpty) {
+                    f5 = 1.0f;
+                }
+                b6Var.setScaleY(f5);
             }
-            canvas.restore();
+        }
+        hnVar.c(charSequence, z, true);
+        if (TextUtils.isEmpty(charSequence)) {
+            charSequence = null;
+        }
+        hnVar.setContentDescription(charSequence);
+    }
+
+    public final void b(boolean z) {
+        int i;
+        int i2;
+        ara[] araVarArr = this.c;
+        int i3 = 0;
+        TextPaint paint = araVarArr[0].getPaint();
+        float O = gl.O(0.66f);
+        if (z) {
+            i = 1912602624;
+        } else {
+            i = 0;
+        }
+        paint.setShadowLayer(O, 0.0f, 1.0f, i);
+        TextPaint paint2 = araVarArr[1].getPaint();
+        float O2 = gl.O(0.66f);
+        if (z) {
+            i2 = 1912602624;
+        } else {
+            i2 = 0;
+        }
+        paint2.setShadowLayer(O2, 0.0f, 1.0f, i2);
+        gn drawable = this.d.getDrawable();
+        float O3 = gl.O(0.66f);
+        if (z) {
+            i3 = 1912602624;
+        }
+        drawable.s(O3, 1.0f, i3);
+    }
+
+    public final void c(CharSequence charSequence) {
+        boolean equals;
+        ara[] araVarArr = this.c;
+        araVarArr[1].setAlpha(0.0f);
+        araVarArr[1].setVisibility(8);
+        CharSequence text = araVarArr[0].getText();
+        if (text == null) {
+            equals = false;
+        } else {
+            equals = TextUtils.equals(text.toString(), charSequence.toString());
+        }
+        if (!equals) {
+            ara araVar = araVarArr[0];
+            araVar.S = 0.0f;
+            araVar.b();
+        }
+        araVarArr[0].k(charSequence);
+        araVarArr[0].setAlpha(1.0f);
+        araVarArr[0].setTranslationX(0.0f);
+        araVarArr[0].setTranslationY(0.0f);
+    }
+
+    public final void d(CharSequence charSequence, boolean z, boolean z2) {
+        boolean equals;
+        int i;
+        Property property;
+        ara[] araVarArr = this.c;
+        CharSequence text = araVarArr[0].getText();
+        if (text == null) {
+            equals = false;
+        } else {
+            equals = TextUtils.equals(text.toString(), charSequence.toString());
+        }
+        if (equals) {
+            return;
+        }
+        AnimatorSet animatorSet = this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.e = null;
+        }
+        ara araVar = araVarArr[1];
+        ara araVar2 = araVarArr[0];
+        araVar.getClass();
+        araVar.S = araVar2.S;
+        araVar.b();
+        araVarArr[1].k(araVarArr[0].getText());
+        araVarArr[1].setRightPadding((int) this.r);
+        ara araVar3 = araVarArr[0];
+        araVar3.S = 0.0f;
+        araVar3.b();
+        araVarArr[0].k(charSequence);
+        int M = gl.M(8.0f);
+        if (z2) {
+            i = 1;
+        } else {
+            i = -1;
+        }
+        float f = M * i;
+        araVarArr[1].setTranslationX(0.0f);
+        araVarArr[1].setTranslationY(0.0f);
+        if (z) {
+            araVarArr[0].setTranslationX(0.0f);
+            araVarArr[0].setTranslationY(-f);
+        } else {
+            araVarArr[0].setTranslationX(-f);
+            araVarArr[0].setTranslationY(0.0f);
+        }
+        araVarArr[0].setAlpha(0.0f);
+        araVarArr[1].setAlpha(1.0f);
+        araVarArr[0].setVisibility(0);
+        araVarArr[1].setVisibility(0);
+        ArrayList arrayList = new ArrayList();
+        Property property2 = View.ALPHA;
+        arrayList.add(ObjectAnimator.ofFloat(araVarArr[1], property2, 0.0f));
+        arrayList.add(ObjectAnimator.ofFloat(araVarArr[0], property2, 1.0f));
+        ara araVar4 = araVarArr[1];
+        Property property3 = View.TRANSLATION_X;
+        Property property4 = View.TRANSLATION_Y;
+        if (z) {
+            property = property4;
+        } else {
+            property = property3;
+        }
+        arrayList.add(ObjectAnimator.ofFloat(araVar4, property, f));
+        ara araVar5 = araVarArr[0];
+        if (z) {
+            property3 = property4;
+        }
+        arrayList.add(ObjectAnimator.ofFloat(araVar5, property3, 0.0f));
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.e = animatorSet2;
+        animatorSet2.playTogether(arrayList);
+        this.e.addListener(new qa8(this, (byte) 13));
+        this.e.setDuration(320L);
+        this.e.setInterpolator(q53.h);
+        this.e.start();
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == kr7.l4) {
+            ara[] araVarArr = this.c;
+            araVarArr[0].invalidate();
+            araVarArr[1].invalidate();
+            this.d.invalidate();
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        lh8 lh8Var;
-        nh8 nh8Var = this.f;
-        float[] fArr = nh8Var.Q;
-        if (nh8Var.C == null) {
-            float f3 = nh8Var.P;
-            if (f3 != 1.0f) {
-                float f4 = f3 + 0.07272727f;
-                nh8Var.P = f4;
-                if (f4 > 1.0f) {
-                    nh8Var.P = 1.0f;
-                } else {
-                    nh8Var.f();
-                }
-            }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        kr7.e().b(this, kr7.l4);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        kr7.e().n(this, kr7.l4);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.a.layout(0, gl.m, i3 - i, i4 - i2);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int i3 = gl.m;
+        int i4 = this.s;
+        int i5 = gl.q.y;
+        if (i4 != i5) {
+            this.s = i5;
+            this.h = !this.h;
+            a(this.d.getText(), false);
         }
-        float interpolation = v43.f.getInterpolation(nh8Var.P) * nh8Var.A;
-        float measuredHeight = getMeasuredHeight();
-        if (interpolation != 1.0f && (lh8Var = nh8Var.F) != null) {
-            lh8Var.a(fArr);
-            canvas.save();
-            float f5 = 1.0f - interpolation;
-            float f6 = fArr[0] * f5;
-            float measuredHeight2 = (fArr[1] * f5) + (getMeasuredHeight() * interpolation);
-            canvas.clipRect(0.0f, f6, getMeasuredWidth(), measuredHeight2);
-            a(canvas);
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            f2 = measuredHeight2;
-            f = f6;
-        } else {
-            a(canvas);
-            super.dispatchDraw(canvas);
-            f = 0.0f;
-            f2 = measuredHeight;
-        }
-        nh8Var.d(canvas, 1.0f - interpolation, nh8Var.o - getLeft(), nh8Var.p - getTop(), f, f2);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2 - i3, 1073741824));
+        setMeasuredDimension(size, size2);
     }
 }

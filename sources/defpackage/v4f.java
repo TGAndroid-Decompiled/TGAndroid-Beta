@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class v4f {
-    public static final z4f a;
-    public static final z4f b;
+public final class v4f implements dv7 {
+    public static final v4f a = new Object();
 
     static {
-        z4f z4fVar = null;
-        try {
-            z4fVar = (z4f) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        ksb.z(ksb.q(nsd.class, new hqd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        a = z4fVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

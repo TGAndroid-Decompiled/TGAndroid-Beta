@@ -1,17 +1,10 @@
 package defpackage;
-public final class b1e implements cu7 {
-    public static final b1e a = new Object();
-
-    static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+public abstract class b1e {
+    public static int a(long j) {
+        if (j <= 2147483647L && j >= -2147483648L) {
+            return (int) j;
         }
-        throw new ClassCastException();
+        kk4.j(vo8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
+        return 0;
     }
 }

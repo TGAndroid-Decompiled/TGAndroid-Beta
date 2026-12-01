@@ -1,82 +1,68 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-public final class vea extends AbstractSet {
-    public final er5 a;
-    public final er5 b;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+public final class vea {
+    public static final oh6 c = new oh6("SessionManager", null);
+    public final vkd a;
+    public final Context b;
 
-    public vea(er5 er5Var, er5 er5Var2) {
-        this.a = er5Var;
-        this.b = er5Var2;
+    public vea(vkd vkdVar, Context context) {
+        this.a = vkdVar;
+        this.b = context;
     }
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.a.contains(obj) && this.b.contains(obj)) {
-            return true;
+    public final void a(wea weaVar) {
+        t1f.e("Must be called from the main thread.");
+        try {
+            vkd vkdVar = this.a;
+            qnd qndVar = new qnd(weaVar);
+            Parcel R = vkdVar.R();
+            pqd.d(R, qndVar);
+            vkdVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", vkd.class.getSimpleName());
         }
-        return false;
     }
 
-    @Override
-    public final boolean containsAll(Collection collection) {
-        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
-            return true;
+    public final void b(boolean z) {
+        oh6 oh6Var = c;
+        t1f.e("Must be called from the main thread.");
+        try {
+            Log.i(oh6Var.a, oh6Var.d("End session for %s", this.b.getPackageName()));
+            vkd vkdVar = this.a;
+            Parcel R = vkdVar.R();
+            int i = pqd.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            vkdVar.V(R, 6);
+        } catch (RemoteException e) {
+            oh6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", vkd.class.getSimpleName());
         }
-        return false;
     }
 
-    @Override
-    public final boolean isEmpty() {
-        return Collections.disjoint(this.b, this.a);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new qw5(this);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int size() {
-        int i = 0;
-        for (Object obj : this.a) {
-            if (this.b.contains(obj)) {
-                i++;
-            }
+    public final ae1 c() {
+        t1f.e("Must be called from the main thread.");
+        pda d = d();
+        if (d != null && (d instanceof ae1)) {
+            return (ae1) d;
         }
-        return i;
+        return null;
+    }
+
+    public final pda d() {
+        t1f.e("Must be called from the main thread.");
+        try {
+            vkd vkdVar = this.a;
+            Parcel T = vkdVar.T(vkdVar.R(), 1);
+            ao5 T2 = fv7.T(T.readStrongBinder());
+            T.recycle();
+            return (pda) fv7.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", vkd.class.getSimpleName());
+            return null;
+        }
     }
 }

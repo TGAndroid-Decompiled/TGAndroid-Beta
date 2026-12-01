@@ -1,15 +1,29 @@
 package defpackage;
-public final class ma8 implements kn7, hj {
-    public final wa8 a;
 
-    public ma8(wa8 wa8Var) {
-        this.a = wa8Var;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ma8 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public ma8(cb8 cb8Var, TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+        this.a = (byte) 1;
+        this.b = cb8Var;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        wa8 wa8Var = this.a;
-        wa8Var.E1.b(wa8Var.H1, z, i, 0L);
-        wa8Var.dismiss();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ma8.run():void");
+    }
+
+    public ma8(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

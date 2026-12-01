@@ -1,5 +1,17 @@
 package defpackage;
+public final class r8e implements dv7 {
+    public static final r8e a = new Object();
 
-import java.util.RandomAccess;
-public abstract class r8e extends h1e implements RandomAccess {
+    static {
+        ksb.z(ksb.o(ohd.class, new lgd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

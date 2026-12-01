@@ -1,175 +1,316 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.view.KeyEvent;
+import android.graphics.Paint;
+import android.util.Property;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
 public final class g38 extends FrameLayout {
-    public final byte a;
-    public Object b;
-    public float c;
-    public final KeyEvent.Callback d;
+    public static final int n = 0;
+    public final byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    public g38(z19 z19Var, Context context, e41 e41Var) {
+    public g38(l38 l38Var, Context context) {
         super(context);
-        this.a = (byte) 3;
-        this.d = z19Var;
-        this.b = e41Var;
+        this.h = l38Var;
+        this.b = new ArrayList(4);
+        this.c = new ArrayList(4);
+        this.d = new StringBuilder(4);
+        for (int i = 0; i < 4; i++) {
+            TextView textView = new TextView(context);
+            textView.setTextColor(-1);
+            textView.setTypeface(gl.o());
+            textView.setTextSize(1, 36.0f);
+            textView.setGravity(17);
+            textView.setAlpha(0.0f);
+            textView.setPivotX(gl.M(25.0f));
+            textView.setPivotY(gl.M(25.0f));
+            addView(textView, rxe.e(50, 50, 51));
+            ((ArrayList) this.b).add(textView);
+            TextView textView2 = new TextView(context);
+            textView2.setTextColor(-1);
+            textView2.setTypeface(gl.o());
+            textView2.setTextSize(1, 36.0f);
+            textView2.setGravity(17);
+            textView2.setAlpha(0.0f);
+            textView2.setText("•");
+            textView2.setPivotX(gl.M(25.0f));
+            textView2.setPivotY(gl.M(25.0f));
+            addView(textView2, rxe.e(50, 50, 51));
+            ((ArrayList) this.c).add(textView2);
+        }
+    }
+
+    public final void a(String str) {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.b;
+        StringBuilder sb = (StringBuilder) this.d;
+        if (sb.length() == 4) {
+            return;
+        }
+        try {
+            performHapticFeedback(3);
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+        ArrayList arrayList3 = new ArrayList();
+        int length = sb.length();
+        sb.append(str);
+        TextView textView = (TextView) arrayList2.get(length);
+        textView.setText(str);
+        textView.setTranslationX(c(length));
+        Property property = View.SCALE_X;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, property, 0.0f, 1.0f));
+        Property property2 = View.SCALE_Y;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, property2, 0.0f, 1.0f));
+        Property property3 = View.ALPHA;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, property3, 0.0f, 1.0f));
+        Property property4 = View.TRANSLATION_Y;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, property4, gl.M(20.0f), 0.0f));
+        TextView textView2 = (TextView) arrayList.get(length);
+        textView2.setTranslationX(c(length));
+        textView2.setAlpha(0.0f);
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, property, 0.0f, 1.0f));
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, property2, 0.0f, 1.0f));
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, property4, gl.M(20.0f), 0.0f));
+        for (int i = length + 1; i < 4; i++) {
+            TextView textView3 = (TextView) arrayList2.get(i);
+            if (textView3.getAlpha() != 0.0f) {
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, property, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, property2, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, property3, 0.0f));
+            }
+            TextView textView4 = (TextView) arrayList.get(i);
+            if (textView4.getAlpha() != 0.0f) {
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, property, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, property2, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, property3, 0.0f));
+            }
+        }
+        qf0 qf0Var = (qf0) this.f;
+        if (qf0Var != null) {
+            gl.r(qf0Var);
+        }
+        qf0 qf0Var2 = new qf0(this, length, (byte) 3);
+        this.f = qf0Var2;
+        gl.e3(qf0Var2, 1500L);
+        for (int i2 = 0; i2 < length; i2++) {
+            TextView textView5 = (TextView) arrayList2.get(i2);
+            Property property5 = View.TRANSLATION_X;
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, property5, c(i2)));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, property, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, property2, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, property3, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, property4, 0.0f));
+            TextView textView6 = (TextView) arrayList.get(i2);
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, property5, c(i2)));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, property, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, property2, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, property3, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, property4, 0.0f));
+        }
+        AnimatorSet animatorSet = (AnimatorSet) this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.e = animatorSet2;
+        animatorSet2.setDuration(150L);
+        ((AnimatorSet) this.e).playTogether(arrayList3);
+        ((AnimatorSet) this.e).addListener(new f38(this, (byte) 0));
+        ((AnimatorSet) this.e).start();
+        ((l38) this.h).e();
+    }
+
+    public final void b(boolean z) {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.b;
+        StringBuilder sb = (StringBuilder) this.d;
+        if (sb.length() == 0) {
+            return;
+        }
+        qf0 qf0Var = (qf0) this.f;
+        if (qf0Var != null) {
+            gl.r(qf0Var);
+            this.f = null;
+        }
+        AnimatorSet animatorSet = (AnimatorSet) this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.e = null;
+        }
+        sb.delete(0, sb.length());
+        if (z) {
+            ArrayList arrayList3 = new ArrayList();
+            for (int i = 0; i < 4; i++) {
+                TextView textView = (TextView) arrayList2.get(i);
+                int i2 = (textView.getAlpha() > 0.0f ? 1 : (textView.getAlpha() == 0.0f ? 0 : -1));
+                Property property = View.ALPHA;
+                Property property2 = View.SCALE_Y;
+                Property property3 = View.SCALE_X;
+                if (i2 != 0) {
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, property3, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, property2, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, property, 0.0f));
+                }
+                TextView textView2 = (TextView) arrayList.get(i);
+                if (textView2.getAlpha() != 0.0f) {
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, property3, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, property2, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, property, 0.0f));
+                }
+            }
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.e = animatorSet2;
+            animatorSet2.setDuration(150L);
+            ((AnimatorSet) this.e).playTogether(arrayList3);
+            ((AnimatorSet) this.e).addListener(new f38(this, (byte) 2));
+            ((AnimatorSet) this.e).start();
+        } else {
+            for (int i3 = 0; i3 < 4; i3++) {
+                ((TextView) arrayList2.get(i3)).setAlpha(0.0f);
+                ((TextView) arrayList.get(i3)).setAlpha(0.0f);
+            }
+        }
+        ((l38) this.h).e();
+    }
+
+    public final int c(int i) {
+        return jm9.y(30.0f, i, (getMeasuredWidth() - (gl.M(30.0f) * ((StringBuilder) this.d).length())) / 2) - gl.M(10.0f);
+    }
+
+    public final void d(boolean z) {
+        int i;
+        float f;
+        float f2;
+        ImageView imageView = (ImageView) this.c;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        imageView.setVisibility(i);
+        TextView textView = (TextView) this.d;
+        boolean z2 = ue6.a0;
+        if (!z2 && z) {
+            f = 53.0f;
+        } else {
+            f = 22.0f;
+        }
+        if (z2 && z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 22.0f;
+        }
+        textView.setLayoutParams(rxe.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                if (((StaticLayout) this.b) != null) {
-                    canvas.save();
-                    canvas.translate(hl.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + hl.M(3.0f));
-                    ((StaticLayout) this.b).draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 1:
-                if (((StaticLayout) this.b) != null) {
-                    canvas.save();
-                    canvas.translate(hl.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + hl.M(3.0f));
-                    ((StaticLayout) this.b).draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            case 2:
-                if (((StaticLayout) this.b) != null) {
-                    canvas.save();
-                    canvas.translate(hl.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + hl.M(3.0f));
-                    ((StaticLayout) this.b).draw(canvas);
-                    canvas.restore();
-                    return;
-                }
+                super.dispatchDraw(canvas);
+                Paint paint = (Paint) this.f;
+                paint.setColor(zsb.v0(zsb.d7, (vsb) this.b));
+                canvas.drawRect(0.0f, getHeight() - gl.f1(), getWidth(), getHeight(), paint);
                 return;
             default:
-                super.onDraw(canvas);
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    public final void e(String str) {
+        ((TextView) this.d).setText(str);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = (ArrayList) this.c;
+                qf0 qf0Var = (qf0) this.f;
+                if (qf0Var != null) {
+                    gl.r(qf0Var);
+                    this.f = null;
+                }
+                AnimatorSet animatorSet = (AnimatorSet) this.e;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                    this.e = null;
+                }
+                for (int i5 = 0; i5 < 4; i5++) {
+                    int length = ((StringBuilder) this.d).length();
+                    ArrayList arrayList2 = (ArrayList) this.b;
+                    if (i5 < length) {
+                        TextView textView = (TextView) arrayList2.get(i5);
+                        textView.setAlpha(0.0f);
+                        textView.setScaleX(1.0f);
+                        textView.setScaleY(1.0f);
+                        textView.setTranslationY(0.0f);
+                        textView.setTranslationX(c(i5));
+                        TextView textView2 = (TextView) arrayList.get(i5);
+                        textView2.setAlpha(1.0f);
+                        textView2.setScaleX(1.0f);
+                        textView2.setScaleY(1.0f);
+                        textView2.setTranslationY(0.0f);
+                        textView2.setTranslationX(c(i5));
+                    } else {
+                        ((TextView) arrayList2.get(i5)).setAlpha(0.0f);
+                        ((TextView) arrayList.get(i5)).setAlpha(0.0f);
+                    }
+                }
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
                 return;
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        z19 z19Var;
-        byte b = this.a;
-        int i3 = 0;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i) - hl.M(34.0f);
-                StaticLayout p = ((EditTextBoldCursor) callback).p(size);
-                this.b = p;
-                if (p != null) {
-                    int lineCount = p.getLineCount();
-                    if (lineCount > 1) {
-                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount - 1) - ((StaticLayout) this.b).getLineBottom(0)) + hl.M(64.0f), 1073741824);
-                    }
-                    if (xd6.a0) {
-                        float f = 0.0f;
-                        while (true) {
-                            if (i3 < lineCount) {
-                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
-                                    this.c = 0.0f;
-                                } else {
-                                    f = Math.max(f, ((StaticLayout) this.b).getLineWidth(i3));
-                                    if (i3 == lineCount - 1) {
-                                        this.c = size - f;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                }
-                super.onMeasure(i, i2);
-                return;
+        switch (this.a) {
             case 1:
-                int size2 = View.MeasureSpec.getSize(i) - hl.M(34.0f);
-                StaticLayout p2 = ((EditTextBoldCursor) callback).p(size2);
-                this.b = p2;
-                if (p2 != null) {
-                    int lineCount2 = p2.getLineCount();
-                    if (lineCount2 > 1) {
-                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount2 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + hl.M(64.0f), 1073741824);
-                    }
-                    if (xd6.a0) {
-                        float f2 = 0.0f;
-                        while (true) {
-                            if (i3 < lineCount2) {
-                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
-                                    this.c = 0.0f;
-                                } else {
-                                    f2 = Math.max(f2, ((StaticLayout) this.b).getLineWidth(i3));
-                                    if (i3 == lineCount2 - 1) {
-                                        this.c = size2 - f2;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                int size3 = View.MeasureSpec.getSize(i) - hl.M(34.0f);
-                StaticLayout p3 = ((EditTextBoldCursor) callback).p(size3);
-                this.b = p3;
-                if (p3 != null) {
-                    int lineCount3 = p3.getLineCount();
-                    if (lineCount3 > 1) {
-                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount3 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + hl.M(64.0f), 1073741824);
-                    }
-                    if (xd6.a0) {
-                        float f3 = 0.0f;
-                        while (true) {
-                            if (i3 < lineCount3) {
-                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
-                                    this.c = 0.0f;
-                                } else {
-                                    f3 = Math.max(f3, ((StaticLayout) this.b).getLineWidth(i3));
-                                    if (i3 == lineCount3 - 1) {
-                                        this.c = size3 - f3;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                }
-                super.onMeasure(i, i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
-                s59 s59Var = ((z19) callback).q1;
-                float measuredHeight = (z19Var.p1 / 768.0f) * ((e41) this.b).getMeasuredHeight();
-                if (this.c != measuredHeight) {
-                    this.c = measuredHeight;
-                    ViewGroup.LayoutParams layoutParams = s59Var.getLayoutParams();
-                    int i4 = (int) measuredHeight;
-                    s59Var.getLayoutParams().width = i4;
-                    layoutParams.height = i4;
-                    super.onMeasure(i, i2);
-                    return;
-                }
                 return;
         }
     }
 
-    public g38(Context context, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public g38(Context context, vsb vsbVar) {
         super(context);
-        this.a = b;
-        this.d = editTextBoldCursor;
+        this.f = new Paint(1);
+        this.b = vsbVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        vo8.v(textView, 1, 20.0f);
+        textView.setGravity(ue6.a0 ? 5 : 3);
+        xtb.X(textView, zsb.j5, vsbVar);
+        boolean z = ue6.a0;
+        addView(textView, rxe.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        qd0 qd0Var = new qd0(false);
+        this.e = qd0Var;
+        imageView.setImageDrawable(qd0Var);
+        qd0Var.a(-1);
+        qd0Var.b(-1);
+        qd0Var.k = 220.0f;
+        addView(imageView, rxe.d(24, 24.0f, (ue6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new jxa(this, (byte) 13));
     }
 }

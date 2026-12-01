@@ -1,36 +1,37 @@
 package defpackage;
-public final class tt5 extends zn5 {
-    public final String b;
-    public final String c;
-    public final String d;
 
-    public tt5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-    }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import org.telegram.ui.Components.r;
+public final class tt5 extends ne0 {
+    public final te1 H;
+    public final Paint I;
+    public final r J;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && tt5.class == obj.getClass()) {
-                tt5 tt5Var = (tt5) obj;
-                if (this.c.equals(tt5Var.c) && this.b.equals(tt5Var.b) && this.d.equals(tt5Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.d.hashCode() + ls2.j(ls2.j(527, 31, this.b), 31, this.c);
+    public tt5(r rVar, Context context, Paint paint) {
+        super(context);
+        this.J = rVar;
+        this.I = paint;
+        this.H = new te1();
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (!this.J.o0) {
+            return;
+        }
+        float min = Math.min(getWidth(), getHeight()) * 0.5f;
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, min, min, this.I);
+        rectF.inset(gl.M(1.0f), gl.M(1.0f));
+        int width = getWidth();
+        te1 te1Var = this.H;
+        te1Var.f = width;
+        te1Var.a(min, canvas, rectF, null);
+        invalidate();
     }
 }

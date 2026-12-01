@@ -1,15 +1,65 @@
 package defpackage;
-public abstract class gmd {
-    public static final im0 a = new im0("experimental_settings_allowed", true);
-    public static final im0 b = new im0("audio_recorder_v2_enabled", true);
-    public static final w44 c = new w44("audio_recorder_noise_suppression", e30.a);
-    public static final w44 d = new w44("round_video_output_resolution", ys9.P480);
-    public static final w44 e = new w44("round_video_camera_resolution", us9.a);
-    public static final w44 f = new w44("round_video_frame_rate", vs9.FPS_30);
-    public static final nt5 g = new Object();
-    public static final im0 h = new im0("round_video_composition", true);
-    public static final w44 i = new w44("round_video_last_camera", ts9.a);
-    public static final w44 j = new w44("header_done_button_style", epa.a);
-    public static final w44 k = new w44("header_done_button_shape", dpa.b);
-    public static final im0 l = new im0("mtproto_rust_engine", false);
+
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class gmd implements ie9 {
+    public final byte a = 1;
+    public final hpd b;
+    public final String c;
+    public final le9 d;
+
+    public gmd(hpd hpdVar, le9 le9Var, String str) {
+        this.b = hpdVar;
+        this.d = le9Var;
+        this.c = str;
+    }
+
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        boolean z = false;
+        le9 le9Var = this.d;
+        String str = this.c;
+        hpd hpdVar = this.b;
+        prf prfVar = (prf) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        switch (b) {
+            case 0:
+                if (hpdVar.G != 1) {
+                    z = true;
+                }
+                t1f.j("Not active connection", z);
+                if (le9Var != null) {
+                    fhd fhdVar = (fhd) prfVar.k();
+                    Parcel R = fhdVar.R();
+                    R.writeString(str);
+                    fhdVar.W(R, 12);
+                }
+                taskCompletionSource.setResult(null);
+                return;
+            default:
+                if (hpdVar.G != 1) {
+                    z = true;
+                }
+                t1f.j("Not active connection", z);
+                fhd fhdVar2 = (fhd) prfVar.k();
+                Parcel R2 = fhdVar2.R();
+                R2.writeString(str);
+                fhdVar2.W(R2, 12);
+                if (le9Var != null) {
+                    fhd fhdVar3 = (fhd) prfVar.k();
+                    Parcel R3 = fhdVar3.R();
+                    R3.writeString(str);
+                    fhdVar3.W(R3, 11);
+                }
+                taskCompletionSource.setResult(null);
+                return;
+        }
+    }
+
+    public gmd(hpd hpdVar, String str, le9 le9Var) {
+        this.b = hpdVar;
+        this.c = str;
+        this.d = le9Var;
+    }
 }

@@ -1,15 +1,17 @@
 package defpackage;
+public final class pwd implements dv7 {
+    public static final pwd a = new Object();
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class pwd extends PhantomReference {
-    public final Set a;
-    public final sv b;
+    static {
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)));
+    }
 
-    public pwd(yi2 yi2Var, ReferenceQueue referenceQueue, Set set, sv svVar) {
-        super(yi2Var, referenceQueue);
-        this.a = set;
-        this.b = svVar;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

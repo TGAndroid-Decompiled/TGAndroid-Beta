@@ -1,45 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class jf7 implements Runnable {
-    public final byte a = 1;
-    public final boolean b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
-    public final Object s;
+public final class jf7 {
+    public final int a;
+    public final long b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e;
+    public int f;
+    public int g;
 
-    public jf7(uh7 uh7Var, long j, boolean z, String str, long j2, int i, String str2, String str3, String str4) {
-        this.f = uh7Var;
-        this.c = j;
-        this.b = z;
-        this.h = str;
-        this.e = j2;
-        this.d = i;
-        this.n = str2;
-        this.r = str3;
-        this.s = str4;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jf7.run():void");
-    }
-
-    public jf7(e1b e1bVar, TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error, boolean z, long j, int i, a77 a77Var, long j2) {
-        this.f = e1bVar;
-        this.h = tLObject;
-        this.n = runnable;
-        this.r = tL_error;
-        this.b = z;
-        this.c = j;
-        this.d = i;
-        this.s = a77Var;
-        this.e = j2;
+    public jf7(int i, long j) {
+        long j2;
+        int i2;
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.f = -1;
+        this.a = i;
+        this.b = j;
+        if (!this.c && !this.d) {
+            boolean isEmpty = arrayList.isEmpty();
+            this.c = true;
+            TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
+            tL_messages_getCommonChats.user_id = fg7.s1(i).o1(j);
+            if (arrayList.isEmpty()) {
+                j2 = 0;
+            } else {
+                j2 = ((TLRPC.Chat) m00.g(1, arrayList)).id;
+            }
+            tL_messages_getCommonChats.max_id = j2;
+            if (isEmpty) {
+                i2 = 15;
+            } else {
+                i2 = 30;
+            }
+            tL_messages_getCommonChats.limit = i2;
+            int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCommonChats, new jj1(this, r7, isEmpty, (byte) 9));
+            this.f = sendRequest;
+            int[] iArr = {sendRequest};
+        }
     }
 }

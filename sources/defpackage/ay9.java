@@ -1,33 +1,56 @@
 package defpackage;
-public class ay9 extends c2 implements hy2 {
-    public final kx2 e;
 
-    public ay9(kx2 kx2Var, xx2 xx2Var) {
-        super(xx2Var, true);
-        this.e = kx2Var;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+public final class ay9 extends zx9 {
+    public byte d;
+
+    public static ay9 d(String str, SharedPreferences sharedPreferences) {
+        ?? zx9Var = new zx9();
+        zx9Var.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
+        zx9Var.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
+        zx9Var.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
+        return zx9Var;
     }
 
     @Override
-    public final boolean A() {
-        return true;
+    public final void b() {
+        super.b();
+        y3f.f(this.d);
     }
 
-    @Override
-    public void f(Object obj) {
-        pbc.c(pue.a(this.e), d3e.a(obj));
-    }
-
-    @Override
-    public void g(Object obj) {
-        this.e.resumeWith(d3e.a(obj));
-    }
-
-    @Override
-    public final hy2 getCallerFrame() {
-        kx2 kx2Var = this.e;
-        if (kx2Var instanceof hy2) {
-            return (hy2) kx2Var;
+    public final CharSequence c(int i) {
+        StringBuilder sb = new StringBuilder();
+        if (a()) {
+            if (this.a) {
+                sb.append(ue6.M0(2131745640, null));
+            }
+            if (this.b) {
+                if (sb.length() != 0) {
+                    sb.append(", ");
+                }
+                sb.append(ue6.M0(2131745633, null));
+                long j = this.c;
+                if (j > 0 && j < 4194304000L) {
+                    sb.append(" (");
+                    sb.append(gl.j0(this.c, true, false));
+                    sb.append(")");
+                }
+            }
+        } else {
+            sb.append(ue6.M0(2131745641, null));
         }
-        return null;
+        LongSparseArray l = yfc.h(i).l(this.d);
+        if (l.size() != 0) {
+            if (sb.length() != 0) {
+                sb.append(", ");
+            }
+            sb.append(ue6.G(l.size(), "Exception", Integer.valueOf(l.size())));
+        }
+        return sb;
+    }
+
+    public final void e(String str, SharedPreferences sharedPreferences) {
+        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
     }
 }

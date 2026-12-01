@@ -1,115 +1,43 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.annotation.Annotation;
-import java.util.List;
-import java.util.Map;
-public abstract class u91 implements hz5, Serializable {
-    public static final Object NO_RECEIVER = t91.a;
-    private final boolean isTopLevel;
-    private final String name;
-    private final Class owner;
-    protected final Object receiver;
-    private transient hz5 reflected;
-    private final String signature;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class u91 extends bdc {
+    public static final int b = 0;
 
-    public u91(Object obj, Class cls, String str, String str2, boolean z) {
-        this.receiver = obj;
-        this.owner = cls;
-        this.name = str;
-        this.signature = str2;
-        this.isTopLevel = z;
+    static {
+        bdc.h(new bdc());
     }
 
     @Override
-    public Object call(Object... objArr) {
-        return getReflected().call(objArr);
-    }
-
-    @Override
-    public Object callBy(Map map) {
-        return getReflected().callBy(map);
-    }
-
-    public hz5 compute() {
-        hz5 hz5Var = this.reflected;
-        if (hz5Var == null) {
-            hz5 computeReflected = computeReflected();
-            this.reflected = computeReflected;
-            return computeReflected;
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        String lowerCase;
+        v91 v91Var = (v91) view;
+        TLRPC.Chat chat = (TLRPC.Chat) cdcVar.H;
+        View.OnClickListener onClickListener = cdcVar.E;
+        v91Var.c = chat;
+        j09 j09Var = v91Var.b;
+        j09Var.setTag(Long.valueOf(chat.id));
+        if (ae2.T(chat) && !chat.megagroup) {
+            if (!ae2.t0(chat)) {
+                lowerCase = ue6.M0(2131752291, null).toLowerCase();
+            } else {
+                lowerCase = ue6.M0(2131752280, null).toLowerCase();
+            }
+        } else if (chat.has_geo) {
+            lowerCase = ue6.M0(2131748388, null);
+        } else if (!ae2.t0(chat)) {
+            lowerCase = ue6.M0(2131748387, null).toLowerCase();
+        } else {
+            lowerCase = ue6.M0(2131748384, null).toLowerCase();
         }
-        return hz5Var;
-    }
-
-    public hz5 computeReflected() {
-        hc9.a.getClass();
-        return this;
+        v91Var.a.y(chat, null, null, lowerCase, false, false);
+        j09Var.setOnClickListener(onClickListener);
     }
 
     @Override
-    public List<Annotation> getAnnotations() {
-        return getReflected().getAnnotations();
-    }
-
-    public Object getBoundReceiver() {
-        return this.receiver;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public iz5 getOwner() {
-        Class cls = this.owner;
-        if (cls == null) {
-            return null;
-        }
-        if (this.isTopLevel) {
-            hc9.a.getClass();
-            return new sx7(cls);
-        }
-        return hc9.a(cls);
-    }
-
-    @Override
-    public List<Object> getParameters() {
-        return getReflected().getParameters();
-    }
-
-    public abstract hz5 getReflected();
-
-    @Override
-    public mz5 getReturnType() {
-        getReflected().getReturnType();
-        return null;
-    }
-
-    public String getSignature() {
-        return this.signature;
-    }
-
-    @Override
-    public List<Object> getTypeParameters() {
-        return getReflected().getTypeParameters();
-    }
-
-    @Override
-    public nz5 getVisibility() {
-        return getReflected().getVisibility();
-    }
-
-    @Override
-    public boolean isAbstract() {
-        return getReflected().isAbstract();
-    }
-
-    @Override
-    public boolean isFinal() {
-        return getReflected().isFinal();
-    }
-
-    @Override
-    public boolean isOpen() {
-        return getReflected().isOpen();
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        return new v91(context);
     }
 }

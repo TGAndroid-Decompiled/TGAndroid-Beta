@@ -1,45 +1,39 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ndd extends ldd {
-    public static final ndd w = new ndd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
+import android.os.Bundle;
+public final class ndd implements z25, a35 {
+    public final yn a;
+    public final boolean b;
+    public xbd c;
 
-    public ndd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+    public ndd(yn ynVar, boolean z) {
+        this.a = ynVar;
+        this.b = z;
     }
 
     @Override
-    public final Object get(int i) {
-        i8f.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final void onConnected(Bundle bundle) {
+        t1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnected(bundle);
     }
 
     @Override
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
+    public final void onConnectionFailed(zt2 zt2Var) {
+        yn ynVar = this.a;
+        boolean z = this.b;
+        t1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        xbd xbdVar = this.c;
+        xbdVar.a.lock();
+        try {
+            xbdVar.m.A1(zt2Var, ynVar, z);
+        } finally {
+            xbdVar.a.unlock();
+        }
     }
 
     @Override
-    public final int m() {
-        return this.s ? 1 : 0;
-    }
-
-    @Override
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s ? 1 : 0;
+    public final void onConnectionSuspended(int i) {
+        t1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnectionSuspended(i);
     }
 }

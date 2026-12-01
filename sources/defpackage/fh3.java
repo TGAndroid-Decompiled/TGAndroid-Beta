@@ -1,37 +1,31 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class fh3 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final gk3 b;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class fh3 extends FrameLayout {
+    public e a;
+    public FrameLayout b;
+    public a c;
+    public qb9 d;
+    public y0a e;
+    public int f;
+    public final gh3 h;
 
-    public fh3(gk3 gk3Var, byte b) {
-        this.a = b;
-        this.b = gk3Var;
+    public fh3(gh3 gh3Var, Context context) {
+        super(context);
+        this.h = gh3Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        gk3 gk3Var = this.b;
-        switch (b) {
-            case 0:
-                gk3Var.W3();
-                return;
-            case 1:
-                if (gk3Var.Y3 != null) {
-                    gk3Var.getMessagesController().v4(0L, gk3Var.Y3);
-                    gk3Var.Y3 = null;
-                    gk3Var.f5();
-                    return;
-                }
-                return;
-            case 2:
-                gk3Var.z3(true);
-                return;
-            default:
-                gk3Var.z3(true);
-                return;
+    public final void setTranslationX(float f) {
+        fh3 fh3Var;
+        super.setTranslationX(f);
+        gh3 gh3Var = this.h;
+        fh3[] fh3VarArr = gh3Var.f;
+        if (gh3Var.n && (fh3Var = fh3VarArr[0]) == this) {
+            gh3Var.e.i(Math.abs(fh3Var.getTranslationX()) / fh3VarArr[0].getMeasuredWidth(), fh3VarArr[1].f);
         }
     }
 }

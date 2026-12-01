@@ -1,117 +1,207 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-public final class lg5 extends h2 {
-    public static final yj3 E;
-    public static final yj3 F;
-    public static final yj3 G;
-    public static final yj3 x;
-    public static final yj3 y;
-    public String e;
-    public String f;
-    public long h;
-    public long n;
-    public long r;
-    public boolean s;
-    public long w;
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class lg5 extends pb9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public nh4 f;
+    public String h;
+    public int n;
+    public final mg5 r;
 
-    static {
-        f94 f94Var = new f94(lg5.class, "HandlerBox.java");
-        x = f94Var.e(f94Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        y = f94Var.e(f94Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
-        E = f94Var.e(f94Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
-        F = f94Var.e(f94Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        f94Var.e(f94Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        G = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
-        HashMap hashMap = new HashMap();
-        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
-        hashMap.put("mp7b", "MPEG-7 binary XML");
-        hashMap.put("mp7t", "MPEG-7 XML");
-        hashMap.put("vide", "Video Track");
-        hashMap.put("soun", "Sound Track");
-        hashMap.put("hint", "Hint Track");
-        hashMap.put("appl", "Apple specific");
-        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
-        DesugarCollections.unmodifiableMap(hashMap);
+    public lg5(mg5 mg5Var, Context context) {
+        this.r = mg5Var;
+        this.c = context;
+        C(true);
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.w = tue.g(byteBuffer);
-        this.e = tue.b(byteBuffer);
-        this.h = tue.g(byteBuffer);
-        this.n = tue.g(byteBuffer);
-        this.r = tue.g(byteBuffer);
-        if (byteBuffer.remaining() > 0) {
-            byte[] bArr = new byte[byteBuffer.remaining()];
-            byteBuffer.get(bArr);
-            try {
-                String str = new String(bArr, "UTF-8");
-                this.f = str;
-                if (str.endsWith("\u0000")) {
-                    this.f = ls2.m(1, 0, this.f);
-                    this.s = true;
-                    return;
-                }
-                this.s = false;
-                return;
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
+    public final boolean D(vc9 vc9Var) {
+        if (d(vc9Var.b()) == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void E(String str) {
+        mg5 mg5Var = this.r;
+        if (mg5Var.O) {
+            boolean isEmpty = TextUtils.isEmpty(str);
+            qb9 qb9Var = mg5Var.d;
+            if (!isEmpty) {
+                xtb.h(zsb.d6, mg5Var.getResourceProvider(), qb9Var);
+            } else {
+                qb9Var.setBackground(null);
             }
         }
-        this.s = false;
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.w);
-        byteBuffer.put(tv5.d(this.e));
-        byteBuffer.putInt((int) this.h);
-        byteBuffer.putInt((int) this.n);
-        byteBuffer.putInt((int) this.r);
-        String str = this.f;
-        if (str != null) {
-            byteBuffer.put(a7f.a(str));
+        if (this.n != 0) {
+            mg5Var.getConnectionsManager().cancelRequest(this.n, true);
+            this.n = 0;
         }
-        if (this.s) {
-            byteBuffer.put((byte) 0);
+        nh4 nh4Var = this.f;
+        if (nh4Var != null) {
+            gl.r(nh4Var);
+            this.f = null;
         }
-    }
-
-    @Override
-    public final long getContentSize() {
-        int b;
-        boolean z = this.s;
-        String str = this.f;
-        if (z) {
-            b = a7f.b(str) + 25;
+        this.h = null;
+        int b = b();
+        if (b > 0) {
+            this.d.clear();
+            this.e.clear();
+            q(0, b);
+        }
+        boolean isEmpty2 = TextUtils.isEmpty(str);
+        w7b w7bVar = mg5Var.b;
+        if (isEmpty2) {
+            w7bVar.setVisibility(8);
+            mg5Var.b.e(false, true);
+            return;
+        }
+        int visibility = w7bVar.getVisibility();
+        w7b w7bVar2 = mg5Var.b;
+        if (visibility != 0) {
+            w7bVar2.setVisibility(0);
+            mg5Var.b.e(true, false);
         } else {
-            b = a7f.b(str) + 24;
+            w7bVar2.e(true, true);
         }
-        return b;
+        nh4 nh4Var2 = new nh4(this, str, (byte) 28);
+        this.f = nh4Var2;
+        gl.e3(nh4Var2, 300L);
     }
 
-    public final String toString() {
-        a3d b = f94.b(G, this, this);
-        qf9.a().getClass();
-        qf9.b(b);
-        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
-        dp1.r(f94.b(x, this, this));
-        sb.append(this.e);
-        sb.append(";name=");
-        dp1.r(f94.b(F, this, this));
-        return b00.k(sb, this.f, "]");
+    @Override
+    public final int b() {
+        return this.e.size() + this.d.size() + (!this.e.isEmpty());
+    }
+
+    @Override
+    public final long c(int i) {
+        ArrayList arrayList;
+        if (d(i) == 0) {
+            if (i > this.d.size()) {
+                arrayList = this.e;
+            } else {
+                arrayList = this.d;
+            }
+            if (i > this.d.size()) {
+                i = (i - this.d.size()) - 1;
+            }
+            return ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set.id;
+        }
+        return -1L;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (this.d.size() == i) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(vc9 vc9Var, int i) {
+        boolean z;
+        ArrayList arrayList;
+        boolean z2;
+        String str;
+        long j;
+        String str2;
+        if (d(i) != 0) {
+            return;
+        }
+        boolean z3 = true;
+        if (i > this.d.size()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            arrayList = this.e;
+            i = (i - this.d.size()) - 1;
+        } else {
+            arrayList = this.d;
+        }
+        n8b n8bVar = (n8b) vc9Var.a;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i);
+        if (i != arrayList.size() - 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        n8bVar.d(tL_messages_stickerSet, z2, !z);
+        String str3 = this.h;
+        if (str3 != null) {
+            str = str3.toLowerCase(Locale.ROOT);
+        } else {
+            str = "";
+        }
+        mg5 mg5Var = this.r;
+        vsb resourceProvider = mg5Var.getResourceProvider();
+        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+        String str4 = stickerSet.title;
+        Locale locale = Locale.ROOT;
+        int indexOf = str4.toLowerCase(locale).indexOf(str);
+        if (indexOf != -1) {
+            SpannableString spannableString = new SpannableString(stickerSet.title);
+            spannableString.setSpan(new gq4(zsb.q6, resourceProvider), indexOf, str.length() + indexOf, 0);
+            n8bVar.b.setText(spannableString);
+        }
+        int indexOf2 = stickerSet.short_name.toLowerCase(locale).indexOf(str);
+        if (indexOf2 != -1) {
+            if (stickerSet.emojis) {
+                str2 = "t.me/addemoji/";
+            } else {
+                str2 = "t.me/addstickers/";
+            }
+            int length = str2.length() + indexOf2;
+            SpannableString spannableString2 = new SpannableString(str2 + stickerSet.short_name);
+            spannableString2.setSpan(new gq4(zsb.q6, resourceProvider), length, str.length() + length, 0);
+            n8bVar.c.setText(spannableString2);
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = mg5Var.r;
+        if (tL_messages_stickerSet2 != null) {
+            j = tL_messages_stickerSet2.set.id;
+        } else if (mg5Var.c0(mg5Var.w) != null) {
+            j = mg5Var.c0(mg5Var.w).id;
+        } else {
+            j = 0;
+        }
+        if (tL_messages_stickerSet.set.id != j) {
+            z3 = false;
+        }
+        n8bVar.b(z3, false);
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        n8b n8bVar;
+        int i2;
+        if (i != 0) {
+            int i3 = zsb.B6;
+            mg5 mg5Var = this.r;
+            li5 li5Var = new li5(this.c, i3, 21, 0, 0, false, false, mg5Var.getResourceProvider());
+            if (mg5Var.O) {
+                i2 = 2131752076;
+            } else {
+                i2 = 2131752075;
+            }
+            li5Var.setText(ue6.M0(i2, null));
+            n8bVar = li5Var;
+        } else {
+            n8b n8bVar2 = new n8b(this.c, 3);
+            xtb.h(zsb.d6, null, n8bVar2);
+            n8bVar = n8bVar2;
+        }
+        n8bVar.setLayoutParams(new hc9(-1, -2));
+        return new vc9(n8bVar);
     }
 }

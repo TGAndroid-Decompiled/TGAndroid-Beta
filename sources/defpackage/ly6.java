@@ -1,16 +1,17 @@
 package defpackage;
-public final class ly6 implements Runnable {
-    public final byte a;
-    public final my6 b;
+public final class ly6 {
+    public final Object a;
+    public final byte b;
 
-    public ly6(my6 my6Var, byte b) {
-        this.a = b;
-        this.b = my6Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.j();
+    public ly6(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof mz6) {
+            this.b = (byte) 2;
+        } else {
+            we8.d();
+            throw null;
+        }
     }
 }

@@ -1,45 +1,37 @@
 package defpackage;
+public final class xs1 implements Runnable {
+    public final byte a;
+    public final ys1 b;
 
-import java.util.ArrayList;
-public final class xs1 extends gg8 {
-    public final ArrayList a;
-    public final boolean[] b;
-    public final cv1 c;
-
-    public xs1(cv1 cv1Var, ArrayList arrayList, boolean[] zArr) {
-        this.c = cv1Var;
-        this.a = arrayList;
-        this.b = zArr;
+    public xs1(ys1 ys1Var, byte b) {
+        this.a = b;
+        this.b = ys1Var;
     }
 
     @Override
-    public final void L(int i, nic nicVar, boolean z, int i2, int i3, boolean z2) {
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (!this.b[size]) {
-                arrayList.remove(size);
-            }
+    public final void run() {
+        byte b = this.a;
+        ys1 ys1Var = this.b;
+        switch (b) {
+            case 0:
+                as1 as1Var = ys1Var.I.a0;
+                if (as1Var != null) {
+                    as1Var.o1();
+                    return;
+                }
+                return;
+            default:
+                as1 as1Var2 = ys1Var.I.a0;
+                if (as1Var2 != null) {
+                    as1Var2.U0 = false;
+                    bz1 bz1Var = as1Var2.V0;
+                    if (bz1Var != null) {
+                        bz1Var.s(false);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        this.c.Bb(i2, arrayList, z, z2);
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final pp5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int D(int i, nic nicVar) {
-        return i;
     }
 }

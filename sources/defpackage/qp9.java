@@ -1,102 +1,97 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class qp9 extends FrameLayout {
-    public final tj9 a;
-    public TL_iv.pageTableCell b;
+import android.view.View;
+public final class qp9 extends so9 implements Drawable.Callback {
+    public final ffc Z;
+    public final int a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public gpf e0;
+    public Bitmap f0;
 
-    public qp9(Context context, trb trbVar) {
-        super(context);
-        tj9 tj9Var = new tj9(context, trbVar);
-        this.a = tj9Var;
-        tj9Var.setTextSize(1, Math.max(8, qia.S0 - 2));
-        tj9Var.setAllowNewlines(true);
-        setCompact(false);
-        addView(tj9Var, rwe.e(-1, -2, 51));
-    }
-
-    public final void a() {
-        int i;
-        int i2;
-        int i3;
-        tj9 tj9Var = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) tj9Var.getLayoutParams();
-        TL_iv.pageTableCell pagetablecell = this.b;
-        if (pagetablecell.align_right) {
-            i = 5;
-        } else if (pagetablecell.align_center) {
-            i = 1;
-        } else {
-            i = 3;
-        }
-        if (pagetablecell.valign_middle) {
-            i2 = i | 16;
-        } else if (pagetablecell.valign_bottom) {
-            i2 = i | 80;
-        } else {
-            i2 = i | 48;
-        }
-        layoutParams.gravity = i2;
-        tj9Var.setLayoutParams(layoutParams);
-        TL_iv.pageTableCell pagetablecell2 = this.b;
-        if (pagetablecell2.align_right) {
-            i3 = 53;
-        } else if (pagetablecell2.align_center) {
-            i3 = 49;
-        } else {
-            i3 = 51;
-        }
-        tj9Var.setGravity(i3);
-        tj9Var.setTypeface(null);
-    }
-
-    public final void b(org.telegram.tgnet.tl.TL_iv.pageTableCell r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qp9.b(org.telegram.tgnet.tl.TL_iv$pageTableCell):void");
+    public qp9(wp9 wp9Var, Rect rect, int i, int i2, int i3) {
+        super(wp9Var, rect, i);
+        this.c0 = i2;
+        this.d0 = i3;
+        ffc ffcVar = new ffc();
+        this.Z = ffcVar;
+        ffcVar.setCallback(this);
+        ffcVar.n = ue6.M0(2131743478, null);
+        ffcVar.o = ue6.M0(2131743479, null);
+        ffcVar.p = ue6.M0(2131743473, null);
+        ffcVar.j = new r89(wp9Var, (byte) 17);
+        int i4 = this.c;
+        this.a0 = i4;
+        this.b0 = ffcVar.a(i4);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        tj9 tj9Var = this.a;
-        if (tj9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            boolean z2 = false;
-            if (x >= tj9Var.getLeft() && x < tj9Var.getRight()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (y < tj9Var.getTop() || y >= tj9Var.getBottom()) {
-                z2 = true;
-            }
-            if (z && z2 && tj9Var.getHeight() > 0) {
-                float max = Math.max(0.0f, Math.min(y - tj9Var.getTop(), tj9Var.getHeight() - 1));
-                MotionEvent obtain = MotionEvent.obtain(motionEvent);
-                obtain.setLocation(x - tj9Var.getLeft(), max);
-                boolean onTouchEvent = tj9Var.onTouchEvent(obtain);
-                obtain.recycle();
-                return onTouchEvent;
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.b0 + rect.bottom;
     }
 
-    public void setCompact(boolean z) {
-        tj9 tj9Var = this.a;
-        if (z) {
-            tj9Var.setPadding(hl.M(5.0f), hl.M(5.0f), hl.M(5.0f), hl.M(5.0f));
-            tj9Var.setMinHeight(hl.M(18.0f));
-            return;
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view != null) {
+            return this.Z.i.a(view, motionEvent);
         }
-        tj9Var.setPadding(hl.M(12.0f), hl.M(8.0f), hl.M(12.0f), hl.M(9.0f));
-        tj9Var.setMinHeight(hl.M(36.0f));
+        return false;
     }
 
-    public void setLocked(boolean z) {
-        this.a.setLocked(z);
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        View view = this.Y;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    public final float j0(fd2 fd2Var) {
+        int i;
+        if (fd2Var != null) {
+            wp9 wp9Var = this.a;
+            if (wp9Var.s || wp9Var.u) {
+                i = gl.V1(Math.max(0.0f, Math.min(1.0f, fd2Var.L1)), this.S, this.Q);
+                return i;
+            }
+        }
+        i = this.Q;
+        return i;
+    }
+
+    public final float k0(fd2 fd2Var) {
+        if (fd2Var != null) {
+            wp9 wp9Var = this.a;
+            if (wp9Var.s || wp9Var.u) {
+                return gl.S1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, fd2Var.L1)));
+            }
+        }
+        return this.P;
+    }
+
+    @Override
+    public final void r(Canvas canvas) {
+        Rect rect = this.b;
+        int i = rect.left;
+        int i2 = rect.top;
+        ffc ffcVar = this.Z;
+        ffcVar.setBounds(i, i2, this.a0 + i, this.b0 + i2);
+        ffcVar.draw(canvas);
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

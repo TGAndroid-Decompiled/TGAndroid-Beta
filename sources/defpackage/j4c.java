@@ -1,85 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
+import android.app.Activity;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class j4c extends FrameLayout {
-    public final de0 a;
-    public final Paint b;
-    public final RectF c;
-    public final mm d;
-    public i4c e;
-    public String f;
-    public wl h;
-    public int n;
-    public boolean r;
-    public final l4c s;
+import java.util.HashMap;
+public final class j4c extends View {
+    public final HashMap a;
+    public final k4c b;
 
-    public j4c(l4c l4cVar, Context context) {
-        super(context);
-        this.s = l4cVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new mm(this, 0L, 260L, v43.h);
-        setWillNotDraw(false);
-        c3f.a(this);
-        de0 de0Var = new de0(context);
-        this.a = de0Var;
-        addView(de0Var, rwe.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
-    }
-
-    public final void a(boolean r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j4c.a(boolean):void");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        l4c l4cVar = this.s;
-        TextPaint textPaint = l4cVar.l0;
-        trb trbVar = l4cVar.e;
-        if (this.r) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float e = this.d.e(false, f);
-        int v0 = xrb.v0(xrb.tk, trbVar);
-        float width = getWidth() - hl.M(3.0f);
-        int height = getHeight();
-        RectF rectF = this.c;
-        rectF.set(hl.M(3.0f), (getHeight() - hl.M(28.0f)) / 2.0f, width, (hl.M(28.0f) + height) / 2.0f);
-        int f2 = fn2.f(e, xrb.v0(xrb.O5, trbVar), v0);
-        Paint paint = this.b;
-        paint.setColor(f2);
-        canvas.drawRoundRect(rectF, hl.M(10.0f), hl.M(10.0f), paint);
-        int f3 = fn2.f(e, xrb.v0(xrb.G6, trbVar), xrb.v0(xrb.wk, trbVar));
-        wl wlVar = this.h;
-        if (wlVar != null && this.n != f3) {
-            this.n = f3;
-            wlVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
-        }
-        if (this.f != null) {
-            textPaint.setColor(f3);
-            canvas.drawText(this.f, hl.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
-        }
+    public j4c(k4c k4cVar, Activity activity) {
+        super(activity);
+        this.b = k4cVar;
+        this.a = new HashMap();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        float f;
         int M;
-        if (this.f == null) {
-            M = hl.M(44.0f);
-        } else {
-            M = hl.M(15.0f) + hl.M(15.0f) + ((int) Math.ceil(this.s.l0.measureText(this.f)));
+        boolean z;
+        int i5;
+        t4c t4cVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M2 = gl.M(64.0f);
+        int i6 = 0;
+        int i7 = 0;
+        for (int i8 = 0; i8 < t4cVar.b.size(); i8++) {
+            if (t4cVar.b.get(i8) != null && ((l4c) t4cVar.b.get(i8)).c != null) {
+                String str = ((l4c) t4cVar.b.get(i8)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    int i9 = 50;
+                    if (!ue6.a0) {
+                        if (t4cVar.isInPreviewMode()) {
+                            i5 = 11;
+                        } else {
+                            i5 = 50;
+                        }
+                        f = i5 + 4;
+                    } else {
+                        f = 18.0f;
+                    }
+                    int M3 = size - gl.M(f);
+                    if (!ue6.a0) {
+                        M = gl.M(22.0f);
+                    } else {
+                        if (t4cVar.isInPreviewMode()) {
+                            i9 = 11;
+                        }
+                        M = gl.M(i9 + 13);
+                    }
+                    if (zsb.A0[0].measureText(str) <= (M3 - M) - ((int) Math.ceil(zsb.H0.measureText("00:00")))) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    bool = Boolean.valueOf(z);
+                    hashMap.put(str, bool);
+                }
+                if (!bool.booleanValue()) {
+                    i4 = 20;
+                } else {
+                    i4 = 0;
+                }
+                int M4 = gl.M(i4 + 64);
+                if (((l4c) t4cVar.b.get(i8)).c.id == 1) {
+                    M2 = M4;
+                }
+                if (((l4c) t4cVar.b.get(i8)).c.hidden) {
+                    i6++;
+                }
+                i7 += M4;
+            }
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), i2);
+        if (i6 > 0) {
+            i3 = (((t4cVar.O.getMeasuredHeight() - t4cVar.O.getPaddingTop()) - t4cVar.O.getPaddingBottom()) - i7) + M2;
+        } else {
+            i3 = 0;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3), 1073741824));
     }
 }

@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class yie {
-    public static final ix2 a(xx2 xx2Var) {
-        if (xx2Var.get(sh5.c) == null) {
-            xx2Var = xx2Var.plus(new kx5());
-        }
-        return new ix2(xx2Var);
+public final class yie implements dv7 {
+    public static final yie a = new Object();
+
+    static {
+        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)), 4)));
     }
 
-    public static final Object b(kt4 kt4Var, kx2 kx2Var) {
-        ay9 ay9Var = new ay9(kx2Var, kx2Var.getContext());
-        return s6f.a(ay9Var, ay9Var, kt4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

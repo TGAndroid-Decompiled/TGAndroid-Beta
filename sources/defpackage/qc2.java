@@ -1,101 +1,107 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
-public final class qc2 implements ngc {
-    public final byte a = 0;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class qc2 extends wc2 {
+    public final boolean d;
+    public final yc2 e;
 
-    public qc2(jw5 jw5Var, int i, long j, long j2, cv1 cv1Var, trb trbVar) {
-        this.e = jw5Var;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.f = cv1Var;
-        this.g = trbVar;
+    public qc2(yc2 yc2Var, int i) {
+        this.e = yc2Var;
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        switch (b) {
-            case 0:
-                cv1 cv1Var = (cv1) obj3;
-                trb trbVar = (trb) obj2;
-                Integer num = (Integer) obj;
-                ((jw5) obj4).v();
-                int intValue = num.intValue();
-                long j = this.c;
-                long j2 = this.d;
-                if (intValue == 0) {
-                    if (ef7.s1(i).p2(j, j2, null)) {
-                        ls7.n(i).G(j, j2, false);
+    public final void a() {
+        float f;
+        boolean z;
+        r77 r77Var;
+        ed2 ed2Var;
+        int i;
+        int i2;
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+        this.c.rewind();
+        yc2 yc2Var = this.e;
+        int[] iArr = yc2Var.L2;
+        boolean z2 = this.d;
+        int i3 = iArr[z2 ? 1 : 0];
+        if (i3 != 3 && i3 != 4) {
+            float f2 = 0.0f;
+            if (i3 == 2) {
+                z77 z77Var = yc2Var.Q5;
+                if (z77Var != null && z77Var.O3()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                for (int i4 = 0; i4 < 4; i4++) {
+                    if (!yc2Var.E2) {
+                        if (z) {
+                            i = 3;
+                        } else {
+                            i = 2;
+                        }
+                        if (i4 == i) {
+                            float[] fArr = yc2.Jd;
+                            int i5 = i4 << 1;
+                            float M = gl.M(sja.U0);
+                            fArr[i5 + 1] = M;
+                            fArr[i5] = M;
+                        } else if (((yc2Var.C6 && yc2Var.M == null) || yc2Var.G) && (i4 == 2 || i4 == 3)) {
+                            float[] fArr2 = yc2.Jd;
+                            int i6 = i4 << 1;
+                            int i7 = i6 + 1;
+                            if (yc2Var.G) {
+                                i2 = Math.min(5, sja.U0);
+                            } else {
+                                i2 = sja.U0;
+                            }
+                            float M2 = gl.M(i2);
+                            fArr2[i7] = M2;
+                            fArr2[i6] = M2;
+                        }
                     }
-                    if (e31.a(cv1Var)) {
-                        e31.z(cv1Var, 4, num.intValue(), trbVar).j();
-                        return;
-                    }
-                    return;
+                    float[] fArr3 = yc2.Jd;
+                    int i8 = i4 << 1;
+                    fArr3[i8 + 1] = 0.0f;
+                    fArr3[i8] = 0.0f;
                 }
-                ls7.n(i).H(j, num.intValue(), j2);
-                if (e31.a(cv1Var)) {
-                    e31.z(cv1Var, 5, num.intValue(), trbVar).j();
-                    return;
+                if (!z && !yc2Var.K && (r77Var = yc2Var.M) == null && (r77Var == null || ((ed2Var = yc2Var.x2) != null && ed2Var.b))) {
+                    this.c.moveTo(rectF.left + gl.M(6.0f), rectF.top);
+                    this.c.lineTo(rectF.left + gl.M(6.0f), (rectF.bottom - gl.M(6.0f)) - gl.M(5.0f));
+                    RectF rectF2 = gl.P;
+                    rectF2.set(rectF.left + gl.M(-7.0f), rectF.bottom - gl.M(23.0f), rectF.left + gl.M(6.0f), rectF.bottom);
+                    this.c.arcTo(rectF2, 0.0f, 83.0f, false);
+                    float f3 = rectF.right;
+                    float[] fArr4 = yc2.Jd;
+                    float f4 = rectF.bottom;
+                    rectF2.set(f3 - (fArr4[4] * 2.0f), f4 - (fArr4[5] * 2.0f), f3, f4);
+                    this.c.arcTo(rectF2, 90.0f, -90.0f, false);
+                    this.c.lineTo(rectF.right, rectF.top);
+                    this.c.close();
+                } else {
+                    this.c.addRoundRect(rectF, yc2.Jd, Path.Direction.CW);
                 }
+                this.c.close();
                 return;
-            default:
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
-                String str = (String) obj3;
-                rva rvaVar = (rva) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    lw7.v(tL_starGiftUnique, xd6.a0(null, null, 2131749573, str));
-                    return;
-                }
-                rvaVar.run();
-                e1b.v(i, false).O(tL_starGiftUnique.slug);
-                long j3 = this.c;
-                if (j3 != 0) {
-                    e1b.v(i, false).M(j3);
-                    lw7.v(tL_starGiftUnique, xd6.a0(null, null, 2131749616, str, ig3.r(i, j3)));
-                    return;
-                }
-                e1b.v(i, false).M(this.d);
-                c D = c.D(i);
-                String str2 = tL_starGiftUnique.gift_address;
-                s35 s35Var = D.B;
-                hl.r(s35Var);
-                D.y = str2;
-                D.z = null;
-                D.A = 0;
-                D.B().d();
-                D.H().h();
-                D.M();
-                int i2 = D.A;
-                long[] jArr = c.U;
-                if (i2 < 7) {
-                    D.A = i2 + 1;
-                    hl.e3(s35Var, jArr[i2]);
-                }
-                lw7.v(tL_starGiftUnique, xd6.a0(null, null, 2131749617, str));
-                return;
+            }
+            if (i3 == 0) {
+                f2 = gl.M(6.0f);
+            }
+            this.c.addRoundRect(rectF, f2, f2, Path.Direction.CW);
+            return;
         }
-    }
-
-    public qc2(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, rva rvaVar, int i, long j, long j2) {
-        this.e = tL_starGiftUnique;
-        this.f = str;
-        this.g = rvaVar;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
+        Path path = this.c;
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY();
+        if (iArr[z2 ? 1 : 0] == 3) {
+            f = 16.0f;
+        } else {
+            f = 20.0f;
+        }
+        path.addCircle(centerX, centerY, gl.M(f), Path.Direction.CW);
     }
 }

@@ -1,12 +1,8 @@
 package defpackage;
-public final class c0f extends l9e {
-    public final void c(boolean z) {
-        b();
-        k0f.n((k0f) this.b, z);
-    }
-
-    public final void d() {
-        b();
-        k0f.o((k0f) this.b);
+public abstract class c0f {
+    public static long a(long j) {
+        long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
+        long j3 = (j2 ^ (j2 >>> 33)) * (-4265267296055464877L);
+        return j3 ^ (j3 >>> 33);
     }
 }

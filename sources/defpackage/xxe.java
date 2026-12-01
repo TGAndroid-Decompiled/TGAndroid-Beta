@@ -1,22 +1,19 @@
 package defpackage;
-public abstract class xxe {
-    public static float a(float f, float f2, float f3) {
-        if (f < f2) {
-            return f2;
-        }
-        if (f > f3) {
-            return f3;
-        }
-        return f;
-    }
 
-    public static int b(int i, int i2, int i3) {
-        if (i < i2) {
-            return i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class xxe {
+    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
+        if (parcelable == null) {
+            return null;
         }
-        if (i > i3) {
-            return i3;
+        Parcel obtain = Parcel.obtain();
+        try {
+            parcelable.writeToParcel(obtain, 0);
+            obtain.setDataPosition(0);
+            return (Parcelable) creator.createFromParcel(obtain);
+        } finally {
+            obtain.recycle();
         }
-        return i;
     }
 }

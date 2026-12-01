@@ -1,15 +1,32 @@
 package defpackage;
-public abstract class b3f {
-    public static final p2f a;
-    public static final p2f b;
+public final class b3f implements j4f {
+    public j4f[] a;
 
-    static {
-        p2f p2fVar = null;
-        try {
-            p2fVar = (p2f) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    @Override
+    public final boolean zza(Class cls) {
+        for (j4f j4fVar : this.a) {
+            if (j4fVar.zza(cls)) {
+                return true;
+            }
         }
-        a = p2fVar;
-        b = new Object();
+        return false;
+    }
+
+    @Override
+    public final x6f zzb(Class cls) {
+        j4f[] j4fVarArr;
+        String str;
+        for (j4f j4fVar : this.a) {
+            if (j4fVar.zza(cls)) {
+                return j4fVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

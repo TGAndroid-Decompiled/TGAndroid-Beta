@@ -1,23 +1,10 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public final class s25 {
-    public final byte a;
-    public final st b;
+import java.util.Set;
+public abstract class s25 extends sg0 {
+    public final Set E;
 
-    public s25(st stVar, byte b) {
-        this.a = b;
-        this.b = stVar;
-    }
-
-    public final Boolean a(MotionEvent motionEvent) {
-        byte b = this.a;
-        st stVar = this.b;
-        switch (b) {
-            case 0:
-                return stVar.c(motionEvent);
-            default:
-                return stVar.d(motionEvent);
-        }
+    public s25(int r11, defpackage.df4 r12, defpackage.z25 r13, defpackage.a35 r14, android.content.Context r15, android.os.Looper r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s25.<init>(int, df4, z25, a35, android.content.Context, android.os.Looper):void");
     }
 }

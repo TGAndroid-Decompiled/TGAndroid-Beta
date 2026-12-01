@@ -1,27 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class g1d extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.WallpapersListActivity;
+public final class g1d implements ed, ovb {
+    public final WallpapersListActivity a;
 
-    public final String a() {
-        boolean a = h1d.a();
-        float f = this.d;
-        if (a) {
-            return Math.round(f) + "°C";
-        }
-        return jl9.k(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+    public g1d(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+    public final void a(TLRPC.WallPaper wallPaper) {
+        this.a.removeSelfFromStack();
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        this.a.B0();
     }
 }

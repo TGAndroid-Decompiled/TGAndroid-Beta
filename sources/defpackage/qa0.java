@@ -1,57 +1,21 @@
 package defpackage;
-
-import android.os.Build;
 public final class qa0 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
+    public final long a;
+    public final db0 b;
+    public final ba0 c;
 
-    public qa0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
-        if (str != null) {
-            this.b = i2;
-            this.c = j;
-            this.d = j2;
-            this.e = z;
-            this.f = i3;
-            if (str2 != null) {
-                if (str3 != null) {
-                    return;
-                }
-                p4d.j("Null modelClass");
-                throw null;
-            }
-            p4d.j("Null manufacturer");
-            throw null;
-        }
-        p4d.j("Null model");
-        throw null;
+    public qa0(long j, db0 db0Var, ba0 ba0Var) {
+        this.a = j;
+        this.b = db0Var;
+        this.c = ba0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
             if (obj instanceof qa0) {
                 qa0 qa0Var = (qa0) obj;
-                if (this.a == qa0Var.a) {
-                    String str = Build.MODEL;
-                    if (str.equals(str) && this.b == qa0Var.b && this.c == qa0Var.c && this.d == qa0Var.d && this.e == qa0Var.e && this.f == qa0Var.f) {
-                        String str2 = Build.MANUFACTURER;
-                        if (str2.equals(str2)) {
-                            String str3 = Build.PRODUCT;
-                            if (str3.equals(str3)) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
+                if (this.a == qa0Var.a && this.b.equals(qa0Var.b) && this.c.equals(qa0Var.c)) {
+                    return true;
                 }
                 return false;
             }
@@ -61,36 +25,11 @@ public final class qa0 {
     }
 
     public final int hashCode() {
-        int i;
-        long j = this.c;
-        long j2 = this.d;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.e) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return ((((((hashCode ^ i) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+        long j = this.a;
+        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
-        sb.append(this.b);
-        sb.append(", totalRam=");
-        sb.append(this.c);
-        sb.append(", diskSpace=");
-        sb.append(this.d);
-        sb.append(", isEmulator=");
-        sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return b00.k(sb, Build.PRODUCT, "}");
+        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
     }
 }

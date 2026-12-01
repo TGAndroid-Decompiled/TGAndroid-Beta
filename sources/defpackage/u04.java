@@ -1,37 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class u04 extends xy3 {
-    public final TLRPC.StickerSet Q1;
-    public final a34 R1;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
+public final class u04 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
 
-    public u04(a34 a34Var, e eVar, Context context, trb trbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, trbVar, arrayList);
-        this.R1 = a34Var;
-        this.Q1 = stickerSet;
+    public u04(Object obj, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public final void G0(boolean z) {
-        a34 a34Var = this.R1;
-        ArrayList arrayList = a34Var.q1;
-        TLRPC.StickerSet stickerSet = this.Q1;
-        if (z) {
-            if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
-                arrayList.add(Long.valueOf(stickerSet.id));
-            }
-        } else {
-            arrayList.remove(Long.valueOf(stickerSet.id));
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((w34) obj).P(false, z2, z);
+                return;
+            case 1:
+                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
+                return;
+            case 2:
+                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
+                return;
+            case 3:
+                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
+                return;
+            case 4:
+                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((ihc) obj, z2, z);
+                return;
+            default:
+                ((mob) ((utc) obj).c).j(z2, z);
+                return;
         }
-        a34Var.T();
-    }
-
-    @Override
-    public final void dismiss() {
-        this.R1.w2 = false;
-        super.dismiss();
     }
 }

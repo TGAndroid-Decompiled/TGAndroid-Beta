@@ -1,17 +1,17 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class oce {
-    public static final Charset a;
-    public static final byte[] b;
+public final class oce implements dv7 {
+    public static final oce a = new Object();
 
     static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

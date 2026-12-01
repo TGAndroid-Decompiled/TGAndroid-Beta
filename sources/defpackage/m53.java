@@ -1,32 +1,28 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class m53 extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final p53 d;
+import android.media.MediaCodec;
+import android.os.Build;
+public final class m53 {
+    public byte[] a;
+    public byte[] b;
+    public byte c;
+    public int[] d;
+    public int[] e;
+    public int f;
+    public int g;
+    public int h;
+    public final MediaCodec.CryptoInfo i;
+    public final l53 j;
 
-    public m53(p53 p53Var) {
-        this.d = p53Var;
-    }
-
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        p53 p53Var = this.d;
-        float S1 = hl.S1(p53Var.e, hl.M(8.0f), p53Var.j);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, view.getMeasuredWidth(), view.getMeasuredHeight());
-        RectF rectF2 = p53Var.f;
-        float f = p53Var.j;
-        RectF rectF3 = this.c;
-        hl.W1(f, rectF2, rectF, rectF3);
-        Rect rect = this.a;
-        rectF3.round(rect);
-        outline.setRoundRect(rect, S1);
+    public m53() {
+        l53 l53Var;
+        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
+        this.i = cryptoInfo;
+        if (Build.VERSION.SDK_INT >= 24) {
+            l53Var = new l53(cryptoInfo);
+        } else {
+            l53Var = null;
+        }
+        this.j = l53Var;
     }
 }

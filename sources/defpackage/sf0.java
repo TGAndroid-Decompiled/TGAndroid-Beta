@@ -1,55 +1,279 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Map;
-public abstract class sf0 implements t73 {
-    private z73 dataSpec;
-    private final boolean isNetwork;
-    private int listenerCount;
-    private final ArrayList<t6c> listeners = new ArrayList<>(1);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.RadioButton;
+public abstract class sf0 extends FrameLayout {
+    public final vsb a;
+    public final bc0 b;
+    public final ne0 c;
+    public final pf0 d;
+    public final ara e;
+    public final RadioButton f;
+    public final Paint h;
+    public boolean n;
+    public final View r;
 
-    public sf0(boolean z) {
-        this.isNetwork = z;
+    public sf0(Context context, vsb vsbVar) {
+        super(context);
+        int i;
+        bc0 bc0Var = new bc0((vsb) null);
+        this.b = bc0Var;
+        this.h = new Paint(1);
+        this.a = vsbVar;
+        View view = new View(context);
+        this.r = view;
+        addView(view, rxe.o(-1, -1));
+        xtb.h(zsb.h5, vsbVar, view);
+        bc0Var.r = gl.M(40.0f);
+        ne0 ne0Var = new ne0(context);
+        this.c = ne0Var;
+        ne0Var.setRoundRadius(gl.M(20.0f));
+        addView(ne0Var);
+        pf0 pf0Var = new pf0(context, (byte) 0);
+        this.d = pf0Var;
+        kr7.i(pf0Var);
+        kr7.i(ne0Var);
+        pf0Var.setTextSize(16);
+        int i2 = zsb.j5;
+        xtb.W(pf0Var, i2, vsbVar);
+        if (ue6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        pf0Var.setGravity(i);
+        addView(pf0Var);
+        ara araVar = new ara(context);
+        this.e = araVar;
+        araVar.setTextSize(14);
+        xtb.W(araVar, i2, vsbVar);
+        araVar.setGravity(ue6.a0 ? 5 : 3);
+        addView(araVar);
+        RadioButton radioButton = new RadioButton(context);
+        this.f = radioButton;
+        radioButton.setSize(gl.M(20.0f));
+        xtb.O(radioButton, zsb.j7, zsb.E5, vsbVar);
+        addView(radioButton);
+        d();
+        if (!b()) {
+            radioButton.setVisibility(8);
+        }
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public boolean b() {
+        return false;
+    }
+
+    public void c(boolean z, boolean z2) {
+        RadioButton radioButton = this.f;
+        if (radioButton.getVisibility() == 0) {
+            radioButton.a(z, true);
+        }
+    }
+
+    public void d() {
+        int i;
+        float f;
+        float f2;
+        int i2;
+        int i3;
+        float f3;
+        float f4;
+        int i4;
+        int i5;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        int i6;
+        int i7 = 3;
+        if (ue6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i8 = i | 16;
+        if (b()) {
+            f = 53.0f;
+        } else {
+            f = 16.0f;
+        }
+        if (b()) {
+            f2 = 53.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        this.c.setLayoutParams(rxe.d(40, 40.0f, i8, f, 0.0f, f2, 0.0f));
+        boolean z = ue6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i9 = i2 | 16;
+        int i10 = 70;
+        if (z) {
+            f3 = 20.0f;
+        } else {
+            if (b()) {
+                i3 = 105;
+            } else {
+                i3 = 70;
+            }
+            f3 = i3;
+        }
+        if (ue6.a0) {
+            if (b()) {
+                i6 = 105;
+            } else {
+                i6 = 70;
+            }
+            f4 = i6;
+        } else {
+            f4 = 20.0f;
+        }
+        this.d.setLayoutParams(rxe.d(-1, -2.0f, i9, f3, 0.0f, f4, 0.0f));
+        boolean z2 = ue6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i11 = i4 | 16;
+        if (z2) {
+            f5 = 20.0f;
+        } else {
+            if (b()) {
+                i5 = 105;
+            } else {
+                i5 = 70;
+            }
+            f5 = i5;
+        }
+        if (ue6.a0) {
+            if (b()) {
+                i10 = 105;
+            }
+            f6 = i10;
+        } else {
+            f6 = 20.0f;
+        }
+        this.e.setLayoutParams(rxe.d(-1, -2.0f, i11, f5, 0.0f, f6, 0.0f));
+        boolean z3 = ue6.a0;
+        if (z3) {
+            i7 = 5;
+        }
+        int i12 = i7 | 16;
+        if (z3) {
+            f7 = 15.0f;
+        } else {
+            f7 = 20.0f;
+        }
+        if (z3) {
+            f8 = 20.0f;
+        } else {
+            f8 = 15.0f;
+        }
+        this.f.setLayoutParams(rxe.d(22, 22.0f, i12, f7, 0.0f, f8, 0.0f));
     }
 
     @Override
-    public final void addTransferListener(t6c t6cVar) {
-        t6cVar.getClass();
-        if (!this.listeners.contains(t6cVar)) {
-            this.listeners.add(t6cVar);
-            this.listenerCount++;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.n) {
+            int v0 = zsb.v0(zsb.d7, this.a);
+            Paint paint = this.h;
+            paint.setColor(v0);
+            if (b()) {
+                i = 105;
+            } else {
+                i = 70;
+            }
+            if (this.c.getVisibility() == 8) {
+                i -= 40;
+            }
+            int a = a() + i;
+            if (ue6.a0) {
+                canvas.drawRect(0.0f, getHeight() - 1, getWidth() - gl.M(a), getHeight(), paint);
+            } else {
+                canvas.drawRect(gl.M(a), getHeight() - 1, getWidth(), getHeight(), paint);
+            }
         }
     }
 
-    public final void bytesTransferred(int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sf0.bytesTransferred(int):void");
+    public final SpannableStringBuilder e(CharSequence charSequence) {
+        SpannableString spannableString = new SpannableString(">");
+        Drawable drawable = getContext().getResources().getDrawable(2131230878);
+        zn2 zn2Var = new zn2(2, drawable);
+        drawable.setBounds(0, gl.M(1.0f), gl.M(11.0f), gl.M(12.0f));
+        spannableString.setSpan(zn2Var, 0, spannableString.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append(charSequence).append((CharSequence) " ").append((CharSequence) spannableString);
+        return spannableStringBuilder;
+    }
+
+    public int getFullHeight() {
+        return 56;
     }
 
     @Override
-    public Map getResponseHeaders() {
-        return Collections.EMPTY_MAP;
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(getFullHeight()), 1073741824));
     }
 
-    public final void transferEnded() {
-        z73 z73Var = this.dataSpec;
-        String str = egc.a;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((xa3) this.listeners.get(i)).g(z73Var, this.isNetwork);
+    public void setCellBackgroundVisible(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
         }
-        this.dataSpec = null;
+        this.r.setVisibility(i);
     }
 
-    public final void transferInitializing(z73 z73Var) {
-        for (int i = 0; i < this.listenerCount; i++) {
-            this.listeners.get(i).getClass();
+    public void setDivider(boolean z) {
+        this.n = z;
+        invalidate();
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        boolean isEmpty = TextUtils.isEmpty(charSequence);
+        ara araVar = this.e;
+        pf0 pf0Var = this.d;
+        if (isEmpty) {
+            pf0Var.setTranslationY(0.0f);
+            araVar.setVisibility(8);
+        } else {
+            pf0Var.setTranslationY(gl.M(-9.0f));
+            araVar.setTranslationY(gl.M(12.0f));
+            araVar.l(charSequence, false);
+            araVar.setVisibility(0);
+        }
+        if (this.c.getVisibility() == 8) {
+            if (ue6.a0) {
+                pf0Var.setTranslationX(gl.M(40.0f));
+                araVar.setTranslationX(gl.M(40.0f));
+                return;
+            }
+            pf0Var.setTranslationX(gl.M(-40.0f));
+            araVar.setTranslationX(gl.M(-40.0f));
         }
     }
 
-    public final void transferStarted(z73 z73Var) {
-        this.dataSpec = z73Var;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((xa3) this.listeners.get(i)).h(z73Var, this.isNetwork);
-        }
+    public void setSubtitleColorKey(int i) {
+        xtb.W(this.e, i, this.a);
     }
 }

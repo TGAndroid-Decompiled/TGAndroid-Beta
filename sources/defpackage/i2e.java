@@ -1,16 +1,17 @@
 package defpackage;
+public final class i2e implements dv7 {
+    public static final i2e a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class i2e implements IInterface {
-    public final IBinder a;
-
-    public i2e(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

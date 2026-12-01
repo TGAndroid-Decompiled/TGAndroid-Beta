@@ -1,16 +1,13 @@
 package defpackage;
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.os.Build;
-import android.os.Process;
+import java.io.DataInputStream;
 public abstract class i0f {
-    public static vh8 a;
-
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT < 26 || !context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") || ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) != 0) {
-            return false;
+    public static float[] a(DataInputStream dataInputStream) {
+        int readInt = dataInputStream.readInt();
+        float[] fArr = new float[readInt];
+        for (int i = 0; i < readInt; i++) {
+            fArr[i] = dataInputStream.readFloat();
         }
-        return true;
+        return fArr;
     }
 }

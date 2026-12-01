@@ -1,258 +1,235 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Build;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-public final class wu4 extends z99 {
-    public final cv4 c;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import android.opengl.GLUtils;
+import android.opengl.Matrix;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
+public final class wu4 implements GLSurfaceView.Renderer {
+    public final boolean D;
+    public final byte E;
+    public boolean F;
+    public float G;
+    public int a;
+    public int b;
+    public no5 c;
+    public float l;
+    public final Context q;
+    public Bitmap r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public boolean w;
+    public int x;
+    public int y;
+    public float d = 0.0f;
+    public float e = 0.0f;
+    public volatile float f = 0.0f;
+    public volatile float g = 0.0f;
+    public volatile float h = 1.0f;
+    public float i = 0.0f;
+    public volatile float j = 0.0f;
+    public float k = 0.0f;
+    public final float[] m = new float[16];
+    public final float[] n = new float[16];
+    public final float[] o = new float[16];
+    public final float[] p = new float[16];
+    public int z = zsb.Mk;
+    public int A = zsb.Nk;
+    public final int B = zsb.Wk;
+    public final int C = zsb.Xk;
 
-    public wu4(cv4 cv4Var) {
-        this.c = cv4Var;
-    }
-
-    @Override
-    public final boolean D(ub9 ub9Var) {
-        if (ub9Var.f == 2) {
-            return true;
+    public wu4(Context context, int i, int i2) {
+        this.l = 0.0f;
+        this.q = context;
+        this.D = i;
+        this.E = i2;
+        if (i2 == 2) {
+            this.l = 1.0f;
         }
-        return false;
+        b();
     }
 
-    @Override
-    public final String F(int i) {
-        uq6 uq6Var;
-        int i2 = i - 2;
-        cv4 cv4Var = this.c;
-        ArrayList arrayList = cv4Var.c0;
-        if (cv4Var.d0) {
-            if (i2 != 0) {
-                i2 = i - 3;
-            } else {
-                return null;
-            }
-        } else if (cv4Var.e0) {
-            if (i2 >= 0 && i2 < arrayList.size()) {
-                return xd6.e0(((zbb) arrayList.get(i2)).d / 1000, true);
-            }
-            i2 -= arrayList.size();
+    public static int a(int i, String str) {
+        int[] iArr = new int[1];
+        int glCreateShader = GLES20.glCreateShader(i);
+        if (glCreateShader == 0) {
+            return 0;
         }
-        List list = cv4Var.g0;
-        if (list != null && i2 >= 0 && i2 < list.size() && (uq6Var = (uq6) cv4Var.g0.get(i2)) != null) {
-            long j = uq6Var.D;
-            if (Build.VERSION.SDK_INT <= 28) {
-                j /= 1000;
-            }
-            return xd6.e0(j, true);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
         }
-        return null;
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        throw new RuntimeException("Could not compile program: " + glGetShaderInfoLog + " " + str);
     }
 
-    @Override
-    public final void G(ra9 ra9Var, float f, int[] iArr) {
-        int i;
-        int e = e();
-        cv4 cv4Var = this.c;
-        ar0 ar0Var = cv4Var.e;
-        float f2 = ar0Var.J;
-        int width = (int) (((int) (((ra9Var.getWidth() - ra9Var.getPaddingLeft()) - ra9Var.getPaddingRight()) / f2)) * cv4Var.P);
-        int ceil = (int) Math.ceil(e / f2);
-        float V1 = (hl.V1(f, 0, Math.max(0, i - ((hl.q.y - ra9Var.getPaddingTop()) - ra9Var.getPaddingBottom()))) / (ceil * width)) * ceil;
-        int round = Math.round(V1);
-        iArr[0] = Math.max(0, ar0Var.J * round) + 2;
-        iArr[1] = ra9Var.getPaddingTop() + ((int) ((V1 - round) * width));
-    }
-
-    @Override
-    public final float H(ra9 ra9Var) {
-        cv4 cv4Var;
-        int e = e();
-        float f = this.c.e.J;
-        return (Math.max(0, ra9Var.computeVerticalScrollOffset() - cv4Var.getPadding()) - ra9Var.getPaddingTop()) / ((((int) Math.ceil(e / f)) * ((int) (((int) (((ra9Var.getWidth() - ra9Var.getPaddingLeft()) - ra9Var.getPaddingRight()) / f)) * cv4Var.P))) - (hl.q.y - ra9Var.getPaddingTop()));
-    }
-
-    @Override
-    public final int b() {
-        return e() + 3;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i != 0 && i != b() - 1) {
-            if (i == 1) {
-                return 1;
-            }
-            return 2;
-        }
-        return 0;
-    }
-
-    @Override
-    public final int e() {
-        int size;
-        cv4 cv4Var = this.c;
-        List list = cv4Var.g0;
-        if (list == null) {
-            size = 0;
-        } else {
-            size = list.size();
-        }
-        if (cv4Var.d0) {
-            return size + 1;
-        }
-        if (cv4Var.e0) {
-            return cv4Var.c0.size() + size;
-        }
-        return size;
-    }
-
-    @Override
-    public final void t(ub9 ub9Var, int i) {
+    public final void b() {
         boolean z;
-        boolean z2;
-        boolean z3;
-        String str;
-        cv4 cv4Var = this.c;
-        ArrayList arrayList = cv4Var.k0;
-        ArrayList arrayList2 = cv4Var.c0;
-        int i2 = ub9Var.f;
-        View view = ub9Var.a;
-        int i3 = -1;
-        if (i2 == 0) {
-            zu4 zu4Var = (zu4) view;
-            if (i == 0) {
-                i3 = cv4Var.getPadding();
-            }
-            zu4Var.a = i3;
-        } else if (i2 == 2) {
-            yu4 yu4Var = (yu4) view;
-            boolean z4 = true;
-            if (i == 2) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (i == 4) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            yu4Var.V = z;
-            yu4Var.W = z2;
-            yu4Var.N = new vu4(this, yu4Var, (byte) 0);
-            yu4Var.O = new vu4(this, yu4Var, (byte) 1);
-            int i4 = i - 2;
-            if (cv4Var.d0) {
-                if (i4 == 0) {
-                    yu4Var.f(-1, false, false);
-                    yu4Var.e(arrayList2.size(), (zbb) arrayList2.get(0));
-                    return;
-                }
-                i4 = i - 3;
-            } else if (cv4Var.e0) {
-                if (i4 >= 0 && i4 < arrayList2.size()) {
-                    yu4Var.f(-1, false, false);
-                    yu4Var.e(0, (zbb) arrayList2.get(i4));
-                    return;
-                }
-                i4 -= arrayList2.size();
-            }
-            List list = cv4Var.g0;
-            if (list != null && i4 >= 0 && i4 < list.size()) {
-                uq6 uq6Var = (uq6) cv4Var.g0.get(i4);
-                if (arrayList.isEmpty() && !cv4Var.R) {
-                    z3 = false;
-                } else {
-                    z3 = true;
-                }
-                int indexOf = arrayList.indexOf(uq6Var);
-                if (yu4Var.T != uq6Var) {
-                    z4 = false;
-                }
-                yu4Var.f(indexOf, z3, z4);
-                yu4Var.T = uq6Var;
-                if (uq6Var != null && uq6Var.b && !uq6Var.d()) {
-                    str = hl.h0(uq6Var.E, false, false);
-                } else {
-                    str = null;
-                }
-                yu4Var.g(str);
-                yu4Var.G = null;
-                if (uq6Var == null) {
-                    yu4Var.P = null;
-                } else if (uq6Var.b) {
-                    yu4Var.P = xd6.M0(2131753918, null) + ", " + xd6.z(uq6Var.E);
-                } else {
-                    yu4Var.P = xd6.M0(2131753933, null);
-                }
-                yu4Var.b(uq6Var);
-                yu4Var.invalidate();
-                if (cv4Var.N) {
-                    yu4Var.J.setOnClickListener(new c0(this, uq6Var, yu4Var, (byte) 29));
-                }
-            }
+        int i = zsb.h5;
+        boolean z2 = false;
+        if (yn2.h(zsb.w0(null, i, false)) < 0.5d) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.w = z;
+        this.x = yn2.f(this.l, zsb.w0(null, this.z, false), zsb.w0(null, this.B, false));
+        this.y = yn2.f(this.l, zsb.w0(null, this.A, false), zsb.w0(null, this.C, false));
+        if (this.D && yn2.h(zsb.w0(null, i, false)) < 0.5d) {
+            z2 = true;
+        }
+        this.F = z2;
     }
 
     @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        View yu4Var;
+    public final void onDrawFrame(GL10 gl10) {
         float f;
-        float f2;
-        cv4 cv4Var = this.c;
-        if (i == 0) {
-            yu4Var = new zu4(cv4Var, cv4Var.getContext());
-        } else if (i == 1) {
-            Context context = cv4Var.getContext();
-            boolean z = cv4Var.M;
-            b6 b6Var = new b6(context, (byte) 15);
-            if (z) {
-                f = 14.0f;
-            } else {
-                f = 16.0f;
-            }
-            b6Var.setPadding(hl.M(f), hl.M(16.0f), hl.M(8.0f), hl.M(10.0f));
-            TextView textView = new TextView(context);
-            textView.setTextSize(1, 16.0f);
-            textView.setTextColor(-1);
-            textView.setTypeface(hl.o());
-            textView.setText(cv4Var.getTitle());
-            if (z) {
-                f2 = 32.0f;
-            } else {
-                f2 = 0.0f;
-            }
-            b6Var.addView(textView, rwe.d(-1, -1.0f, 119, 0.0f, 0.0f, f2, 0.0f));
-            cv4Var.l0 = b6Var;
-            yu4Var = b6Var;
+        GLES20.glClear(16640);
+        GLES20.glEnable(2929);
+        float[] fArr = this.o;
+        if (this.E == 4) {
+            f = 40.0f;
         } else {
-            yu4Var = new yu4(cv4Var.getContext(), cv4Var.b, cv4Var.P, cv4Var.N);
+            f = 0.0f;
         }
-        return new ub9(yu4Var);
-    }
-
-    @Override
-    public final void y(ub9 ub9Var) {
-        boolean z;
-        cv4 cv4Var = this.c;
-        ArrayList arrayList = cv4Var.k0;
-        if (ub9Var.f == 2) {
-            yu4 yu4Var = (yu4) ub9Var.a;
-            Object obj = yu4Var.T;
-            if (obj instanceof uq6) {
-                uq6 uq6Var = (uq6) obj;
-                if (arrayList.isEmpty() && !cv4Var.R) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                yu4Var.f(arrayList.indexOf(uq6Var), z, false);
+        Matrix.setLookAtM(fArr, 0, 0.0f, f, 100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.setIdentityM(this.p, 0);
+        Matrix.translateM(this.p, 0, 0.0f, this.e, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.i) - this.j, 1.0f, 0.0f, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.d) - this.f, 0.0f, 1.0f, 0.0f);
+        Matrix.multiplyMM(this.m, 0, this.o, 0, this.p, 0);
+        float[] fArr2 = this.m;
+        Matrix.multiplyMM(fArr2, 0, this.n, 0, fArr2, 0);
+        no5 no5Var = this.c;
+        if (no5Var != null) {
+            no5Var.b = (float) Math.toRadians(this.d + this.f);
+            this.c.c = (float) Math.toRadians(this.i + this.j);
+            this.c.d = (float) Math.toRadians(this.g);
+            this.c.e = this.h;
+            no5 no5Var2 = this.c;
+            no5Var2.getClass();
+            no5Var2.J = this.w;
+            no5Var2.E = this.x;
+            no5Var2.F = this.y;
+            float[] fArr3 = this.m;
+            float[] fArr4 = this.p;
+            int i = this.a;
+            int i2 = this.b;
+            float f2 = this.s;
+            float f3 = this.u;
+            float f4 = this.t;
+            float f5 = this.v;
+            float f6 = this.k;
+            float f7 = this.l;
+            float f8 = this.G;
+            if (no5Var2.a != null) {
+                float min = Math.min(1.0f, (Math.max(0.0f, Math.min(f8, 0.1f)) / 0.22f) + no5Var2.z);
+                no5Var2.z = min;
+                ym3 ym3Var = no5Var2.a;
+                ym3Var.B = no5Var2.e;
+                ym3Var.C = (byte) 0;
+                ym3Var.c(i, i2, no5Var2.b, no5Var2.c, no5Var2.d, f8, min * no5Var2.A, f6, false);
                 return;
             }
-            yu4Var.f(-1, false, false);
+            if (no5Var2.Z != null) {
+                GLES20.glBindTexture(3553, no5Var2.o);
+                GLUtils.texImage2D(3553, 0, no5Var2.Z, 0);
+                no5Var2.Z = null;
+            }
+            GLES20.glUniform1i(no5Var2.l, 0);
+            GLES20.glUniform1f(no5Var2.s, no5Var2.x);
+            GLES20.glUniform1f(no5Var2.t, no5Var2.z);
+            GLES20.glUniform1f(no5Var2.v, f6);
+            GLES20.glUniform1f(no5Var2.w, f7);
+            GLES20.glUniformMatrix4fv(no5Var2.g, 1, false, fArr3, 0);
+            GLES20.glUniformMatrix4fv(no5Var2.h, 1, false, fArr4, 0);
+            GLES20.glUniform1f(no5Var2.K, no5Var2.B);
+            GLES20.glUniform1f(no5Var2.L, no5Var2.C);
+            GLES20.glUniform1f(no5Var2.M, no5Var2.D);
+            GLES20.glUniform1f(no5Var2.P, no5Var2.G);
+            GLES20.glUniform3f(no5Var2.N, Color.red(no5Var2.E) / 255.0f, Color.green(no5Var2.E) / 255.0f, Color.blue(no5Var2.E) / 255.0f);
+            GLES20.glUniform3f(no5Var2.O, Color.red(no5Var2.F) / 255.0f, Color.green(no5Var2.F) / 255.0f, Color.blue(no5Var2.F) / 255.0f);
+            GLES20.glUniform3f(no5Var2.Q, Color.red(no5Var2.H) / 255.0f, Color.green(no5Var2.H) / 255.0f, Color.blue(no5Var2.H) / 255.0f);
+            GLES20.glUniform3f(no5Var2.R, Color.red(no5Var2.I) / 255.0f, Color.green(no5Var2.I) / 255.0f, Color.blue(no5Var2.I) / 255.0f);
+            GLES20.glUniform2f(no5Var2.S, i, i2);
+            GLES20.glUniform4f(no5Var2.T, f2, f3, f4, f5);
+            GLES20.glUniform1i(no5Var2.W, no5Var2.J ? 1 : 0);
+            float f9 = no5Var2.d0 + f8;
+            no5Var2.d0 = f9;
+            GLES20.glUniform1f(no5Var2.X, f9);
+            for (int i3 = 0; i3 < no5Var2.a0; i3++) {
+                int i4 = i3 * 3;
+                GLES20.glBindBuffer(34962, no5Var2.c0[i4]);
+                GLES20.glVertexAttribPointer(no5Var2.q, 2, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, no5Var2.c0[i4 + 1]);
+                GLES20.glVertexAttribPointer(no5Var2.r, 3, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, no5Var2.c0[i4 + 2]);
+                GLES20.glVertexAttribPointer(no5Var2.p, 3, 5126, false, 0, 0);
+                GLES20.glUniform1i(no5Var2.U, i3);
+                GLES20.glUniform1i(no5Var2.V, no5Var2.b0);
+                GLES20.glDrawArrays(4, 0, no5Var2.y[i3] / 3);
+            }
+            float f10 = no5Var2.z;
+            if (f10 < 1.0f) {
+                float f11 = f10 + 0.07272727f;
+                no5Var2.z = f11;
+                if (f11 > 1.0f) {
+                    no5Var2.z = 1.0f;
+                }
+            }
+            float f12 = no5Var2.x + 5.0E-4f;
+            no5Var2.x = f12;
+            if (f12 > 1.0f) {
+                no5Var2.x = f12 - 1.0f;
+            }
+        }
+    }
+
+    @Override
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        float f;
+        this.a = i;
+        this.b = i2;
+        GLES20.glViewport(0, 0, i, i2);
+        float f2 = i / i2;
+        if (this.E == 4) {
+            f = 12.0f;
+        } else {
+            f = 53.13f;
+        }
+        Matrix.perspectiveM(this.n, 0, f, f2, 1.0f, 200.0f);
+    }
+
+    @Override
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        no5 no5Var = this.c;
+        if (no5Var != null) {
+            ym3 ym3Var = no5Var.a;
+            if (ym3Var != null) {
+                ym3Var.b();
+                no5Var.a = null;
+            } else {
+                GLES20.glDeleteProgram(no5Var.f);
+            }
+        }
+        no5 no5Var2 = new no5(this.q, this.E);
+        this.c = no5Var2;
+        Bitmap bitmap = this.r;
+        if (bitmap != null && no5Var2.a == null) {
+            no5Var2.Z = bitmap;
+        }
+        if (this.F) {
+            no5Var2.B = 1.0f;
+            no5Var2.C = 0.2f;
         }
     }
 }

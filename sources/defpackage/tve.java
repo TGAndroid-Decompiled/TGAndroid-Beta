@@ -1,86 +1,66 @@
 package defpackage;
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.ServiceConfigurationError;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
 public abstract class tve {
-    public static final Logger a = Logger.getLogger(sse.class.getName());
-    public static final String b = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+    public static int a(byte b) {
+        if (b < 0) {
+            return b + 256;
+        }
+        return b;
+    }
 
-    public static yte a() {
-        String str;
-        String str2;
-        ClassLoader classLoader = tve.class.getClassLoader();
-        if (!yte.class.equals(yte.class)) {
-            if (!yte.class.getPackage().equals(tve.class.getPackage())) {
-                wd6.i(yte.class.getName());
-                return null;
-            }
-            str = yte.class.getPackage().getName() + ".BlazeGenerated" + yte.class.getSimpleName() + "Loader";
-        } else {
-            str = b;
-        }
+    public static String b(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
         try {
-            try {
-                try {
-                    ls2.t(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
-                    throw null;
-                } catch (IllegalAccessException e) {
-                    throw new IllegalStateException(e);
-                } catch (InstantiationException e2) {
-                    throw new IllegalStateException(e2);
-                }
-            } catch (NoSuchMethodException e3) {
-                throw new IllegalStateException(e3);
-            } catch (InvocationTargetException e4) {
-                throw new IllegalStateException(e4);
-            }
-        } catch (ClassNotFoundException unused) {
-            try {
-                ArrayList arrayList = new ArrayList();
-                for (Object obj : Arrays.asList(new tve[0])) {
-                    try {
-                        if (obj == null) {
-                            throw null;
-                        }
-                        throw new ClassCastException();
-                        break;
-                    } catch (ServiceConfigurationError e5) {
-                        Level level = Level.SEVERE;
-                        String simpleName = yte.class.getSimpleName();
-                        if (simpleName.length() != 0) {
-                            str2 = "Unable to load ".concat(simpleName);
-                        } else {
-                            str2 = new String("Unable to load ");
-                        }
-                        a.logp(level, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", str2, (Throwable) e5);
-                    }
-                }
-                if (arrayList.size() == 1) {
-                    return (yte) arrayList.get(0);
-                }
-                if (arrayList.size() == 0) {
-                    return null;
-                }
-                try {
-                    return (yte) yte.class.getMethod("combine", Collection.class).invoke(null, arrayList);
-                } catch (IllegalAccessException e6) {
-                    qja.k(e6);
-                    return null;
-                } catch (NoSuchMethodException e7) {
-                    qja.k(e7);
-                    return null;
-                } catch (InvocationTargetException e8) {
-                    qja.k(e8);
-                    return null;
-                }
-            } catch (Throwable th) {
-                throw new ServiceConfigurationError(th.getMessage(), th);
-            }
+            return new String(bArr, "ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            nmb.h(e);
+            return null;
         }
+    }
+
+    public static double c(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        return (((((bArr[0] << 24) & (-16777216)) | ((bArr[1] << 16) & 16711680)) | ((bArr[2] << 8) & 65280)) | (bArr[3] & 255)) / 1.073741824E9d;
+    }
+
+    public static double d(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        return (((((bArr[0] << 24) & (-16777216)) | ((bArr[1] << 16) & 16711680)) | ((bArr[2] << 8) & 65280)) | (bArr[3] & 255)) / 65536.0d;
+    }
+
+    public static float e(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[2];
+        byteBuffer.get(bArr);
+        return ((short) (((short) ((bArr[0] << 8) & 65280)) | (bArr[1] & 255))) / 256.0f;
+    }
+
+    public static int f(ByteBuffer byteBuffer) {
+        return a(byteBuffer.get()) + (a(byteBuffer.get()) << 8);
+    }
+
+    public static long g(ByteBuffer byteBuffer) {
+        long j = byteBuffer.getInt();
+        if (j < 0) {
+            return j + 4294967296L;
+        }
+        return j;
+    }
+
+    public static long h(ByteBuffer byteBuffer) {
+        long g = g(byteBuffer) << 32;
+        if (g >= 0) {
+            return g(byteBuffer) + g;
+        }
+        kk4.j("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
+        return 0L;
+    }
+
+    public static int i(ByteBuffer byteBuffer) {
+        return a(byteBuffer.get());
     }
 }

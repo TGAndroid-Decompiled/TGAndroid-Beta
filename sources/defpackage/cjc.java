@@ -1,62 +1,46 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class cjc extends o3 {
-    public static final yj3 h;
-    public static final yj3 n;
-    public static final yj3 r;
-    public int e;
-    public int[] f;
+import android.graphics.Point;
+import android.view.View;
+public final class cjc implements View.OnLayoutChangeListener {
+    public Boolean a;
+    public boolean b;
+    public final ds9 c;
 
-    static {
-        f94 f94Var = new f94(cjc.class, "VideoMediaHeaderBox.java");
-        h = f94Var.e(f94Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
-        n = f94Var.e(f94Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
-        r = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
-        f94Var.e(f94Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
-        f94Var.e(f94Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
+    public cjc(ds9 ds9Var, View view) {
+        this.c = ds9Var;
+        qua quaVar = new qua((Object) view, (tm4) qua.p, 0.0f);
+        ds9Var.c = quaVar;
+        quaVar.m.a(1.0f);
+        ((qua) ds9Var.c).m.b(350.0f);
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = tue.f(byteBuffer);
-        this.f = new int[3];
-        for (int i = 0; i < 3; i++) {
-            this.f[i] = tue.f(byteBuffer);
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z;
+        Point point = gl.q;
+        if (point.x > point.y) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        uue.d(this.e, byteBuffer);
-        for (int i : this.f) {
-            uue.d(i, byteBuffer);
+        Boolean bool = this.a;
+        if (bool == null || bool.booleanValue() != z) {
+            this.a = Boolean.valueOf(z);
+            this.b = true;
         }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return 12L;
-    }
-
-    public final String toString() {
-        a3d b = f94.b(r, this, this);
-        qf9.a().getClass();
-        qf9.b(b);
-        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
-        dp1.r(f94.b(h, this, this));
-        sb.append(this.e);
-        sb.append(";opcolor0=");
-        yj3 yj3Var = n;
-        dp1.r(f94.b(yj3Var, this, this));
-        sb.append(this.f[0]);
-        sb.append(";opcolor1=");
-        dp1.r(f94.b(yj3Var, this, this));
-        sb.append(this.f[1]);
-        sb.append(";opcolor2=");
-        dp1.r(f94.b(yj3Var, this, this));
-        return jl9.k(sb, this.f[2], "]");
+        if (i6 != 0 && i6 != i2 && !this.b) {
+            ds9 ds9Var = this.c;
+            ((qua) ds9Var.c).d();
+            if (view.getVisibility() != 0) {
+                view.setTranslationY(0.0f);
+                return;
+            }
+            ((qua) ds9Var.c).m.i = 0.0d;
+            view.setTranslationY((i6 - i2) + 0.0f);
+            ((qua) ds9Var.c).h();
+            return;
+        }
+        this.b = false;
     }
 }

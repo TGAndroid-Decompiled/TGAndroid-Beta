@@ -1,58 +1,49 @@
 package defpackage;
 
-import android.app.AppOpsManager;
+import android.content.ComponentName;
 import android.content.Context;
-import android.os.Binder;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.os.Build;
-import android.os.Process;
-import j$.util.Objects;
+import android.os.Bundle;
 public abstract class d0f {
-    public static int a(Context context, String str, int i, int i2, String str2) {
-        int noteProxyOpNoThrow;
-        if (context.checkPermission(str, i, i2) != -1) {
-            String permissionToOp = AppOpsManager.permissionToOp(str);
-            if (permissionToOp != null) {
-                if (str2 == null) {
-                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
-                    if (packagesForUid != null && packagesForUid.length > 0) {
-                        str2 = packagesForUid[0];
-                    }
-                }
-                int myUid = Process.myUid();
-                String packageName = context.getPackageName();
-                if (myUid == i2 && Objects.equals(packageName, str2)) {
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
-                        int callingUid = Binder.getCallingUid();
-                        int i3 = 1;
-                        if (appOpsManager == null) {
-                            noteProxyOpNoThrow = 1;
-                        } else {
-                            noteProxyOpNoThrow = appOpsManager.checkOpNoThrow(permissionToOp, callingUid, str2);
-                        }
-                        if (noteProxyOpNoThrow == 0) {
-                            String i4 = rr.i(context);
-                            if (appOpsManager != null) {
-                                i3 = appOpsManager.checkOpNoThrow(permissionToOp, i2, i4);
-                            }
-                            noteProxyOpNoThrow = i3;
-                        }
-                    } else {
-                        noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                    }
-                } else {
-                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                }
-                if (noteProxyOpNoThrow != 0) {
-                    return -2;
-                }
-            }
-            return 0;
+    public static Intent a(Context context, ComponentName componentName) {
+        String b = b(context, componentName);
+        if (b == null) {
+            return null;
         }
-        return -1;
+        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
+        if (b(context, componentName2) == null) {
+            return Intent.makeMainActivity(componentName2);
+        }
+        return new Intent().setComponent(componentName2);
     }
 
-    public static int b(Context context, String str) {
-        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
+    public static String b(Context context, ComponentName componentName) {
+        int i;
+        String string;
+        PackageManager packageManager = context.getPackageManager();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 29) {
+            i = 269222528;
+        } else if (i2 >= 24) {
+            i = 787072;
+        } else {
+            i = 640;
+        }
+        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i);
+        String str = activityInfo.parentActivityName;
+        if (str != null) {
+            return str;
+        }
+        Bundle bundle = activityInfo.metaData;
+        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
+            return null;
+        }
+        if (string.charAt(0) == '.') {
+            return context.getPackageName() + string;
+        }
+        return string;
     }
 }

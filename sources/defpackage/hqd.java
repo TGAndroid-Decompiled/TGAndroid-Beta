@@ -1,27 +1,48 @@
 package defpackage;
+public final class hqd implements nsd {
+    public final short a;
 
-import android.os.BadParcelableException;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class hqd {
-    public static final int a = 0;
-
-    static {
-        hqd.class.getClassLoader();
+    public hqd(int i) {
+        this.a = i;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final Class annotationType() {
+        return nsd.class;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof nsd) {
+                nsd nsdVar = (nsd) obj;
+                if (this.a == nsdVar.zza() && gsd.a.equals(nsdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        throw new BadParcelableException(jl9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (gsd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + gsd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final gsd zzb() {
+        return gsd.a;
     }
 }

@@ -1,27 +1,42 @@
 package defpackage;
-public final class k62 implements ngc {
-    public final byte a;
-    public final h72 b;
-    public final int c;
 
-    public k62(h72 h72Var, int i, byte b) {
-        this.a = b;
-        this.b = h72Var;
-        this.c = i;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class k62 extends r7 {
+    public final byte C0;
+    public final gr7 D0;
+
+    public k62(FrameLayout frameLayout, Context context, r6 r6Var, vsb vsbVar, byte b) {
+        super(context, r6Var, 0, 0, false, vsbVar);
+        this.C0 = b;
+        this.D0 = (gr7) frameLayout;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        int i = this.c;
-        h72 h72Var = this.b;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        byte b = this.C0;
+        gr7 gr7Var = this.D0;
         switch (b) {
             case 0:
-                h72Var.h0(i, (kk8) obj);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) gr7Var).O.getText());
+                return;
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((yv4) gr7Var).E.getText());
                 return;
             default:
-                h72Var.h0(i, new pk8((String) obj));
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((pvb) gr7Var).h.getText());
                 return;
         }
+    }
+
+    public k62(pvb pvbVar, Context context, r6 r6Var) {
+        super(context, r6Var, 0);
+        this.C0 = (byte) 2;
+        this.D0 = pvbVar;
     }
 }

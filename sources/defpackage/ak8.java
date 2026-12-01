@@ -1,27 +1,58 @@
 package defpackage;
-public final class ak8 extends aq4 {
-    public final wvb f;
 
-    public ak8(xvb xvbVar) {
-        super(xvbVar);
-        this.f = new wvb();
+import java.util.Locale;
+public final class ak8 {
+    public static final ak8 d = new ak8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
+    public final int c;
+
+    static {
+        String str = ghc.a;
+        e = "0";
+        f = "1";
     }
 
-    @Override
-    public final uvb f(int i, uvb uvbVar, boolean z) {
-        xvb xvbVar = this.e;
-        uvb f = xvbVar.f(i, uvbVar, z);
-        if (xvbVar.m(f.c, this.f, 0L).a()) {
-            Object obj = uvbVar.a;
-            Object obj2 = uvbVar.b;
-            int i2 = uvbVar.c;
-            long j = uvbVar.d;
-            long j2 = uvbVar.e;
-            ea eaVar = ea.c;
-            f.h(obj, obj2, i2, j, j2, true);
-            return f;
+    public ak8(float f2, float f3) {
+        boolean z;
+        if (f2 > 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
-        f.f = true;
-        return f;
+        u1f.f(z);
+        u1f.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ak8.class == obj.getClass()) {
+            ak8 ak8Var = (ak8) obj;
+            if (this.a == ak8Var.a && this.b == ak8Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = ghc.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public ak8(float f2) {
+        this(f2, 1.0f);
     }
 }

@@ -1,36 +1,40 @@
 package defpackage;
-
-import java.util.List;
-public final class y80 extends wz2 {
+public final class y80 extends m03 {
     public final String a;
     public final String b;
-    public final List c;
-    public final wz2 d;
-    public final int e;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public y80(String str, String str2, List list, wz2 wz2Var, int i) {
+    public y80(String str, String str2, String str3, String str4, String str5, String str6) {
         this.a = str;
         this.b = str2;
-        this.c = list;
-        this.d = wz2Var;
-        this.e = i;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = str6;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof wz2) {
-            y80 y80Var = (y80) ((wz2) obj);
-            if (this.a.equals(y80Var.a)) {
-                String str = y80Var.b;
-                String str2 = this.b;
+        if (obj instanceof m03) {
+            y80 y80Var = (y80) ((m03) obj);
+            if (this.a.equals(y80Var.a) && this.b.equals(y80Var.b)) {
+                String str = y80Var.c;
+                String str2 = this.c;
                 if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.c.equals(y80Var.c)) {
-                        wz2 wz2Var = y80Var.d;
-                        wz2 wz2Var2 = this.d;
-                        if (wz2Var2 != null ? wz2Var2.equals(wz2Var) : wz2Var == null) {
-                            if (this.e == y80Var.e) {
+                    String str3 = y80Var.d;
+                    String str4 = this.d;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        String str5 = y80Var.e;
+                        String str6 = this.e;
+                        if (str6 != null ? str6.equals(str5) : str5 == null) {
+                            String str7 = y80Var.f;
+                            String str8 = this.f;
+                            if (str8 != null ? str8.equals(str7) : str7 == null) {
                                 return true;
                             }
                         }
@@ -43,32 +47,50 @@ public final class y80 extends wz2 {
 
     public final int hashCode() {
         int hashCode;
-        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4 = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
         int i = 0;
-        String str = this.b;
+        String str = this.c;
         if (str == null) {
             hashCode = 0;
         } else {
             hashCode = str.hashCode();
         }
-        int hashCode3 = (((hashCode2 ^ hashCode) * 1000003) ^ this.c.hashCode()) * 1000003;
-        wz2 wz2Var = this.d;
-        if (wz2Var != null) {
-            i = wz2Var.hashCode();
+        int i2 = (hashCode4 ^ hashCode) * (-721379959);
+        String str2 = this.d;
+        if (str2 == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str2.hashCode();
         }
-        return ((hashCode3 ^ i) * 1000003) ^ this.e;
+        int i3 = (i2 ^ hashCode2) * 1000003;
+        String str3 = this.e;
+        if (str3 == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = str3.hashCode();
+        }
+        int i4 = (i3 ^ hashCode3) * 1000003;
+        String str4 = this.f;
+        if (str4 != null) {
+            i = str4.hashCode();
+        }
+        return i4 ^ i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Exception{type=");
+        StringBuilder sb = new StringBuilder("Application{identifier=");
         sb.append(this.a);
-        sb.append(", reason=");
+        sb.append(", version=");
         sb.append(this.b);
-        sb.append(", frames=");
+        sb.append(", displayVersion=");
         sb.append(this.c);
-        sb.append(", causedBy=");
+        sb.append(", organization=null, installationUuid=");
         sb.append(this.d);
-        sb.append(", overflowCount=");
-        return jl9.k(sb, this.e, "}");
+        sb.append(", developmentPlatform=");
+        sb.append(this.e);
+        sb.append(", developmentPlatformVersion=");
+        return m00.k(sb, this.f, "}");
     }
 }

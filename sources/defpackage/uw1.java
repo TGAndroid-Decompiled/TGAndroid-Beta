@@ -1,329 +1,207 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class uw1 extends FrameLayout {
+public final class uw1 implements Runnable {
     public final byte a;
     public final ChatActivityEnterView b;
 
-    public uw1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
-        super(context);
+    public uw1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
         this.b = chatActivityEnterView;
     }
 
-    public final Boolean a(Canvas canvas, View view, long j) {
-        return Boolean.valueOf(super.drawChild(canvas, view, j));
-    }
-
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        RectF rectF;
-        jl0 jl0Var;
-        bl0 bl0Var;
-        jl0 jl0Var2;
-        switch (this.a) {
-            case 3:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                if (chatActivityEnterView.J1) {
-                    float f4 = chatActivityEnterView.O1;
-                    float f5 = 0.0f;
-                    if (f4 > 0.0f) {
-                        Paint paint = chatActivityEnterView.N1;
-                        int[] iArr = chatActivityEnterView.R1;
-                        int[] iArr2 = chatActivityEnterView.Q1;
-                        float f6 = 1.0f;
-                        float i = Utilities.i(f4 * 1.25f, 1.0f, 0.0f);
-                        float i2 = Utilities.i((f4 - 0.18f) * 1.25f, 1.0f, 0.0f);
-                        float height = getHeight();
-                        float min = Math.min(height - hl.M(44.0f), chatActivityEnterView.e1(this));
-                        float width = getWidth() - hl.M(2.5f);
-                        ex1 ex1Var = chatActivityEnterView.K0;
-                        int i3 = 0;
-                        if (ex1Var != null && ex1Var.getVisibility() == 0) {
-                            f = 44.0f;
-                            RectF rectF2 = hl.P;
-                            ex1Var.e(rectF2);
-                            ex1Var.getLocationInWindow(iArr2);
-                            getLocationInWindow(iArr);
-                            float f7 = (iArr2[0] - iArr[0]) + rectF2.left;
-                            if (f7 > hl.M(120.0f)) {
-                                width = f7 - hl.M(6.0f);
-                            }
-                        } else {
-                            f = 44.0f;
-                        }
-                        float f8 = 22.0f;
-                        if (chatActivityEnterView.L1 == null && chatActivityEnterView.K1 != null) {
-                            ha2 G0 = chatActivityEnterView.G0();
-                            if (G0 != null && (jl0Var2 = G0.r) != null) {
-                                bl0Var = jl0Var2.w;
-                            } else {
-                                bl0Var = null;
-                            }
-                            if (bl0Var != null) {
-                                jl0 c = chatActivityEnterView.K1.c(this, bl0Var, false);
-                                chatActivityEnterView.L1 = c;
-                                c.s(hl.M(22.0f));
-                                jl0 c2 = chatActivityEnterView.K1.c(this, bl0Var, false);
-                                chatActivityEnterView.M1 = c2;
-                                c2.s(hl.M(22.0f));
-                            }
-                        }
-                        while (i3 < 2) {
-                            if (i3 == 0) {
-                                f2 = i;
-                            } else {
-                                f2 = i2;
-                            }
-                            if (f2 <= f5) {
-                                f3 = f8;
-                            } else {
-                                if (i3 == 0) {
-                                    rectF = hl.P;
-                                    f3 = f8;
-                                    rectF.set(f5, height - hl.M(f), hl.M(f), height);
-                                } else {
-                                    f3 = f8;
-                                    rectF = hl.P;
-                                    rectF.set(hl.M(48.0f), min, width, height);
-                                }
-                                float S1 = hl.S1(0.92f, f6, f2);
-                                canvas.save();
-                                canvas.scale(S1, S1, rectF.centerX(), height - (hl.M(f) / 2.0f));
-                                if (i3 == 0) {
-                                    jl0Var = chatActivityEnterView.L1;
-                                } else {
-                                    jl0Var = chatActivityEnterView.M1;
-                                }
-                                if (jl0Var != null) {
-                                    jl0Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                                    jl0Var.setAlpha((int) (f2 * 255.0f));
-                                    jl0Var.draw(canvas);
-                                } else {
-                                    paint.setColor(xrb.p1(f2, chatActivityEnterView.J0(xrb.Je)));
-                                    canvas.drawRoundRect(rectF, hl.M(f3), hl.M(f3), paint);
-                                }
-                                canvas.restore();
-                            }
-                            i3++;
-                            f8 = f3;
-                            f5 = 0.0f;
-                            f6 = 1.0f;
-                        }
-                    }
-                }
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchHoverEvent(MotionEvent motionEvent) {
-        ex1 ex1Var;
-        float x;
-        switch (this.a) {
-            case 2:
-                if (motionEvent.getAction() != 10) {
-                    float x2 = motionEvent.getX();
-                    float y = motionEvent.getY();
-                    for (int i = 0; i < getChildCount(); i++) {
-                        View childAt = getChildAt(i);
-                        if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
-                            float x3 = childAt.getX() + childAt.getWidth();
-                            if (childAt == this.b.K0) {
-                                x = x3 - ex1Var.l();
-                            } else {
-                                x = childAt.getX();
-                            }
-                            if (x2 >= x && x2 < x3 && y >= childAt.getY() && y < childAt.getY() + childAt.getHeight()) {
-                            }
-                        }
-                    }
-                    return false;
-                }
-                return super.dispatchHoverEvent(motionEvent);
-            default:
-                return super.dispatchHoverEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    public final void run() {
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                gv1 gv1Var = chatActivityEnterView.l0;
-                if (gv1Var != null && gv1Var.getVisibility() == 0) {
-                    return chatActivityEnterView.l0.dispatchTouchEvent(motionEvent);
+                int i = ChatActivityEnterView.X7;
+                mz1 mz1Var = chatActivityEnterView.O3;
+                if (mz1Var != null) {
+                    mz1Var.o(0.0f);
                 }
-                return super.dispatchTouchEvent(motionEvent);
+                chatActivityEnterView.requestLayout();
+                return;
             case 1:
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+            case 23:
+                chatActivityEnterView.q2();
+                return;
             case 2:
-                if (chatActivityEnterView.K && chatActivityEnterView.V7 != 2) {
-                    return super.dispatchTouchEvent(motionEvent);
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(final Canvas canvas, final View view, final long j) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 1:
-                if (view != null && view == chatActivityEnterView.F0) {
-                    return chatActivityEnterView.y0(canvas, new fgc() {
-                        @Override
-                        public final Object run() {
-                            return uw1.this.a(canvas, view, j);
-                        }
-                    });
-                }
-                if (chatActivityEnterView.j6 && view == chatActivityEnterView.f1) {
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            case 2:
-                if (view == chatActivityEnterView.K0 && chatActivityEnterView.i0) {
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        switch (this.a) {
+                int i2 = ChatActivityEnterView.X7;
+                gl.C2(chatActivityEnterView.O);
+                return;
             case 3:
-                if (!this.b.J1 && super.hasOverlappingRendering()) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.hasOverlappingRendering();
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                HashMap hashMap = this.b.C0;
-                if (!hashMap.isEmpty()) {
-                    for (int i5 = 0; i5 < getChildCount(); i5++) {
-                        View childAt = getChildAt(i5);
-                        Float f = (Float) hashMap.get(childAt);
-                        if (f != null) {
-                            childAt.setTranslationX(f.floatValue() - childAt.getLeft());
-                            childAt.animate().translationX(0.0f).setDuration(150L).setInterpolator(v43.f).start();
-                        }
-                    }
-                    hashMap.clear();
+                int i3 = ChatActivityEnterView.X7;
+                if (!chatActivityEnterView.Y2 && !chatActivityEnterView.N2 && chatActivityEnterView.Q3 != null) {
+                    chatActivityEnterView.E0().u();
                     return;
                 }
                 return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
+            case 4:
+                int i4 = ChatActivityEnterView.X7;
+                chatActivityEnterView.a4 = false;
+                chatActivityEnterView.p1();
                 return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        v43 v43Var;
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, i2);
-                int max = Math.max(hl.M(44.0f), getMeasuredHeight());
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                e94 e94Var = chatActivityEnterView.K7;
-                float f = e94Var.f;
-                if (f > 0.0f) {
-                    if (e94Var.h) {
-                        f = e94Var.g;
-                    }
-                    float f2 = max;
-                    if (f != f2) {
-                        e94Var.d = chatActivityEnterView.H0();
-                        e94Var.e = (byte) 0;
-                        v43 v43Var2 = jb2.V;
-                        if (chatActivityEnterView.F1 > 0 && SystemClock.uptimeMillis() < chatActivityEnterView.F1 && (v43Var = chatActivityEnterView.G1) != null) {
-                            v43Var2 = v43Var;
-                        }
-                        e94Var.c = v43Var2;
-                    }
-                    e94Var.a(f2);
-                } else {
-                    e94Var.c(max);
+            case 5:
+                int i5 = ChatActivityEnterView.X7;
+                p31.b0(chatActivityEnterView.E3).T(ue6.M0(2131752684, null)).j();
+                return;
+            case 6:
+                int i6 = ChatActivityEnterView.X7;
+                if (chatActivityEnterView.k7 != 0 && !chatActivityEnterView.v1()) {
+                    chatActivityEnterView.Q(true);
+                    return;
                 }
-                chatActivityEnterView.S();
                 return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 2:
-                super.onSizeChanged(i, i2, i3, i4);
-                setPivotX(i - hl.M(22.0f));
-                setPivotY(i2 - hl.M(22.0f));
-                return;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                if (chatActivityEnterView.K && chatActivityEnterView.V7 != 2) {
-                    return super.onTouchEvent(motionEvent);
+            case 7:
+                int i7 = ChatActivityEnterView.X7;
+                iy1 iy1Var = chatActivityEnterView.F0;
+                if (iy1Var != null) {
+                    iy1Var.setText("");
+                    return;
                 }
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 3:
-                super.setVisibility(i);
-                this.b.I2(true);
+                return;
+            case 8:
+                int i8 = ChatActivityEnterView.X7;
+                iy1 iy1Var2 = chatActivityEnterView.F0;
+                if (iy1Var2 != null) {
+                    iy1Var2.setText("");
+                }
+                chatActivityEnterView.Q(true);
+                return;
+            case 9:
+                int i9 = ChatActivityEnterView.X7;
+                ov1 ov1Var = chatActivityEnterView.E3;
+                if (ov1Var == null || ov1Var.isLastFragment()) {
+                    chatActivityEnterView.V();
+                }
+                chatActivityEnterView.i7 = null;
+                return;
+            case 10:
+                int i10 = ChatActivityEnterView.X7;
+                z97 z97Var = chatActivityEnterView.M0;
+                if (z97Var != null) {
+                    z97Var.f(false);
+                    chatActivityEnterView.M0 = null;
+                }
+                gl.e3(new bw1(chatActivityEnterView, (byte) 1), 120L);
+                return;
+            case 11:
+                int i11 = ChatActivityEnterView.X7;
+                ij.I(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new ux1(chatActivityEnterView), chatActivityEnterView.K4);
+                return;
+            case 12:
+                int i12 = ChatActivityEnterView.X7;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.F1(true, 2147483646, 0, 0L, true);
+                z97 z97Var2 = chatActivityEnterView2.M0;
+                if (z97Var2 != null) {
+                    z97Var2.f(false);
+                    chatActivityEnterView2.M0 = null;
+                    return;
+                }
+                return;
+            case 13:
+                int i13 = ChatActivityEnterView.X7;
+                z97 z97Var3 = chatActivityEnterView.M0;
+                if (z97Var3 != null) {
+                    z97Var3.f(false);
+                    chatActivityEnterView.M0 = null;
+                }
+                gl.e3(new bw1(chatActivityEnterView, (byte) 6), 600L);
+                return;
+            case 14:
+                int i14 = ChatActivityEnterView.X7;
+                z97 z97Var4 = chatActivityEnterView.M0;
+                if (z97Var4 != null) {
+                    z97Var4.f(false);
+                    chatActivityEnterView.M0 = null;
+                }
+                ec.e(chatActivityEnterView.R, chatActivityEnterView.l(), null);
+                chatActivityEnterView.q2();
+                gl.e3(new bw1(chatActivityEnterView, (byte) 2), 320L);
+                return;
+            case 15:
+                int i15 = ChatActivityEnterView.X7;
+                ov1 ov1Var2 = chatActivityEnterView.E3;
+                TL_iv.RichMessage richMessage = chatActivityEnterView.t2;
+                if (richMessage != null && chatActivityEnterView.F0 != null && ov1Var2 != null) {
+                    fg7.s1(chatActivityEnterView.R);
+                    boolean z = r11.a;
+                    nl9 nl9Var = new nl9(richMessage);
+                    nl9Var.e = true;
+                    nl9Var.setResourceProvider(chatActivityEnterView.K4);
+                    nl9Var.K = ov1Var2;
+                    nl9Var.s = ov1Var2.U;
+                    nl9Var.w = ov1Var2.a0;
+                    nl9Var.M = new uw1(chatActivityEnterView, (byte) 21);
+                    nl9Var.L = new uw1(chatActivityEnterView, (byte) 22);
+                    ov1Var2.presentFragment(nl9Var);
+                    return;
+                }
+                return;
+            case 16:
+                int i16 = ChatActivityEnterView.X7;
+                ov1 ov1Var3 = chatActivityEnterView.E3;
+                if (ov1Var3 != null) {
+                    ov1Var3.showDialog(new kp8((e) ov1Var3, 43, true));
+                    return;
+                }
+                return;
+            case 17:
+                int i17 = ChatActivityEnterView.X7;
+                if (!chatActivityEnterView.N2 && !chatActivityEnterView.u3) {
+                    chatActivityEnterView.Q(true);
+                    return;
+                }
+                return;
+            case 18:
+                int i18 = ChatActivityEnterView.X7;
+                chatActivityEnterView.n2(true, true);
+                chatActivityEnterView.W = null;
+                return;
+            case 19:
+                int i19 = ChatActivityEnterView.X7;
+                chatActivityEnterView.s1();
+                return;
+            case 20:
+                int i20 = ChatActivityEnterView.X7;
+                chatActivityEnterView.A0(false);
+                return;
+            case 21:
+                int i21 = ChatActivityEnterView.X7;
+                iy1 iy1Var3 = chatActivityEnterView.F0;
+                if (iy1Var3 != null) {
+                    iy1Var3.setText("");
+                    return;
+                }
+                return;
+            case 22:
+                int i22 = ChatActivityEnterView.X7;
+                iy1 iy1Var4 = chatActivityEnterView.F0;
+                if (iy1Var4 != null) {
+                    iy1Var4.setText("");
+                }
+                chatActivityEnterView.Q(true);
+                return;
+            case 24:
+                int i23 = ChatActivityEnterView.X7;
+                chatActivityEnterView.removeView(chatActivityEnterView.M);
+                return;
+            case 25:
+                int i24 = ChatActivityEnterView.X7;
+                chatActivityEnterView.I();
+                return;
+            case 26:
+                int i25 = ChatActivityEnterView.X7;
+                chatActivityEnterView.m();
                 return;
             default:
-                super.setVisibility(i);
+                int i26 = ChatActivityEnterView.X7;
+                chatActivityEnterView.t0();
                 return;
         }
     }

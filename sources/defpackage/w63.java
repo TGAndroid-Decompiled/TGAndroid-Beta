@@ -1,11 +1,29 @@
 package defpackage;
-public final class w63 extends c4b {
-    public final Object b;
-    public final int c;
 
-    public w63(int i, int i2, Object obj) {
-        super(i2);
-        this.b = obj;
+import android.os.StrictMode;
+import java.util.Locale;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicLong;
+public final class w63 implements ThreadFactory {
+    public static final ThreadFactory e = Executors.defaultThreadFactory();
+    public final AtomicLong a = new AtomicLong();
+    public final String b;
+    public final byte c;
+    public final StrictMode.ThreadPolicy d;
+
+    public w63(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
+        this.b = str;
         this.c = i;
+        this.d = threadPolicy;
+    }
+
+    @Override
+    public final Thread newThread(Runnable runnable) {
+        Thread newThread = e.newThread(new fw2(this, runnable, (byte) 23));
+        Locale locale = Locale.ROOT;
+        long andIncrement = this.a.getAndIncrement();
+        newThread.setName(this.b + " Thread #" + andIncrement);
+        return newThread;
     }
 }

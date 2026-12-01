@@ -1,14 +1,8 @@
 package defpackage;
-public final class qvb {
-    public long a;
-    public final long b;
 
-    public qvb(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final String toString() {
-        return "Entry{count=" + this.a + ", delta=" + this.b + '}';
+import android.graphics.drawable.BitmapDrawable;
+public final class qvb extends BitmapDrawable {
+    public qvb(java.io.File r31, defpackage.qq3 r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qvb.<init>(java.io.File, qq3):void");
     }
 }

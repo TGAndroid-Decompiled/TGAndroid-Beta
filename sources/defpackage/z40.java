@@ -1,32 +1,4 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class z40 extends c4 {
-    public static final Parcelable.Creator<z40> CREATOR = new xyd((byte) 13);
-    public final boolean a;
-
-    public z40(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof z40) || this.a != ((z40) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u2f.s(parcel, r);
-    }
+public abstract class z40 {
+    public static final yn a = new yn("Auth.GOOGLE_SIGN_IN_API", new ru5((byte) 9), new Object());
 }

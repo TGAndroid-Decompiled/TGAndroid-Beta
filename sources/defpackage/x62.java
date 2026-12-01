@@ -1,16 +1,28 @@
 package defpackage;
-public final class x62 extends lc3 {
-    public final h72 F;
 
-    public x62(h72 h72Var) {
-        this.F = h72Var;
+import android.animation.ValueAnimator;
+public final class x62 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final b72 b;
+
+    public x62(b72 b72Var, byte b) {
+        this.a = b;
+        this.b = b72Var;
     }
 
     @Override
-    public final void P(ub9 ub9Var) {
-        if (ub9Var.b() == 0) {
-            h72 h72Var = this.F;
-            h72Var.b.I1(h72Var, 0);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        b72 b72Var = this.b;
+        switch (b) {
+            case 0:
+                b72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b72Var.invalidate();
+                return;
+            default:
+                b72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b72Var.invalidate();
+                return;
         }
     }
 }

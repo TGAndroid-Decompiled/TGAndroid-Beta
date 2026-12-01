@@ -1,14 +1,16 @@
 package defpackage;
+public final class z5d {
+    public final int a;
+    public final long b;
+    public final long c;
+    public long d;
+    public int f;
+    public int e = 30;
+    public final w5d g = new w5d(this, (byte) 1);
 
-import android.view.ActionMode;
-import android.view.SearchEvent;
-import android.view.Window;
-public abstract class z5d {
-    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
-        return callback.onSearchRequested(searchEvent);
-    }
-
-    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
-        return callback.onWindowStartingActionMode(callback2, i);
+    public z5d(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

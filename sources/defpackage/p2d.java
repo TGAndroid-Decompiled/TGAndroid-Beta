@@ -1,92 +1,116 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.TextureView;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-public final class p2d implements Runnable {
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public final class p2d implements TextWatcher {
     public final byte a;
-    public final w2d b;
+    public final ViewGroup b;
 
-    public p2d(w2d w2dVar, byte b) {
+    public p2d(ViewGroup viewGroup, byte b) {
         this.a = b;
-        this.b = w2dVar;
+        this.b = viewGroup;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        w2d w2dVar = this.b;
-        switch (b) {
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        switch (this.a) {
             case 0:
-                s2d s2dVar = w2dVar.g0;
-                jjc jjcVar = w2dVar.a;
-                if (jjcVar != null && jjcVar.c0()) {
-                    s2dVar.c((int) (jjcVar.S() / 1000));
-                    s2dVar.x = (int) (jjcVar.N() / 1000);
-                    s2dVar.invalidate();
-                    hl.e3(w2dVar.j0, 1000L);
+                vt vtVar = (vt) this.b;
+                ImageView imageView = vtVar.K;
+                if (editable.length() > 0 && vtVar.U) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                gl.Q3(imageView, z, true);
+                String obj = editable.toString();
+                o oVar = vtVar.C0;
+                String lowerCase = obj.toLowerCase();
+                li7 li7Var = oVar.X0;
+                if (li7Var != null) {
+                    gl.r(li7Var);
+                    oVar.X0 = null;
+                }
+                if (TextUtils.isEmpty(lowerCase)) {
+                    oVar.F.clear();
+                    oVar.G = lowerCase;
+                    oVar.v0[0].c.E.clear();
+                    oVar.b0(false);
+                    boolean e = oVar.v0[0].e();
+                    m[] mVarArr = oVar.v0;
+                    if (e) {
+                        if (mVarArr[0].getWebView() != null) {
+                            yv0 webView = oVar.v0[0].getWebView();
+                            webView.J = new ws(oVar, (byte) 7);
+                            webView.findAllAsync("");
+                            oVar.f0();
+                        }
+                    } else {
+                        mVarArr[0].b.l1();
+                        oVar.U(0);
+                    }
+                    oVar.Y0 = -1;
+                    return;
+                }
+                int i = oVar.Y0 + 1;
+                oVar.Y0 = i;
+                if (oVar.v0[0].e()) {
+                    oVar.b0(true);
+                    if (oVar.v0[0].getWebView() != null) {
+                        yv0 webView2 = oVar.v0[0].getWebView();
+                        webView2.J = new ws(oVar, (byte) 7);
+                        webView2.findAllAsync(lowerCase);
+                        oVar.f0();
+                        return;
+                    }
+                    return;
+                }
+                li7 li7Var2 = new li7(oVar, lowerCase, i, (byte) 3);
+                oVar.X0 = li7Var2;
+                gl.e3(li7Var2, 400L);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                ak6 ak6Var = (ak6) this.b;
+                nj6 nj6Var = ak6Var.u0;
+                if (ak6Var.t0) {
+                    ak6Var.removeCallbacks(nj6Var);
+                    nj6Var.run();
                     return;
                 }
                 return;
-            default:
-                s2d s2dVar2 = w2dVar.g0;
-                ImageView imageView = w2dVar.e;
-                TextureView textureView = w2dVar.d;
-                w2dVar.a0 = false;
-                Bitmap bitmap = w2dVar.h;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    w2dVar.h = null;
-                }
-                w2dVar.T = true;
-                if (imageView != null) {
-                    try {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap a = oc1.a(width, height);
-                        w2dVar.h = a;
-                        textureView.getBitmap(a);
-                    } catch (Throwable th) {
-                        Bitmap bitmap2 = w2dVar.h;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                            w2dVar.h = null;
-                        }
-                        ed4.g(th, true);
-                    }
-                    if (w2dVar.h != null) {
-                        imageView.setVisibility(0);
-                        imageView.setImageBitmap(w2dVar.h);
-                    } else {
-                        imageView.setImageDrawable(null);
-                    }
-                }
-                w2dVar.V = true;
-                w2dVar.n();
-                w2dVar.o();
-                w2dVar.k();
-                w2dVar.m();
-                ViewGroup viewGroup = (ViewGroup) s2dVar2.getParent();
-                if (viewGroup != null) {
-                    viewGroup.removeView(s2dVar2);
-                }
-                t2d t2dVar = w2dVar.w;
-                s2d s2dVar3 = w2dVar.g0;
-                boolean z = w2dVar.V;
-                int i = w2dVar.h0;
-                int i2 = w2dVar.i0;
-                w2dVar.c.getVideoRotation();
-                TextureView f = t2dVar.f(s2dVar3, z, i, i2, w2dVar.J);
-                w2dVar.n = f;
-                f.setVisibility(4);
-                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
-                if (viewGroup2 != null) {
-                    viewGroup2.removeView(textureView);
-                }
-                s2dVar2.d(false, false);
-                return;
         }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,15 +1,4 @@
 package defpackage;
 public final class vhc {
-    public final byte a;
-    public final byte b;
-
-    public vhc(int i) {
-        this.a = (byte) (i & 224);
-        this.b = (byte) (i & 31);
-    }
-
-    public vhc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+    public static final vhc a = new Object();
 }

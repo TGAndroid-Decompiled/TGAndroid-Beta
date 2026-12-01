@@ -1,6 +1,10 @@
 package defpackage;
-public abstract class bpb {
-    public static final o31 a = new o31((ak2) null, false);
-    public static final o31 b = new o31((ak2) null, true);
-    public static final o31 c = new o31(ak2.d, false);
+public final class bpb {
+    public final String a;
+    public final gp6 b;
+
+    public bpb(String str, gp6 gp6Var) {
+        this.a = str;
+        this.b = gp6Var;
+    }
 }

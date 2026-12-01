@@ -1,55 +1,84 @@
 package defpackage;
-public abstract class zv4 implements Cloneable {
-    public final bw4 a;
-    public bw4 b;
 
-    public zv4(bw4 bw4Var) {
-        this.a = bw4Var;
-        if (!bw4Var.g()) {
-            this.b = bw4Var.i();
-        } else {
-            wd6.i("Default instance must be immutable.");
-            throw null;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.RandomAccess;
+public final class zv4 extends AbstractList implements List, RandomAccess {
+    public final Object[] a;
+    public final kv4[] b;
+    public final eo3 c;
+
+    public zv4(List list, kv4[] kv4VarArr, eo3 eo3Var) {
+        this.a = list.toArray();
+        this.b = kv4VarArr;
+        this.c = eo3Var;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object get(int i) {
+        Object[] objArr = this.a;
+        if (i < objArr.length) {
+            return objArr[i];
+        }
+        return this.c.B(this.b[i - objArr.length]);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        int binarySearch;
+        int i = 0;
+        while (true) {
+            Object[] objArr = this.a;
+            if (i < objArr.length) {
+                if (objArr[i] == obj) {
+                    return i;
+                }
+                i++;
+            } else if (obj instanceof rr6) {
+                kv4 J = this.c.J((rr6) obj);
+                kv4[] kv4VarArr = this.b;
+                if (J != null && (binarySearch = Arrays.binarySearch(kv4VarArr, J, kv4.k)) >= 0 && kv4VarArr[binarySearch] == J) {
+                    return objArr.length + binarySearch;
+                }
+                if (J != null) {
+                    for (int i2 = 0; i2 < kv4VarArr.length; i2++) {
+                        if (kv4VarArr[i2].a == J.a) {
+                            return objArr.length + i2;
+                        }
+                    }
+                    return -1;
+                }
+                return -1;
+            } else {
+                return -1;
+            }
         }
     }
 
-    public final bw4 a() {
-        bw4 b = b();
-        b.getClass();
-        if (bw4.f(b, true)) {
-            return b;
-        }
-        throw new ddc();
+    @Override
+    public final int lastIndexOf(Object obj) {
+        return indexOf(obj);
     }
 
-    public final bw4 b() {
-        boolean g = this.b.g();
-        bw4 bw4Var = this.b;
-        if (!g) {
-            return bw4Var;
-        }
-        bw4Var.getClass();
-        d09 d09Var = d09.c;
-        d09Var.getClass();
-        d09Var.a(bw4Var.getClass()).c(bw4Var);
-        bw4Var.h();
-        return this.b;
+    @Override
+    public final int size() {
+        return this.a.length + this.b.length;
     }
 
-    public final void c() {
-        if (!this.b.g()) {
-            bw4 i = this.a.i();
-            bw4 bw4Var = this.b;
-            d09 d09Var = d09.c;
-            d09Var.getClass();
-            d09Var.a(i.getClass()).b(i, bw4Var);
-            this.b = i;
-        }
-    }
-
-    public final Object clone() {
-        zv4 zv4Var = (zv4) this.a.c(5);
-        zv4Var.b = b();
-        return zv4Var;
+    @Override
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
+        sb.append(this.a.length);
+        sb.append(" + ");
+        return jm9.k(sb, this.b.length, "]");
     }
 }

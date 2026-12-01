@@ -1,4 +1,26 @@
 package defpackage;
-public interface dr2 {
-    Object b0(km2 km2Var);
+
+import android.util.SparseArray;
+public final class dr2 {
+    public static final dr2 a;
+    public static final dr2[] b;
+    dr2 EF0;
+
+    static {
+        Enum r0 = new Enum("NOT_SET", 0);
+        ?? r1 = new Enum("EVENT_OVERRIDE", 1);
+        a = r1;
+        b = new dr2[]{r0, r1};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, r0);
+        sparseArray.put(5, r1);
+    }
+
+    public static dr2 valueOf(String str) {
+        return (dr2) Enum.valueOf(dr2.class, str);
+    }
+
+    public static dr2[] values() {
+        return (dr2[]) b.clone();
+    }
 }

@@ -1,50 +1,45 @@
 package defpackage;
+public final class kbc {
+    public final String a;
+    public final int b;
+    public final short c;
+    public int d;
+    public String e;
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class kbc extends d6 {
-    public final nbc a;
-
-    public kbc(nbc nbcVar) {
-        this.a = nbcVar;
+    public kbc(int i, int i2, int i3) {
+        String str;
+        if (i == Integer.MIN_VALUE) {
+            str = "";
+        } else {
+            str = pp1.n(i, "/");
+        }
+        this.a = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = Integer.MIN_VALUE;
+        this.e = "";
     }
 
-    @Override
-    public final void b(int i) {
-        String M0;
-        zm5 zm5Var;
-        nbc nbcVar = this.a;
-        if (i == -1) {
-            if (nbcVar.H >= 0) {
-                zm5Var = ((e) nbcVar).parentLayout;
-                if (zm5Var.getFragmentStack().size() == 1) {
-                    nbcVar.M0();
-                    return;
-                }
-            }
-            nbcVar.finishFragment();
-        } else if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(nbcVar.getParentActivity());
-            TL_account.Password password = nbcVar.V;
-            if (password != null && password.has_password) {
-                M0 = xd6.M0(2131752559, null);
-            } else {
-                M0 = xd6.M0(2131752551, null);
-            }
-            String M02 = xd6.M0(2131752558, null);
-            String M03 = xd6.M0(2131754946, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.U = M0;
-            idVar.S = M02;
-            alertDialog$Builder.j(M03, new dxb(this, (byte) 3));
-            alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-            nbcVar.showDialog(idVar);
-            TextView textView = (TextView) idVar.c(-1);
-            if (textView != null) {
-                vsb.X(textView, xrb.q7, null);
-            }
+    public final void a() {
+        int i;
+        int i2 = this.d;
+        if (i2 == Integer.MIN_VALUE) {
+            i = this.b;
+        } else {
+            i = i2 + this.c;
         }
+        this.d = i;
+        this.e = this.a + this.d;
+    }
+
+    public final void b() {
+        if (this.d != Integer.MIN_VALUE) {
+            return;
+        }
+        nmb.g("generateNewId() must be called before retrieving ids.");
+    }
+
+    public kbc(int i, int i2) {
+        this(Integer.MIN_VALUE, i, i2);
     }
 }

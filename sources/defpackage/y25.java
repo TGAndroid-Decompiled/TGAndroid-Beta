@@ -1,49 +1,81 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.Signature;
-import android.util.Log;
-public final class y25 {
-    public static y25 b;
-    public final Context a;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.text.TextUtils;
+public class y25 {
+    public static final int a;
+    public static final y25 b;
 
-    public y25(Context context) {
-        this.a = context.getApplicationContext();
+    static {
+        int i = r35.e;
+        a = 12451000;
+        b = new Object();
     }
 
-    public static y25 a(Context context) {
-        y25 y25Var;
-        r0f.h(context);
-        synchronized (y25.class) {
-            y25Var = b;
-            if (y25Var == null) {
-                mef.a(context);
-                y25Var = new y25(context);
-                b = y25Var;
-            }
-        }
-        return y25Var;
-    }
-
-    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y25.b(android.content.pm.PackageInfo, boolean):boolean");
-    }
-
-    public static dwe c(PackageInfo packageInfo, dwe... dweVarArr) {
-        Signature[] signatureArr = packageInfo.signatures;
-        if (signatureArr != null) {
-            if (signatureArr.length != 1) {
-                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
+    public Intent a(int i, Context context, String str) {
+        if (i != 1 && i != 2) {
+            if (i != 3) {
                 return null;
             }
-            k1f k1fVar = new k1f(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < dweVarArr.length; i++) {
-                if (dweVarArr[i].equals(k1fVar)) {
-                    return dweVarArr[i];
+            Uri fromParts = Uri.fromParts("package", "com.google.android.gms", null);
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(fromParts);
+            return intent;
+        } else if (context != null && xne.a(context)) {
+            Intent intent2 = new Intent("com.google.android.clockwork.home.UPDATE_ANDROID_WEAR_ACTION");
+            intent2.setPackage("com.google.android.wearable.app");
+            return intent2;
+        } else {
+            StringBuilder sb = new StringBuilder("gcore_");
+            sb.append(a);
+            sb.append("-");
+            if (!TextUtils.isEmpty(str)) {
+                sb.append(str);
+            }
+            sb.append("-");
+            if (context != null) {
+                sb.append(context.getPackageName());
+            }
+            sb.append("-");
+            if (context != null) {
+                try {
+                    sb.append(x8d.a(context).b(0, context.getPackageName()).versionCode);
+                } catch (PackageManager.NameNotFoundException unused) {
                 }
             }
+            String sb2 = sb.toString();
+            Intent intent3 = new Intent("android.intent.action.VIEW");
+            Uri.Builder appendQueryParameter = Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.gms");
+            if (!TextUtils.isEmpty(sb2)) {
+                appendQueryParameter.appendQueryParameter("pcampaignid", sb2);
+            }
+            intent3.setData(appendQueryParameter.build());
+            intent3.setPackage("com.android.vending");
+            intent3.addFlags(524288);
+            return intent3;
         }
-        return null;
+    }
+
+    public int b(Context context) {
+        return c(context, a);
+    }
+
+    public final int c(Context context, int i) {
+        int c = r35.c(context, i);
+        boolean z = true;
+        if (c != 18) {
+            if (c == 1) {
+                z = r35.d(context);
+            } else {
+                z = false;
+            }
+        }
+        if (z) {
+            return 18;
+        }
+        return c;
     }
 }

@@ -1,136 +1,137 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class yia implements Runnable {
-    public final byte a;
-    public final yma b;
+public final class yia extends pb9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final fl6 e = new fl6();
+    public final fja f;
 
-    public yia(yma ymaVar, byte b) {
-        this.a = b;
-        this.b = ymaVar;
+    public yia(fja fjaVar, Context context) {
+        this.f = fjaVar;
+        this.c = context;
+        E();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        yma ymaVar = this.b;
-        switch (b) {
-            case 0:
-                ymaVar.p2 = (int) ymaVar.S0.c(yma.v2);
-                ymaVar.n();
-                if (ymaVar.b0 != null) {
-                    ymaVar.F1();
-                }
-                tla[] tlaVarArr = ymaVar.n0;
-                if (tlaVarArr != null) {
-                    for (tla tlaVar : tlaVarArr) {
-                        if (tlaVar != null) {
-                            int paddingTop = tlaVar.h.getPaddingTop();
-                            dka dkaVar = tlaVar.h;
-                            int paddingLeft = dkaVar.getPaddingLeft();
-                            int T = ymaVar.T(tlaVar.F);
-                            int paddingRight = tlaVar.h.getPaddingRight();
-                            dka dkaVar2 = tlaVar.h;
-                            int S = ymaVar.S(ymaVar.s0());
-                            dkaVar2.i3 = S;
-                            dkaVar.setPadding(paddingLeft, T, paddingRight, S);
-                            hl.K(tlaVar.h, new bja(tlaVar, paddingTop - tlaVar.h.getPaddingTop(), (byte) 0));
+    public final boolean D(vc9 vc9Var) {
+        if (vc9Var.f != 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void E() {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        fl6 fl6Var = this.e;
+        fl6Var.b();
+        fja fjaVar = this.f;
+        long j = yfc.h(fjaVar.a).n;
+        if (fjaVar.Q1) {
+            TLRPC.Dialog dialog = new TLRPC.Dialog();
+            dialog.id = Long.MAX_VALUE;
+            arrayList.add(dialog);
+            fl6Var.k(dialog.id, dialog);
+        }
+        if (!fg7.s1(fjaVar.a).E.isEmpty()) {
+            TLRPC.Dialog dialog2 = (TLRPC.Dialog) fg7.s1(fjaVar.a).E.get(0);
+            arrayList.add(dialog2);
+            fl6Var.k(dialog2.id, dialog2);
+        }
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = fg7.s1(fjaVar.a).y;
+        for (int i = 0; i < arrayList3.size(); i++) {
+            TLRPC.Dialog dialog3 = (TLRPC.Dialog) arrayList3.get(i);
+            if (dialog3 instanceof TLRPC.TL_dialog) {
+                long j2 = dialog3.id;
+                if (j2 != j && !bh3.B(j2)) {
+                    if (bh3.D(dialog3.id)) {
+                        if (dialog3.folder_id == 1) {
+                            arrayList2.add(dialog3);
+                        } else {
+                            arrayList.add(dialog3);
+                        }
+                        fl6Var.k(dialog3.id, dialog3);
+                    } else {
+                        TLRPC.Chat M0 = fg7.s1(fjaVar.a).M0(Long.valueOf(-dialog3.id));
+                        if (M0 != null && !ae2.r0(M0) && ((!M0.gigagroup || ae2.N(M0)) && (!ae2.T(M0) || M0.creator || (((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.post_messages) || M0.megagroup)))) {
+                            if (dialog3.folder_id == 1) {
+                                arrayList2.add(dialog3);
+                            } else {
+                                arrayList.add(dialog3);
+                            }
+                            fl6Var.k(dialog3.id, dialog3);
                         }
                     }
-                    return;
                 }
-                return;
-            case 1:
-                jj.P(ymaVar.getContext(), ymaVar.y1, ymaVar.I1, new zia(ymaVar));
-                return;
-            case 2:
-                Bundle j = uv6.j(2, "type");
-                j.putLong("dialog_id", -ymaVar.g1.id);
-                lo6 lo6Var = new lo6(j, null);
-                lo6Var.c = ymaVar.g1;
-                ymaVar.y1.presentFragment(lo6Var);
-                return;
-            case 3:
-                e eVar = ymaVar.y1;
-                qfb D = qfb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
-                long j2 = ymaVar.m1;
-                String currentLang = ymaVar.a0.getCurrentLang();
-                D.w0 = j2;
-                D.x0 = currentLang;
-                D.R(null);
-                D.w0 = j2;
-                D.x0 = currentLang;
-                return;
-            case 4:
-                ymaVar.a0.f();
-                return;
-            case 5:
-                vja vjaVar = ymaVar.a0;
-                if (vjaVar.d()) {
-                    vjaVar.h();
-                    return;
-                } else {
-                    vjaVar.f();
-                    return;
-                }
-            case 6:
-                vja vjaVar2 = ymaVar.a0;
-                vjaVar2.b(vjaVar2.getCurrentLang());
-                return;
-            case 7:
-                e eVar2 = ymaVar.y1;
-                eVar2.getMessagesController().b5(false);
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", eVar2.getUserConfig().e());
-                eVar2.presentFragment(new cv1(bundle), true);
-                return;
-            case 8:
-                e eVar3 = ymaVar.y1;
-                try {
-                    qu6 mediaDataController = eVar3.getMediaDataController();
-                    long e = eVar3.getUserConfig().e();
-                    Pattern pattern = qu6.U1;
-                    mediaDataController.z0(e, 0, null);
-                    return;
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
-                    return;
-                }
-            case 9:
-                e eVar4 = ymaVar.y1;
-                TLRPC.User f = eVar4.getUserConfig().f();
-                jj.r(eVar4, false, null, f, false, true, false, true, new r0a(ymaVar, f, (byte) 5));
-                return;
-            case 10:
-                wja wjaVar = ymaVar.b0;
-                wjaVar.getClass();
-                wjaVar.h(new yw8(wjaVar, (byte) 1), null);
-                return;
-            case 11:
-                ymaVar.b0.setReordering(true);
-                return;
-            case 12:
-                if (!ymaVar.n0()) {
-                    ymaVar.C1();
-                    return;
-                }
-                return;
-            case 13:
-                ymaVar.l1(false);
-                cpa cpaVar = ymaVar.I;
-                if (cpaVar != null) {
-                    cpaVar.o(true);
-                } else {
-                    ymaVar.H.o(true);
-                }
-                ymaVar.d1 = 0;
-                return;
-            default:
-                ymaVar.g0();
-                return;
+            }
         }
+        arrayList.addAll(arrayList2);
+        ov1 ov1Var = fjaVar.W1;
+        if (ov1Var != null) {
+            int i2 = ov1Var.a;
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    while (!arrayList.isEmpty() && arrayList.size() < 80) {
+                        arrayList.add((TLRPC.Dialog) m00.g(1, arrayList));
+                    }
+                }
+            } else {
+                ArrayList arrayList4 = new ArrayList(arrayList.subList(0, Math.min(4, arrayList.size())));
+                arrayList.clear();
+                arrayList.addAll(arrayList4);
+            }
+        }
+        f();
+    }
+
+    @Override
+    public final int b() {
+        int size = this.d.size();
+        if (size != 0) {
+            return size + 1;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(defpackage.vc9 r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yia.t(vc9, int):void");
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        float f;
+        fja fjaVar = this.f;
+        Context context = this.c;
+        if (i != 0) {
+            view = new View(context);
+            if (fjaVar.Y1 && fjaVar.f2[1] != null) {
+                f = 109.0f;
+            } else {
+                f = 56.0f;
+            }
+            view.setLayoutParams(new hc9(-1, gl.M(f)));
+        } else {
+            wia wiaVar = new wia(this, context, fjaVar.H0);
+            wiaVar.setLayoutParams(new hc9(-1, gl.M(100.0f)));
+            view = wiaVar;
+        }
+        return new vc9(view);
     }
 }

@@ -1,193 +1,68 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public abstract class vcb extends FrameLayout implements rl4 {
-    public final ucb a;
-    public final FrameLayout b;
-    public final TextView c;
-    public final FrameLayout d;
-    public final TextView e;
-    public final FrameLayout f;
-    public final TextView h;
-    public float n;
-    public float r;
-    public int s;
-    public ValueAnimator w;
-    public ngc x;
-    public ngc y;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
+public final class vcb implements Runnable {
+    public final byte a;
+    public final zcb b;
+    public final ul7 c;
 
-    public vcb(Activity activity) {
-        super(activity);
-        ucb ucbVar = new ucb(this, activity);
-        this.a = ucbVar;
-        ucbVar.setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.b = frameLayout;
-        TextView textView = new TextView(activity);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(hl.o());
-        textView.setTextColor(-1);
-        textView.setText(xd6.M0(2131744277, null));
-        frameLayout.addView(textView, rwe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        ucbVar.addView(frameLayout, rwe.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) {
-            public final vcb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                vcb vcbVar = this.b;
-                switch (b) {
-                    case 0:
-                        vcbVar.b(-1);
-                        return;
-                    case 1:
-                        vcbVar.b(0);
-                        return;
-                    default:
-                        vcbVar.b(1);
-                        return;
-                }
-            }
-        });
-        c3f.a(frameLayout);
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        this.d = frameLayout2;
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(hl.o());
-        textView2.setTextColor(-1);
-        textView2.setText(xd6.M0(2131744231, null));
-        frameLayout2.addView(textView2, rwe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        ucbVar.addView(frameLayout2, rwe.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
-        frameLayout2.setOnClickListener(new View.OnClickListener(this) {
-            public final vcb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                vcb vcbVar = this.b;
-                switch (b) {
-                    case 0:
-                        vcbVar.b(-1);
-                        return;
-                    case 1:
-                        vcbVar.b(0);
-                        return;
-                    default:
-                        vcbVar.b(1);
-                        return;
-                }
-            }
-        });
-        c3f.a(frameLayout2);
-        FrameLayout frameLayout3 = new FrameLayout(activity);
-        this.f = frameLayout3;
-        TextView textView3 = new TextView(activity);
-        this.h = textView3;
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(hl.o());
-        textView3.setTextColor(-1);
-        textView3.setText(xd6.M0(2131744096, null));
-        frameLayout3.addView(textView3, rwe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        ucbVar.addView(frameLayout3, rwe.t(-2, -1, 112, 0, 0, 0, 0));
-        frameLayout3.setOnClickListener(new View.OnClickListener(this) {
-            public final vcb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                vcb vcbVar = this.b;
-                switch (b) {
-                    case 0:
-                        vcbVar.b(-1);
-                        return;
-                    case 1:
-                        vcbVar.b(0);
-                        return;
-                    default:
-                        vcbVar.b(1);
-                        return;
-                }
-            }
-        });
-        c3f.a(frameLayout3);
-        addView(ucbVar, rwe.e(-2, -1, 113));
-    }
-
-    public final void a(int i) {
-        if (this.s == i) {
-            return;
-        }
-        this.s = i;
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
-        this.w = ofFloat;
-        ofFloat.addUpdateListener(new opa(this, (byte) 17));
-        this.w.setDuration(320L);
-        this.w.setInterpolator(v43.h);
-        this.w.start();
-    }
-
-    public final void b(int i) {
-        if (this.s != i) {
-            a(i);
-            ngc ngcVar = this.x;
-            if (ngcVar != null) {
-                ngcVar.a(Integer.valueOf(i));
-            }
-        }
+    public vcb(zcb zcbVar, ul7 ul7Var, byte b) {
+        this.a = b;
+        this.b = zcbVar;
+        this.c = ul7Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (((neb) this).E.H()) {
-            return false;
+    public final void run() {
+        vcb vcbVar;
+        byte b = this.a;
+        ul7 ul7Var = this.c;
+        zcb zcbVar = this.b;
+        switch (b) {
+            case 0:
+                ul7Var.a(zcbVar.d1);
+                return;
+            default:
+                zcbVar.getClass();
+                try {
+                    try {
+                        ycb ycbVar = zcbVar.d1;
+                        ycb ycbVar2 = ycbVar;
+                        if (ycbVar == null) {
+                            ?? obj = new Object();
+                            zcbVar.d1 = obj;
+                            ycbVar2 = obj;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(zcbVar.L.getAbsolutePath());
+                        int t = MediaController.t(mediaExtractor, false);
+                        mediaExtractor.selectTrack(t);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(t);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            ycbVar2.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            ycbVar2.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        zcbVar.d1 = zcbVar.d1;
+                        vcbVar = new vcb(zcbVar, ul7Var, (byte) 0);
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                        zcbVar.d1 = zcbVar.d1;
+                        vcbVar = new vcb(zcbVar, ul7Var, (byte) 0);
+                    }
+                    gl.d3(vcbVar);
+                    return;
+                } catch (Throwable th) {
+                    zcbVar.d1 = zcbVar.d1;
+                    gl.d3(new vcb(zcbVar, ul7Var, (byte) 0));
+                    throw th;
+                }
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override
-    public void setInvert(float f) {
-        this.n = f;
-        this.c.setTextColor(fn2.f(f, -1, -16777216));
-        this.e.setTextColor(fn2.f(f, -1, -16777216));
-        this.h.setTextColor(fn2.f(f, -1, -16777216));
-    }
-
-    public void setOnSwitchModeListener(ngc ngcVar) {
-        this.x = ngcVar;
-    }
-
-    public void setOnSwitchingModeListener(ngc ngcVar) {
-        this.y = ngcVar;
     }
 }

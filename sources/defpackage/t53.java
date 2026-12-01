@@ -1,41 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-public final class t53 extends ImageView {
-    public final byte a = 0;
-    public Object b;
-    public final ViewGroup c;
+import java.util.List;
+public final class t53 {
+    public static final p51 c = new p51(new b41((byte) 2), bo7.b);
+    public static final t53 d;
+    public static final String e;
+    public static final String f;
+    public final zd9 a;
+    public final long b;
 
-    public t53(v53 v53Var, Context context, bj4 bj4Var) {
-        super(context);
-        this.c = v53Var;
-        this.b = bj4Var;
+    static {
+        mr5 mr5Var = or5.b;
+        d = new t53(0L, zd9.e);
+        String str = ghc.a;
+        e = "0";
+        f = "1";
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                v53 v53Var = (v53) this.c;
-                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (v53Var.n || v53Var.f)) {
-                    v53Var.n = false;
-                    v53Var.f = false;
-                    removeCallbacks(v53Var.r);
-                    removeCallbacks(v53Var.h);
-                }
-                super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((bj4) this.b).b).onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    public t53(w79 w79Var, Context context) {
-        super(context);
-        this.c = w79Var;
+    public t53(long j, List list) {
+        this.a = or5.w(c, list);
+        this.b = j;
     }
 }

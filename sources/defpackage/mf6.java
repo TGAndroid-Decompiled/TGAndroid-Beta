@@ -1,49 +1,98 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class mf6 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class mf6 implements RequestDelegate {
     public final byte a;
-    public final rf6 b;
-    public final qf6 c;
+    public final zf6 b;
 
-    public mf6(rf6 rf6Var, qf6 qf6Var, byte b) {
+    public mf6(zf6 zf6Var, byte b) {
         this.a = b;
-        this.b = rf6Var;
-        this.c = qf6Var;
+        this.b = zf6Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        qf6 qf6Var = this.c;
-        rf6 rf6Var = this.b;
+        final zf6 zf6Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = rf6Var.J;
-                arrayList.remove(qf6Var);
-                rf6Var.K.l(qf6Var.a);
-                if (arrayList.isEmpty()) {
-                    rf6.s();
-                }
-                lq7.e().k(284, new Object[0]);
-                return;
-            case 1:
-                ArrayList arrayList2 = rf6Var.J;
-                arrayList2.remove(qf6Var);
-                rf6Var.K.l(qf6Var.a);
-                if (arrayList2.isEmpty()) {
-                    rf6.s();
-                }
-                lq7.e().k(284, new Object[0]);
+                zf6Var.getClass();
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        zf6 zf6Var2 = zf6Var;
+                        switch (b2) {
+                            case 0:
+                                zf6Var2.b.b(false);
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(zf6Var2), null);
+                                    return;
+                                } else {
+                                    zf6Var2.finishFragment();
+                                    return;
+                                }
+                            default:
+                                if (tL_error2 != null) {
+                                    zf6Var2.b.b(false);
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    zf6Var2.b.b(false);
+                                    ksb.y(null, 2131743526, p31.b0(zf6Var2), null);
+                                    return;
+                                } else {
+                                    zf6Var2.finishFragment();
+                                    return;
+                                }
+                        }
+                    }
+                });
                 return;
             default:
-                ArrayList arrayList3 = rf6Var.J;
-                arrayList3.remove(qf6Var);
-                rf6Var.K.l(qf6Var.a);
-                if (arrayList3.isEmpty()) {
-                    rf6.s();
-                }
-                lq7.e().k(284, new Object[0]);
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        zf6 zf6Var2 = zf6Var;
+                        switch (b2) {
+                            case 0:
+                                zf6Var2.b.b(false);
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(zf6Var2), null);
+                                    return;
+                                } else {
+                                    zf6Var2.finishFragment();
+                                    return;
+                                }
+                            default:
+                                if (tL_error2 != null) {
+                                    zf6Var2.b.b(false);
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    zf6Var2.b.b(false);
+                                    ksb.y(null, 2131743526, p31.b0(zf6Var2), null);
+                                    return;
+                                } else {
+                                    zf6Var2.finishFragment();
+                                    return;
+                                }
+                        }
+                    }
+                });
                 return;
         }
     }

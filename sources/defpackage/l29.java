@@ -1,128 +1,188 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class l29 extends View {
-    public final int a;
-    public wl b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class l29 extends c4 {
+    public static final Parcelable.Creator<l29> CREATOR = new bfd((byte) 23);
+    public final o29 a;
+    public final r29 b;
+    public final byte[] c;
+    public final ArrayList d;
+    public final Double e;
+    public final ArrayList f;
+    public final o50 h;
+    public final Integer n;
+    public final bzb r;
+    public final py s;
+    public final h50 w;
+    public final String x;
+    public final ResultReceiver y;
 
-    public l29(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.a = i;
-        paint.setColor(738197503);
-    }
-
-    public String getKey() {
-        return this.f;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        wl wlVar = this.b;
-        if (wlVar != null) {
-            wlVar.b(this);
+    public l29(o29 o29Var, r29 r29Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, o50 o50Var, Integer num, bzb bzbVar, String str, h50 h50Var, String str2, ResultReceiver resultReceiver) {
+        this.y = resultReceiver;
+        if (str2 != null) {
+            try {
+                l29 b = b(new JSONObject(str2));
+                this.a = b.a;
+                this.b = b.b;
+                this.c = b.c;
+                this.d = b.d;
+                this.e = b.e;
+                this.f = b.f;
+                this.h = b.h;
+                this.n = b.n;
+                this.r = b.r;
+                this.s = b.s;
+                this.w = b.w;
+                this.x = str2;
+                return;
+            } catch (JSONException e) {
+                throw new IllegalArgumentException(e);
+            }
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        wl wlVar = this.b;
-        if (wlVar != null) {
-            wlVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        nl nlVar;
-        if (isPressed()) {
-            f = 1.0f;
+        t1f.h(o29Var);
+        this.a = o29Var;
+        t1f.h(r29Var);
+        this.b = r29Var;
+        t1f.h(bArr);
+        this.c = bArr;
+        t1f.h(arrayList);
+        this.d = arrayList;
+        this.e = d;
+        this.f = arrayList2;
+        this.h = o50Var;
+        this.n = num;
+        this.r = bzbVar;
+        if (str != null) {
+            try {
+                this.s = py.a(str);
+            } catch (oy e2) {
+                throw new IllegalArgumentException(e2);
+            }
         } else {
-            f = 0.0f;
+            this.s = null;
         }
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = se4.A(f, f3, 0.35f, f3);
+        this.w = h50Var;
+        this.x = null;
+    }
+
+    public static defpackage.l29 b(org.json.JSONObject r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l29.b(org.json.JSONObject):l29");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof l29) {
+            l29 l29Var = (l29) obj;
+            ArrayList arrayList = l29Var.f;
+            ArrayList arrayList2 = l29Var.d;
+            if (o0f.a(this.a, l29Var.a) && o0f.a(this.b, l29Var.b) && Arrays.equals(this.c, l29Var.c) && o0f.a(this.e, l29Var.e)) {
+                ArrayList arrayList3 = this.d;
+                if (arrayList3.containsAll(arrayList2) && arrayList2.containsAll(arrayList3)) {
+                    ArrayList arrayList4 = this.f;
+                    if (arrayList4 == null) {
+                        if (arrayList != null) {
+                            return false;
+                        }
+                    } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
+                        return false;
+                    }
+                    if (o0f.a(this.h, l29Var.h) && o0f.a(this.n, l29Var.n) && o0f.a(this.r, l29Var.r) && o0f.a(this.s, l29Var.s) && o0f.a(this.w, l29Var.w) && o0f.a(this.x, l29Var.x)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
             }
-            this.h = f;
-            invalidate();
+            return false;
         }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            wl wlVar = this.b;
-            if (wlVar == null || (nlVar = wlVar.k) == null || !nlVar.B()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            wl wlVar2 = this.b;
-            if (wlVar2 != null) {
-                float f5 = width / 2.0f;
-                wlVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                r29.b(canvas, this.b);
-            }
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String valueOf2 = String.valueOf(this.b);
+        String b = hyd.b(this.c);
+        String valueOf3 = String.valueOf(this.d);
+        String valueOf4 = String.valueOf(this.f);
+        String valueOf5 = String.valueOf(this.h);
+        String valueOf6 = String.valueOf(this.r);
+        String valueOf7 = String.valueOf(this.s);
+        String valueOf8 = String.valueOf(this.w);
+        StringBuilder m = ksb.m("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
+        rw6.v(m, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
+        m.append(this.e);
+        m.append(", \n excludeList=");
+        m.append(valueOf4);
+        m.append(", \n authenticatorSelection=");
+        m.append(valueOf5);
+        m.append(", \n requestId=");
+        m.append(this.n);
+        m.append(", \n tokenBinding=");
+        m.append(valueOf6);
+        m.append(", \n attestationConveyancePreference=");
+        m.append(valueOf7);
+        m.append(", \n authenticationExtensions=");
+        m.append(valueOf8);
+        m.append("}");
+        return m.toString();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
-    }
-
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
-        } else if (j == this.d && this.b != null) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        String str;
+        int r = u3f.r(parcel, 20293);
+        u3f.k(parcel, 2, this.a, i);
+        u3f.k(parcel, 3, this.b, i);
+        u3f.c(parcel, 4, this.c);
+        u3f.p(parcel, 5, this.d);
+        Double d = this.e;
+        if (d != null) {
+            u3f.q(parcel, 6, 8);
+            parcel.writeDouble(d.doubleValue());
+        }
+        u3f.p(parcel, 7, this.f);
+        u3f.k(parcel, 8, this.h, i);
+        u3f.i(parcel, 9, this.n);
+        u3f.k(parcel, 10, this.r, i);
+        py pyVar = this.s;
+        if (pyVar == null) {
+            str = null;
         } else {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = wl.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
+            str = pyVar.a;
         }
+        u3f.l(parcel, 11, str);
+        u3f.k(parcel, 12, this.w, i);
+        u3f.l(parcel, 13, this.x);
+        u3f.k(parcel, 14, this.y, i);
+        u3f.s(parcel, r);
     }
 
-    @Override
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
+    public l29(String str) {
+        try {
+            l29 b = b(new JSONObject(str));
+            this.a = b.a;
+            this.b = b.b;
+            this.c = b.c;
+            this.d = b.d;
+            this.e = b.e;
+            this.f = b.f;
+            this.h = b.h;
+            this.n = b.n;
+            this.r = b.r;
+            this.s = b.s;
+            this.w = b.w;
+            this.x = str;
+        } catch (JSONException e) {
+            throw new IllegalArgumentException(e);
         }
     }
 }

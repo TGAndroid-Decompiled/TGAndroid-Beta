@@ -1,39 +1,17 @@
 package defpackage;
+public final class ovd implements dv7 {
+    public static final ovd a = new Object();
 
-import java.io.Serializable;
-public final class ovd extends qud implements Serializable {
-    public final qud a;
-
-    public ovd(qud qudVar) {
-        this.a = qudVar;
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final qud a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        if (obj instanceof ovd) {
-            return this.a.equals(((ovd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+        throw new ClassCastException();
     }
 }

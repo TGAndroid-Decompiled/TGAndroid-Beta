@@ -1,24 +1,46 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gt5 extends c4 {
-    public static final Parcelable.Creator<gt5> CREATOR = new i9f((byte) 8);
-    public String a;
-    public String b;
-    public int c;
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.view.inputmethod.InputContentInfo;
+public final class gt5 implements ht5 {
+    public final InputContentInfo a;
+
+    public gt5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        int i2 = this.c;
-        if (i2 != 1 && i2 != 2 && i2 != 3) {
-            i2 = 0;
-        }
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        u2f.s(parcel, r);
+    public final Uri f() {
+        return this.a.getContentUri();
+    }
+
+    @Override
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
+    }
+
+    @Override
+    public final void h() {
+        this.a.requestPermission();
+    }
+
+    @Override
+    public final Uri i() {
+        return this.a.getLinkUri();
+    }
+
+    @Override
+    public final Object k() {
+        return this.a;
+    }
+
+    @Override
+    public final void n() {
+        this.a.releasePermission();
+    }
+
+    public gt5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

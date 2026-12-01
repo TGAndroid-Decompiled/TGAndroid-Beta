@@ -1,28 +1,46 @@
 package defpackage;
-public final class wrd extends ngd {
-    public static final wrd n = new wrd(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class wrd extends dsd {
+    public final transient int r;
+    public final transient int s;
+    public final dsd w;
 
-    public wrd(Object obj, Object[] objArr, int i) {
-        super((byte) 3);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
-    }
-
-    public static defpackage.wrd c(int r19, java.lang.Object[] r20, defpackage.kp r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wrd.c(int, java.lang.Object[], kp):wrd");
+    public wrd(dsd dsdVar, int i, int i2) {
+        super((byte) 4);
+        this.w = dsdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wrd.get(java.lang.Object):java.lang.Object");
+    public final Object get(int i) {
+        uaf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
     @Override
     public final int size() {
-        return this.h;
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final dsd subList(int i, int i2) {
+        uaf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

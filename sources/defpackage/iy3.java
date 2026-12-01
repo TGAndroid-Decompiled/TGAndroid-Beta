@@ -1,280 +1,232 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class iy3 implements ax2 {
-    public final xy3 a;
+public class iy3 extends yx0 implements gr7 {
+    public static int y1 = 1;
+    public String h1;
+    public int i1;
+    public final fx3 j1;
+    public final gx3 k1;
+    public final vr1 l1;
+    public final hy3 m1;
+    public float n1;
+    public final boolean o1;
+    public final boolean p1;
+    public boolean q1;
+    public int r1;
+    public ew4 s1;
+    public float t1;
+    public lhc u1;
+    public l41 v1;
+    public qhc w1;
+    public final ArrayList x1;
 
-    public iy3(xy3 xy3Var) {
-        this.a = xy3Var;
+    public iy3(vsb vsbVar, Context context, boolean z, boolean z2) {
+        super(1, vsbVar, context, true);
+        int i;
+        this.h1 = null;
+        this.i1 = -1;
+        this.j1 = new TLRPC.Document();
+        this.k1 = new TLRPC.Document();
+        this.n1 = -1.0f;
+        this.x1 = new ArrayList();
+        this.o1 = z;
+        this.p1 = z2;
+        this.F = true;
+        H(zsb.v0(zsb.h5, vsbVar));
+        this.r1 = this.F0;
+        this.w = true;
+        v0(false);
+        this.b = new ix3(this, context);
+        vr1 vr1Var = new vr1((byte) 2, context, this);
+        this.l1 = vr1Var;
+        if (z) {
+            i = 0;
+        } else {
+            i = y1;
+        }
+        vr1Var.b = i;
+        vr1Var.setAdapter(new hx3(this, z, context));
+        this.b.addView(vr1Var, rxe.e(-1, -1, 87));
+        new s06(this.b, false, new ex3(this, (byte) 0));
+        if (!z) {
+            hy3 hy3Var = new hy3(context);
+            this.m1 = hy3Var;
+            hy3Var.H = new ex3(this, (byte) 1);
+            hy3Var.G = vr1Var.b;
+            hy3Var.invalidate();
+            this.b.addView(hy3Var, rxe.e(-1, -2, 87));
+        }
+        kr7.f(this.a).b(this, kr7.x0);
+        kr7.f(this.a).b(this, kr7.B0);
+        boolean z3 = zd4.j;
+        if (!z) {
+            nv6.d0(this.a).D(5);
+            nv6.d0(this.a).y();
+            nv6.d0(this.a).Y0(true, true, false, 0);
+        }
+        nv6.d0(this.a).D(0);
+        nv6.d0(this.a).Y0(false, true, false, 0);
+        nv6.d0(this.a).Y0(false, true, false, 2);
+        nv6.d0(this.a).Y0(false, true, false, 7);
     }
 
     @Override
     public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final boolean B(TLRPC.Document document) {
-        if (wec.h(wec.t0).p() && a77.H2(document)) {
+        if (this.l1.getTranslationY() >= ((int) this.n1)) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override
-    public final void G(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(a77.U(document));
-        valueOf.setSpan(new hm(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
-        if (hl.g(valueOf)) {
-            xy3 xy3Var = this.a;
-            new e31((FrameLayout) xy3Var.b, xy3Var.J0).i(xd6.M0(2131751141, null)).j();
-        }
-    }
-
-    @Override
-    public final boolean H() {
-        return false;
-    }
-
-    @Override
-    public final jw5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final boolean Q(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final Boolean T(TLRPC.Document document) {
-        TLRPC.User f;
-        boolean z;
-        if (!wec.h(wec.t0).p() || !a77.H2(document) || (f = wec.h(wec.t0).f()) == null) {
-            return null;
-        }
-        Long i = jfc.i(f);
-        if (document != null && (i == null || i.longValue() != document.id)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final boolean U() {
+    public boolean A0(Runnable runnable) {
         return true;
     }
 
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        e eVar = this.a.m1;
-        if (eVar instanceof cv1) {
-            return ((cv1) eVar).V7();
-        }
-        return false;
-    }
-
-    @Override
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final boolean j(int i) {
-        e eVar = this.a.m1;
-        if ((eVar instanceof cv1) && ((cv1) eVar).M4()) {
-            if (!wec.h(wec.t0).p()) {
-                if (((cv1) eVar).i() != null && jfc.D(((cv1) eVar).i())) {
-                    return true;
+    public final void B0() {
+        View[] viewPages;
+        by3 by3Var;
+        this.d = false;
+        this.c.animate().translationY(0.0f).setDuration(250L).setInterpolator(gb.w).start();
+        for (View view : this.l1.getViewPages()) {
+            if (view instanceof xx3) {
+                by3 by3Var2 = ((xx3) view).f;
+                if (by3Var2 != null) {
+                    gl.u1(by3Var2.e);
                 }
-                return false;
+            } else if ((view instanceof rx3) && (by3Var = ((rx3) view).d) != null) {
+                gl.u1(by3Var.e);
             }
-            return true;
         }
-        return false;
+    }
+
+    public final void C0(int i) {
+        if (y0(Integer.valueOf(i))) {
+            if ((i != 1 || A0(new lm3(this, i, (byte) 3))) && ((Boolean) this.w1.a(Integer.valueOf(i))).booleanValue()) {
+                dismiss();
+            }
+        }
+    }
+
+    public final void D0() {
+        boolean z;
+        ArrayList arrayList = this.x1;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            gy3 gy3Var = (gy3) obj;
+            boolean z0 = gy3Var.f.z0(6);
+            ArrayList arrayList2 = gy3Var.c;
+            int size2 = arrayList2.size();
+            int i2 = -1;
+            int i3 = 0;
+            while (true) {
+                z = true;
+                if (i3 >= arrayList2.size()) {
+                    break;
+                }
+                byte b = ((cy3) arrayList2.get(i3)).a;
+                if (b == 6) {
+                    i2 = i3;
+                }
+                if (size2 == arrayList2.size() && (b == 1 || b == 2 || b == 3)) {
+                    size2 = i3;
+                }
+                i3++;
+            }
+            if (i2 < 0) {
+                z = false;
+            }
+            if (z0 != z) {
+                if (z0) {
+                    arrayList2.add(size2, new dy3(gy3Var, 6, 2131231193, ue6.M0(2131744089, null)));
+                } else {
+                    arrayList2.remove(i2);
+                }
+                gy3Var.requestLayout();
+                gy3Var.invalidate();
+            }
+        }
+    }
+
+    public final void E0(qhc qhcVar) {
+        View[] viewPages;
+        this.w1 = qhcVar;
+        for (View view : this.l1.getViewPages()) {
+            if (view instanceof xx3) {
+                wx3 wx3Var = ((xx3) view).c;
+                if (wx3Var.I == null) {
+                    wx3Var.D(null);
+                }
+            }
+        }
     }
 
     @Override
-    public final boolean n() {
-        return false;
+    public final int L() {
+        if (this.b.getMeasuredHeight() <= 0) {
+            return gl.q.y;
+        }
+        return (int) (this.b.getMeasuredHeight() - this.l1.getY());
     }
 
     @Override
-    public final void r(TLRPC.Document document) {
-        TLRPC.EmojiStatus emojiStatus;
-        Object obj;
-        if (document == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = document.id;
-            emojiStatus = tL_emojiStatus;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        View[] viewPages;
+        int i3 = kr7.x0;
+        int i4 = kr7.B0;
+        if (i == i3 || i == i4) {
+            for (View view : this.l1.getViewPages()) {
+                if (view instanceof xx3) {
+                    xx3 xx3Var = (xx3) view;
+                    if (i == i4 || ((xx3Var.a == 0 && ((Integer) objArr[0]).intValue() == 5) || (xx3Var.a == 1 && ((Integer) objArr[0]).intValue() == 0))) {
+                        wx3 wx3Var = xx3Var.c;
+                        if (wx3Var.I == null) {
+                            wx3Var.D(null);
+                        }
+                    }
+                }
+            }
         }
-        TLRPC.User f = wec.h(wec.t0).f();
-        if (f == null) {
-            obj = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            obj = f.emoji_status;
-        }
-        xy3 xy3Var = this.a;
-        ef7.s1(xy3Var.a).v5(emojiStatus, null);
-        hy3 hy3Var = new hy3(this, obj, (byte) 0);
-        if (document == null) {
-            o21 o21Var = new o21(xy3Var.getContext(), xy3Var.J0);
-            o21Var.b.setText(xd6.M0(2131746006, null));
-            o21Var.a.setImageResource(2131232370);
-            u21 u21Var = new u21(xy3Var.J0, xy3Var.getContext(), true);
-            u21Var.b = hy3Var;
-            o21Var.setButton(u21Var);
-            w21.f((FrameLayout) xy3Var.b, o21Var, 1500).j();
-            return;
-        }
-        new e31((FrameLayout) xy3Var.b, xy3Var.J0).r(document, xd6.M0(2131745265, null), xd6.M0(2131743532, null), hy3Var).j();
     }
 
     @Override
-    public final boolean u() {
+    public final void dismiss() {
+        kr7.f(this.a).n(this, kr7.x0);
+        kr7.f(this.a).n(this, kr7.B0);
+        B0();
+        super.dismiss();
+        boolean z = zd4.j;
+    }
+
+    @Override
+    public final void l0() {
+        int v0;
+        super.l0();
+        try {
+            if (this.E0 < 0 && this.F0 == this.r1 && (v0 = zsb.v0(zsb.h5, this.H0)) != this.F0) {
+                this.F0 = v0;
+                this.r1 = v0;
+                t0(v0);
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    public boolean y0(Integer num) {
         return true;
     }
 
-    @Override
-    public final a77 x() {
-        return null;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
-    }
-
-    @Override
-    public final void z(TLRPC.Document document) {
-        xy3 xy3Var = this.a;
-        e eVar = xy3Var.m1;
-        if (eVar instanceof cv1) {
-            ((cv1) eVar).xb(document);
+    public boolean z0(Integer num) {
+        if (num.intValue() != 6) {
+            return true;
         }
-        xy3Var.H0();
-        xy3Var.dismiss();
-    }
-
-    @Override
-    public final void D(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void K(dba dbaVar) {
-    }
-
-    @Override
-    public final void N() {
-    }
-
-    @Override
-    public final void O() {
-    }
-
-    @Override
-    public final void S(String str) {
-    }
-
-    @Override
-    public final void l(String str) {
-    }
-
-    @Override
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q() {
-    }
-
-    @Override
-    public final void w(String str) {
-    }
-
-    @Override
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void t(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override
-    public final void F(CharSequence charSequence, String str, ux1 ux1Var) {
-    }
-
-    @Override
-    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+        return false;
     }
 }

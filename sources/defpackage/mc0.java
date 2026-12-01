@@ -1,113 +1,85 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class mc0 {
-    public final ArrayList a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final float k;
-    public final String l;
+import org.telegram.tgnet.TLRPC;
+public final class mc0 implements su2 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public mc0(ArrayList arrayList, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, float f, String str) {
-        this.a = arrayList;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = f;
-        this.l = str;
+    public mc0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static mc0 a(i18 i18Var) {
-        String str;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        float f;
-        int i7;
-        int i8;
-        try {
-            i18Var.O(4);
-            int A = (i18Var.A() & 3) + 1;
-            if (A != 3) {
-                ArrayList arrayList = new ArrayList();
-                int A2 = i18Var.A() & 31;
-                for (int i9 = 0; i9 < A2; i9++) {
-                    int H = i18Var.H();
-                    int i10 = i18Var.b;
-                    i18Var.O(H);
-                    byte[] bArr = i18Var.a;
-                    byte[] bArr2 = new byte[H + 4];
-                    System.arraycopy(bl2.a, 0, bArr2, 0, 4);
-                    System.arraycopy(bArr, i10, bArr2, 4, H);
-                    arrayList.add(bArr2);
+    @Override
+    public final void accept(Object obj) {
+        byte b = this.a;
+        String str = null;
+        boolean z = true;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                nc0 nc0Var = (nc0) obj3;
+                ic0 ic0Var = (ic0) obj2;
+                oc0[] oc0VarArr = ic0Var.i;
+                kc0 kc0Var = ic0Var.j;
+                if (!nc0Var.F) {
+                    if (obj instanceof TLRPC.UserFull) {
+                        nc0Var.a(ic0.c((TLRPC.User) kc0Var.c, (TLRPC.UserFull) obj, oc0VarArr));
+                        return;
+                    } else if (obj instanceof TLRPC.ChatFull) {
+                        nc0Var.a(ic0.a((TLRPC.Chat) kc0Var.c, (TLRPC.ChatFull) obj, oc0VarArr));
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-                int A3 = i18Var.A();
-                for (int i11 = 0; i11 < A3; i11++) {
-                    int H2 = i18Var.H();
-                    int i12 = i18Var.b;
-                    i18Var.O(H2);
-                    byte[] bArr3 = i18Var.a;
-                    byte[] bArr4 = new byte[H2 + 4];
-                    System.arraycopy(bl2.a, 0, bArr4, 0, 4);
-                    System.arraycopy(bArr3, i12, bArr4, 4, H2);
-                    arrayList.add(bArr4);
+                return;
+            case 1:
+                phc phcVar = (phc) obj2;
+                ri0 ri0Var = (ri0) obj;
+                if (((ri0) obj3).a == 0) {
+                    gl.d3(new un0(phcVar, (byte) 0));
+                    return;
                 }
-                if (A2 > 0) {
-                    sm7 k = hkd.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
-                    int i13 = k.e;
-                    int i14 = k.f;
-                    int i15 = k.p;
-                    int i16 = k.q;
-                    int i17 = k.r;
-                    int i18 = k.s;
-                    float f2 = k.g;
-                    int i19 = k.a;
-                    int i20 = k.b;
-                    int i21 = k.c;
-                    byte[] bArr5 = bl2.a;
-                    str = String.format("avc1.%02X%02X%02X", Integer.valueOf(i19), Integer.valueOf(i20), Integer.valueOf(i21));
-                    i6 = i18;
-                    f = f2;
-                    i7 = i16;
-                    i8 = i17;
-                    i4 = k.i + 8;
-                    i5 = i15;
-                    i2 = i14;
-                    i3 = k.h + 8;
-                    i = i13;
-                } else {
-                    str = null;
-                    i = -1;
-                    i2 = -1;
-                    i3 = -1;
-                    i4 = -1;
-                    i5 = -1;
-                    i6 = 16;
-                    f = 1.0f;
-                    i7 = -1;
-                    i8 = -1;
+                return;
+            case 2:
+                eo0 eo0Var = (eo0) obj2;
+                ri0 ri0Var2 = (ri0) obj;
+                if (((ri0) obj3).a == 0) {
+                    gl.d3(new rz(eo0Var, (byte) 17));
+                    return;
                 }
-                return new mc0(arrayList, A, i, i2, i3, i4, i5, i7, i8, i6, f, str);
-            }
-            throw new IllegalStateException();
-        } catch (ArrayIndexOutOfBoundsException e) {
-            throw l18.a("Error parsing AVC config", e);
+                return;
+            case 3:
+                ((vfb) obj3).v0((gb8) obj2, (Integer) obj);
+                return;
+            case 4:
+                wx4 wx4Var = (wx4) obj2;
+                ri0 ri0Var3 = (ri0) obj;
+                int i = ((ri0) obj3).a;
+                if (i != 0) {
+                    z = false;
+                }
+                if (!z) {
+                    str = ni0.i(i);
+                }
+                gl.d3(new yu6(wx4Var, z, str, (byte) 24));
+                return;
+            default:
+                tf2 tf2Var = (tf2) obj2;
+                ri0 ri0Var4 = (ri0) obj;
+                int i2 = ((ri0) obj3).a;
+                if (i2 != 0) {
+                    z = false;
+                }
+                if (!z) {
+                    str = ni0.i(i2);
+                }
+                gl.d3(new yu6(tf2Var, z, str, (byte) 25));
+                return;
         }
     }
 }

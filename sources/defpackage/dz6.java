@@ -1,32 +1,19 @@
 package defpackage;
+public abstract class dz6 {
+    public abstract void f(int i);
 
-import java.util.List;
-public final class dz6 {
-    public final sq5 a;
-    public final int b;
-    public final long c;
-
-    public dz6(List list, int i, long j) {
-        this.a = sq5.q(list);
-        this.b = i;
-        this.c = j;
+    public void h(int i) {
+        g();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof dz6)) {
-            return false;
-        }
-        dz6 dz6Var = (dz6) obj;
-        if (this.a.equals(dz6Var.a) && this.b == dz6Var.b && this.c == dz6Var.c) {
-            return true;
-        }
-        return false;
+    public abstract void i(int i);
+
+    public void d() {
     }
 
-    public final int hashCode() {
-        return pxe.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+    public void e() {
+    }
+
+    public void g() {
     }
 }

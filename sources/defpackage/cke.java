@@ -1,23 +1,44 @@
 package defpackage;
+public final class cke extends zof {
+    private static final cke zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private int zzi;
+    private int zzj;
+    private int zzk;
+    private int zzl;
+    private int zzm;
+    private int zzn;
+    private int zzo;
+    private boolean zzp;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cke extends c4 {
-    public static final Parcelable.Creator<cke> CREATOR = new w7e((byte) 17);
-    public final int a;
-    public final qyd b;
-
-    public cke(int i, qyd qydVar) {
-        this.a = i;
-        this.b = qydVar;
+    static {
+        ?? zofVar = new zof();
+        zzb = zofVar;
+        zof.e(cke.class, zofVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u2f.k(parcel, 3, this.b, i);
-        u2f.s(parcel, r);
+    public final Object h(int i, zof zofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new yof(zzb);
+                }
+                return new zof();
+            }
+            return new wqf(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", ncf.h, "zzh", tff.h, "zzi", jge.e, "zzj", iof.f, "zzk", gpf.n, "zzl", ck7.f, "zzm", "zzn", "zzo", "zzp"});
+        }
+        return (byte) 1;
     }
 }

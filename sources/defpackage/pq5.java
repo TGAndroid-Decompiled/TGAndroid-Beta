@@ -1,13 +1,16 @@
 package defpackage;
-public final class pq5 extends kq5 {
-    @Override
-    public final lq5 a(Object obj) {
-        c(obj);
-        return this;
-    }
 
-    public final yc9 f() {
-        this.c = true;
-        return sq5.o(this.b, this.a);
-    }
+import android.graphics.drawable.Drawable;
+public final class pq5 {
+    public iq5 a;
+    public String b;
+    public iq5 c;
+    public String d;
+    public iq5 e;
+    public String f;
+    public Drawable g;
+    public long h;
+    public int i;
+    public Object j;
+    public String k;
 }

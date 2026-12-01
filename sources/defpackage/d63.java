@@ -1,24 +1,36 @@
 package defpackage;
-public final class d63 {
-    public final y39 a;
-    public final boolean b;
 
-    public d63(y39 y39Var, boolean z) {
-        this.a = y39Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof d63) {
-            d63 d63Var = (d63) obj;
-            if (d63Var.a.equals(this.a) && d63Var.b == this.b) {
-                return true;
-            }
+import android.os.Bundle;
+import org.json.JSONObject;
+public class d63 extends i33 {
+    public d63(String str, Bundle bundle, byte b) {
+        super(str, bundle);
+        switch (b) {
+            case 2:
+                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                if (str.length() > 0) {
+                    return;
+                }
+                te6.j("password should not be empty");
+                throw null;
+            case 3:
+                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+                if (str.length() != 0) {
+                    try {
+                        new JSONObject(str);
+                        return;
+                    } catch (Exception unused) {
+                    }
+                }
+                te6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
+                throw null;
+            default:
+                bundle.getClass();
+                if (str.length() > 0) {
+                    return;
+                }
+                te6.j("type should not be empty");
+                throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
     }
 }

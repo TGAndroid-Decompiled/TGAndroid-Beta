@@ -1,4 +1,4 @@
 package org.telegram.tgnet;
 public interface QuickAckDelegate {
-    void mo21run();
+    void mo22run();
 }

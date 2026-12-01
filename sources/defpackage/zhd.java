@@ -1,26 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-public final class zhd implements dr2, it3 {
+import java.util.Set;
+public abstract class zhd extends q9d implements Set, j$.util.Set {
+    public transient zgd n;
+
     @Override
-    public final rc0 a(Context context, String str, ht3 ht3Var) {
-        rc0 rc0Var = new rc0();
-        int a = ht3Var.a(context, str, true);
-        rc0Var.b = a;
-        if (a != 0) {
-            rc0Var.c = 1;
-            return rc0Var;
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
-        int b = ht3Var.b(context, str);
-        rc0Var.a = b;
-        if (b != 0) {
-            rc0Var.c = -1;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
-        return rc0Var;
+        return false;
     }
 
     @Override
-    public final Object b0(km2 km2Var) {
-        return new b64(km2Var.d(wi7.class));
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

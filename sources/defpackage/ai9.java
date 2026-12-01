@@ -1,43 +1,51 @@
 package defpackage;
-public final class ai9 {
-    public static final ai9 a;
-    public static final ai9 b;
-    public static final ai9 c;
-    public static final ai9 d;
-    public static final ai9 e;
-    public static final ai9 f;
-    public static final ai9[] h;
-    ai9 EF0;
+public final class ai9 implements Runnable {
+    public final byte a;
+    public final di9 b;
 
-    static {
-        Enum r0 = new Enum("OTHER", 0);
-        Enum r1 = new Enum("ORIENTATION", 1);
-        ?? r3 = new Enum("BYTE_SEGMENTS", 2);
-        a = r3;
-        ?? r5 = new Enum("ERROR_CORRECTION_LEVEL", 3);
-        b = r5;
-        ?? r7 = new Enum("ERRORS_CORRECTED", 4);
-        c = r7;
-        Enum r9 = new Enum("ERASURES_CORRECTED", 5);
-        Enum r11 = new Enum("ISSUE_NUMBER", 6);
-        Enum r13 = new Enum("SUGGESTED_PRICE", 7);
-        Enum r15 = new Enum("POSSIBLE_COUNTRY", 8);
-        Enum r2 = new Enum("UPC_EAN_EXTENSION", 9);
-        Enum r4 = new Enum("PDF417_EXTRA_METADATA", 10);
-        ?? r6 = new Enum("STRUCTURED_APPEND_SEQUENCE", 11);
-        d = r6;
-        ?? r8 = new Enum("STRUCTURED_APPEND_PARITY", 12);
-        e = r8;
-        ?? r10 = new Enum("SYMBOLOGY_IDENTIFIER", 13);
-        f = r10;
-        h = new ai9[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10};
+    public ai9(di9 di9Var, byte b) {
+        this.a = b;
+        this.b = di9Var;
     }
 
-    public static ai9 valueOf(String str) {
-        return (ai9) Enum.valueOf(ai9.class, str);
-    }
-
-    public static ai9[] values() {
-        return (ai9[]) h.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        di9 di9Var = this.b;
+        switch (b) {
+            case 0:
+                wh9 wh9Var = di9Var.c;
+                if (!wh9Var.k.isEmpty()) {
+                    wh9Var.k.clear();
+                    wh9Var.p();
+                    return;
+                }
+                return;
+            case 1:
+                wh9 wh9Var2 = di9Var.c;
+                if (!wh9Var2.l.isEmpty()) {
+                    wh9Var2.l.clear();
+                    wh9Var2.p();
+                    return;
+                }
+                return;
+            case 2:
+                wh9 wh9Var3 = di9Var.c;
+                if (!wh9Var3.m.isEmpty()) {
+                    wh9Var3.m.clear();
+                    wh9Var3.p();
+                    return;
+                }
+                return;
+            case 3:
+                di9Var.c.t(vh9.a);
+                return;
+            case 4:
+                di9Var.c.t(vh9.b);
+                return;
+            default:
+                di9Var.c.t(vh9.c);
+                return;
+        }
     }
 }

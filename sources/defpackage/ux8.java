@@ -1,43 +1,48 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
-public final class ux8 {
-    public final long a;
-    public final TLRPC.Document b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public s3b f;
-    public RadialGradient h;
-    public Paint i;
-    public wl j;
-    public mm k;
-    public final w41 m;
-    public int g = -1;
-    public final RectF l = new RectF();
+public final class ux8 implements Runnable {
+    public final byte a;
+    public final yka b;
 
-    public ux8(vx8 vx8Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        long j;
-        this.m = new w41(vx8Var);
-        this.a = tL_starGiftUnique.id;
-        TLRPC.Document document = tL_starGiftUnique.getDocument();
-        this.b = document;
-        if (document == null) {
-            j = 0;
-        } else {
-            j = document.id;
+    public ux8(yka ykaVar, byte b) {
+        this.a = b;
+        this.b = ykaVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yka ykaVar = this.b;
+        switch (b) {
+            case 0:
+                u1b u1bVar = ykaVar.e;
+                u1bVar.getClass();
+                TL_stars.reorderStarGiftCollections reorderstargiftcollections = new TL_stars.reorderStarGiftCollections();
+                int i = u1bVar.a;
+                reorderstargiftcollections.peer = fg7.s1(i).j1(u1bVar.b);
+                ArrayList arrayList = u1bVar.e;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    reorderstargiftcollections.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
+                }
+                ConnectionsManager.getInstance(i).sendRequest(reorderstargiftcollections, null);
+                u1bVar.j();
+                return;
+            case 1:
+                ykaVar.setReorderingCollections(true);
+                return;
+            case 2:
+                ykaVar.a();
+                return;
+            default:
+                ykaVar.p();
+                return;
         }
-        this.c = j;
-        this.d = ((TL_stars.starGiftAttributeBackdrop) e1b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class)).center_color | (-16777216);
-        this.e = tL_starGiftUnique.slug;
-        this.f = new s3b(1, 6);
-        float M = hl.M(36.0f);
-        float f = (-M) / 2.0f;
-        float f2 = M / 2.0f;
-        this.f.c.set(f, f, f2, f2);
     }
 }

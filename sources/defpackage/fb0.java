@@ -1,17 +1,17 @@
 package defpackage;
-
-import android.app.Activity;
-public final class fb0 extends nb0 {
-    public final eb0 H;
-
-    public fb0(ob0 ob0Var, Activity activity, eb0 eb0Var) {
-        super(ob0Var, activity);
-        this.H = eb0Var;
+public final class fb0 {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && fb0.class == obj.getClass()) {
+            fb0 fb0Var = (fb0) obj;
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.H.invalidate();
+    public final int hashCode() {
+        return 16337;
     }
 }

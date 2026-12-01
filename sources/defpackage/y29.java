@@ -1,24 +1,32 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-public final class y29 implements fd {
-    public final h39 a;
+import org.telegram.messenger.PushListenerController;
+public final class y29 implements Runnable {
+    public final byte a;
+    public final String b;
+    public final String c;
+    public final long d;
 
-    public y29(h39 h39Var) {
-        this.a = h39Var;
+    public y29(String str, String str2, long j, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
     }
 
     @Override
-    public final void u(id idVar, int i) {
-        h39 h39Var = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            h39Var.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        String str = this.c;
+        String str2 = this.b;
+        switch (b) {
+            case 0:
+                PushListenerController.c(j, str2, str);
+                return;
+            default:
+                PushListenerController.h(j, str2, str);
+                return;
         }
     }
 }

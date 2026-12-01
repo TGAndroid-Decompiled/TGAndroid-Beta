@@ -1,39 +1,75 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class j04 extends u75 {
-    public final a34 Q;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+public final class j04 implements TextWatcher {
+    public final EditText a;
+    public i04 b;
+    public boolean c = true;
 
-    public j04(a34 a34Var) {
-        super(5);
-        this.Q = a34Var;
+    public j04(EditText editText) {
+        this.a = editText;
+    }
+
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            py3 a = py3.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
+            }
+            a.e(0, length, editableText);
+            if (selectionStart >= 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionStart, selectionEnd);
+                } else {
+                    Selection.setSelection(editableText, selectionStart);
+                }
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionEnd);
+            }
+        }
     }
 
     @Override
-    public final int n0(int i, xh2 xh2Var, rb9 rb9Var) {
-        int n0 = super.n0(i, xh2Var, rb9Var);
-        a34 a34Var = this.Q;
-        if (n0 != 0 && a34Var.E0.getScrollState() == 1) {
-            a34Var.Y1 = false;
-            a34Var.Z();
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (!editText.isInEditMode() && this.c && py3.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
+            int b = py3.a().b();
+            if (b != 0) {
+                if (b != 1) {
+                    if (b != 3) {
+                        return;
+                    }
+                } else {
+                    py3.a().e(i, i3 + i, (Spannable) charSequence);
+                    return;
+                }
+            }
+            py3 a = py3.a();
+            i04 i04Var = this.b;
+            if (i04Var == null) {
+                i04Var = new i04(editText);
+                this.b = i04Var;
+            }
+            a.f(i04Var);
         }
-        if (a34Var.U0 == null) {
-            t04 t04Var = new t04(a34Var, a34Var.d1, a34Var.u1.a(), a34Var.u1.f(), (byte) 0);
-            a34Var.U0 = t04Var;
-            t04Var.a();
-        }
-        a34Var.U0.b();
-        return n0;
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, rb9 rb9Var, int i) {
-        try {
-            g76 g76Var = new g76(recyclerView.getContext(), 2);
-            g76Var.a = i;
-            v0(g76Var);
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

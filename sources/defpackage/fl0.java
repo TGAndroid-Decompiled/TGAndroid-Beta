@@ -1,74 +1,113 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public final class fl0 extends yxd {
-    public final Paint a = new Paint(1);
-    public final Paint b;
-    public final jl0 c;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public abstract class fl0 {
+    public static final Matrix a = new Matrix();
+    public static final RectF b = new RectF();
+    public static final RectF c = new RectF();
+    public static final ArrayList d = new ArrayList();
+    public static final Matrix e = new Matrix();
+    public static int f;
 
-    public fl0(jl0 jl0Var) {
-        this.c = jl0Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(0);
+    public static void a(yl5 yl5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(yl5Var, canvas, rectF, view, viewGroup, 255);
     }
 
-    @Override
-    public final void b(Canvas canvas, e15 e15Var) {
+    public static void b(yl5 yl5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
         boolean z;
-        jl0 jl0Var = this.c;
-        il0 il0Var = jl0Var.S;
-        int i = jl0Var.c;
-        if (i != 0) {
-            int p1 = xrb.p1(i / 255.0f, jl0Var.y);
-            if (Color.alpha(jl0Var.x) > 0 && i == 255) {
-                float f = jl0Var.X;
-                if (f > 0.0f) {
-                    float f2 = jl0Var.V;
-                    float f3 = jl0Var.W;
-                    int p12 = xrb.p1(f, jl0Var.x);
-                    Paint paint = this.b;
-                    paint.setShadowLayer(f2, 0.0f, f3, p12);
-                    il0Var.d(canvas, paint, jl0Var.U);
+        if (i > 0 && yl5Var != null) {
+            RectF rectF2 = c;
+            if (xnc.c(view, viewGroup, rectF2)) {
+                float f2 = rectF2.left;
+                float f3 = rectF2.top;
+                RectF rectF3 = b;
+                rectF3.set(rectF);
+                rectF3.offset(-f2, -f3);
+                boolean z2 = true;
+                if (f2 == 0.0f && f3 == 0.0f) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                if (i == 255) {
+                    z2 = false;
+                }
+                if (z) {
+                    canvas.save();
+                    canvas.translate(f2, f3);
+                }
+                if (z2) {
+                    canvas.saveLayerAlpha(rectF3, i);
+                }
+                yl5Var.e(canvas, rectF3);
+                if (z2) {
+                    canvas.restore();
+                }
+                if (z) {
+                    canvas.restore();
                 }
             }
-            Rect rect = il0Var.m;
-            float f4 = rect.left;
-            float f5 = jl0Var.d;
-            float f6 = f4 + f5;
-            float f7 = rect.top;
-            float f8 = jl0Var.e;
-            float f9 = f7 + f8;
-            float f10 = rect.right;
-            float f11 = f10 + f5;
-            float f12 = rect.bottom;
-            float f13 = f12 + f8;
-            if (i != 255) {
-                z = true;
-            } else {
-                z = false;
+        }
+    }
+
+    public static void c(Canvas canvas, RectF rectF, View view, w12 w12Var) {
+        if (view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
+            int i = f;
+            ArrayList arrayList = d;
+            if (i == arrayList.size()) {
+                arrayList.add(new RectF());
             }
-            boolean z2 = z;
-            if (z2) {
-                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
-            }
-            canvas.save();
-            canvas.clipPath(il0Var.k);
-            canvas.translate(rect.left, rect.top);
-            canvas.translate(-f6, -f9);
-            e15Var.e(f6, f9, f11, f13, canvas);
-            canvas.restore();
-            if (Color.alpha(p1) > 0) {
-                Paint paint2 = this.a;
-                paint2.setColor(p1);
-                il0Var.c(canvas, paint2);
-            }
-            if (z2) {
-                canvas.restore();
+            int i2 = f;
+            f = i2 + 1;
+            RectF rectF2 = (RectF) arrayList.get(i2);
+            int save = canvas.save();
+            try {
+                canvas.translate(view.getLeft(), view.getTop());
+                rectF2.set(rectF);
+                rectF2.offset(-view.getLeft(), -view.getTop());
+                Matrix matrix = view.getMatrix();
+                if (!matrix.isIdentity()) {
+                    canvas.concat(matrix);
+                    Matrix matrix2 = e;
+                    if (matrix.invert(matrix2)) {
+                        matrix2.mapRect(rectF2);
+                    }
+                }
+                int scrollX = view.getScrollX();
+                int scrollY = view.getScrollY();
+                if (scrollX != 0 || scrollY != 0) {
+                    canvas.translate(-scrollX, -scrollY);
+                    rectF2.offset(scrollX, scrollY);
+                }
+                float alpha = view.getAlpha();
+                if (alpha < 1.0f) {
+                    canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
+                }
+                w12Var.a(canvas, rectF2);
+            } finally {
+                canvas.restoreToCount(save);
+                f--;
             }
         }
+    }
+
+    public static void d(c25 c25Var, View view) {
+        Bitmap bitmap;
+        if (c25Var != null && view != null && view.getWidth() != 0 && view.getHeight() != 0 && (bitmap = c25Var.d) != null && !bitmap.isRecycled() && bitmap.getWidth() != 0 && bitmap.getHeight() != 0) {
+            Matrix matrix = a;
+            matrix.reset();
+            matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
+            c25Var.b.set(matrix);
+        }
+    }
+
+    public static el0 e(ul0 ul0Var, int i, int i2) {
+        return new el0(i, i2, ul0Var);
     }
 }

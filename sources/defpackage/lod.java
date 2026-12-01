@@ -1,17 +1,12 @@
 package defpackage;
-public final class lod implements cu7 {
-    public static final lod a = new Object();
+public abstract class lod {
+    public static final ga4 a;
+    public static final ga4[] b;
 
     static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ga4 ga4Var = new ga4("auth_api_credentials_begin_sign_in", 9L);
+        ga4 ga4Var2 = new ga4("auth_api_credentials_sign_out", 2L);
+        a = ga4Var2;
+        b = new ga4[]{ga4Var, ga4Var2, new ga4("auth_api_credentials_authorize", 1L), new ga4("auth_api_credentials_revoke_access", 1L), new ga4("auth_api_credentials_save_password", 4L), new ga4("auth_api_credentials_get_sign_in_intent", 6L), new ga4("auth_api_credentials_save_account_linking_token", 3L), new ga4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

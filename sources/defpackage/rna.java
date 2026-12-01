@@ -1,91 +1,151 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Map;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.HashMap;
 public final class rna {
-    public final uea a;
-    public final sda b;
-    public final rda c;
-    public final pvb d;
-    public final a83 e;
-    public final yr8 f;
-    public final xx2 g;
-    public hda h;
-    public boolean i;
-    public boolean j;
-    public String k;
+    public boolean g;
+    public boolean h;
+    public int k;
+    public int m;
+    public int n;
+    public boolean o;
+    public int p;
+    public boolean r;
+    public int t;
+    public int u;
+    public boolean v;
+    public boolean w;
+    public final ArrayList a = new ArrayList();
+    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final ArrayList e = new ArrayList();
+    public final int[] f = {0, 0};
+    public final boolean[] i = {false, true};
+    public final int[] j = {0, 0};
+    public boolean l = true;
+    public byte q = 0;
+    public final ArrayList s = new ArrayList();
+    public final nc9 x = new nc9();
 
-    public rna(uea ueaVar, sda sdaVar, rda rdaVar, pvb pvbVar, a83 a83Var, yr8 yr8Var, xx2 xx2Var) {
-        ueaVar.getClass();
-        sdaVar.getClass();
-        rdaVar.getClass();
-        pvbVar.getClass();
-        a83Var.getClass();
-        yr8Var.getClass();
-        xx2Var.getClass();
-        this.a = ueaVar;
-        this.b = sdaVar;
-        this.c = rdaVar;
-        this.d = pvbVar;
-        this.e = a83Var;
-        this.f = yr8Var;
-        this.g = xx2Var;
-        this.k = "";
-        czd.b(yie.a(xx2Var), new nna(this, null, (byte) 0));
-    }
-
-    public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
-            return;
+    public final boolean a(z77 z77Var, int i, boolean z, boolean z2) {
+        SparseArray[] sparseArrayArr = this.b;
+        SparseArray sparseArray = sparseArrayArr[i];
+        int e1 = z77Var.e1();
+        String str = z77Var.Y;
+        if (sparseArray.indexOfKey(e1) >= 0) {
+            return false;
         }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        czd.b(yie.a(this.g), new nna(this, null, (byte) 1));
-    }
-
-    public final void b() {
-        this.i = true;
-        hda hdaVar = this.h;
-        if (hdaVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
-        } else if (hdaVar != null) {
-            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-            if (!d(hdaVar) && !c(hdaVar)) {
-                return;
-            }
-            czd.b(yie.a(this.g), new ik4(this, hdaVar, null, (byte) 1));
-        } else {
-            xt5.e("localSessionData");
-            throw null;
-        }
-    }
-
-    public final boolean c(hda hdaVar) {
-        Map map = hdaVar.c;
-        boolean z = true;
-        yr8 yr8Var = this.f;
-        if (map != null) {
-            yr8Var.getClass();
-            wr8 wr8Var = (wr8) map.get(yr8Var.a());
-            if (wr8Var != null && wr8Var.a == yr8Var.c && xt5.a(wr8Var.b, (String) yr8Var.d.getValue())) {
-                z = false;
-            }
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            hashMap.put(str, arrayList);
+            ArrayList arrayList2 = this.c;
             if (z) {
-                Log.d("FirebaseSessions", "Process " + yr8Var.a() + " is stale");
+                arrayList2.add(0, str);
+            } else {
+                arrayList2.add(str);
             }
-            return z;
         }
-        Log.d("FirebaseSessions", "No process data for " + yr8Var.a());
+        ArrayList arrayList3 = this.a;
+        if (z) {
+            arrayList.add(0, z77Var);
+            arrayList3.add(0, z77Var);
+        } else {
+            arrayList.add(z77Var);
+            arrayList3.add(z77Var);
+        }
+        sparseArrayArr[i].put(z77Var.e1(), z77Var);
+        int[] iArr = this.j;
+        if (!z2) {
+            if (z77Var.e1() > 0) {
+                iArr[i] = Math.min(z77Var.e1(), iArr[i]);
+                this.k = Math.max(z77Var.e1(), this.k);
+            }
+        } else {
+            iArr[i] = Math.max(z77Var.e1(), iArr[i]);
+            this.k = Math.min(z77Var.e1(), this.k);
+        }
+        if (!this.v && z77.K4(z77Var.k)) {
+            this.v = true;
+        }
+        if (!this.w && z77.R3(z77Var.k)) {
+            this.w = true;
+        }
         return true;
     }
 
-    public final boolean d(defpackage.hda r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rna.d(hda):boolean");
+    public final z77 b(int i, int i2) {
+        SparseArray[] sparseArrayArr = this.b;
+        z77 z77Var = (z77) sparseArrayArr[i2].get(i);
+        if (z77Var != null) {
+            String str = z77Var.Y;
+            HashMap hashMap = this.d;
+            ArrayList arrayList = (ArrayList) hashMap.get(str);
+            if (arrayList == null) {
+                return null;
+            }
+            arrayList.remove(z77Var);
+            this.a.remove(z77Var);
+            sparseArrayArr[i2].remove(z77Var.e1());
+            if (arrayList.isEmpty()) {
+                hashMap.remove(str);
+                this.c.remove(str);
+            }
+            int[] iArr = this.f;
+            int i3 = iArr[i2] - 1;
+            iArr[i2] = i3;
+            if (i3 < 0) {
+                iArr[i2] = 0;
+            }
+            return z77Var;
+        }
+        return null;
     }
 
-    public final java.lang.Object e(java.lang.String r6, defpackage.ona r7, defpackage.kx2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rna.e(java.lang.String, ona, kx2):java.lang.Object");
+    public final ArrayList c() {
+        if (this.r) {
+            return this.s;
+        }
+        return this.a;
+    }
+
+    public final int d() {
+        if (this.r) {
+            return this.t;
+        }
+        return this.m;
+    }
+
+    public final int e() {
+        int[] iArr = this.f;
+        return iArr[0] + iArr[1];
+    }
+
+    public final void f(int i, int i2, int i3) {
+        SparseArray[] sparseArrayArr = this.b;
+        z77 z77Var = (z77) sparseArrayArr[i].get(i2);
+        if (z77Var != null) {
+            sparseArrayArr[i].remove(i2);
+            sparseArrayArr[i].put(i3, z77Var);
+            z77Var.k.id = i3;
+            int[] iArr = this.j;
+            iArr[i] = Math.min(i3, iArr[i]);
+        }
+    }
+
+    public final void g(boolean z) {
+        if (this.r != z) {
+            this.r = z;
+            if (z) {
+                this.t = this.m;
+                this.u = this.n;
+                ArrayList arrayList = this.s;
+                arrayList.clear();
+                arrayList.addAll(this.a);
+            }
+        }
     }
 }

@@ -1,17 +1,37 @@
 package defpackage;
+public final class j95 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-import org.telegram.ui.LaunchActivity;
-public final class j95 extends tw8 {
-    public final lb5 t1;
+    public j95(int i, int[] iArr, tj5 tj5Var) {
+        this.a = (byte) 4;
+        this.b = i;
+        this.c = iArr;
+        this.d = tj5Var;
+    }
 
-    public j95(lb5 lb5Var, LaunchActivity launchActivity, fa5 fa5Var, ua5 ua5Var, i95 i95Var) {
-        super(launchActivity, fa5Var, ua5Var, i95Var);
-        this.t1 = lb5Var;
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j95.a():void");
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.t1.b.invalidate();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j95.run():void");
+    }
+
+    public j95(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public j95(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

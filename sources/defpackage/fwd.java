@@ -1,60 +1,17 @@
 package defpackage;
+public final class fwd implements dv7 {
+    public static final fwd a = new Object();
 
-import java.util.Iterator;
-public final class fwd extends srd {
-    public final transient Object s;
-
-    public fwd(Object obj) {
-        super((byte) 4);
-        this.s = obj;
+    static {
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final drd A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            jpd jpdVar = drd.n;
-            if (objArr[i] == null) {
-                p4d.j(jl9.j(i, "at index "));
-                return null;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        return drd.A(1, objArr);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new mtd(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return uv6.o("[", this.s.toString(), "]");
-    }
-
-    @Override
-    public final tdc u() {
-        return new mtd(this.s);
+        throw new ClassCastException();
     }
 }

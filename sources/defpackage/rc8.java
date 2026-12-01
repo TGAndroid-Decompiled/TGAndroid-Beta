@@ -1,69 +1,88 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
 public final class rc8 extends FrameLayout {
-    public final de0 a;
-    public final TextView b;
-    public final TextView c;
-    public final View d;
-    public final tc8 e;
+    public final TextView a;
+    public final LinearLayout b;
+    public View.OnClickListener c;
+    public int d;
+    public final int[] e;
 
-    public rc8(tc8 tc8Var, Context context) {
+    public rc8(Context context) {
         super(context);
-        this.e = tc8Var;
-        de0 de0Var = new de0(context);
-        this.a = de0Var;
-        addView(de0Var, rwe.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setBackgroundResource(2131230870);
-        addView(linearLayout, rwe.e(-1, 60, 83));
+        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
         TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 13.0f);
+        this.a = textView;
+        textView.setGravity(5);
         textView.setTextColor(-1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
+        textView.setTextSize(1, 12.0f);
         textView.setMaxLines(1);
-        textView.setGravity(80);
-        TextView m = tn8.m(linearLayout, textView, rwe.m(1.0f, 0, -1, 8, 0, 5), context);
-        this.c = m;
-        m.setTextSize(1, 13.0f);
-        m.setTextColor(-1);
-        m.setSingleLine(true);
-        m.setEllipsize(truncateAt);
-        m.setMaxLines(1);
-        m.setGravity(80);
-        linearLayout.addView(m, rwe.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
-        View view = new View(context);
-        this.d = view;
-        view.setBackgroundDrawable(xrb.L0(false));
-        addView(view, rwe.c(-1.0f, -1));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.e.e;
-        de0 de0Var = this.a;
-        if (de0Var.getImageReceiver().E() && de0Var.getImageReceiver().i1 == 1.0f) {
-            return;
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, rxe.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(0);
+        for (int i = 0; i < this.e.length; i++) {
+            RadioButton radioButton = new RadioButton(context);
+            radioButton.setSize(gl.M(20.0f));
+            radioButton.setTag(Integer.valueOf(i));
+            this.b.addView(radioButton, rxe.l(1.0f / this.e.length, 0, -1));
+            radioButton.setOnClickListener(new uu7(this, (byte) 11));
         }
-        paint.setColor(xrb.w0(null, xrb.X9, false));
-        canvas.drawRect(0.0f, 0.0f, de0Var.getMeasuredWidth(), de0Var.getMeasuredHeight(), paint);
+        addView(this.b, rxe.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
+    }
+
+    public final void a(int i, String str) {
+        this.d = i;
+        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        b(false);
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        int i;
+        LinearLayout linearLayout = this.b;
+        int childCount = linearLayout.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = linearLayout.getChildAt(i2);
+            if (childAt instanceof RadioButton) {
+                RadioButton radioButton = (RadioButton) childAt;
+                int intValue = ((Integer) radioButton.getTag()).intValue();
+                int[] iArr = this.e;
+                if (this.d == iArr[intValue]) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                radioButton.a(z2, z);
+                if (intValue == 0) {
+                    i = -1;
+                } else {
+                    i = iArr[intValue];
+                }
+                radioButton.b(i, i);
+            }
+        }
+    }
+
+    public int getCurrentColor() {
+        return this.d;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-        return super.onTouchEvent(motionEvent);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(40.0f), 1073741824));
+    }
+
+    @Override
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.c = onClickListener;
     }
 }

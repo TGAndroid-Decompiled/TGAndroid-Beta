@@ -1,10 +1,17 @@
 package defpackage;
-public final class dm5 {
-    public final double a;
-    public final double b;
 
-    public dm5(double d, double d2) {
-        this.a = d;
-        this.b = d2;
+import java.nio.charset.Charset;
+public enum dm5 {
+    ISO_8859_1(Charset.forName("ISO-8859-1"), 1),
+    UTF_16(Charset.forName("UTF-16"), 2),
+    UTF_16BE(Charset.forName("UTF-16BE"), 2),
+    UTF_8(Charset.forName("UTF-8"), 1);
+    
+    public final Charset a;
+    public final byte b;
+
+    dm5(Charset charset, int i) {
+        this.a = charset;
+        this.b = i;
     }
 }

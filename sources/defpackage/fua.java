@@ -1,31 +1,45 @@
 package defpackage;
-public abstract class fua {
-    public static final int a = 0;
 
-    static {
-        Object xh9Var;
-        Object xh9Var2;
-        Exception exc = new Exception();
-        String simpleName = h8d.class.getSimpleName();
-        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
-        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
-        try {
-            xh9Var = qf0.class.getCanonicalName();
-        } catch (Throwable th) {
-            xh9Var = new xh9(th);
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class fua implements Runnable {
+    public final byte a;
+    public final hua b;
+
+    public fua(hua huaVar, byte b) {
+        this.a = b;
+        this.b = huaVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        hua huaVar = this.b;
+        switch (b) {
+            case 0:
+                if (huaVar.j.isEmpty()) {
+                    huaVar.i = true;
+                    hua.n = null;
+                    gua guaVar = huaVar.f;
+                    if (guaVar != null) {
+                        guaVar.a = false;
+                        huaVar.f = null;
+                    }
+                    huaVar.d.removeView(huaVar.e);
+                    if (huaVar.d.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) huaVar.d.getParent()).removeView(huaVar.d);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ArrayList arrayList = huaVar.j;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((View) arrayList.get(i)).invalidate();
+                }
+                return;
         }
-        if (yh9.a(xh9Var) != null) {
-            xh9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
-        }
-        String str = (String) xh9Var;
-        try {
-            xh9Var2 = fua.class.getCanonicalName();
-        } catch (Throwable th2) {
-            xh9Var2 = new xh9(th2);
-        }
-        if (yh9.a(xh9Var2) != null) {
-            xh9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
-        }
-        String str2 = (String) xh9Var2;
     }
 }

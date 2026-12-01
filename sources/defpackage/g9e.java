@@ -1,16 +1,17 @@
 package defpackage;
-public final class g9e extends dbf {
-    public final byte a;
+public final class g9e implements dv7 {
+    public static final g9e a = new Object();
+
+    static {
+        ksb.z(ksb.o(ohd.class, new lgd(1)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        switch (this.a) {
-            case 0:
-                exc.printStackTrace();
-                return;
-            default:
-                exc.printStackTrace();
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

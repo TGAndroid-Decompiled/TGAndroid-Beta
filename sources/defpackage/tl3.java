@@ -1,23 +1,61 @@
 package defpackage;
-public final class tl3 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
 
-    public tl3(int i, Object obj, byte b) {
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
+import org.telegram.ui.PhotoViewer;
+public final class tl3 implements ViewSwitcher.ViewFactory {
+    public final byte a;
+    public final Object b;
+
+    public tl3(Object obj, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = obj;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tl3.run():void");
-    }
-
-    public tl3(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public final View makeView() {
+        int i;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                TextView textView = new TextView((Context) obj);
+                xtb.X(textView, zsb.g9, null);
+                textView.setTextSize(1, 14.0f);
+                textView.setGravity(17);
+                textView.setLineSpacing(gl.M(2.0f), 1.0f);
+                return textView;
+            case 1:
+                TextView textView2 = new TextView((Context) obj);
+                textView2.setPadding(gl.M(16.0f), gl.M(12.0f), gl.M(16.0f), gl.M(12.0f));
+                textView2.setTextSize(1, 16.0f);
+                xtb.X(textView2, zsb.G6, null);
+                xtb.D(textView2, zsb.H6, null);
+                textView2.setMaxLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                if (ue6.a0) {
+                    i = 5;
+                } else {
+                    i = 3;
+                }
+                textView2.setGravity(i | 1);
+                return textView2;
+            case 2:
+                TextView textView3 = new TextView((Context) obj);
+                xtb.X(textView3, zsb.D6, null);
+                textView3.setGravity(1);
+                textView3.setLineSpacing(gl.M(2.0f), 1.0f);
+                textView3.setTextSize(1, 15.0f);
+                return textView3;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return new eh8(photoViewer.F, photoViewer.U1, photoViewer.R, new ne8(photoViewer, (byte) 0), new pk6(photoViewer, (byte) 1));
+        }
     }
 }

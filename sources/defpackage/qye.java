@@ -1,35 +1,17 @@
 package defpackage;
-public final class qye extends jbe {
-    private static final qye zzb;
-    private int zzd;
-    private int zzf;
-    private hce zze = vje.e;
-    private String zzg = "";
+public final class qye implements dv7 {
+    public static final qye a = new Object();
 
     static {
-        qye qyeVar = new qye();
-        zzb = qyeVar;
-        jbe.k(qye.class, qyeVar);
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new l9e(zzb);
-                }
-                return new qye();
-            }
-            return new bke(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

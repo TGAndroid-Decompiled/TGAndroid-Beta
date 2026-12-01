@@ -1,147 +1,271 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.net.Uri;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class sbc extends j6f {
-    public static final Class a;
-    public static final Constructor b;
-    public static final Method c;
-    public static final Method d;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class sbc implements RequestDelegate {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
 
-    static {
-        Class<?> cls;
-        Method method;
-        Method method2;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            Class<?> cls2 = Integer.TYPE;
-            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
-            cls = null;
-            method = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
-    }
-
-    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
-        try {
-            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
-        }
-    }
-
-    public static Typeface g(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(a, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) d.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
-        }
+    public sbc(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
     @Override
-    public final Typeface a(Context context, fp4 fp4Var, Resources resources, int i) {
-        Object obj;
-        gp4[] gp4VarArr;
-        MappedByteBuffer mappedByteBuffer;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            for (gp4 gp4Var : fp4Var.a) {
-                int i2 = gp4Var.f;
-                File c2 = m6f.c(context);
-                if (c2 != null) {
-                    try {
-                        if (m6f.a(c2, resources, i2)) {
-                            try {
-                                FileInputStream fileInputStream = new FileInputStream(c2);
-                                try {
-                                    FileChannel channel = fileInputStream.getChannel();
-                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                                    fileInputStream.close();
-                                } finally {
-                                    break;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        String G;
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.s0();
+                                if (tLObject2 instanceof TL_account.resetPasswordOk) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
+                                    alertDialog$Builder.g(ue6.M0(2131747550, null), null);
+                                    String M0 = ue6.M0(2131745812, null);
+                                    hd hdVar = alertDialog$Builder.a;
+                                    hdVar.S = M0;
+                                    hdVar.U = ue6.M0(2131745786, null);
+                                    twoStepVerificationActivity2.showDialog(hdVar, new pe8(twoStepVerificationActivity2, (byte) 14));
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordRequestedWait) {
+                                    twoStepVerificationActivity2.J.pending_reset_date = ((TL_account.resetPasswordRequestedWait) tLObject2).until_date;
+                                    twoStepVerificationActivity2.C0();
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
+                                    int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
+                                    if (currentTime > 86400) {
+                                        G = ue6.G(currentTime / 86400, "Days", new Object[0]);
+                                    } else if (currentTime > 3600) {
+                                        G = ue6.G(currentTime / 86400, "Hours", new Object[0]);
+                                    } else if (currentTime > 60) {
+                                        G = ue6.G(currentTime / 60, "Minutes", new Object[0]);
+                                    } else {
+                                        G = ue6.G(Math.max(1, currentTime), "Seconds", new Object[0]);
+                                    }
+                                    twoStepVerificationActivity2.A0(ue6.M0(2131745812, null), ue6.a0("ResetPasswordWait", null, 2131745811, G));
+                                    return;
+                                } else {
+                                    return;
                                 }
-                            } catch (IOException unused2) {
-                                mappedByteBuffer = null;
-                            }
-                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, gp4Var.e, gp4Var.b, gp4Var.c)) {
-                            }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    twoStepVerificationActivity2.J.pending_reset_date = 0;
+                                    twoStepVerificationActivity2.C0();
+                                    return;
+                                }
+                                return;
                         }
-                    } finally {
-                        c2.delete();
                     }
-                }
-                mappedByteBuffer = null;
-                if (mappedByteBuffer != null) {
-                }
-            }
-            return g(obj);
+                });
+                return;
+            case 1:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.l0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.f0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 2:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        String G;
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.s0();
+                                if (tLObject2 instanceof TL_account.resetPasswordOk) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
+                                    alertDialog$Builder.g(ue6.M0(2131747550, null), null);
+                                    String M0 = ue6.M0(2131745812, null);
+                                    hd hdVar = alertDialog$Builder.a;
+                                    hdVar.S = M0;
+                                    hdVar.U = ue6.M0(2131745786, null);
+                                    twoStepVerificationActivity2.showDialog(hdVar, new pe8(twoStepVerificationActivity2, (byte) 14));
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordRequestedWait) {
+                                    twoStepVerificationActivity2.J.pending_reset_date = ((TL_account.resetPasswordRequestedWait) tLObject2).until_date;
+                                    twoStepVerificationActivity2.C0();
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
+                                    int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
+                                    if (currentTime > 86400) {
+                                        G = ue6.G(currentTime / 86400, "Days", new Object[0]);
+                                    } else if (currentTime > 3600) {
+                                        G = ue6.G(currentTime / 86400, "Hours", new Object[0]);
+                                    } else if (currentTime > 60) {
+                                        G = ue6.G(currentTime / 60, "Minutes", new Object[0]);
+                                    } else {
+                                        G = ue6.G(Math.max(1, currentTime), "Seconds", new Object[0]);
+                                    }
+                                    twoStepVerificationActivity2.A0(ue6.M0(2131745812, null), ue6.a0("ResetPasswordWait", null, 2131745811, G));
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    twoStepVerificationActivity2.J.pending_reset_date = 0;
+                                    twoStepVerificationActivity2.C0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                twoStepVerificationActivity.getClass();
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.l0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.f0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 4:
+                twoStepVerificationActivity.getClass();
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.l0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.f0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 5:
+                twoStepVerificationActivity.getClass();
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.l0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.f0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                twoStepVerificationActivity.getClass();
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.l0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.f0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.o0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        return null;
-    }
-
-    @Override
-    public final Typeface b(Context context, jp4[] jp4VarArr, int i) {
-        Object obj;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            int i2 = 0;
-            npa npaVar = new npa(0);
-            int length = jp4VarArr.length;
-            while (true) {
-                if (i2 < length) {
-                    jp4 jp4Var = jp4VarArr[i2];
-                    Uri uri = jp4Var.a;
-                    ByteBuffer byteBuffer = (ByteBuffer) npaVar.get(uri);
-                    if (byteBuffer == null) {
-                        byteBuffer = m6f.d(context, uri);
-                        npaVar.put(uri, byteBuffer);
-                    }
-                    if (byteBuffer == null || !f(obj, byteBuffer, jp4Var.b, jp4Var.c, jp4Var.d)) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Typeface g = g(obj);
-                    if (g != null) {
-                        return Typeface.create(g, i);
-                    }
-                }
-            }
-        }
-        return null;
     }
 }

@@ -1,153 +1,202 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-public abstract class eo6 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public cz0 c;
-    public long d;
+import org.telegram.tgnet.tl.TL_iv;
+public final class eo6 extends yvd {
+    public int a;
+    public final TL_iv.PageBlock b;
+    public TL_iv.textConcat c = new TL_iv.textConcat();
 
-    public final void a(ArrayList arrayList, boolean z) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        TextView textView = this.b;
-        cz0 cz0Var = this.c;
-        super.setEnabled(z);
-        TextView textView2 = this.a;
-        float f5 = 0.5f;
-        if (arrayList != null) {
-            if (z) {
-                f3 = 1.0f;
-            } else {
-                f3 = 0.5f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", f3));
-            if (z) {
-                f4 = 1.0f;
-            } else {
-                f4 = 0.5f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(cz0Var, "alpha", f4));
-            if (z) {
-                f5 = 1.0f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", f5));
+    public eo6(TL_iv.PageBlock pageBlock) {
+        this.b = pageBlock;
+    }
+
+    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
+        if (textconcat.texts.isEmpty()) {
+            return new TL_iv.textEmpty();
+        }
+        if (textconcat.texts.size() == 1) {
+            return textconcat.texts.get(0);
+        }
+        return textconcat;
+    }
+
+    @Override
+    public final void a(uk0 uk0Var) {
+        int i = this.a;
+        if (i >= 64) {
             return;
         }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
+        this.a = i + 1;
+        try {
+            v(uk0Var);
+        } finally {
+            this.a--;
         }
-        textView2.setAlpha(f);
-        if (z) {
-            f2 = 1.0f;
-        } else {
-            f2 = 0.5f;
-        }
-        cz0Var.setAlpha(f2);
-        if (z) {
-            f5 = 1.0f;
-        }
-        textView.setAlpha(f5);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!isEnabled()) {
-            return true;
+    public final void b(s11 s11Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public long getSize() {
-        return this.d;
+        this.a = i + 1;
+        try {
+            v(s11Var);
+        } finally {
+            this.a--;
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (xd6.a0) {
-            M = 0.0f;
+    public final void c(al2 al2Var) {
+        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+        textfixed.text = ho6.l(al2Var.h);
+        w(textfixed);
+    }
+
+    @Override
+    public final void d(m63 m63Var) {
+        if (m63Var instanceof vhb) {
+            TL_iv.textStrike textstrike = new TL_iv.textStrike();
+            textstrike.text = y(m63Var);
+            w(textstrike);
+        } else if (m63Var instanceof yx5) {
+            w(ho6.h(((yx5) m63Var).g));
         } else {
-            M = hl.M(20.0f);
+            v(m63Var);
         }
-        float f = M;
-        float measuredHeight = getMeasuredHeight() - 1;
-        int measuredWidth = getMeasuredWidth();
-        if (xd6.a0) {
-            i = hl.M(20.0f);
-        } else {
-            i = 0;
-        }
-        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xrb.j0);
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!isEnabled()) {
-            return true;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    public final void e(x34 x34Var) {
+        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+        textitalic.text = y(x34Var);
+        w(textitalic);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(80.0f), 1073741824));
-        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.M(80.0f));
-        int measuredWidth = getMeasuredWidth() - hl.M(42.0f);
-        TextView textView = this.b;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(hl.M(30.0f), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(b00.d(8.0f, measuredWidth - textView.getMeasuredWidth(), hl.M(10.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(30.0f), 1073741824));
-        this.c.measure(tn8.f(20.0f, getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(30.0f), 1073741824));
+    public final void i(dp5 dp5Var) {
+        w(y(dp5Var));
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isEnabled()) {
-            return true;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setSize(long j) {
-        float max;
-        float f;
-        float f2;
-        this.d = j;
-        this.b.setText(xd6.a0("AutodownloadSizeLimitUpTo", null, 2131753757, hl.j0(j, false, false)));
-        long j2 = j - 512000;
-        if (j2 < 536576) {
-            f2 = Math.max(0.0f, ((float) j2) / 536576.0f) * 0.25f;
-        } else {
-            long j3 = j - 1048576;
-            if (j3 < 9437184) {
-                f2 = (Math.max(0.0f, ((float) j3) / 9437184.0f) * 0.25f) + 0.25f;
-            } else {
-                long j4 = j - 10485760;
-                if (j4 < 94371840) {
-                    max = Math.max(0.0f, ((float) j4) / 9.437184E7f) * 0.25f;
-                    f = 0.5f;
-                } else {
-                    max = Math.max(0.0f, ((float) (j - 104857600)) / 1.9922944E9f) * 0.25f;
-                    f = 0.75f;
-                }
-                f2 = max + f;
+    public final void k(ga6 ga6Var) {
+        if (ga6Var instanceof vx5) {
+            if (!this.c.texts.isEmpty()) {
+                w(ho6.l("\n"));
             }
+            w(ho6.h(((vx5) ga6Var).g));
+            w(ho6.l("\n"));
+            return;
         }
-        this.c.setProgress(Math.min(1.0f, f2));
+        v(ga6Var);
     }
 
-    public void setText(String str) {
-        this.a.setText(str);
+    @Override
+    public final void l(na6 na6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(na6Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void m(hy7 hy7Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(hy7Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void n(f28 f28Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(ho6.l("\n\n"));
+        }
+        v(f28Var);
+    }
+
+    @Override
+    public final void o(qpb qpbVar) {
+        w(ho6.l(qpbVar.g));
+    }
+
+    @Override
+    public final void q(al2 al2Var) {
+        w(ho6.l(al2Var.h));
+    }
+
+    @Override
+    public final void r(x34 x34Var) {
+        w(ho6.l("\n"));
+    }
+
+    @Override
+    public final void s(dp5 dp5Var) {
+        String str = dp5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            TL_iv.RichText textemail = new TL_iv.textEmail();
+            textemail.text = y(dp5Var);
+            textemail.email = trim.substring(7);
+            w(textemail);
+        } else if (trim.startsWith("tel:")) {
+            TL_iv.textPhone textphone = new TL_iv.textPhone();
+            textphone.text = y(dp5Var);
+            textphone.phone = trim.substring(4);
+            w(textphone);
+        } else {
+            TL_iv.RichText texturl = new TL_iv.textUrl();
+            texturl.text = y(dp5Var);
+            texturl.url = trim;
+            w(texturl);
+        }
+    }
+
+    @Override
+    public final void t(x34 x34Var) {
+        String str;
+        if (this.b instanceof TL_iv.pageBlockBlockquote) {
+            str = "\n";
+        } else {
+            str = " ";
+        }
+        w(ho6.l(str));
+    }
+
+    @Override
+    public final void u(x34 x34Var) {
+        TL_iv.textBold textbold = new TL_iv.textBold();
+        textbold.text = y(x34Var);
+        w(textbold);
+    }
+
+    public final void w(TL_iv.RichText richText) {
+        this.c.texts.add(richText);
+    }
+
+    public final TL_iv.RichText y(em6 em6Var) {
+        TL_iv.textConcat textconcat = this.c;
+        this.c = new TL_iv.textConcat();
+        v(em6Var);
+        TL_iv.RichText x = x(this.c);
+        this.c = textconcat;
+        return x;
     }
 }

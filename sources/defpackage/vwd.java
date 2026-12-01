@@ -1,15 +1,17 @@
 package defpackage;
+public final class vwd implements dv7 {
+    public static final vwd a = new Object();
 
-import dalvik.system.PathClassLoader;
-public final class vwd extends PathClassLoader {
+    static {
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
+    }
+
     @Override
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        return super.loadClass(str, z);
+        throw new ClassCastException();
     }
 }

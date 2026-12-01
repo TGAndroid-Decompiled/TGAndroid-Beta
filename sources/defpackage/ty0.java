@@ -1,56 +1,53 @@
 package defpackage;
-public final class ty0 {
-    public final int a;
-    public int b;
-    public int c;
-    public long d;
-    public final boolean e;
-    public final i18 f;
-    public final i18 g;
-    public int h;
-    public int i;
 
-    public ty0(i18 i18Var, i18 i18Var2, boolean z) {
-        this.g = i18Var;
-        this.f = i18Var2;
-        this.e = z;
-        i18Var2.N(12);
-        this.a = i18Var2.E();
-        i18Var.N(12);
-        this.i = i18Var.E();
-        kpe.a("first_chunk must be 1", i18Var.m() == 1);
-        this.b = -1;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+public final class ty0 extends po7 {
+    public final boolean s0;
+    public final zy0 t0;
+
+    public ty0(zy0 zy0Var, Context context, boolean z, boolean z2) {
+        super(context);
+        this.t0 = zy0Var;
+        this.s0 = z;
     }
 
-    public final boolean a() {
-        long C;
-        int i;
-        int i2 = this.b + 1;
-        this.b = i2;
-        if (i2 == this.a) {
-            return false;
-        }
-        boolean z = this.e;
-        i18 i18Var = this.f;
-        if (z) {
-            C = i18Var.G();
-        } else {
-            C = i18Var.C();
-        }
-        this.d = C;
-        if (this.b == this.h) {
-            i18 i18Var2 = this.g;
-            this.c = i18Var2.E();
-            i18Var2.O(4);
-            int i3 = this.i - 1;
-            this.i = i3;
-            if (i3 > 0) {
-                i = i18Var2.E() - 1;
-            } else {
-                i = -1;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        zy0 zy0Var = this.t0;
+        zy0Var.M0(canvas, this);
+        super.dispatchDraw(canvas);
+        zy0Var.L0(canvas, this);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            zy0 zy0Var = this.t0;
+            if (y < zy0Var.q0.getBounds().top) {
+                zy0Var.dismiss();
             }
-            this.h = i;
         }
-        return true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        zy0 zy0Var = this.t0;
+        zy0Var.m1 = size;
+        zy0Var.I0(i, i2);
+        if (this.s0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(zy0Var.m1, 1073741824);
+        }
+        super.onMeasure(i, i2);
     }
 }

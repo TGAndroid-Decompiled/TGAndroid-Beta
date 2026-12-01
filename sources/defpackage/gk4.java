@@ -1,51 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-public abstract class gk4 {
-    public static ck4 a;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
+public final class gk4 implements zd0 {
+    public static final AtomicReference a = new AtomicReference();
 
-    public static defpackage.mh0 a(android.content.Context r8, defpackage.uhc r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gk4.a(android.content.Context, uhc):mh0");
-    }
-
-    public static int b(Context context, int i) {
-        try {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 34) {
-                return SubscriptionManager.getSubscriptionId(i);
-            }
-            boolean z = false;
-            SubscriptionInfo subscriptionInfo = null;
-            int[] iArr = null;
-            if (i2 >= 29) {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                if (subscriptionManager != null) {
-                    iArr = subscriptionManager.getSubscriptionIds(i);
-                }
-                if (iArr != null && iArr.length > 0) {
-                    return iArr[0];
-                }
-            } else {
-                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                    z = true;
-                }
-                if (z) {
-                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    if (subscriptionManager2 != null) {
-                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
-                    }
-                    if (subscriptionInfo != null) {
-                        return subscriptionInfo.getSubscriptionId();
+    @Override
+    public final void a(boolean z) {
+        synchronized (ik4.k) {
+            ArrayList arrayList = new ArrayList(ik4.l.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ik4 ik4Var = (ik4) obj;
+                if (ik4Var.e.get()) {
+                    Log.d("FirebaseApp", "Notifying background state change listeners.");
+                    Iterator it = ik4Var.i.iterator();
+                    while (it.hasNext()) {
+                        ik4 ik4Var2 = ((fk4) it.next()).a;
+                        if (!z) {
+                            ((nc3) ik4Var2.h.get()).c();
+                        }
                     }
                 }
             }
-            return -1;
-        } catch (Exception e) {
-            ed4.g(e, true);
-            return -1;
         }
     }
 }

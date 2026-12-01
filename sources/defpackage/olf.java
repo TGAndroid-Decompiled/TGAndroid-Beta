@@ -1,22 +1,36 @@
 package defpackage;
+public final class olf extends zof {
+    private static final olf zzb;
+    private int zzd;
+    private String zze = "";
+    private long zzf;
+    private long zzg;
+    private plf zzh;
 
-import java.util.concurrent.locks.AbstractOwnableSynchronizer;
-public final class olf extends AbstractOwnableSynchronizer implements Runnable {
-    public final eac a;
-
-    public olf(eac eacVar) {
-        this.a = eacVar;
-    }
-
-    public static void a(olf olfVar, Thread thread) {
-        olfVar.setExclusiveOwnerThread(thread);
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    static {
+        olf olfVar = new olf();
+        zzb = olfVar;
+        zof.e(olf.class, olfVar);
     }
 
     @Override
-    public final void run() {
+    public final Object h(int i, zof zofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new yof(zzb);
+                }
+                return new olf();
+            }
+            return new wqf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဉ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+        }
+        return (byte) 1;
     }
 }

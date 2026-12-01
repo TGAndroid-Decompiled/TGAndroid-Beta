@@ -1,85 +1,90 @@
 package defpackage;
 
-import android.view.View;
+import android.os.Handler;
 import java.util.HashMap;
-public abstract class fs2 {
-    public int a = 1;
-    public Object b;
-    public Object c;
+import java.util.concurrent.CopyOnWriteArrayList;
+public abstract class fs2 extends ch0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
 
-    public abstract int a(View view);
-
-    public abstract int b(View view);
-
-    public abstract int c(View view);
-
-    public abstract int d(View view);
-
-    public abstract int e();
-
-    public abstract int f();
-
-    public abstract int g();
-
-    public abstract int h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract int k();
-
-    public abstract int l(View view);
-
-    public abstract int m(View view);
-
-    public final void n() {
-        this.a = 2;
-    }
-
-    public final void o(String str) {
-        this.b = str;
-    }
-
-    public abstract void p(int i);
-
-    public final void q(ts2 ts2Var, is2 is2Var) {
-        String str = (String) this.c;
-        if (str != null && !str.isEmpty()) {
-            is2Var.b = (String) this.c;
+    @Override
+    public final void e() {
+        for (es2 es2Var : this.i.values()) {
+            es2Var.a.d(es2Var.b);
         }
-        HashMap hashMap = ts2Var.a;
-        String str2 = is2Var.a;
-        if (!hashMap.containsKey(str2)) {
-            if (ts2Var.b.add(is2Var.e())) {
-                hashMap.put(str2, is2Var);
-                return;
-            } else {
-                d85.n(is2Var.e(), "Config storage key used twice: ");
-                return;
+    }
+
+    @Override
+    public final void g() {
+        for (es2 es2Var : this.i.values()) {
+            es2Var.a.f(es2Var.b);
+        }
+    }
+
+    @Override
+    public void k() {
+        for (es2 es2Var : this.i.values()) {
+            es2Var.a.k();
+        }
+    }
+
+    @Override
+    public void q() {
+        HashMap hashMap = this.i;
+        for (es2 es2Var : hashMap.values()) {
+            ch0 ch0Var = es2Var.a;
+            ds2 ds2Var = es2Var.c;
+            ch0Var.p(es2Var.b);
+            ch0Var.s(ds2Var);
+            ch0Var.r(ds2Var);
+        }
+        hashMap.clear();
+    }
+
+    public abstract y27 u(Integer num, y27 y27Var);
+
+    public abstract void x(Integer num, ch0 ch0Var, zwb zwbVar);
+
+    public final void y(final Integer num, ch0 ch0Var) {
+        HashMap hashMap = this.i;
+        u1f.f(!hashMap.containsKey(num));
+        ?? r1 = new z27() {
+            @Override
+            public final void a(ch0 ch0Var2, zwb zwbVar) {
+                fs2.this.x(num, ch0Var2, zwbVar);
             }
+        };
+        ds2 ds2Var = new ds2(this, num);
+        hashMap.put(num, new es2(ch0Var, r1, ds2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        ch0Var.getClass();
+        ?? obj = new Object();
+        obj.a = handler;
+        obj.b = ds2Var;
+        ((CopyOnWriteArrayList) ch0Var.c.d).add(obj);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = ch0Var.d.c;
+        ?? obj2 = new Object();
+        obj2.a = handler2;
+        obj2.b = ds2Var;
+        copyOnWriteArrayList.add(obj2);
+        uk8 uk8Var = this.g;
+        uk8Var.getClass();
+        rb3 rb3Var = this.h;
+        rb3Var.getClass();
+        ch0Var.l(r1, uk8Var, rb3Var);
+        if (this.b.isEmpty()) {
+            ch0Var.d(r1);
         }
-        llb.g(b00.i("Config key registered twice: ", str2));
     }
 
-    public final void r(boolean z, Number number) {
-        if (z) {
-            return;
-        }
-        String s = s();
-        throw new IllegalStateException("Config key " + s + ": default " + number + " is outside its range");
+    public long v(long j, Integer num) {
+        return j;
     }
 
-    public final String s() {
-        String str = (String) this.b;
-        if (str != null && !str.isEmpty()) {
-            return (String) this.b;
-        }
-        llb.g("Config key without a name");
-        return null;
-    }
-
-    public final void t(String str) {
-        this.c = str;
+    public int w(int i, Integer num) {
+        return i;
     }
 }

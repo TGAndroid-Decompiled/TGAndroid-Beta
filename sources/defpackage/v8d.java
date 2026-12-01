@@ -1,94 +1,71 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Set;
-public final class v8d extends q8d implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final v8d x;
-    public transient u8d n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
+public final class v8d {
+    public static final AtomicIntegerFieldUpdater b;
+    public static final AtomicIntegerFieldUpdater c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+    public static final long g;
+    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
+    private volatile int blockingTasksInBuffer$volatile;
+    private volatile int consumerIndex$volatile;
+    private volatile Object lastScheduledTask$volatile;
+    private volatile int producerIndex$volatile;
 
     static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new v8d(objArr, objArr);
+        Unsafe unsafe = dx.a;
+        f = unsafe.objectFieldOffset(v8d.class.getDeclaredField("lastScheduledTask$volatile"));
+        b = AtomicIntegerFieldUpdater.newUpdater(v8d.class, "producerIndex$volatile");
+        g = unsafe.objectFieldOffset(v8d.class.getDeclaredField("producerIndex$volatile"));
+        e = unsafe.objectFieldOffset(v8d.class.getDeclaredField("consumerIndex$volatile"));
+        c = AtomicIntegerFieldUpdater.newUpdater(v8d.class, "blockingTasksInBuffer$volatile");
+        d = unsafe.objectFieldOffset(v8d.class.getDeclaredField("blockingTasksInBuffer$volatile"));
     }
 
-    public v8d(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
+    public final int a() {
+        return dx.a.getIntVolatile(this, g) - dx.a.getIntVolatile(this, e);
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            int length = this.s.length;
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
+    public final vob b() {
+        vob vobVar;
+        while (true) {
+            Unsafe unsafe = dx.a;
+            long j = e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
+                return null;
+            }
+            int i = intVolatile & 127;
+            v8d v8dVar = this;
+            if (unsafe.compareAndSwapInt(v8dVar, j, intVolatile, intVolatile + 1) && (vobVar = (vob) v8dVar.a.getAndSet(i, null)) != null) {
+                if (vobVar.b) {
+                    c.decrementAndGet(v8dVar);
                 }
-            } catch (ClassCastException | NullPointerException unused) {
+                return vobVar;
+            }
+            this = v8dVar;
+        }
+    }
+
+    public final vob c(int i, boolean z) {
+        int i2 = i & 127;
+        AtomicReferenceArray atomicReferenceArray = this.a;
+        vob vobVar = (vob) atomicReferenceArray.get(i2);
+        if (vobVar == null || vobVar.b != z) {
+            return null;
+        }
+        while (!atomicReferenceArray.compareAndSet(i2, vobVar, null)) {
+            if (atomicReferenceArray.get(i2) != vobVar) {
+                return null;
             }
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override
-    public final int i() {
-        return 0;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        u8d u8dVar = this.n;
-        if (u8dVar == null) {
-            r8d r8dVar = t8d.n;
-            u8dVar = u8d.s;
-            this.n = u8dVar;
+        if (z) {
+            c.decrementAndGet(this);
         }
-        return u8dVar.listIterator(0);
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return 0;
+        return vobVar;
     }
 }

@@ -1,123 +1,175 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class if6 implements Runnable {
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Intent;
+import android.graphics.PorterDuff;
+import android.location.Location;
+import android.net.Uri;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.a;
+public final class if6 implements zm5, pm5, ed, bn5, yg0 {
     public final byte a;
-    public final rf6 b;
+    public final ag6 b;
 
-    public if6(rf6 rf6Var, byte b) {
+    public if6(ag6 ag6Var, byte b) {
         this.a = b;
-        this.b = rf6Var;
+        this.b = ag6Var;
     }
 
     @Override
-    public final void run() {
+    public final boolean a(MotionEvent motionEvent, p35 p35Var) {
+        MotionEvent motionEvent2;
+        Location location;
         byte b = this.a;
-        rf6 rf6Var = this.b;
+        ag6 ag6Var = this.b;
         switch (b) {
             case 0:
-                rf6 rf6Var2 = this.b;
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                try {
-                    ArrayList arrayList4 = new ArrayList();
-                    ArrayList arrayList5 = new ArrayList();
-                    SQLiteCursor queryFinalized = rf6Var2.getMessagesStorage().b.queryFinalized("SELECT uid, mid, date, period, message, proximity FROM sharing_locations WHERE 1", new Object[0]);
-                    while (queryFinalized.next()) {
-                        ?? obj = new Object();
-                        obj.a = queryFinalized.longValue(0);
-                        obj.b = queryFinalized.intValue(1);
-                        obj.c = queryFinalized.intValue(2);
-                        obj.d = queryFinalized.intValue(3);
-                        obj.f = queryFinalized.intValue(5);
-                        obj.e = rf6Var2.currentAccount;
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(4);
-                        if (byteBufferValue != null) {
-                            a77 a77Var = new a77(rf6Var2.currentAccount, TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false), false, false);
-                            obj.h = a77Var;
-                            uh7.d(a77Var.k, arrayList4, arrayList5, null);
-                            byteBufferValue.reuse();
+                ag6Var.C0();
+                if (ag6Var.K != 0.0f) {
+                    motionEvent = MotionEvent.obtain(motionEvent);
+                    motionEvent.offsetLocation(0.0f, (-ag6Var.K) / 2.0f);
+                    motionEvent2 = motionEvent;
+                } else {
+                    motionEvent2 = null;
+                }
+                boolean booleanValue = p35Var.a(motionEvent).booleanValue();
+                if (motionEvent2 != null) {
+                    motionEvent2.recycle();
+                }
+                return booleanValue;
+            default:
+                if (ag6Var.J0 == null && ag6Var.H0 == null) {
+                    if (motionEvent.getAction() == 0) {
+                        AnimatorSet animatorSet = ag6Var.s0;
+                        if (animatorSet != null) {
+                            animatorSet.cancel();
                         }
-                        arrayList.add(obj);
-                        boolean y = ig3.y(obj.a);
-                        long j = obj.a;
-                        if (y) {
-                            if (!arrayList5.contains(Long.valueOf(-j))) {
-                                arrayList5.add(Long.valueOf(-obj.a));
-                            }
-                        } else if (ig3.D(j) && !arrayList4.contains(Long.valueOf(obj.a))) {
-                            arrayList4.add(Long.valueOf(obj.a));
+                        AnimatorSet animatorSet2 = new AnimatorSet();
+                        ag6Var.s0 = animatorSet2;
+                        animatorSet2.setDuration(200L);
+                        ag6Var.s0.playTogether(ObjectAnimator.ofFloat(ag6Var.U, View.TRANSLATION_Y, ag6Var.B0 - gl.M(10.0f)));
+                        ag6Var.s0.start();
+                    } else if (motionEvent.getAction() == 1) {
+                        AnimatorSet animatorSet3 = ag6Var.s0;
+                        if (animatorSet3 != null) {
+                            animatorSet3.cancel();
+                        }
+                        ag6Var.K = 0.0f;
+                        AnimatorSet animatorSet4 = new AnimatorSet();
+                        ag6Var.s0 = animatorSet4;
+                        animatorSet4.setDuration(200L);
+                        ag6Var.s0.playTogether(ObjectAnimator.ofFloat(ag6Var.U, View.TRANSLATION_Y, ag6Var.B0));
+                        ag6Var.s0.start();
+                        ag6Var.Q.H();
+                    }
+                    if (motionEvent.getAction() == 2) {
+                        if (!ag6Var.K0) {
+                            ImageView imageView = ag6Var.a;
+                            int i = zsb.lj;
+                            xtb.s(imageView, i, ag6Var.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+                            ag6Var.a.setTag(Integer.valueOf(i));
+                            ag6Var.K0 = true;
+                        }
+                        m35 m35Var = ag6Var.F;
+                        if (m35Var != null && (location = ag6Var.A0) != null) {
+                            location.setLatitude(((an5) m35Var.d().b).a);
+                            ag6Var.A0.setLongitude(((an5) ag6Var.F.d().b).b);
+                        }
+                        ag6Var.Q.L(ag6Var.A0);
+                    }
+                }
+                return p35Var.a(motionEvent).booleanValue();
+        }
+    }
+
+    @Override
+    public final void b() {
+        ag6 ag6Var = this.b;
+        ag6Var.w0 = false;
+        ag6Var.N0();
+    }
+
+    @Override
+    public final void c(int i) {
+        View childAt;
+        vc9 U;
+        int M;
+        ag6 ag6Var = this.b;
+        byte b = ag6Var.N0;
+        if (i == 1) {
+            ag6Var.q0 = -1L;
+            if (ag6Var.r0) {
+                ag6Var.r0 = false;
+                ag6Var.Q0();
+            }
+            if (!ag6Var.N) {
+                if ((b == 0 || b == 1) && ag6Var.R.getChildCount() > 0 && (childAt = ag6Var.R.getChildAt(0)) != null) {
+                    eu euVar = ag6Var.R;
+                    View G = euVar.G(childAt);
+                    if (G == null) {
+                        U = null;
+                    } else {
+                        U = euVar.U(G);
+                    }
+                    if (U != null && U.b() == 0) {
+                        if (b == 0) {
+                            M = 0;
+                        } else {
+                            M = gl.M(66.0f);
+                        }
+                        int top = childAt.getTop();
+                        if (top < (-M)) {
+                            l16 d = ag6Var.F.d();
+                            ag6Var.I = ((n9f) a.j()).newCameraUpdateLatLngZoom((an5) d.b, d.c);
+                            ag6Var.R.A0(0, top + M, null);
                         }
                     }
-                    queryFinalized.dispose();
-                    if (!arrayList5.isEmpty()) {
-                        rf6Var2.getMessagesStorage().R(TextUtils.join(",", arrayList5), arrayList3);
-                    }
-                    rf6Var2.getMessagesStorage().m0(arrayList4, arrayList2, false);
-                } catch (Exception e) {
-                    ed4.g(e, true);
                 }
-                if (!arrayList.isEmpty()) {
-                    hl.d3(new h85(rf6Var2, arrayList2, arrayList3, arrayList, (byte) 14));
-                    return;
-                }
-                return;
-            case 1:
-                rf6Var.J.clear();
-                rf6Var.K.b();
-                rf6.s();
-                lq7.e().k(284, new Object[0]);
-                return;
-            case 2:
-                rf6Var.I = 0L;
-                rf6Var.G.clear();
-                rf6Var.a.b();
-                rf6Var.b.clear();
-                rf6Var.s = null;
-                rf6Var.r(true);
-                return;
-            case 3:
-                rf6Var.L = Boolean.FALSE;
-                try {
-                    ((sad) ((h44) rf6Var.N).b).d();
-                    rf6Var.p();
-                    return;
-                } catch (Throwable unused) {
-                    return;
-                }
+            }
+        }
+    }
+
+    @Override
+    public final void onLocationChanged(Location location) {
+        if (location == null) {
+            return;
+        }
+        ag6 ag6Var = this.b;
+        ag6Var.D0(location);
+        ag6Var.getLocationController().n(location, ag6Var.l0);
+        ag6Var.l0 = false;
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        ag6 ag6Var = this.b;
+        switch (b) {
             case 4:
-                rf6 f = rf6.f(rf6Var.getAccountInstance().a);
-                rf6Var.getNotificationCenter().a(f, 1);
-                rf6Var.getNotificationCenter().a(f, 7);
-                rf6Var.getNotificationCenter().a(f, 50);
-                return;
-            case 5:
-                ArrayList arrayList6 = rf6Var.b;
-                for (int i = 0; i < arrayList6.size(); i++) {
-                    qf6 qf6Var = (qf6) arrayList6.get(i);
-                    TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
-                    tL_messages_editMessage.peer = rf6Var.getMessagesController().j1(qf6Var.a);
-                    tL_messages_editMessage.id = qf6Var.b;
-                    tL_messages_editMessage.flags |= 16384;
-                    TLRPC.TL_inputMediaGeoLive tL_inputMediaGeoLive = new TLRPC.TL_inputMediaGeoLive();
-                    tL_messages_editMessage.media = tL_inputMediaGeoLive;
-                    tL_inputMediaGeoLive.stopped = true;
-                    tL_inputMediaGeoLive.geo_point = new TLRPC.TL_inputGeoPointEmpty();
-                    rf6Var.getConnectionsManager().sendRequest(tL_messages_editMessage, new jf6(rf6Var, (byte) 0));
+                if (ag6Var.getParentActivity() != null) {
+                    try {
+                        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        ag6Var.getParentActivity().startActivity(intent);
+                        return;
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                        return;
+                    }
                 }
-                arrayList6.clear();
-                rf6Var.a.b();
-                rf6Var.l(null, 2);
-                rf6Var.r(true);
-                hl.d3(new if6(rf6Var, (byte) 1));
                 return;
             default:
-                rf6Var.a(true);
+                if (ag6Var.getParentActivity() != null) {
+                    try {
+                        ag6Var.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
                 return;
         }
     }

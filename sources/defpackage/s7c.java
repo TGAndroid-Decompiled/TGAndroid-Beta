@@ -1,75 +1,78 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class s7c implements ggc {
-    public final byte a;
-    public final z7c b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class s7c implements rn3 {
+    public final Integer a;
+    public final z77 b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-    public s7c(z7c z7cVar, byte b) {
-        this.a = b;
-        this.b = z7cVar;
+    public s7c(Integer num, z77 z77Var, int i, long j, long j2) {
+        this.a = num;
+        this.b = z77Var;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        String M0;
-        String str;
-        byte b = this.a;
-        z7c z7cVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                jdc jdcVar = (jdc) obj2;
-                String[] strArr = z7cVar.d2;
-                arrayList.add(acc.C(null));
-                jdcVar.G = true;
-                jdcVar.V();
-                String str2 = z7cVar.Z1;
-                if (str2 != null) {
-                    M0 = p7c.F0(p7c.K0(str2, null, null));
-                } else {
-                    M0 = xd6.M0(2131754983, null);
-                }
-                arrayList.add(t7c.i(3, "", M0, null, null));
-                arrayList.add(x7c.i(4, z7cVar.V1, z7cVar.f2, new anb(z7cVar, jdcVar, (byte) 4), new qo8(z7cVar, (byte) 1), null));
-                StringBuilder sb = new StringBuilder();
-                sb.append(p7c.K0(z7cVar.a2, null, null));
-                if (z7cVar.b2 == 1 || strArr == null) {
-                    str = "";
-                } else {
-                    str = b00.k(new StringBuilder(" ("), strArr[z7cVar.b2], ")");
-                }
-                sb.append(str);
-                arrayList.add(t7c.i(5, "", p7c.F0(sb.toString()), null, new r7c(z7cVar, (byte) 4)));
-                arrayList.add(x7c.i(6, z7cVar.X1, false, null, new qo8(z7cVar, (byte) 1), null));
-                jdcVar.U();
-                arrayList.add(acc.C(null));
-                jdcVar.V();
-                arrayList.add(acc.c(1, 2131232111, xd6.M0(2131743605, null)));
-                jdcVar.U();
+    public final void a(String str, int[] iArr, boolean z) {
+        if (z) {
+            HashMap hashMap = u7c.U;
+            Integer num = this.a;
+            hashMap.remove(num);
+            u7c.T.remove(num);
+        }
+        z77 z77Var = this.b;
+        if (str == null) {
+            u7c.r(z77Var);
+            return;
+        }
+        TLRPC.Message message = z77Var.k;
+        if (!z) {
+            if (TextUtils.isEmpty(str)) {
                 return;
-            default:
-                TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                z7cVar.g2 = -1;
-                d51 d51Var = z7cVar.U1;
-                d51Var.setLoading(false);
-                if (tL_error != null) {
-                    tn8.u(z7cVar.F, z7cVar.J0, tL_error, false);
-                    d51Var.setText(xd6.M0(2131747550, null));
-                    d51Var.setOnClickListener(new r7c(z7cVar, (byte) 0));
-                    return;
-                } else if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
-                    z7cVar.X1 = a77.h0(tL_messages_translateResult.result.get(0), false);
-                    z7cVar.W1 = false;
-                    z7cVar.e2.O(true);
-                    return;
+            }
+            message.voiceTranscription = str;
+            message.voiceTranscriptionWords = iArr;
+            message.voiceTranscriptionLocal = true;
+            message.voiceTranscriptionFinal = false;
+            message.voiceTranscriptionOpen = true;
+            u7c.u(z77Var);
+            kr7.f(this.c).k(kr7.A1, z77Var, null, null, Boolean.TRUE, Boolean.FALSE);
+            return;
+        }
+        gl.e3(new ge(z77Var, message, str, iArr, this.c, this.d, (byte) 6), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
+    }
+
+    public final void b(boolean z, String str, long j, long j2) {
+        uc1 uc1Var;
+        z77 z77Var = this.b;
+        Integer valueOf = Integer.valueOf(u7c.v(z77Var));
+        if (!z) {
+            u7c.q(valueOf);
+        } else if (u7c.T.containsKey(valueOf)) {
+            u7c.V.put(valueOf, z77Var);
+            uc1 uc1Var2 = u7c.W;
+            if (uc1Var2 == null) {
+                e S = LaunchActivity.S();
+                if (S != null && S.getContext() != null) {
+                    uc1 uc1Var3 = new uc1(S, str, new kxa((byte) 9));
+                    u7c.W = uc1Var3;
+                    uc1Var = uc1Var3;
                 } else {
-                    d51Var.setText(xd6.M0(2131747550, null));
-                    d51Var.setOnClickListener(new r7c(z7cVar, (byte) 1));
                     return;
                 }
+            } else {
+                uc1Var = uc1Var2;
+            }
+            uc1Var.h(j, j2, true);
         }
     }
 }

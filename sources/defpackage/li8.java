@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class li8 {
+
+import android.view.TextureView;
+public interface li8 {
+    TextureView B();
+
+    void c0(z77 z77Var);
+
+    void o(z77 z77Var);
 }

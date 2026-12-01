@@ -1,17 +1,26 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class d16 extends c4 {
-    public static final Parcelable.Creator<d16> CREATOR = new opd((byte) 22);
-    public String a;
-    public String b;
+import android.animation.ValueAnimator;
+public final class d16 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final y16 b;
+
+    public d16(y16 y16Var, byte b) {
+        this.a = b;
+        this.b = y16Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.s(parcel, r);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        y16 y16Var = this.b;
+        switch (b) {
+            case 0:
+                y16Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                y16Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+        }
     }
 }

@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class ehb extends dhb {
+
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface ehb {
+    void h(float f, Canvas canvas, RectF rectF, boolean z);
 }

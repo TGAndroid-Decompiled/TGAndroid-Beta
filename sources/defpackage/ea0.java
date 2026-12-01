@@ -1,54 +1,41 @@
 package defpackage;
+public final class ea0 extends i94 {
+    public final Integer a;
 
-import android.util.JsonReader;
-import android.util.JsonToken;
-import java.io.BufferedReader;
-import java.io.IOException;
-public final class ea0 {
-    public final long a;
-
-    public ea0(long j) {
-        this.a = j;
-    }
-
-    public static ea0 a(BufferedReader bufferedReader) {
-        ea0 ea0Var;
-        JsonReader jsonReader = new JsonReader(bufferedReader);
-        try {
-            jsonReader.beginObject();
-            while (jsonReader.hasNext()) {
-                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
-                    if (jsonReader.peek() == JsonToken.STRING) {
-                        ea0Var = new ea0(Long.parseLong(jsonReader.nextString()));
-                    } else {
-                        ea0Var = new ea0(jsonReader.nextLong());
-                    }
-                    return ea0Var;
-                }
-                jsonReader.skipValue();
-            }
-            throw new IOException("Response is missing nextRequestWaitMillis field.");
-        } finally {
-            jsonReader.close();
-        }
+    public ea0(Integer num) {
+        this.a = num;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if ((obj instanceof ea0) && this.a == ((ea0) obj).a) {
-            return true;
+        if (!(obj instanceof i94)) {
+            return false;
         }
-        return false;
+        Integer num = this.a;
+        ea0 ea0Var = (ea0) ((i94) obj);
+        if (num == null) {
+            if (ea0Var.a == null) {
+                return true;
+            }
+            return false;
+        }
+        return num.equals(ea0Var.a);
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return 1000003 ^ ((int) ((j >>> 32) ^ j));
+        int hashCode;
+        Integer num = this.a;
+        if (num == null) {
+            hashCode = 0;
+        } else {
+            hashCode = num.hashCode();
+        }
+        return 1000003 ^ hashCode;
     }
 
     public final String toString() {
-        return uv6.q(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public interface qt4 extends lt4 {
+public interface qt4 extends hu4 {
+    Object invoke();
 }

@@ -1,71 +1,271 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ProfileActivity;
-public final class bu8 extends nh8 {
-    public final ProfileActivity T;
+public final class bu8 implements RequestDelegate {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public bu8(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = profileActivity;
+    public bu8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        if (f > 0.0f) {
-            RectF rectF = hl.P;
-            ProfileActivity profileActivity = this.T;
-            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), hl.M(30.0f) + profileActivity.o0.getMeasuredHeight());
-            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
-            profileActivity.Z.draw(canvas);
-            canvas.save();
-            aVar = ((e) profileActivity).actionBar;
-            float x = aVar.getX();
-            aVar2 = ((e) profileActivity).actionBar;
-            canvas.translate(x, aVar2.getY());
-            aVar3 = ((e) profileActivity).actionBar;
-            aVar3.draw(canvas);
-            canvas.restore();
-            s59 s59Var = profileActivity.s;
-            if (s59Var != null && s59Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
-                canvas.save();
-                float f6 = (f * 0.5f) + 0.5f;
-                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
-                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
-                profileActivity.s.draw(canvas);
-                canvas.restore();
-            }
-            canvas.restore();
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.Z6;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF2 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF3 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 1:
+                RectF rectF2 = ProfileActivity.Z6;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF3 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.Z6;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF32 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 3:
+                RectF rectF4 = ProfileActivity.Z6;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF32 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF42 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    p31.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ksb.y(null, 2131743526, p31.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 4:
+                RectF rectF5 = ProfileActivity.Z6;
+                if (tLObject != null) {
+                    gl.d3(new fs8(profileActivity, tLObject, (byte) 12));
+                    return;
+                }
+                return;
+            default:
+                RectF rectF6 = ProfileActivity.Z6;
+                if (tLObject instanceof TL_account.TL_password) {
+                    profileActivity.I2 = (TL_account.TL_password) tLObject;
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void f() {
-        super.f();
-        ProfileActivity profileActivity = this.T;
-        profileActivity.fragmentView.invalidate();
-        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
-            profileActivity.o0.getChildAt(i).invalidate();
-        }
-        s59 s59Var = profileActivity.s;
-        if (s59Var != null) {
-            s59Var.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
-        if (super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1) {
-            return true;
-        }
-        return false;
     }
 }

@@ -1,40 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class n29 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final f39 c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class n29 extends c4 {
+    public static final Parcelable.Creator<n29> CREATOR = new bfd((byte) 28);
+    public final q29 a;
+    public final f61 b;
 
-    public n29(f39 f39Var, Context context) {
-        super(context);
-        this.c = f39Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(f39Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(hl.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, rwe.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(hl.o());
-        textView2.setGravity(17);
-        textView2.setPadding(hl.M(10.0f), 0, hl.M(10.0f), 0);
-        textView2.setText(xd6.M0(2131743523, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(hl.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new cr8(this, (byte) 5));
-        addView(textView2, rwe.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+    public n29(String str, int i) {
+        t1f.h(str);
+        try {
+            this.a = q29.a(str);
+            try {
+                this.b = f61.a(i);
+            } catch (e61 e) {
+                throw new IllegalArgumentException(e);
+            }
+        } catch (p29 e2) {
+            throw new IllegalArgumentException(e2);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof n29) {
+            n29 n29Var = (n29) obj;
+            if (this.a.equals(n29Var.a) && this.b.equals(n29Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return m00.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        this.a.getClass();
+        u3f.l(parcel, 2, "public-key");
+        u3f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        u3f.s(parcel, r);
     }
 }

@@ -1,28 +1,34 @@
 package defpackage;
 
-import androidx.car.app.messaging.model.ConversationItem;
-import androidx.car.app.model.CarIcon;
-import androidx.car.app.model.CarText;
-import java.util.ArrayList;
-import java.util.List;
-public final class ox2 {
-    public final String a;
-    public final CarText b;
-    public final ga8 c;
-    public final CarIcon d;
-    public final boolean e;
-    public List f;
-    public final nx2 g;
-    public final ArrayList h;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class ox2 extends m8 {
+    public final rx2 o;
 
-    public ox2(ConversationItem conversationItem) {
-        this.a = conversationItem.getId();
-        this.b = conversationItem.getTitle();
-        this.c = conversationItem.getSelf();
-        this.d = conversationItem.getIcon();
-        this.e = conversationItem.isGroupConversation();
-        this.g = conversationItem.getConversationCallbackDelegate();
-        this.f = conversationItem.getMessages();
-        this.h = new ArrayList(conversationItem.getActions());
+    public ox2(rx2 rx2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = rx2Var;
+    }
+
+    @Override
+    public final void dismiss() {
+        d(true);
+        vx2 vx2Var = this.o.a;
+        vx2Var.k = null;
+        vx2Var.K = false;
+        if (vx2Var.R) {
+            vx2Var.b();
+        }
+        View view = vx2Var.h;
+        if (view != null) {
+            if (view instanceof u7b) {
+                ((u7b) view).setScaled(false);
+            } else if (view instanceof r7b) {
+                ((r7b) view).setScaled(false);
+            } else if (view instanceof zx2) {
+                ((zx2) view).setScaled(false);
+            }
+            vx2Var.h = null;
+        }
     }
 }

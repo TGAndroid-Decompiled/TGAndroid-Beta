@@ -1,26 +1,26 @@
 package defpackage;
 public final class ue implements Runnable {
     public final byte a;
-    public final mh7 b;
+    public final phc b;
+    public final long c;
 
-    public ue(mh7 mh7Var, byte b) {
+    public ue(phc phcVar, long j, byte b) {
         this.a = b;
-        this.b = mh7Var;
+        this.b = phcVar;
+        this.c = j;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        mh7 mh7Var = this.b;
+        long j = this.c;
+        phc phcVar = this.b;
         switch (b) {
             case 0:
-                mh7Var.A(false);
-                return;
-            case 1:
-                mh7Var.A(false);
+                phcVar.a(Long.valueOf(j));
                 return;
             default:
-                mh7Var.A(true);
+                phcVar.a(Long.valueOf(j));
                 return;
         }
     }

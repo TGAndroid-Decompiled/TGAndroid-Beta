@@ -1,38 +1,17 @@
 package defpackage;
 public abstract class pve {
-    public static final int[] a;
-    public static final int[] b;
-
-    static {
-        int[] iArr = new int[wye.values().length];
-        b = iArr;
-        try {
-            iArr[wye.BYTE_STRING.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public static dy2 a(dy2 dy2Var) {
+        ey2 ey2Var;
+        dy2 intercepted;
+        dy2Var.getClass();
+        if (dy2Var instanceof ey2) {
+            ey2Var = (ey2) dy2Var;
+        } else {
+            ey2Var = null;
         }
-        try {
-            b[wye.MESSAGE.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (ey2Var != null && (intercepted = ey2Var.intercepted()) != null) {
+            return intercepted;
         }
-        try {
-            int[] iArr2 = b;
-            wye wyeVar = wye.VOID;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[tn8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+        return dy2Var;
     }
 }

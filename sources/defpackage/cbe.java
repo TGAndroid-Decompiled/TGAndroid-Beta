@@ -1,54 +1,42 @@
 package defpackage;
-public final class cbe extends uwe {
-    private static final cbe zzh;
-    private static volatile j5f zzi;
-    private int zzc;
-    private jae zzd;
-    private int zze;
-    private tae zzf;
-    private iae zzg;
+public final class cbe {
+    public final byte a;
 
-    static {
-        ?? uweVar = new uwe();
-        zzh = uweVar;
-        uwe.g(cbe.class, uweVar);
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = aae.a(j, bArr);
+                    byte a2 = aae.a(j + 1, bArr);
+                    cbe cbeVar = rae.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
+                    }
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    a95.g();
+                    return 0;
+                }
+            } else {
+                byte a3 = aae.a(j, bArr);
+                cbe cbeVar2 = rae.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
+            }
+            return i ^ i3;
+        }
+        cbe cbeVar3 = rae.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
     }
 
-    @Override
-    public final Object d(int i) {
-        j5f j5fVar;
-        switch (sbe.a[i - 1]) {
-            case 1:
-                return new uwe();
-            case 2:
-                return new qwe(zzh);
-            case 3:
-                return new y5f(zzh, "\u0001\u0004\u0000\u0001\u0001\u0011\u0004\u0000\u0000\u0000\u0001ဉ\u0000\u0002င\u0001\u0010ဉ\u0002\u0011ဉ\u0003", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg"});
-            case 4:
-                return zzh;
-            case 5:
-                j5f j5fVar2 = zzi;
-                if (j5fVar2 == null) {
-                    synchronized (cbe.class) {
-                        j5f j5fVar3 = zzi;
-                        j5fVar = j5fVar3;
-                        if (j5fVar3 == null) {
-                            ?? obj = new Object();
-                            zzi = obj;
-                            j5fVar = obj;
-                        }
-                    }
-                    return j5fVar;
-                }
-                return j5fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                p4d.b();
-                break;
-        }
-        return null;
+    public final boolean b(byte[] r22, int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cbe.b(byte[], int, int):boolean");
     }
 }

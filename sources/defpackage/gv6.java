@@ -1,108 +1,84 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-import java.util.List;
-public final class gv6 {
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Uri a;
-    public final String b;
-    public final dv6 c;
-    public final xu6 d;
-    public final List e;
-    public final String f;
-    public final sq5 g;
-    public final long h;
+import android.media.AudioTrack;
+import android.os.Handler;
+import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class gv6 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    static {
-        String str = egc.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
-        o = "6";
-        p = "7";
+    public gv6(TLObject tLObject, fg7 fg7Var, j7a j7aVar) {
+        this.a = (byte) 22;
+        this.d = tLObject;
+        this.c = fg7Var;
+        this.b = j7aVar;
     }
 
-    public gv6(Uri uri, String str, dv6 dv6Var, xu6 xu6Var, List list, String str2, sq5 sq5Var, long j2) {
-        this.a = uri;
-        this.b = oi7.n(str);
-        this.c = dv6Var;
-        this.d = xu6Var;
-        this.e = list;
-        this.f = str2;
-        this.g = sq5Var;
-        pq5 p2 = sq5.p();
-        for (int i2 = 0; i2 < sq5Var.size(); i2++) {
-            kv6 kv6Var = (kv6) sq5Var.get(i2);
-            ?? obj = new Object();
-            obj.a = kv6Var.a;
-            obj.b = kv6Var.b;
-            obj.c = kv6Var.c;
-            obj.d = kv6Var.d;
-            obj.e = kv6Var.e;
-            obj.f = kv6Var.f;
-            obj.g = kv6Var.g;
-            p2.c(new kv6(obj));
-        }
-        p2.f();
-        this.h = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof gv6) {
-                gv6 gv6Var = (gv6) obj;
-                if (this.a.equals(gv6Var.a) && Objects.equals(this.b, gv6Var.b) && Objects.equals(this.c, gv6Var.c) && Objects.equals(this.d, gv6Var.d) && this.e.equals(gv6Var.e) && Objects.equals(this.f, gv6Var.f) && this.g.equals(gv6Var.g) && this.h == gv6Var.h) {
-                    return true;
-                }
-                return false;
+    private final void a() {
+        AudioTrack audioTrack = (AudioTrack) this.c;
+        Handler handler = (Handler) this.b;
+        ib6 ib6Var = (ib6) this.d;
+        try {
+            audioTrack.flush();
+            audioTrack.release();
+            if (handler.getLooper().getThread().isAlive()) {
+                handler.post(new rz(ib6Var, (byte) 5));
             }
-            return false;
+            synchronized (u40.s) {
+                int i = u40.u - 1;
+                u40.u = i;
+                if (i == 0) {
+                    ScheduledExecutorService scheduledExecutorService = u40.t;
+                    scheduledExecutorService.getClass();
+                    scheduledExecutorService.shutdown();
+                    u40.t = null;
+                }
+            }
+        } catch (Throwable th) {
+            if (handler.getLooper().getThread().isAlive()) {
+                handler.post(new rz(ib6Var, (byte) 5));
+            }
+            synchronized (u40.s) {
+                int i2 = u40.u - 1;
+                u40.u = i2;
+                if (i2 == 0) {
+                    ScheduledExecutorService scheduledExecutorService2 = u40.t;
+                    scheduledExecutorService2.getClass();
+                    scheduledExecutorService2.shutdown();
+                    u40.t = null;
+                }
+                throw th;
+            }
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4 = this.a.hashCode() * 31;
-        int i2 = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i3 = (hashCode4 + hashCode) * 31;
-        dv6 dv6Var = this.c;
-        if (dv6Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = dv6Var.hashCode();
-        }
-        int i4 = (i3 + hashCode2) * 31;
-        xu6 xu6Var = this.d;
-        if (xu6Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = xu6Var.hashCode();
-        }
-        int hashCode5 = (this.e.hashCode() + ((i4 + hashCode3) * 31)) * 31;
-        String str2 = this.f;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return (int) (((this.g.hashCode() + ((hashCode5 + i2) * 31)) * 31 * 31) + this.h);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gv6.run():void");
+    }
+
+    public gv6(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
+    }
+
+    public gv6(byte b, Object obj, Object obj2, TLObject tLObject) {
+        this.a = b;
+        this.c = obj;
+        this.d = tLObject;
+        this.b = obj2;
+    }
+
+    public gv6(TLRPC.TL_error tL_error, phc phcVar, phc phcVar2) {
+        this.a = (byte) 20;
+        this.b = tL_error;
+        this.c = phcVar;
+        this.d = phcVar2;
     }
 }

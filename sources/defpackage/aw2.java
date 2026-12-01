@@ -1,22 +1,31 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.accounts.OperationCanceledException;
-import android.content.AbstractThreadedSyncAdapter;
-import android.content.ContentProviderClient;
-import android.content.SyncResult;
-import android.os.Bundle;
-import org.telegram.messenger.ContactsSyncAdapterService;
-public final class aw2 extends AbstractThreadedSyncAdapter {
+import java.text.Collator;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class aw2 implements Comparator {
+    public final byte a;
+    public final Collator b;
+    public final Object c;
+
+    public aw2(Object obj, Collator collator, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = collator;
+    }
+
     @Override
-    public final void onPerformSync(Account account, Bundle bundle, String str, ContentProviderClient contentProviderClient, SyncResult syncResult) {
-        try {
-            aw2 aw2Var = ContactsSyncAdapterService.a;
-            if (g11.a) {
-                ed4.b("performSync: " + account.toString());
-            }
-        } catch (OperationCanceledException e) {
-            ed4.g(e, true);
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        Collator collator = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                pw2 pw2Var = (pw2) obj3;
+                return collator.compare(lgc.k(pw2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), lgc.k(pw2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
+            default:
+                fl6 fl6Var = (fl6) obj3;
+                return collator.compare(lgc.k((TLRPC.User) fl6Var.f(((TLRPC.TL_contact) obj).user_id), true), lgc.k((TLRPC.User) fl6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
         }
     }
 }

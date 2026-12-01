@@ -1,24 +1,32 @@
 package defpackage;
 
-import android.text.Editable;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public interface q12 {
-    void E0(TLRPC.User user);
+public final class q12 implements n32 {
+    public final j22 a;
 
-    void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
+    public q12(j22 j22Var) {
+        this.a = j22Var;
+    }
 
-    boolean J();
+    @Override
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
+        ((ov1) this.a.k1).Ab(arrayList, str, z, i, j, z2);
+    }
 
-    boolean O0();
-
-    void b1(vq0 vq0Var);
-
-    void f0();
-
-    void m0();
-
-    void v0(Object obj);
-
-    void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
+    @Override
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        ov1 ov1Var = (ov1) this.a.k1;
+        if (ov1Var.q5()) {
+            ica g = ica.g(tL_userContact_old2, ov1Var.l6, ov1Var.F5, ov1Var.m4, null, null, z, i, 0);
+            g.K = ov1Var.W6();
+            g.O = 0L;
+            g.L = false;
+            g.Q = j;
+            g.R = ov1Var.i7();
+            g.T = ov1Var.y5;
+            ov1Var.getSendMessagesHelper().q0(g);
+            ov1Var.D4();
+        }
+    }
 }

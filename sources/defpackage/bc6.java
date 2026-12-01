@@ -1,91 +1,151 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.LayoutTransition;
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.RenderNode;
+import android.os.SystemClock;
+import android.text.SpannableStringBuilder;
+import android.util.Property;
+import android.view.MotionEvent;
 import android.view.View;
-public final class bc6 extends View {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final mm d;
-    public boolean e;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class bc6 extends LinearLayout {
+    public final ArrayList a;
+    public RenderNode b;
+    public float c;
+    public pb5 d;
+    public Runnable e;
+    public int f;
+    public final f96 h;
 
-    public bc6(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new mm(this, 0L, 320L, v43.h);
-        c3f.a(this);
-        this.a = context.getResources().getDrawable(2131231754).mutate();
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint2.setColor(-65536);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setStyle(style);
-        paint.setColor(-1);
+    public bc6(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = new ArrayList();
+        this.h = new f96(this, (byte) 2);
+        setOrientation(1);
+        setGravity(80);
+        setPadding(gl.M(22.0f), 0, gl.M(22.0f), 0);
+        setClipToPadding(false);
+        LayoutTransition layoutTransition = new LayoutTransition();
+        layoutTransition.enableTransitionType(4);
+        layoutTransition.setDuration(320L);
+        q53 q53Var = q53.h;
+        layoutTransition.setInterpolator(4, q53Var);
+        layoutTransition.setInterpolator(0, q53Var);
+        layoutTransition.setInterpolator(1, q53Var);
+        Property property = View.ALPHA;
+        layoutTransition.setAnimator(2, ObjectAnimator.ofPropertyValuesHolder(null, PropertyValuesHolder.ofFloat(property, 0.0f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_X, 0.6f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.6f, 1.0f)));
+        layoutTransition.setInterpolator(2, q53Var);
+        layoutTransition.setAnimator(3, ObjectAnimator.ofFloat((Object) null, property, 1.0f, 0.0f));
+        layoutTransition.setStartDelay(2, 0L);
+        layoutTransition.setStartDelay(0, 0L);
+        layoutTransition.setStartDelay(3, 0L);
+        layoutTransition.setStartDelay(1, 0L);
+        setLayoutTransition(layoutTransition);
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        if (!z2) {
-            this.d.a(z);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(!this.e);
-        int width = getWidth();
-        Drawable drawable = this.a;
-        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
-        Rect bounds = drawable.getBounds();
-        float width2 = (bounds.width() * 0.325f) + bounds.left;
-        float height = (bounds.height() * 0.152f) + bounds.top;
-        float height2 = bounds.bottom - (bounds.height() * 0.152f);
-        float width3 = bounds.right - (bounds.width() * 0.101f);
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i > 0) {
-            Paint paint = this.c;
-            paint.setStrokeWidth(hl.M(4.0f));
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-            drawable.draw(canvas);
-            if (this.e) {
-                canvas.drawLine(width3 - hl.M(4.0f), height2 - hl.M(4.0f), hl.S1(width3 - hl.M(4.0f), hl.M(4.0f) + width2, d), hl.S1(height2 - hl.M(4.0f), hl.M(4.0f) + height, d), paint);
-                canvas2 = canvas;
+    public final void a(int i, long j, long j2, String str, boolean z) {
+        ac6 ac6Var;
+        String str2;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ac6Var = (ac6) obj;
+                if (ac6Var.a == j2) {
+                    break;
+                }
             } else {
-                canvas2 = canvas;
-                canvas2.drawLine(width2 + hl.M(4.0f), height + hl.M(4.0f), hl.S1(hl.M(4.0f) + width2, width3 - hl.M(4.0f), d), hl.S1(hl.M(4.0f) + height, height2 - hl.M(4.0f), d), paint);
+                ac6Var = null;
+                break;
             }
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-            drawable.draw(canvas2);
         }
-        if (i > 0) {
-            Paint paint2 = this.b;
-            paint2.setStrokeWidth(hl.M(2.0f));
-            if (this.e) {
-                canvas2.drawLine(width3, height2, hl.S1(width3, width2, d), hl.S1(height2, height, d), paint2);
+        if (ac6Var == null) {
+            if (!str.trim().isEmpty()) {
+                ac6Var = new ac6(this, getContext(), j2);
+                TLObject b2 = fg7.s1(i).b2(j);
+                if (b2 instanceof TLRPC.User) {
+                    str2 = lgc.k((TLRPC.User) b2, true);
+                } else if (b2 instanceof TLRPC.Chat) {
+                    str2 = ((TLRPC.Chat) b2).title;
+                } else {
+                    str2 = "";
+                }
+                bc0 bc0Var = new bc0((vsb) null);
+                bc0Var.o(b2);
+                ac6Var.d.U(b2, bc0Var, null);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
+                spannableStringBuilder.setSpan(new zcc(gl.o()), 0, spannableStringBuilder.length(), 33);
+                spannableStringBuilder.append((CharSequence) "  ");
+                ac6Var.x = spannableStringBuilder.length();
+                ac6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
+                arrayList.add(ac6Var);
+                addView(ac6Var, rxe.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
+                while (arrayList.size() > 3) {
+                    View view = (ac6) arrayList.get(0);
+                    arrayList.remove(view);
+                    removeView(view);
+                }
+            } else {
                 return;
             }
-            canvas.drawLine(width2, height, hl.S1(width2, width3, d), hl.S1(height, height2, d), paint2);
+        }
+        ac6Var.f.e(ac6Var.x, -1, str.trim());
+        ac6Var.b = z;
+        ac6Var.c = SystemClock.uptimeMillis();
+        Runnable runnable = this.h;
+        removeCallbacks(runnable);
+        if (!arrayList.isEmpty()) {
+            postDelayed(runnable, 500L);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.M(45.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(45.0f), 1073741824));
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float height = getHeight();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
+                height = Math.min(height, childAt.getY() - gl.M(6.0f));
+            }
+        }
+        int max = Math.max(0, Math.round(getHeight() - height));
+        if (max != this.f) {
+            this.f = max;
+            Runnable runnable = this.e;
+            if (runnable != null) {
+                post(runnable);
+            }
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    public int getContentHeight() {
+        return this.f;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        removeCallbacks(this.h);
+    }
+
+    public void setOnContentHeightChanged(Runnable runnable) {
+        this.e = runnable;
     }
 }

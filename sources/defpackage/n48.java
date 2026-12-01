@@ -1,334 +1,230 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public abstract class n48 {
-    public static void a(final int i, final ogc ogcVar, final nu0 nu0Var, final TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, final m48 m48Var, final igc igcVar, final boolean z, final boolean z2, final o34 o34Var) {
-        if (!o34Var.a) {
-            final e S = LaunchActivity.S();
-            if (S != null && S.getContext() != null) {
-                final Activity parentActivity = S.getParentActivity();
-                TLRPC.User f = wec.h(i).f();
-                if (parentActivity != null && f != null) {
-                    final id idVar = new id(3, null, S.getContext());
-                    if (z2) {
-                        idVar.q(250L);
+public final class n48 implements RequestDelegate {
+    public final zo4 a;
+    public final String b;
+    public final TL_account.saveSecureValue c;
+    public final TLRPC.TL_secureRequiredType d;
+    public final TLRPC.TL_secureRequiredType e;
+    public final ArrayList f;
+    public final f3a g;
+    public final f3a h;
+    public final f3a i;
+    public final ArrayList j;
+    public final String k;
+    public final String l;
+    public final Runnable m;
+    public final o48 n;
+    public final TLRPC.TL_inputSecureValue o;
+    public final o48 p;
+
+    public n48(o48 o48Var, zo4 zo4Var, String str, TL_account.saveSecureValue savesecurevalue, TLRPC.TL_secureRequiredType tL_secureRequiredType, TLRPC.TL_secureRequiredType tL_secureRequiredType2, ArrayList arrayList, f3a f3aVar, f3a f3aVar2, f3a f3aVar3, ArrayList arrayList2, String str2, String str3, Runnable runnable, o48 o48Var2, TLRPC.TL_inputSecureValue tL_inputSecureValue) {
+        this.p = o48Var;
+        this.a = zo4Var;
+        this.b = str;
+        this.c = savesecurevalue;
+        this.d = tL_secureRequiredType;
+        this.e = tL_secureRequiredType2;
+        this.f = arrayList;
+        this.g = f3aVar;
+        this.h = f3aVar2;
+        this.i = f3aVar3;
+        this.j = arrayList2;
+        this.k = str2;
+        this.l = str3;
+        this.m = runnable;
+        this.n = o48Var2;
+        this.o = tL_inputSecureValue;
+    }
+
+    public final void a(final TLRPC.TL_error tL_error, final TLRPC.TL_secureValue tL_secureValue, final TLRPC.TL_secureValue tL_secureValue2) {
+        o48 o48Var = this.p;
+        final boolean z = o48Var.b;
+        final int i = o48Var.c;
+        final zo4 zo4Var = this.a;
+        final String str = this.b;
+        final TL_account.saveSecureValue savesecurevalue = this.c;
+        final TLRPC.TL_secureRequiredType tL_secureRequiredType = this.d;
+        final TLRPC.TL_secureRequiredType tL_secureRequiredType2 = this.e;
+        final ArrayList arrayList = this.f;
+        final f3a f3aVar = this.g;
+        final f3a f3aVar2 = this.h;
+        final f3a f3aVar3 = this.i;
+        final ArrayList arrayList2 = this.j;
+        final String str2 = this.k;
+        final String str3 = this.l;
+        final Runnable runnable = this.m;
+        gl.d3(new Runnable() {
+            @Override
+            public final void run() {
+                TLRPC.TL_secureRequiredType tL_secureRequiredType3;
+                int i2;
+                h58 h58Var = n48.this.p.d;
+                TLRPC.TL_error tL_error2 = tL_error;
+                String str4 = str;
+                if (tL_error2 != null) {
+                    zo4 zo4Var2 = zo4Var;
+                    if (zo4Var2 != null) {
+                        zo4Var2.b0(tL_error2.text, str4);
                     }
-                    ngc ngcVar = new ngc() {
-                        @Override
-                        public final void a(Object obj) {
-                            TLMethod tLMethod = (TLMethod) obj;
-                            final o34 o34Var2 = o34Var;
-                            boolean z3 = o34Var2.a;
-                            final id idVar2 = idVar;
-                            if (!z3 && tLMethod != null) {
-                                final int i2 = i;
-                                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                                ic icVar = new ic((byte) 0);
-                                final nu0 nu0Var2 = nu0Var;
-                                final m48 m48Var2 = m48Var;
-                                final igc igcVar2 = igcVar;
-                                final ogc ogcVar2 = ogcVar;
-                                final Activity activity = parentActivity;
-                                final TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP2 = tL_inputCheckPasswordSRP;
-                                final e eVar = S;
-                                final boolean z4 = z;
-                                final boolean z5 = z2;
-                                connectionsManager.sendRequestTyped(tLMethod, icVar, new ggc() {
-                                    @Override
-                                    public final void a(Object obj2, Object obj3) {
-                                        TLObject tLObject = (TLObject) obj2;
-                                        final TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
-                                        idVar2.dismiss();
-                                        final o34 o34Var3 = o34Var2;
-                                        if (o34Var3.a) {
-                                            return;
-                                        }
-                                        final m48 m48Var3 = m48Var2;
-                                        final igc igcVar3 = igcVar2;
-                                        TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP3 = tL_inputCheckPasswordSRP2;
-                                        if (tL_error != null) {
-                                            boolean equals = "PASSWORD_MISSING".equals(tL_error.text);
-                                            final int i3 = i2;
-                                            final ogc ogcVar3 = ogcVar2;
-                                            final nu0 nu0Var3 = nu0Var2;
-                                            final boolean z6 = z4;
-                                            final boolean z7 = z5;
-                                            if (!equals && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
-                                                if ("SRP_ID_INVALID".equals(tL_error.text)) {
-                                                    ConnectionsManager.getInstance(i3).sendRequestTyped(new TL_account.getPassword(), new ic((byte) 0), new ggc() {
-                                                        @Override
-                                                        public final void a(Object obj4, Object obj5) {
-                                                            nu0 nu0Var4;
-                                                            ogc ogcVar4;
-                                                            int i4;
-                                                            m48 m48Var4;
-                                                            TL_account.Password password = (TL_account.Password) obj4;
-                                                            TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj5;
-                                                            o34 o34Var4 = o34.this;
-                                                            if (o34Var4.a) {
-                                                                return;
-                                                            }
-                                                            if (tL_error2 == null) {
-                                                                m48 m48Var5 = m48Var3;
-                                                                int i5 = i3;
-                                                                ogc ogcVar5 = ogcVar3;
-                                                                nu0 nu0Var5 = nu0Var3;
-                                                                igc igcVar4 = igcVar3;
-                                                                boolean z8 = z6;
-                                                                boolean z9 = z7;
-                                                                if (m48Var5 == null) {
-                                                                    m48Var4 = new m48(o34Var4);
-                                                                    m48Var4.setCurrentAccount(i5);
-                                                                    nu0Var4 = nu0Var5;
-                                                                    ogcVar4 = ogcVar5;
-                                                                    i4 = i5;
-                                                                    h48 h48Var = new h48(i4, ogcVar4, nu0Var4, m48Var4, igcVar4, z8, z9, o34Var4, (byte) 1);
-                                                                    m48Var4.a0 = (byte) 1;
-                                                                    m48Var4.c0 = h48Var;
-                                                                    m48Var4.w0(new bu6(o34Var4, z8, m48Var4, (byte) 10));
-                                                                } else {
-                                                                    nu0Var4 = nu0Var5;
-                                                                    ogcVar4 = ogcVar5;
-                                                                    i4 = i5;
-                                                                    m48Var4 = m48Var5;
-                                                                }
-                                                                m48Var4.J = password;
-                                                                TwoStepVerificationActivity.e0(password);
-                                                                n48.a(i4, ogcVar4, nu0Var4, m48Var4.d0(), m48Var4, igcVar4, z8, z9, o34Var4);
-                                                                return;
-                                                            }
-                                                            o34Var4.f();
-                                                        }
-                                                    }, 8);
-                                                    return;
-                                                }
-                                                o34Var3.b = true;
-                                                if (m48Var3 != null) {
-                                                    try {
-                                                        m48Var3.s0();
-                                                        m48Var3.finishFragment();
-                                                    } finally {
-                                                    }
-                                                }
-                                                igcVar3.a(tLObject, tL_error, tL_inputCheckPasswordSRP3);
-                                                return;
-                                            }
-                                            if (m48Var3 != null) {
-                                                m48Var3.s0();
-                                            }
-                                            ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(i3);
-                                            TL_account.getPassword getpassword = new TL_account.getPassword();
-                                            ic icVar2 = new ic((byte) 0);
-                                            final Activity activity2 = activity;
-                                            final e eVar2 = eVar;
-                                            connectionsManager2.sendRequestTyped(getpassword, icVar2, new ggc() {
-                                                @Override
-                                                public final void a(Object obj4, Object obj5) {
-                                                    int i4;
-                                                    int i5;
-                                                    int M;
-                                                    int i6;
-                                                    int i7;
-                                                    int M2;
-                                                    int i8;
-                                                    int i9;
-                                                    TL_account.Password password = (TL_account.Password) obj4;
-                                                    TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj5;
-                                                    o34 o34Var4 = o34.this;
-                                                    if (o34Var4.a) {
-                                                        return;
-                                                    }
-                                                    if (tL_error2 == null) {
-                                                        m48 m48Var4 = new m48(o34Var4);
-                                                        int i10 = i3;
-                                                        m48Var4.setCurrentAccount(i10);
-                                                        ogc ogcVar4 = ogcVar3;
-                                                        nu0 nu0Var4 = nu0Var3;
-                                                        igc igcVar4 = igcVar3;
-                                                        boolean z8 = z6;
-                                                        h48 h48Var = new h48(i10, ogcVar4, nu0Var4, m48Var4, igcVar4, z8, z7, o34Var4, (byte) 0);
-                                                        m48Var4.a0 = (byte) 1;
-                                                        m48Var4.c0 = h48Var;
-                                                        m48Var4.J = password;
-                                                        m48Var4.K = false;
-                                                        e S2 = LaunchActivity.S();
-                                                        if (S2 != 0 && S2.getContext() != null) {
-                                                            if (z8) {
-                                                                ?? obj6 = new Object();
-                                                                obj6.a = true;
-                                                                S2.showAsSheet(m48Var4, obj6);
-                                                                return;
-                                                            }
-                                                            S2.presentFragment(m48Var4);
-                                                            return;
-                                                        }
-                                                        o34Var4.f();
-                                                        return;
-                                                    }
-                                                    o34Var4.f();
-                                                    Activity activity3 = activity2;
-                                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity3);
-                                                    String M0 = xd6.M0(2131751254, null);
-                                                    id idVar3 = alertDialog$Builder.a;
-                                                    idVar3.S = M0;
-                                                    LinearLayout linearLayout = new LinearLayout(activity3);
-                                                    linearLayout.setPadding(hl.M(24.0f), hl.M(2.0f), hl.M(24.0f), 0);
-                                                    linearLayout.setOrientation(1);
-                                                    alertDialog$Builder.n(linearLayout);
-                                                    TextView textView = new TextView(activity3);
-                                                    int i11 = xrb.j5;
-                                                    vsb.X(textView, i11, null);
-                                                    textView.setTextSize(1, 16.0f);
-                                                    if (xd6.a0) {
-                                                        i4 = 5;
-                                                    } else {
-                                                        i4 = 3;
-                                                    }
-                                                    textView.setGravity(i4 | 48);
-                                                    textView.setText(hl.T2(xd6.M0(2131742414, null)));
-                                                    linearLayout.addView(textView, rwe.o(-1, -2));
-                                                    LinearLayout linearLayout2 = new LinearLayout(activity3);
-                                                    linearLayout2.setOrientation(0);
-                                                    linearLayout.addView(linearLayout2, rwe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                                    ImageView imageView = new ImageView(activity3);
-                                                    imageView.setImageResource(2131231630);
-                                                    if (xd6.a0) {
-                                                        i5 = hl.M(11.0f);
-                                                    } else {
-                                                        i5 = 0;
-                                                    }
-                                                    int M3 = hl.M(9.0f);
-                                                    if (xd6.a0) {
-                                                        M = 0;
-                                                    } else {
-                                                        M = hl.M(11.0f);
-                                                    }
-                                                    imageView.setPadding(i5, M3, M, 0);
-                                                    PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                                                    vsb.s(imageView, i11, null, mode);
-                                                    TextView textView2 = new TextView(activity3);
-                                                    vsb.X(textView2, i11, null);
-                                                    textView2.setTextSize(1, 16.0f);
-                                                    if (xd6.a0) {
-                                                        i6 = 5;
-                                                    } else {
-                                                        i6 = 3;
-                                                    }
-                                                    textView2.setGravity(i6 | 48);
-                                                    textView2.setText(hl.T2(xd6.M0(2131751257, null)));
-                                                    if (xd6.a0) {
-                                                        linearLayout2.addView(textView2, rwe.o(-1, -2));
-                                                        linearLayout2.addView(imageView, rwe.r(-2, -2, 5));
-                                                    } else {
-                                                        linearLayout2.addView(imageView, rwe.o(-2, -2));
-                                                        linearLayout2.addView(textView2, rwe.o(-1, -2));
-                                                    }
-                                                    LinearLayout l = se4.l(activity3, 0);
-                                                    linearLayout.addView(l, rwe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                                    ImageView imageView2 = new ImageView(activity3);
-                                                    imageView2.setImageResource(2131231630);
-                                                    if (xd6.a0) {
-                                                        i7 = hl.M(11.0f);
-                                                    } else {
-                                                        i7 = 0;
-                                                    }
-                                                    int M4 = hl.M(9.0f);
-                                                    if (xd6.a0) {
-                                                        M2 = 0;
-                                                    } else {
-                                                        M2 = hl.M(11.0f);
-                                                    }
-                                                    imageView2.setPadding(i7, M4, M2, 0);
-                                                    vsb.s(imageView2, i11, null, mode);
-                                                    TextView textView3 = new TextView(activity3);
-                                                    vsb.X(textView3, i11, null);
-                                                    textView3.setTextSize(1, 16.0f);
-                                                    if (xd6.a0) {
-                                                        i8 = 5;
-                                                    } else {
-                                                        i8 = 3;
-                                                    }
-                                                    textView3.setGravity(i8 | 48);
-                                                    textView3.setText(hl.T2(xd6.M0(2131751256, null)));
-                                                    if (xd6.a0) {
-                                                        l.addView(textView3, rwe.o(-1, -2));
-                                                        l.addView(imageView2, rwe.r(-2, -2, 5));
-                                                    } else {
-                                                        l.addView(imageView2, rwe.o(-2, -2));
-                                                        l.addView(textView3, rwe.o(-1, -2));
-                                                    }
-                                                    boolean equals2 = "PASSWORD_MISSING".equals(tL_error.text);
-                                                    e eVar3 = eVar2;
-                                                    if (equals2) {
-                                                        alertDialog$Builder.j(xd6.M0(2131751248, null), new h6(eVar3, (byte) 5));
-                                                        alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-                                                    } else {
-                                                        TextView textView4 = new TextView(activity3);
-                                                        vsb.X(textView4, i11, null);
-                                                        textView4.setTextSize(1, 16.0f);
-                                                        if (xd6.a0) {
-                                                            i9 = 5;
-                                                        } else {
-                                                            i9 = 3;
-                                                        }
-                                                        jl9.p(textView4, i9 | 48, null, 2131751255);
-                                                        linearLayout.addView(textView4, rwe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                                        alertDialog$Builder.g(xd6.M0(2131747550, null), null);
-                                                    }
-                                                    m48 m48Var5 = m48Var3;
-                                                    if (m48Var5 != null) {
-                                                        m48Var5.showDialog(idVar3);
-                                                    } else {
-                                                        eVar3.showDialog(idVar3);
-                                                    }
-                                                }
-                                            }, 8);
-                                            return;
-                                        }
-                                        o34Var3.b = true;
-                                        if (m48Var3 != null) {
-                                            try {
-                                                m48Var3.s0();
-                                                m48Var3.finishFragment();
-                                            } finally {
-                                            }
-                                        }
-                                        igcVar3.a(tLObject, tL_error, tL_inputCheckPasswordSRP3);
-                                    }
-                                });
-                                return;
-                            }
-                            idVar2.dismiss();
-                            o34Var2.f();
-                        }
-                    };
-                    if (ogcVar != null) {
-                        ngcVar.a((TLMethod) ogcVar.a(tL_inputCheckPasswordSRP));
-                        return;
-                    } else if (nu0Var != null) {
-                        nu0Var.a(tL_inputCheckPasswordSRP, ngcVar);
-                        return;
+                    i2 = ((e) h58Var).currentAccount;
+                    ij.c0(i2, tL_error2, h58Var, savesecurevalue, str4);
+                    return;
+                }
+                boolean z2 = z;
+                TLRPC.TL_secureRequiredType tL_secureRequiredType4 = tL_secureRequiredType;
+                TLRPC.TL_secureRequiredType tL_secureRequiredType5 = tL_secureRequiredType2;
+                if (z2) {
+                    if (tL_secureRequiredType4 != null) {
+                        h58Var.J1(tL_secureRequiredType4);
                     } else {
-                        return;
+                        h58Var.J1(tL_secureRequiredType5);
+                    }
+                } else {
+                    h58Var.J1(tL_secureRequiredType5);
+                    h58Var.J1(tL_secureRequiredType4);
+                }
+                TLRPC.TL_secureValue tL_secureValue3 = tL_secureValue;
+                if (tL_secureValue3 != null) {
+                    h58Var.E.values.add(tL_secureValue3);
+                }
+                TLRPC.TL_secureValue tL_secureValue4 = tL_secureValue2;
+                if (tL_secureValue4 != null) {
+                    h58Var.E.values.add(tL_secureValue4);
+                }
+                ArrayList arrayList3 = arrayList;
+                if (arrayList3 != null && !arrayList3.isEmpty()) {
+                    int size = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        f3a f3aVar4 = (f3a) arrayList3.get(i3);
+                        if (f3aVar4.d != null) {
+                            int size2 = tL_secureValue3.files.size();
+                            int i4 = 0;
+                            while (i4 < size2) {
+                                TLRPC.SecureFile secureFile = tL_secureValue3.files.get(i4);
+                                if (secureFile instanceof TLRPC.TL_secureFile) {
+                                    TLRPC.TL_secureFile tL_secureFile = (TLRPC.TL_secureFile) secureFile;
+                                    tL_secureRequiredType3 = tL_secureRequiredType5;
+                                    if (Utilities.d(f3aVar4.e, tL_secureFile.secret, 0)) {
+                                        o48.b(f3aVar4, tL_secureFile);
+                                        break;
+                                    }
+                                } else {
+                                    tL_secureRequiredType3 = tL_secureRequiredType5;
+                                }
+                                i4++;
+                                tL_secureRequiredType5 = tL_secureRequiredType3;
+                            }
+                        }
+                        tL_secureRequiredType3 = tL_secureRequiredType5;
+                        i3++;
+                        tL_secureRequiredType5 = tL_secureRequiredType3;
                     }
                 }
-                o34Var.f();
+                TLRPC.TL_secureRequiredType tL_secureRequiredType6 = tL_secureRequiredType5;
+                f3a f3aVar5 = f3aVar;
+                if (f3aVar5 != null && f3aVar5.d != null) {
+                    TLRPC.SecureFile secureFile2 = tL_secureValue3.selfie;
+                    if (secureFile2 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile2 = (TLRPC.TL_secureFile) secureFile2;
+                        if (Utilities.d(f3aVar5.e, tL_secureFile2.secret, 0)) {
+                            o48.b(f3aVar5, tL_secureFile2);
+                        }
+                    }
+                }
+                f3a f3aVar6 = f3aVar2;
+                if (f3aVar6 != null && f3aVar6.d != null) {
+                    TLRPC.SecureFile secureFile3 = tL_secureValue3.front_side;
+                    if (secureFile3 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile3 = (TLRPC.TL_secureFile) secureFile3;
+                        if (Utilities.d(f3aVar6.e, tL_secureFile3.secret, 0)) {
+                            o48.b(f3aVar6, tL_secureFile3);
+                        }
+                    }
+                }
+                f3a f3aVar7 = f3aVar3;
+                if (f3aVar7 != null && f3aVar7.d != null) {
+                    TLRPC.SecureFile secureFile4 = tL_secureValue3.reverse_side;
+                    if (secureFile4 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile4 = (TLRPC.TL_secureFile) secureFile4;
+                        if (Utilities.d(f3aVar7.e, tL_secureFile4.secret, 0)) {
+                            o48.b(f3aVar7, tL_secureFile4);
+                        }
+                    }
+                }
+                ArrayList arrayList4 = arrayList2;
+                if (arrayList4 != null && !arrayList4.isEmpty()) {
+                    int size3 = arrayList4.size();
+                    for (int i5 = 0; i5 < size3; i5++) {
+                        f3a f3aVar8 = (f3a) arrayList4.get(i5);
+                        if (f3aVar8.d != null) {
+                            int size4 = tL_secureValue3.translation.size();
+                            int i6 = 0;
+                            while (true) {
+                                if (i6 < size4) {
+                                    TLRPC.SecureFile secureFile5 = tL_secureValue3.translation.get(i6);
+                                    if (secureFile5 instanceof TLRPC.TL_secureFile) {
+                                        TLRPC.TL_secureFile tL_secureFile5 = (TLRPC.TL_secureFile) secureFile5;
+                                        if (Utilities.d(f3aVar8.e, tL_secureFile5.secret, 0)) {
+                                            o48.b(f3aVar8, tL_secureFile5);
+                                            break;
+                                        }
+                                    }
+                                    i6++;
+                                }
+                            }
+                        }
+                    }
+                }
+                h58Var.N1(tL_secureRequiredType6, str4, str2, tL_secureRequiredType4, str3, z2, i);
+                runnable.run();
+            }
+        });
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        n48 n48Var;
+        int i;
+        int i2;
+        h58 h58Var = this.p.d;
+        if (tL_error != null) {
+            boolean equals = tL_error.text.equals("EMAIL_VERIFICATION_NEEDED");
+            String str = this.b;
+            if (equals) {
+                TL_account.sendVerifyEmailCode sendverifyemailcode = new TL_account.sendVerifyEmailCode();
+                sendverifyemailcode.purpose = new TLRPC.TL_emailVerifyPurposePassport();
+                sendverifyemailcode.email = str;
+                i2 = ((e) h58Var).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(sendverifyemailcode, new tn0(this, this.b, this.e, this.n, this.a, (byte) 13));
                 return;
             }
-            o34Var.f();
+            n48Var = this;
+            if (tL_error.text.equals("PHONE_VERIFICATION_NEEDED")) {
+                gl.d3(new yg7(n48Var.a, tL_error, str, (byte) 22));
+                return;
+            }
+        } else {
+            n48Var = this;
+            TLRPC.TL_inputSecureValue tL_inputSecureValue = n48Var.o;
+            if (tL_inputSecureValue != null) {
+                TL_account.saveSecureValue savesecurevalue = new TL_account.saveSecureValue();
+                savesecurevalue.value = tL_inputSecureValue;
+                savesecurevalue.secure_secret_id = h58Var.c1;
+                i = ((e) h58Var).currentAccount;
+                ConnectionsManager.getInstance(i).sendRequest(savesecurevalue, new ap7(n48Var, (TLRPC.TL_secureValue) tLObject, (byte) 2));
+                return;
+            }
         }
+        n48Var.a(tL_error, (TLRPC.TL_secureValue) tLObject, null);
     }
 }

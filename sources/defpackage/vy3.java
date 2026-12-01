@@ -1,104 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public abstract class vy3 implements hq7 {
-    public final ArrayList a;
-    public ArrayList b;
-    public ArrayList[] c;
-    public final int d;
-    public boolean e = false;
-    public final xy3 f;
+import android.text.InputFilter;
+import android.text.Selection;
+import android.text.Spannable;
+import android.widget.TextView;
+import java.lang.ref.WeakReference;
+public final class vy3 extends my3 {
+    public final WeakReference a;
+    public final WeakReference b;
 
-    public vy3(xy3 xy3Var, int i, ArrayList arrayList) {
-        this.f = xy3Var;
-        this.d = i;
-        this.a = arrayList == null ? new ArrayList() : arrayList;
-    }
-
-    public final void a(int i, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        int i2;
-        ArrayList<Long> arrayList;
-        if (i >= 0) {
-            ArrayList[] arrayListArr = this.c;
-            if (i < arrayListArr.length) {
-                if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents != null) {
-                    arrayListArr[i] = new ArrayList();
-                    for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
-                        TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
-                        if (document == null) {
-                            this.c[i].add(null);
-                        } else {
-                            ?? obj = new Object();
-                            long j = document.id;
-                            for (int i4 = 0; i4 < tL_messages_stickerSet.packs.size() && ((arrayList = tL_messages_stickerSet.packs.get(i4).documents) == null || !arrayList.contains(Long.valueOf(j))); i4++) {
-                            }
-                            obj.a = tL_messages_stickerSet;
-                            obj.b = document.id;
-                            this.c[i].add(obj);
-                            if (this.f.B1) {
-                                TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                                if (stickerSet != null && !stickerSet.emojis) {
-                                    i2 = 10;
-                                } else {
-                                    i2 = 16;
-                                }
-                                if (this.c[i].size() >= i2) {
-                                    return;
-                                }
-                            } else {
-                                continue;
-                            }
-                        }
-                    }
-                    return;
-                }
-                arrayListArr[i] = new ArrayList(12);
-                for (int i5 = 0; i5 < 12; i5++) {
-                    this.c[i].add(null);
-                }
-            }
-        }
+    public vy3(TextView textView, wy3 wy3Var) {
+        this.a = new WeakReference(textView);
+        this.b = new WeakReference(wy3Var);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TLRPC.StickerSet stickerSet;
-        pr1 pr1Var;
-        if (i == lq7.B0) {
-            for (int i3 = 0; i3 < this.b.size(); i3++) {
-                if (this.b.get(i3) == null) {
-                    qu6 d0 = qu6.d0(this.d);
-                    ArrayList arrayList = this.a;
-                    TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
-                    if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
-                        xy3 xy3Var = this.f;
-                        xy3Var.dismiss();
-                        Context context = xy3Var.getContext();
-                        e eVar = xy3Var.m1;
-                        TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
-                        e eVar2 = xy3Var.m1;
-                        if (eVar2 instanceof cv1) {
-                            pr1Var = ((cv1) eVar2).a0;
+    public final void a() {
+        InputFilter[] filters;
+        int length;
+        TextView textView = (TextView) this.a.get();
+        InputFilter inputFilter = (InputFilter) this.b.get();
+        if (inputFilter != null && textView != null && (filters = textView.getFilters()) != null) {
+            for (InputFilter inputFilter2 : filters) {
+                if (inputFilter2 == inputFilter) {
+                    if (textView.isAttachedToWindow()) {
+                        CharSequence text = textView.getText();
+                        py3 a = py3.a();
+                        if (text == null) {
+                            length = 0;
                         } else {
-                            pr1Var = null;
+                            a.getClass();
+                            length = text.length();
                         }
-                        new p8b(context, eVar, inputStickerSet, null, pr1Var, xy3Var.J0).show();
+                        CharSequence e = a.e(0, length, text);
+                        if (text != e) {
+                            int selectionStart = Selection.getSelectionStart(e);
+                            int selectionEnd = Selection.getSelectionEnd(e);
+                            textView.setText(e);
+                            if (e instanceof Spannable) {
+                                Spannable spannable = (Spannable) e;
+                                if (selectionStart >= 0) {
+                                    if (selectionEnd >= 0) {
+                                        Selection.setSelection(spannable, selectionStart, selectionEnd);
+                                        return;
+                                    } else {
+                                        Selection.setSelection(spannable, selectionStart);
+                                        return;
+                                    }
+                                } else if (selectionEnd >= 0) {
+                                    Selection.setSelection(spannable, selectionEnd);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            }
+                            return;
+                        }
                         return;
                     }
-                    this.b.set(i3, n0);
-                    if (n0 != null) {
-                        a(i3, n0);
-                    }
+                    return;
                 }
-            }
-            xy3 xy3Var2 = ((jy3) this).h;
-            xy3Var2.J0();
-            hw hwVar = xy3Var2.q1;
-            if (hwVar != null && hwVar.getAdapter() != null) {
-                hwVar.getAdapter().f();
             }
         }
     }

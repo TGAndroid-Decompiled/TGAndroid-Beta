@@ -1,32 +1,55 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.Spanned;
-public abstract class z53 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-    public static final String e;
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.os.Handler;
+public final class z53 extends ContentObserver {
+    public final byte a;
+    public final Object b;
 
-    static {
-        String str = egc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-        e = "4";
+    public z53(fkb fkbVar) {
+        super(new Handler());
+        this.a = (byte) 0;
+        this.b = fkbVar;
     }
 
-    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
-        Bundle bundle2 = new Bundle();
-        bundle2.putInt(a, spanned.getSpanStart(obj));
-        bundle2.putInt(b, spanned.getSpanEnd(obj));
-        bundle2.putInt(c, spanned.getSpanFlags(obj));
-        bundle2.putInt(d, i);
-        if (bundle != null) {
-            bundle2.putBundle(e, bundle);
+    @Override
+    public final boolean deliverSelfNotifications() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.deliverSelfNotifications();
         }
-        return bundle2;
+    }
+
+    @Override
+    public final void onChange(boolean z) {
+        Cursor cursor;
+        switch (this.a) {
+            case 0:
+                fkb fkbVar = (fkb) this.b;
+                if (fkbVar.b && (cursor = fkbVar.c) != null && !cursor.isClosed()) {
+                    fkbVar.a = fkbVar.c.requery();
+                    return;
+                }
+                return;
+            case 1:
+                gl.d3(new lj4(this, (byte) 14));
+                return;
+            default:
+                xfd xfdVar = (xfd) this.b;
+                synchronized (xfdVar.d) {
+                    xfdVar.e = null;
+                }
+                ((xfd) this.b).b();
+                return;
+        }
+    }
+
+    public z53(Object obj, byte b) {
+        super(null);
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,35 +1,25 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-public final class s5a extends View {
-    public final Paint a;
-    public int b;
-    public LinearGradient c;
-    public final u5a d;
+public final class s5a extends q7b {
+    public final v4a H3;
 
-    public s5a(u5a u5aVar, Context context) {
-        super(context);
-        this.d = u5aVar;
-        this.a = new Paint(1);
-        this.b = xrb.v0(xrb.h5, u5aVar.J0);
-        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(68.0f), new int[]{xrb.p1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public s5a(v4a v4aVar, Context context, int i, vsb vsbVar) {
+        super(i, vsbVar, context);
+        this.H3 = v4aVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int v0 = xrb.v0(xrb.h5, this.d.J0);
-        if (v0 != this.b) {
-            this.b = v0;
-            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(68.0f), new int[]{xrb.p1(0.0f, v0), v0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public final boolean H1() {
+        if (!mb6.e(16388) && this.H3.G.a0 != 4) {
+            return false;
         }
-        LinearGradient linearGradient = this.c;
-        Paint paint = this.a;
-        paint.setShader(linearGradient);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        return true;
+    }
+
+    @Override
+    public final void N1(int i) {
+        super.N1(i);
+        this.H3.d(false);
     }
 }

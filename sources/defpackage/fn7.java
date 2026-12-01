@@ -1,113 +1,97 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-public final class fn7 extends nx0 {
-    public final kr1 l1;
-    public final ArrayList m1;
-    public boolean n1;
-    public FrameLayout o1;
-    public Integer p1;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class fn7 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final lm d;
+    public boolean e;
 
-    public fn7(Context context, trb trbVar, View... viewArr) {
-        super(1, trbVar, context, true);
-        List asList = Arrays.asList(viewArr);
-        ArrayList arrayList = new ArrayList();
-        this.m1 = arrayList;
-        if (asList != null) {
-            arrayList.addAll(asList);
-        }
-        dn7 dn7Var = new dn7(this, context);
-        this.b = dn7Var;
-        kr1 kr1Var = new kr1((byte) 3, context, this);
-        this.l1 = kr1Var;
-        int i = this.u0;
-        kr1Var.setPadding(i, 0, i, hl.n);
-        dn7Var.addView(kr1Var, rwe.e(-1, -1, 119));
+    public fn7(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new lm(new ja7(this, (byte) 7), 200L, q53.g, 0);
+        this.a = m00.e(context, 2131231176);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(gl.O(1.566f));
+        paint.setColor(-1);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Join join = Paint.Join.ROUND;
+        paint.setStrokeJoin(join);
+        paint2.setStyle(style);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStrokeWidth(gl.O(4.5f));
+        paint2.setColor(-65536);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeJoin(join);
     }
 
     @Override
-    public final boolean D() {
-        if (this.l1.getCurrentPosition() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void E0(en7 en7Var) {
-        this.m1.add(en7Var);
-        if (this.n1) {
-            kr1 kr1Var = this.l1;
-            kr1Var.E(false);
-            kr1Var.m(false);
-        }
-    }
-
-    @Override
-    public final boolean F(MotionEvent motionEvent) {
-        if (this.l1.getCurrentPosition() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void F0(int i) {
-        this.p1 = Integer.valueOf(i);
-        t0(i);
-        K(i);
-        ((dn7) this.b).invalidate();
-    }
-
-    public final void G0(LinearLayout linearLayout) {
-        FrameLayout frameLayout = this.o1;
-        if (frameLayout == null) {
-            FrameLayout frameLayout2 = new FrameLayout(getContext());
-            this.o1 = frameLayout2;
-            frameLayout2.setClipChildren(false);
-            this.o1.setClipToPadding(false);
-            this.b.addView(this.o1, rwe.e(-1, -2, 80));
-        } else {
-            frameLayout.removeAllViews();
-        }
-        this.o1.addView(linearLayout, rwe.e(-1, -2, 80));
-        kr1 kr1Var = this.l1;
-        int i = this.u0;
-        kr1Var.setPadding(i, 0, i, 0);
-        ((dn7) this.b).requestLayout();
-    }
-
-    @Override
-    public final void onBackPressed() {
-        View[] viewPages;
-        kr1 kr1Var = this.l1;
-        if (kr1Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
-            return;
-        }
-        for (View view : kr1Var.getViewPages()) {
-            if (view != null) {
-                hl.u1(view);
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
+        Drawable drawable = this.a;
+        drawable.setBounds(bounds);
+        drawable.draw(canvas);
+        float d = this.d.d(this.e);
+        if (d > 0.0f) {
+            float O = gl.O(0.783f);
+            float centerX = (bounds.centerX() - gl.M(9.0f)) + O;
+            float centerY = (bounds.centerY() - gl.M(9.0f)) + O;
+            float M = (gl.M(9.0f) + bounds.centerX()) - O;
+            float M2 = (gl.M(9.0f) + bounds.centerY()) - O;
+            if (this.e) {
+                centerX = gl.S1(M, centerX, d);
+                centerY = gl.S1(M2, centerY, d);
+            } else {
+                M = gl.S1(centerX, M, d);
+                M2 = gl.S1(centerY, M2, d);
             }
+            float f = M2;
+            float f2 = centerX;
+            float f3 = centerY;
+            float f4 = M;
+            canvas.drawLine(f2, f3, f4, f, this.c);
+            Paint paint = this.b;
+            paint.setAlpha((int) (Math.min(1.0f, d * 10.0f) * 255.0f));
+            canvas.drawLine(f2, f3, f4, f, paint);
         }
-        kr1Var.F(kr1Var.getCurrentPosition() - 1);
+        canvas.restore();
     }
 
     @Override
-    public final void show() {
-        if (!this.n1) {
-            this.n1 = true;
-            this.l1.setAdapter(new wm2(this, (byte) 3));
-        }
-        super.show();
-        Integer num = this.p1;
-        if (num != null) {
-            y0(num.intValue());
-        }
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

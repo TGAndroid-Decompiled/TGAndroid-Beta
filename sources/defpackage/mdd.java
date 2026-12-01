@@ -1,52 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.Status;
-public final class mdd extends jg0 {
-    public final byte q;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
+public final class mdd implements xa8 {
+    public final BasePendingResult a;
+    public final TaskCompletionSource b;
+    public final ya8 c;
 
-    public mdd(dbd dbdVar, byte b) {
-        super(p40.a, dbdVar);
-        this.q = b;
+    public mdd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, ya8 ya8Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = ya8Var;
     }
 
     @Override
-    public final void a(zh9 zh9Var) {
-        a(zh9Var);
-    }
-
-    @Override
-    public final zh9 d(Status status) {
-        byte b = this.q;
-        return status;
-    }
-
-    @Override
-    public final void n(v15 v15Var) {
-        switch (this.q) {
-            case 0:
-                gdd gddVar = (gdd) v15Var;
-                qdd qddVar = (qdd) gddVar.k();
-                jdd jddVar = new jdd(this, (byte) 0);
-                GoogleSignInOptions googleSignInOptions = gddVar.F;
-                Parcel e = qddVar.e();
-                int i = ddd.a;
-                e.writeStrongBinder(jddVar);
-                ddd.c(e, googleSignInOptions);
-                qddVar.f(e, 102);
-                return;
-            default:
-                gdd gddVar2 = (gdd) v15Var;
-                qdd qddVar2 = (qdd) gddVar2.k();
-                jdd jddVar2 = new jdd(this, (byte) 1);
-                GoogleSignInOptions googleSignInOptions2 = gddVar2.F;
-                Parcel e2 = qddVar2.e();
-                int i2 = ddd.a;
-                e2.writeStrongBinder(jddVar2);
-                ddd.c(e2, googleSignInOptions2);
-                qddVar2.f(e2, 103);
-                return;
+    public final void a(Status status) {
+        if (status.b()) {
+            BasePendingResult basePendingResult = this.a;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            t1f.j("Result has already been consumed.", !basePendingResult.j);
+            try {
+                if (!basePendingResult.d.await(0L, timeUnit)) {
+                    basePendingResult.e(Status.n);
+                }
+            } catch (InterruptedException unused) {
+                basePendingResult.e(Status.f);
+            }
+            t1f.j("Result is not ready.", basePendingResult.g());
+            this.b.setResult(this.c.J(basePendingResult.j()));
+            return;
         }
+        this.b.setException(nwd.a(status));
     }
 }

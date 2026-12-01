@@ -1,139 +1,98 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_update;
-public final class tcc {
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean g;
-    public final ArrayList b = new ArrayList();
-    public final pcc f = new pcc(this, (byte) 0);
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.util.Log;
+import java.io.File;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public class tcc extends l7f {
+    public static Class a = null;
+    public static Constructor b = null;
+    public static Method c = null;
+    public static Method d = null;
+    public static boolean e = false;
 
-    public tcc(int i) {
-        this.a = i;
-        if (!this.c && !this.d) {
-            this.d = true;
-            uh7.a0(i).a.c(new pcc(this, (byte) 2));
+    public static boolean f(Object obj, String str, int i, boolean z) {
+        g();
+        try {
+            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e2) {
+            nmb.h(e2);
+            return false;
         }
     }
 
-    public final void a() {
-        this.b.clear();
-        d();
-        lq7.f(this.a).k(lq7.e3, new Object[0]);
-        e();
-    }
-
-    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            scc sccVar = (scc) arrayList.get(i);
-            if (sccVar != null && !sccVar.a && sccVar.b == tL_updateNewAuthorization.hash) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        if (tL_updateNewAuthorization.unconfirmed) {
-            arrayList.add(new scc(this, tL_updateNewAuthorization));
-        }
-        lq7.f(this.a).k(lq7.e3, new Object[0]);
-        e();
-        d();
-    }
-
-    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                scc sccVar = (scc) arrayList.get(i);
-                if (sccVar != null && sccVar.a && sccVar.c == tL_updateNewBotConnection.bot_id) {
-                    arrayList.remove(i);
-                    i--;
-                }
-                i++;
-            } else {
-                arrayList.add(new scc(this, tL_updateNewBotConnection));
-                lq7.f(this.a).k(lq7.e3, new Object[0]);
-                e();
-                d();
-                return;
-            }
-        }
-    }
-
-    public final void d() {
-        if (this.g) {
+    public static void g() {
+        Method method;
+        Class<?> cls;
+        Method method2;
+        if (e) {
             return;
         }
-        if (this.d) {
-            this.e = true;
-            return;
+        e = true;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e2) {
+            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
+            method = null;
+            cls = null;
+            method2 = null;
         }
-        this.g = true;
-        uh7.a0(this.a).a.c(new pcc(this, (byte) 1));
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
     }
 
-    public final void e() {
-        pcc pccVar = this.f;
-        hl.r(pccVar);
-        ArrayList arrayList = this.b;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            long j = Long.MAX_VALUE;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                j = Math.min(j, ((scc) obj).a());
+    @Override
+    public Typeface a(Context context, bq4 bq4Var, Resources resources, int i) {
+        cq4[] cq4VarArr;
+        g();
+        try {
+            Object newInstance = b.newInstance(null);
+            for (cq4 cq4Var : bq4Var.a) {
+                File c2 = o7f.c(context);
+                if (c2 == null) {
+                    return null;
+                }
+                try {
+                    if (o7f.a(c2, resources, cq4Var.f) && f(newInstance, c2.getPath(), cq4Var.b, cq4Var.c)) {
+                        c2.delete();
+                    }
+                } catch (RuntimeException unused) {
+                } catch (Throwable th) {
+                    c2.delete();
+                    throw th;
+                }
+                c2.delete();
+                return null;
             }
-            if (j == Long.MAX_VALUE) {
-                return;
+            g();
+            try {
+                Object newInstance2 = Array.newInstance(a, 1);
+                Array.set(newInstance2, 0, newInstance);
+                return (Typeface) d.invoke(null, newInstance2);
+            } catch (IllegalAccessException | InvocationTargetException e2) {
+                nmb.h(e2);
+                return null;
             }
-            hl.e3(pccVar, Math.max(0L, j * 1000));
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
+            nmb.h(e3);
+            return null;
         }
     }
 
-    public final void f(boolean z, ArrayList arrayList, ngc ngcVar) {
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        boolean[] zArr = new boolean[arrayList2.size()];
-        ngc[] ngcVarArr = new ngc[arrayList2.size()];
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ngcVarArr[i] = new l32(zArr, i, z, (scc) arrayList2.get(i));
-        }
-        Utilities.B(new fd7(this, zArr, arrayList2, z, ngcVar, (byte) 24), ngcVarArr);
-        if (z) {
-            HashSet hashSet = new HashSet();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                hashSet.add(Long.valueOf(((scc) arrayList2.get(i2)).b));
-            }
-            int i3 = 0;
-            while (true) {
-                ArrayList arrayList3 = this.b;
-                if (i3 >= arrayList3.size()) {
-                    break;
-                }
-                if (hashSet.contains(Long.valueOf(((scc) arrayList3.get(i3)).b))) {
-                    arrayList3.remove(i3);
-                    i3--;
-                }
-                i3++;
-            }
-            if (!hashSet.isEmpty()) {
-                d();
-                lq7.f(this.a).k(lq7.e3, new Object[0]);
-                e();
-            }
-        }
+    @Override
+    public android.graphics.Typeface b(android.content.Context r3, defpackage.fq4[] r4, int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tcc.b(android.content.Context, fq4[], int):android.graphics.Typeface");
     }
 }

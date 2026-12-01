@@ -1,22 +1,34 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class oob extends FrameLayout {
-    public TextView a;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class oob extends ReplacementSpan {
+    public float a;
+    public final String b;
+    public final int c;
+    public final Paint d;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public oob(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        paint.setColor(this.c);
+        float M = gl.M(19.0f) / 2.0f;
+        canvas.drawRoundRect(f, f2 - M, f + this.a + gl.M(11.33f), f2 + M, M, M, this.d);
+        canvas.drawText(this.b, gl.O(5.66f) + f, i5 - gl.M(6.0f), paint);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = gl.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

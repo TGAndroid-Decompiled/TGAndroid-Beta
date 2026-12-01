@@ -1,86 +1,121 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class z4c extends odc {
-    public final cn3 n3;
-    public final mm o3;
-    public Drawable p3;
-    public int q3;
-    public final Paint r3;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+public final class z4c extends e {
+    public x4c a;
+    public qb9 b;
+    public long c;
+    public ArrayList d;
+    public HashSet e;
 
-    public z4c(Activity activity, int i, w4c w4cVar, r4c r4cVar, r4c r4cVar2, trb trbVar) {
-        super(activity, i, 0, false, w4cVar, r4cVar, r4cVar2, trbVar);
-        this.n3 = new cn3((byte) 8);
-        this.o3 = new mm(320L, this, v43.h);
-        this.r3 = new Paint(1);
+    public final void Y(int i) {
+        au7 au7Var = getNotificationsController().h0;
+        au7Var.getClass();
+        String p = lt7.p(this.c, i, true);
+        SharedPreferences.Editor edit = au7Var.b().edit();
+        SharedPreferences.Editor remove = edit.remove("notify2_" + p);
+        SharedPreferences.Editor remove2 = remove.remove("custom_" + p);
+        SharedPreferences.Editor remove3 = remove2.remove("notifyuntil_" + p);
+        SharedPreferences.Editor remove4 = remove3.remove("content_preview_" + p);
+        SharedPreferences.Editor remove5 = remove4.remove("silent_" + p);
+        remove5.remove("stories_" + p).apply();
+        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
+        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
+        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
+        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
+        tL_inputNotifyForumTopic.top_msg_id = i;
+        updatenotifysettings.peer = tL_inputNotifyForumTopic;
+        getConnectionsManager().sendRequest(updatenotifysettings, new ag2((byte) 0));
+    }
+
+    public final void Z() {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.d;
+        if (!this.isPaused && this.a != null) {
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
+        } else {
+            arrayList = null;
+        }
+        arrayList2.clear();
+        arrayList2.add(new y4c(1, null));
+        ArrayList l = getMessagesController().h4.l(-this.c);
+        int i = 0;
+        if (l != null) {
+            int i2 = 0;
+            while (i < l.size()) {
+                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
+                    arrayList2.add(new y4c(2, (TLRPC.TL_forumTopic) l.get(i)));
+                    i2 = 1;
+                }
+                i++;
+            }
+            i = i2;
+        }
+        if (i != 0) {
+            arrayList2.add(new y4c(3, null));
+            arrayList2.add(new y4c(4, null));
+        }
+        arrayList2.add(new y4c(3, null));
+        x4c x4cVar = this.a;
+        if (x4cVar != null) {
+            x4cVar.E(arrayList, arrayList2);
+        }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.o3.d(canScrollVertically(-1));
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i > 0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float height = getHeight();
-        float f = 0.0f;
-        for (int i2 = 0; i2 < getChildCount(); i2++) {
-            View childAt = getChildAt(i2);
-            if (childAt instanceof i5c) {
-                i5c i5cVar = (i5c) childAt;
-                if (i5cVar.F) {
-                    if (height > i5cVar.getY()) {
-                        height = i5cVar.getY();
-                        RecyclerView.S(i5cVar);
-                    }
-                    if (f < i5cVar.getY() + i5cVar.getHeight()) {
-                        f = i5cVar.getY() + i5cVar.getHeight();
-                        RecyclerView.S(i5cVar);
-                    }
-                }
-            }
-        }
-        if (f > height) {
-            int i3 = xrb.s9;
-            trb trbVar = this.o2;
-            int v0 = xrb.v0(i3, trbVar);
-            Paint paint = this.r3;
-            paint.setColor(v0);
-            RectF rectF = hl.P;
-            rectF.set((getWidth() - hl.M(56.0f)) / 2.0f, height, (hl.M(56.0f) + getWidth()) / 2.0f, f);
-            canvas2.drawRoundRect(rectF, hl.M(6.0f), hl.M(6.0f), paint);
-            if (this.p3 == null) {
-                this.p3 = getContext().getResources().getDrawable(2131232209).mutate();
-            }
-            int v02 = xrb.v0(xrb.b9, trbVar);
-            if (this.q3 != v02) {
-                Drawable drawable = this.p3;
-                this.q3 = v02;
-                drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
-            }
-            this.p3.setBounds((int) (rectF.left + hl.M(4.0f)), (int) (rectF.top + hl.M(2.66f)), (int) (rectF.left + hl.M(13.66f)), (int) (rectF.top + hl.M(12.32f)));
-            this.p3.draw(canvas2);
-        }
-        super.dispatchDraw(canvas2);
-        if (i > 0) {
-            canvas2.save();
-            RectF rectF2 = hl.P;
-            rectF2.set(0.0f, 0.0f, getWidth(), hl.M(12.0f));
-            this.n3.r(canvas2, rectF2, 1, d);
-            canvas2.restore();
-            canvas2.restore();
-        }
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new qd0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new is8(this, (byte) 22));
+        this.simpleActionBar.setTitle(ue6.M0(2131747631, null));
+        qb9 qb9Var = new qb9(context, null);
+        this.b = qb9Var;
+        qb9Var.x1();
+        this.b.setSectionsDrawBackground(true);
+        fd3 fd3Var = new fd3();
+        fd3Var.C = false;
+        fd3Var.m = false;
+        this.b.setItemAnimator(fd3Var);
+        this.b.setLayoutManager(new a86());
+        qb9 qb9Var2 = this.b;
+        x4c x4cVar = new x4c(this);
+        this.a = x4cVar;
+        qb9Var2.setAdapter(x4cVar);
+        this.b.setOnItemClickListener(new w4c(this));
+        frameLayout.addView(this.b);
+        return this.fragmentView;
+    }
+
+    @Override
+    public final qb9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.c = this.arguments.getLong("dialog_id");
+        Z();
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

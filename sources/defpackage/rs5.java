@@ -1,9 +1,9 @@
 package defpackage;
-public final class rs5 implements j09, v5a {
-    public final Object a;
 
-    @Override
-    public final Object mo8get() {
-        return this.a;
-    }
+import android.content.Context;
+import java.util.List;
+public interface rs5 {
+    List a();
+
+    Object b(Context context);
 }

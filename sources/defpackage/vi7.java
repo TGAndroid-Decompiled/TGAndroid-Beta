@@ -1,16 +1,17 @@
 package defpackage;
-public final class vi7 extends Exception {
+public enum vi7 implements a19 {
+    UNKNOWN_EVENT(0),
+    MESSAGE_DELIVERED(1),
+    MESSAGE_OPEN(2);
+    
     public final byte a;
 
-    public vi7(String str, Throwable th) {
-        super(str, th);
-        r0f.g(str, "Provided message must not be empty.");
-        this.a = (byte) 13;
+    vi7(int i) {
+        this.a = i;
     }
 
-    public vi7(String str, int i) {
-        super(str);
-        r0f.g(str, "Provided message must not be empty.");
-        this.a = i;
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

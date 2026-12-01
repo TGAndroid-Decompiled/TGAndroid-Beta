@@ -1,94 +1,63 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class zu2 implements RequestDelegate {
-    public final byte a;
-    public final wv2 b;
+import org.telegram.ui.ActionBar.e;
+public final class zu2 implements Runnable {
+    public final byte a = 0;
+    public final byte b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public zu2(wv2 wv2Var, byte b) {
-        this.a = b;
-        this.b = wv2Var;
+    public zu2(fv2 fv2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        this.c = fv2Var;
+        this.d = fileLocation;
+        this.f = inputFile;
+        this.h = tLObject;
+        this.e = fileLocation2;
+        this.b = i;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        final wv2 wv2Var = this.b;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
         switch (b) {
             case 0:
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        wv2 wv2Var2 = wv2Var;
-                        switch (b2) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    wv2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    wv2Var2.H = (byte) 2;
-                                } else {
-                                    wv2Var2.H = (byte) 0;
-                                }
-                                wv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                return;
-                            default:
-                                if (tL_error2 == null) {
-                                    wv2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    wv2Var2.G = (byte) 2;
-                                } else {
-                                    wv2Var2.G = (byte) 0;
-                                }
-                                wv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                return;
-                        }
-                    }
-                });
+                ((fv2) obj5).f0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 return;
-            case 1:
-                if (tLObject != null) {
-                    TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
-                    if (tL_help_inviteText.message.length() != 0) {
-                        hl.d3(new ff2(wv2Var, tL_help_inviteText, (byte) 1));
-                        return;
+            default:
+                nv6 nv6Var = (nv6) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                Context context = (Context) obj2;
+                e eVar = (e) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        nv6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
                     }
                     return;
                 }
                 return;
-            default:
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        wv2 wv2Var2 = wv2Var;
-                        switch (b2) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    wv2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    wv2Var2.H = (byte) 2;
-                                } else {
-                                    wv2Var2.H = (byte) 0;
-                                }
-                                wv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                return;
-                            default:
-                                if (tL_error2 == null) {
-                                    wv2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    wv2Var2.G = (byte) 2;
-                                } else {
-                                    wv2Var2.G = (byte) 0;
-                                }
-                                wv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
         }
+    }
+
+    public zu2(nv6 nv6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = nv6Var;
+        this.d = zArr;
+        this.e = arrayList;
+        this.f = context;
+        this.h = eVar;
+        this.b = i;
     }
 }

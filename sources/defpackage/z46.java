@@ -1,24 +1,20 @@
 package defpackage;
-public final class z46 {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final long b;
-    public final mda c;
 
-    static {
-        String str = egc.a;
-        d = "0";
-        e = "1";
-        f = "4";
-        g = "5";
-    }
+import android.view.View;
+public final class z46 implements View.OnLayoutChangeListener {
+    public boolean a;
 
-    public z46(int i, long j, mda mdaVar) {
-        this.a = i;
-        this.b = j;
-        this.c = mdaVar;
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z;
+        if (i4 - i2 > i3 - i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.a) {
+            gl.d3(new on3(this, (byte) 22));
+            this.a = z;
+        }
     }
 }

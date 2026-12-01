@@ -1,92 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableString;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
-public final class u2b extends zbc {
-    public static final int b = 0;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class u2b implements View.OnClickListener {
+    public final byte a = 1;
+    public final boolean[] b;
+    public final ihc c;
+    public final o51 d;
+    public final EditTextBoldCursor e;
+    public final yx0[] f;
 
-    static {
-        zbc.h(new zbc());
-    }
-
-    public static acc i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
-        String e;
-        acc K = acc.K(u2b.class);
-        K.d = i;
-        K.A = i2;
-        long j = tL_starsTopupOption.stars;
-        K.C = j;
-        K.m = xd6.H(' ', "StarsCount", (int) j);
-        if (tL_starsTopupOption.loadingStorePrice) {
-            e = null;
-        } else {
-            e = di0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
-        }
-        K.n = e;
-        K.H = tL_starsTopupOption;
-        return K;
+    public u2b(boolean[] zArr, ihc ihcVar, o51 o51Var, EditTextBoldCursor editTextBoldCursor, yx0[] yx0VarArr) {
+        this.b = zArr;
+        this.c = ihcVar;
+        this.d = o51Var;
+        this.e = editTextBoldCursor;
+        this.f = yx0VarArr;
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        float f;
-        v2b v2bVar = (v2b) view;
-        int i = accVar.A;
-        CharSequence charSequence = accVar.m;
-        CharSequence charSequence2 = accVar.n;
-        in inVar = v2bVar.e;
-        TextView textView = v2bVar.d;
-        boolean equals = TextUtils.equals(textView.getText(), charSequence);
-        v2bVar.n = i;
-        if (!equals) {
-            v2bVar.r.e(true, i);
+    public final void onClick(View view) {
+        byte b = this.a;
+        long j = 0;
+        yx0[] yx0VarArr = this.f;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        o51 o51Var = this.d;
+        ihc ihcVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    String obj = editTextBoldCursor.getText().toString();
+                    zArr[0] = true;
+                    o51Var.setLoading(true);
+                    if (!TextUtils.isEmpty(obj)) {
+                        j = Long.parseLong(obj);
+                    }
+                    ihcVar.a(Long.valueOf(j), new w2b(editTextBoldCursor, yx0VarArr, (byte) 2));
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    o51Var.setLoading(true);
+                    ihcVar.a(0L, new mxa(zArr, editTextBoldCursor, yx0VarArr, (byte) 6));
+                    return;
+                }
+                return;
         }
-        textView.setText(charSequence);
-        if (charSequence2 == null) {
-            if (v2bVar.f == null) {
-                SpannableString spannableString = new SpannableString("x");
-                v2bVar.f = spannableString;
-                spannableString.setSpan(new gd6(hl.M(55.0f), inVar), 0, v2bVar.f.length(), 33);
-            }
-            charSequence2 = v2bVar.f;
-        }
-        inVar.setText(charSequence2);
-        if (xd6.a0) {
-            f = -1.0f;
-        } else {
-            f = 1.0f;
-        }
-        if (equals) {
-            textView.animate().translationX(f * (i - 1) * hl.M(2.66f)).setDuration(320L).setInterpolator(v43.h).start();
-        } else {
-            textView.setTranslationX(f * (i - 1) * hl.M(2.66f));
-        }
-        v2bVar.h = z;
-        v2bVar.invalidate();
     }
 
-    @Override
-    public final boolean c(acc accVar, acc accVar2) {
-        if (accVar.A == accVar2.A && accVar.d == accVar2.d && TextUtils.equals(accVar.n, accVar2.n)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new v2b(context, trbVar);
-    }
-
-    @Override
-    public final boolean e(acc accVar, acc accVar2) {
-        if (accVar.d == accVar2.d) {
-            return true;
-        }
-        return false;
+    public u2b(boolean[] zArr, ihc ihcVar, EditTextBoldCursor editTextBoldCursor, o51 o51Var, yx0[] yx0VarArr) {
+        this.b = zArr;
+        this.c = ihcVar;
+        this.e = editTextBoldCursor;
+        this.d = o51Var;
+        this.f = yx0VarArr;
     }
 }

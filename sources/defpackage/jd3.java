@@ -1,26 +1,11 @@
 package defpackage;
+public final class jd3 {
+    public int a;
+    public boolean b;
+    public int c;
+    public int d;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.lang.reflect.InvocationTargetException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class jd3 extends m4f {
-    public final Object a = new Object();
-    public final ExecutorService b = Executors.newFixedThreadPool(4, new id3());
-    public volatile Handler c;
-
-    public static Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return go.c(looper);
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException unused) {
-            return new Handler(looper);
-        } catch (InvocationTargetException unused2) {
-            return new Handler(looper);
-        }
+    public final synchronized void a() {
+        this.d++;
     }
 }

@@ -1,121 +1,75 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
 import android.view.View;
-public final class vb8 extends View {
-    public Paint a;
-    public Paint b;
-    public int c;
-    public int d;
-    public float e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public ub8 r;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
+public final class vb8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public Switch d;
+    public boolean e;
 
-    public final void a(int i, boolean z) {
-        ub8 ub8Var;
-        int i2 = this.h;
-        if (i < i2) {
-            i = i2;
-        } else {
-            byte b = this.n;
-            if (i > b) {
-                i = b;
-            }
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        Switch r0 = this.d;
+        if (r0 != null) {
+            r0.invalidate();
         }
-        this.e = (i - i2) / (this.n - i2);
-        invalidate();
-        if (z && (ub8Var = this.r) != null) {
-            ub8Var.j(((Integer) getTag()).intValue(), getProgress());
-        }
-    }
-
-    public int getProgress() {
-        int i = this.h;
-        return (int) ((this.e * (this.n - i)) + i);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
+        float M;
         int i;
-        float f;
-        Paint paint = this.b;
-        int measuredHeight = getMeasuredHeight();
-        int i2 = this.c;
-        int i3 = (measuredHeight - i2) / 2;
-        int measuredWidth = (int) ((getMeasuredWidth() - i2) * this.e);
-        float f2 = i2 / 2;
-        canvas.drawRect(f2, (getMeasuredHeight() / 2) - hl.M(1.0f), getMeasuredWidth() - i, hl.M(1.0f) + (getMeasuredHeight() / 2), this.a);
-        if (this.h == 0) {
-            canvas.drawRect(f2, (getMeasuredHeight() / 2) - hl.M(1.0f), measuredWidth, hl.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            f = f2;
-        } else {
-            f = f2;
-            if (this.e > 0.5f) {
-                canvas.drawRect((getMeasuredWidth() / 2) - hl.M(1.0f), (getMeasuredHeight() - i2) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i2) / 2, paint);
-                paint = paint;
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - hl.M(1.0f), measuredWidth, hl.M(1.0f) + (getMeasuredHeight() / 2), paint);
+        if (this.e) {
+            if (ue6.a0) {
+                M = 0.0f;
             } else {
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i2) / 2, hl.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i2) / 2, paint);
-                paint = paint;
-                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - hl.M(1.0f), getMeasuredWidth() / 2, hl.M(1.0f) + (getMeasuredHeight() / 2), paint);
+                M = gl.M(70.0f);
             }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ue6.a0) {
+                i = gl.M(70.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, zsb.j0);
         }
-        canvas.drawCircle(measuredWidth + i, i + i3, f, paint);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i = this.c;
-        if (motionEvent != null) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-            float f = 0.0f;
-            if (motionEvent.getAction() == 0) {
-                float measuredHeight = (getMeasuredHeight() - i) / 2;
-                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
-                    this.f = true;
-                    this.d = (int) (x - measuredWidth);
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-                if (motionEvent.getAction() == 2 && this.f) {
-                    float f2 = (int) (x - this.d);
-                    if (f2 >= 0.0f) {
-                        if (f2 > getMeasuredWidth() - i) {
-                            f = getMeasuredWidth() - i;
-                        } else {
-                            f = f2;
-                        }
-                    }
-                    this.e = f / (getMeasuredWidth() - i);
-                    ub8 ub8Var = this.r;
-                    if (ub8Var != null) {
-                        ub8Var.j(((Integer) getTag()).intValue(), getProgress());
-                    }
-                    invalidate();
-                    return true;
-                }
-            } else if (this.f) {
-                this.f = false;
-                invalidate();
-                return true;
-            }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = gl.M(13.0f) + this.a.getMeasuredHeight();
+        TextView textView = this.b;
+        textView.layout(textView.getLeft(), M, textView.getRight(), textView.getMeasuredHeight() + M);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.a;
+        measureChildWithMargins(textView, i, 0, i2, 0);
+        TextView textView2 = this.b;
+        measureChildWithMargins(textView2, i, 0, i2, 0);
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        Switch r7 = this.d;
+        if (r7 != null) {
+            measureChildWithMargins(r7, i, 0, i2, 0);
         }
-        return false;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), rw6.e(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), gl.M(64.0f)) + (this.e ? 1 : 0));
     }
 
-    public void setDelegate(ub8 ub8Var) {
-        this.r = ub8Var;
-    }
-
-    public void setProgress(int i) {
-        a(i, true);
+    public void setChecked(boolean z) {
+        Switch r1 = this.d;
+        if (r1 != null) {
+            r1.c(z, true);
+        }
     }
 }

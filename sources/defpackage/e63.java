@@ -1,19 +1,40 @@
 package defpackage;
-public final class e63 implements mk4 {
-    public h44 a;
-    public h44 b;
-    public i09 c;
-    public i09 d;
-    public h44 e;
-    public i09 f;
-    public h44 g;
-    public i09 h;
-    public h44 i;
-    public i09 j;
-    public i09 k;
-    public i09 l;
-    public i09 m;
-    public i09 n;
-    public i09 o;
-    public i09 p;
+public final class e63 implements Runnable {
+    public final byte a;
+    public final k63 b;
+
+    public e63(k63 k63Var, byte b) {
+        this.a = b;
+        this.b = k63Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        k63 k63Var = this.b;
+        switch (b) {
+            case 0:
+                k63Var.a.invalidate();
+                return;
+            default:
+                rt rtVar = k63Var.c;
+                if (rtVar.getParent() != null) {
+                    if (k63Var.d) {
+                        gl.C2(rtVar);
+                    } else {
+                        try {
+                            k63Var.b.removeView(rtVar);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    xi8 xi8Var = k63Var.q;
+                    if (xi8Var != null) {
+                        xi8Var.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
 }

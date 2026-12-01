@@ -1,29 +1,14 @@
 package defpackage;
-public final class cq7 implements Runnable {
-    public final byte a;
-    public final lq7 b;
 
-    public cq7(lq7 lq7Var, byte b) {
-        this.a = b;
-        this.b = lq7Var;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class cq7 {
+    public final z77 a;
+    public final TLRPC.PhotoSize b;
+    public final int c;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        lq7 lq7Var = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-                lq7Var.c();
-                return;
-            case 1:
-                lq7Var.getClass();
-                lq7Var.i = new cq7(lq7Var, (byte) 2);
-                return;
-            default:
-                lq7Var.o();
-                return;
-        }
+    public cq7(z77 z77Var, TLRPC.PhotoSize photoSize, int i) {
+        this.a = z77Var;
+        this.b = photoSize;
+        this.c = i;
     }
 }

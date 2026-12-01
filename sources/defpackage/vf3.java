@@ -1,14 +1,12 @@
 package defpackage;
-public final class vf3 {
-    public String a;
-    public String b;
-    public byte c;
-    public byte d;
-    public boolean e;
-    public boolean f;
-    public byte g;
-    public int h;
-    public boolean i;
-    public boolean j;
-    public int k = -1;
+public interface vf3 {
+    void a(qpb qpbVar, qpb qpbVar2, int i);
+
+    char b();
+
+    int c();
+
+    int d(uf3 uf3Var, uf3 uf3Var2);
+
+    char e();
 }

@@ -1,48 +1,20 @@
 package defpackage;
-public final class isd implements qtd {
-    public final byte a;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class isd extends c4 {
+    public static final Parcelable.Creator<isd> CREATOR = new oqd((byte) 10);
+    public final int a;
 
     public isd(int i) {
         this.a = i;
     }
 
     @Override
-    public final Class annotationType() {
-        return qtd.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof qtd) {
-                qtd qtdVar = (qtd) obj;
-                if (this.a == qtdVar.zza() && ktd.a.equals(qtdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (ktd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ktd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final ktd zzb() {
-        return ktd.a;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u3f.s(parcel, r);
     }
 }

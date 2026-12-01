@@ -1,40 +1,52 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class gf4 implements TextView.OnEditorActionListener {
+import android.util.SparseIntArray;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+public final class gf4 implements Runnable {
     public final byte a;
-    public final AlertDialog$Builder b;
+    public final kf4 b;
 
-    public gf4(AlertDialog$Builder alertDialog$Builder, byte b) {
+    public gf4(kf4 kf4Var, byte b) {
         this.a = b;
-        this.b = alertDialog$Builder;
+        this.b = kf4Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final void run() {
         byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
+        int i = 0;
+        int i2 = 1;
+        kf4 kf4Var = this.b;
         switch (b) {
             case 0:
-                hl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            case 1:
-                hl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            case 2:
-                hl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            default:
-                if (i != 5) {
-                    return false;
+                kf4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
+                kf4Var.i = a.p();
+                if (r11.a) {
+                    zd4.b("start upload on slow network = " + kf4Var.i);
                 }
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return true;
+                if (!kf4Var.i) {
+                    i2 = 8;
+                }
+                while (i < i2) {
+                    kf4Var.d();
+                    i++;
+                }
+                kf4Var.e();
+                return;
+            case 1:
+                SparseIntArray sparseIntArray = kf4Var.p;
+                while (i < sparseIntArray.size()) {
+                    ConnectionsManager.getInstance(kf4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
+                    i++;
+                }
+                return;
+            case 2:
+                kf4Var.q.clear();
+                return;
+            default:
+                kf4Var.e();
+                return;
         }
     }
 }

@@ -1,53 +1,85 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class jx5 extends CancellationException {
-    public final transient ix5 a;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class jx5 implements Animator.AnimatorListener {
+    public final int E;
+    public final vc9 F;
+    public final nx5 G;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final vc9 e;
+    public final byte f;
+    public final ValueAnimator h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w = false;
+    public boolean x = false;
+    public float y;
 
-    public jx5(String str, Throwable th, ix5 ix5Var) {
-        super(str);
-        this.a = ix5Var;
-        if (th != null) {
-            initCause(th);
-        }
+    public jx5(nx5 nx5Var, vc9 vc9Var, int i, float f, float f2, float f3, float f4, int i2, vc9 vc9Var2) {
+        this.G = nx5Var;
+        this.E = i2;
+        this.F = vc9Var2;
+        this.f = i;
+        this.e = vc9Var;
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new me0(this, (byte) 7));
+        ofFloat.setTarget(vc9Var.a);
+        ofFloat.addListener(this);
+        this.y = 0.0f;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof jx5) {
-                jx5 jx5Var = (jx5) obj;
-                if (!xt5.a(jx5Var.getMessage(), getMessage()) || !xt5.a(jx5Var.a, this.a) || !xt5.a(jx5Var.getCause(), getCause())) {
-                    return false;
+    public final void a(Animator animator) {
+        if (!this.x) {
+            this.e.q(true);
+        }
+        this.x = true;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        this.y = 1.0f;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        a(animator);
+        if (!this.w) {
+            int i = this.E;
+            vc9 vc9Var = this.F;
+            nx5 nx5Var = this.G;
+            if (i <= 0) {
+                nx5Var.y.a(nx5Var.I, vc9Var);
+            } else {
+                nx5Var.a.add(vc9Var.a);
+                this.n = true;
+                if (i > 0) {
+                    nx5Var.I.post(new vu4(nx5Var, this, i));
                 }
-                return true;
             }
-            return false;
+            View view = nx5Var.N;
+            View view2 = vc9Var.a;
+            if (view == view2 && view2 == view) {
+                nx5Var.N = null;
+            }
         }
-        return true;
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
-
-    public final int hashCode() {
-        int i;
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        if (cause != null) {
-            i = cause.hashCode();
-        } else {
-            i = 0;
-        }
-        return hashCode + i;
+    public final void onAnimationRepeat(Animator animator) {
     }
 
     @Override
-    public final String toString() {
-        return super.toString() + "; job=" + this.a;
+    public final void onAnimationStart(Animator animator) {
     }
 }

@@ -1,91 +1,71 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Log;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-public final class wn3 implements Runnable {
-    public final byte a;
-    public final File b;
+public final class wn3 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    public wn3(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    public wn3(Context context, vjc vjcVar) {
+        this.d = context.getApplicationContext();
+        this.e = vjcVar;
+        this.c = 15000L;
+        this.h = new wjc();
+        this.g = ulb.a;
     }
 
-    @Override
-    public final void run() {
-        int c;
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = ef7.e1();
-                boolean z = true;
-                long[] jArr = {0};
-                try {
-                    CountDownLatch e = do3.e();
-                    if (e != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    TLRPC.TL_transcriptionModel f = do3.f(do3.a(), "tinylid");
-                    if (f == null && !file.exists()) {
-                        Log.d("Dictation", "tinylid: not on the server");
-                    }
-                    if (do3.i(f, file)) {
-                        Log.d("Dictation", "tinylid: a newer model on the server, updating");
-                    }
-                    c = do3.c(f, file, true, new hu2(jArr, (byte) 26));
-                    if (c >= 0) {
-                        e1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    z = false;
-                }
-                if (c > 0) {
-                    DictationLid.e = true;
-                    DictationLid.g = true;
-                    try {
-                        DictationLid.a.execute(new wn3(file, (byte) 2));
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            Log.d("Dictation", "tinylid: download failed: " + th);
-                            break;
-                        } finally {
-                            if (!z) {
-                                DictationLid.h = false;
-                            }
-                            DictationLid.f = false;
-                            DictationLid.g();
-                            DictationAsr.K("tinylid.bin");
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                DictationLid.f(file);
-                return;
-            case 2:
-                DictationLid.f(file);
-                DictationLid.h = false;
-                DictationLid.g();
-                return;
-            default:
-                OpusDred.lambda$loadDocument$10(file);
-                return;
+    public static wn3 c(un3 un3Var, xb6 xb6Var) {
+        int i;
+        long nativeSessionNew;
+        sn3 sn3Var = (sn3) un3Var.b;
+        long h = DictationAsr.h(sn3Var);
+        if (h == 0) {
+            return null;
         }
+        wn3 wn3Var = new wn3(un3Var, xb6Var);
+        String a = sn3Var.a((String) un3Var.c);
+        String str = a.split(",")[0];
+        if (sja.o() == 0) {
+            i = 2;
+        } else {
+            i = 4;
+        }
+        nativeSessionNew = DictationAsr.nativeSessionNew(h, a, str, i);
+        wn3Var.c = nativeSessionNew;
+        if (nativeSessionNew == 0) {
+            DictationAsr.V(sn3Var);
+            return null;
+        }
+        return wn3Var;
+    }
+
+    public final void a() {
+        String nativeSessionFinish;
+        long j = this.c;
+        if (j != 0) {
+            nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
+            b(nativeSessionFinish);
+            DictationAsr.nativeSessionFree(this.c);
+            this.c = 0L;
+            DictationAsr.V((sn3) this.e);
+        }
+    }
+
+    public final void b(java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn3.b(java.lang.String):void");
+    }
+
+    public wn3(un3 un3Var, xb6 xb6Var) {
+        this.g = new StringBuilder();
+        this.h = "";
+        this.d = un3Var;
+        this.e = (sn3) un3Var.b;
+        this.f = xb6Var;
     }
 }

@@ -1,21 +1,19 @@
 package defpackage;
-public final class s83 extends lx2 {
-    public a93 a;
-    public c4b b;
-    public boolean c;
-    public Object d;
-    public final a93 e;
-    public int f;
 
-    public s83(a93 a93Var, kx2 kx2Var) {
-        super(kx2Var);
-        this.e = a93Var;
-    }
+import android.net.Uri;
+import java.util.Map;
+public final class s83 {
+    public Uri a;
+    public byte b;
+    public byte[] c;
+    public Map d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.g(false, this);
+    public final t83 a() {
+        u1f.l(this.a, "The uri must be set.");
+        return new t83(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

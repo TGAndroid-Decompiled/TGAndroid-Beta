@@ -1,11 +1,22 @@
 package defpackage;
+public final class hla extends r85 {
+    public final coa Q;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class hla extends ViewOutlineProvider {
+    public hla(coa coaVar) {
+        super(3);
+        this.Q = coaVar;
+    }
+
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), hl.M(24.0f) + view.getHeight(), hl.M(24.0f));
+    public final int n0(int i, qi2 qi2Var, sc9 sc9Var) {
+        if (this.Q.r1) {
+            i = 0;
+        }
+        return super.n0(i, qi2Var, sc9Var);
+    }
+
+    @Override
+    public final boolean x0() {
+        return false;
     }
 }

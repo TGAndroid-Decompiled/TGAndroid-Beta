@@ -1,129 +1,141 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.LaunchActivity;
-public final class e26 implements ak3, fd {
-    public final int a;
-    public final KeyEvent.Callback b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import org.telegram.ui.Components.RadioButton;
+public final class e26 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public re6 e;
+    public final byte f;
 
-    public e26(k42 k42Var, ku0 ku0Var, int i, o49 o49Var, TextView textView, ngc ngcVar) {
-        this.b = k42Var;
-        this.c = ku0Var;
-        this.a = i;
-        this.d = o49Var;
-        this.e = textView;
-        this.f = ngcVar;
-    }
-
-    @Override
-    public final boolean E() {
-        return false;
-    }
-
-    @Override
-    public final boolean q(gk3 gk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r3c r3cVar) {
-        String str;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        final LaunchActivity launchActivity = (LaunchActivity) this.b;
-        final TLRPC.User user = (TLRPC.User) this.c;
-        final String str2 = (String) this.d;
-        final String str3 = (String) this.e;
-        final gk3 gk3Var2 = (gk3) this.f;
-        String str4 = LaunchActivity.C1;
-        final long j = ((th7) arrayList.get(0)).a;
-        final TLRPC.Chat M0 = ef7.s1(launchActivity.P).M0(Long.valueOf(-j));
-        final int i3 = this.a;
-        if (M0 != null && (M0.creator || ((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.add_admins))) {
-            ef7.s1(i3).I(M0, user, new se7() {
-                @Override
-                public final void a(boolean z3, TLRPC.TL_chatAdminRights tL_chatAdminRights2, String str5) {
-                    String str6 = LaunchActivity.C1;
-                    hl.d3(new a36(LaunchActivity.this, str2, tL_chatAdminRights2, z3, str3, i3, M0, gk3Var2, user, j, str5));
-                }
-            });
-        } else {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-            String M02 = xd6.M0(2131754456, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M02;
-            if (M0 == null) {
-                str = "";
-            } else {
-                str = M0.title;
-            }
-            idVar.U = hl.T2(xd6.a0("AddMembersAlertNamesText", null, 2131754392, jfc.r(user), str));
-            alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-            alertDialog$Builder.j(xd6.M0(2131754456, null), new fd() {
-                @Override
-                public final void u(id idVar2, int i4) {
-                    String str5 = LaunchActivity.C1;
-                    Bundle l = ls2.l("scrollToTopOnResume", true);
-                    long j2 = -j;
-                    l.putLong("chat_id", j2);
-                    cv1 cv1Var = new cv1(l);
-                    int i5 = i3;
-                    lq7.f(i5).k(lq7.s, new Object[0]);
-                    ef7.s1(i5).k(j2, user, str3, cv1Var, false, null, null);
-                    ((ActionBarLayout) LaunchActivity.this.N()).U(cv1Var, true, false);
-                }
-            });
-            alertDialog$Builder.o();
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean s(gk3 gk3Var) {
-        return false;
-    }
-
-    @Override
-    public final void u(id idVar, int i) {
+    public e26(Context context) {
+        super(context);
+        int i;
         int i2;
-        k42 k42Var = (k42) this.b;
-        ku0 ku0Var = (ku0) this.c;
-        o49 o49Var = (o49) this.d;
-        TextView textView = (TextView) this.e;
-        ngc ngcVar = (ngc) this.f;
-        String obj = k42Var.getText().toString();
-        if (obj.length() > 0 && obj.length() <= 32) {
-            p49 f = p49.f(this.a);
-            if (o49Var == null) {
-                i2 = -1;
-            } else {
-                i2 = o49Var.a;
-            }
-            o49 d = f.d(obj);
-            if (d != null && d.a != i2) {
-                hl.A3(k42Var);
-                textView.setText(xd6.M0(2131752635, null));
-                ku0Var.a(Boolean.TRUE);
-                return;
-            }
-            ngcVar.a(obj);
-            idVar.dismiss();
-            return;
+        int i3;
+        int i4;
+        float f;
+        float f2;
+        int i5;
+        float f3;
+        float f4;
+        this.f = (byte) 62;
+        if (zsb.j0 == null) {
+            zsb.Q(context);
         }
-        hl.A3(k42Var);
-        ku0Var.a(Boolean.FALSE);
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(gl.M(20.0f));
+        xtb.O(radioButton, zsb.D5, zsb.E5, null);
+        boolean z = ue6.a0;
+        if (z) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i6 = i | 16;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 20;
+        }
+        addView(radioButton, rxe.d(22, 22.0f, i6, i2, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        xtb.X(textView, zsb.j5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (ue6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3 | 16);
+        boolean z2 = ue6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i7 = i4 | 48;
+        if (z2) {
+            f = 23.0f;
+        } else {
+            f = 62.0f;
+        }
+        if (z2) {
+            f2 = 62.0f;
+        } else {
+            f2 = 23.0f;
+        }
+        addView(textView, rxe.d(-1, -1.0f, i7, f, 0.0f, f2, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        xtb.X(textView2, zsb.r5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        if (ue6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        textView2.setGravity(i5 | 16);
+        boolean z3 = ue6.a0;
+        int i8 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f3 = 23.0f;
+        } else {
+            f3 = 62.0f;
+        }
+        if (z3) {
+            f4 = 62.0f;
+        } else {
+            f4 = 23.0f;
+        }
+        addView(textView2, rxe.d(-1, -1.0f, i8, f3, 20.0f, f4, 0.0f));
     }
 
-    public e26(LaunchActivity launchActivity, int i, TLRPC.User user, String str, String str2, gk3 gk3Var) {
-        this.b = launchActivity;
-        this.a = i;
-        this.c = user;
-        this.d = str;
-        this.e = str2;
-        this.f = gk3Var;
+    public re6 getCurrentLocale() {
+        return this.e;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            boolean z = ue6.a0;
+            byte b = this.f;
+            if (z) {
+                M = 0.0f;
+            } else {
+                M = gl.M(b - 3);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ue6.a0) {
+                i = gl.M(b - 3);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, zsb.j0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(60.0f) + (this.d ? 1 : 0), 1073741824));
     }
 }

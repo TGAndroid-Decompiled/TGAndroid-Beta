@@ -1,61 +1,112 @@
 package defpackage;
-public abstract class ay2 extends d2 implements vx2 {
-    public static final zx2 b = new zx2(ak2.b, new yx2((byte) 0));
 
-    public ay2() {
-        super(ak2.b);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+public final class ay2 extends View implements ssb {
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public int d;
+    public long e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+
+    public ay2(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.d = 0;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(gl.M(2.0f));
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        if (i == 0) {
+            this.f = zsb.B7;
+            this.h = zsb.C7;
+        } else if (i == 1) {
+            this.f = zsb.D7;
+            this.h = zsb.E7;
+        } else if (i == 2) {
+            this.f = zsb.F7;
+            this.h = zsb.G7;
+        } else if (i == 3) {
+            this.f = zsb.H7;
+            this.h = zsb.I7;
+        }
+        updateColors();
     }
 
-    public void c(xx2 xx2Var, Runnable runnable) {
-        cc3.d.c(xx2Var, runnable);
-    }
-
-    public boolean d(xx2 xx2Var) {
-        return !(this instanceof occ);
-    }
-
-    public ay2 e(int i) {
-        exe.a(i);
-        return new t66(this, i);
+    public final void a(int i, int i2) {
+        this.f = -1;
+        this.h = -1;
+        this.n = i;
+        this.r = i2;
+        updateColors();
     }
 
     @Override
-    public final vx2 get(wx2 wx2Var) {
-        vx2 vx2Var;
-        wx2Var.getClass();
-        if (wx2Var instanceof zx2) {
-            zx2 zx2Var = (zx2) wx2Var;
-            wx2 wx2Var2 = this.a;
-            if ((wx2Var2 != zx2Var && zx2Var.b != wx2Var2) || (vx2Var = (vx2) zx2Var.a.invoke(this)) == null) {
-                return null;
-            }
-            return vx2Var;
-        } else if (ak2.b != wx2Var) {
-            return null;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = System.currentTimeMillis();
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (getVisibility() != 0) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.e;
+        this.e = currentTimeMillis;
+        this.d = (int) ((((float) (j * 360)) / 1000.0f) + this.d);
+        int measuredWidth = (getMeasuredWidth() / 2) - gl.M(9.0f);
+        int measuredHeight = (getMeasuredHeight() / 2) - gl.M(9.0f);
+        RectF rectF = this.c;
+        rectF.set(measuredWidth, measuredHeight, gl.M(18.0f) + measuredWidth, gl.M(18.0f) + measuredHeight);
+        canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, gl.M(9.0f), this.a);
+        canvas.drawArc(rectF, this.d - 90, 90.0f, false, this.b);
+        invalidate();
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        super.setVisibility(i);
+        this.e = System.currentTimeMillis();
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = this.f;
+        Paint paint = this.a;
+        if (i >= 0) {
+            paint.setColor(zsb.w0(null, i, false));
         } else {
-            return this;
+            paint.setColor(this.n);
         }
+        int i2 = this.h;
+        Paint paint2 = this.b;
+        if (i2 >= 0) {
+            paint2.setColor(zsb.w0(null, i2, false));
+        } else {
+            paint2.setColor(this.r);
+        }
+        invalidate();
     }
 
     @Override
-    public final xx2 minusKey(wx2 wx2Var) {
-        wx2Var.getClass();
-        if (wx2Var instanceof zx2) {
-            zx2 zx2Var = (zx2) wx2Var;
-            wx2 wx2Var2 = this.a;
-            if (wx2Var2 != zx2Var && zx2Var.b != wx2Var2) {
-                return this;
-            }
-            if (((vx2) zx2Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (ak2.b != wx2Var) {
-            return this;
-        }
-        return g34.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + x93.a(this);
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

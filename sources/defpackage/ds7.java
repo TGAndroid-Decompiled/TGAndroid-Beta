@@ -1,22 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class ds7 implements Runnable {
-    public final byte a;
-    public final ls7 b;
-    public final LongSparseIntArray c;
-    public final ArrayList d;
-
-    public ds7(ls7 ls7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = ls7Var;
-        this.c = longSparseIntArray;
-        this.d = arrayList;
+import android.app.Notification;
+import android.app.Person;
+import android.os.Parcelable;
+public abstract class ds7 {
+    public static Parcelable a(Person person) {
+        return person;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ds7.run():void");
+    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
+        return new Notification.MessagingStyle.Message(charSequence, j, person);
     }
 }

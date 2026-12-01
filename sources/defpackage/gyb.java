@@ -1,11 +1,19 @@
 package defpackage;
-public enum gyb extends p0c {
-    public gyb() {
-        super("RawtextEndTagName", 15);
+public final class gyb implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public gyb(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        p0c.b(zxbVar, kk1Var, p0c.e);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gyb.run():void");
     }
 }

@@ -1,56 +1,53 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-public final class bx9 extends ax9 {
-    public byte d;
+import java.util.Map;
+public final class bx9 implements Map.Entry {
+    public final Object a;
+    public final Object b;
+    public bx9 c;
+    public bx9 d;
 
-    public static bx9 d(String str, SharedPreferences sharedPreferences) {
-        ?? ax9Var = new ax9();
-        ax9Var.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
-        ax9Var.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
-        ax9Var.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
-        return ax9Var;
+    public bx9(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void b() {
-        super.b();
-        y2f.f(this.d);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof bx9) {
+                bx9 bx9Var = (bx9) obj;
+                if (this.a.equals(bx9Var.a) && this.b.equals(bx9Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    public final CharSequence c(int i) {
-        StringBuilder sb = new StringBuilder();
-        if (a()) {
-            if (this.a) {
-                sb.append(xd6.M0(2131745640, null));
-            }
-            if (this.b) {
-                if (sb.length() != 0) {
-                    sb.append(", ");
-                }
-                sb.append(xd6.M0(2131745633, null));
-                long j = this.c;
-                if (j > 0 && j < 4194304000L) {
-                    sb.append(" (");
-                    sb.append(hl.j0(this.c, true, false));
-                    sb.append(")");
-                }
-            }
-        } else {
-            sb.append(xd6.M0(2131745641, null));
-        }
-        LongSparseArray l = wec.h(i).l(this.d);
-        if (l.size() != 0) {
-            if (sb.length() != 0) {
-                sb.append(", ");
-            }
-            sb.append(xd6.G(l.size(), "Exception", Integer.valueOf(l.size())));
-        }
-        return sb;
+    @Override
+    public final Object getKey() {
+        return this.a;
     }
 
-    public final void e(String str, SharedPreferences sharedPreferences) {
-        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.a.hashCode() ^ this.b.hashCode();
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException("An entry modification is not supported");
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

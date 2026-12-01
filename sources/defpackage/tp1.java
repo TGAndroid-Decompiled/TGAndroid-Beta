@@ -1,24 +1,46 @@
 package defpackage;
-public final class tp1 implements qm8 {
-    public boolean a = true;
-    public final w79 b;
 
-    public tp1(w79 w79Var) {
-        this.b = w79Var;
+import android.view.View;
+public final class tp1 implements View.OnAttachStateChangeListener {
+    public final byte a;
+    public final tl b;
+
+    public tp1(tl tlVar, byte b) {
+        this.a = b;
+        this.b = tlVar;
     }
 
     @Override
-    public final void a(float f, float f2) {
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        w79 w79Var = this.b;
-        if (i == 0 && !this.a) {
-            w79Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            w79Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
-            }
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        tl tlVar = this.b;
+        switch (b) {
+            case 0:
+                tlVar.a();
+                return;
+            case 1:
+                tlVar.a();
+                return;
+            default:
+                tlVar.a();
+                return;
+        }
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        tl tlVar = this.b;
+        switch (b) {
+            case 0:
+                tlVar.b();
+                return;
+            case 1:
+                tlVar.b();
+                return;
+            default:
+                tlVar.b();
+                return;
         }
     }
 }

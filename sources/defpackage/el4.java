@@ -1,95 +1,55 @@
 package defpackage;
-public final class el4 {
-    public final ki0 a;
-    public final oi0 b;
-    public li0 c;
-    public final int d;
+public final class el4 extends xkb implements gu4 {
+    public final byte a;
+    public byte b;
+    public Object c;
+    public final Object d;
 
-    public el4(mi0 mi0Var, oi0 oi0Var, long j, long j2, long j3, long j4, long j5, int i) {
-        this.b = oi0Var;
-        this.d = i;
-        this.a = new ki0(mi0Var, j, j2, j3, j4, j5);
+    public el4(Object obj, Object obj2, dy2 dy2Var, byte b) {
+        super(2, dy2Var);
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
     }
 
-    public static int b(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
-    }
-
-    public static int c(ob3 ob3Var, long j, w11 w11Var) {
-        if (j == ob3Var.d) {
-            return 0;
-        }
-        w11Var.a = j;
-        return 1;
-    }
-
-    public final int a(ob3 ob3Var, w11 w11Var) {
-        boolean z;
-        while (true) {
-            li0 li0Var = this.c;
-            li0Var.getClass();
-            long j = li0Var.f;
-            long j2 = li0Var.g;
-            long j3 = li0Var.h;
-            int i = ((j2 - j) > this.d ? 1 : ((j2 - j) == this.d ? 0 : -1));
-            oi0 oi0Var = this.b;
-            if (i <= 0) {
-                this.c = null;
-                oi0Var.f();
-                return c(ob3Var, j, w11Var);
-            }
-            long j4 = j3 - ob3Var.d;
-            if (j4 >= 0 && j4 <= 262144) {
-                ob3Var.m((int) j4, false);
-                z = true;
-            } else {
-                z = false;
-            }
-            if (!z) {
-                return c(ob3Var, j3, w11Var);
-            }
-            ob3Var.f = 0;
-            ni0 c = oi0Var.c(ob3Var, li0Var.b);
-            int i2 = c.a;
-            long j5 = c.b;
-            long j6 = c.c;
-            if (i2 != -3) {
-                if (i2 != -2) {
-                    if (i2 != -1) {
-                        if (i2 == 0) {
-                            long j7 = j6 - ob3Var.d;
-                            if (j7 >= 0 && j7 <= 262144) {
-                                ob3Var.m((int) j7, false);
-                            }
-                            this.c = null;
-                            oi0Var.f();
-                            return c(ob3Var, j6, w11Var);
-                        }
-                        llb.g("Invalid case");
-                        return 0;
-                    }
-                    li0Var.e = j5;
-                    li0Var.g = j6;
-                    li0Var.h = li0.a(li0Var.b, li0Var.d, j5, li0Var.f, j6, li0Var.c);
-                } else {
-                    li0Var.d = j5;
-                    li0Var.f = j6;
-                    li0Var.h = li0.a(li0Var.b, j5, li0Var.e, j6, li0Var.g, li0Var.c);
-                }
-            } else {
-                this.c = null;
-                oi0Var.f();
-                return c(ob3Var, j3, w11Var);
-            }
+    @Override
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        byte b = this.a;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                return new el4((fl4) this.c, (tfa) obj2, dy2Var, (byte) 0);
+            case 1:
+                return new el4((uoa) this.c, (iea) obj2, dy2Var, (byte) 1);
+            default:
+                return new el4((a4d) obj2, dy2Var);
         }
     }
 
-    public final void d(long j) {
-        li0 li0Var = this.c;
-        if (li0Var != null && li0Var.a == j) {
-            return;
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        gec gecVar = gec.a;
+        yy2 yy2Var = (yy2) obj;
+        dy2 dy2Var = (dy2) obj2;
+        switch (b) {
+            case 0:
+                return ((el4) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
+            case 1:
+                return ((el4) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
+            default:
+                return ((el4) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
         }
-        ki0 ki0Var = this.a;
-        this.c = new li0(j, ki0Var.a.c(j), ki0Var.c, ki0Var.d, ki0Var.e, ki0Var.f);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.el4.invokeSuspend(java.lang.Object):java.lang.Object");
+    }
+
+    public el4(a4d a4dVar, dy2 dy2Var) {
+        super(2, dy2Var);
+        this.a = (byte) 2;
+        this.d = a4dVar;
     }
 }

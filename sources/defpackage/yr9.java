@@ -1,29 +1,194 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class yr9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Object f;
+import android.hardware.camera2.CameraDevice;
+import java.util.ArrayList;
+public final class yr9 extends CameraDevice.StateCallback {
+    public final byte a;
+    public final fs9 b;
 
-    public yr9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = i5;
-        this.f = bArr;
-        this.e = i6;
+    public yr9(fs9 fs9Var, byte b) {
+        this.a = b;
+        this.b = fs9Var;
     }
 
-    public yr9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = byteBuffer;
+    @Override
+    public final void onClosed(CameraDevice cameraDevice) {
+        byte b = this.a;
+        fs9 fs9Var = this.b;
+        switch (b) {
+            case 0:
+                fs9Var.F(cameraDevice);
+                return;
+            default:
+                fs9Var.F(cameraDevice);
+                return;
+        }
+    }
+
+    @Override
+    public final void onDisconnected(CameraDevice cameraDevice) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                this.b.j.b("camera disconnected: id=" + cameraDevice.getId() + ", closing=" + this.b.s0.contains(cameraDevice));
+                if (this.b.s0.contains(cameraDevice)) {
+                    cameraDevice.close();
+                    return;
+                }
+                fs9 fs9Var = this.b;
+                if (cameraDevice == fs9Var.o0) {
+                    fs9Var.B(cameraDevice, "disconnected", null);
+                    return;
+                }
+                if (fs9Var.U && !this.b.Y && !this.b.V) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                fs9 fs9Var2 = this.b;
+                if (fs9Var2.y == cameraDevice) {
+                    fs9Var2.k();
+                    fs9Var2 = this.b;
+                    fs9Var2.y = null;
+                }
+                fs9Var2.l(cameraDevice, 1);
+                if (z) {
+                    this.b.L(new IllegalStateException("Camera device disconnected"));
+                    return;
+                }
+                return;
+            default:
+                fs9 fs9Var3 = this.b;
+                js9 js9Var = fs9Var3.j;
+                StringBuilder sb = new StringBuilder("warm camera disconnected: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", closing=");
+                ArrayList arrayList = fs9Var3.s0;
+                sb.append(arrayList.contains(cameraDevice));
+                js9Var.b(sb.toString());
+                if (arrayList.contains(cameraDevice)) {
+                    cameraDevice.close();
+                    return;
+                } else {
+                    fs9Var3.B(cameraDevice, "disconnected", null);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void onError(CameraDevice cameraDevice, int i) {
+        byte b = this.a;
+        fs9 fs9Var = this.b;
+        switch (b) {
+            case 0:
+                js9 js9Var = fs9Var.j;
+                StringBuilder sb = new StringBuilder("camera error: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", error=");
+                sb.append(fs9.e(i));
+                sb.append(" (");
+                sb.append(i);
+                sb.append("), closing=");
+                ArrayList arrayList = fs9Var.s0;
+                sb.append(arrayList.contains(cameraDevice));
+                js9Var.b(sb.toString());
+                if (arrayList.contains(cameraDevice)) {
+                    cameraDevice.close();
+                    return;
+                } else if (cameraDevice == fs9Var.o0) {
+                    fs9Var.B(cameraDevice, "error=" + fs9.e(i) + " (" + i + ")", null);
+                    return;
+                } else {
+                    if (fs9Var.y == cameraDevice) {
+                        fs9Var.k();
+                        fs9Var.y = null;
+                    }
+                    fs9Var.l(cameraDevice, 1);
+                    fs9Var.L(new IllegalStateException("Camera device error: " + fs9.e(i) + " (" + i + ")"));
+                    return;
+                }
+            default:
+                js9 js9Var2 = fs9Var.j;
+                StringBuilder sb2 = new StringBuilder("warm camera error: id=");
+                sb2.append(cameraDevice.getId());
+                sb2.append(", error=");
+                sb2.append(fs9.e(i));
+                sb2.append(" (");
+                sb2.append(i);
+                sb2.append("), closing=");
+                ArrayList arrayList2 = fs9Var.s0;
+                sb2.append(arrayList2.contains(cameraDevice));
+                js9Var2.b(sb2.toString());
+                if (arrayList2.contains(cameraDevice)) {
+                    cameraDevice.close();
+                    return;
+                }
+                fs9Var.B(cameraDevice, "error=" + fs9.e(i) + " (" + i + ")", new IllegalStateException("Warm camera device error: " + fs9.e(i) + " (" + i + ")"));
+                return;
+        }
+    }
+
+    @Override
+    public final void onOpened(CameraDevice cameraDevice) {
+        String str;
+        int i = 1;
+        switch (this.a) {
+            case 0:
+                js9 js9Var = this.b.j;
+                StringBuilder sb = new StringBuilder("camera opened: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", elapsedMs=");
+                sb.append(fs9.x(this.b.D0));
+                if (this.b.W) {
+                    str = ", switchElapsedMs=" + fs9.x(this.b.F0);
+                } else {
+                    str = "";
+                }
+                sb.append(str);
+                js9Var.b(sb.toString());
+                if (this.b.U) {
+                    fs9 fs9Var = this.b;
+                    if (!fs9Var.V) {
+                        fs9Var.y = cameraDevice;
+                        if (fs9Var.k0) {
+                            if (fs9Var.v0 != null || fs9Var.o0 == null) {
+                                fs9Var.j.b("active camera opened; waiting for dual peer before sessions");
+                                return;
+                            } else {
+                                fs9Var.r();
+                                return;
+                            }
+                        }
+                        fs9Var.q();
+                        return;
+                    }
+                }
+                fs9 fs9Var2 = this.b;
+                if (fs9Var2.V) {
+                    i = 2;
+                }
+                fs9Var2.l(cameraDevice, i);
+                return;
+            default:
+                if (this.b.U && !this.b.Y) {
+                    fs9 fs9Var3 = this.b;
+                    if (fs9Var3.k0 && fs9Var3.p0 != null && cameraDevice.getId().equals(this.b.p0.a)) {
+                        fs9 fs9Var4 = this.b;
+                        fs9Var4.o0 = cameraDevice;
+                        fs9Var4.j.b("warm camera opened: id=" + cameraDevice.getId() + ", facing=" + this.b.p0.b + ", elapsedMs=" + fs9.x(this.b.y0));
+                        fs9 fs9Var5 = this.b;
+                        if (fs9Var5.y != null && fs9Var5.z == null && !fs9Var5.V) {
+                            fs9Var5.j.b("both camera devices opened; configuring dual sessions");
+                            this.b.r();
+                            return;
+                        }
+                        return;
+                    }
+                }
+                this.b.j.b("stale warm camera open ignored: id=" + cameraDevice.getId());
+                this.b.l(cameraDevice, 1);
+                return;
+        }
     }
 }

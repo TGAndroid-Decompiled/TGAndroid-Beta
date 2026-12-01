@@ -1,156 +1,36 @@
 package defpackage;
 
-import android.graphics.Path;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class if5 implements wq3 {
-    public final boolean E;
-    public boolean F;
-    public TLRPC.MessageExtendedMedia G;
-    public String H;
-    public final RadialProgress2 I;
-    public int J;
-    public final int K;
-    public final int L;
-    public int M;
-    public mob N;
-    public boolean O;
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public final fc2 e;
-    public final ImageReceiver f;
-    public boolean h;
-    public final int n;
-    public final int r;
-    public final float[] s = new float[8];
-    public final Path w = new Path();
-    public String x;
-    public final boolean y;
+import android.content.Context;
+public final class if5 extends ts4 {
+    public final rf5 r;
 
-    public if5(fc2 fc2Var, a77 a77Var, TLRPC.MessageExtendedMedia messageExtendedMedia, boolean z, int i, int i2) {
-        int i3;
-        boolean z2;
-        this.J = 4;
-        this.L = 0;
-        this.M = 0;
-        this.e = fc2Var;
-        this.y = z;
-        this.E = false;
-        if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMedia) {
-            TLRPC.MessageMedia messageMedia = ((TLRPC.TL_messageExtendedMedia) messageExtendedMedia).media;
-            if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && a77.J4(messageMedia.document)) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.E = z2;
-            i3 = (int) Math.max(1L, Math.round(a77.H0(messageMedia.document)));
-            this.L = i3;
-        } else if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMediaPreview) {
-            TLRPC.TL_messageExtendedMediaPreview tL_messageExtendedMediaPreview = (TLRPC.TL_messageExtendedMediaPreview) messageExtendedMedia;
-            if ((tL_messageExtendedMediaPreview.flags & 4) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.E = z2;
-            i3 = tL_messageExtendedMediaPreview.video_duration;
-            this.L = i3;
-        } else {
-            i3 = 0;
-            z2 = false;
-        }
-        if (z2) {
-            this.M = i3;
-            this.N = new mob(hl.h0(i3, true, false), 12.0f, null);
-        }
-        ImageReceiver imageReceiver = new ImageReceiver(fc2Var);
-        this.f = imageReceiver;
-        imageReceiver.p1 = null;
-        this.n = i;
-        this.r = i2;
-        this.K = yq3.q(fc2Var.a6).k();
-        c(messageExtendedMedia, a77Var);
-        RadialProgress2 radialProgress2 = new RadialProgress2(fc2Var, fc2Var.getResourcesProvider());
-        this.I = radialProgress2;
-        int a = a();
-        this.J = a;
-        radialProgress2.setIcon(a, false, false);
-    }
-
-    public final int a() {
-        if (this.E && !this.F) {
-            return 0;
-        }
-        return 4;
-    }
-
-    public final void b(int i) {
-        if (i != this.J) {
-            this.J = i;
-            this.I.setIcon(i, true, true);
-        }
-    }
-
-    public final void c(org.telegram.tgnet.TLRPC.MessageExtendedMedia r14, defpackage.a77 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.if5.c(org.telegram.tgnet.TLRPC$MessageExtendedMedia, a77):void");
+    public if5(rf5 rf5Var, Context context, int i) {
+        super(context, i);
+        this.r = rf5Var;
     }
 
     @Override
-    public final int getObserverTag() {
-        return this.K;
+    public final void a(zf5 zf5Var) {
+        super.a(zf5Var);
+        this.r.u0();
     }
 
     @Override
-    public final void h(long j, long j2) {
-        float min;
-        int a;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
-        }
-        this.G.downloadProgress = min;
-        this.I.o(true, min);
-        if (min < 1.0f) {
-            a = 3;
-        } else {
-            a = a();
-        }
-        b(a);
-        this.e.invalidate();
+    public final void b() {
+        super.b();
+        this.r.u0();
     }
 
     @Override
-    public final void l(long j, long j2) {
-        float min;
-        int a;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
+    public final void c(zf5 zf5Var) {
+        rf5 rf5Var = this.r;
+        if (zf5Var == rf5Var.Y) {
+            rf5Var.Y = null;
         }
-        this.G.uploadProgress = min;
-        this.I.o(true, min);
-        if (min < 1.0f) {
-            a = 3;
-        } else if (this.y) {
-            a = 6;
-        } else {
-            a = a();
+        if (zf5Var == rf5Var.Z) {
+            rf5Var.Z = null;
         }
-        b(a);
-        this.e.invalidate();
-    }
-
-    @Override
-    public final void A(boolean z) {
-    }
-
-    @Override
-    public final void M(String str) {
+        super.c(zf5Var);
+        rf5Var.u0();
     }
 }

@@ -1,76 +1,54 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public abstract class vnd {
-    public static final void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                sb.append(' ');
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                kmd kmdVar = kmd.c;
-                sb.append(xaf.a(new kmd(((String) obj).getBytes(ksd.a))));
-                sb.append('\"');
-            } else if (obj instanceof kmd) {
-                sb.append(": \"");
-                sb.append(xaf.a((kmd) obj));
-                sb.append('\"');
-            } else {
-                if (obj instanceof bsd) {
-                    sb.append(" {");
-                    b((bsd) obj, sb, i + 2);
-                    sb.append("\n");
-                    while (i2 < i) {
-                        sb.append(' ');
-                        i2++;
-                    }
-                } else if (obj instanceof Map.Entry) {
-                    sb.append(" {");
-                    Map.Entry entry2 = (Map.Entry) obj;
-                    int i4 = i + 2;
-                    a(sb, i4, "key", entry2.getKey());
-                    a(sb, i4, "value", entry2.getValue());
-                    sb.append("\n");
-                    while (i2 < i) {
-                        sb.append(' ');
-                        i2++;
-                    }
-                } else {
-                    sb.append(": ");
-                    sb.append(obj.toString());
-                    return;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Iterator;
+public abstract class vnd extends BasePendingResult {
+    public nu8 o;
+    public final boolean p;
+    public final le9 q;
+
+    public vnd(le9 le9Var, boolean z) {
+        super(null);
+        this.q = le9Var;
+        this.p = z;
+    }
+
+    @Override
+    public final aj9 d(Status status) {
+        return new end(status, (byte) 1);
+    }
+
+    public abstract void n();
+
+    public final njd o() {
+        nu8 nu8Var = this.o;
+        if (nu8Var == null) {
+            nu8 nu8Var2 = new nu8(this, (byte) 29);
+            this.o = nu8Var2;
+            return nu8Var2;
+        }
+        return nu8Var;
+    }
+
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (!it.hasNext()) {
+                Iterator it2 = this.q.i.iterator();
+                while (it2.hasNext()) {
+                    ((ke9) it2.next()).f();
                 }
-                sb.append("}");
+            } else {
+                throw rw6.l(it);
             }
         }
-    }
-
-    public static void b(defpackage.bsd r17, java.lang.StringBuilder r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vnd.b(bsd, java.lang.StringBuilder, int):void");
-    }
-
-    public static final String c(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
+        try {
+            synchronized (this.q.a) {
+                n();
             }
-            sb.append(Character.toLowerCase(charAt));
+        } catch (uid unused) {
+            a(new end(new Status(2100, null, null, null), (byte) 1));
         }
-        return sb.toString();
     }
 }

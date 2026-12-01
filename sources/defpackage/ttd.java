@@ -1,19 +1,19 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class ttd extends hwe {
-    public final TaskCompletionSource b;
+import java.util.concurrent.Executor;
+public final class ttd {
+    public static final ttd d = new ttd();
+    public final Runnable a;
+    public final Executor b;
+    public ttd c;
 
-    public ttd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
+    public ttd() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final void t(dfe dfeVar) {
-        n4f.a(dfeVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override
-    public final void zze() {
+    public ttd(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

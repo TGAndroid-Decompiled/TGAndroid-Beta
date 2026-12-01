@@ -1,17 +1,12 @@
 package defpackage;
-public final class f66 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public f66(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
+import android.app.Activity;
+import android.os.Bundle;
+public final class f66 extends z34 {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f66.run():void");
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        int i = ig9.b;
+        gg9.b(activity);
     }
 }

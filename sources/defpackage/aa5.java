@@ -1,42 +1,45 @@
 package defpackage;
 
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.LaunchActivity;
-public final class aa5 extends LinearLayout {
-    public boolean a;
-    public final kt7 b;
-    public final w95 c;
-    public final x95 d;
+public final class aa5 extends qb9 {
+    public final jc5 f3;
 
-    public aa5(LaunchActivity launchActivity, kt7 kt7Var, w95 w95Var, x95 x95Var) {
-        super(launchActivity);
-        this.b = kt7Var;
-        this.c = w95Var;
-        this.d = x95Var;
-        this.a = false;
+    public aa5(jc5 jc5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.f3 = jc5Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        this.a = true;
-        kt7 kt7Var = this.b;
-        kt7Var.setItemCount(5);
-        w95 w95Var = this.c;
-        w95Var.setItemCount(5);
-        x95 x95Var = this.d;
-        x95Var.setItemCount(5);
-        kt7Var.getLayoutParams().height = hl.M(54.0f) * 5;
-        w95Var.getLayoutParams().height = hl.M(54.0f) * 5;
-        x95Var.getLayoutParams().height = hl.M(54.0f) * 5;
-        this.a = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        oc5 oc5Var = (oc5) view;
+        jc5 jc5Var = this.f3;
+        rb5 rb5Var = jc5Var.F1;
+        ea5 ea5Var = jc5Var.P3;
+        if (ea5Var.r == null && !jc5Var.z4.k()) {
+            oc5Var.setAlpha(1.0f);
+            oc5Var.setTranslationX(0.0f);
+            oc5Var.setTranslationY(0.0f);
         }
-        super.requestLayout();
+        aa5 aa5Var = jc5Var.a4;
+        oc5Var.getClass();
+        aa5Var.getClass();
+        if (RecyclerView.S(oc5Var) == -1 && oc5Var.getRenderer() != null) {
+            return true;
+        }
+        if (oc5Var.getTranslationY() != 0.0f && oc5Var.getRenderer() != null && oc5Var.getRenderer().c != null) {
+            float top = rb5Var.getTop() - getTop();
+            float measuredHeight = rb5Var.getMeasuredHeight() + top;
+            float f = ea5Var.c;
+            canvas.save();
+            float f2 = 1.0f - f;
+            canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
     }
 }

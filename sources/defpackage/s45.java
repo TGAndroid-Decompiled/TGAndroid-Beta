@@ -1,184 +1,96 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.io.ByteArrayOutputStream;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class s45 {
-    public final String a;
-    public final long b;
-    public final byte[] c;
-    public final byte[] d;
-    public final int e;
-    public s45 f;
-    public List g;
-    public TL_wallet.WalletOnchainGiftAction h;
-    public TL_stars.StarGift i;
-    public boolean j;
-    public TL_wallet.WalletStakingAction k;
-    public long l;
-    public volatile boolean m;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+public final class s45 implements Runnable {
+    public final phc E;
+    public final w75 F;
+    public final byte a;
+    public final c b;
+    public final String c;
+    public final phc d;
+    public final TL_wallet.nftItem e;
+    public final String f;
+    public final String h;
+    public final byte[] n;
+    public final long r;
+    public final p55 s;
+    public final w75 w;
+    public final TLRPC.User x;
+    public final String y;
 
-    public s45(String str, long j, byte[] bArr, byte[] bArr2, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = bArr;
-        this.d = bArr2;
-        this.e = i;
+    public s45(c cVar, String str, phc phcVar, TL_wallet.nftItem nftitem, String str2, String str3, byte[] bArr, long j, p55 p55Var, w75 w75Var, TLRPC.User user, String str4, phc phcVar2, w75 w75Var2, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = str;
+        this.d = phcVar;
+        this.e = nftitem;
+        this.f = str2;
+        this.h = str3;
+        this.n = bArr;
+        this.r = j;
+        this.s = p55Var;
+        this.w = w75Var;
+        this.x = user;
+        this.y = str4;
+        this.E = phcVar2;
+        this.F = w75Var2;
     }
 
-    public static s45 a(ArrayList arrayList) {
-        if (arrayList != null && !arrayList.isEmpty() && arrayList.size() <= 255) {
-            if (arrayList.size() == 1) {
-                return b((TL_stars.TL_payments_starGiftOnchainOfferTxMessage) arrayList.get(0));
-            }
-            ArrayList arrayList2 = new ArrayList(arrayList.size());
-            int size = arrayList.size();
-            long j = 0;
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                s45 b = b((TL_stars.TL_payments_starGiftOnchainOfferTxMessage) obj);
-                arrayList2.add(b);
-                j += b.b;
-            }
-            s45 s45Var = (s45) arrayList2.get(0);
-            s45 s45Var2 = new s45(s45Var.a, j, s45Var.c, s45Var.d, s45Var.e);
-            s45Var2.g = DesugarCollections.unmodifiableList(arrayList2);
-            return s45Var2;
-        }
-        wd6.i("Invalid prepared message count");
-        return null;
-    }
-
-    public static s45 b(TL_stars.TL_payments_starGiftOnchainOfferTxMessage tL_payments_starGiftOnchainOfferTxMessage) {
-        byte[] bArr;
-        ed edVar;
-        int i;
-        int i2;
-        int[] iArr;
-        TL_stars.TL_payments_starGiftOnchainOfferTxInitState tL_payments_starGiftOnchainOfferTxInitState = tL_payments_starGiftOnchainOfferTxMessage.init_state;
-        ed edVar2 = null;
-        if (tL_payments_starGiftOnchainOfferTxInitState != null) {
-            byte[] bArr2 = tL_payments_starGiftOnchainOfferTxInitState.code;
-            byte[] bArr3 = tL_payments_starGiftOnchainOfferTxInitState.data;
-            if (bArr2 != null && bArr2.length > 0) {
-                edVar = c5f.b(bArr2);
-            } else {
-                edVar = null;
-            }
-            if (bArr3 != null && bArr3.length > 0) {
-                edVar2 = c5f.b(bArr3);
-            }
-            ArrayList arrayList = new ArrayList();
-            ?? obj = new Object();
-            arrayList.add(obj);
-            ArrayList arrayList2 = new ArrayList();
-            if (edVar != null) {
-                arrayList2.add(Integer.valueOf(c5f.a(arrayList, edVar)));
-            }
-            if (edVar2 != null) {
-                arrayList2.add(Integer.valueOf(c5f.a(arrayList, edVar2)));
-            }
-            if (edVar != null) {
-                i = 4;
-            } else {
-                i = 0;
-            }
-            if (edVar2 != null) {
-                i2 = 2;
-            } else {
-                i2 = 0;
-            }
-            obj.c = new byte[]{(byte) (((i | i2) << 3) | 4)};
-            obj.d = new int[arrayList2.size()];
-            int i3 = 0;
-            while (true) {
-                iArr = obj.d;
-                if (i3 >= iArr.length) {
-                    break;
-                }
-                iArr[i3] = ((Integer) arrayList2.get(i3)).intValue();
-                i3++;
-            }
-            obj.a = iArr.length;
-            obj.b = 1;
-            int size = arrayList.size();
-            int i4 = 1;
-            while (i4 < 4 && (size >>> (i4 << 3)) != 0) {
-                i4++;
-            }
-            int size2 = arrayList.size();
-            int i5 = 0;
-            int i6 = 0;
-            while (i6 < size2) {
-                Object obj2 = arrayList.get(i6);
-                i6++;
-                r0c r0cVar = (r0c) obj2;
-                i5 += (r0cVar.d.length * i4) + r0cVar.c.length + 2;
-            }
-            int i7 = 1;
-            while (i7 < 4 && (i5 >>> (i7 << 3)) != 0) {
-                i7++;
-            }
-            int max = Math.max(1, i7);
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            c5f.d(byteArrayOutputStream, -1242653582, 4);
-            byteArrayOutputStream.write(i4 | 64);
-            byteArrayOutputStream.write(max);
-            c5f.d(byteArrayOutputStream, arrayList.size(), i4);
-            c5f.d(byteArrayOutputStream, 1, i4);
-            c5f.d(byteArrayOutputStream, 0, i4);
-            c5f.d(byteArrayOutputStream, i5, max);
-            c5f.d(byteArrayOutputStream, 0, i4);
-            int size3 = arrayList.size();
-            int i8 = 0;
-            while (i8 < size3) {
-                Object obj3 = arrayList.get(i8);
-                i8++;
-                r0c r0cVar2 = (r0c) obj3;
-                byteArrayOutputStream.write(r0cVar2.a);
-                byteArrayOutputStream.write(r0cVar2.b);
-                byte[] bArr4 = r0cVar2.c;
-                byteArrayOutputStream.write(bArr4, 0, bArr4.length);
-                for (int i9 : r0cVar2.d) {
-                    c5f.d(byteArrayOutputStream, i9, i4);
-                }
-            }
-            byte[] byteArray = byteArrayOutputStream.toByteArray();
-            if (c5f.a == null) {
-                int[] iArr2 = new int[256];
-                for (int i10 = 0; i10 < 256; i10++) {
-                    int i11 = i10;
-                    for (int i12 = 0; i12 < 8; i12++) {
-                        int i13 = i11 & 1;
-                        i11 >>>= 1;
-                        if (i13 != 0) {
-                            i11 ^= -2097792136;
-                        }
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                c cVar = this.b;
+                String str = this.c;
+                phc phcVar = this.d;
+                s45 s45Var = new s45(cVar, str, phcVar, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y, this.E, this.F, (byte) 1);
+                if (cVar.V() && !cVar.U()) {
+                    c.S("send " + str + ": asking passcode");
+                    e S = LaunchActivity.S();
+                    if (S == 0) {
+                        phcVar.a("PASSCODE_FAILED");
+                        return;
                     }
-                    iArr2[i10] = i11;
+                    ?? obj = new Object();
+                    obj.a = true;
+                    boolean[] zArr = {false};
+                    g55 g55Var = new g55(zArr, phcVar);
+                    g55Var.W = new nh4(zArr, s45Var, (byte) 16);
+                    S.showAsSheet(g55Var, obj);
+                    return;
                 }
-                c5f.a = iArr2;
-            }
-            int i14 = -1;
-            for (byte b : byteArray) {
-                i14 = (i14 >>> 8) ^ c5f.a[(b ^ i14) & 255];
-            }
-            int i15 = ~i14;
-            byte[] bArr5 = new byte[byteArray.length + 4];
-            System.arraycopy(byteArray, 0, bArr5, 0, byteArray.length);
-            bArr5[byteArray.length] = (byte) i15;
-            bArr5[byteArray.length + 1] = (byte) (i15 >>> 8);
-            bArr5[byteArray.length + 2] = (byte) (i15 >>> 16);
-            bArr5[byteArray.length + 3] = (byte) (i15 >>> 24);
-            bArr = bArr5;
-        } else {
-            bArr = null;
+                s45Var.run();
+                return;
+            default:
+                StringBuilder sb = new StringBuilder("send ");
+                final String str2 = this.c;
+                sb.append(str2);
+                sb.append(": ready, get secret phrase");
+                c.S(sb.toString());
+                final c cVar2 = this.b;
+                final phc phcVar2 = this.d;
+                final TL_wallet.nftItem nftitem = this.e;
+                final String str3 = this.f;
+                final String str4 = this.h;
+                final byte[] bArr = this.n;
+                final long j = this.r;
+                final p55 p55Var = this.s;
+                final w75 w75Var = this.w;
+                final TLRPC.User user = this.x;
+                final String str5 = this.y;
+                final phc phcVar3 = this.E;
+                final w75 w75Var2 = this.F;
+                cVar2.F(false, true, true, new ihc() {
+                    @Override
+                    public final void a(java.lang.Object r38, java.lang.Object r39) {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.u45.a(java.lang.Object, java.lang.Object):void");
+                    }
+                });
+                return;
         }
-        return new s45(tL_payments_starGiftOnchainOfferTxMessage.destination, tL_payments_starGiftOnchainOfferTxMessage.value, tL_payments_starGiftOnchainOfferTxMessage.body, bArr, tL_payments_starGiftOnchainOfferTxMessage.mode);
     }
 }

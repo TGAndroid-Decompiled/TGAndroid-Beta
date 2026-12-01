@@ -1,44 +1,25 @@
 package defpackage;
+public class i76 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final int e;
+    public boolean f;
 
-import android.view.KeyEvent;
-public final class i76 implements fd, k8 {
-    public final byte a;
-    public final p76 b;
-
-    public i76(p76 p76Var, byte b) {
-        this.a = b;
-        this.b = p76Var;
+    public i76(int i, int i2, int i3, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = i3;
     }
 
-    @Override
-    public final void q(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            p76 p76Var = this.b;
-            if (p76Var.s.isShowing()) {
-                p76Var.s.d(true);
-            }
-        }
+    public static i76 a(int i, int i2) {
+        return new i76(i, i2, -1, null, null);
     }
 
-    @Override
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        p76 p76Var = this.b;
-        switch (b) {
-            case 0:
-                o76 o76Var = p76Var.r;
-                if (o76Var != null) {
-                    o76Var.i();
-                    return;
-                }
-                return;
-            default:
-                o76 o76Var2 = p76Var.r;
-                if (o76Var2 != null) {
-                    o76Var2.e();
-                    return;
-                }
-                return;
-        }
+    public static i76 b(int i, int i2, String str) {
+        return new i76(i, -1, i2, null, str);
     }
 }

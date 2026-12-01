@@ -1,27 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public final class ru9 extends jl0 {
-    public final RectF j0;
+import org.telegram.messenger.voip.Instance;
+public final class ru9 implements Instance.OnStateUpdatedListener {
+    public final tu9 a;
 
-    public ru9(su9 su9Var) {
-        super(su9Var, su9Var, su9Var);
-        this.j0 = new RectF();
+    public ru9(tu9 tu9Var) {
+        this.a = tu9Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.S.m;
-        if (!rect.isEmpty() && this.c != 0) {
-            RectF rectF = this.j0;
-            rectF.set(rect);
-            canvas.save();
-            canvas.clipPath(m());
-            t29.c(canvas, rectF, 0.0f, this.c / 255.0f);
-            canvas.restore();
+    public final void onStateUpdated(int i, boolean z) {
+        zd4.b("[LivePlayer] connectionState = " + i);
+        tu9 tu9Var = this.a;
+        boolean z2 = true;
+        if (i != 3 && i != 1 && i != 2) {
+            z2 = false;
         }
+        if (tu9Var.G == z2) {
+            return;
+        }
+        tu9Var.G = z2;
+        gl.d3(new ad6(tu9Var, (byte) 3));
     }
 }

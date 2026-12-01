@@ -1,142 +1,72 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
-public final class u33 implements d43 {
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+public final class u33 implements qt4 {
     public final byte a;
-    public final FrameLayout b;
+    public final Object b;
+    public final Object c;
 
-    public u33(FrameLayout frameLayout, byte b) {
+    public u33(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = frameLayout;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final boolean a() {
+    public final Object invoke() {
+        Object obj;
+        String[] names;
+        String str;
         byte b = this.a;
-        FrameLayout frameLayout = this.b;
+        gec gecVar = gec.a;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                w33 w33Var = (w33) frameLayout;
-                w33Var.d.invalidate();
-                return w33Var.f.j();
+                ((st4) obj3).invoke(((fd9) obj2).a);
+                return gecVar;
             case 1:
-                b43 b43Var = (b43) frameLayout;
-                b43Var.e.invalidate();
-                return b43Var.h.j();
+                ((st4) obj3).invoke(((fd9) obj2).a);
+                return gecVar;
             default:
-                ob8 ob8Var = ((pb8) frameLayout).a;
-                if (ob8Var != null) {
-                    PhotoViewer photoViewer = ((be8) ob8Var).a;
-                    Drawable[] drawableArr = PhotoViewer.e9;
-                    return photoViewer.J();
+                ida idaVar = (ida) obj3;
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                tkd.a((rz5) obj2, idaVar);
+                int f = idaVar.f();
+                for (int i = 0; i < f; i++) {
+                    ArrayList arrayList = new ArrayList();
+                    for (Object obj4 : idaVar.h(i)) {
+                        if (obj4 instanceof a06) {
+                            arrayList.add(obj4);
+                        }
+                    }
+                    if (arrayList.size() == 1) {
+                        obj = arrayList.get(0);
+                    } else {
+                        obj = null;
+                    }
+                    a06 a06Var = (a06) obj;
+                    if (a06Var != null && (names = a06Var.names()) != null) {
+                        for (String str2 : names) {
+                            if (uu5.a(idaVar.e(), kda.c)) {
+                                str = "enum value";
+                            } else {
+                                str = "property";
+                            }
+                            if (!linkedHashMap.containsKey(str2)) {
+                                linkedHashMap.put(str2, Integer.valueOf(i));
+                            } else {
+                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + idaVar.g(i) + " is already one of the names for " + str + ' ' + idaVar.g(((Number) ao6.a(linkedHashMap, str2)).intValue()) + " in " + idaVar);
+                            }
+                        }
+                        continue;
+                    }
                 }
-                return false;
-        }
-    }
-
-    @Override
-    public final void b() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((w33) frameLayout).f.o();
-                return;
-            case 1:
-                ((b43) frameLayout).h.o();
-                return;
-            default:
-                ((pb8) frameLayout).b.o();
-                return;
-        }
-    }
-
-    @Override
-    public final void c() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((w33) frameLayout).f.a.g(1, true);
-                return;
-            case 1:
-                ((b43) frameLayout).h.a.g(1, true);
-                return;
-            default:
-                ((pb8) frameLayout).b.a.g(1, true);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean d() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                w33 w33Var = (w33) frameLayout;
-                t33 t33Var = w33Var.f;
-                boolean m = t33Var.m(-90.0f);
-                t33Var.i();
-                w33Var.d.invalidate();
-                return m;
-            case 1:
-                b43 b43Var = (b43) frameLayout;
-                t33 t33Var2 = b43Var.h;
-                boolean m2 = t33Var2.m(-90.0f);
-                t33Var2.i();
-                b43Var.e.invalidate();
-                return m2;
-            default:
-                ob8 ob8Var = ((pb8) frameLayout).a;
-                if (ob8Var == null) {
-                    return false;
+                if (linkedHashMap.isEmpty()) {
+                    return g44.a;
                 }
-                PhotoViewer photoViewer = ((be8) ob8Var).a;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return photoViewer.K(-90.0f, false, null);
-        }
-    }
-
-    @Override
-    public final void e() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((w33) frameLayout).f.k();
-                return;
-            case 1:
-                ((b43) frameLayout).h.k();
-                return;
-            default:
-                ((pb8) frameLayout).b.k();
-                return;
-        }
-    }
-
-    @Override
-    public final void f(float f) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((w33) frameLayout).f.setRotation(f);
-                return;
-            case 1:
-                ((b43) frameLayout).h.setRotation(f);
-                return;
-            default:
-                pb8 pb8Var = (pb8) frameLayout;
-                pb8Var.b.setRotation(f);
-                ob8 ob8Var = pb8Var.a;
-                if (ob8Var != null) {
-                    ((be8) ob8Var).b(false);
-                    return;
-                }
-                return;
+                return linkedHashMap;
         }
     }
 }

@@ -1,46 +1,47 @@
 package defpackage;
 
-import android.location.Location;
-import java.io.Serializable;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-public final class of6 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Serializable d;
-    public final Object e;
-    public final Object f;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class of6 extends d6 {
+    public final ag6 a;
 
-    public of6(uh7 uh7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
-        this.a = (byte) 2;
-        this.c = uh7Var;
-        this.d = str;
-        this.b = i;
-        this.e = objArr;
-        this.f = countDownLatch;
+    public of6(ag6 ag6Var) {
+        this.a = ag6Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.of6.run():void");
-    }
-
-    public of6(rf0 rf0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
-        this.a = b;
-        this.c = rf0Var;
-        this.d = serializable;
-        this.e = obj;
-        this.b = i;
-        this.f = serializable2;
-    }
-
-    public of6(Locale locale, Location location, int i, Locale locale2, ef6 ef6Var) {
-        this.a = (byte) 0;
-        this.c = locale;
-        this.e = location;
-        this.b = i;
-        this.d = locale2;
-        this.f = ef6Var;
+    public final void b(int i) {
+        ag6 ag6Var = this.a;
+        if (i == -1) {
+            ag6Var.finishFragment();
+            return;
+        }
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = ag6Var.J0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                ag6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                zd4.g(e, true);
+            }
+        } else if (i == 5) {
+            ag6Var.B0(false);
+        } else if (i == 6) {
+            ag6Var.A0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && ag6Var.F != null) {
+            ag6Var.C0();
+            m35 m35Var = ag6Var.F;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
+                }
+            }
+            m35Var.j(i2);
+        }
     }
 }

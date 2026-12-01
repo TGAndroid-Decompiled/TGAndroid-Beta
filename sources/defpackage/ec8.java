@@ -1,76 +1,40 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class ec8 implements TextureView.SurfaceTextureListener {
-    public final boolean a;
-    public final tl0 b;
-    public final hc8 c;
-
-    public ec8(hc8 hc8Var, boolean z, tl0 tl0Var) {
-        this.c = hc8Var;
-        this.a = z;
-        this.b = tl0Var;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class ec8 extends FrameLayout {
+    public ImageView a;
+    public ImageView b;
+    public TextView c;
+    public int d;
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        hc8 hc8Var = this.c;
-        TextureView textureView = hc8Var.j0;
-        if (hc8Var.m0 == null && surfaceTexture != null) {
-            ug4 ug4Var = new ug4(surfaceTexture, hc8Var.D0, hc8Var.I0, hc8Var.x0, this.a, this.b, i, i2);
-            hc8Var.m0 = ug4Var;
-            if (!this.a) {
-                ug4Var.f(hc8Var.K0, hc8Var.L0);
-                ug4 ug4Var2 = hc8Var.m0;
-                Matrix transform = textureView.getTransform(null);
-                int width = textureView.getWidth();
-                int height = textureView.getHeight();
-                yl0 yl0Var = ug4Var2.J;
-                if (yl0Var != null) {
-                    Matrix matrix = yl0Var.v;
-                    transform.invert(matrix);
-                    float f = width;
-                    float f2 = height;
-                    matrix.preScale(f, f2);
-                    matrix.postScale(1.0f / f, 1.0f / f2);
-                    yl0Var.c(matrix);
-                    ug4Var2.b(false, false, false);
-                }
-            }
-            hc8Var.m0.c(hc8Var);
-            ug4 ug4Var3 = hc8Var.m0;
-            ug4Var3.getClass();
-            ug4Var3.postRunnable(new rg4(ug4Var3, i, i2, (byte) 1));
-            hc8Var.m0.b(true, true, false);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.d, 1073741824), vo8.E(2.0f, this.d, 1073741824));
+    }
+
+    public void setItemSize(int i) {
+        this.d = i;
+    }
+
+    public void setType(int i) {
+        TextView textView = this.c;
+        ImageView imageView = this.b;
+        ImageView imageView2 = this.a;
+        if (i == 0) {
+            imageView2.setImageResource(2131232533);
+            imageView.setImageResource(2131232534);
+            textView.setText(ue6.M0(2131752566, null));
+            imageView2.setLayoutParams(rxe.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            imageView.setLayoutParams(rxe.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            return;
         }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        hc8 hc8Var = this.c;
-        ug4 ug4Var = hc8Var.m0;
-        if (ug4Var != null) {
-            ug4Var.postRunnable(new sg4(ug4Var, (byte) 0));
-            hc8Var.m0 = null;
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        hc8 hc8Var = this.c;
-        ug4 ug4Var = hc8Var.m0;
-        if (ug4Var != null) {
-            ug4Var.postRunnable(new rg4(ug4Var, i, i2, (byte) 1));
-            hc8Var.m0.b(false, true, false);
-            hc8Var.m0.postRunnable(new a68(this, (byte) 7));
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        imageView2.setImageResource(2131232535);
+        imageView.setImageResource(2131232536);
+        textView.setText(ue6.M0(2131750429, null));
+        imageView2.setLayoutParams(rxe.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        imageView.setLayoutParams(rxe.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
     }
 }

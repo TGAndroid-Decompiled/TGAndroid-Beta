@@ -1,45 +1,70 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import android.text.InputFilter;
+import android.text.Spanned;
+import java.math.BigDecimal;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ow1 implements DialogInterface.OnDismissListener {
+public final class ow1 implements InputFilter {
     public final byte a;
-    public final boolean b;
-    public final hq7 c;
 
-    public ow1(hq7 hq7Var, boolean z, byte b) {
+    public ow1(byte b) {
         this.a = b;
-        this.c = hq7Var;
-        this.b = z;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean z = true;
-        boolean z2 = this.b;
-        hq7 hq7Var = this.c;
-        switch (b) {
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        StringBuilder sb = null;
+        switch (this.a) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) hq7Var;
-                int i = ChatActivityEnterView.X7;
-                if (fc.b(chatActivityEnterView.R, chatActivityEnterView.l()) == null) {
-                    z = false;
+                int i5 = ChatActivityEnterView.X7;
+                for (int i6 = i; i6 < i2; i6++) {
+                    char charAt = charSequence.charAt(i6);
+                    if (charAt == '\n' || charAt == '\r') {
+                        sb = new StringBuilder(i2 - i);
+                        while (i < i2) {
+                            char charAt2 = charSequence.charAt(i);
+                            if (charAt2 != '\n' && charAt2 != '\r') {
+                                sb.append(charAt2);
+                            }
+                            i++;
+                        }
+                        return sb;
+                    }
                 }
-                if (z || z2) {
-                    hl.e3(new yv1(chatActivityEnterView, z, (byte) 0), 180L);
-                    return;
-                }
-                return;
+                return sb;
             default:
-                qfb qfbVar = (qfb) hq7Var;
-                qfbVar.B2 = false;
-                qfbVar.Y0.x(7, true);
-                if (z2) {
-                    qfbVar.p(true);
-                    return;
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(spanned.subSequence(0, i3).toString());
+                sb2.append((Object) charSequence.subSequence(i, i2));
+                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
+                String sb3 = sb2.toString();
+                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
+                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
+                    return spanned.subSequence(i3, i4);
                 }
-                return;
+                if (a0d.k0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (i == i2) {
+                    return null;
+                }
+                boolean z = false;
+                for (int i7 = 0; i7 < sb3.length(); i7++) {
+                    char charAt3 = sb3.charAt(i7);
+                    if (charAt3 == '.' || charAt3 == ',') {
+                        if (z) {
+                            return spanned.subSequence(i3, i4);
+                        }
+                        z = true;
+                    }
+                }
+                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
+                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                } else if (!sb3.startsWith("00")) {
+                    return null;
+                } else {
+                    return spanned.subSequence(i3, i4);
+                }
         }
     }
 }

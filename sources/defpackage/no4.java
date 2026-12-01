@@ -1,9 +1,16 @@
 package defpackage;
+public final class no4 extends ey2 {
+    public mo4 a;
+    public ht8 b;
+    public k11 c;
+    public boolean d;
+    public Object e;
+    public int f;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class no4 extends AnimatorListenerAdapter {
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.f |= Integer.MIN_VALUE;
+        return ese.a(null, null, false, this);
     }
 }

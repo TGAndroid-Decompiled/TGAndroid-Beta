@@ -1,36 +1,31 @@
 package defpackage;
 
-import java.math.BigInteger;
-public final class wc3 implements r2a {
-    public final xc3 a;
+import java.util.concurrent.Executor;
+public final class wc3 extends u64 implements Executor {
+    public static final wc3 c = new ty2();
+    public static final ty2 d;
 
-    public wc3(xc3 xc3Var) {
-        this.a = xc3Var;
+    static {
+        uec uecVar = uec.c;
+        int i = bmb.a;
+        if (64 >= i) {
+            i = 64;
+        }
+        d = uecVar.e(j5f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override
-    public final boolean c() {
-        return true;
+    public final void close() {
+        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
     }
 
     @Override
-    public final boolean d() {
-        return false;
+    public final void execute(Runnable runnable) {
+        c(c44.a, runnable);
     }
 
     @Override
-    public final q2a e(long j) {
-        xc3 xc3Var = this.a;
-        long j2 = xc3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((xc3Var.d.i * j) / 1000000);
-        long j3 = xc3Var.c;
-        t2a t2aVar = new t2a(j, egc.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(xc3Var.f)).longValue() + j2) - 30000, xc3Var.b, j3 - 1));
-        return new q2a(t2aVar, t2aVar);
-    }
-
-    @Override
-    public final long h() {
-        xc3 xc3Var = this.a;
-        return (xc3Var.f * 1000000) / xc3Var.d.i;
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

@@ -1,22 +1,19 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class b14 extends u75 {
-    public final a34 Q;
+import android.content.Context;
+public final class b14 extends k34 {
+    public final w34 I;
 
-    public b14(a34 a34Var) {
-        super(8);
-        this.Q = a34Var;
+    public b14(w34 w34Var, Context context) {
+        super(w34Var, context, 2);
+        this.I = w34Var;
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, rb9 rb9Var, int i) {
-        try {
-            mw3 mw3Var = new mw3((byte) 2, recyclerView.getContext(), this);
-            mw3Var.a = i;
-            v0(mw3Var);
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            this.I.h0.invalidate();
         }
     }
 }

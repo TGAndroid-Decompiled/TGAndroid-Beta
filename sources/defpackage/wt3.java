@@ -1,25 +1,58 @@
 package defpackage;
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class wt3 extends bb9 {
-    public final vt3[] a = new vt3[4];
-    public final ArrayList b = new ArrayList();
+import android.view.View;
+public final class wt3 extends tm4 {
+    public final byte a;
 
     @Override
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        vt3 vt3Var = new vt3(recyclerView, i, new ut3(this, (byte) 0));
-        this.a[i] = vt3Var;
-        return vt3Var;
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((View) obj).getAlpha();
+            case 1:
+                return ((View) obj).getTranslationX();
+            case 2:
+                return ((View) obj).getTranslationY();
+            case 3:
+                return ((View) obj).getScaleX();
+            case 4:
+                return ((View) obj).getScaleY();
+            case 5:
+                return ((View) obj).getRotation();
+            case 6:
+                return ((View) obj).getRotationX();
+            default:
+                return ((View) obj).getRotationY();
+        }
     }
 
-    public final float b(int i) {
-        vt3 vt3Var = this.a[i];
-        if (Build.VERSION.SDK_INT >= 31 && vt3Var != null && !vt3Var.isFinished()) {
-            return vt3Var.getDistance();
+    @Override
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setAlpha(f);
+                return;
+            case 1:
+                ((View) obj).setTranslationX(f);
+                return;
+            case 2:
+                ((View) obj).setTranslationY(f);
+                return;
+            case 3:
+                ((View) obj).setScaleX(f);
+                return;
+            case 4:
+                ((View) obj).setScaleY(f);
+                return;
+            case 5:
+                ((View) obj).setRotation(f);
+                return;
+            case 6:
+                ((View) obj).setRotationX(f);
+                return;
+            default:
+                ((View) obj).setRotationY(f);
+                return;
         }
-        return 0.0f;
     }
 }

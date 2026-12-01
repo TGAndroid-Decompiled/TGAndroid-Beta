@@ -1,63 +1,35 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class ae9 implements TextureView.SurfaceTextureListener {
-    public final tl0 a;
-    public final ee9 b;
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class ae9 extends or5 {
+    public final be9 c;
 
-    public ae9(ee9 ee9Var, tl0 tl0Var) {
-        this.b = ee9Var;
-        this.a = tl0Var;
+    public ae9(be9 be9Var) {
+        this.c = be9Var;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (surfaceTexture != null) {
-            ee9 ee9Var = this.b;
-            if (ee9Var.d == null) {
-                ce9 ce9Var = new ce9(ee9Var, surfaceTexture, this.a);
-                ee9Var.d = ce9Var;
-                ce9Var.n = i;
-                ce9Var.r = i2;
-                ee9Var.i();
-                ee9Var.post(new zd9(this, (byte) 1));
-                r08 r08Var = ee9Var.c;
-                if (r08Var.v) {
-                    r08Var.f.f(new p08(r08Var, r08Var.w, (byte) 0));
-                    r08Var.w = null;
-                    r08Var.v = false;
-                }
-            }
-        }
+    public final Object get(int i) {
+        be9 be9Var = this.c;
+        u1f.j(i, be9Var.h);
+        Object[] objArr = be9Var.e;
+        int i2 = i << 1;
+        boolean z = be9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ee9 ee9Var = this.b;
-        if (ee9Var.d != null && !ee9Var.E) {
-            r08 r08Var = ee9Var.c;
-            r08Var.f.f(new co7(r08Var, new zd9(this, (byte) 2), (byte) 20));
-        }
+    public final boolean m() {
         return true;
     }
 
     @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ee9 ee9Var = this.b;
-        ce9 ce9Var = ee9Var.d;
-        if (ce9Var == null) {
-            return;
-        }
-        ce9Var.n = i;
-        ce9Var.r = i2;
-        ee9Var.i();
-        ce9 ce9Var2 = ee9Var.d;
-        ce9Var2.postRunnable(ce9Var2.x);
-        ee9Var.d.postRunnable(new zd9(this, (byte) 0));
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public final int size() {
+        return this.c.h;
     }
 }

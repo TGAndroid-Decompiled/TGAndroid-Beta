@@ -1,101 +1,139 @@
 package defpackage;
 
+import android.app.DownloadManager;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class xp0 extends Drawable {
-    public final long a;
-    public final Drawable b;
-    public final Paint c;
-    private final Path d;
-    public boolean e;
-    public final mm f;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+public final class xp0 {
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public final Context a;
+    public final int b;
+    public final long c;
+    public final DownloadManager d;
+    public final ArrayList e = new ArrayList();
+    public wp0 f;
 
-    public xp0(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Path path = new Path();
-        this.d = path;
-        this.e = false;
-        this.f = new mm(new oz(this, (byte) 22), 420L, v43.h, 0);
-        this.a = System.currentTimeMillis();
-        this.b = b00.e(context, 2131231250);
-        paint.setPathEffect(new CornerPathEffect(hl.M(1.0f)));
-        path.rewind();
-        path.moveTo(-hl.O(1.33f), hl.O(0.16f));
-        path.lineTo(-hl.O(1.33f), -hl.O(3.5f));
-        path.lineTo(hl.O(1.33f), -hl.O(3.5f));
-        path.lineTo(hl.O(1.33f), hl.O(0.16f));
-        path.lineTo(hl.O(3.5f), hl.O(0.16f));
-        path.lineTo(0.0f, hl.O(3.5f));
-        path.lineTo(-hl.O(3.5f), hl.O(0.16f));
-        path.close();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.b;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float d = this.f.d(this.e);
-        if (d > 0.0f) {
-            canvas.save();
-            canvas.translate(getBounds().centerX(), getBounds().centerY());
-            canvas.translate(-hl.O(8.166f), hl.O(5.0f));
-            float f = (d * 0.5f) + 0.5f;
-            canvas.scale(f, f);
-            int p1 = xrb.p1(0.4f, -1);
-            Paint paint = this.c;
-            paint.setColor(p1);
-            canvas.drawPath(this.d, paint);
-            float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.a) % 450)) / 450.0f;
-            float f2 = 0.5f + currentTimeMillis;
-            canvas.save();
-            canvas.clipRect(-hl.M(5.0f), hl.S1(-hl.O(3.5f), hl.O(3.5f), currentTimeMillis), hl.M(5.0f), hl.S1(-hl.O(3.5f), hl.O(3.5f), f2));
-            paint.setColor(xrb.p1(1.0f, -1));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
-            if (f2 > 1.0f) {
-                canvas.save();
-                canvas.clipRect(-hl.M(5.0f), hl.S1(-hl.O(3.5f), hl.O(3.5f), 0.0f), hl.M(5.0f), hl.S1(-hl.O(3.5f), hl.O(3.5f), f2 - 1.0f));
-                paint.setColor(xrb.p1(1.0f, -1));
-                canvas.drawPath(this.d, paint);
-                canvas.restore();
+    public xp0(Context context, int i, long j) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        this.d = (DownloadManager) context.getSystemService("download");
+        Set<String> stringSet = context.getSharedPreferences("botdownloads_" + i, 0).getStringSet(String.valueOf(j), null);
+        if (stringSet != null) {
+            for (String str : stringSet) {
+                try {
+                    wp0 wp0Var = new wp0(this, new JSONObject(str));
+                    File file = wp0Var.d;
+                    if (file != null && file.exists()) {
+                        this.e.add(wp0Var);
+                    }
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                }
             }
-            canvas.restore();
-            invalidateSelf();
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.b.getIntrinsicHeight();
+    public static void a() {
+        Context context = a.b;
+        if (context == null) {
+            return;
+        }
+        for (int i = 0; i < 4; i++) {
+            context.getSharedPreferences("botdownloads_" + i, 0).edit().clear().apply();
+        }
+        g.clear();
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.b.getIntrinsicWidth();
+    public static xp0 c(Context context, int i, long j) {
+        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
+        HashMap hashMap = g;
+        xp0 xp0Var = (xp0) hashMap.get(pair);
+        if (xp0Var == null) {
+            xp0 xp0Var2 = new xp0(context, i, j);
+            hashMap.put(pair, xp0Var2);
+            return xp0Var2;
+        }
+        return xp0Var;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public final void b(String str, String str2) {
+        wp0 d = d(str);
+        if (d != null) {
+            this.f = d;
+            d.k = true;
+            e();
+            return;
+        }
+        wp0 wp0Var = new wp0(this, str, str2);
+        this.f = wp0Var;
+        wp0Var.l = false;
+        this.e.add(wp0Var);
+        f();
+        e();
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
+    public final wp0 d(String str) {
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            wp0 wp0Var = (wp0) obj;
+            if (TextUtils.equals(wp0Var.b, str) && wp0Var.h) {
+                return wp0Var;
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public final void e() {
+        kr7.f(this.b).k(kr7.L3, new Object[0]);
+    }
+
+    public final void f() {
+        String absolutePath;
+        int i = 0;
+        SharedPreferences.Editor edit = this.a.getSharedPreferences("botdownloads_" + this.b, 0).edit();
+        edit.clear();
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            wp0 wp0Var = (wp0) obj;
+            wp0Var.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", wp0Var.b);
+                jSONObject.put("file_name", wp0Var.c);
+                jSONObject.put("size", wp0Var.g);
+                File file = wp0Var.d;
+                if (file == null) {
+                    absolutePath = null;
+                } else {
+                    absolutePath = file.getAbsolutePath();
+                }
+                jSONObject.put("path", absolutePath);
+                jSONObject.put("done", wp0Var.h);
+                jSONObject.put("mime", wp0Var.e);
+            } catch (Exception e) {
+                zd4.g(e, true);
+            }
+            hashSet.add(jSONObject.toString());
+        }
+        edit.putStringSet(String.valueOf(this.c), hashSet);
+        edit.apply();
     }
 }

@@ -1,40 +1,30 @@
 package defpackage;
-public final class k1d implements Runnable {
-    public final byte a;
-    public final wt b;
 
-    public k1d(wt wtVar, byte b) {
-        this.a = b;
-        this.b = wtVar;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.WallpapersListActivity;
+public final class k1d extends View {
+    public int a;
+    public final WallpapersListActivity b;
+
+    public k1d(WallpapersListActivity wallpapersListActivity, Context context) {
+        super(context);
+        this.b = wallpapersListActivity;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wt wtVar = this.b;
-        switch (b) {
-            case 0:
-                boolean z = wtVar.a0;
-                xs0 xs0Var = wtVar.c0;
-                if (z) {
-                    xs0Var.requestFocus();
-                    hl.F3(xs0Var);
-                    return;
-                }
-                xs0Var.clearFocus();
-                hl.u1(xs0Var);
-                return;
-            default:
-                wtVar.B0 = true;
-                if (wtVar.getParent() != null) {
-                    wtVar.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                try {
-                    wtVar.performHapticFeedback(0, 1);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
+    public final void onDraw(Canvas canvas) {
+        WallpapersListActivity wallpapersListActivity = this.b;
+        wallpapersListActivity.s.setColor(this.a);
+        canvas.drawCircle(gl.M(25.0f), gl.M(31.0f), gl.M(18.0f), wallpapersListActivity.s);
+        if (this.a == zsb.w0(null, zsb.d6, false)) {
+            canvas.drawCircle(gl.M(25.0f), gl.M(31.0f), gl.M(18.0f), wallpapersListActivity.w);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(gl.M(50.0f), gl.M(62.0f));
     }
 }

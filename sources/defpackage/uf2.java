@@ -1,92 +1,59 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.content.Context;
+import java.util.concurrent.CountDownLatch;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class uf2 implements wd2 {
-    public final int a;
-    public final long b;
-    public final int c;
+public final class uf2 implements Runnable {
+    public final byte a = 1;
+    public final Object b;
+    public final long c;
     public final boolean d;
-    public final boolean[] e;
-    public final lg2 f;
+    public final Object e;
+    public final Object f;
 
-    public uf2(lg2 lg2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
-        this.f = lg2Var;
-        this.a = i;
-        this.b = j;
-        this.c = i2;
+    public uf2(s20 s20Var, long j, boolean z, TLRPC.Document document, Runnable runnable) {
+        this.e = s20Var;
+        this.c = j;
         this.d = z;
-        this.e = zArr;
+        this.f = document;
+        this.b = runnable;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.f.v0(user);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uf2.run():void");
     }
 
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.ChatParticipant tL_chatParticipant;
-        TLRPC.ChannelParticipant tL_channelParticipant;
-        lg2 lg2Var = this.f;
-        ArrayList arrayList = lg2Var.F;
-        long j = this.b;
-        int i2 = this.a;
-        if (i2 == 0) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                }
-                TLObject tLObject = (TLObject) arrayList.get(i3);
-                if (tLObject instanceof TLRPC.ChannelParticipant) {
-                    if (a77.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
-                        if (i == 1) {
-                            tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
-                        } else {
-                            tL_channelParticipant = new TLRPC.TL_channelParticipant();
-                        }
-                        tL_channelParticipant.admin_rights = tL_chatAdminRights;
-                        tL_channelParticipant.banned_rights = tL_chatBannedRights;
-                        tL_channelParticipant.inviter_id = lg2Var.getUserConfig().e();
-                        if (j > 0) {
-                            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                            tL_channelParticipant.peer = tL_peerUser;
-                            tL_peerUser.user_id = j;
-                        } else {
-                            TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                            tL_channelParticipant.peer = tL_peerChannel;
-                            tL_peerChannel.channel_id = -j;
-                        }
-                        tL_channelParticipant.date = this.c;
-                        tL_channelParticipant.flags |= 4;
-                        tL_channelParticipant.rank = str;
-                        arrayList.set(i3, tL_channelParticipant);
-                    }
-                } else if (tLObject instanceof TLRPC.ChatParticipant) {
-                    TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
-                    if (i == 1) {
-                        tL_chatParticipant = new TLRPC.TL_chatParticipantAdmin();
-                    } else {
-                        tL_chatParticipant = new TLRPC.TL_chatParticipant();
-                    }
-                    tL_chatParticipant.user_id = chatParticipant.user_id;
-                    tL_chatParticipant.date = chatParticipant.date;
-                    tL_chatParticipant.inviter_id = chatParticipant.inviter_id;
-                    int indexOf = lg2Var.r.participants.participants.indexOf(chatParticipant);
-                    if (indexOf >= 0) {
-                        lg2Var.r.participants.participants.set(indexOf, tL_chatParticipant);
-                    }
-                    lg2Var.t0();
-                }
-                i3++;
-            }
-            if (i == 1 && !this.d) {
-                this.e[0] = true;
-            }
-        } else if (i2 == 1 && i == 0) {
-            lg2Var.y0(j);
-        }
+    public uf2(dg2 dg2Var, TLObject tLObject, long j, boolean z, String str, jc jcVar) {
+        this.e = dg2Var;
+        this.f = tLObject;
+        this.c = j;
+        this.d = z;
+        this.b = str;
+    }
+
+    public uf2(i65 i65Var, long j, String str, boolean z, phc phcVar) {
+        this.e = i65Var;
+        this.c = j;
+        this.b = str;
+        this.d = z;
+        this.f = phcVar;
+    }
+
+    public uf2(ui7 ui7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
+        this.e = ui7Var;
+        this.d = z;
+        this.c = j;
+        this.f = numArr;
+        this.b = countDownLatch;
+    }
+
+    public uf2(Context context, String str, long j, boolean z, x01 x01Var) {
+        this.e = context;
+        this.b = str;
+        this.c = j;
+        this.d = z;
+        this.f = x01Var;
     }
 }

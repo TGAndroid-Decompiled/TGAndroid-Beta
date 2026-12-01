@@ -1,372 +1,79 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
+import android.credentials.CreateCredentialRequest;
+import android.credentials.CredentialManager;
+import android.credentials.CredentialOption;
+import android.credentials.GetCredentialRequest;
+import android.graphics.drawable.Icon;
 import android.os.Build;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class e43 extends FrameLayout {
-    public final Paint a;
-    public final Paint b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
-    public String f;
-    public final TextPaint h;
-    public float n;
-    public final RectF r;
-    public float s;
-    public d43 w;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.text.TextUtils;
+import java.util.concurrent.Executor;
+public final class e43 implements p33 {
+    public final CredentialManager a;
 
     public e43(Context context) {
-        super(context);
-        this.r = new RectF(0.0f, 0.0f, 0.0f, 0.0f);
-        Paint paint = new Paint();
-        this.a = paint;
-        Paint.Style style = Paint.Style.FILL;
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint.setAlpha(255);
-        paint.setAntiAlias(true);
-        Paint paint2 = new Paint();
-        this.b = paint2;
-        paint2.setStyle(style);
-        paint2.setColor(-11420173);
-        paint2.setAlpha(255);
-        paint2.setAntiAlias(true);
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(2131232289);
-        imageView.setBackgroundDrawable(xrb.f0(1090519039, 1, -1));
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final e43 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                e43 e43Var = this.b;
-                switch (b) {
-                    case 0:
-                        d43 d43Var = e43Var.w;
-                        if (d43Var != null) {
-                            e43Var.setMirrored(d43Var.a());
-                            return;
-                        }
-                        return;
-                    case 1:
-                        d43 d43Var2 = e43Var.w;
-                        if (d43Var2 != null) {
-                            d43Var2.b();
-                            return;
-                        }
-                        return;
-                    default:
-                        d43 d43Var3 = e43Var.w;
-                        if (d43Var3 != null) {
-                            e43Var.setRotated(d43Var3.d());
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        imageView.setOnLongClickListener(new ys(this, (byte) 3));
-        imageView.setContentDescription(xd6.M0(2131754835, null));
-        addView(imageView, rwe.e(70, 64, 19));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setImageResource(2131232287);
-        imageView2.setBackgroundDrawable(xrb.f0(1090519039, 1, -1));
-        imageView2.setScaleType(scaleType);
-        imageView2.setOnClickListener(new View.OnClickListener(this) {
-            public final e43 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                e43 e43Var = this.b;
-                switch (b) {
-                    case 0:
-                        d43 d43Var = e43Var.w;
-                        if (d43Var != null) {
-                            e43Var.setMirrored(d43Var.a());
-                            return;
-                        }
-                        return;
-                    case 1:
-                        d43 d43Var2 = e43Var.w;
-                        if (d43Var2 != null) {
-                            d43Var2.b();
-                            return;
-                        }
-                        return;
-                    default:
-                        d43 d43Var3 = e43Var.w;
-                        if (d43Var3 != null) {
-                            e43Var.setRotated(d43Var3.d());
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        imageView2.setVisibility(8);
-        imageView2.setContentDescription(xd6.M0(2131754918, null));
-        addView(imageView2, rwe.e(70, 64, 19));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setImageResource(2131232290);
-        imageView3.setBackgroundDrawable(xrb.f0(1090519039, 1, -1));
-        imageView3.setScaleType(scaleType);
-        imageView3.setOnClickListener(new View.OnClickListener(this) {
-            public final e43 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                e43 e43Var = this.b;
-                switch (b) {
-                    case 0:
-                        d43 d43Var = e43Var.w;
-                        if (d43Var != null) {
-                            e43Var.setMirrored(d43Var.a());
-                            return;
-                        }
-                        return;
-                    case 1:
-                        d43 d43Var2 = e43Var.w;
-                        if (d43Var2 != null) {
-                            d43Var2.b();
-                            return;
-                        }
-                        return;
-                    default:
-                        d43 d43Var3 = e43Var.w;
-                        if (d43Var3 != null) {
-                            e43Var.setRotated(d43Var3.d());
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        imageView3.setContentDescription(xd6.M0(2131754778, null));
-        addView(imageView3, rwe.e(70, 64, 21));
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(hl.M(14.0f));
-        setWillNotDraw(false);
-        b(0.0f);
-    }
-
-    public final void a(Canvas canvas, int i, float f, int i2, int i3, boolean z, Paint paint) {
-        int cos;
-        int M;
-        int i4;
-        int M2 = (int) ((i2 / 2.0f) - hl.M(70.0f));
-        int cos2 = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
-        float abs = Math.abs(cos) / M2;
-        int min = Math.min(255, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
-        if (z) {
-            paint = this.b;
-        }
-        Paint paint2 = paint;
-        paint2.setAlpha(min);
-        if (z) {
-            M = hl.M(16.0f);
-            i4 = 4;
-        } else {
-            M = hl.M(12.0f);
-            i4 = 2;
-        }
-        int i5 = i4 / 2;
-        canvas.drawRect(cos2 - i5, (i3 - M) / 2, cos2 + i5, (i3 + M) / 2, paint2);
-    }
-
-    public final void b(float f) {
-        this.n = f;
-        if (Math.abs(f) < 0.099d) {
-            f = Math.abs(f);
-        }
-        this.f = String.format("%.1fº", Float.valueOf(f));
-        invalidate();
+        context.getClass();
+        this.a = (CredentialManager) context.getSystemService("credential");
     }
 
     @Override
-    public float getRotation() {
-        return this.n;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint;
-        boolean z;
-        Paint paint2;
-        boolean z2;
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        float f2 = ((-this.n) * 2.0f) % 5.0f;
-        int floor = (int) Math.floor(f / 5.0f);
-        int i = 0;
-        while (true) {
-            Paint paint3 = this.b;
-            if (i < 16) {
-                Paint paint4 = this.a;
-                if (i >= floor && (i != 0 || f2 >= 0.0f)) {
-                    paint = paint4;
-                } else {
-                    paint = paint3;
-                }
-                if (i != floor && (i != 0 || floor != -1)) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                e43 e43Var = this;
-                Canvas canvas2 = canvas;
-                e43Var.a(canvas2, i, f2, width, height, z, paint);
-                int i2 = i;
-                if (i2 != 0) {
-                    int i3 = -i2;
-                    if (i3 > floor) {
-                        paint2 = paint3;
-                    } else {
-                        paint2 = paint4;
-                    }
-                    if (i3 == floor + 1) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    e43Var.a(canvas2, i3, f2, width, height, z2, paint2);
-                }
-                i = i2 + 1;
-                this = e43Var;
-                canvas = canvas2;
-            } else {
-                e43 e43Var2 = this;
-                Canvas canvas3 = canvas;
-                paint3.setAlpha(255);
-                RectF rectF = e43Var2.r;
-                rectF.left = (width - hl.M(2.5f)) / 2;
-                rectF.top = tn8.D(22.0f, height, 2);
-                rectF.right = (hl.M(2.5f) + width) / 2;
-                rectF.bottom = (hl.M(22.0f) + height) / 2;
-                canvas3.drawRoundRect(rectF, hl.M(2.0f), hl.M(2.0f), paint3);
-                String str = e43Var2.f;
-                TextPaint textPaint = e43Var2.h;
-                canvas3.drawText(e43Var2.f, (width - textPaint.measureText(str)) / 2.0f, hl.M(14.0f), textPaint);
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), hl.M(400.0f)), 1073741824), i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        float x = motionEvent.getX();
-        if (actionMasked == 0) {
-            this.s = x;
-            d43 d43Var = this.w;
-            if (d43Var != null) {
-                d43Var.e();
-                return true;
-            }
-        } else if (actionMasked != 1 && actionMasked != 3) {
-            if (actionMasked == 2) {
-                float f = irb.f(this.n, (float) ((((this.s - x) / hl.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
-                if (Build.VERSION.SDK_INT >= 27) {
-                    try {
-                        if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
-                            performHapticFeedback(3, 1);
-                        } else if (Math.floor(this.n / 2.5f) != Math.floor(f / 2.5f)) {
-                            hl.X3(this);
-                        }
-                    } catch (Exception unused) {
-                    }
-                }
-                if (Math.abs(f - this.n) > 0.001d) {
-                    if (Math.abs(f) < 0.05d) {
-                        f = 0.0f;
-                    }
-                    b(f);
-                    d43 d43Var2 = this.w;
-                    if (d43Var2 != null) {
-                        d43Var2.f(this.n);
-                    }
-                    this.s = x;
-                }
-            }
-        } else {
-            d43 d43Var3 = this.w;
-            if (d43Var3 != null) {
-                d43Var3.c();
-            }
-            hl.h2(String.format("%.1f°", Float.valueOf(this.n)));
+    public final boolean isAvailableOnDevice() {
+        if (Build.VERSION.SDK_INT >= 34 && this.a != null) {
             return true;
         }
-        return true;
+        return false;
     }
 
-    public void setAspectLock(boolean z) {
-        PorterDuffColorFilter porterDuffColorFilter;
-        if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(-11420173, PorterDuff.Mode.MULTIPLY);
-        } else {
-            porterDuffColorFilter = null;
+    @Override
+    public final void onCreateCredential(Context context, f23 f23Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var) {
+        context.getClass();
+        xl6 xl6Var = (xl6) l33Var;
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            xl6Var.a(new y13("Your device doesn't support credential manager", (byte) 3));
+            return;
         }
-        this.c.setColorFilter(porterDuffColorFilter);
-    }
-
-    public void setListener(d43 d43Var) {
-        this.w = d43Var;
-    }
-
-    public void setMirrored(boolean z) {
-        PorterDuffColorFilter porterDuffColorFilter = null;
-        if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(xrb.w0(null, xrb.qg, false), PorterDuff.Mode.MULTIPLY);
+        d43 d43Var = new d43(xl6Var, (x23) f23Var, this);
+        credentialManager.getClass();
+        Bundle bundle = f23Var.a;
+        d23 d23Var = f23Var.c;
+        Bundle bundle2 = new Bundle();
+        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", d23Var.b);
+        String str = d23Var.c;
+        if (!TextUtils.isEmpty(str)) {
+            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
         }
-        this.e.setColorFilter(porterDuffColorFilter);
+        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, 2131230868));
+        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
+        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, f23Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
+        alwaysSendAppInfoToProvider.getClass();
+        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
+        build.getClass();
+        credentialManager.createCredential(context, build, cancellationSignal, executor, d43Var);
     }
 
-    public void setRotated(boolean z) {
-        PorterDuffColorFilter porterDuffColorFilter = null;
-        if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(xrb.w0(null, xrb.qg, false), PorterDuff.Mode.MULTIPLY);
+    @Override
+    public final void onGetCredential(Context context, ox4 ox4Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var) {
+        executor.getClass();
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            l33Var.a(new lx4("Your device doesn't support credential manager", (byte) 3));
+            return;
         }
-        this.d.setColorFilter(porterDuffColorFilter);
-    }
-
-    public void setFreeform(boolean z) {
+        d43 d43Var = new d43(l33Var, this);
+        credentialManager.getClass();
+        Bundle l = et2.l("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
+        l.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", ox4Var.b);
+        l.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
+        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(l);
+        for (o33 o33Var : ox4Var.a) {
+            builder.addCredentialOption(new CredentialOption.Builder(o33Var.a, o33Var.b, o33Var.c).setIsSystemProviderRequired(false).setAllowedProviders(o33Var.d).build());
+        }
+        GetCredentialRequest build = builder.build();
+        build.getClass();
+        credentialManager.getCredential(context, build, cancellationSignal, executor, d43Var);
     }
 }

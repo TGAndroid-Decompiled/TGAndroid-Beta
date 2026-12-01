@@ -1,71 +1,47 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.os.Build;
-import android.util.Base64;
-import j$.util.Objects;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-public final class l40 implements jjb {
-    public final byte a;
+import android.media.AudioTrack;
+public final class l40 {
+    public final k40 a;
+    public final int b;
+    public final l25 c;
+    public byte d;
+    public long e;
+    public int f;
+    public long g;
+    public long h;
+    public long i;
 
-    public l40(byte b) {
-        this.a = b;
+    public l40(AudioTrack audioTrack, l25 l25Var) {
+        this.a = new k40(audioTrack);
+        this.b = audioTrack.getSampleRate();
+        this.c = l25Var;
+        a(0);
     }
 
-    @Override
-    public final Object get() {
-        boolean z;
-        Object lj7Var;
-        switch (this.a) {
-            case 0:
-                if (Build.VERSION.SDK_INT > 37 && Objects.equals(egc.J("persist.audio.compressed_offload_implicit_aac"), "false")) {
-                    z = true;
-                } else {
-                    z = false;
+    public final void a(int i) {
+        this.d = i;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2 && i != 3) {
+                    if (i == 4) {
+                        this.f = 500000;
+                        return;
+                    } else {
+                        nmb.c();
+                        return;
+                    }
                 }
-                return Boolean.valueOf(z);
-            case 1:
-                ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor();
-                if (newSingleThreadExecutor instanceof lj7) {
-                    return (lj7) newSingleThreadExecutor;
-                }
-                if (newSingleThreadExecutor instanceof ScheduledExecutorService) {
-                    lj7Var = new oj7((ScheduledExecutorService) newSingleThreadExecutor);
-                } else {
-                    lj7Var = new lj7(newSingleThreadExecutor);
-                }
-                return lj7Var;
-            case 2:
-                byte[] bArr = new byte[12];
-                zc3.i.nextBytes(bArr);
-                return Base64.encodeToString(bArr, 10);
-            case 3:
-                return new qc3(new cf0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, dd9.h);
-            case 4:
-                String J = egc.J("ro.vendor.api_level");
-                if (J == null) {
-                    J = "";
-                }
-                return que.f(J);
-            case 5:
-                Resources system = Resources.getSystem();
-                int i = system.getDisplayMetrics().widthPixels;
-                try {
-                    i = system.getDimensionPixelSize(system.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android"));
-                } catch (Resources.NotFoundException unused) {
-                }
-                return Integer.valueOf(i);
-            case 6:
-                try {
-                    return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
-                } catch (Exception e) {
-                    qja.k(e);
-                    return null;
-                }
-            default:
-                throw new IllegalStateException();
+                this.f = 10000000;
+                return;
+            }
+            this.f = 10000;
+            return;
         }
+        this.g = 0L;
+        this.h = -1L;
+        this.i = -9223372036854775807L;
+        this.e = System.nanoTime() / 1000;
+        this.f = 10000;
     }
 }

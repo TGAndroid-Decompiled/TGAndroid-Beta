@@ -1,54 +1,26 @@
 package defpackage;
 
-import android.media.MediaDataSource;
-import java.io.DataInputStream;
-import java.io.IOException;
-public final class d64 extends MediaDataSource {
-    public long a;
-    public final i64 b;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+public final class d64 implements fjb, s29 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
 
-    public d64(i64 i64Var) {
-        this.b = i64Var;
+    public d64(Executor executor) {
+        this.c = executor;
     }
 
-    @Override
-    public final long getSize() {
-        return -1L;
-    }
-
-    @Override
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        i64 i64Var = this.b;
-        DataInputStream dataInputStream = i64Var.a;
-        if (i2 == 0) {
-            return 0;
-        }
-        if (j >= 0) {
-            try {
-                long j2 = this.a;
-                if (j2 != j) {
-                    if (j2 < 0 || j < j2 + dataInputStream.available()) {
-                        i64Var.b(j);
-                        this.a = j;
-                    }
-                }
-                if (i2 > dataInputStream.available()) {
-                    i2 = dataInputStream.available();
-                }
-                int read = i64Var.read(bArr, i, i2);
-                if (read >= 0) {
-                    this.a += read;
-                    return read;
-                }
-            } catch (IOException unused) {
+    public final void a(kk4 kk4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(x73.class)) {
+                this.a.put(x73.class, new ConcurrentHashMap());
             }
-            this.a = -1L;
-            return -1;
+            ((ConcurrentHashMap) this.a.get(x73.class)).put(kk4Var, executor);
         }
-        return -1;
-    }
-
-    @Override
-    public final void close() {
     }
 }

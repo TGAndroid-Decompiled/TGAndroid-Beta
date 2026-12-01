@@ -1,60 +1,51 @@
 package defpackage;
-public final class ad6 extends cm7 {
-    public final cdd l;
-    public n56 m;
-    public o31 n;
+public final class ad6 implements Runnable {
+    public final byte a;
+    public final cd6 b;
 
-    public ad6(cdd cddVar) {
-        this.l = cddVar;
-        if (cddVar.a == null) {
-            cddVar.a = this;
-        } else {
-            llb.g("There is already a listener registered");
-            throw null;
+    public ad6(cd6 cd6Var, byte b) {
+        this.a = b;
+        this.b = cd6Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        cd6 cd6Var = this.b;
+        switch (b) {
+            case 0:
+                cd6Var.u();
+                kr7.f(cd6Var.e).k(176, Long.valueOf(cd6Var.s.id));
+                cd6Var.E(true);
+                return;
+            case 1:
+                cd6Var.A();
+                return;
+            case 2:
+                cd6Var.B();
+                return;
+            case 3:
+                kr7.f(cd6Var.e).k(176, Long.valueOf(cd6Var.j()));
+                return;
+            case 4:
+            case 7:
+                cd6Var.G();
+                return;
+            case 5:
+                cd6Var.B();
+                return;
+            case 6:
+                if (!cd6Var.w) {
+                    cd6Var.x();
+                    return;
+                }
+                return;
+            case 8:
+                cd6Var.A();
+                return;
+            default:
+                cd6Var.f();
+                return;
         }
-    }
-
-    @Override
-    public final void e() {
-        cdd cddVar = this.l;
-        cddVar.b = true;
-        cddVar.d = false;
-        cddVar.c = false;
-        cddVar.i.drainPermits();
-        cddVar.c();
-    }
-
-    @Override
-    public final void f() {
-        this.l.b = false;
-    }
-
-    @Override
-    public final void h(fu7 fu7Var) {
-        super.h(fu7Var);
-        this.m = null;
-        this.n = null;
-    }
-
-    public final void j() {
-        n56 n56Var = this.m;
-        o31 o31Var = this.n;
-        if (n56Var != null && o31Var != null) {
-            super.h(o31Var);
-            d(n56Var, o31Var);
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        sb.append("LoaderInfo{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" #0 : ");
-        Class<?> cls = this.l.getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append("}}");
-        return sb.toString();
     }
 }

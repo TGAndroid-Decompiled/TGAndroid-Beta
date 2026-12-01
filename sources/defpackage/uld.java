@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class uld implements y34 {
-    public static final wy5 a = new wy5((byte) 2);
+
+import java.util.concurrent.Callable;
+public final class uld implements Callable {
+    public static final uld a = new Object();
+
+    @Override
+    public final Object call() {
+        d23 d23Var = zj7.e;
+        return null;
+    }
 }

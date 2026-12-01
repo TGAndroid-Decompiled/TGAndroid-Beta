@@ -1,25 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ViewSwitcher;
-public final class mh6 extends ViewSwitcher {
-    public final byte a;
+import android.util.Log;
+import java.io.Writer;
+public final class mh6 extends Writer {
+    public final StringBuilder b = new StringBuilder(128);
+    public final String a = "FragmentManager";
 
-    public mh6(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public final void a() {
+        StringBuilder sb = this.b;
+        if (sb.length() > 0) {
+            Log.d(this.a, sb.toString());
+            sb.delete(0, sb.length());
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(100.0f), Integer.MIN_VALUE));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(100.0f), Integer.MIN_VALUE));
-                return;
+    public final void close() {
+        a();
+    }
+
+    @Override
+    public final void flush() {
+        a();
+    }
+
+    @Override
+    public final void write(char[] cArr, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3++) {
+            char c = cArr[i + i3];
+            if (c == '\n') {
+                a();
+            } else {
+                this.b.append(c);
+            }
         }
     }
 }

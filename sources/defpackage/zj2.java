@@ -1,16 +1,24 @@
 package defpackage;
+public final class zj2 implements ura {
+    public final xj2 a;
+    public final bk2 b;
 
-import java.util.regex.Pattern;
-public final class zj2 extends zr5 {
-    public static final Pattern e = on6.n;
-
-    @Override
-    public final defpackage.hl6 b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zj2.b():hl6");
+    public zj2(bk2 bk2Var, xj2 xj2Var) {
+        this.b = bk2Var;
+        this.a = xj2Var;
     }
 
     @Override
-    public final char c() {
-        return ']';
+    public final void j(int i) {
+        bk2 bk2Var = this.b;
+        bk2Var.p1 = i;
+        bk2Var.z0(true);
+    }
+
+    @Override
+    public final void m() {
+        int measuredHeight = this.b.j1.getMeasuredHeight();
+        xj2 xj2Var = this.a;
+        xj2Var.z(0 - xj2Var.getScrollX(), measuredHeight - xj2Var.getScrollY(), false);
     }
 }

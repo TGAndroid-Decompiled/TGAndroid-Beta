@@ -1,34 +1,58 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class rob extends AnimatorListenerAdapter {
-    public final byte a;
-    public final int b;
-    public final tob c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public final class rob extends sra {
+    public final un3 m0;
+    public final vsb n0;
+    public final pob o0;
 
-    public rob(tob tobVar, int i, byte b) {
-        this.a = b;
-        this.c = tobVar;
-        this.b = i;
+    public rob(Context context, vsb vsbVar, pob pobVar) {
+        super(context, null);
+        this.n0 = vsbVar;
+        this.o0 = pobVar;
+        this.m0 = new un3((byte) 8);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        int i = this.b;
-        tob tobVar = this.c;
-        switch (b) {
-            case 0:
-                tobVar.r = 0;
-                tobVar.setBackgroundColor(i);
-                tobVar.invalidate();
-                return;
-            default:
-                tobVar.setBackgroundColor(i);
-                tobVar.r = 0;
-                tobVar.invalidate();
-                return;
+    public final boolean O() {
+        return false;
+    }
+
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.o0) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.save();
+            RectF rectF = gl.P;
+            rectF.set(0.0f, 0.0f, gl.M(45.0f), getHeight());
+            this.m0.s(canvas, rectF, 0, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            return drawChild;
         }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final vsb getResourceProvider() {
+        return this.n0;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(gl.q.x, 1073741824);
+        pob pobVar = this.o0;
+        pobVar.measure(makeMeasureSpec, i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pobVar.getMeasuredHeight() + gl.M(24.0f));
     }
 }

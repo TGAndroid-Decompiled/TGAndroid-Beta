@@ -1,26 +1,45 @@
 package defpackage;
 
-import android.view.View;
-public final class tm0 implements fd, qu7, k05 {
-    public final nx0 a;
+import android.content.SharedPreferences;
+public final class tm0 {
+    public final String a;
+    public final boolean b;
+    public volatile boolean c;
+    public volatile boolean d;
+    public volatile boolean e;
 
-    public tm0(nx0 nx0Var) {
-        this.a = nx0Var;
+    public tm0(String str, boolean z) {
+        this.a = str;
+        this.b = z;
     }
 
-    @Override
-    public final a7d O(View view, a7d a7dVar) {
-        return this.a.Z(a7dVar);
+    public final void a() {
+        if (this.c) {
+            return;
+        }
+        synchronized (this) {
+            if (!this.c) {
+                SharedPreferences sharedPreferences = tga.a;
+                this.d = sharedPreferences.contains(this.a);
+                this.e = sharedPreferences.getBoolean(this.a, this.b);
+                this.c = true;
+            }
+        }
     }
 
-    @Override
-    public final int g() {
-        return xrb.v0(xrb.h5, this.a.J0);
-    }
-
-    @Override
-    public final void u(id idVar, int i) {
-        this.a.dismiss();
-        ty4.g1(false, null);
+    public final synchronized boolean b() {
+        boolean z;
+        if (!this.c) {
+            SharedPreferences sharedPreferences = tga.a;
+            this.d = sharedPreferences.contains(this.a);
+            this.e = sharedPreferences.getBoolean(this.a, this.b);
+            this.c = true;
+        }
+        z = !this.e;
+        this.e = z;
+        this.d = true;
+        this.c = true;
+        tga.a.edit().putBoolean(this.a, z).apply();
+        return z;
     }
 }

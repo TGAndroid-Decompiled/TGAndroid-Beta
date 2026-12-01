@@ -1,83 +1,115 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-public final class fg4 extends oh5 {
-    public final qg4 E;
-    public final TextView r;
-    public final eg4 s;
-    public int w;
-    public final ll x;
-    public boolean y;
+import org.telegram.ui.ActionBar.e;
+public final class fg4 extends zf4 {
+    public final gg4 F;
 
-    public fg4(defpackage.qg4 r12, android.content.Context r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg4.<init>(qg4, android.content.Context):void");
-    }
-
-    public final void d(int i, boolean z) {
-        int i2;
-        boolean z2;
-        float f;
-        qg4 qg4Var = this.E;
-        if (qg4Var.getUserConfig().p()) {
-            i2 = 2131750572;
-        } else {
-            i2 = 2131750571;
-        }
-        String M0 = xd6.M0(i2, null);
-        TextView textView = this.r;
-        textView.setText(M0);
-        int i3 = 0;
-        if (i < 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (!z2) {
-            int[] iArr = xrb.r8;
-            i3 = qg4Var.getThemedColor(iArr[i % iArr.length]);
-        }
-        this.w = i3;
-        eg4 eg4Var = this.s;
-        if (!z2) {
-            eg4Var.setEmojiColor(i3);
-        }
-        if (!z) {
-            this.x.a(this.w, true);
-        }
-        if (z2 != this.y) {
-            this.y = z2;
-            ViewPropertyAnimator animate = textView.animate();
-            float f2 = 0.0f;
-            if (z2) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ViewPropertyAnimator duration = animate.alpha(f).setDuration(320L);
-            v43 v43Var = v43.h;
-            duration.setInterpolator(v43Var).start();
-            ViewPropertyAnimator animate2 = eg4Var.animate();
-            if (!z2) {
-                f2 = 1.0f;
-            }
-            animate2.alpha(f2).setDuration(320L).setInterpolator(v43Var).start();
-        }
-    }
-
-    public final void e(CharSequence charSequence, boolean z) {
-        if (charSequence == null) {
-            charSequence = "";
-        }
-        boolean z2 = false;
-        if (charSequence.length() > 12) {
-            charSequence = charSequence.subSequence(0, 12);
-        }
-        eg4 eg4Var = this.s;
-        CharSequence m = bw3.m(charSequence, eg4Var.getPaint().getFontMetricsInt(), false, null, 0);
-        if (z && !xd6.a0) {
-            z2 = true;
-        }
-        eg4Var.c(m, z2, true);
+    public fg4(gg4 gg4Var, Activity activity, e eVar) {
+        super(activity);
+        this.F = gg4Var;
+        this.E = new float[2];
+        this.r = eVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        int M = gl.M(8.0f);
+        int i = zsb.e7;
+        int w0 = zsb.w0(null, i, false);
+        int w02 = zsb.w0(null, i, false);
+        int i2 = zsb.i6;
+        int v = zsb.v(w02, zsb.w0(null, i2, false));
+        Drawable i0 = zsb.i0(M, M, M, M, w0, v, v);
+        ttb M2 = xtb.M(i);
+        ttb p = xtb.p(i, i2);
+        frameLayout.setBackground(i0);
+        xtb.j(frameLayout, i0, M2, p, null);
+        frameLayout.setOnClickListener(new wf4(this, (byte) 0));
+        addView(frameLayout, rxe.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        ara araVar = new ara(activity);
+        this.b = araVar;
+        araVar.setTextSize(16);
+        int i3 = zsb.G6;
+        xtb.W(araVar, i3, null);
+        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
+        ?? obj = new Object();
+        obj.a |= 256;
+        spannableString.setSpan(new srb(obj, 0), 0, spannableString.length(), 33);
+        araVar.l(spannableString, false);
+        araVar.setAlpha(1.0f);
+        frameLayout.addView(araVar, rxe.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ara araVar2 = new ara(activity);
+        this.c = araVar2;
+        araVar2.setTextSize(16);
+        xtb.W(araVar2, i3, null);
+        araVar2.l(spannableString, false);
+        araVar2.setAlpha(0.0f);
+        frameLayout.addView(araVar2, rxe.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.d = imageView;
+        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231250));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        xtb.s(imageView, zsb.r5, null, PorterDuff.Mode.SRC_IN);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(8);
+        imageView.setContentDescription(ue6.M0(2131754834, null));
+        imageView.setOnClickListener(new wf4(this, (byte) 1));
+        frameLayout.addView(imageView, rxe.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        yf4 yf4Var = new yf4(activity);
+        this.e = yf4Var;
+        addView(yf4Var, rxe.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        wb wbVar = new wb(activity, (byte) 19);
+        this.f = wbVar;
+        wbVar.setGravity(17);
+        int i4 = zsb.Ji;
+        xtb.X(wbVar, i4, null);
+        wbVar.setBackground(zsb.Y(822083583, 8, 8));
+        wbVar.setTypeface(gl.o());
+        wbVar.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "..").setSpan(new zn2(0, activity.getDrawable(2131232112)), 0, 1, 0);
+        spannableStringBuilder.setSpan(new rg3(gl.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131748672, null));
+        spannableStringBuilder.append((CharSequence) ".").setSpan(new rg3(gl.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        wbVar.setText(spannableStringBuilder);
+        wbVar.setOnClickListener(new wf4(this, (byte) 2));
+        wbVar.setAlpha(0.0f);
+        wbVar.setVisibility(8);
+        yf4Var.addView(wbVar, rxe.e(-1, -1, 3));
+        wb wbVar2 = new wb(activity, (byte) 20);
+        this.h = wbVar2;
+        wbVar2.setGravity(17);
+        xtb.X(wbVar2, i4, null);
+        wbVar2.setBackground(zsb.Y(822083583, 8, 8));
+        wbVar2.setTypeface(gl.o());
+        wbVar2.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "..").setSpan(new zn2(0, activity.getDrawable(2131232372)), 0, 1, 0);
+        spannableStringBuilder2.setSpan(new rg3(gl.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder2.append((CharSequence) ue6.M0(2131748671, null));
+        spannableStringBuilder2.append((CharSequence) ".").setSpan(new rg3(gl.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
+        wbVar2.setText(spannableStringBuilder2);
+        wbVar2.setOnClickListener(new wf4(this, (byte) 3));
+        wbVar2.setAlpha(0.0f);
+        wbVar2.setVisibility(8);
+        yf4Var.addView(wbVar2, rxe.e(-1, -1, 5));
+        TextView textView = new TextView(activity);
+        this.n = textView;
+        textView.setGravity(17);
+        xtb.X(textView, i4, null);
+        textView.setBackground(zsb.Y(822083583, 8, 8));
+        textView.setTypeface(gl.o());
+        textView.setTextSize(14.0f);
+        textView.setText("Generate Invite Link");
+        textView.setOnClickListener(new i10(this, (byte) 6));
+        textView.setAlpha(1.0f);
+        textView.setVisibility(0);
+        yf4Var.addView(textView, rxe.c(-1.0f, -1));
     }
 }

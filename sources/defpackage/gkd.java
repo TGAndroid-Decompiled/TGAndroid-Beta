@@ -1,4 +1,46 @@
 package defpackage;
-public abstract class gkd {
-    public static final sy5 a = new sy5("NO_OWNER", (byte) 1);
+public final class gkd extends ikd {
+    public final transient int h;
+    public final transient int n;
+    public final ikd r;
+
+    public gkd(ikd ikdVar, int i, int i2) {
+        super((byte) 0);
+        this.r = ikdVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        wcf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final ikd subList(int i, int i2) {
+        wcf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
+    }
 }

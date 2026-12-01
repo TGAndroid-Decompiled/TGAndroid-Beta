@@ -1,12 +1,8 @@
 package defpackage;
-public final class js7 {
-    public final long a;
-    public final long b;
-    public final boolean c;
 
-    public js7(long j, long j2, boolean z) {
-        this.a = j;
-        this.b = j2;
-        this.c = z;
+import android.app.Notification;
+public abstract class js7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
+        return builder.setAllowGeneratedReplies(z);
     }
 }

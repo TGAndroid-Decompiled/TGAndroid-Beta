@@ -1,131 +1,52 @@
 package defpackage;
 
-import android.app.BroadcastOptions;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.regex.Pattern;
-public final class lt9 {
-    public static int h;
-    public static PendingIntent i;
-    public static final Pattern j = Pattern.compile("\\|ID\\|([^|]+)\\|:?+(.*)");
-    public final Context b;
-    public final eqf c;
-    public final ScheduledThreadPoolExecutor d;
-    public Messenger f;
-    public owd g;
-    public final npa a = new npa(0);
-    public final Messenger e = new Messenger(new uqf(this, Looper.getMainLooper()));
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class lt9 implements Runnable {
+    public final byte a = 2;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public lt9(Context context) {
-        this.b = context;
-        this.c = new eqf(context);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new nt7("fcm-rpc-timeout-executor"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(60L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = scheduledThreadPoolExecutor;
+    public lt9(int i, o51 o51Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, yx0[] yx0VarArr) {
+        this.e = o51Var;
+        this.f = yx0VarArr;
+        this.d = i;
+        this.b = z;
+        this.h = starsSubscription;
+        this.c = z2;
+        this.n = tLObject;
     }
 
-    public static synchronized void a(Context context, Intent intent) {
-        synchronized (lt9.class) {
-            PendingIntent pendingIntent = i;
-            if (pendingIntent == null) {
-                Intent intent2 = new Intent();
-                intent2.setPackage("com.google.example.invalidpackage");
-                pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, lkf.a);
-                i = pendingIntent;
-            }
-            intent.putExtra("app", pendingIntent);
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lt9.run():void");
     }
 
-    public static synchronized String c() {
-        String num;
-        synchronized (lt9.class) {
-            int i2 = h;
-            h = i2 + 1;
-            num = Integer.toString(i2);
-        }
-        return num;
+    public lt9(zt9 zt9Var, ts9 ts9Var, boolean z, File file, boolean z2, int i, vt9 vt9Var) {
+        this.e = zt9Var;
+        this.f = ts9Var;
+        this.b = z;
+        this.h = file;
+        this.c = z2;
+        this.d = i;
+        this.n = vt9Var;
     }
 
-    public final void b(String str, Bundle bundle) {
-        npa npaVar = this.a;
-        synchronized (npaVar) {
-            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) npaVar.remove(str);
-            if (taskCompletionSource == null) {
-                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 21);
-                sb.append("Missing callback for ");
-                sb.append(str);
-                Log.w("Rpc", sb.toString());
-                return;
-            }
-            taskCompletionSource.setResult(bundle);
-        }
-    }
-
-    public final Task d(Bundle bundle) {
-        String c = c();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        npa npaVar = this.a;
-        synchronized (npaVar) {
-            npaVar.put(c, taskCompletionSource);
-        }
-        Intent intent = new Intent();
-        intent.setPackage("com.google.android.gms");
-        if (this.c.a() == 2) {
-            intent.setAction("com.google.iid.TOKEN_REQUEST");
-        } else {
-            intent.setAction("com.google.android.c2dm.intent.REGISTER");
-        }
-        intent.putExtras(bundle);
-        a(this.b, intent);
-        intent.putExtra("kid", uv6.p("|ID|", c, "|", new StringBuilder(String.valueOf(c).length() + 5)));
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Sending ".concat(String.valueOf(intent.getExtras())));
-        }
-        intent.putExtra("google.messenger", this.e);
-        if (this.f != null || this.g != null) {
-            Message obtain = Message.obtain();
-            obtain.obj = intent;
-            try {
-                Messenger messenger = this.f;
-                if (messenger != null) {
-                    messenger.send(obtain);
-                } else {
-                    this.g.a.send(obtain);
-                }
-            } catch (RemoteException unused) {
-                if (Log.isLoggable("Rpc", 3)) {
-                    Log.d("Rpc", "Messenger failed, fallback to startService");
-                }
-            }
-            taskCompletionSource.getTask().addOnCompleteListener(ap3.d, new er9(this, c, this.d.schedule(new mqa(taskCompletionSource, (byte) 26), 30L, TimeUnit.SECONDS), (byte) 19));
-            return taskCompletionSource.getTask();
-        }
-        int a = this.c.a();
-        Context context = this.b;
-        if (a == 2) {
-            if (Build.VERSION.SDK_INT < 34) {
-                context.sendBroadcast(intent);
-            } else {
-                context.sendBroadcast(intent, null, BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
-            }
-        } else {
-            context.startService(intent);
-        }
-        taskCompletionSource.getTask().addOnCompleteListener(ap3.d, new er9(this, c, this.d.schedule(new mqa(taskCompletionSource, (byte) 26), 30L, TimeUnit.SECONDS), (byte) 19));
-        return taskCompletionSource.getTask();
+    public lt9(kca kcaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
+        this.e = kcaVar;
+        this.b = z;
+        this.f = message;
+        this.h = arrayList;
+        this.c = z2;
+        this.n = arrayList2;
+        this.d = i;
     }
 }

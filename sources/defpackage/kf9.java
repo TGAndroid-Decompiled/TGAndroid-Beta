@@ -1,37 +1,34 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-public final class kf9 extends lf9 {
-    public final b69 f;
-    public final es8 h;
+import android.app.Activity;
+import android.widget.ImageView;
+public final class kf9 extends z21 {
+    public final lf9 c;
 
-    public kf9(np4 np4Var, sq5 sq5Var, e3a e3aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(np4Var, sq5Var, e3aVar, arrayList, arrayList2, arrayList3);
-        b69 b69Var;
-        Uri.parse(((xg0) sq5Var.get(0)).a);
-        long j = e3aVar.e;
-        if (j <= 0) {
-            b69Var = null;
-        } else {
-            b69Var = new b69(e3aVar.d, j, null);
-        }
-        this.f = b69Var;
-        this.h = b69Var == null ? new es8(new b69(0L, -1L, null), (byte) 17) : null;
+    public kf9(Activity activity, String str) {
+        super(activity, null);
+        this.b.setText(str);
+        this.b.setTranslationY(-1.0f);
+        ImageView imageView = this.a;
+        lf9 lf9Var = new lf9();
+        this.c = lf9Var;
+        imageView.setImageDrawable(lf9Var);
     }
 
     @Override
-    public final String a() {
-        return null;
+    public final void onEnterTransitionEnd() {
+        super.onEnterTransitionEnd();
+        lf9 lf9Var = this.c;
+        lf9Var.getClass();
+        lf9Var.g = System.currentTimeMillis();
+        lf9Var.invalidateSelf();
     }
 
     @Override
-    public final v63 b() {
-        return this.h;
-    }
-
-    @Override
-    public final b69 c() {
-        return this.f;
+    public final void onExitTransitionEnd() {
+        super.onExitTransitionEnd();
+        lf9 lf9Var = this.c;
+        lf9Var.g = -1L;
+        lf9Var.invalidateSelf();
     }
 }

@@ -1,102 +1,77 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.util.Pair;
-public final class lm0 extends ReplacementSpan {
-    public final Drawable a;
-    public final Drawable b;
-    public boolean c;
-    public boolean d;
-    public final hn e;
-    public final TextPaint f;
-    public final int h;
+import android.os.Bundle;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PrivacyControlActivity;
+public final class lm0 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
 
-    public lm0(fc2 fc2Var, TextPaint textPaint, int i) {
-        this.f = textPaint;
-        hn hnVar = new hn(false, false, true);
-        this.e = hnVar;
-        hnVar.n(0.3f, 250L, v43.h);
-        hnVar.setCallback(fc2Var);
-        hnVar.w(hl.M(11.5f));
-        hnVar.x(hl.o());
-        hnVar.t("", true, true);
-        hnVar.b = 17;
-        Drawable mutate = fc2Var.getContext().getDrawable(2131231937).mutate();
-        this.a = mutate;
-        Drawable mutate2 = fc2Var.getContext().getDrawable(2131231938).mutate();
-        this.b = mutate2;
-        mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-        this.h = i;
-        hnVar.t(i > 1 ? String.valueOf(i) : "", false, true);
-    }
-
-    public static Pair a(fc2 fc2Var, TextPaint textPaint, int i) {
-        SpannableString spannableString = new SpannableString("d");
-        lm0 lm0Var = new lm0(fc2Var, textPaint, i);
-        spannableString.setSpan(lm0Var, 0, 1, 33);
-        return new Pair(spannableString, lm0Var);
-    }
-
-    public final int b() {
-        int i;
-        if (this.d) {
-            i = 8;
-        } else {
-            i = 0;
-        }
-        return (int) (this.e.e() + hl.M(i + 16));
+    public lm0(int i, long j, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = j;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        TextPaint textPaint = this.f;
-        int color = textPaint.getColor();
-        hn hnVar = this.e;
-        TextPaint textPaint2 = hnVar.a;
-        TextPaint textPaint3 = hnVar.a;
-        int color2 = textPaint2.getColor();
-        Drawable drawable = this.b;
-        Drawable drawable2 = this.a;
-        if (color != color2) {
-            hnVar.u(textPaint.getColor());
-            int color3 = textPaint3.getColor();
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            drawable2.setColorFilter(new PorterDuffColorFilter(color3, mode));
-            drawable.setColorFilter(new PorterDuffColorFilter(textPaint3.getColor(), mode));
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(ov1.ea(i, j));
+                    return;
+                }
+                return;
+            case 1:
+                kca.B(i).q0(ica.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                return;
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = ui7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    executeFast.requery();
+                    executeFast.bindLong(1, j);
+                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    return;
+                }
+            default:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    if (j >= 0) {
+                        S2.presentFragment(new PrivacyControlActivity(10, false));
+                        return;
+                    }
+                    long j2 = -j;
+                    if (ae2.V(fg7.s1(i).M0(Long.valueOf(j2)))) {
+                        S2.presentFragment(new vn8(j2));
+                        return;
+                    }
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", j2);
+                    bundle.putInt("type", 3);
+                    eh2 eh2Var = new eh2(bundle);
+                    eh2Var.A0(fg7.s1(i).N0(j2));
+                    S2.presentFragment(eh2Var);
+                    return;
+                }
+                return;
         }
-        canvas.save();
-        if (this.d && !this.c) {
-            i6 = hl.M(8.0f);
-        } else {
-            i6 = 0;
-        }
-        canvas.translate(f + i6, -hl.M(0.2f));
-        if (this.h == 1) {
-            canvas.translate(hl.M(1.5f), 0.0f);
-            drawable2.draw(canvas);
-        } else {
-            drawable.draw(canvas);
-        }
-        canvas.translate(hl.M(16.0f), 0.0f);
-        Rect rect = hl.Q;
-        rect.set(0, 0, (int) hnVar.c(), (int) hnVar.e);
-        hnVar.setBounds(rect);
-        hnVar.draw(canvas);
-        canvas.restore();
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return b();
+    public lm0(long j, int i, byte b) {
+        this.a = b;
+        this.c = j;
+        this.b = i;
     }
 }

@@ -1,7 +1,8 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-public interface vmc {
-    void a(View view, RectF rectF);
+import java.util.ArrayList;
+public final class vmc {
+    public tmc b;
+    public final ArrayList a = new ArrayList();
+    public final umc c = new Object();
 }

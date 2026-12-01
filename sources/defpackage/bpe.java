@@ -1,17 +1,19 @@
 package defpackage;
-public final class bpe implements cu7 {
-    public static final bpe a = new Object();
-
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)));
+public abstract class bpe {
+    public static long a(double d) {
+        u1f.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        if (exponent == -1023) {
+            return doubleToRawLongBits << 1;
+        }
+        return doubleToRawLongBits | 4503599627370496L;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public static boolean b(double d) {
+        if (Math.getExponent(d) <= 1023) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

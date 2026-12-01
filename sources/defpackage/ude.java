@@ -1,17 +1,46 @@
 package defpackage;
-public final class ude implements cu7 {
-    public static final ude a = new Object();
+public final class ude extends aee {
+    public final transient int r;
+    public final transient int s;
+    public final aee w;
 
-    static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)));
+    public ude(aee aeeVar, int i, int i2) {
+        super((byte) 5);
+        this.w = aeeVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        zbf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.w.x();
+    }
+
+    @Override
+    public final aee subList(int i, int i2) {
+        zbf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -1,36 +1,30 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class xr1 implements Runnable {
-    public final byte a;
-    public final cv1 b;
+import android.content.Context;
+public final class xr1 extends we2 {
+    public final ov1 f;
 
-    public xr1(cv1 cv1Var, byte b) {
-        this.a = b;
-        this.b = cv1Var;
+    public xr1(ov1 ov1Var, Context context) {
+        super(context);
+        this.f = ov1Var;
     }
 
     @Override
-    public final void run() {
-        zz1 zz1Var;
-        FrameLayout frameLayout;
-        byte b = this.a;
-        cv1 cv1Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = cv1Var.ua;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    cv1Var.ua.start();
-                    return;
-                }
-                return;
-            default:
-                if (cv1Var.d3 == this && (zz1Var = cv1Var.b1) != null && (frameLayout = cv1Var.c3) != null) {
-                    zz1Var.j(frameLayout, false, true);
-                    return;
-                }
-                return;
+    public final void a(boolean z) {
+        ov1 ov1Var = this.f;
+        ov1Var.E5();
+        ov1Var.C5();
+        ov1Var.F5();
+        ov1Var.G5();
+        us1 us1Var = ov1Var.Qb;
+        if (us1Var != null) {
+            us1Var.setTranslationY(ov1Var.V9 + getCurrentHeight());
         }
+        if (z) {
+            ov1Var.ca = true;
+            ov1Var.Pc();
+            return;
+        }
+        ov1Var.M7();
     }
 }

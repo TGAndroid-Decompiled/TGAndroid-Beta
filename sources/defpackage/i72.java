@@ -1,22 +1,383 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.SystemClock;
+import android.text.SpannableString;
 import android.view.View;
-public final class i72 extends f76 {
-    public final v22 r;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class i72 implements eb9 {
+    public final byte a = 0;
+    public final vsb b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public i72(v22 v22Var, Context context) {
-        super(context);
-        this.r = v22Var;
+    public i72(b82 b82Var, vsb vsbVar, j22 j22Var, Context context) {
+        this.c = b82Var;
+        this.b = vsbVar;
+        this.d = j22Var;
+        this.e = context;
     }
 
     @Override
-    public final int k(int i, View view) {
-        return jl9.f(8.0f, ((m72) this.r.V).s.getPaddingTop() - hl.m, super.k(i, view));
+    public final void c(int i, View view) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        byte b = this.a;
+        int i2 = 1;
+        int i3 = 0;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = null;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                b82 b82Var = (b82) obj3;
+                j22 j22Var = (j22) obj2;
+                Context context = (Context) obj;
+                lj5 lj5Var = b82Var.P;
+                boolean[] zArr = b82Var.a0;
+                cic cicVar = b82Var.Z0;
+                r72 r72Var = b82Var.M;
+                c30 c30Var = b82Var.K;
+                ptb ptbVar = b82Var.L;
+                int i4 = b82Var.X0;
+                vsb vsbVar = this.b;
+                if (i == i4) {
+                    vz2 vz2Var = new vz2(b82Var.getContext(), vsbVar);
+                    vz2Var.b2 = new oed(b82Var);
+                    ArrayList arrayList = b82Var.b1;
+                    vz2Var.T1 = null;
+                    vz2Var.f2 = new HashSet(arrayList);
+                    vz2Var.show();
+                    return;
+                } else if (i == b82Var.U0) {
+                    hx5 I = hx5.I(j22Var.b, vsbVar, view);
+                    int i5 = 0;
+                    while (true) {
+                        int[] iArr = b82Var.f1;
+                        if (i5 < iArr.length) {
+                            int i6 = iArr[i5];
+                            rxb a = rxb.a(i6);
+                            int i7 = zsb.F8;
+                            xtb.x(b82Var, a, i7, vsbVar, PorterDuff.Mode.SRC_IN);
+                            I.a(0, a, ue6.G(i6 / 3600, "Hours", new Object[0]), null, i7, zsb.E8, new li7(b82Var, i6, view, (byte) 16));
+                            i5++;
+                        } else {
+                            I.b(2131232114, ue6.M0(2131746850, null), new po1(b82Var, context, view, vsbVar, (byte) 6), false);
+                            I.t = false;
+                            I.s = (short) 0;
+                            I.c0();
+                            return;
+                        }
+                    }
+                } else if (i == b82Var.G0) {
+                    b82Var.c0();
+                    return;
+                } else {
+                    boolean z4 = view instanceof wpb;
+                    if (z4 || (view instanceof jm8)) {
+                        boolean z5 = b82Var.o0;
+                        t72 t72Var = b82Var.O;
+                        if (t72Var != null) {
+                            t72Var.f();
+                        }
+                        cic[] cicVarArr = b82Var.a1;
+                        int length = cicVarArr.length;
+                        int i8 = 0;
+                        while (true) {
+                            if (i8 < length) {
+                                cic cicVar2 = cicVarArr[i8];
+                                int i9 = i2;
+                                if (i == cicVar2.b) {
+                                    boolean z6 = cicVar2.a;
+                                    z2 = !z6;
+                                    cicVar2.a = z2;
+                                    int i10 = cicVar.b;
+                                    b82 b82Var2 = (b82) cicVar.c;
+                                    c30 c30Var2 = b82Var2.K;
+                                    if (i == i10) {
+                                        ptbVar.setItemAnimator(r72Var);
+                                        int i11 = cicVar.b;
+                                        if (i11 >= 0) {
+                                            vc9 L = b82Var2.L.L(i11);
+                                            if (L != null) {
+                                                View view2 = L.a;
+                                                if (view2 instanceof jm8) {
+                                                    ((jm8) view2).setDivider(z2);
+                                                }
+                                            }
+                                            c30Var2.g(cicVar.b);
+                                        }
+                                        if (!z6) {
+                                            c30Var2.p(cicVar.b + 1, i9);
+                                        } else {
+                                            c30Var2.q(cicVar.b + i9, i9);
+                                        }
+                                        b82Var.B0();
+                                    }
+                                    z = true;
+                                } else {
+                                    i8++;
+                                    i2 = 1;
+                                }
+                            } else {
+                                z = false;
+                                z2 = false;
+                            }
+                        }
+                        if (!z) {
+                            if (i == b82Var.N0) {
+                                z2 = b82Var.m0;
+                                b82Var.m0 = !z2;
+                                b82Var.e0();
+                            } else {
+                                int i12 = b82Var.K0;
+                                if (i == i12) {
+                                    z2 = !b82Var.r0;
+                                    b82Var.r0 = z2;
+                                } else if (i == b82Var.O0) {
+                                    if (!b82Var.o0 && !b82Var.m0) {
+                                        b82Var.i0 = !b82Var.i0;
+                                    }
+                                    z2 = b82Var.i0;
+                                } else if (i == b82Var.Q0) {
+                                    z2 = !b82Var.h0;
+                                    b82Var.h0 = z2;
+                                } else if (i == b82Var.T0) {
+                                    if (b82Var.j0 == 0 && b82Var.k0 == 0) {
+                                        b82Var.j0 = 86400;
+                                        b82Var.k0 = 0;
+                                        int i13 = b82Var.U0;
+                                        b82Var.B0();
+                                        if (i13 < 0) {
+                                            vc9 L2 = ptbVar.L(b82Var.T0);
+                                            if (L2 != null) {
+                                                View view3 = L2.a;
+                                                if (view3 instanceof jm8) {
+                                                    ((jm8) view3).setDivider(true);
+                                                }
+                                            }
+                                            ptbVar.setItemAnimator(r72Var);
+                                            c30Var.p(b82Var.U0, 3);
+                                        }
+                                    } else {
+                                        b82Var.j0 = 0;
+                                        b82Var.k0 = 0;
+                                        int i14 = b82Var.U0;
+                                        b82Var.B0();
+                                        ptbVar.setItemAnimator(r72Var);
+                                        c30Var.q(i14, 3);
+                                        vc9 L3 = ptbVar.L(b82Var.T0);
+                                        if (L3 != null) {
+                                            View view4 = L3.a;
+                                            if (view4 instanceof jm8) {
+                                                ((jm8) view4).setDivider(false);
+                                            }
+                                        }
+                                    }
+                                    if (b82Var.j0 == 0 && b82Var.k0 == 0) {
+                                        z3 = false;
+                                    } else {
+                                        z3 = true;
+                                    }
+                                    z2 = z3;
+                                } else if (i == b82Var.P0) {
+                                    z2 = !b82Var.g0;
+                                    b82Var.g0 = z2;
+                                } else if (i == b82Var.L0) {
+                                    z2 = !b82Var.s0;
+                                    b82Var.s0 = z2;
+                                    b82Var.B0();
+                                    int i15 = b82Var.K0;
+                                    if (i15 >= 0 && i12 < 0) {
+                                        ptbVar.setItemAnimator(r72Var);
+                                        c30Var.i(b82Var.K0);
+                                    } else if (i12 >= 0 && i15 < 0) {
+                                        ptbVar.setItemAnimator(r72Var);
+                                        c30Var.s(i12);
+                                    }
+                                } else if (i == b82Var.R0) {
+                                    boolean z7 = b82Var.n0;
+                                    z2 = !z7;
+                                    b82Var.n0 = z2;
+                                    if (z7 && b82Var.o0) {
+                                        boolean z8 = false;
+                                        for (int i16 = 0; i16 < zArr.length; i16++) {
+                                            if (z8) {
+                                                zArr[i16] = false;
+                                            } else if (zArr[i16]) {
+                                                z8 = true;
+                                            }
+                                        }
+                                    }
+                                    int childCount = ptbVar.getChildCount();
+                                    for (int i17 = 0; i17 < childCount; i17++) {
+                                        vc9 U = ptbVar.U(ptbVar.getChildAt(i17));
+                                        if (U.f == 5) {
+                                            ((lm8) U.a).a.a(b82Var.n0, true);
+                                        }
+                                    }
+                                } else if (i == b82Var.V0) {
+                                    z2 = !b82Var.l0;
+                                    b82Var.l0 = z2;
+                                } else if (i == b82Var.S0) {
+                                    if (!b82Var.q0) {
+                                        ptbVar.setItemAnimator(r72Var);
+                                        z2 = !b82Var.o0;
+                                        b82Var.o0 = z2;
+                                        int i18 = b82Var.A0;
+                                        b82Var.B0();
+                                        if (b82Var.o0) {
+                                            c30Var.p(b82Var.A0, 3);
+                                        } else {
+                                            c30Var.q(i18, 3);
+                                        }
+                                        c30Var.g(b82Var.M0);
+                                        if (b82Var.o0) {
+                                            b82Var.g0 = false;
+                                            int i19 = b82Var.P0;
+                                            if (i19 >= 0) {
+                                                vc9 L4 = ptbVar.L(i19);
+                                                if (L4 != null) {
+                                                    ((jm8) L4.a).setChecked(false);
+                                                } else {
+                                                    c30Var.g(b82Var.P0);
+                                                }
+                                            }
+                                        } else {
+                                            int i20 = b82Var.P0;
+                                            if (i20 >= 0 && ptbVar.L(i20) == null) {
+                                                c30Var.g(b82Var.P0);
+                                            }
+                                        }
+                                        b82Var.e0();
+                                        if (b82Var.o0 && !b82Var.n0) {
+                                            boolean z9 = false;
+                                            for (int i21 = 0; i21 < zArr.length; i21++) {
+                                                if (z9) {
+                                                    zArr[i21] = false;
+                                                } else if (zArr[i21]) {
+                                                    z9 = true;
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        return;
+                                    }
+                                }
+                            }
+                        }
+                        if (b82Var.p0 && !b82Var.o0) {
+                            ptbVar.getChildCount();
+                            lj5Var.a();
+                        }
+                        for (int i22 = b82Var.F0; i22 < b82Var.F0 + b82Var.b0; i22++) {
+                            vc9 L5 = ptbVar.L(i22);
+                            if (L5 != null) {
+                                View view5 = L5.a;
+                                if (view5 instanceof lm8) {
+                                    lm8 lm8Var = (lm8) view5;
+                                    lm8Var.n(b82Var.o0, true);
+                                    lm8Var.r.a(zArr[i22 - b82Var.F0], z5);
+                                    if (lm8Var.getTop() > gl.M(40.0f) && i == b82Var.S0 && !b82Var.p0) {
+                                        lj5Var.setText(ue6.M0(2131746874, null));
+                                        lj5Var.c(lm8Var.getCheckBox());
+                                        b82Var.p0 = true;
+                                    }
+                                }
+                            }
+                        }
+                        if (z4) {
+                            ((wpb) view).setChecked(z2);
+                        } else if (view instanceof jm8) {
+                            ((jm8) view).setChecked(z2);
+                        }
+                        b82Var.h0();
+                        return;
+                    }
+                    return;
+                }
+                break;
+            default:
+                tz3 tz3Var = (tz3) obj3;
+                ArrayList arrayList2 = (ArrayList) obj2;
+                e eVar = (e) obj;
+                fz3 fz3Var = tz3Var.k1;
+                if (arrayList2 != null && arrayList2.size() > 1) {
+                    if (SystemClock.elapsedRealtime() - tz3Var.G1 >= 250) {
+                        int i23 = 0;
+                        while (true) {
+                            ArrayList[] arrayListArr = fz3Var.c;
+                            if (i3 < arrayListArr.length) {
+                                int size = arrayListArr[i3].size();
+                                if (fz3Var.c.length > 1) {
+                                    size = Math.min(tz3Var.t1.J << 1, size);
+                                }
+                                i23 += size + 2;
+                                if (i >= i23) {
+                                    i3++;
+                                }
+                            }
+                        }
+                        ArrayList arrayList3 = fz3Var.b;
+                        if (arrayList3 != null && i3 < arrayList3.size()) {
+                            tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) fz3Var.b.get(i3);
+                        }
+                        if (tL_messages_stickerSet != null && tL_messages_stickerSet.set != null) {
+                            ArrayList arrayList4 = new ArrayList();
+                            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                            tL_inputStickerSetID.id = stickerSet.id;
+                            tL_inputStickerSetID.access_hash = stickerSet.access_hash;
+                            arrayList4.add(tL_inputStickerSetID);
+                            new gz3(tz3Var, eVar, tz3Var.getContext(), this.b, arrayList4).show();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                m8 m8Var = tz3Var.w1;
+                if (m8Var != null) {
+                    m8Var.d(true);
+                    tz3Var.w1 = null;
+                    return;
+                } else if ((eVar instanceof ov1) && ((ov1) eVar).a0.getVisibility() == 0 && (view instanceof mz3)) {
+                    gm gmVar = ((mz3) view).c;
+                    try {
+                        TLRPC.Document document = gmVar.document;
+                        if (document == null) {
+                            document = vl.e(tz3Var.a, gmVar.getDocumentId());
+                        }
+                        SpannableString spannableString = new SpannableString(z77.U(document));
+                        spannableString.setSpan(gmVar, 0, spannableString.length(), 33);
+                        ((ov1) eVar).a0.F0.getText().append((CharSequence) spannableString);
+                        tz3Var.B0();
+                        tz3Var.dismiss();
+                    } catch (Exception unused) {
+                    }
+                    try {
+                        view.performHapticFeedback(3, 1);
+                        return;
+                    } catch (Exception unused2) {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+        }
     }
 
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public i72(tz3 tz3Var, ArrayList arrayList, e eVar, vsb vsbVar) {
+        this.c = tz3Var;
+        this.d = arrayList;
+        this.e = eVar;
+        this.b = vsbVar;
     }
 }

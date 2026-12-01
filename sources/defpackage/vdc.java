@@ -1,112 +1,139 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
-public final class vdc implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_update;
+public final class vdc {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final rdc f = new rdc(this, (byte) 0);
 
-    public vdc(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public vdc(int i) {
+        this.a = i;
+        if (!this.c && !this.d) {
+            this.d = true;
+            ui7.a0(i).a.c(new rdc(this, (byte) 2));
+        }
     }
 
     public final void a() {
-        cj7 cj7Var;
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT < 28) {
-                cj7Var = new cj7((byte) 28);
-            } else {
-                cj7Var = new cj7((byte) 28);
+        this.b.clear();
+        d();
+        kr7.f(this.a).k(kr7.e3, new Object[0]);
+        e();
+    }
+
+    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
             }
-            if (cj7Var.c(spannable)) {
-                this.b = new SpannableString(spannable);
+            udc udcVar = (udc) arrayList.get(i);
+            if (udcVar != null && !udcVar.a && udcVar.b == tL_updateNewAuthorization.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        if (tL_updateNewAuthorization.unconfirmed) {
+            arrayList.add(new udc(this, tL_updateNewAuthorization));
+        }
+        kr7.f(this.a).k(kr7.e3, new Object[0]);
+        e();
+        d();
+    }
+
+    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                udc udcVar = (udc) arrayList.get(i);
+                if (udcVar != null && udcVar.a && udcVar.c == tL_updateNewBotConnection.bot_id) {
+                    arrayList.remove(i);
+                    i--;
+                }
+                i++;
+            } else {
+                arrayList.add(new udc(this, tL_updateNewBotConnection));
+                kr7.f(this.a).k(kr7.e3, new Object[0]);
+                e();
+                d();
+                return;
             }
         }
-        this.a = true;
     }
 
-    @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
+    public final void d() {
+        if (this.g) {
+            return;
+        }
+        if (this.d) {
+            this.e = true;
+            return;
+        }
+        this.g = true;
+        ui7.a0(this.a).a.c(new rdc(this, (byte) 1));
     }
 
-    @Override
-    public final IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
+    public final void e() {
+        rdc rdcVar = this.f;
+        gl.r(rdcVar);
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            long j = Long.MAX_VALUE;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                j = Math.min(j, ((udc) obj).a());
+            }
+            if (j == Long.MAX_VALUE) {
+                return;
+            }
+            gl.e3(rdcVar, Math.max(0L, j * 1000));
+        }
     }
 
-    @Override
-    public final java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final j$.util.stream.IntStream chars() {
-        return lh0.b(this.b);
-    }
-
-    @Override
-    public final j$.util.stream.IntStream codePoints() {
-        return lh0.c(this.b);
-    }
-
-    public vdc(Spannable spannable) {
-        this.b = spannable;
+    public final void f(boolean z, ArrayList arrayList, phc phcVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        phc[] phcVarArr = new phc[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            phcVarArr[i] = new b42(zArr, i, z, (udc) arrayList2.get(i));
+        }
+        Utilities.B(new ge7(this, zArr, arrayList2, z, phcVar, (byte) 24), phcVarArr);
+        if (z) {
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((udc) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
+                    break;
+                }
+                if (hashSet.contains(Long.valueOf(((udc) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
+                }
+                i3++;
+            }
+            if (!hashSet.isEmpty()) {
+                d();
+                kr7.f(this.a).k(kr7.e3, new Object[0]);
+                e();
+            }
+        }
     }
 }

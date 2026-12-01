@@ -1,40 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-public final class t61 extends View implements qrb {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public mm d;
+import org.telegram.messenger.Utilities;
+public final class t61 implements Runnable {
+    public final byte a;
+    public final l71 b;
+    public final p c;
+    public final b71 d;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = hl.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, hl.M(3.0f), hl.M(3.0f), this.b);
-        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, hl.M(3.0f), hl.M(3.0f), this.a);
+    public t61(l71 l71Var, p pVar, b71 b71Var, byte b) {
+        this.a = b;
+        this.b = l71Var;
+        this.c = pVar;
+        this.d = b71Var;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            Paint paint = this.a;
-            int i = xrb.N6;
-            paint.setColor(xrb.w0(null, i, false));
-            this.b.setColor(xrb.p1(0.2f, xrb.w0(null, i, false)));
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Utilities.e.c(new t61(this.b, this.c, this.d, (byte) 1));
+                return;
+            default:
+                this.b.f0(this.c, this.d);
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

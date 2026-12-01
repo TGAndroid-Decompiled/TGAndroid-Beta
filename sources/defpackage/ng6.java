@@ -1,3 +1,11 @@
 package defpackage;
-public abstract class ng6 {
+public final class ng6 {
+    public long a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public z77 h;
 }

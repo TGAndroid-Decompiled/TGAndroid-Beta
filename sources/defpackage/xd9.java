@@ -1,26 +1,13 @@
 package defpackage;
 
-import org.webrtc.RenderSynchronizer;
-public final class xd9 implements Runnable {
-    public final byte a;
-    public final RenderSynchronizer b;
-
-    public xd9(RenderSynchronizer renderSynchronizer, byte b) {
-        this.a = b;
-        this.b = renderSynchronizer;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class xd9 extends c4 {
+    public static final Parcelable.Creator<xd9> CREATOR = new p07((byte) 16);
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        RenderSynchronizer renderSynchronizer = this.b;
-        switch (b) {
-            case 0:
-                RenderSynchronizer.a(renderSynchronizer);
-                return;
-            default:
-                RenderSynchronizer.c(renderSynchronizer);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        u3f.s(parcel, u3f.r(parcel, 20293));
     }
 }

@@ -1,32 +1,17 @@
 package defpackage;
-public final class c2f implements k3f {
-    public k3f[] a;
+public final class c2f implements dv7 {
+    public static final c2f a = new Object();
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (k3f k3fVar : this.a) {
-            if (k3fVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    static {
+        ksb.z(ksb.q(nsd.class, new hqd(1)));
     }
 
     @Override
-    public final y5f zzb(Class cls) {
-        k3f[] k3fVarArr;
-        String str;
-        for (k3f k3fVar : this.a) {
-            if (k3fVar.zza(cls)) {
-                return k3fVar.zzb(cls);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+        throw new ClassCastException();
     }
 }

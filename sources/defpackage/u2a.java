@@ -1,248 +1,115 @@
 package defpackage;
 
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Locale;
-public final class u2a extends Drawable {
-    public final boolean a;
-    public final Runnable b;
-    public final Paint c = new Paint(1);
-    public final Paint d;
-    public p59 e;
-    private final Path f;
-    public final mob g;
-    private final Path h;
-    private final Path i;
-    public boolean j;
-    public int k;
-    public final mm l;
-    public final mm m;
-    public final mm n;
-    public final mm o;
-    public final vk4 p;
-    public boolean q;
-    public final RectF r;
-    public final RectF s;
-    public float t;
-    public long u;
-    public float v;
-    public boolean w;
-    public final q0a x;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SecretMediaViewer;
+public final class u2a extends FrameLayout {
+    public static final int E = 0;
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public final txb d;
+    public boolean e;
+    public long f;
+    public long h;
+    public final o69 n;
+    public final TextPaint r;
+    public StaticLayout s;
+    public float w;
+    public float x;
+    public final SecretMediaViewer y;
 
-    public u2a(Runnable runnable, boolean z) {
-        boolean z2 = true;
+    public u2a(SecretMediaViewer secretMediaViewer, Activity activity) {
+        super(activity);
+        this.y = secretMediaViewer;
+        this.c = new RectF();
+        this.d = new txb();
+        this.r = new TextPaint(1);
+        setWillNotDraw(false);
         Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.f = path;
-        this.g = new mob(xd6.M0(2131745401, null), 14.0f, null);
-        Path path2 = new Path();
-        this.h = path2;
-        Path path3 = new Path();
-        this.i = path3;
-        this.k = 1;
-        this.r = new RectF();
-        this.s = new RectF();
-        this.x = new q0a(this, (byte) 6);
-        this.b = runnable;
-        this.a = z;
-        v43 v43Var = v43.h;
-        mm mmVar = new mm(runnable, 360L, v43Var, 0);
-        this.l = mmVar;
-        mmVar.e(true, 0.0f);
-        this.m = new mm(runnable, 320L, v43Var, 0);
-        this.n = new mm(runnable, 200L, v43Var, 0);
-        mm mmVar2 = new mm(runnable, 360L, v43Var, 0);
-        this.o = mmVar2;
-        mmVar2.e(true, 0.0f);
-        vk4 vk4Var = new vk4(runnable);
-        this.p = vk4Var;
-        vk4Var.B = 0.3f;
-        vk4Var.m(0.4f, 650L, 1.6f, v43Var);
-        vk4Var.x(hl.o1("fonts/num.otf"));
-        vk4Var.w(hl.M(16.0f));
-        c(false, 2.0f);
-        vk4Var.u(-1);
-        vk4Var.b = 17;
-        paint.setPathEffect(new CornerPathEffect(hl.M(1.66f)));
-        path2.moveTo(hl.M(8.66f), -hl.M(6.33f));
-        path2.lineTo(0.0f, 0.0f);
-        path2.lineTo(hl.M(8.66f), hl.M(6.33f));
-        path2.close();
-        path3.moveTo(0.0f, -hl.M(6.33f));
-        path3.lineTo(hl.M(8.66f), 0.0f);
-        path3.lineTo(0.0f, hl.M(6.33f));
-        path3.close();
-        this.q = (z || ef7.e1().getBoolean("seekSpeedHintShowed", false)) ? false : z2;
-        path.moveTo(-hl.M(6.5f), 0.0f);
-        path.lineTo(0.0f, -hl.M(6.33f));
-        path.lineTo(hl.M(6.5f), 0.0f);
-        path.close();
-    }
-
-    public final boolean a() {
-        if (!this.j && this.l.c <= 0.0f) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void b(boolean z) {
-        this.j = z;
-        this.b.run();
-        p59 p59Var = this.e;
-        if (p59Var != null && this.q) {
-            if (z) {
-                p59Var.C(false);
-            } else {
-                p59Var.stop();
-            }
-        }
-    }
-
-    public final void c(boolean z, float f) {
-        int i;
-        if (Math.floor(this.v * 10.0f) != Math.floor(10.0f * f)) {
-            vk4 vk4Var = this.p;
-            vk4Var.a();
-            vk4Var.t(String.format(Locale.US, "%.1fx", Float.valueOf(Math.abs(f))), z, true);
-            this.v = f;
-        }
-        if (f > 0.0f) {
-            i = 1;
-        } else {
-            i = -1;
-        }
-        this.k = i;
-        if (!z) {
-            this.m.e(true, i);
-        }
-        this.b.run();
-        if (this.q && Math.abs(f) > 3.0f && !this.w) {
-            this.w = true;
-            hl.e3(this.x, 2500L);
-            ef7.e1().edit().putBoolean("seekSpeedHintShowed", true).apply();
-        }
+        this.b = paint;
+        paint.setStrokeWidth(gl.M(1.5f));
+        paint.setColor(-1644826);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = new Paint(1);
+        this.a = paint2;
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setColor(-1644826);
+        paint2.setStrokeWidth(gl.M(2.0f));
+        new Paint(1).setColor(2130706432);
+        o69 o69Var = new o69(2131624021, gl.M(16.0f), gl.M(16.0f));
+        this.n = o69Var;
+        o69Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        o69Var.M(this);
+        o69Var.start();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        boolean z;
-        Rect bounds = getBounds();
-        float c = this.p.c() + hl.M(46.0f);
-        float d = this.l.d(this.j);
-        float e = this.m.e(false, this.k);
-        if (d > 0.0f) {
-            float e2 = this.n.e(false, Math.abs(this.v));
-            long currentTimeMillis = System.currentTimeMillis();
-            float min = Math.min(0.016f, ((float) (currentTimeMillis - this.u)) / 1000.0f);
-            this.u = currentTimeMillis;
-            this.t = (Math.min(e2, 4.0f) * 1.5f * min) + this.t;
-            this.b.run();
-            float f = c / 2.0f;
-            this.r.set(bounds.centerX() - f, hl.M(9.0f) + bounds.top, bounds.centerX() + f, hl.M(37.0f) + bounds.top);
-            canvas.save();
-            float f2 = d * 0.4f;
-            float f3 = 0.6f + f2;
-            if (bounds.width() < hl.q.x * 0.7f) {
-                f3 *= 0.75f;
-                if (this.a) {
-                    canvas.translate(-hl.M(45.0f), 0.0f);
+    public final void onDraw(Canvas canvas) {
+        SecretMediaViewer secretMediaViewer;
+        float max;
+        z77 z77Var = this.y.g0;
+        if (z77Var != null) {
+            TLRPC.Message message = z77Var.k;
+            if (message.destroyTime != 0 || message.ttl == Integer.MAX_VALUE) {
+                if (this.f == 0) {
+                    max = 1.0f;
+                } else {
+                    max = ((float) Math.max(0L, this.f - (System.currentTimeMillis() + (ConnectionsManager.getInstance(secretMediaViewer.a).getTimeDifference() * 1000)))) / (((float) this.h) * 1000.0f);
                 }
-            }
-            canvas.scale(f3, f3, this.r.centerX(), this.r.top);
-            canvas.translate(0.0f, (1.0f - d) * (-hl.M(15.0f)));
-            canvas.clipRect(this.r);
-            this.c.setColor(xrb.p1(f2, -16777216));
-            RectF rectF = this.r;
-            canvas.drawRoundRect(rectF, rectF.height() / 2.0f, this.r.height() / 2.0f, this.c);
-            this.p.p(this.r);
-            canvas.save();
-            float f4 = -e;
-            canvas.translate(((this.r.centerX() - f) + hl.M(9.0f)) - ((1.0f - Math.max(0.0f, f4)) * hl.M(30.0f)), this.r.centerY());
-            this.d.setColor(xrb.p1(((((((float) Math.sin(this.t * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, f4) * d, -1));
-            canvas.drawPath(this.h, this.d);
-            canvas.translate(hl.M(10.66f), 0.0f);
-            this.d.setColor(xrb.p1(((((((float) Math.sin((this.t + 0.17f) * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, f4) * d, -1));
-            canvas.drawPath(this.h, this.d);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(((-hl.M(28.0f)) / 2.0f) * e, 0.0f);
-            vk4 vk4Var = this.p;
-            vk4Var.C = (int) (d * 255.0f);
-            vk4Var.draw(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(((1.0f - Math.max(0.0f, e)) * hl.M(30.0f)) + ((this.r.centerX() + f) - hl.M(30.0f)), this.r.centerY());
-            this.d.setColor(xrb.p1(((((((float) Math.sin(this.t * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, e) * d, -1));
-            canvas.drawPath(this.i, this.d);
-            canvas.translate(hl.M(10.66f), 0.0f);
-            this.d.setColor(xrb.p1(((((((float) Math.sin((this.t - 0.17f) * 3.141592653589793d)) / 2.0f) + 1.0f) * 0.75f) + 0.2f) * Math.max(0.0f, e) * d, -1));
-            canvas.drawPath(this.i, this.d);
-            canvas.restore();
-            canvas.restore();
-            mm mmVar = this.o;
-            if (this.q && this.j) {
-                z = true;
-            } else {
-                z = false;
-            }
-            float d2 = mmVar.d(z);
-            if (d2 > 0.0f) {
-                if (this.e == null) {
-                    p59 p59Var = new p59(2131624188, hl.M(24.0f), hl.M(24.0f), true, null);
-                    this.e = p59Var;
-                    p59Var.E(true);
-                    this.e.setCallback(new jn(this, (byte) 10));
-                    this.e.F(1);
-                    this.e.start();
+                boolean z = this.e;
+                Paint paint = this.b;
+                Paint paint2 = this.a;
+                RectF rectF = this.c;
+                if (z) {
+                    canvas.save();
+                    jm9.m(this.x, 2.0f, rectF.centerY(), rectF.centerX() - (this.w / 2.0f), canvas);
+                    this.s.draw(canvas);
+                    canvas.restore();
+                    canvas.drawArc(rectF, 90.0f, 180.0f, false, paint2);
+                    float f = 19.285715f;
+                    for (int i = 0; i < 5; i++) {
+                        canvas.drawArc(rectF, f + 270.0f, 12.857143f, false, paint2);
+                        f += 32.14286f;
+                    }
+                    this.d.a(0.0f, 1.0f, canvas, paint, rectF);
+                } else {
+                    float centerX = rectF.centerX();
+                    float centerY = rectF.centerY() - gl.M(1.0f);
+                    float M = gl.M(8.0f);
+                    o69 o69Var = this.n;
+                    o69Var.setBounds((int) (centerX - M), (int) (centerY - M), (int) (centerX + M), (int) (centerY + M));
+                    o69Var.draw(canvas);
+                    float f2 = max * (-360.0f);
+                    canvas.drawArc(rectF, -90.0f, f2, false, paint2);
+                    this.d.a(f2, 1.0f, canvas, paint, rectF);
                 }
-                float M = this.g.c + hl.M(54.0f);
-                RectF rectF2 = this.s;
-                float f5 = M / 2.0f;
-                float centerX = bounds.centerX() - f5;
-                RectF rectF3 = this.r;
-                float height = (rectF3.height() * d) + rectF3.top + hl.M(11.0f);
-                float centerX2 = bounds.centerX() + f5;
-                RectF rectF4 = this.r;
-                rectF2.set(centerX, height, centerX2, (rectF4.height() * d) + rectF4.top + hl.M(11.0f) + hl.M(32.0f));
-                canvas.save();
-                float f6 = (0.25f * d2) + 0.75f;
-                canvas.scale(f6, f6, this.s.centerX(), this.s.top);
-                this.c.setColor(xrb.p1(d2 * 0.4f, -16777216));
-                canvas.save();
-                canvas.translate(this.s.centerX(), this.s.top);
-                canvas.drawPath(this.f, this.c);
-                canvas.restore();
-                canvas.drawRoundRect(this.s, hl.M(8.0f), hl.M(8.0f), this.c);
-                this.e.setBounds(hl.M(11.0f) + ((int) this.s.left), ((int) this.s.centerY()) - (hl.M(24.0f) / 2), hl.M(35.0f) + ((int) this.s.left), (hl.M(24.0f) / 2) + ((int) this.s.centerY()));
-                this.e.setAlpha((int) (255.0f * d2));
-                if (!this.e.l0) {
-                    this.e.C(true);
-                }
-                this.e.draw(canvas);
-                this.g.c(this.s.left + hl.M(39.0f), this.s.centerY(), d2, -1, canvas);
-                canvas.restore();
+                invalidate();
             }
         }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float measuredWidth = getMeasuredWidth() - gl.M(35.0f);
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = gl.O(10.5f);
+        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
+        setPivotX(measuredWidth);
+        setPivotY(measuredHeight);
     }
 }

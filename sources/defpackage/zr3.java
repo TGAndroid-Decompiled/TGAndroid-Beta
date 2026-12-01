@@ -1,55 +1,67 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
 public final class zr3 {
-    public final int a;
-    public final a27 b;
-    public final CopyOnWriteArrayList c;
+    public final yr3 b;
+    public final yr3 c;
+    public long e;
+    public final RenderNode a = jl1.k();
+    public final Rect d = new Rect();
 
-    public zr3(CopyOnWriteArrayList copyOnWriteArrayList, int i, a27 a27Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = a27Var;
-    }
-
-    public final void a(ak2 ak2Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            yr3 yr3Var = (yr3) it.next();
-            egc.X(yr3Var.a, new nv2(this, yr3Var.b, ak2Var, (byte) 16));
+    public zr3(as3 as3Var) {
+        boolean z = as3Var.a;
+        boolean z2 = as3Var.c;
+        if (z) {
+            if (z2) {
+                yr3 yr3Var = new yr3(as3Var, "glass", 0, true);
+                this.c = yr3Var;
+                yr3Var.e = (byte) 4;
+                yr3Var.f = (byte) 4;
+                yr3Var.d(gl.O(6.0f), hy.o());
+            } else {
+                yr3 yr3Var2 = new yr3(as3Var, "glass", 1, true);
+                this.c = yr3Var2;
+                yr3Var2.e = (byte) 4;
+                yr3Var2.f = (byte) 4;
+                yr3Var2.c(gl.O(6.0f));
+                yr3Var2.e(hy.o());
+            }
+            yr3 yr3Var3 = new yr3(as3Var, "blur", 0, false);
+            this.b = yr3Var3;
+            yr3Var3.e = (byte) 8;
+            yr3Var3.f = (byte) 8;
+            yr3Var3.c(gl.O(38.34f));
+        } else if (z2) {
+            yr3 yr3Var4 = new yr3(as3Var, "blur", 0, false);
+            this.b = yr3Var4;
+            byte b = as3Var.b ? (byte) 16 : (byte) 8;
+            yr3Var4.e = b;
+            yr3Var4.f = b;
+            yr3Var4.d(gl.O(40.0f), hy.o());
+            this.c = null;
+        } else {
+            yr3 yr3Var5 = new yr3(as3Var, "blur", 1, false);
+            this.b = yr3Var5;
+            yr3Var5.e = (byte) 8;
+            yr3Var5.f = (byte) 8;
+            yr3Var5.c(gl.O(40.0f));
+            yr3Var5.e(hy.o());
+            this.c = null;
         }
     }
 
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            yr3 yr3Var = (yr3) it.next();
-            egc.X(yr3Var.a, new xr3(this, yr3Var.b, (byte) 1));
-        }
-    }
-
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            yr3 yr3Var = (yr3) it.next();
-            egc.X(yr3Var.a, new uc4(this, yr3Var.b, i, (byte) 2));
-        }
-    }
-
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            yr3 yr3Var = (yr3) it.next();
-            egc.X(yr3Var.a, new nv2(this, yr3Var.b, exc, (byte) 15));
-        }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            yr3 yr3Var = (yr3) it.next();
-            egc.X(yr3Var.a, new xr3(this, yr3Var.b, (byte) 0));
-        }
+    public final void a(RectF rectF) {
+        float f = rectF.left;
+        int round = Math.round(f - (f % 16.0f));
+        Rect rect = this.d;
+        rect.left = round;
+        float f2 = rectF.top;
+        rect.top = Math.round(f2 - (f2 % 16.0f));
+        float f3 = rectF.right;
+        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
+        float f4 = rectF.bottom;
+        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
     }
 }

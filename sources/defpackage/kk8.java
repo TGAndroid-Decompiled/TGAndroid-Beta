@@ -1,24 +1,47 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public abstract class kk8 {
-    public final ImageReceiver a = new ImageReceiver(null);
+import android.util.SparseBooleanArray;
+public final class kk8 {
+    public static final jm4 b;
+    public static final jm4 c;
+    public final z31 a;
 
-    public void a(View view) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.p0(view);
-        imageReceiver.I();
+    static {
+        int[] iArr;
+        int[] iArr2;
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
+            u1f.p(!false);
+            sparseBooleanArray.append(i, true);
+        }
+        u1f.p(!false);
+        b = new jm4(sparseBooleanArray);
+        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
+        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
+            u1f.p(!false);
+            sparseBooleanArray2.append(i2, true);
+        }
+        u1f.p(!false);
+        c = new jm4(sparseBooleanArray2);
     }
 
-    public void b() {
-        this.a.K();
+    public kk8(lk8 lk8Var) {
+        z31 z31Var = new z31();
+        this.a = z31Var;
+        z31Var.c(lk8Var.a);
     }
 
-    public void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    public final void a(int i, boolean z) {
+        if (z) {
+            this.a.b(i);
+        }
+    }
+
+    public final lk8 b() {
+        return new lk8(this.a.f());
+    }
+
+    public kk8() {
+        this.a = new z31();
     }
 }

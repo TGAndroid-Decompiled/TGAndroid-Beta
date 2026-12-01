@@ -1,10 +1,6 @@
 package defpackage;
-public abstract class lhc {
-    public boolean a() {
-        return false;
-    }
 
-    public boolean b(int[] iArr) {
-        return false;
-    }
+import org.telegram.tgnet.TLRPC;
+public interface lhc {
+    void g(Object obj, TLRPC.Document document, Boolean bool);
 }

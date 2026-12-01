@@ -1,48 +1,18 @@
 package defpackage;
-public final class xqf extends oof {
-    public static final xqf r = new xqf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public interface xqf {
+    void a(Object obj);
 
-    public xqf(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-    }
+    boolean b(zof zofVar, zof zofVar2);
 
-    @Override
-    public final Object get(int i) {
-        icf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
+    void c(Object obj, Object obj2);
 
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
+    int d(zof zofVar);
 
-    @Override
-    public final int i() {
-        return this.n;
-    }
+    int e(zof zofVar);
 
-    @Override
-    public final int j() {
-        return 0;
-    }
+    boolean f(Object obj);
 
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
+    void g(Object obj, gge ggeVar);
 
-    @Override
-    public final int size() {
-        return this.n;
-    }
+    zof zzc();
 }

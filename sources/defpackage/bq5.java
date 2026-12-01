@@ -1,20 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface bq5 {
-    void G(float f);
+import j$.util.concurrent.ConcurrentHashMap;
+public final class bq5 implements Runnable {
+    public final byte a;
+    public final cq5 b;
+    public final long c;
+    public final long d;
 
-    void N(boolean z, boolean z2);
+    public bq5(cq5 cq5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = cq5Var;
+        this.c = j;
+        this.d = j2;
+    }
 
-    void S();
-
-    void T(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
-
-    boolean f();
-
-    ng8 getCloseIntoObject();
-
-    String getInitialSearchString();
-
-    boolean w();
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                cq5 cq5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = cq5Var.h.u;
+                String str = cq5Var.a.e;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                gl.d3(new bq5(cq5Var, j, j2, (byte) 1));
+                return;
+            default:
+                vp5 vp5Var = this.b.a;
+                kr7.f(vp5Var.o).k(142, vp5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
+        }
+    }
 }

@@ -1,109 +1,85 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.util.Base64;
+import org.json.JSONObject;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class t38 implements RequestDelegate {
-    public final byte a;
-    public final w38 b;
+public final class t38 implements l33 {
+    public final pk6 a;
+    public final Context b;
+    public final int c;
 
-    public t38(w38 w38Var, byte b) {
-        this.a = b;
-        this.b = w38Var;
+    public t38(pk6 pk6Var, Context context, int i) {
+        this.a = pk6Var;
+        this.b = context;
+        this.c = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final w38 w38Var = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (r3) {
-                            case 0:
-                                w38 w38Var2 = w38Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) w38Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new t38(w38Var2, (byte) 3), 8);
-                                    return;
-                                }
-                                Utilities.e.c(new qf7(w38Var2, w38Var2.b, w38Var2.d, (byte) 24));
-                                return;
-                            default:
-                                w38 w38Var3 = w38Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                g48 g48Var = w38Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) g48Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new t38(w38Var3, (byte) 4), 8);
-                                    return;
-                                }
-                                if (g48Var.E == null) {
-                                    g48Var.E = new TL_account.authorizationForm();
-                                }
-                                w38Var3.a();
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                hl.d3(new u38(w38Var, tLObject, tL_error));
-                return;
-            case 2:
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (r3) {
-                            case 0:
-                                w38 w38Var2 = w38Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) w38Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new t38(w38Var2, (byte) 3), 8);
-                                    return;
-                                }
-                                Utilities.e.c(new qf7(w38Var2, w38Var2.b, w38Var2.d, (byte) 24));
-                                return;
-                            default:
-                                w38 w38Var3 = w38Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                g48 g48Var = w38Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) g48Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new t38(w38Var3, (byte) 4), 8);
-                                    return;
-                                }
-                                if (g48Var.E == null) {
-                                    g48Var.E = new TL_account.authorizationForm();
-                                }
-                                w38Var3.a();
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 3:
-                hl.d3(new u38(w38Var, tL_error, tLObject, (byte) 1));
-                return;
-            default:
-                hl.d3(new u38(w38Var, tL_error, tLObject, (byte) 2));
-                return;
+    public final void a(Object obj) {
+        mx4 mx4Var = (mx4) obj;
+        boolean z = mx4Var instanceof pq7;
+        pk6 pk6Var = this.a;
+        if (z) {
+            pk6Var.a(0L, null, "EMPTY");
+        } else if (mx4Var instanceof jx4) {
+            pk6Var.a(0L, null, "CANCELLED");
+        } else if (mx4Var instanceof nx4) {
+            pk6Var.a(0L, null, "CANCELLED");
+        } else if (mx4Var != null) {
+            pk6Var.a(0L, null, mx4Var.getMessage());
+        }
+    }
+
+    @Override
+    public final void onResult(Object obj) {
+        final pk6 pk6Var = this.a;
+        i33 i33Var = ((px4) obj).a;
+        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
+        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
+        try {
+            JSONObject jSONObject = new JSONObject(((Bundle) i33Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
+            finishpasskeylogin.credential.id = jSONObject.getString("id");
+            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
+            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
+            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
+            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+            inputpasskeyresponselogin.client_data = tL_dataJSON;
+            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
+            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
+            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
+            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
+            inputpasskeyresponselogin.user_handle = str;
+            int parseInt = Integer.parseInt(str.split(":")[0]);
+            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
+            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
+            hd hdVar = new hd(3, null, this.b);
+            hdVar.q(500L);
+            int i = this.c;
+            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
+                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
+                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
+                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
+                finishpasskeylogin.flags |= 1;
+                finishpasskeylogin.from_dc_id = currentDatacenterId;
+                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
+            }
+            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new hc((byte) 0), new wx4(hdVar, pk6Var, parseLong, (byte) 4), parseInt, 72);
+            final int i2 = this.c;
+            hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                @Override
+                public final void onCancel(DialogInterface dialogInterface) {
+                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
+                    pk6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
+                }
+            });
+        } catch (Exception e) {
+            zd4.g(e, true);
+            pk6Var.a(0L, null, e.getMessage());
         }
     }
 }

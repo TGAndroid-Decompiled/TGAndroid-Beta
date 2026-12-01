@@ -1,183 +1,196 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class of9 extends LinearLayout {
-    public static final int c = 0;
-    public TLRPC.RequestPeerType a;
-    public ArrayList b;
+public final class of9 extends Drawable implements Animator.AnimatorListener {
+    public final Context a;
+    public ColorFilter b;
+    public Drawable d;
+    public Drawable e;
+    public ValueAnimator f;
+    public boolean r;
+    public int c = 0;
+    public float h = 1.0f;
+    public final ArrayList n = new ArrayList();
 
-    public final void a(Boolean bool, int i, int i2) {
-        if (bool != null) {
-            boolean booleanValue = bool.booleanValue();
-            ArrayList arrayList = this.b;
-            if (booleanValue) {
-                arrayList.add(pf9.a(hl.T2(xd6.M0(i, null))));
-            } else {
-                arrayList.add(pf9.a(hl.T2(xd6.M0(i2, null))));
+    public of9(Context context) {
+        this.a = context;
+    }
+
+    public final void a(int i, boolean z) {
+        if (this.c == i) {
+            return;
+        }
+        b(this.a.getDrawable(i).mutate(), z);
+        this.c = i;
+    }
+
+    public final void b(Drawable drawable, boolean z) {
+        if (drawable == null) {
+            this.d = null;
+            this.e = null;
+            invalidateSelf();
+            return;
+        }
+        if (getBounds() == null || getBounds().isEmpty()) {
+            z = false;
+        }
+        Drawable drawable2 = this.d;
+        if (drawable == drawable2) {
+            drawable2.setColorFilter(this.b);
+            return;
+        }
+        this.c = 0;
+        this.e = drawable2;
+        this.d = drawable;
+        drawable.setColorFilter(this.b);
+        c(this.d, getBounds());
+        c(this.e, getBounds());
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.f.cancel();
+        }
+        if (!z) {
+            this.h = 1.0f;
+            this.e = null;
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.f = ofFloat;
+        ofFloat.addUpdateListener(new t79(this, (byte) 5));
+        this.f.addListener(this);
+        this.f.setDuration(150L);
+        this.f.start();
+    }
+
+    public final void c(Drawable drawable, Rect rect) {
+        int height;
+        int intrinsicHeight;
+        int width;
+        int intrinsicWidth;
+        if (drawable == null) {
+            return;
+        }
+        if (this.r) {
+            drawable.setBounds(rect);
+            return;
+        }
+        if (drawable.getIntrinsicHeight() < 0) {
+            height = rect.top;
+            intrinsicHeight = rect.bottom;
+        } else {
+            height = ((rect.height() - drawable.getIntrinsicHeight()) / 2) + rect.top;
+            intrinsicHeight = drawable.getIntrinsicHeight() + height;
+        }
+        if (drawable.getIntrinsicWidth() < 0) {
+            width = rect.left;
+            intrinsicWidth = rect.right;
+        } else {
+            width = ((rect.width() - drawable.getIntrinsicWidth()) / 2) + rect.left;
+            intrinsicWidth = drawable.getIntrinsicWidth() + width;
+        }
+        drawable.setBounds(width, height, intrinsicWidth, intrinsicHeight);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        if (this.h != 1.0f && this.d != null) {
+            canvas.save();
+            float f = this.h;
+            canvas.scale(f, f, centerX, centerY);
+            this.d.setAlpha((int) (this.h * 255.0f));
+            this.d.draw(canvas);
+            canvas.restore();
+        } else {
+            Drawable drawable = this.d;
+            if (drawable != null) {
+                drawable.setAlpha(255);
+                this.d.draw(canvas);
+            }
+        }
+        float f2 = this.h;
+        if (f2 != 1.0f && this.e != null) {
+            float f3 = 1.0f - f2;
+            canvas.save();
+            canvas.scale(f3, f3, centerX, centerY);
+            this.e.setAlpha((int) (f3 * 255.0f));
+            this.e.draw(canvas);
+            canvas.restore();
+            return;
+        }
+        Drawable drawable2 = this.e;
+        if (drawable2 != null) {
+            drawable2.setAlpha(255);
+            this.e.draw(canvas);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        ArrayList arrayList = this.n;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((View) arrayList.get(i)).invalidate();
             }
         }
     }
 
-    public void set(TLRPC.RequestPeerType requestPeerType) {
-        int i;
-        String M0;
-        int i2;
-        ArrayList arrayList = this.b;
-        if (this.a != requestPeerType) {
-            this.a = requestPeerType;
-            removeAllViews();
-            arrayList.clear();
-            if (requestPeerType instanceof TLRPC.TL_requestPeerTypeUser) {
-                a(((TLRPC.TL_requestPeerTypeUser) requestPeerType).premium, 2131747058, 2131747059);
-            } else {
-                boolean z = requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast;
-                if (z) {
-                    a(requestPeerType.has_username, 2131747066, 2131747067);
-                    Boolean bool = requestPeerType.bot_participant;
-                    if (bool != null && bool.booleanValue()) {
-                        arrayList.add(pf9.a(hl.T2(xd6.M0(2131747069, null))));
-                    }
-                    Boolean bool2 = requestPeerType.creator;
-                    if (bool2 != null && bool2.booleanValue()) {
-                        arrayList.add(pf9.a(hl.T2(xd6.M0(2131747068, null))));
-                    }
-                } else {
-                    a(requestPeerType.has_username, 2131747060, 2131747061);
-                    a(requestPeerType.forum, 2131747064, 2131747065);
-                    Boolean bool3 = requestPeerType.bot_participant;
-                    if (bool3 != null && bool3.booleanValue()) {
-                        arrayList.add(pf9.a(hl.T2(xd6.M0(2131747063, null))));
-                    }
-                    Boolean bool4 = requestPeerType.creator;
-                    if (bool4 != null && bool4.booleanValue()) {
-                        arrayList.add(pf9.a(hl.T2(xd6.M0(2131747062, null))));
-                    }
-                }
-                Boolean bool5 = requestPeerType.creator;
-                if (bool5 == null || !bool5.booleanValue()) {
-                    TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.user_admin_rights;
-                    SpannableStringBuilder T2 = hl.T2(xd6.M0(2131747056, null));
-                    SpannableStringBuilder T22 = hl.T2(xd6.M0(2131747057, null));
-                    if (tL_chatAdminRights != null) {
-                        ArrayList arrayList2 = new ArrayList();
-                        if (tL_chatAdminRights.change_info) {
-                            if (z) {
-                                M0 = xd6.M0(2131751281, null);
-                            } else {
-                                M0 = xd6.M0(2131751280, null);
-                            }
-                            uv6.r(1, M0, arrayList2);
-                        }
-                        if (tL_chatAdminRights.post_messages && z) {
-                            uv6.r(1, xd6.M0(2131751269, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.edit_messages && z) {
-                            uv6.r(1, xd6.M0(2131751276, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.delete_messages) {
-                            if (z) {
-                                i = 2131751278;
-                            } else {
-                                i = 2131751273;
-                            }
-                            uv6.r(1, xd6.M0(i, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.ban_users && !z) {
-                            uv6.r(1, xd6.M0(2131751285, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.invite_users) {
-                            uv6.r(1, xd6.M0(2131751287, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.pin_messages && !z) {
-                            uv6.r(1, xd6.M0(2131751270, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.add_admins) {
-                            uv6.r(1, xd6.M0(2131751288, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.anonymous && !z) {
-                            uv6.r(1, xd6.M0(2131751260, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.manage_call) {
-                            uv6.r(1, xd6.M0(2131744550, null), arrayList2);
-                        }
-                        if (tL_chatAdminRights.manage_topics && !z) {
-                            uv6.r(1, xd6.M0(2131748438, null), arrayList2);
-                        }
-                        if (arrayList2.size() == 1) {
-                            arrayList.add(pf9.a(TextUtils.concat(T22, " ", ((pf9) arrayList2.get(0)).b)));
-                        } else if (!arrayList2.isEmpty()) {
-                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(T2);
-                            valueOf.append((CharSequence) " ");
-                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                if (i3 > 0) {
-                                    valueOf.append((CharSequence) ", ");
-                                }
-                                valueOf.append((CharSequence) ((pf9) arrayList2.get(i3)).b.toString().toLowerCase());
-                            }
-                            valueOf.append((CharSequence) ".");
-                            arrayList.add(pf9.a(valueOf));
-                        }
-                    }
-                }
-            }
-            if (!arrayList.isEmpty()) {
-                oh5 oh5Var = new oh5(getContext(), 20);
-                oh5Var.setText(xd6.M0(2131747055, null));
-                int i4 = xrb.d6;
-                vsb.h(i4, null, oh5Var);
-                addView(oh5Var, rwe.o(-1, -2));
-                View bl4Var = new bl4(getContext(), 9, (byte) 1);
-                bl4Var.setBackground(null);
-                vsb.h(i4, null, bl4Var);
-                addView(bl4Var, rwe.o(-1, -2));
-                int size = arrayList.size();
-                int i5 = 0;
-                while (i5 < size) {
-                    Object obj = arrayList.get(i5);
-                    i5++;
-                    pf9 pf9Var = (pf9) obj;
-                    Context context = getContext();
-                    u1 u1Var = new u1((byte) 8, context, false);
-                    vsb.h(xrb.d6, null, u1Var);
-                    u1Var.setOrientation(0);
-                    ImageView imageView = new ImageView(context);
-                    imageView.setScaleType(ImageView.ScaleType.CENTER);
-                    if (pf9Var.a <= 0) {
-                        i2 = 2131231629;
-                    } else {
-                        i2 = 2131231630;
-                    }
-                    imageView.setImageResource(i2);
-                    vsb.s(imageView, xrb.L6, null, PorterDuff.Mode.MULTIPLY);
-                    u1Var.addView(imageView, rwe.q(20, 20, 0.0f, 51, ((pf9Var.a ? 1 : 0) << 4) + 17, -1, 0, 0));
-                    TextView textView = new TextView(context);
-                    textView.setTextSize(1, 14.0f);
-                    vsb.X(textView, xrb.z6, null);
-                    textView.setSingleLine(false);
-                    textView.setText(pf9Var.b);
-                    u1Var.addView(textView, rwe.t(-1, -2, 1, 6, 4, 24, 4));
-                    addView(u1Var, rwe.o(-1, -2));
-                }
-                int i6 = xrb.d6;
-                View bl4Var2 = new bl4(getContext(), 12, (byte) 1);
-                bl4Var2.setBackground(null);
-                vsb.h(i6, null, bl4Var2);
-                addView(bl4Var2, rwe.o(-1, -2));
-                Drawable W0 = xrb.W0(getContext(), 2131231236, xrb.b7);
-                View bl4Var3 = new bl4(getContext(), 12, (byte) 1);
-                bl4Var3.setBackground(W0);
-                addView(bl4Var3, rwe.o(-1, -2));
-            }
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        this.e = null;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        c(this.d, rect);
+        c(this.e, rect);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b = colorFilter;
+        Drawable drawable = this.d;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
         }
+        Drawable drawable2 = this.e;
+        if (drawable2 != null) {
+            drawable2.setColorFilter(colorFilter);
+        }
+        invalidateSelf();
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override
+    public final void onAnimationRepeat(Animator animator) {
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

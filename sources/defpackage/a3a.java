@@ -1,117 +1,226 @@
 package defpackage;
 
-import java.math.RoundingMode;
-import java.util.ArrayList;
-public abstract class a3a extends f3a {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.view.TextureView;
+import android.view.animation.LinearInterpolator;
+public final class a3a extends yc2 {
+    public boolean Md;
+    public final RectF Nd;
+    public final RectF Od;
+    public RadialGradient Pd;
+    public Paint Qd;
+    public Matrix Rd;
+    private Path Sd;
+    public Paint Td;
+    public final Paint Ud;
+    public txb Vd;
+    public final lm Wd;
+    public final int Xd;
+    public final int Yd;
+    public final b3a Zd;
 
-    public a3a(b69 b69Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(b69Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
+    public a3a(b3a b3aVar, Context context, int i, vsb vsbVar, int i2, int i3) {
+        super(context, i, false, null, vsbVar);
+        this.Zd = b3aVar;
+        this.Xd = i2;
+        this.Yd = i3;
+        this.Md = false;
+        this.Nd = new RectF();
+        this.Od = new RectF();
+        this.Sd = new Path();
+        this.Ud = new Paint(1);
+        this.Wd = new lm(0.0f, this, 0L, 120L, new LinearInterpolator());
     }
 
-    public final long c(long j, long j2) {
-        long e = e(j);
-        if (e != -1) {
-            return e;
-        }
-        return (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
-    }
-
-    public final long d(long j, long j2) {
-        int i = (e(j) > (-1L) ? 1 : (e(j) == (-1L) ? 0 : -1));
-        long j3 = this.d;
-        if (i == 0) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
-            }
-        }
-        return j3;
-    }
-
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((d3a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
-        }
-        long e = e(j2);
-        if (e != -1 && j == (j4 + e) - 1) {
-            return j2 - h(j);
-        }
-        return (this.e * 1000000) / j3;
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        int i = (e > 0L ? 1 : (e == 0L ? 0 : -1));
-        long j3 = this.d;
-        if (i != 0) {
-            if (this.f == null) {
-                long j4 = (j / ((this.e * 1000000) / this.b)) + j3;
-                if (j4 >= j3) {
-                    if (e == -1) {
-                        return j4;
-                    }
-                    return Math.min(j4, (j3 + e) - 1);
+    @Override
+    public final void A1(float f, Canvas canvas, boolean z) {
+        canvas.save();
+        b3a b3aVar = this.Zd;
+        if (b3aVar.T) {
+            int i = this.N9;
+            z77 z77Var = b3aVar.N;
+            int i2 = 0;
+            if (z77Var != null && z77Var.O3()) {
+                z77 z77Var2 = b3aVar.N;
+                if (z77Var2 != null && z77Var2.D == 19) {
+                    i2 = 4;
                 }
-            } else {
-                long j5 = (e + j3) - 1;
-                long j6 = j3;
-                while (j6 <= j5) {
-                    long j7 = ((j5 - j6) / 2) + j6;
-                    int i2 = (h(j7) > j ? 1 : (h(j7) == j ? 0 : -1));
-                    if (i2 < 0) {
-                        j6 = j7 + 1;
-                    } else if (i2 > 0) {
-                        j5 = j7 - 1;
+                i2 += 20;
+            }
+            canvas.translate(((this.Od.right - (gl.M(8 + i2) + i)) - this.P9) * b3aVar.s, 0.0f);
+        }
+        super.A1(f, canvas, z);
+        canvas.restore();
+    }
+
+    @Override
+    public final void N0(Canvas canvas) {
+        Paint paint = this.Qd;
+        b3a b3aVar = this.Zd;
+        if (paint != null) {
+            float f = b3aVar.s;
+            RectF rectF = b3aVar.S;
+            if (f > 0.0f) {
+                if (b3aVar.R) {
+                    if (this.Uc) {
+                        Bitmap bitmap = b3aVar.Q.getBitmap();
+                        if (bitmap != null) {
+                            canvas.save();
+                            this.Sd.rewind();
+                            this.Sd.addCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, Path.Direction.CW);
+                            canvas.clipPath(this.Sd);
+                            canvas.scale(rectF.width() / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
+                            canvas.translate(rectF.left, rectF.top);
+                            canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+                            canvas.restore();
+                            bitmap.recycle();
+                        }
                     } else {
-                        return j7;
+                        float centerX = rectF.centerX();
+                        float centerY = rectF.centerY();
+                        float width = rectF.width() / 2.0f;
+                        if (this.Td == null) {
+                            Paint paint2 = new Paint(1);
+                            this.Td = paint2;
+                            paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                        }
+                        canvas.drawCircle(centerX, centerY, width, this.Td);
                     }
+                    getPhotoImage().setAlpha(Math.max(1.0f - this.Wd.d(b3aVar.R), 1.0f - b3aVar.s));
+                    getPhotoImage().h(canvas, null);
+                } else {
+                    getPhotoImage().h(canvas, null);
                 }
-                if (j6 == j3) {
-                    return j6;
-                }
-                return j5;
             }
-        }
-        return j3;
-    }
-
-    public final long h(long j) {
-        long j2;
-        ArrayList arrayList = this.f;
-        long j3 = j - this.d;
-        if (arrayList != null) {
-            j2 = ((d3a) arrayList.get((int) j3)).a - this.c;
+            this.Rd.reset();
+            float width2 = (rectF.width() / 76.8f) * b3aVar.w;
+            this.Rd.postScale(width2, width2);
+            this.Rd.postTranslate(rectF.centerX(), rectF.centerY());
+            this.Pd.setLocalMatrix(this.Rd);
+            canvas.saveLayerAlpha(rectF, 255, 31);
+            super.N0(canvas);
+            canvas.save();
+            canvas.drawRect(rectF, this.Qd);
+            canvas.restore();
+            canvas.restore();
         } else {
-            j2 = j3 * this.e;
+            super.N0(canvas);
         }
-        long j4 = j2;
-        String str = egc.a;
-        return egc.b0(j4, 1000000L, this.b, RoundingMode.DOWN);
+        canvas.saveLayerAlpha(b3aVar.S, (int) (b3aVar.w * 178.0f), 31);
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint3 = this.Ud;
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(gl.M(3.33f));
+        paint3.setColor(-1);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        RectF rectF2 = gl.P;
+        rectF2.set(b3aVar.S);
+        rectF2.inset(gl.M(7.0f), gl.M(7.0f));
+        canvas.drawArc(rectF2, -90.0f, (1.0f - b3aVar.b0) * (-360.0f), false, paint3);
+        if (this.Vd == null) {
+            txb txbVar = new txb(120);
+            this.Vd = txbVar;
+            txbVar.b = true;
+        }
+        paint3.setStrokeWidth(gl.M(2.8f));
+        this.Vd.a((1.0f - b3aVar.b0) * (-360.0f), 1.0f, canvas, paint3, rectF2);
+        canvas.restore();
     }
 
-    public abstract b69 i(jf9 jf9Var, long j);
+    @Override
+    public final void O0(Canvas canvas) {
+        float f = this.Zd.w;
+        Typeface typeface = gl.a;
+        super.O0(canvas);
+    }
 
-    public boolean j() {
-        if (this.f != null) {
-            return true;
+    @Override
+    public final int getBoundsLeft() {
+        return 0;
+    }
+
+    @Override
+    public final int getBoundsRight() {
+        return getWidth();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        b3a b3aVar = this.Zd;
+        boolean z = b3aVar.T;
+        RectF rectF = b3aVar.S;
+        if (z) {
+            boolean z2 = this.Md;
+            RectF rectF2 = this.Od;
+            RectF rectF3 = this.Nd;
+            if (!z2) {
+                rectF3.set(getPhotoImage().L0, getPhotoImage().M0, getPhotoImage().w(), getPhotoImage().x());
+                float min = Math.min(getMeasuredWidth(), getMeasuredHeight()) * 0.92f;
+                rectF2.set((getMeasuredWidth() - min) / 2.0f, (getMeasuredHeight() - min) / 2.0f, (getMeasuredWidth() + min) / 2.0f, (getMeasuredHeight() + min) / 2.0f);
+                this.Md = true;
+                this.Pd = new RadialGradient(0.0f, 0.0f, 48.0f, new int[]{-1, -1, 0}, new float[]{0.0f, 0.8f, 1.0f}, Shader.TileMode.CLAMP);
+                Paint paint = new Paint(1);
+                this.Qd = paint;
+                paint.setShader(this.Pd);
+                this.Qd.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                this.Rd = new Matrix();
+            }
+            gl.W1(b3aVar.s, rectF3, rectF2, rectF);
+            x3(rectF.left, rectF.top, rectF.width(), rectF.height());
+            getPhotoImage().q0((int) rectF.width());
+            if (b3aVar.s > 0.0f && b3aVar.R) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            } else {
+                canvas2 = canvas;
+            }
+            this.td = 1.0f - b3aVar.s;
+        } else {
+            canvas2 = canvas;
         }
-        return false;
+        d1(canvas2);
+        if (b3aVar.T && b3aVar.s > 0.0f && b3aVar.R) {
+            canvas2.restore();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.Xd, this.Yd);
+    }
+
+    @Override
+    public final void q1(Canvas canvas, float f, Integer num) {
+        canvas.save();
+        l99 l99Var = this.O;
+        b3a b3aVar = this.Zd;
+        canvas.translate(gl.V1(b3aVar.s, 0, -l99Var.b), gl.V1(b3aVar.s, b3aVar.P.getBackgroundDrawableBottom() - getBackgroundDrawableBottom(), l99Var.n));
+        super.q1(canvas, (1.0f - b3aVar.s) * f, num);
+        canvas.restore();
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        TextureView textureView = this.Zd.Q;
+        if (textureView != null && i == 8) {
+            textureView.setVisibility(i);
+        }
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
     }
 }

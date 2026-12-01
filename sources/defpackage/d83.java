@@ -1,18 +1,115 @@
 package defpackage;
-public final class d83 {
-    public final hm7 a;
-    public final bc9 b;
-    public final ec9 c;
-    public final a93 d;
 
-    public d83(hm7 hm7Var, bc9 bc9Var, ec9 ec9Var, a93 a93Var) {
-        this.a = hm7Var;
-        this.b = bc9Var;
-        this.c = ec9Var;
-        this.d = a93Var;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+import java.io.File;
+import java.util.LinkedHashSet;
+public final class d83 extends xkb implements st4 {
+    public final byte a;
+    public boolean b;
+    public final Object c;
+
+    public d83(Object obj, dy2 dy2Var, byte b) {
+        super(1, dy2Var);
+        this.a = b;
+        this.c = obj;
     }
 
-    public final java.lang.Object a(defpackage.k73 r9, defpackage.lx2 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d83.a(k73, lx2):java.lang.Object");
+    @Override
+    public final dy2 create(dy2 dy2Var) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                return new d83((koa) obj, dy2Var, (byte) 0);
+            default:
+                return new d83((q93) obj, dy2Var, (byte) 1);
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        gec gecVar = gec.a;
+        dy2 dy2Var = (dy2) obj;
+        switch (b) {
+            case 0:
+                return ((d83) create(dy2Var)).invokeSuspend(gecVar);
+            default:
+                return ((d83) create(dy2Var)).invokeSuspend(gecVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        zy2 zy2Var = zy2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                gec gecVar = gec.a;
+                if (z) {
+                    if (z) {
+                        i3f.b(obj);
+                        return gecVar;
+                    }
+                    nmb.g("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                i3f.b(obj);
+                koa koaVar = (koa) obj2;
+                this.b = true;
+                SharedPreferences.Editor edit = ((SharedPreferences) koaVar.e.getValue()).edit();
+                LinkedHashSet<String> linkedHashSet = koaVar.f;
+                if (linkedHashSet == null) {
+                    edit.clear();
+                } else {
+                    for (String str : linkedHashSet) {
+                        edit.remove(str);
+                    }
+                }
+                if (edit.commit()) {
+                    if (((SharedPreferences) koaVar.e.getValue()).getAll().isEmpty()) {
+                        Context context = koaVar.c;
+                        String str2 = koaVar.d;
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            ioa.a(context, str2);
+                        } else {
+                            File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str2.concat(".xml"));
+                            File file2 = new File(file.getPath() + ".bak");
+                            file.delete();
+                            file2.delete();
+                        }
+                    }
+                    if (linkedHashSet != null) {
+                        linkedHashSet.clear();
+                    }
+                    if (gecVar == zy2Var) {
+                        return zy2Var;
+                    }
+                    return gecVar;
+                }
+                dt3.d("Unable to delete migrated keys from SharedPreferences.");
+                return null;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        i3f.b(obj);
+                        return obj;
+                    }
+                    nmb.g("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                i3f.b(obj);
+                this.b = true;
+                Object invoke = ((q93) obj2).invoke(this);
+                if (invoke == zy2Var) {
+                    return zy2Var;
+                }
+                return invoke;
+        }
     }
 }

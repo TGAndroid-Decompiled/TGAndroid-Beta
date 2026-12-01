@@ -1,60 +1,36 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class mtb extends FrameLayout {
-    public final byte a;
-    public final RectF b;
-    public final nub c;
+import java.util.HashSet;
+import org.telegram.ui.f0;
+public final class mtb extends oz0 implements ssb {
+    public int e;
+    public final f0 f;
 
-    public mtb(nub nubVar, Context context, byte b) {
+    public mtb(f0 f0Var, Context context) {
         super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = nubVar;
-                super(context);
-                this.b = new RectF();
-                return;
-            default:
-                this.c = nubVar;
-                this.b = new RectF();
-                return;
-        }
+        this.f = f0Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        nub nubVar = this.c;
-        RectF rectF = this.b;
-        switch (b) {
-            case 0:
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                mtb mtbVar = nubVar.F0;
-                dub dubVar = nubVar.z0;
-                otb otbVar = nubVar.a;
-                xrb.s(mtbVar, dubVar, otbVar);
-                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, otbVar.d("paintChatActionBackground"));
-                if (xrb.b1()) {
-                    canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, otbVar.d("paintChatActionBackgroundDarken"));
-                    return;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(zsb.Mj));
+    }
+
+    @Override
+    public final void updateColors() {
+        nz0 nz0Var = this.d;
+        if (nz0Var != null) {
+            try {
+                int w0 = zsb.w0(null, zsb.Mj, false);
+                if (w0 != this.e) {
+                    this.e = w0;
+                    nz0Var.setOuterColor(w0);
+                    nz0Var.invalidate();
                 }
-                return;
-            default:
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                mtb mtbVar2 = nubVar.G0;
-                dub dubVar2 = nubVar.z0;
-                otb otbVar2 = nubVar.a;
-                xrb.s(mtbVar2, dubVar2, otbVar2);
-                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, otbVar2.d("paintChatActionBackground"));
-                if (xrb.b1()) {
-                    canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, otbVar2.d("paintChatActionBackgroundDarken"));
-                    return;
-                }
-                return;
+            } catch (Exception e) {
+                zd4.g(e, true);
+            }
         }
     }
 }

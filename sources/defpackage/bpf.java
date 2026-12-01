@@ -1,28 +1,31 @@
 package defpackage;
-public final class bpf extends dpf {
-    @Override
-    public final void a(long j, Object obj) {
-        qmf qmfVar = (qmf) ((iof) lqf.g(obj, j));
-        if (qmfVar.a) {
-            qmfVar.a = false;
+
+import android.content.Context;
+public final class bpf implements qof {
+    public final k56 a;
+    public final kof b;
+
+    public bpf(Context context, kof kofVar) {
+        this.b = kofVar;
+        c61 c61Var = c61.e;
+        hac.b(context);
+        fac c = hac.a().c(c61Var);
+        if (c61.d.contains(new v44("json"))) {
+            new k56(new o8f(c, (byte) 6));
         }
+        this.a = new k56(new o8f(c, (byte) 7));
     }
 
     @Override
-    public final void b(long j, Object obj, Object obj2) {
-        iof iofVar = (iof) lqf.g(obj, j);
-        iof iofVar2 = (iof) lqf.g(obj2, j);
-        int size = iofVar.size();
-        int size2 = iofVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((qmf) iofVar).a) {
-                iofVar = iofVar.zzg(size2 + size);
-            }
-            iofVar.addAll(iofVar2);
+    public final void a(px pxVar) {
+        z90 z90Var;
+        this.b.getClass();
+        gac gacVar = (gac) this.a.get();
+        if (pxVar.b) {
+            z90Var = z90.a(pxVar.k());
+        } else {
+            z90Var = new z90(null, pxVar.k(), dr8.b, null);
         }
-        if (size > 0) {
-            iofVar2 = iofVar;
-        }
-        lqf.i(obj, j, iofVar2);
+        gacVar.a(z90Var, new nmb((byte) 21));
     }
 }

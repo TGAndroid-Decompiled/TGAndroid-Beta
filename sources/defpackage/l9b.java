@@ -1,24 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stories;
-public final class l9b extends TL_stories.StoryItem {
-    public final m9b a;
+import android.content.Context;
+import android.view.View;
+public final class l9b extends u7b {
+    public final m9b P;
 
-    public l9b(m9b m9bVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
-        this.a = m9bVar;
-        this.dialogId = j;
-        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
-        this.media = messageMedia;
-        TLRPC.Document document = messageMedia.document;
-        if (document != null) {
-            document.date = botpreviewmedia.date;
-            return;
-        }
-        TLRPC.Photo photo = messageMedia.photo;
-        if (photo != null) {
-            photo.date = botpreviewmedia.date;
-        }
+    public l9b(m9b m9bVar, Context context, vsb vsbVar) {
+        super(vsbVar, context, false);
+        this.P = m9bVar;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        q9b q9bVar = this.P.r;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(q9bVar.E1, 1073741824), View.MeasureSpec.makeMeasureSpec(q9bVar.E1, 1073741824));
     }
 }

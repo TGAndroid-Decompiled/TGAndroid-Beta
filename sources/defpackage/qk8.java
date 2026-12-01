@@ -1,41 +1,10 @@
 package defpackage;
+public final class qk8 {
+    public final long a;
+    public final long b;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class qk8 implements View.OnAttachStateChangeListener {
-    public final byte a;
-    public final ImageReceiver b;
-
-    public qk8(ImageReceiver imageReceiver, byte b) {
-        this.a = b;
-        this.b = imageReceiver;
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.I();
-                return;
-            default:
-                imageReceiver.I();
-                return;
-        }
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.K();
-                return;
-            default:
-                imageReceiver.K();
-                return;
-        }
+    public qk8(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

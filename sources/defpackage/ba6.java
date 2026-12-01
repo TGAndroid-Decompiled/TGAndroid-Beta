@@ -1,10 +1,14 @@
 package defpackage;
 public interface ba6 {
-    void I(int i, int i2);
+    void F();
 
-    void R0(int i, int i2);
+    void d();
 
-    void f(int i, int i2);
+    void l(boolean z);
 
-    void x0(int i, int i2);
+    boolean p();
+
+    boolean q(float f);
+
+    void t();
 }

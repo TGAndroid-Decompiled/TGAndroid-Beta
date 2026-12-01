@@ -1,43 +1,30 @@
 package defpackage;
+public final class m89 extends ja {
+    public final k99 c;
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class m89 implements Runnable {
-    public final byte a = 1;
-    public final long b;
-    public final e c;
-
-    public m89(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
+    public m89(int i, k99 k99Var) {
+        super(i, false);
+        this.c = k99Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(q5b.d0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
-                return;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    public m89(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
+        if (obj != null && m89.class == obj.getClass()) {
+            m89 m89Var = (m89) obj;
+            int i = this.a;
+            int i2 = m89Var.a;
+            if (i == i2 && (i == 0 || i == 3)) {
+                k99 k99Var = this.c;
+                if (k99Var != null && k99Var.equals(m89Var.c)) {
+                    return true;
+                }
+                return false;
+            } else if (i == i2) {
+                return true;
+            }
+        }
+        return false;
     }
 }

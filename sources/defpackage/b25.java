@@ -1,8 +1,6 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.graphics.Canvas;
 public interface b25 {
-    void onConnected(Bundle bundle);
-
-    void onConnectionSuspended(int i);
+    void e(float f, float f2, float f3, float f4, Canvas canvas);
 }

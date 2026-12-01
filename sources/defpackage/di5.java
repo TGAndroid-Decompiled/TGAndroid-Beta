@@ -1,102 +1,110 @@
 package defpackage;
 
-import java.lang.reflect.Array;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.LinkedList;
-public final class di5 {
-    public static final String[] a = {"UPPER", "LOWER", "DIGIT", "MIXED", "PUNCT"};
-    public static final int[][] b = {new int[]{0, 327708, 327710, 327709, 656318}, new int[]{590318, 0, 327710, 327709, 656318}, new int[]{262158, 590300, 0, 590301, 932798}, new int[]{327709, 327708, 656318, 0, 327710}, new int[]{327711, 656380, 656382, 656381, 0}};
-    public static final int[][] c;
-    public static final int[][] d;
+import android.app.Activity;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+public abstract class di5 extends lec {
+    public final int Q;
+    public final ArrayList R;
+    public boolean S;
+    public oab T;
+    public boolean U;
+    public boolean V;
+    public int W;
+    public int X;
+    public boolean Y;
+    public int Z;
+    public String a0;
+    public String b0;
+    public int c0;
+    public j95 d0;
+    public final boolean[] e0;
 
-    static {
-        int[][] iArr;
-        int[][] iArr2;
-        int[][] iArr3;
-        Class cls = Integer.TYPE;
-        int[][] iArr4 = (int[][]) Array.newInstance(cls, 5, 256);
-        c = iArr4;
-        iArr4[0][32] = 1;
-        int i = 65;
-        while (true) {
-            iArr = c;
-            if (i > 90) {
-                break;
-            }
-            iArr[0][i] = i - 63;
-            i++;
-        }
-        iArr[1][32] = 1;
-        int i2 = 97;
-        while (true) {
-            iArr2 = c;
-            if (i2 > 122) {
-                break;
-            }
-            iArr2[1][i2] = i2 - 95;
-            i2++;
-        }
-        iArr2[2][32] = 1;
-        int i3 = 48;
-        while (true) {
-            iArr3 = c;
-            if (i3 > 57) {
-                break;
-            }
-            iArr3[2][i3] = i3 - 46;
-            i3++;
-        }
-        int[] iArr5 = iArr3[2];
-        iArr5[44] = 12;
-        iArr5[46] = 13;
-        int[] iArr6 = {0, 32, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 27, 28, 29, 30, 31, 64, 92, 94, 95, 96, 124, 126, 127};
-        for (int i4 = 0; i4 < 28; i4++) {
-            c[3][iArr6[i4]] = i4;
-        }
-        int[] iArr7 = {0, 13, 0, 0, 0, 0, 33, 39, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 58, 59, 60, 61, 62, 63, 91, 93, 123, 125};
-        for (int i5 = 0; i5 < 31; i5++) {
-            int i6 = iArr7[i5];
-            if (i6 > 0) {
-                c[4][i6] = i5;
-            }
-        }
-        int[][] iArr8 = (int[][]) Array.newInstance(cls, 6, 6);
-        d = iArr8;
-        for (int[] iArr9 : iArr8) {
-            Arrays.fill(iArr9, -1);
-        }
-        int[][] iArr10 = d;
-        iArr10[0][4] = 0;
-        int[] iArr11 = iArr10[1];
-        iArr11[4] = 0;
-        iArr11[0] = 28;
-        iArr10[3][4] = 0;
-        int[] iArr12 = iArr10[2];
-        iArr12[4] = 0;
-        iArr12[0] = 15;
+    public di5(qb9 qb9Var, Activity activity, int i) {
+        super(qb9Var, activity, i, 0, false, null, null);
+        this.R = new ArrayList();
+        this.W = 0;
+        this.X = -1;
+        this.e0 = new boolean[1];
+        this.w = new ew4(this, (byte) 12);
+        this.Q = i;
     }
 
-    public static LinkedList a(LinkedList linkedList) {
-        LinkedList linkedList2 = new LinkedList();
-        Iterator it = linkedList.iterator();
-        while (it.hasNext()) {
-            b4b b4bVar = (b4b) it.next();
-            Iterator it2 = linkedList2.iterator();
-            while (true) {
-                if (it2.hasNext()) {
-                    b4b b4bVar2 = (b4b) it2.next();
-                    if (!b4bVar2.c(b4bVar)) {
-                        if (b4bVar.c(b4bVar2)) {
-                            it2.remove();
+    public static String Y(String str, boolean[] zArr) {
+        boolean z;
+        if (zArr != null) {
+            zArr[0] = false;
+        }
+        if (str != null && !str.isEmpty()) {
+            String trim = str.trim();
+            if (trim.length() > 1) {
+                if ((trim.charAt(0) == '#' || trim.charAt(0) == '$') && trim.indexOf(64) < 0) {
+                    if (zArr != null) {
+                        if (trim.charAt(0) == '$') {
+                            z = true;
+                        } else {
+                            z = false;
                         }
+                        zArr[0] = z;
                     }
-                } else {
-                    linkedList2.addFirst(b4bVar);
-                    break;
+                    return trim.substring(1);
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public final void W() {
+        oab oabVar = this.T;
+        if (oabVar != null && oabVar.I != 0) {
+            ConnectionsManager.getInstance(oabVar.c).cancelRequest(oabVar.I, true);
+            oabVar.I = 0;
+        }
+        this.S = false;
+        if (this.X >= 0) {
+            ConnectionsManager.getInstance(this.Q).cancelRequest(this.X, true);
+            this.X = -1;
+        }
+        gl.r(this.d0);
+        this.W++;
+        this.V = false;
+    }
+
+    public final void X() {
+        qb9 qb9Var;
+        if (!TextUtils.isEmpty(this.a0) && !this.Y && !this.V && (qb9Var = this.d) != null) {
+            for (int i = 0; i < qb9Var.getChildCount(); i++) {
+                if (qb9Var.getChildAt(i) instanceof rm4) {
+                    Z(this.a0);
+                    return;
                 }
             }
         }
-        return linkedList2;
+    }
+
+    public final void Z(String str) {
+        this.a0 = str;
+        String Y = Y(str, this.e0);
+        if (!TextUtils.equals(this.b0, Y)) {
+            this.R.clear();
+            this.Y = false;
+            this.Z = 0;
+            W();
+        } else if (this.V) {
+            return;
+        }
+        int i = this.W + 1;
+        this.W = i;
+        if (Y == null) {
+            return;
+        }
+        this.V = true;
+        O(true);
+        j95 j95Var = new j95(this, i, Y, (byte) 2);
+        this.d0 = j95Var;
+        gl.e3(j95Var, 300L);
     }
 }

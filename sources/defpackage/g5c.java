@@ -1,29 +1,46 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class g5c implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final i5c b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class g5c extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    public final n5c d;
 
-    public g5c(i5c i5cVar, byte b) {
-        this.a = b;
-        this.b = i5cVar;
+    public g5c(n5c n5cVar, int i) {
+        this.d = n5cVar;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        i5c i5cVar = this.b;
-        switch (b) {
-            case 0:
-                i5cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i5cVar.h();
-                i5cVar.g();
-                return;
-            default:
-                i5cVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                i5cVar.h.invalidate();
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int v0 = zsb.v0(zsb.O5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        canvas.drawRoundRect(rectF, height, height, paint);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

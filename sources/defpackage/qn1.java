@@ -1,29 +1,41 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qn1 implements Runnable {
+public final class qn1 implements oi7 {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final ov1 b;
 
-    public qn1(n92 n92Var, TLRPC.TL_error tL_error, TLObject tLObject) {
-        this.a = (byte) 17;
-        this.b = n92Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    public qn1(ov1 ov1Var, byte b) {
+        this.a = b;
+        this.b = ov1Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qn1.run():void");
-    }
-
-    public qn1(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = obj3;
+    public final void a(int i) {
+        byte b = this.a;
+        ov1 ov1Var = this.b;
+        switch (b) {
+            case 0:
+                if (ov1Var.getParentActivity() != null && ov1Var.fragmentView != null && i > 0) {
+                    p31.b0(ov1Var).m(o31.r, i, 0, 0, ov1Var.Da).j();
+                    return;
+                }
+                return;
+            case 1:
+                ov1 ov1Var2 = this.b;
+                if (i == 0) {
+                    ov1Var2.E6 = false;
+                    ov1Var2.V9();
+                    return;
+                }
+                ov1Var2.J(i, 0, 0, 0, false, true);
+                return;
+            default:
+                if (i == 0) {
+                    ov1Var.xd(true);
+                    return;
+                } else {
+                    ov1Var.finishFragment();
+                    return;
+                }
+        }
     }
 }

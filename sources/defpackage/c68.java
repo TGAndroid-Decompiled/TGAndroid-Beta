@@ -1,46 +1,65 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.p;
-public final class c68 implements TextWatcher {
-    public int a = -1;
-    public boolean b;
-    public int c;
-    public final p d;
+public final class c68 implements RequestDelegate {
+    public final byte a;
+    public final p b;
 
-    public c68(p pVar) {
-        this.d = pVar;
+    public c68(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c68.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        boolean z = false;
-        if (i2 == 0 && i3 == 1) {
-            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
-                z = true;
-            }
-            this.b = z;
-            this.a = 1;
-        } else if (i2 == 1 && i3 == 0) {
-            if (charSequence.charAt(i) == '/' && i > 0) {
-                this.b = false;
-                this.a = 3;
-                this.c = i - 1;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final p pVar = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b2) {
+                            case 0:
+                                pVar2.p0(tLObject2);
+                                return;
+                            default:
+                                pVar2.r0(tLObject2);
+                                return;
+                        }
+                    }
+                });
                 return;
-            }
-            this.a = 2;
-        } else {
-            this.a = -1;
+            case 1:
+                gl.d3(new i68(pVar, tL_error, tLObject, (byte) 0));
+                return;
+            case 2:
+                gl.d3(new bp7(pVar, tL_error, (byte) 29));
+                return;
+            default:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b2) {
+                            case 0:
+                                pVar2.p0(tLObject2);
+                                return;
+                            default:
+                                pVar2.r0(tLObject2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

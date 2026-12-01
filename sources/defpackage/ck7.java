@@ -1,229 +1,630 @@
 package defpackage;
 
-import java.io.EOFException;
+import android.media.MediaCodec;
+import android.media.MediaCrypto;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Trace;
+import android.view.Surface;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.IOException;
+import java.nio.ShortBuffer;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.LinkedList;
 import java.util.List;
-public final class ck7 implements p84 {
-    public static final j17 w = new j17((byte) 27);
-    public final int a;
-    public final long b;
-    public final i18 c;
-    public final ok7 d;
-    public final vv4 e;
-    public final h44 f;
-    public final cp3 g;
-    public r84 h;
-    public v5c i;
-    public v5c j;
-    public int k;
-    public fi7 l;
-    public fi7 m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
-    public int r;
-    public w2a s;
-    public boolean t;
-    public boolean u;
-    public long v;
+public class ck7 implements py2, Continuation, y7c, b9d, ml0, SuccessContinuation, hva, z30, h33, np6 {
+    public final byte a;
+    public static final ck7 b = new ck7((byte) 1);
+    public static final ck7 c = new ck7((byte) 2);
+    public static final ck7 d = new ck7((byte) 3);
+    public static final ck7 e = new ck7((byte) 4);
+    public static final ck7 f = new ck7((byte) 5);
+    public static final ck7 h = new ck7((byte) 6);
+    public static final ck7 n = new ck7((byte) 7);
+    public static final ck7 r = new ck7((byte) 8);
+    public static final ck7 s = new ck7((byte) 9);
+    public static final ck7 w = new ck7((byte) 10);
+    public static final ck7 x = new ck7((byte) 11);
+    public static final ck7 y = new ck7((byte) 12);
+    public static final ck7 E = new ck7((byte) 13);
 
-    public ck7(int i, long j) {
-        this.a = i;
-        this.b = j;
-        this.c = new i18(10);
-        this.d = new Object();
-        this.e = new vv4();
-        this.n = -9223372036854775807L;
-        this.f = new h44((byte) 10);
-        cp3 cp3Var = new cp3();
-        this.g = cp3Var;
-        this.j = cp3Var;
-        this.q = -1L;
+    public ck7(byte b2) {
+        this.a = b2;
+    }
+
+    public static MediaCodec b(dp dpVar) {
+        String str = ((sp6) dpVar.a).a;
+        Trace.beginSection("createCodec:" + str);
+        MediaCodec createByCodecName = MediaCodec.createByCodecName(str);
+        Trace.endSection();
+        return createByCodecName;
     }
 
     @Override
-    public final int b(defpackage.q84 r50, defpackage.w11 r51) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ck7.b(q84, w11):int");
+    public final int K1() {
+        return 0;
     }
 
     @Override
-    public final boolean c(q84 q84Var) {
-        return j((ob3) q84Var, true);
+    public final int V() {
+        return 0;
     }
 
     @Override
-    public final void d(long j, long j2) {
-        this.k = 0;
-        this.n = -9223372036854775807L;
-        this.o = 0L;
-        this.r = 0;
-        this.q = -1L;
-        this.v = j2;
-        w2a w2aVar = this.s;
-        if (w2aVar instanceof pr5) {
-            ed edVar = ((pr5) w2aVar).d.b;
-            int i = edVar.b;
-            if (i == 0 || j2 - edVar.h0(i - 1) >= 100000) {
-                this.u = true;
-                this.j = this.g;
+    public final op6 a(dp dpVar) {
+        int i;
+        MediaCodec mediaCodec = null;
+        try {
+            mediaCodec = b(dpVar);
+            Trace.beginSection("configureCodec");
+            Surface surface = (Surface) dpVar.d;
+            if (surface == null && ((sp6) dpVar.a).h && Build.VERSION.SDK_INT >= 35) {
+                i = 8;
+            } else {
+                i = 0;
             }
-        }
-    }
-
-    @Override
-    public final List e() {
-        qq5 qq5Var = sq5.b;
-        return yc9.e;
-    }
-
-    @Override
-    public final void f(r84 r84Var) {
-        this.h = r84Var;
-        v5c e0 = r84Var.e0(0, 1);
-        this.i = e0;
-        this.j = e0;
-        this.h.C();
-    }
-
-    public final tt2 g(ob3 ob3Var) {
-        i18 i18Var = this.c;
-        boolean z = false;
-        ob3Var.d(i18Var.a, 0, 4, false);
-        i18Var.N(0);
-        int m = i18Var.m();
-        ok7 ok7Var = this.d;
-        ok7Var.a(m);
-        long j = ob3Var.c;
-        long j2 = ob3Var.d;
-        if ((this.a & 2) != 0) {
-            z = true;
-        }
-        return new tt2(j, j2, ok7Var.f, ok7Var.c, z, true, -9223372036854775807L);
-    }
-
-    public final void h() {
-        w2a w2aVar = this.s;
-        if ((w2aVar instanceof tt2) && ((st2) w2aVar).c()) {
-            long j = this.q;
-            if (j != -1 && j != this.s.a()) {
-                tt2 tt2Var = (tt2) this.s;
-                this.s = new tt2(this.q, tt2Var.b, tt2Var.e, tt2Var.c, tt2Var.g, false, tt2Var.i);
-                r84 r84Var = this.h;
-                r84Var.getClass();
-                r84Var.m0(this.s);
-                v5c v5cVar = this.i;
-                v5cVar.getClass();
-                v5cVar.d(this.s.h());
+            mediaCodec.configure((MediaFormat) dpVar.b, surface, (MediaCrypto) dpVar.e, i);
+            Trace.endSection();
+            Trace.beginSection("startCodec");
+            mediaCodec.start();
+            Trace.endSection();
+            return new tlb(mediaCodec, (ll6) dpVar.f);
+        } catch (IOException | RuntimeException e2) {
+            if (mediaCodec != null) {
+                mediaCodec.release();
             }
+            throw e2;
         }
     }
 
-    public final boolean i(defpackage.ob3 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ck7.i(ob3):boolean");
+    @Override
+    public final Object apply(Object obj) {
+        switch (this.a) {
+            case 11:
+                return (byte[]) obj;
+            default:
+                return (byte[]) obj;
+        }
     }
 
-    public final boolean j(ob3 ob3Var, boolean z) {
+    public boolean c(CharSequence charSequence) {
+        return false;
+    }
+
+    @Override
+    public final int g0() {
+        return 0;
+    }
+
+    @Override
+    public final float g1() {
+        return 0.0f;
+    }
+
+    @Override
+    public final int h1() {
+        return 0;
+    }
+
+    @Override
+    public final StackTraceElement[] n(StackTraceElement[] stackTraceElementArr) {
+        if (stackTraceElementArr.length <= 1024) {
+            return stackTraceElementArr;
+        }
+        StackTraceElement[] stackTraceElementArr2 = new StackTraceElement[1024];
+        System.arraycopy(stackTraceElementArr, 0, stackTraceElementArr2, 0, 512);
+        System.arraycopy(stackTraceElementArr, stackTraceElementArr.length - 512, stackTraceElementArr2, 512, 512);
+        return stackTraceElementArr2;
+    }
+
+    @Override
+    public final ck0 p(String str, lf0 lf0Var, EnumMap enumMap) {
+        Charset charset;
         int i;
         int i2;
-        int a;
-        boolean z2;
-        boolean z3;
-        wn5 wn5Var;
-        ob3Var.f = 0;
-        if (ob3Var.d == 0) {
-            int i3 = this.a;
-            if ((i3 & 8) == 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if ((i3 & 16) != 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (!z2) {
-                wn5Var = w;
-            } else if (z3) {
-                wn5Var = yn5.c;
-            } else {
-                wn5Var = null;
-            }
-            fi7 U = this.f.U(ob3Var, wn5Var, 131072);
-            this.l = U;
-            if (U != null) {
-                this.e.b(U);
-            }
-            i = (int) ob3Var.e();
-            if (!z) {
-                ob3Var.m(i, false);
-            }
-            i2 = 0;
+        Charset charset2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        bk0 bk0Var;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        bk0 b2;
+        int i13;
+        int i14;
+        int i15;
+        int i16;
+        int i17;
+        byte b3;
+        int i18;
+        boolean z;
+        int length;
+        bra braVar;
+        q44 q44Var = q44.b;
+        ck0 ck0Var = null;
+        if (enumMap.containsKey(q44Var)) {
+            charset = Charset.forName(enumMap.get(q44Var).toString());
         } else {
-            i = 0;
+            charset = null;
+        }
+        q44 q44Var2 = q44.a;
+        if (enumMap.containsKey(q44Var2)) {
+            i = Integer.parseInt(enumMap.get(q44Var2).toString());
+        } else {
+            i = 33;
+        }
+        q44 q44Var3 = q44.n;
+        byte b4 = 0;
+        if (enumMap.containsKey(q44Var3)) {
+            i2 = Integer.parseInt(enumMap.get(q44Var3).toString());
+        } else {
             i2 = 0;
         }
-        int i4 = i2;
-        int i5 = i4;
-        while (true) {
-            if (i(ob3Var)) {
-                if (i4 <= 0) {
-                    h();
-                    throw new EOFException();
-                }
+        if (lf0Var == lf0.a) {
+            if (charset != null) {
+                charset2 = charset;
             } else {
-                i18 i18Var = this.c;
-                i18Var.N(0);
-                int m = i18Var.m();
-                if ((i2 != 0 && ((-128000) & m) != (i2 & (-128000))) || (a = ekd.a(m)) == -1) {
-                    int i6 = i5 + 1;
-                    if (i5 == 131072) {
-                        if (z) {
-                            return false;
+                charset2 = StandardCharsets.ISO_8859_1;
+            }
+            byte[] bytes = str.getBytes(charset2);
+            c5b c5bVar = c5b.f;
+            int i19 = 4;
+            int i20 = 2;
+            byte b5 = 46;
+            int i21 = 3;
+            if (charset != null) {
+                xk1 a = xk1.a(charset);
+                if (a != null) {
+                    int i22 = a.a[0];
+                    yyb yybVar = c5bVar.e(4, 0).b;
+                    if (i22 < 0) {
+                        yybVar.getClass();
+                        braVar = new bra(yybVar, 0, 3);
+                        length = 3;
+                    } else if (i22 <= 999999) {
+                        byte[] bytes2 = Integer.toString(i22).getBytes(StandardCharsets.ISO_8859_1);
+                        int length2 = bytes2.length;
+                        yybVar.getClass();
+                        bra braVar2 = new bra(yybVar, length2, 3);
+                        int length3 = bytes2.length;
+                        int i23 = 0;
+                        while (i23 < length3) {
+                            i23++;
+                            braVar2 = new bra(braVar2, bytes2[i23] - 46, 4);
                         }
-                        h();
-                        throw new EOFException();
-                    }
-                    if (z) {
-                        ob3Var.f = 0;
-                        ob3Var.a(i + i6, false);
+                        length = (bytes2.length << 2) + 3;
+                        braVar = braVar2;
                     } else {
-                        ob3Var.m(1, false);
+                        te6.j("ECI code must be between 0 and 999999");
+                        return null;
                     }
-                    i4 = 0;
-                    i5 = i6;
-                    i2 = 0;
+                    c5bVar = new c5b(braVar, c5bVar.a, 0, c5bVar.d + length);
                 } else {
-                    i4++;
-                    if (i4 == 1) {
-                        this.d.a(m);
-                        i2 = m;
-                    } else if (i4 == 4) {
-                        break;
-                    }
-                    ob3Var.a(a - 4, false);
+                    te6.h(charset, "No ECI code for character set ");
+                    return null;
                 }
             }
+            List<c5b> singletonList = Collections.singletonList(c5bVar);
+            int i24 = 0;
+            while (true) {
+                boolean z2 = true;
+                i3 = 32;
+                if (i24 >= bytes.length) {
+                    break;
+                }
+                int i25 = i24 + 1;
+                ck0 ck0Var2 = ck0Var;
+                if (i25 < bytes.length) {
+                    b3 = bytes[i25];
+                } else {
+                    b3 = b4;
+                }
+                byte b6 = bytes[i24];
+                if (b6 != 13) {
+                    if (b6 != 44) {
+                        if (b6 != b5) {
+                            if (b6 == 58 && b3 == 32) {
+                                i18 = 5;
+                            }
+                            i18 = 0;
+                        } else {
+                            if (b3 == 32) {
+                                i18 = 3;
+                            }
+                            i18 = 0;
+                        }
+                    } else {
+                        if (b3 == 32) {
+                            i18 = i19;
+                        }
+                        i18 = 0;
+                    }
+                } else {
+                    if (b3 == 10) {
+                        i18 = i20;
+                    }
+                    i18 = 0;
+                }
+                if (i18 > 0) {
+                    LinkedList linkedList = new LinkedList();
+                    for (c5b c5bVar2 : singletonList) {
+                        c5b b7 = c5bVar2.b(i24);
+                        linkedList.add(b7.d(i19, i18));
+                        if (c5bVar2.a != i19) {
+                            linkedList.add(b7.e(i19, i18));
+                        }
+                        if (i18 == 3 || i18 == i19) {
+                            linkedList.add(b7.d(i20, 16 - i18).d(i20, 1));
+                        }
+                        if (c5bVar2.c > 0) {
+                            linkedList.add(c5bVar2.a(i24).a(i25));
+                        }
+                    }
+                    singletonList = aj5.a(linkedList);
+                    i24 = i25;
+                } else {
+                    LinkedList linkedList2 = new LinkedList();
+                    for (c5b c5bVar3 : singletonList) {
+                        char c2 = (char) (bytes[i24] & 255);
+                        int[][] iArr = aj5.c;
+                        int i26 = c5bVar3.a;
+                        if (iArr[i26][c2] > 0) {
+                            z = z2;
+                        } else {
+                            z = false;
+                        }
+                        ck0 ck0Var3 = ck0Var2;
+                        int i27 = 0;
+                        while (i27 <= i19) {
+                            boolean z3 = z2;
+                            int i28 = iArr[i27][c2];
+                            c5b c5bVar4 = ck0Var3;
+                            if (i28 > 0) {
+                                if (ck0Var3 == null) {
+                                    c5bVar4 = c5bVar3.b(i24);
+                                }
+                                c5b c5bVar5 = c5bVar4;
+                                if (!z || i27 == i26 || i27 == i20) {
+                                    linkedList2.add(c5bVar5.d(i27, i28));
+                                }
+                                if (!z && aj5.d[i26][i27] >= 0) {
+                                    linkedList2.add(c5bVar5.e(i27, i28));
+                                }
+                                ck0Var3 = c5bVar5;
+                            }
+                            i27++;
+                            z2 = z3;
+                            i19 = 4;
+                            i20 = 2;
+                            ck0Var3 = ck0Var3;
+                        }
+                        boolean z4 = z2;
+                        if (c5bVar3.c > 0 || iArr[i26][c2] == 0) {
+                            linkedList2.add(c5bVar3.a(i24));
+                        }
+                        z2 = z4;
+                        i19 = 4;
+                        i20 = 2;
+                    }
+                    singletonList = aj5.a(linkedList2);
+                }
+                i24++;
+                i19 = 4;
+                b4 = 0;
+                i20 = 2;
+                b5 = 46;
+                ck0Var = ck0Var2;
+            }
+            ck0 ck0Var4 = ck0Var;
+            int i29 = 1;
+            c5b c5bVar6 = (c5b) Collections.min(singletonList, new rx6((byte) 8));
+            c5bVar6.getClass();
+            ArrayList arrayList = new ArrayList();
+            for (yyb yybVar2 = c5bVar6.b(bytes.length).b; yybVar2 != null; yybVar2 = yybVar2.a) {
+                arrayList.add(yybVar2);
+            }
+            bk0 bk0Var2 = new bk0();
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                ((yyb) arrayList.get(size)).a(bk0Var2, bytes);
+            }
+            int i30 = bk0Var2.b;
+            int i31 = 11;
+            int z5 = rw6.z(i30, i, 100, 11);
+            int i32 = i30 + z5;
+            int[] iArr2 = ejd.a;
+            if (i2 != 0) {
+                if (i2 < 0) {
+                    i9 = 1;
+                } else {
+                    i9 = 0;
+                }
+                i10 = Math.abs(i2);
+                if (i9 != 0) {
+                    i3 = 4;
+                }
+                if (i10 <= i3) {
+                    if (i9 != 0) {
+                        i17 = 88;
+                    } else {
+                        i17 = 112;
+                    }
+                    i11 = (i17 + (i10 << 4)) * i10;
+                    i8 = iArr2[i10];
+                    int i33 = i11 - (i11 % i8);
+                    bk0Var = ejd.c(bk0Var2, i8);
+                    int i34 = bk0Var.b;
+                    if (z5 + i34 <= i33) {
+                        if (i9 != 0 && i34 > (i8 << 6)) {
+                            te6.j("Data to large for user specified layer");
+                            return ck0Var4;
+                        }
+                    } else {
+                        te6.j("Data to large for user specified layer");
+                        return ck0Var4;
+                    }
+                } else {
+                    te6.j(nf4.o(i2, "Illegal value ", " for layers"));
+                    return ck0Var4;
+                }
+            } else {
+                bk0 bk0Var3 = ck0Var4;
+                int i35 = 0;
+                int i36 = 0;
+                while (i35 <= 32) {
+                    if (i35 <= i21) {
+                        i4 = i29;
+                    } else {
+                        i4 = 0;
+                    }
+                    if (i4 != 0) {
+                        i5 = i35 + 1;
+                        i6 = 88;
+                    } else {
+                        i5 = i35;
+                        i6 = 112;
+                    }
+                    int i37 = (i6 + (i5 << 4)) * i5;
+                    if (i32 > i37) {
+                        i12 = i29;
+                        i7 = i36;
+                    } else {
+                        if (bk0Var3 != 0 && i36 == iArr2[i5]) {
+                            i7 = i36;
+                            bk0Var3 = bk0Var3;
+                        } else {
+                            i7 = iArr2[i5];
+                            bk0Var3 = ejd.c(bk0Var2, i7);
+                        }
+                        int i38 = i37 - (i37 % i7);
+                        if ((i4 == 0 || bk0Var3.b <= (i7 << 6)) && bk0Var3.b + z5 <= i38) {
+                            i8 = i7;
+                            bk0Var = bk0Var3;
+                            i9 = i4;
+                            i10 = i5;
+                            i11 = i37;
+                        } else {
+                            i12 = i29;
+                        }
+                    }
+                    i35++;
+                    i29 = i12;
+                    i21 = 3;
+                    i36 = i7;
+                    bk0Var3 = bk0Var3;
+                }
+                te6.j("Data too large for an Aztec code");
+                return ck0Var4;
+            }
+            bk0 b8 = ejd.b(bk0Var, i11, i8);
+            int i39 = bk0Var.b / i8;
+            bk0 bk0Var4 = new bk0();
+            if (i9 != 0) {
+                bk0Var4.b(i10 - 1, 2);
+                bk0Var4.b(i39 - 1, 6);
+                b2 = ejd.b(bk0Var4, 28, 4);
+            } else {
+                bk0Var4.b(i10 - 1, 5);
+                bk0Var4.b(i39 - 1, 11);
+                b2 = ejd.b(bk0Var4, 40, 4);
+                i31 = 14;
+            }
+            int i40 = i31 + (i10 << 2);
+            int[] iArr3 = new int[i40];
+            if (i9 != 0) {
+                for (int i41 = 0; i41 < i40; i41++) {
+                    iArr3[i41] = i41;
+                }
+                i13 = i40;
+            } else {
+                int i42 = i40 / 2;
+                i13 = i40 + 1 + (((i42 - 1) / 15) << 1);
+                int i43 = i13 / 2;
+                for (int i44 = 0; i44 < i42; i44++) {
+                    iArr3[(i42 - i44) - 1] = (i43 - i14) - 1;
+                    iArr3[i42 + i44] = (i44 / 15) + i44 + i43 + 1;
+                }
+            }
+            ck0 ck0Var5 = new ck0(i13, i13);
+            int i45 = 0;
+            int i46 = 0;
+            while (i45 < i10) {
+                int i47 = (i10 - i45) << 2;
+                if (i9 != 0) {
+                    i15 = 9;
+                } else {
+                    i15 = 12;
+                }
+                int i48 = i47 + i15;
+                int i49 = 0;
+                while (i49 < i48) {
+                    int i50 = i49 << 1;
+                    int i51 = 0;
+                    while (i51 < 2) {
+                        if (b8.d(i46 + i50 + i51)) {
+                            int i52 = i45 << 1;
+                            ck0Var5.c(iArr3[i52 + i51], iArr3[i52 + i49]);
+                        }
+                        if (b8.d((i48 << 1) + i46 + i50 + i51)) {
+                            int i53 = i45 << 1;
+                            i16 = i9;
+                            ck0Var5.c(iArr3[i53 + i49], iArr3[nf4.f(i40, i29, i53, i51)]);
+                        } else {
+                            i16 = i9;
+                        }
+                        if (b8.d((i48 << 2) + i46 + i50 + i51)) {
+                            int i54 = (i40 - 1) - (i45 << 1);
+                            ck0Var5.c(iArr3[i54 - i51], iArr3[i54 - i49]);
+                        }
+                        if (b8.d((i48 * 6) + i46 + i50 + i51)) {
+                            int i55 = i45 << 1;
+                            ck0Var5.c(iArr3[((i40 - 1) - i55) - i49], iArr3[i55 + i51]);
+                        }
+                        i51++;
+                        i9 = i16;
+                        i29 = 1;
+                    }
+                    i49++;
+                    i29 = 1;
+                }
+                i46 += i48 << 3;
+                i45++;
+                i29 = 1;
+            }
+            int i56 = i9;
+            int i57 = i13 / 2;
+            int i58 = 0;
+            if (i56 != 0) {
+                while (i58 < 7) {
+                    int i59 = (i57 - 3) + i58;
+                    if (b2.d(i58)) {
+                        ck0Var5.c(i59, i57 - 5);
+                    }
+                    if (b2.d(i58 + 7)) {
+                        ck0Var5.c(i57 + 5, i59);
+                    }
+                    if (b2.d(20 - i58)) {
+                        ck0Var5.c(i59, i57 + 5);
+                    }
+                    if (b2.d(27 - i58)) {
+                        ck0Var5.c(i57 - 5, i59);
+                    }
+                    i58++;
+                }
+            } else {
+                while (i58 < 10) {
+                    int i60 = (i58 / 5) + (i57 - 5) + i58;
+                    if (b2.d(i58)) {
+                        ck0Var5.c(i60, i57 - 7);
+                    }
+                    if (b2.d(i58 + 10)) {
+                        ck0Var5.c(i57 + 7, i60);
+                    }
+                    if (b2.d(29 - i58)) {
+                        ck0Var5.c(i60, i57 + 7);
+                    }
+                    if (b2.d(39 - i58)) {
+                        ck0Var5.c(i57 - 7, i60);
+                    }
+                    i58++;
+                }
+            }
+            if (i56 != 0) {
+                ejd.a(ck0Var5, i57, 5);
+            } else {
+                ejd.a(ck0Var5, i57, 7);
+                int i61 = 0;
+                int i62 = 0;
+                while (i61 < (i40 / 2) - 1) {
+                    for (int i63 = i57 & 1; i63 < i13; i63 += 2) {
+                        int i64 = i57 - i62;
+                        ck0Var5.c(i64, i63);
+                        int i65 = i57 + i62;
+                        ck0Var5.c(i65, i63);
+                        ck0Var5.c(i63, i64);
+                        ck0Var5.c(i63, i65);
+                    }
+                    i61 += 15;
+                    i62 += 16;
+                }
+            }
+            int i66 = ck0Var5.a;
+            int i67 = ck0Var5.b;
+            int max = Math.max(0, i66);
+            int max2 = Math.max(0, i67);
+            int min = Math.min(max / i66, max2 / i67);
+            int i68 = (max - (i66 * min)) / 2;
+            int i69 = (max2 - (i67 * min)) / 2;
+            ck0 ck0Var6 = new ck0(max, max2);
+            int i70 = 0;
+            while (i70 < i67) {
+                int i71 = i68;
+                int i72 = 0;
+                while (i72 < i66) {
+                    if (ck0Var5.b(i72, i70)) {
+                        ck0Var6.d(i71, i69, min, min);
+                    }
+                    i72++;
+                    i71 += min;
+                }
+                i70++;
+                i69 += min;
+            }
+            return ck0Var6;
         }
-        if (z) {
-            ob3Var.m(i + i5, false);
+        te6.h(lf0Var, "Can only encode AZTEC, but got ");
+        return null;
+    }
+
+    @Override
+    public final int r1() {
+        return 0;
+    }
+
+    @Override
+    public final void s(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3) {
+        if (i == i2) {
+            shortBuffer2.put(shortBuffer);
         } else {
-            ob3Var.f = 0;
+            te6.j("Illegal use of PassThroughAudioResampler");
         }
-        this.k = i2;
-        return true;
     }
 
     @Override
-    public final p84 a() {
-        return this;
+    public final Task then(Object obj) {
+        Void r1 = (Void) obj;
+        return Tasks.forResult(Boolean.TRUE);
     }
 
     @Override
-    public final void release() {
+    public final int u0() {
+        return 0;
     }
 
-    public ck7(int i) {
-        this(i, -9223372036854775807L);
+    @Override
+    public final float w0() {
+        return -1.0f;
+    }
+
+    @Override
+    public final float y0() {
+        return -1.0f;
+    }
+
+    @Override
+    public final Object then(Task task) {
+        yn ynVar = nc4.r;
+        return null;
     }
 }

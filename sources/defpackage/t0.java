@@ -11,42 +11,42 @@ public final class t0 extends ReplacementSpan {
     public static final int d = 0;
     public final byte a = 0;
     public final Paint b = new Paint(1);
-    public final mob c;
+    public final ppb c;
 
     public t0() {
-        mob mobVar = new mob("x50", 13.0f, hl.o1("fonts/num.otf"));
-        this.c = mobVar;
-        mobVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        ppb ppbVar = new ppb("x50", 13.0f, gl.o1("fonts/num.otf"));
+        this.c = ppbVar;
+        ppbVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         byte b = this.a;
         Paint paint2 = this.b;
-        mob mobVar = this.c;
+        ppb ppbVar = this.c;
         switch (b) {
             case 0:
                 float f2 = (i3 + i5) / 2.0f;
-                RectF rectF = hl.P;
-                rectF.set(f, f2 - hl.M(7.66f), mobVar.c + f + hl.M(6.66f), hl.M(7.66f) + f2);
+                RectF rectF = gl.P;
+                rectF.set(f, f2 - gl.M(7.66f), ppbVar.c + f + gl.M(6.66f), gl.M(7.66f) + f2);
                 canvas.saveLayerAlpha(rectF, 255, 31);
                 paint2.setColor(paint.getColor());
-                canvas.drawRoundRect(rectF, hl.M(5.0f), hl.M(5.0f), paint2);
-                this.c.c(f + hl.M(3.33f), f2, 1.0f, -1, canvas);
+                canvas.drawRoundRect(rectF, gl.M(5.0f), gl.M(5.0f), paint2);
+                this.c.c(f + gl.M(3.33f), f2, 1.0f, -1, canvas);
                 canvas.restore();
                 return;
             default:
-                float O = hl.O(14.66f);
+                float O = gl.O(14.66f);
                 float f3 = (i3 + i5) / 2.0f;
-                RectF rectF2 = hl.P;
+                RectF rectF2 = gl.P;
                 float f4 = O / 2.0f;
-                rectF2.set(f, f3 - f4, ((int) (mobVar.c + hl.M(10.0f))) + f, f4 + f3);
-                int i6 = xrb.z6;
-                paint2.setColor(xrb.p1(0.15f, xrb.w0(null, i6, false)));
-                canvas.drawRoundRect(rectF2, hl.M(4.0f), hl.M(4.0f), paint2);
-                int w0 = xrb.w0(null, i6, false);
+                rectF2.set(f, f3 - f4, ((int) (ppbVar.c + gl.M(10.0f))) + f, f4 + f3);
+                int i6 = zsb.z6;
+                paint2.setColor(zsb.p1(0.15f, zsb.w0(null, i6, false)));
+                canvas.drawRoundRect(rectF2, gl.M(4.0f), gl.M(4.0f), paint2);
+                int w0 = zsb.w0(null, i6, false);
                 float i7 = Utilities.i((paint.getAlpha() << 1) / 255.0f, 1.0f, 0.0f);
-                this.c.c(f + hl.M(5.0f), f3, i7, w0, canvas);
+                this.c.c(f + gl.M(5.0f), f3, i7, w0, canvas);
                 return;
         }
     }
@@ -58,17 +58,17 @@ public final class t0 extends ReplacementSpan {
         switch (this.a) {
             case 0:
                 f = this.c.c;
-                M = hl.M(6.66f);
+                M = gl.M(6.66f);
                 break;
             default:
                 f = this.c.c;
-                M = hl.M(10.0f);
+                M = gl.M(10.0f);
                 break;
         }
         return (int) (f + M);
     }
 
     public t0(int i) {
-        this.c = new mob(xd6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, hl.o());
+        this.c = new ppb(ue6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, gl.o());
     }
 }

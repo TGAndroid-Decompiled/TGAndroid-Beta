@@ -6,175 +6,100 @@ import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.text.InputFilter;
 import android.util.AttributeSet;
-import android.view.ActionMode;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-public final class lo extends Button implements xwb {
-    public final sv4 a;
-    public final pq b;
-    public ip c;
+import android.widget.CheckBox;
+public final class lo extends CheckBox implements ayb {
+    public final no a;
+    public final ow4 b;
+    public final oq c;
+    public hp d;
 
     public lo(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968648);
-        vwb.a(context);
-        zub.a(getContext(), this);
-        sv4 sv4Var = new sv4(this);
-        this.a = sv4Var;
-        sv4Var.h(attributeSet, 2130968648);
-        pq pqVar = new pq(this);
-        this.b = pqVar;
-        pqVar.f(attributeSet, 2130968648);
-        pqVar.b();
-        getEmojiTextViewHelper().a(attributeSet, 2130968648);
+        super(context, attributeSet, 2130968716);
+        yxb.a(context);
+        bwb.a(getContext(), this);
+        no noVar = new no(this);
+        this.a = noVar;
+        noVar.e(attributeSet, 2130968716);
+        ow4 ow4Var = new ow4(this);
+        this.b = ow4Var;
+        ow4Var.h(attributeSet, 2130968716);
+        oq oqVar = new oq(this);
+        this.c = oqVar;
+        oqVar.f(attributeSet, 2130968716);
+        getEmojiTextViewHelper().a(attributeSet, 2130968716);
     }
 
-    private ip getEmojiTextViewHelper() {
-        ip ipVar = this.c;
-        if (ipVar == null) {
-            ip ipVar2 = new ip(this);
-            this.c = ipVar2;
-            return ipVar2;
+    private hp getEmojiTextViewHelper() {
+        hp hpVar = this.d;
+        if (hpVar == null) {
+            hp hpVar2 = new hp(this);
+            this.d = hpVar2;
+            return hpVar2;
         }
-        return ipVar;
+        return hpVar;
     }
 
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.b();
+        ow4 ow4Var = this.b;
+        if (ow4Var != null) {
+            ow4Var.b();
         }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.b();
+        oq oqVar = this.c;
+        if (oqVar != null) {
+            oqVar.b();
         }
     }
 
     @Override
-    public int getAutoSizeMaxTextSize() {
-        if (enc.b) {
-            return super.getAutoSizeMaxTextSize();
+    public int getCompoundPaddingLeft() {
+        int compoundPaddingLeft = super.getCompoundPaddingLeft();
+        no noVar = this.a;
+        if (noVar != null) {
+            noVar.getClass();
         }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            return Math.round(pqVar.i.e);
-        }
-        return -1;
-    }
-
-    @Override
-    public int getAutoSizeMinTextSize() {
-        if (enc.b) {
-            return super.getAutoSizeMinTextSize();
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            return Math.round(pqVar.i.d);
-        }
-        return -1;
-    }
-
-    @Override
-    public int getAutoSizeStepGranularity() {
-        if (enc.b) {
-            return super.getAutoSizeStepGranularity();
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            return Math.round(pqVar.i.c);
-        }
-        return -1;
-    }
-
-    @Override
-    public int[] getAutoSizeTextAvailableSizes() {
-        if (enc.b) {
-            return super.getAutoSizeTextAvailableSizes();
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            return pqVar.i.f;
-        }
-        return new int[0];
-    }
-
-    @Override
-    public int getAutoSizeTextType() {
-        if (enc.b) {
-            if (super.getAutoSizeTextType() == 1) {
-                return 1;
-            }
-            return 0;
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            return pqVar.i.a;
-        }
-        return 0;
-    }
-
-    @Override
-    public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return t4f.d(super.getCustomSelectionActionModeCallback());
+        return compoundPaddingLeft;
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            return sv4Var.f();
+        ow4 ow4Var = this.b;
+        if (ow4Var != null) {
+            return ow4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            return sv4Var.g();
+        ow4 ow4Var = this.b;
+        if (ow4Var != null) {
+            return ow4Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportButtonTintList() {
+        no noVar = this.a;
+        if (noVar != null) {
+            return (ColorStateList) noVar.a;
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportButtonTintMode() {
+        no noVar = this.a;
+        if (noVar != null) {
+            return (PorterDuff.Mode) noVar.b;
         }
         return null;
     }
 
     public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.b.d();
+        return this.c.d();
     }
 
     public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.b.e();
-    }
-
-    @Override
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
-        accessibilityEvent.setClassName(Button.class.getName());
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        pq pqVar = this.b;
-        if (pqVar != null && !enc.b) {
-            pqVar.i.a();
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            zq zqVar = pqVar.i;
-            if (!enc.b && zqVar.f()) {
-                zqVar.a();
-            }
-        }
+        return this.c.e();
     }
 
     @Override
@@ -184,62 +109,53 @@ public final class lo extends Button implements xwb {
     }
 
     @Override
-    public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (enc.b) {
-            super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
-            return;
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.i(i, i2, i3, i4);
-        }
-    }
-
-    @Override
-    public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (enc.b) {
-            super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
-            return;
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.j(iArr, i);
-        }
-    }
-
-    @Override
-    public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (enc.b) {
-            super.setAutoSizeTextTypeWithDefaults(i);
-            return;
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.k(i);
-        }
-    }
-
-    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.i();
+        ow4 ow4Var = this.b;
+        if (ow4Var != null) {
+            ow4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.j(i);
+        ow4 ow4Var = this.b;
+        if (ow4Var != null) {
+            ow4Var.j(i);
         }
     }
 
     @Override
-    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(t4f.e(callback, this));
+    public void setButtonDrawable(Drawable drawable) {
+        super.setButtonDrawable(drawable);
+        no noVar = this.a;
+        if (noVar != null) {
+            if (noVar.e) {
+                noVar.e = false;
+                return;
+            }
+            noVar.e = true;
+            noVar.a();
+        }
+    }
+
+    @Override
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        oq oqVar = this.c;
+        if (oqVar != null) {
+            oqVar.b();
+        }
+    }
+
+    @Override
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        oq oqVar = this.c;
+        if (oqVar != null) {
+            oqVar.b();
+        }
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -248,66 +164,57 @@ public final class lo extends Button implements xwb {
 
     @Override
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((uoe) getEmojiTextViewHelper().b.b).a(inputFilterArr));
-    }
-
-    public void setSupportAllCaps(boolean z) {
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.a.setAllCaps(z);
-        }
+        super.setFilters(((upe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.p(colorStateList);
+        ow4 ow4Var = this.b;
+        if (ow4Var != null) {
+            ow4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        sv4 sv4Var = this.a;
-        if (sv4Var != null) {
-            sv4Var.q(mode);
+        ow4 ow4Var = this.b;
+        if (ow4Var != null) {
+            ow4Var.q(mode);
+        }
+    }
+
+    public void setSupportButtonTintList(ColorStateList colorStateList) {
+        no noVar = this.a;
+        if (noVar != null) {
+            noVar.a = colorStateList;
+            noVar.c = true;
+            noVar.a();
+        }
+    }
+
+    public void setSupportButtonTintMode(PorterDuff.Mode mode) {
+        no noVar = this.a;
+        if (noVar != null) {
+            noVar.b = mode;
+            noVar.d = true;
+            noVar.a();
         }
     }
 
     @Override
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        pq pqVar = this.b;
-        pqVar.l(colorStateList);
-        pqVar.b();
+        oq oqVar = this.c;
+        oqVar.l(colorStateList);
+        oqVar.b();
     }
 
     @Override
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        pq pqVar = this.b;
-        pqVar.m(mode);
-        pqVar.b();
+        oq oqVar = this.c;
+        oqVar.m(mode);
+        oqVar.b();
     }
 
     @Override
-    public final void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            pqVar.g(context, i);
-        }
-    }
-
-    @Override
-    public final void setTextSize(int i, float f) {
-        boolean z = enc.b;
-        if (z) {
-            super.setTextSize(i, f);
-            return;
-        }
-        pq pqVar = this.b;
-        if (pqVar != null) {
-            zq zqVar = pqVar.i;
-            if (!z && !zqVar.f()) {
-                zqVar.g(f, i);
-            }
-        }
+    public void setButtonDrawable(int i) {
+        setButtonDrawable(swd.a(getContext(), i));
     }
 }

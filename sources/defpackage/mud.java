@@ -1,21 +1,11 @@
 package defpackage;
+public abstract class mud {
+    public static final ga4 a;
+    public static final ga4[] b;
 
-import java.io.Serializable;
-public enum mud {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(kmd.class, kmd.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
-
-    mud(Class cls, Serializable serializable) {
-        this.a = cls;
+    static {
+        ga4 ga4Var = new ga4("register", -1, 1L, true);
+        a = ga4Var;
+        b = new ga4[]{ga4Var, new ga4("unregister", -1, 1L, true)};
     }
 }

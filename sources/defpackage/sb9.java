@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class sb9 {
+public interface sb9 {
+    float getX();
+
+    float getY();
 }

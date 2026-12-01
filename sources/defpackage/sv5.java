@@ -1,28 +1,23 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class sv5 extends c4 {
-    public static final Parcelable.Creator<sv5> CREATOR = new i9f((byte) 16);
-    public ArrayList a;
-    public String b;
-    public String c;
-    public ArrayList d;
-    public boolean e;
-    public String f;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.ActionBar.e;
+public final class sv5 extends l86 {
+    public final xv5 N;
+
+    public sv5(xv5 xv5Var, Context context, e eVar, yx0 yx0Var, boolean z) {
+        super(context, eVar, yx0Var, false, z);
+        this.N = xv5Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.h(parcel, 2, this.a);
-        u2f.l(parcel, 4, this.b);
-        u2f.l(parcel, 5, this.c);
-        u2f.h(parcel, 6, this.d);
-        boolean z = this.e;
-        u2f.q(parcel, 7, 4);
-        parcel.writeInt(z ? 1 : 0);
-        u2f.l(parcel, 8, this.f);
-        u2f.s(parcel, r);
+    public final void e(SpannableStringBuilder spannableStringBuilder) {
+        cw5 cw5Var = this.N.c;
+        px0 px0Var = cw5Var.c;
+        int i = cw5.d2;
+        h31 Q = new p31(px0Var, cw5Var.H0).Q(2131624029, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

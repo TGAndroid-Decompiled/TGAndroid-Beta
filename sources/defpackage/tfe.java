@@ -1,36 +1,17 @@
 package defpackage;
+public final class tfe implements dv7 {
+    public static final tfe a = new Object();
 
-import java.util.Iterator;
-public final class tfe extends xde {
-    public final transient gge s;
-    public final transient zfe w;
-
-    public tfe(gge ggeVar, zfe zfeVar) {
-        super((byte) 5);
-        this.s = ggeVar;
-        this.w = zfeVar;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+        throw new ClassCastException();
     }
 }

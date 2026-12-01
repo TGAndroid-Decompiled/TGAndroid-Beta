@@ -1,87 +1,79 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.WallpapersListActivity;
-public final class je2 implements View.OnClickListener {
-    public final byte a;
-    public final ye2 b;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class je2 extends FrameLayout implements ssb {
+    public final vsb a;
+    public final ImageView b;
+    public final ara c;
+    public final ara d;
+    public final ara e;
+    public final ie2 f;
+    public boolean h;
+    public boolean n;
 
-    public je2(ye2 ye2Var, byte b) {
-        this.a = b;
-        this.b = ye2Var;
+    public je2(Context context, vsb vsbVar) {
+        super(context);
+        this.a = vsbVar;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, rxe.e(52, 46, 51));
+        ara araVar = new ara(context);
+        this.c = araVar;
+        araVar.setTextSize(14);
+        araVar.setTypeface(gl.o());
+        addView(araVar, rxe.d(-1, 18.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
+        ara araVar2 = new ara(context);
+        this.d = araVar2;
+        araVar2.setTextSize(14);
+        kr7.i(araVar2);
+        addView(araVar2, rxe.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
+        ara araVar3 = new ara(context);
+        this.e = araVar3;
+        araVar3.setTextSize(14);
+        araVar3.l(ue6.M0(2131743917, null), false);
+        araVar3.setAlpha(0.0f);
+        addView(araVar3, rxe.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
+        ie2 ie2Var = new ie2(this, context, new iua());
+        this.f = ie2Var;
+        ie2Var.setRoundRadius(gl.M(6.0f));
+        addView(ie2Var, rxe.d(34, 34.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
+        updateColors();
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        ye2 ye2Var = this.b;
-        switch (b) {
-            case 0:
-                s12 s12Var = ye2Var.R1;
-                k12 k12Var = s12Var.v2;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
-                in inVar = ye2Var.T1;
-                if (k12Var == chatAttachAlertPhotoLayout) {
-                    inVar.setText(xd6.M0(2131752095, null));
-                    s12 s12Var2 = ye2Var.R1;
-                    if (s12Var2.l2 == null) {
-                        Context context = s12Var2.getContext();
-                        trb trbVar = s12Var2.J0;
-                        ?? k12Var2 = new k12(s12Var2, trbVar, context);
-                        k12Var2.r = hl.M(80.0f);
-                        k12Var2.x = (byte) 3;
-                        fu fuVar = new fu(k12Var2, context, trbVar, (byte) 7);
-                        k12Var2.n = fuVar;
-                        my0 my0Var = new my0(k12Var2, context);
-                        k12Var2.w = my0Var;
-                        fuVar.setAdapter(my0Var);
-                        fuVar.setClipToPadding(false);
-                        fuVar.setItemAnimator(null);
-                        fuVar.setLayoutAnimation(null);
-                        fuVar.setVerticalScrollBarEnabled(false);
-                        vsb.l(fuVar, 21, xrb.A5, trbVar);
-                        k12Var2.addView(fuVar, rwe.c(-1.0f, -1));
-                        fuVar.setOnScrollListener(new y(k12Var2, (byte) 17));
-                        ar0 ar0Var = new ar0(k12Var2, k12Var2.r, (byte) 1);
-                        k12Var2.s = ar0Var;
-                        ar0Var.O = new cr1(k12Var2, (byte) 1);
-                        fuVar.setLayoutManager(ar0Var);
-                        s12Var2.l2 = k12Var2;
-                        k12Var2.setDelegate(new gw(s12Var2, (byte) 4));
-                    }
-                    s12Var2.B1(s12Var2.l2);
-                    r22 r22Var = ye2Var.R1.l2;
-                    boolean z = ye2Var.G1;
-                    my0 my0Var2 = r22Var.w;
-                    ((ArrayList) my0Var2.e).clear();
-                    WallpapersListActivity.z0((ArrayList) my0Var2.e, z);
-                    my0Var2.f();
-                    return;
-                }
-                inVar.setText(xd6.M0(2131745257, null));
-                s12 s12Var3 = ye2Var.R1;
-                s12Var3.B1(s12Var3.d2);
-                return;
-            case 1:
-                if (ye2Var.K0()) {
-                    ye2Var.O0(true);
-                    ye2Var.V0(true);
-                    return;
-                }
-                ye2Var.dismiss();
-                return;
-            case 2:
-                if (ye2Var.M1 == null) {
-                    ye2Var.Q0(!ye2Var.G1);
-                    return;
-                }
-                return;
-            default:
-                ye2Var.F0(false);
-                return;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(zsb.lf));
+        hashSet.add(Integer.valueOf(zsb.nf));
+        hashSet.add(Integer.valueOf(zsb.Ol));
+        hashSet.add(Integer.valueOf(zsb.Xc));
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!this.n) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = zsb.lf;
+        vsb vsbVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(zsb.v0(i, vsbVar), PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(zsb.v0(zsb.nf, vsbVar));
+        int i2 = zsb.Ol;
+        int v0 = zsb.v0(i2, vsbVar);
+        ara araVar = this.d;
+        araVar.setTextColor(v0);
+        araVar.setLinkTextColor(zsb.v0(zsb.Xc, vsbVar));
+        this.e.setTextColor(zsb.v0(i2, vsbVar));
     }
 }

@@ -1,282 +1,195 @@
 package defpackage;
-public final class ae1 {
-    public final byte a;
-    public byte[] b;
-    public int c;
-    public int d;
-    public int e;
 
-    public ae1(int i, int i2) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.d = i2;
-        this.b = new byte[(i2 << 1) - 1];
-        this.e = 0;
-    }
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.support.v4.media.MediaMetadataCompat;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
+import java.lang.reflect.Field;
+import java.util.HashSet;
+public final class ae1 extends pda {
+    public static final oh6 m = new oh6("CastSession", null);
+    public final Context c;
+    public final HashSet d;
+    public final nid e;
+    public final zd1 f;
+    public final xmd g;
+    public final oqf h;
+    public hpd i;
+    public le9 j;
+    public CastDevice k;
+    public ksd l;
 
-    public final void a() {
-        boolean z;
-        int i;
-        int i2 = this.c;
-        if (i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0))) {
-            z = true;
-        } else {
-            z = false;
+    public ae1(Context context, String str, String str2, zd1 zd1Var, xmd xmdVar, oqf oqfVar) {
+        super(context, str, str2);
+        this.d = new HashSet();
+        this.c = context.getApplicationContext();
+        this.f = zd1Var;
+        this.g = xmdVar;
+        this.h = oqfVar;
+        ao5 f = f();
+        zfd zfdVar = new zfd(this);
+        oh6 oh6Var = bhd.a;
+        nid nidVar = null;
+        if (f != null) {
+            try {
+                nidVar = bhd.b(context).Z(zd1Var, f, zfdVar);
+            } catch (RemoteException | kk7 e) {
+                bhd.a.a(e, "Unable to call %s on %s.", "newCastSessionImpl", whd.class.getSimpleName());
+            }
         }
-        u0f.p(z);
+        this.e = nidVar;
     }
 
-    public final int b() {
-        return ((this.e - this.c) << 3) - this.d;
-    }
-
-    public final void c() {
-        if (this.d == 0) {
-            return;
-        }
-        this.d = 0;
-        this.c++;
-        a();
-    }
-
-    public final int d() {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u0f.p(z);
-        return this.c;
-    }
-
-    public final boolean e() {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 1:
-                if ((this.b[this.c] & (128 >> this.d)) != 0) {
-                    z = true;
-                } else {
-                    z = false;
+    public static void g(ae1 ae1Var, int i) {
+        oqf oqfVar = ae1Var.h;
+        if (oqfVar.q) {
+            oqfVar.q = false;
+            le9 le9Var = oqfVar.n;
+            if (le9Var != null) {
+                glf glfVar = oqfVar.m;
+                t1f.e("Must be called from the main thread.");
+                if (glfVar != null) {
+                    le9Var.i.remove(glfVar);
                 }
-                m();
-                return z;
-            default:
-                if ((((this.b[this.d] & 255) >> this.e) & 1) == 1) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                n(1);
-                return z2;
-        }
-    }
-
-    public final int f(int i) {
-        switch (this.a) {
-            case 1:
-                if (i == 0) {
-                    return 0;
-                }
-                this.d += i;
-                int i2 = 0;
-                while (true) {
-                    int i3 = this.d;
-                    if (i3 > 8) {
-                        int i4 = i3 - 8;
-                        this.d = i4;
-                        byte[] bArr = this.b;
-                        int i5 = this.c;
-                        this.c = i5 + 1;
-                        i2 |= (bArr[i5] & 255) << i4;
-                    } else {
-                        byte[] bArr2 = this.b;
-                        int i6 = this.c;
-                        int i7 = (i2 | ((bArr2[i6] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
-                        if (i3 == 8) {
-                            this.d = 0;
-                            this.c = i6 + 1;
+            }
+            oqfVar.c.T(null);
+            dn2 dn2Var = oqfVar.h;
+            if (dn2Var != null) {
+                dn2Var.K();
+                dn2Var.f = null;
+            }
+            dn2 dn2Var2 = oqfVar.i;
+            if (dn2Var2 != null) {
+                dn2Var2.K();
+                dn2Var2.f = null;
+            }
+            u07 u07Var = oqfVar.p;
+            if (u07Var != null) {
+                u07Var.p0(null, null);
+                oqfVar.p.s0(new MediaMetadataCompat(new Bundle()));
+                oqfVar.j(0, null);
+            }
+            u07 u07Var2 = oqfVar.p;
+            if (u07Var2 != null) {
+                u07Var2.m0(false);
+                h07 h07Var = (h07) oqfVar.p.b;
+                MediaSession mediaSession = h07Var.a;
+                h07Var.e.kill();
+                if (Build.VERSION.SDK_INT == 27) {
+                    try {
+                        Field declaredField = mediaSession.getClass().getDeclaredField("mCallback");
+                        declaredField.setAccessible(true);
+                        Handler handler = (Handler) declaredField.get(mediaSession);
+                        if (handler != null) {
+                            handler.removeCallbacksAndMessages(null);
                         }
-                        a();
-                        return i7;
+                    } catch (Exception e) {
+                        Log.w("MediaSessionCompat", "Exception happened while accessing MediaSession.mCallback.", e);
                     }
                 }
-            default:
-                int i8 = this.d;
-                int min = Math.min(i, 8 - this.e);
-                byte[] bArr3 = this.b;
-                int i9 = i8 + 1;
-                int i10 = ((bArr3[i8] & 255) >> this.e) & (255 >> (8 - min));
-                while (min < i) {
-                    i10 |= (bArr3[i9] & 255) << min;
-                    min += 8;
-                    i9++;
-                }
-                int i11 = i10 & ((-1) >>> (32 - i));
-                n(i);
-                return i11;
+                mediaSession.setCallback(null);
+                h07Var.b.a.set(null);
+                mediaSession.release();
+                oqfVar.p = null;
+            }
+            oqfVar.n = null;
+            oqfVar.o = null;
+            oqfVar.h();
+            if (i == 0) {
+                oqfVar.i();
+            }
+        }
+        hpd hpdVar = ae1Var.i;
+        if (hpdVar != null) {
+            wob b = xob.b();
+            b.a = pi5.e;
+            b.d = (char) 8403;
+            hpdVar.e(1, b.a());
+            hpdVar.h();
+            cb6 cb6Var = eo3.z(hpdVar.g, hpdVar.l, "castDeviceControllerListenerKey").b;
+            t1f.i(cb6Var, "Key must not be null");
+            hpdVar.c(cb6Var, 8415);
+            ae1Var.i = null;
+        }
+        ae1Var.k = null;
+        le9 le9Var2 = ae1Var.j;
+        if (le9Var2 != null) {
+            le9Var2.v(null);
+            ae1Var.j = null;
         }
     }
 
-    public final void g(int i, byte[] bArr) {
-        int i2 = i >> 3;
-        for (int i3 = 0; i3 < i2; i3++) {
-            byte[] bArr2 = this.b;
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            byte b = bArr2[i4];
-            int i6 = this.d;
-            byte b2 = (byte) (b << i6);
-            bArr[i3] = b2;
-            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
-        }
-        int i7 = i & 7;
-        if (i7 == 0) {
+    public static void h(ae1 ae1Var, String str, Task task) {
+        oh6 oh6Var = m;
+        nid nidVar = ae1Var.e;
+        if (nidVar == null) {
             return;
         }
-        byte b3 = (byte) (bArr[i2] & (255 >> i7));
-        bArr[i2] = b3;
-        int i8 = this.d;
-        if (i8 + i7 > 8) {
-            byte[] bArr3 = this.b;
-            int i9 = this.c;
-            this.c = i9 + 1;
-            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
-            i8 -= 8;
-            this.d = i8;
-        }
-        int i10 = i8 + i7;
-        this.d = i10;
-        byte[] bArr4 = this.b;
-        int i11 = this.c;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
-        if (i10 == 8) {
-            this.d = 0;
-            this.c = i11 + 1;
-        }
-        a();
-    }
-
-    public final long h(int i) {
-        if (i <= 32) {
-            int f = f(i);
-            String str = egc.a;
-            return f & 4294967295L;
-        }
-        int f2 = f(i - 32);
-        int f3 = f(32);
-        String str2 = egc.a;
-        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
-    }
-
-    public final void i(int i, byte[] bArr) {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u0f.p(z);
-        System.arraycopy(this.b, this.c, bArr, 0, i);
-        this.c += i;
-        a();
-    }
-
-    public final void j(int i, byte[] bArr) {
-        this.b = bArr;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-    }
-
-    public final void k(i18 i18Var) {
-        j(i18Var.c, i18Var.a);
-        l(i18Var.b << 3);
-    }
-
-    public final void l(int i) {
-        int i2 = i / 8;
-        this.c = i2;
-        this.d = i - (i2 << 3);
-        a();
-    }
-
-    public final void m() {
-        int i = this.d + 1;
-        this.d = i;
-        if (i == 8) {
-            this.d = 0;
-            this.c++;
-        }
-        a();
-    }
-
-    public final void n(int i) {
-        boolean z;
-        int i2;
-        switch (this.a) {
-            case 1:
-                int i3 = i / 8;
-                int i4 = this.c + i3;
-                this.c = i4;
-                int i5 = (i - (i3 << 3)) + this.d;
-                this.d = i5;
-                if (i5 > 7) {
-                    this.c = i4 + 1;
-                    this.d = i5 - 8;
+        try {
+            if (task.isSuccessful()) {
+                njf njfVar = (njf) task.getResult();
+                Status status = njfVar.a;
+                if (status.b()) {
+                    oh6Var.b("%s() -> success result", str);
+                    le9 le9Var = new le9(new gjd());
+                    ae1Var.j = le9Var;
+                    le9Var.v(ae1Var.i);
+                    ae1Var.j.p(new glf(ae1Var, (byte) 0));
+                    ae1Var.j.u();
+                    oqf oqfVar = ae1Var.h;
+                    le9 le9Var2 = ae1Var.j;
+                    t1f.e("Must be called from the main thread.");
+                    oqfVar.a(le9Var2, ae1Var.k);
+                    vr vrVar = njfVar.b;
+                    t1f.h(vrVar);
+                    String str2 = njfVar.c;
+                    String str3 = njfVar.d;
+                    t1f.h(str3);
+                    boolean z = njfVar.e;
+                    cid cidVar = (cid) nidVar;
+                    Parcel R = cidVar.R();
+                    pqd.c(R, vrVar);
+                    R.writeString(str2);
+                    R.writeString(str3);
+                    R.writeInt(z ? 1 : 0);
+                    cidVar.V(R, 4);
+                    return;
                 }
-                a();
+                oh6Var.b("%s() -> failure result", str);
+                int i = status.a;
+                cid cidVar2 = (cid) nidVar;
+                Parcel R2 = cidVar2.R();
+                R2.writeInt(i);
+                cidVar2.V(R2, 5);
                 return;
-            default:
-                int i6 = i / 8;
-                int i7 = this.d + i6;
-                this.d = i7;
-                int i8 = (i - (i6 << 3)) + this.e;
-                this.e = i8;
-                if (i8 > 7) {
-                    i7++;
-                    this.d = i7;
-                    i8 -= 8;
-                    this.e = i8;
-                }
-                if (i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0))) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                u0f.p(z);
+            }
+            Exception exception = task.getException();
+            if (exception instanceof zn) {
+                int statusCode = ((zn) exception).getStatusCode();
+                cid cidVar3 = (cid) nidVar;
+                Parcel R3 = cidVar3.R();
+                R3.writeInt(statusCode);
+                cidVar3.V(R3, 5);
                 return;
+            }
+            cid cidVar4 = (cid) nidVar;
+            Parcel R4 = cidVar4.R();
+            R4.writeInt(2476);
+            cidVar4.V(R4, 5);
+        } catch (RemoteException e) {
+            oh6Var.a(e, "Unable to call %s on %s.", "methods", nid.class.getSimpleName());
         }
     }
 
-    public final void o(int i) {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u0f.p(z);
-        this.c += i;
-        a();
-    }
-
-    public ae1(byte[] bArr) {
-        this.a = (byte) 2;
-        this.b = bArr;
-        this.c = bArr.length;
-    }
-
-    public ae1(int i, byte[] bArr) {
-        this.a = (byte) 1;
-        this.b = bArr;
-        this.e = i;
-    }
-
-    public ae1() {
-        this.a = (byte) 1;
-        this.b = egc.b;
+    public final void i(android.os.Bundle r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ae1.i(android.os.Bundle):void");
     }
 }

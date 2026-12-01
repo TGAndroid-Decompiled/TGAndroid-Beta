@@ -1,56 +1,43 @@
 package defpackage;
-public final class wfb implements s11 {
-    public final float[] a = new float[2];
-    public final xfb b;
 
-    public wfb(xfb xfbVar) {
-        this.b = xfbVar;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+public final class wfb extends it3 {
+    public final rgb c0;
+
+    public wfb(rgb rgbVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = rgbVar;
     }
 
     @Override
-    public final boolean a() {
-        return true;
+    public final void k0(boolean z) {
+        rgb rgbVar = this.c0;
+        rgbVar.p1.b(rgbVar.d1.getText());
+        rgbVar.p1.a(false, z, rgbVar.l0);
     }
 
     @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        xfb xfbVar = this.b;
-        jgb jgbVar = xfbVar.y0;
-        t98 w = jgbVar.w();
-        if (w == null) {
-            return 0;
+    public final void receivedAmplitude(double d) {
+        ia9 ia9Var = this.c0.P0;
+        if (ia9Var != null) {
+            ia9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
-        z88 z88Var = w.S0;
-        xfb xfbVar2 = jgbVar.s;
-        float[] fArr = this.a;
-        hl.q1(z88Var, xfbVar2, fArr);
-        return (int) (xfbVar.getMeasuredHeight() - (fArr[1] + z88Var.getMeasuredHeight()));
     }
 
     @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(w21 w21Var) {
-    }
-
-    @Override
-    public final void g(w21 w21Var) {
+    public final void toggleDual() {
+        int i;
+        super.toggleDual();
+        rgb rgbVar = this.c0;
+        rgbVar.G0.setValue(isDual());
+        pyb pybVar = rgbVar.G0;
+        if (isDual()) {
+            i = 2131754882;
+        } else {
+            i = 2131754883;
+        }
+        pybVar.setContentDescription(ue6.M0(i, null));
+        rgbVar.e0(rgbVar.B());
     }
 }

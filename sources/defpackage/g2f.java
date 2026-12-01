@@ -1,17 +1,19 @@
 package defpackage;
-public final class g2f implements cu7 {
-    public static final g2f a = new Object();
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class g2f extends c4 {
+    public static final Parcelable.Creator<g2f> CREATOR = new wre((byte) 20);
+    public final byte[] a;
+
+    public g2f(byte[] bArr) {
+        this.a = bArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.c(parcel, 2, this.a);
+        u3f.s(parcel, r);
     }
 }

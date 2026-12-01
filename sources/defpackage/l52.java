@@ -1,57 +1,70 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSessionWrapper;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.ShutterButton;
-public final class l52 implements joa {
-    public File a;
-    public boolean b;
-    public final trb c;
-    public final ex0 d;
-    public final ChatAttachAlertPhotoLayout e;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class l52 extends lc9 {
+    public final byte a;
+    public final p52 b;
 
-    public l52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, trb trbVar, ex0 ex0Var) {
-        this.e = chatAttachAlertPhotoLayout;
-        this.c = trbVar;
-        this.d = ex0Var;
+    public l52(p52 p52Var, byte b) {
+        this.a = b;
+        this.b = p52Var;
     }
 
-    public final void a() {
-        x52 x52Var;
-        boolean z;
-        boolean z2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
-        s12 s12Var = chatAttachAlertPhotoLayout.b;
-        ShutterButton shutterButton = chatAttachAlertPhotoLayout.l0;
-        if (!chatAttachAlertPhotoLayout.t0 && (x52Var = chatAttachAlertPhotoLayout.Q) != null && x52Var.getCameraSession() != null) {
-            if (shutterButton.getState() == koa.b) {
-                chatAttachAlertPhotoLayout.p0();
-                CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.Q.getCameraSession(), false);
-                shutterButton.a(koa.a);
-            } else if (!chatAttachAlertPhotoLayout.y0) {
-                irb.y(null, 2131749305, new e31(chatAttachAlertPhotoLayout.Q, this.c), null);
-            } else {
-                e eVar = s12Var.Z1;
-                if ((eVar instanceof cv1) && ((cv1) eVar).x()) {
-                    z = true;
-                } else {
+    @Override
+    public final void a(RecyclerView recyclerView, int i) {
+        ab9 ab9Var;
+        byte b = this.a;
+        p52 p52Var = this.b;
+        boolean z = true;
+        switch (b) {
+            case 0:
+                eu euVar = p52Var.g0;
+                j22 j22Var = p52Var.d;
+                if (i == 0) {
                     z = false;
                 }
-                File r0 = hl.r0(null, z);
-                boolean isSameTakePictureOrientation = chatAttachAlertPhotoLayout.Q.getCameraSession().isSameTakePictureOrientation();
-                CameraSessionWrapper cameraSession = chatAttachAlertPhotoLayout.Q.getCameraSession();
-                if (!(s12Var.Z1 instanceof cv1) && s12Var.N2 != 2) {
-                    z2 = false;
-                } else {
-                    z2 = true;
+                p52Var.c0 = z;
+                if (!z && p52Var.a0 != null) {
+                    p52Var.a0 = null;
                 }
-                cameraSession.setFlipFront(z2);
-                chatAttachAlertPhotoLayout.t0 = CameraController.getInstance().takePicture(r0, false, chatAttachAlertPhotoLayout.Q.getCameraSessionObject(), new j52(this, r0, isSameTakePictureOrientation, (byte) 0));
-                chatAttachAlertPhotoLayout.Q.startTakePictureAnimation(true);
-            }
+                if (i == 0) {
+                    int q0 = j22Var.q0();
+                    int i2 = j22Var.s;
+                    if (((j22Var.f3.b[0] - i2) - q0) + i2 < j22Var.N0() && (ab9Var = (ab9) euVar.L(0)) != null) {
+                        View view = ab9Var.a;
+                        if (view.getTop() > 0) {
+                            euVar.A0(0, view.getTop(), null);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (i == 1 && p52Var.u0 && p52Var.v0) {
+                    j22 j22Var2 = p52Var.d;
+                    j22Var2.j(j22Var2.getCurrentFocus());
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                p52 p52Var = this.b;
+                p52Var.w0();
+                if (p52Var.a0 != null) {
+                    p52Var.b0 += i2;
+                }
+                p52Var.d.q1(p52Var, i2);
+                return;
+            default:
+                return;
         }
     }
 }

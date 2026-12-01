@@ -1,27 +1,30 @@
 package defpackage;
-public final class tk7 implements Runnable {
-    public final byte a;
-    public final bl7 b;
 
-    public tk7(bl7 bl7Var, byte b) {
-        this.a = b;
-        this.b = bl7Var;
+import android.graphics.RuntimeShader;
+import java.util.Arrays;
+public final class tk7 {
+    public final RuntimeShader a;
+    public final float[] b = {1.0f, 1.0f, 0.0f, 0.0f};
+    public final float[] c = {1.0f, 1.0f, 0.0f, 0.0f};
+
+    public tk7(int i) {
+        lo3.c();
+        this.a = lo3.b(gl.w2(null, i));
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        bl7 bl7Var = this.b;
-        switch (b) {
-            case 0:
-                bl7Var.dismiss();
-                return;
-            case 1:
-                bl7Var.c1(true, false);
-                return;
-            default:
-                bl7Var.c1(true, false);
-                return;
+    public final void a(float[] fArr) {
+        float[] fArr2 = this.b;
+        if (!Arrays.equals(fArr, fArr2)) {
+            System.arraycopy(fArr, 0, fArr2, 0, 4);
+            this.a.setFloatUniform("transformGradient", fArr2);
+        }
+    }
+
+    public final void b(float[] fArr) {
+        float[] fArr2 = this.c;
+        if (!Arrays.equals(fArr, fArr2)) {
+            System.arraycopy(fArr, 0, fArr2, 0, 4);
+            this.a.setFloatUniform("transformPattern", fArr2);
         }
     }
 }

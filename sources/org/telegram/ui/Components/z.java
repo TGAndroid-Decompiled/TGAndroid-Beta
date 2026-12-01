@@ -13,13 +13,13 @@ public final class z extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         ThemeEditorView.EditorAlert editorAlert = this.a;
-        if (editorAlert.m1.getAdapter() == editorAlert.s1) {
-            f0 f0Var = editorAlert.p1.b;
+        if (editorAlert.i1.getAdapter() == editorAlert.o1) {
+            f0 f0Var = editorAlert.l1.b;
             f0Var.requestFocus();
-            hl.F3(f0Var);
+            gl.F3(f0Var);
         }
-        editorAlert.l1.setVisibility(8);
-        editorAlert.u1.setVisibility(8);
-        editorAlert.B1 = false;
+        editorAlert.h1.setVisibility(8);
+        editorAlert.q1.setVisibility(8);
+        editorAlert.x1 = false;
     }
 }

@@ -1,3 +1,23 @@
 package defpackage;
-public final class t51 extends Exception {
+
+import java.io.OutputStream;
+public final class t51 extends OutputStream {
+    public final String toString() {
+        return "ByteStreams.nullOutputStream()";
+    }
+
+    @Override
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        u1f.n(i, i2 + i, bArr.length);
+    }
+
+    @Override
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+    }
+
+    @Override
+    public final void write(int i) {
+    }
 }

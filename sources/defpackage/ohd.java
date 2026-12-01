@@ -1,4 +1,6 @@
 package defpackage;
-public interface ohd {
-    Object zzp();
+public @interface ohd {
+    int zza();
+
+    ghd zzb() default ghd.a;
 }

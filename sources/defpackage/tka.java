@@ -1,63 +1,67 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class tka extends yo {
-    public final byte c;
-    public final Object d;
-    public final ViewGroup e;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+public final class tka implements Runnable {
+    public final byte a;
+    public final hd[] b;
+    public final int c;
+    public final int d;
 
-    public tka(ViewGroup viewGroup, Object obj, byte b) {
-        this.c = b;
-        this.e = viewGroup;
-        this.d = obj;
+    public tka(hd[] hdVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = hdVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        ViewGroup viewGroup = this.e;
-        Object obj = this.d;
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        hd[] hdVarArr = this.b;
         switch (b) {
             case 0:
-                tla tlaVar = (tla) obj;
-                xa9 adapter = tlaVar.n.getAdapter();
-                yma ymaVar = (yma) viewGroup;
-                sma smaVar = ymaVar.L;
-                if (adapter == smaVar) {
-                    if (smaVar.d(i) != 2) {
-                        return 1;
-                    }
-                    return tlaVar.r.J;
-                } else if (ymaVar.y1(adapter) == -1) {
-                    return 1;
-                } else {
-                    ((vma) adapter).getClass();
-                    return 1;
+                hd hdVar = hdVarArr[0];
+                if (hdVar != null) {
+                    hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    hdVarArr[0].show();
+                    return;
                 }
-            case 1:
-                mdc mdcVar = (mdc) obj;
-                jdc jdcVar = ((odc) viewGroup).g3;
-                if (jdcVar == null) {
-                    return mdcVar.J;
-                }
-                acc G = jdcVar.G(i);
-                if (G != null && (i2 = G.v) != -1) {
-                    return i2;
-                }
-                return mdcVar.J;
+                return;
             default:
-                mdc mdcVar2 = (mdc) obj;
-                jdc jdcVar2 = ((odc) viewGroup).g3;
-                if (jdcVar2 == null) {
-                    return mdcVar2.J;
+                hd hdVar2 = hdVarArr[0];
+                if (hdVar2 != null) {
+                    hdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    hdVarArr[0].show();
+                    return;
                 }
-                acc G2 = jdcVar2.G(i);
-                if (G2 != null && (i3 = G2.v) != -1) {
-                    return i3;
-                }
-                return mdcVar2.J;
+                return;
         }
     }
 }

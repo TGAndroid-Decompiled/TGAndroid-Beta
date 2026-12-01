@@ -1,87 +1,226 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
-public final class w99 {
-    public final ra9 a;
-    public boolean d;
-    public final boolean e;
-    public final SparseArray b = new SparseArray();
-    public final HashSet c = new HashSet();
-    public final boolean f = true;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class w99 extends LinearLayout {
+    public final ArrayList a;
+    public final u99 b;
+    public final FrameLayout c;
+    public final FrameLayout d;
+    public final t96 e;
 
-    public w99(ra9 ra9Var, boolean z) {
-        this.a = ra9Var;
-        this.e = z;
-        ra9Var.setItemsEnterAnimator(this);
+    public w99(Context context) {
+        super(context);
+        this.a = new ArrayList();
+        setOrientation(1);
+        setClipChildren(false);
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.c = frameLayout;
+        frameLayout.setClipChildren(false);
+        FrameLayout frameLayout2 = new FrameLayout(getContext());
+        this.d = frameLayout2;
+        frameLayout2.setClipChildren(false);
+        frameLayout.addView(frameLayout2, rxe.d(-1, 70.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        xv8 xv8Var = new xv8(context, (byte) 2);
+        ImageView imageView = new ImageView(xv8Var.getContext());
+        imageView.setImageResource(2131232064);
+        xtb.s(imageView, zsb.E6, null, PorterDuff.Mode.SRC_ATOP);
+        xv8Var.addView(imageView);
+        frameLayout.addView(xv8Var, rxe.e(24, 24, 17));
+        u99 u99Var = new u99(context);
+        this.b = u99Var;
+        u99Var.setLayerType(2, null);
+        frameLayout.addView(u99Var, rxe.e(70, 70, 17));
+        addView(frameLayout, rxe.k(0.0f, 15.0f, 0.0f, 0.0f, -1, 70));
+        TextView textView = new TextView(context);
+        textView.setTypeface(gl.o());
+        textView.setText(ue6.M0(2131753306, null));
+        textView.setTextSize(1, 20.0f);
+        xtb.X(textView, zsb.G6, null);
+        addView(textView, rxe.t(-2, -2, 1, 0, 15, 0, 7));
+        t96 t96Var = new t96(getContext(), null);
+        this.e = t96Var;
+        t96Var.setTextSize(1, 14.0f);
+        t96Var.setGravity(1);
+        xtb.X(t96Var, zsb.j5, null);
+        t96Var.setLineSpacing(t96Var.getLineSpacingExtra(), t96Var.getLineSpacingMultiplier() * 1.1f);
+        addView(t96Var, rxe.t(-2, -2, 1, 28, 0, 28, 18));
     }
 
-    public final void a() {
-        ArrayList arrayList = this.g;
+    public final void a(ArrayList arrayList, TLRPC.Chat chat) {
+        ArrayList arrayList2;
+        FrameLayout frameLayout;
+        u99 u99Var;
+        FrameLayout frameLayout2;
+        FrameLayout frameLayout3;
+        ArrayList arrayList3 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
         int i = 0;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                ((AnimatorSet) arrayList2.get(i2)).end();
-                ((AnimatorSet) arrayList2.get(i2)).cancel();
-            }
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            arrayList3.add(fg7.s1(yfc.t0).M0(Long.valueOf(-bh3.n(((TL_stories.TL_myBoost) obj).peer))));
         }
-        arrayList.clear();
+        ArrayList arrayList4 = new ArrayList();
+        ArrayList arrayList5 = new ArrayList();
+        q53 q53Var = q53.f;
+        int size2 = arrayList3.size();
+        int i3 = 0;
         while (true) {
-            ArrayList arrayList3 = this.h;
-            int size = arrayList3.size();
-            ra9 ra9Var = this.a;
-            if (i < size) {
-                ra9Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
-                i++;
+            arrayList2 = this.a;
+            if (i3 >= size2) {
+                break;
+            }
+            Object obj2 = arrayList3.get(i3);
+            i3++;
+            TLRPC.Chat chat2 = (TLRPC.Chat) obj2;
+            if (!arrayList2.contains(chat2)) {
+                arrayList5.add(chat2);
+            }
+        }
+        int size3 = arrayList2.size();
+        int i4 = 0;
+        while (i4 < size3) {
+            Object obj3 = arrayList2.get(i4);
+            i4++;
+            TLRPC.Chat chat3 = (TLRPC.Chat) obj3;
+            if (!arrayList3.contains(chat3)) {
+                arrayList4.add(chat3);
+            }
+        }
+        ArrayList arrayList6 = new ArrayList();
+        int i5 = 0;
+        while (true) {
+            frameLayout = this.d;
+            if (i5 >= frameLayout.getChildCount()) {
+                break;
+            }
+            u99 u99Var2 = (u99) frameLayout.getChildAt(i5);
+            if (u99Var2.getTag() == null) {
+                arrayList6.add(u99Var2);
+            }
+            i5++;
+        }
+        int size4 = arrayList5.size();
+        int i6 = 0;
+        while (i6 < size4) {
+            Object obj4 = arrayList5.get(i6);
+            i6++;
+            TLRPC.Chat chat4 = (TLRPC.Chat) obj4;
+            u99 u99Var3 = new u99(getContext());
+            u99Var3.setLayerType(2, null);
+            u99Var3.d = chat4;
+            bc0 bc0Var = u99Var3.e;
+            bc0Var.p(chat4);
+            u99Var3.a.g(chat4, bc0Var);
+            int size5 = arrayList6.size();
+            frameLayout.addView(u99Var3, i, rxe.e(70, 70, 17));
+            u99Var3.setTranslationX(gl.M(23.0f) * (-size5));
+            u99Var3.setAlpha(0.0f);
+            u99Var3.setScaleX(0.1f);
+            u99Var3.setScaleY(0.1f);
+            ArrayList arrayList7 = arrayList5;
+            u99Var3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setInterpolator(q53Var).setDuration(200L).start();
+            if (size5 == 0) {
+                jv jvVar = u99Var3.b;
+                jvVar.setScaleY(1.0f);
+                jvVar.setScaleX(1.0f);
+                jvVar.setAlpha(1.0f);
+            }
+            arrayList5 = arrayList7;
+            i = 0;
+        }
+        ArrayList arrayList8 = arrayList5;
+        int size6 = arrayList4.size();
+        int i7 = 0;
+        while (true) {
+            int i8 = 1;
+            if (i7 >= size6) {
+                break;
+            }
+            Object obj5 = arrayList4.get(i7);
+            i7++;
+            TLRPC.Chat chat5 = (TLRPC.Chat) obj5;
+            int size7 = arrayList6.size();
+            int i9 = 0;
+            while (true) {
+                if (i9 < size7) {
+                    Object obj6 = arrayList6.get(i9);
+                    i9++;
+                    u99Var = (u99) obj6;
+                    if (u99Var.d == chat5) {
+                        break;
+                    }
+                } else {
+                    u99Var = null;
+                    break;
+                }
+            }
+            if (u99Var != null) {
+                u99Var.setTag("REMOVED");
+                u99Var.animate().alpha(0.0f).translationXBy(gl.M(23.0f)).scaleX(0.1f).scaleY(0.1f).setInterpolator(q53Var).setDuration(200L).setListener(new v99(this, u99Var)).start();
+                int size8 = arrayList6.size();
+                int i10 = 0;
+                int i11 = 0;
+                while (i11 < size8) {
+                    Object obj7 = arrayList6.get(i11);
+                    i11++;
+                    u99 u99Var4 = (u99) obj7;
+                    int size9 = arrayList6.size() - 1;
+                    if (u99Var4 != u99Var) {
+                        i10++;
+                        frameLayout3 = frameLayout;
+                        u99Var4.animate().translationX((-(size9 - i10)) * gl.M(23.0f)).setInterpolator(q53Var).setDuration(200L).start();
+                    } else {
+                        frameLayout3 = frameLayout;
+                    }
+                    frameLayout = frameLayout3;
+                    i8 = 1;
+                }
+                frameLayout2 = frameLayout;
+                if (m00.g(i8, arrayList6) == u99Var && arrayList6.size() > i8) {
+                    ((u99) m00.g(2, arrayList6)).b.setScaleY(0.1f);
+                    ((u99) arrayList6.get(arrayList6.size() - 2)).b.setScaleX(0.1f);
+                    ((u99) arrayList6.get(arrayList6.size() - 2)).b.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).setInterpolator(q53Var).start();
+                }
             } else {
-                arrayList3.clear();
-                this.b.clear();
-                ra9Var.invalidate();
-                this.d = true;
-                return;
+                frameLayout2 = frameLayout;
             }
+            frameLayout = frameLayout2;
         }
-    }
-
-    public final void b(int i) {
-        Animator ofFloat;
-        ra9 ra9Var = this.a;
-        int childCount = ra9Var.getChildCount();
-        ul4 ul4Var = null;
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = ra9Var.getChildAt(i2);
-            if (RecyclerView.S(childAt) >= 0 && (childAt instanceof ul4)) {
-                ul4Var = childAt;
-            }
+        FrameLayout frameLayout4 = frameLayout;
+        u99 u99Var5 = this.b;
+        if (u99Var5.d == null) {
+            u99Var5.d = chat;
+            bc0 bc0Var2 = u99Var5.e;
+            bc0Var2.p(chat);
+            u99Var5.a.g(chat, bc0Var2);
         }
-        fb9 layoutManager = ra9Var.getLayoutManager();
-        if (ul4Var != null && layoutManager != null) {
-            ra9Var.removeView(ul4Var);
-            this.c.add(ul4Var);
-            ra9Var.addView(ul4Var);
-            layoutManager.L(ul4Var);
-            if (this.f) {
-                ofFloat = ObjectAnimator.ofFloat(ul4Var, View.ALPHA, ul4Var.getAlpha(), 0.0f);
-            } else {
-                ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            }
-            ofFloat.addListener(new fh8(this, ul4Var, layoutManager));
-            ofFloat.start();
-            i--;
+        arrayList2.removeAll(arrayList4);
+        arrayList2.addAll(arrayList8);
+        FrameLayout frameLayout5 = this.c;
+        frameLayout5.animate().cancel();
+        if (!arrayList2.isEmpty() && arrayList2.size() != 1) {
+            frameLayout5.animate().setInterpolator(q53Var).translationX(gl.M(11.5f) * (arrayList2.size() - 1)).setDuration(200L).start();
+        } else {
+            frameLayout5.animate().setInterpolator(q53Var).translationX(0.0f).setDuration(200L).start();
         }
-        w32 w32Var = new w32(this, ul4Var, i, (byte) 3);
-        this.h.add(w32Var);
-        ra9Var.getViewTreeObserver().addOnPreDrawListener(w32Var);
+        u99Var5.animate().cancel();
+        frameLayout4.animate().cancel();
+        if (arrayList2.isEmpty()) {
+            frameLayout4.animate().setInterpolator(q53Var).translationX(0.0f).setDuration(200L).start();
+            u99Var5.animate().setInterpolator(q53Var).translationX(0.0f).setDuration(200L).start();
+            return;
+        }
+        frameLayout4.animate().setInterpolator(q53Var).translationX(-gl.M(48.0f)).setDuration(200L).start();
+        u99Var5.animate().setInterpolator(q53Var).translationX(gl.M(48.0f)).setDuration(200L).start();
     }
 }

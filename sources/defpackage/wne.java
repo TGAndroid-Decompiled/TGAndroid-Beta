@@ -1,40 +1,31 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import org.telegram.messenger.Utilities;
 public abstract class wne {
-    public static float[] a;
-
-    public static int a(int i, boolean z) {
-        float f;
-        float[] fArr = a;
-        if (fArr == null) {
-            fArr = new float[3];
-            a = fArr;
-        }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = a;
-        float f2 = fArr2[2];
-        if (z) {
-            f = -0.05f;
-        } else {
-            f = 0.07f;
-        }
-        fArr2[2] = Utilities.i(f2 + f, 0.85f, 0.15f);
-        float[] fArr3 = a;
-        float f3 = fArr3[1];
-        if (f3 > 0.1f && f3 <= 0.95f) {
-            if (f3 <= 0.5f) {
-                fArr3[1] = Utilities.i(f3 + 0.2f, 1.0f, 0.0f);
-            } else if (f3 > 0.8f) {
-                fArr3[1] = Utilities.i(f3 - 0.4f, 1.0f, 0.0f);
+    public static final Object a(long j, dy2 dy2Var) {
+        if (j > 0) {
+            jb1 jb1Var = new jb1(1, pve.a(dy2Var));
+            jb1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(jb1Var.e).b(j, jb1Var);
+            }
+            Object q = jb1Var.q();
+            if (q == zy2.a) {
+                return q;
             }
         }
-        return Color.HSVToColor(a);
+        return gec.a;
     }
 
-    public static int[] b(Bitmap bitmap, boolean z) {
-        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
+    public static final cf3 b(qy2 qy2Var) {
+        cf3 cf3Var;
+        oy2 oy2Var = qy2Var.get(tk2.b);
+        if (oy2Var instanceof cf3) {
+            cf3Var = (cf3) oy2Var;
+        } else {
+            cf3Var = null;
+        }
+        if (cf3Var == null) {
+            return hc3.a;
+        }
+        return cf3Var;
     }
 }

@@ -1,122 +1,156 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.ui.Components.r;
-public final class rab extends yx7 {
-    public final Context c;
-    public final jgb d;
-    public final j63 e;
-    public final zfb f;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class rab implements Runnable {
+    public final byte a;
+    public final tab b;
+    public final ui7 c;
 
-    public rab(zfb zfbVar, Context context, jgb jgbVar, j63 j63Var) {
-        this.f = zfbVar;
-        this.c = context;
-        this.d = jgbVar;
-        this.e = j63Var;
+    public rab(tab tabVar, ui7 ui7Var, byte b) {
+        this.a = b;
+        this.b = tabVar;
+        this.c = ui7Var;
     }
 
     @Override
-    public final void a(emc emcVar, Object obj) {
-        FrameLayout frameLayout = (FrameLayout) obj;
-        emcVar.removeView(frameLayout);
-        t98 t98Var = (t98) frameLayout.getChildAt(0);
-        hl.C2(t98Var);
-        this.f.Q0.add(t98Var);
-    }
-
-    @Override
-    public final int b() {
-        zfb zfbVar = this.f;
-        ArrayList arrayList = zfbVar.y0;
-        if (arrayList != null) {
-            return arrayList.size();
-        }
-        return zfbVar.B0.size();
-    }
-
-    @Override
-    public final Object e(emc emcVar, int i) {
-        t98 qabVar;
-        long B0;
-        Context context = this.c;
-        zfb zfbVar = this.f;
-        sab sabVar = new sab(zfbVar, context);
-        ArrayList arrayList = zfbVar.Q0;
-        boolean isEmpty = arrayList.isEmpty();
-        jgb jgbVar = this.d;
-        if (!isEmpty) {
-            qabVar = (t98) arrayList.remove(0);
-            qabVar.e1.a.getImageReceiver().v0(true, true);
-            if (qabVar.U1 != null) {
-                qabVar.R1.z1();
-                qabVar.R1.setAlpha(1.0f - qabVar.T3);
-            }
-            w79 w79Var = qabVar.V1;
-            if (w79Var != null) {
-                w79Var.k();
-            }
-            w79 w79Var2 = qabVar.h3;
-            if (w79Var2 != null) {
-                w79Var2.k();
-            }
-            r rVar = qabVar.z2;
-            if (rVar != null) {
-                hl.C2(rVar);
-                qabVar.z2.m();
-                qabVar.z2 = null;
-            }
-            qabVar.setActive(false);
-            qabVar.setIsVisible(false);
-            qabVar.B2 = false;
-            qabVar.E2.e(false, 0.0f);
-            qabVar.b1 = null;
-            qabVar.Y2 = false;
-            qabVar.f0();
-        } else {
-            qabVar = new qab(this, this.c, jgbVar, zfbVar.I0, this.e);
-        }
-        sabVar.a = qabVar;
-        qabVar.setAccount(zfbVar.z0);
-        qabVar.setDelegate(zfbVar.C0);
-        qabVar.setLongpressed(jgbVar.a1);
-        sabVar.setTag(Integer.valueOf(i));
-        ArrayList arrayList2 = zfbVar.y0;
-        if (arrayList2 != null) {
-            if (jgbVar.R0) {
-                i = (arrayList2.size() - 1) - i;
-            }
-            ArrayList arrayList3 = (ArrayList) arrayList2.get(i);
-            sabVar.c = arrayList3;
-            s9b s9bVar = jgbVar.O0;
-            if (!(s9bVar instanceof n9b) && !(s9bVar instanceof u9b)) {
-                sabVar.b = zfbVar.x0;
-            } else {
-                a77 f = s9bVar.f(((Integer) arrayList3.get(0)).intValue());
-                if (f == null) {
-                    B0 = zfbVar.x0;
-                } else {
-                    B0 = a77.B0(f.k);
+    public final void run() {
+        tab tabVar;
+        long j;
+        long j2;
+        TLRPC.Peer peer;
+        byte b = this.a;
+        boolean z = true;
+        ui7 ui7Var = this.c;
+        switch (b) {
+            case 0:
+                tab tabVar2 = this.b;
+                long j3 = tabVar2.d;
+                ArrayList arrayList = new ArrayList();
+                HashSet hashSet = new HashSet();
+                HashSet hashSet2 = new HashSet();
+                HashSet hashSet3 = new HashSet();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    sQLiteCursor = ui7Var.y(tabVar2.f, tabVar2.e, j3);
+                    while (sQLiteCursor.next()) {
+                        NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
+                        if (byteBufferValue != null) {
+                            TL_stories.StoryItem TLdeserialize = TL_stories.StoryItem.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(z), z);
+                            TLdeserialize.dialogId = j3;
+                            TLdeserialize.messageId = TLdeserialize.id;
+                            z77 z77Var = new z77(tabVar2.c, TLdeserialize);
+                            ArrayList<TLRPC.PrivacyRule> arrayList5 = TLdeserialize.privacy;
+                            tabVar = tabVar2;
+                            try {
+                                int size = arrayList5.size();
+                                j = j3;
+                                int i = 0;
+                                while (i < size) {
+                                    TLRPC.PrivacyRule privacyRule = arrayList5.get(i);
+                                    i++;
+                                    TLRPC.PrivacyRule privacyRule2 = privacyRule;
+                                    int i2 = size;
+                                    if (privacyRule2 instanceof TLRPC.TL_privacyValueDisallowUsers) {
+                                        hashSet2.addAll(((TLRPC.TL_privacyValueDisallowUsers) privacyRule2).users);
+                                    } else if (privacyRule2 instanceof TLRPC.TL_privacyValueAllowUsers) {
+                                        hashSet2.addAll(((TLRPC.TL_privacyValueAllowUsers) privacyRule2).users);
+                                    }
+                                    size = i2;
+                                }
+                                TL_stories.StoryFwdHeader storyFwdHeader = TLdeserialize.fwd_from;
+                                if (storyFwdHeader != null && (peer = storyFwdHeader.from) != null) {
+                                    j2 = 0;
+                                    long n = bh3.n(peer);
+                                    if (n >= 0) {
+                                        hashSet2.add(Long.valueOf(n));
+                                    } else {
+                                        hashSet3.add(Long.valueOf(-n));
+                                    }
+                                } else {
+                                    j2 = 0;
+                                }
+                                for (int i3 = 0; i3 < TLdeserialize.media_areas.size(); i3++) {
+                                    if (TLdeserialize.media_areas.get(i3) instanceof TL_stories.TL_mediaAreaChannelPost) {
+                                        hashSet3.add(Long.valueOf(((TL_stories.TL_mediaAreaChannelPost) TLdeserialize.media_areas.get(i3)).channel_id));
+                                    }
+                                }
+                                TLRPC.Peer peer2 = TLdeserialize.from_id;
+                                if (peer2 != null) {
+                                    long n2 = bh3.n(peer2);
+                                    if (n2 >= j2) {
+                                        hashSet2.add(Long.valueOf(n2));
+                                    } else {
+                                        hashSet3.add(Long.valueOf(-n2));
+                                    }
+                                }
+                                z77Var.r0(false);
+                                arrayList2.add(z77Var);
+                                byteBufferValue.reuse();
+                                if (sQLiteCursor.intValue(1) == 1) {
+                                    hashSet.add(Integer.valueOf(TLdeserialize.id));
+                                }
+                                int intValue = sQLiteCursor.intValue(2);
+                                if (intValue > 0) {
+                                    arrayList.add(Utilities.j(intValue, arrayList.size() - 1, 0), Integer.valueOf(TLdeserialize.id));
+                                }
+                            } catch (Throwable th) {
+                                th = th;
+                                try {
+                                    ui7Var.p(th, true);
+                                    break;
+                                } finally {
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                }
+                            }
+                        } else {
+                            tabVar = tabVar2;
+                            j = j3;
+                        }
+                        tabVar2 = tabVar;
+                        j3 = j;
+                        z = true;
+                    }
+                    tabVar = tabVar2;
+                    sQLiteCursor.dispose();
+                    if (!hashSet2.isEmpty()) {
+                        ui7Var.n0(arrayList3, hashSet2);
+                    }
+                    if (!hashSet3.isEmpty()) {
+                        ui7Var.R(TextUtils.join(",", hashSet3), arrayList4);
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    tabVar = tabVar2;
                 }
-                sabVar.b = B0;
-            }
-        } else {
-            sabVar.c = null;
-            sabVar.b = ((Long) zfbVar.B0.get(i)).longValue();
+                gl.d3(new j6a(tabVar, arrayList2, arrayList, arrayList3, arrayList4, hashSet, (byte) 12));
+                return;
+            default:
+                tab tabVar3 = this.b;
+                try {
+                    SQLiteDatabase sQLiteDatabase = ui7Var.b;
+                    Locale locale = Locale.US;
+                    long j4 = tabVar3.d;
+                    byte b2 = tabVar3.e;
+                    sQLiteDatabase.executeFast("DELETE FROM profile_stories WHERE dialog_id = " + j4 + " AND type = " + ((int) b2)).stepThis().dispose();
+                } catch (Throwable th3) {
+                    ui7Var.p(th3, true);
+                }
+                gl.d3(new qab(tabVar3, (byte) 2));
+                return;
         }
-        sabVar.addView(qabVar);
-        qabVar.requestLayout();
-        emcVar.addView(sabVar);
-        return sabVar;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
-        }
-        return false;
     }
 }

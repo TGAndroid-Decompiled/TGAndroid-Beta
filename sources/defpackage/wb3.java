@@ -1,230 +1,209 @@
 package defpackage;
 
+import android.content.Context;
 import android.net.Uri;
-import android.os.SystemClock;
-import java.io.IOException;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
 import java.util.Map;
-public final class wb3 implements tc6 {
-    public final Uri a;
-    public final HashSet b;
-    public final wz6 c;
-    public final t73 d;
-    public ij5 e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public boolean s;
-    public IOException w;
-    public boolean x;
-    public final yb3 y;
+public final class wb3 implements n83 {
+    public final Context a;
+    public final ArrayList b;
+    public final n83 c;
+    public tc4 d;
+    public jx e;
+    public xw2 f;
+    public n83 h;
+    public ldc n;
+    public g83 r;
+    public k79 s;
+    public n83 w;
 
-    public wb3(yb3 yb3Var, Uri uri, String str) {
-        this.y = yb3Var;
-        this.a = uri;
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        hashSet.add(str);
-        this.c = new wz6("DefaultHlsPlaylistTracker:MediaPlaylist");
-        this.d = ((r73) yb3Var.a.b).createDataSource();
+    public wb3(Context context, n83 n83Var) {
+        this.a = context.getApplicationContext();
+        n83Var.getClass();
+        this.c = n83Var;
+        this.b = new ArrayList();
     }
 
-    @Override
-    public final void R0(wc6 wc6Var, long j, long j2, int i) {
-        n18 n18Var = (n18) wc6Var;
-        qc6 qc6Var = new qc6(n18Var.a, n18Var.b, j);
-        if (i != 0) {
-            v5b v5bVar = n18Var.d;
-            qc6Var.d = v5bVar.c;
-            qc6Var.e = v5bVar.d;
-            qc6Var.f = j2;
-            qc6Var.g = v5bVar.b;
+    public static void f(n83 n83Var, v7c v7cVar) {
+        if (n83Var != null) {
+            n83Var.addTransferListener(v7cVar);
         }
-        this.y.f.v(new rc6(qc6Var), n18Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
     }
 
-    public final Uri a() {
-        String str;
-        ij5 ij5Var = this.e;
-        Uri uri = this.a;
-        if (ij5Var != null) {
-            hj5 hj5Var = ij5Var.v;
-            if (hj5Var.a != -9223372036854775807L || hj5Var.e) {
-                Uri.Builder buildUpon = uri.buildUpon();
-                ij5 ij5Var2 = this.e;
-                if (ij5Var2.v.e) {
-                    buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(ij5Var2.k + ij5Var2.r.size()));
-                    ij5 ij5Var3 = this.e;
-                    if (ij5Var3.n != -9223372036854775807L) {
-                        sq5 sq5Var = ij5Var3.s;
-                        int size = sq5Var.size();
-                        if (!sq5Var.isEmpty() && ((dj5) wue.b(sq5Var)).y) {
-                            size--;
-                        }
-                        buildUpon.appendQueryParameter("_HLS_part", String.valueOf(size));
-                    }
-                }
-                hj5 hj5Var2 = this.e.v;
-                if (hj5Var2.a != -9223372036854775807L) {
-                    if (hj5Var2.b) {
-                        str = "v2";
-                    } else {
-                        str = "YES";
-                    }
-                    buildUpon.appendQueryParameter("_HLS_skip", str);
-                }
-                return buildUpon.build();
-            }
-        }
-        return uri;
-    }
-
-    public final void b(Uri uri) {
-        yb3 yb3Var = this.y;
-        m18 a = yb3Var.b.a(yb3Var.w, this.e);
-        Map map = Collections.EMPTY_MAP;
-        u0f.l(uri, "The uri must be set.");
-        a3d a3dVar = new a3d(this.d, new z73(uri, 1, null, map, 0L, -1L, null, 1), a);
-        xi5 xi5Var = yb3Var.y;
-        String str = null;
-        if (xi5Var != null && xi5Var.k) {
-            xb3 xb3Var = (xb3) yb3Var.d.get(this.a);
-            HashSet hashSet = this.b;
-            if (xb3Var != null) {
-                String str2 = xb3Var.a.d;
-                if (hashSet.contains(str2)) {
-                    str = str2;
-                }
-            }
-            str = (String) wue.a(hashSet, null);
-        }
-        a3dVar.e = str;
-        n18 n18Var = new n18(a3dVar);
-        this.c.t0(n18Var, this, yb3Var.c.v3(n18Var.c));
-    }
-
-    public final void c(Uri uri) {
-        this.r = 0L;
-        if (!this.s) {
-            wz6 wz6Var = this.c;
-            if (!wz6Var.X() && !wz6Var.T()) {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                long j = this.n;
-                if (elapsedRealtime < j) {
-                    this.s = true;
-                    this.y.n.postDelayed(new mv2(this, uri, (byte) 27), j - elapsedRealtime);
-                    return;
-                }
-                b(uri);
+    public final void a(n83 n83Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                n83Var.addTransferListener((v7c) arrayList.get(i));
+                i++;
+            } else {
+                return;
             }
         }
     }
 
     @Override
-    public final uc6 c2(wc6 wc6Var, long j, long j2, IOException iOException, int i) {
+    public final void addTransferListener(v7c v7cVar) {
+        v7cVar.getClass();
+        this.c.addTransferListener(v7cVar);
+        this.b.add(v7cVar);
+        f(this.d, v7cVar);
+        f(this.e, v7cVar);
+        f(this.f, v7cVar);
+        f(this.h, v7cVar);
+        f(this.n, v7cVar);
+        f(this.r, v7cVar);
+        f(this.s, v7cVar);
+    }
+
+    @Override
+    public final void close() {
+        n83 n83Var = this.w;
+        if (n83Var != null) {
+            try {
+                n83Var.close();
+            } finally {
+                this.w = null;
+            }
+        }
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        n83 n83Var = this.w;
+        if (n83Var == null) {
+            return Collections.EMPTY_MAP;
+        }
+        return n83Var.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        n83 n83Var = this.w;
+        if (n83Var == null) {
+            return null;
+        }
+        return n83Var.getUri();
+    }
+
+    @Override
+    public final long open(t83 t83Var) {
         boolean z;
-        int i2;
-        uc6 uc6Var;
-        n18 n18Var = (n18) wc6Var;
-        uc6 uc6Var2 = wz6.y;
-        long j3 = n18Var.a;
-        byte b = n18Var.c;
-        qc6 qc6Var = new qc6(j3, n18Var.b, j);
-        v5b v5bVar = n18Var.d;
-        qc6Var.d = v5bVar.c;
-        qc6Var.e = v5bVar.d;
-        qc6Var.f = j2;
-        qc6Var.g = v5bVar.b;
-        rc6 rc6Var = new rc6(qc6Var);
-        if (v5bVar.c.getQueryParameter("_HLS_msn") != null) {
+        n83 n83Var;
+        if (this.w == null) {
             z = true;
         } else {
             z = false;
         }
-        boolean z2 = iOException instanceof oj5;
-        Uri uri = this.a;
-        yb3 yb3Var = this.y;
-        if (z || z2) {
-            if (iOException instanceof qk5) {
-                i2 = ((qk5) iOException).c;
+        u1f.p(z);
+        Uri uri = t83Var.a;
+        String scheme = uri.getScheme();
+        String str = ghc.a;
+        String scheme2 = uri.getScheme();
+        boolean isEmpty = TextUtils.isEmpty(scheme2);
+        Context context = this.a;
+        if (!isEmpty && !Objects.equals(scheme2, "file")) {
+            if ("asset".equals(scheme)) {
+                if (this.e == null) {
+                    jx jxVar = new jx(context);
+                    this.e = jxVar;
+                    a(jxVar);
+                }
+                n83Var = this.e;
+                this.w = n83Var;
+            } else if ("content".equals(scheme)) {
+                if (this.f == null) {
+                    xw2 xw2Var = new xw2(context);
+                    this.f = xw2Var;
+                    a(xw2Var);
+                }
+                n83Var = this.f;
+                this.w = n83Var;
             } else {
-                i2 = Integer.MAX_VALUE;
+                boolean equals = "rtmp".equals(scheme);
+                n83 n83Var2 = this.c;
+                if (equals) {
+                    n83Var = this.h;
+                    if (n83Var == null) {
+                        try {
+                            n83 n83Var3 = (n83) Class.forName("androidx.media3.datasource.rtmp.RtmpDataSource").getConstructor(null).newInstance(null);
+                            this.h = n83Var3;
+                            a(n83Var3);
+                        } catch (ClassNotFoundException unused) {
+                            xkd.f("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
+                        } catch (Exception e) {
+                            hic.g("Error instantiating RTMP extension", e);
+                            return 0L;
+                        }
+                        n83 n83Var4 = this.h;
+                        if (n83Var4 == null) {
+                            this.h = n83Var2;
+                        } else {
+                            n83Var2 = n83Var4;
+                        }
+                        n83Var = n83Var2;
+                    }
+                    this.w = n83Var;
+                } else if ("udp".equals(scheme)) {
+                    if (this.n == null) {
+                        ldc ldcVar = new ldc();
+                        this.n = ldcVar;
+                        a(ldcVar);
+                    }
+                    n83Var = this.n;
+                    this.w = n83Var;
+                } else if ("data".equals(scheme)) {
+                    if (this.r == null) {
+                        ?? cg0Var = new cg0(false);
+                        this.r = cg0Var;
+                        a(cg0Var);
+                    }
+                    n83Var = this.r;
+                    this.w = n83Var;
+                } else if (!"rawresource".equals(scheme) && !"android.resource".equals(scheme)) {
+                    this.w = n83Var2;
+                    n83Var = n83Var2;
+                } else {
+                    if (this.s == null) {
+                        k79 k79Var = new k79(context);
+                        this.s = k79Var;
+                        a(k79Var);
+                    }
+                    n83Var = this.s;
+                    this.w = n83Var;
+                }
             }
-            if (z2 || i2 == 400 || i2 == 503) {
-                this.n = SystemClock.elapsedRealtime();
-                c(uri);
-                kp kpVar = yb3Var.f;
-                String str = egc.a;
-                kpVar.s(rc6Var, b, iOException, true);
-                return uc6Var2;
-            }
-        }
-        ed edVar = new ed(iOException, i, (byte) 8);
-        Iterator it = yb3Var.e.iterator();
-        boolean z3 = false;
-        while (it.hasNext()) {
-            z3 |= !((rj5) it.next()).b(uri, edVar, false);
-        }
-        obf obfVar = yb3Var.c;
-        if (z3) {
-            obfVar.getClass();
-            long w3 = obf.w3(edVar);
-            if (w3 != -9223372036854775807L) {
-                uc6Var = new uc6(0, w3);
-            } else {
-                uc6Var = wz6.E;
-            }
-            uc6Var2 = uc6Var;
-        }
-        boolean a = uc6Var2.a();
-        yb3Var.f.s(rc6Var, b, iOException, !a);
-        if (!a) {
-            obfVar.getClass();
-        }
-        return uc6Var2;
-    }
-
-    public final void d(defpackage.ij5 r74, defpackage.rc6 r75) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wb3.d(ij5, rc6):void");
-    }
-
-    @Override
-    public final void f0(wc6 wc6Var, long j, long j2) {
-        n18 n18Var = (n18) wc6Var;
-        nj5 nj5Var = (nj5) n18Var.f;
-        qc6 qc6Var = new qc6(n18Var.a, n18Var.b, j);
-        v5b v5bVar = n18Var.d;
-        qc6Var.d = v5bVar.c;
-        qc6Var.e = v5bVar.d;
-        qc6Var.f = j2;
-        qc6Var.g = v5bVar.b;
-        rc6 rc6Var = new rc6(qc6Var);
-        if (nj5Var instanceof ij5) {
-            d((ij5) nj5Var, rc6Var);
-            this.y.f.p(rc6Var, 4);
         } else {
-            l18 b = l18.b("Loaded playlist has unexpected type.", null);
-            this.w = b;
-            this.y.f.s(rc6Var, 4, b, true);
+            String path = uri.getPath();
+            if (path != null && path.startsWith("/android_asset/")) {
+                if (this.e == null) {
+                    jx jxVar2 = new jx(context);
+                    this.e = jxVar2;
+                    a(jxVar2);
+                }
+                n83Var = this.e;
+                this.w = n83Var;
+            } else {
+                if (this.d == null) {
+                    ?? cg0Var2 = new cg0(false);
+                    this.d = cg0Var2;
+                    a(cg0Var2);
+                }
+                n83Var = this.d;
+                this.w = n83Var;
+            }
         }
-        this.y.c.getClass();
+        return n83Var.open(t83Var);
     }
 
     @Override
-    public final void w(wc6 wc6Var, long j, long j2, boolean z) {
-        n18 n18Var = (n18) wc6Var;
-        qc6 qc6Var = new qc6(n18Var.a, n18Var.b, j);
-        v5b v5bVar = n18Var.d;
-        qc6Var.d = v5bVar.c;
-        qc6Var.e = v5bVar.d;
-        qc6Var.f = j2;
-        qc6Var.g = v5bVar.b;
-        rc6 rc6Var = new rc6(qc6Var);
-        yb3 yb3Var = this.y;
-        yb3Var.c.getClass();
-        yb3Var.f.o(rc6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+    public final int read(byte[] bArr, int i, int i2) {
+        n83 n83Var = this.w;
+        n83Var.getClass();
+        return n83Var.read(bArr, i, i2);
     }
 }

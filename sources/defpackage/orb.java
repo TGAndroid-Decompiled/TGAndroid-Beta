@@ -1,49 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class orb extends Drawable {
-    public final RectF a = new RectF();
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final float f;
+import android.animation.ValueAnimator;
+public final class orb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final prb b;
 
-    public orb(int i, int i2, int i3, int i4, float f) {
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = f;
+    public orb(prb prbVar, byte b) {
+        this.a = b;
+        this.b = prbVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        rectF.left += this.b;
-        rectF.top += this.c;
-        rectF.right -= this.d;
-        rectF.bottom -= this.e;
-        float f = this.f;
-        canvas.drawRoundRect(rectF, f, f, xrb.z);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        prb prbVar = this.b;
+        switch (b) {
+            case 0:
+                prbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                prbVar.invalidate();
+                return;
+            case 1:
+                prbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                prbVar.invalidate();
+                return;
+            case 2:
+                prbVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                prbVar.invalidate();
+                return;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                prbVar.s = floatValue;
+                prbVar.x = (int) ((prbVar.h * floatValue) + 0.0f);
+                prbVar.invalidate();
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                prbVar.w = floatValue2;
+                int i = prbVar.r;
+                prbVar.y = i + ((int) Math.ceil((prbVar.n - i) * floatValue2));
+                prbVar.invalidate();
+                return;
+        }
     }
 }

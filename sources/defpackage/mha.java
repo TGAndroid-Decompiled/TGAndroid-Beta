@@ -1,51 +1,33 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
 import android.view.View;
-public final class mha implements View.OnTouchListener {
-    public final byte a;
-    public final Rect b;
-    public final dia c;
+import org.telegram.messenger.Utilities;
+public final class mha {
+    public final uc a;
+    public final long b;
+    public final float c;
+    public final float d;
+    public final float e;
 
-    public mha(dia diaVar, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = diaVar;
-                this.b = new Rect();
-                return;
-            default:
-                this.c = diaVar;
-                this.b = new Rect();
-                return;
-        }
+    public mha(View view) {
+        uc ucVar = new uc(view, (byte) 6);
+        this.b = System.currentTimeMillis();
+        this.a = ucVar;
+        e9d e9dVar = Utilities.c;
+        this.c = gl.S1(5.0f, 9.0f, Utilities.l(e9dVar.nextFloat()));
+        this.d = gl.S1(2.5f, 5.0f, Utilities.l(e9dVar.nextFloat()));
+        this.e = gl.S1(2.5f, 5.2f, Utilities.l(e9dVar.nextFloat()));
     }
 
-    @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        m8 m8Var;
-        m8 m8Var2;
-        byte b = this.a;
-        dia diaVar = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                if (motionEvent.getActionMasked() == 0 && (m8Var = diaVar.E2) != null && m8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        diaVar.E2.d(true);
-                    }
-                }
-                return false;
-            default:
-                if (motionEvent.getActionMasked() == 0 && (m8Var2 = diaVar.E2) != null && m8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        diaVar.E2.d(true);
-                    }
-                }
-                return false;
+    public final void a(Canvas canvas, float f) {
+        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
+        canvas.translate(0.0f, 0.0f);
+        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
+        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * gl.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * gl.M(0.5f) * f);
+        canvas.translate(-0.0f, -0.0f);
+        if (f > 0.0f) {
+            this.a.run();
         }
     }
 }

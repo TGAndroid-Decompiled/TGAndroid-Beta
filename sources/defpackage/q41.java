@@ -1,105 +1,59 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class q41 implements RequestDelegate {
-    public final byte a;
-    public final s41 b;
+import android.content.Context;
+import android.text.Editable;
+public final class q41 extends hv3 {
+    public final byte F;
+    public final s41 G;
 
-    public q41(s41 s41Var, byte b) {
-        this.a = b;
-        this.b = s41Var;
+    public q41(s41 s41Var, Context context, String str, int i, vsb vsbVar, byte b) {
+        super(context, str, false, false, i, vsbVar);
+        this.F = b;
+        switch (b) {
+            case 1:
+                this.G = s41Var;
+                super(context, str, true, false, i, vsbVar);
+                return;
+            default:
+                this.G = s41Var;
+                return;
+        }
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final s41 s41Var = this.b;
+    public final void a(boolean z) {
+        va vaVar;
+        va vaVar2;
+        byte b = this.F;
+        s41 s41Var = this.G;
         switch (b) {
             case 0:
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        s41 s41Var2 = s41Var;
-                        switch (b2) {
-                            case 0:
-                                int i = s41Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    s41Var2.b.add(tL_businessChatLink);
-                                    lq7.f(i).k(126, new Object[0]);
-                                    lq7.f(i).k(127, tL_businessChatLink);
-                                    s41Var2.f();
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = s41Var2.b;
-                                int i2 = s41Var2.a;
-                                if (tLObject2 instanceof TL_account.businessChatLinks) {
-                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(businesschatlinks.links);
-                                    ef7.s1(i2).j4(businesschatlinks.users, false);
-                                    ef7.s1(i2).c4(businesschatlinks.chats, false);
-                                    uh7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    lq7.f(i2).k(126, new Object[0]);
-                                    s41Var2.f();
-                                } else {
-                                    ed4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                s41Var2.c = false;
-                                s41Var2.d = true;
-                                return;
-                        }
-                    }
-                });
+                if (z && (vaVar = s41Var.a) != null) {
+                    vaVar.C0(2);
+                    return;
+                }
                 return;
             default:
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        s41 s41Var2 = s41Var;
-                        switch (b2) {
-                            case 0:
-                                int i = s41Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    s41Var2.b.add(tL_businessChatLink);
-                                    lq7.f(i).k(126, new Object[0]);
-                                    lq7.f(i).k(127, tL_businessChatLink);
-                                    s41Var2.f();
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = s41Var2.b;
-                                int i2 = s41Var2.a;
-                                if (tLObject2 instanceof TL_account.businessChatLinks) {
-                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(businesschatlinks.links);
-                                    ef7.s1(i2).j4(businesschatlinks.users, false);
-                                    ef7.s1(i2).c4(businesschatlinks.chats, false);
-                                    uh7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    lq7.f(i2).k(126, new Object[0]);
-                                    s41Var2.f();
-                                } else {
-                                    ed4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                s41Var2.c = false;
-                                s41Var2.d = true;
-                                return;
-                        }
-                    }
-                });
+                if (z && (vaVar2 = s41Var.a) != null) {
+                    vaVar2.C0(3);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(Editable editable) {
+        byte b = this.F;
+        s41 s41Var = this.G;
+        switch (b) {
+            case 0:
+                s41Var.n.c(s41Var.s.getText().toString(), s41Var.w.getText().toString());
+                s41Var.f0(true);
+                return;
+            default:
+                s41Var.n.c(s41Var.s.getText().toString(), s41Var.w.getText().toString());
+                s41Var.f0(true);
                 return;
         }
     }

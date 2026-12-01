@@ -1,41 +1,20 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
-public final class jjd extends c4 {
-    public static final Parcelable.Creator<jjd> CREATOR = new rid((byte) 6);
-    public final uid a;
-    public final uid b;
+public abstract class jjd {
+    public static final int a = 0;
 
-    public jjd(uid uidVar, uid uidVar2) {
-        this.a = uidVar;
-        this.b = uidVar2;
+    static {
+        jjd.class.getClassLoader();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        if (!(obj instanceof jjd)) {
-            return false;
-        }
-        jjd jjdVar = (jjd) obj;
-        if (sd1.d(this.a, jjdVar.a) && sd1.d(this.b, jjdVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.k(parcel, 2, this.a, i);
-        u2f.k(parcel, 3, this.b, i);
-        u2f.s(parcel, r);
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

@@ -1,50 +1,71 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReference;
-public final class e82 implements Runnable {
-    public final byte a;
-    public final m82 b;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class e82 extends pb9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public String e;
+    public final g82 f;
 
-    public e82(m82 m82Var, byte b) {
-        this.a = b;
-        this.b = m82Var;
+    public e82(g82 g82Var, Context context) {
+        this.f = g82Var;
+        this.c = context;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        m82 m82Var = this.b;
-        switch (b) {
-            case 0:
-                AtomicReference atomicReference = m82Var.n;
-                xpa xpaVar = (xpa) atomicReference.get();
-                if (xpaVar != null) {
-                    m82Var.removeView(xpaVar);
-                    atomicReference.set(null);
-                    return;
-                }
-                return;
-            case 1:
-                AtomicReference atomicReference2 = m82Var.w;
-                xpa xpaVar2 = (xpa) atomicReference2.get();
-                if (xpaVar2 != null) {
-                    m82Var.removeView(xpaVar2);
-                    atomicReference2.set(null);
-                    if (!m82Var.b) {
-                        m82Var.setClipChildren(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                m82Var.k0 = false;
-                m82Var.i0.c(false);
-                if (m82Var.a()) {
-                    m82Var.f();
-                    return;
-                }
-                return;
+    public final boolean D(vc9 vc9Var) {
+        if (vc9Var.f == 0) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i == b() - 1) {
+            return 2;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void f() {
+        super.f();
+        this.f.d0();
+    }
+
+    @Override
+    public final void t(defpackage.vc9 r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e82.t(vc9, int):void");
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        View j59Var;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                j59Var = new View(context);
+                j59Var.setTag(-33024);
+            } else {
+                j59Var = new View(context);
+                j59Var.setLayoutParams(new hc9(-1, gl.M(56.0f)));
+                j59Var.setTag(-33024);
+            }
+        } else {
+            j59Var = new j59(this.f.c, context, false);
+        }
+        return new vc9(j59Var);
     }
 }

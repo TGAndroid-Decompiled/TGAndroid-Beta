@@ -1,22 +1,31 @@
 package defpackage;
-public enum j0c extends p0c {
+public enum j0c extends s1c {
     public j0c() {
-        super("BogusDoctype", 65);
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        kyb kybVar = p0c.a;
-        if (d != '>') {
-            if (d != 65535) {
+    public final void c(czb czbVar, wk1 wk1Var) {
+        char i = wk1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        czbVar.h(wk1Var.g('&', '<', 0));
+                        return;
+                    } else {
+                        czbVar.g(new uyb());
+                        return;
+                    }
+                }
+                czbVar.a(s1c.s);
                 return;
             }
-            zxbVar.j();
-            zxbVar.c = kybVar;
+            czbVar.a(s1c.d);
             return;
         }
-        zxbVar.j();
-        zxbVar.c = kybVar;
+        czbVar.m(this);
+        wk1Var.a();
+        czbVar.f((char) 65533);
     }
 }

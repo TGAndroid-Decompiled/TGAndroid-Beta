@@ -1,155 +1,81 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.Base64;
-import android.util.Xml;
+import android.graphics.PorterDuff;
+import android.view.GestureDetector;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import org.xmlpull.v1.XmlPullParserException;
+import org.telegram.ui.LaunchActivity;
 public abstract class pre {
-    public static ep4 a(XmlResourceParser xmlResourceParser, Resources resources) {
-        int next;
-        int i;
-        boolean z;
-        int i2;
-        int i3;
-        xo4 xo4Var;
-        do {
-            next = xmlResourceParser.next();
-            if (next == 2) {
-                xmlResourceParser.require(2, null, "font-family");
-                if (xmlResourceParser.getName().equals("font-family")) {
-                    TypedArray obtainAttributes = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), h59.b);
-                    String string = obtainAttributes.getString(0);
-                    String string2 = obtainAttributes.getString(5);
-                    String string3 = obtainAttributes.getString(6);
-                    String string4 = obtainAttributes.getString(2);
-                    int resourceId = obtainAttributes.getResourceId(1, 0);
-                    int integer = obtainAttributes.getInteger(3, 1);
-                    int integer2 = obtainAttributes.getInteger(4, 500);
-                    String string5 = obtainAttributes.getString(7);
-                    obtainAttributes.recycle();
-                    if (string != null && string2 != null && string3 != null) {
-                        while (xmlResourceParser.next() != 3) {
-                            c(xmlResourceParser);
-                        }
-                        List b = b(resources, resourceId);
-                        if (string4 != null) {
-                            xo4Var = new xo4(string, string2, string4, b);
-                        } else {
-                            xo4Var = null;
-                        }
-                        return new hp4(new xo4(string, string2, string3, b), xo4Var, integer, integer2, string5);
-                    }
-                    ArrayList arrayList = new ArrayList();
-                    while (xmlResourceParser.next() != 3) {
-                        if (xmlResourceParser.getEventType() == 2) {
-                            if (xmlResourceParser.getName().equals("font")) {
-                                TypedArray obtainAttributes2 = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), h59.c);
-                                int i4 = 8;
-                                if (!obtainAttributes2.hasValue(8)) {
-                                    i4 = 1;
-                                }
-                                int i5 = obtainAttributes2.getInt(i4, 400);
-                                if (obtainAttributes2.hasValue(6)) {
-                                    i = 6;
-                                } else {
-                                    i = 2;
-                                }
-                                if (1 == obtainAttributes2.getInt(i, 0)) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                int i6 = 9;
-                                if (!obtainAttributes2.hasValue(9)) {
-                                    i6 = 3;
-                                }
-                                if (obtainAttributes2.hasValue(7)) {
-                                    i2 = 7;
-                                } else {
-                                    i2 = 4;
-                                }
-                                String string6 = obtainAttributes2.getString(i2);
-                                int i7 = obtainAttributes2.getInt(i6, 0);
-                                if (obtainAttributes2.hasValue(5)) {
-                                    i3 = 5;
-                                } else {
-                                    i3 = 0;
-                                }
-                                int resourceId2 = obtainAttributes2.getResourceId(i3, 0);
-                                String string7 = obtainAttributes2.getString(i3);
-                                obtainAttributes2.recycle();
-                                while (xmlResourceParser.next() != 3) {
-                                    c(xmlResourceParser);
-                                }
-                                arrayList.add(new gp4(string7, i5, z, string6, i7, resourceId2));
-                            } else {
-                                c(xmlResourceParser);
-                            }
-                        }
-                    }
-                    if (arrayList.isEmpty()) {
-                        return null;
-                    }
-                    return new fp4((gp4[]) arrayList.toArray(new gp4[0]));
-                }
-                c(xmlResourceParser);
-                return null;
-            }
-        } while (next != 1);
-        throw new XmlPullParserException("No start tag found");
-    }
+    public static jn4 a;
 
-    public static List b(Resources resources, int i) {
-        if (i == 0) {
-            return Collections.EMPTY_LIST;
+    public static void a(LaunchActivity launchActivity, boolean z, boolean z2) {
+        boolean z3;
+        jn4 jn4Var = a;
+        if (jn4Var != null) {
+            z3 = true;
+        } else {
+            z3 = false;
         }
-        TypedArray obtainTypedArray = resources.obtainTypedArray(i);
-        try {
-            if (obtainTypedArray.length() == 0) {
-                return Collections.EMPTY_LIST;
-            }
-            ArrayList arrayList = new ArrayList();
-            if (obtainTypedArray.getType(0) == 1) {
-                for (int i2 = 0; i2 < obtainTypedArray.length(); i2++) {
-                    int resourceId = obtainTypedArray.getResourceId(i2, 0);
-                    if (resourceId != 0) {
-                        String[] stringArray = resources.getStringArray(resourceId);
-                        ArrayList arrayList2 = new ArrayList();
-                        for (String str : stringArray) {
-                            arrayList2.add(Base64.decode(str, 0));
-                        }
-                        arrayList.add(arrayList2);
-                    }
-                }
+        if (z != z3) {
+            if (z) {
+                ?? frameLayout = new FrameLayout(launchActivity);
+                frameLayout.r = new en4(frameLayout, (byte) 3);
+                frameLayout.F = new ArrayList();
+                hn4 hn4Var = new hn4(frameLayout);
+                frameLayout.e = launchActivity.getSharedPreferences("floating_debug", 0);
+                frameLayout.G = ViewConfiguration.get(launchActivity).getScaledTouchSlop();
+                sq3 sq3Var = new sq3(launchActivity, hn4Var);
+                ((GestureDetector) sq3Var.a).setIsLongpressEnabled(false);
+                rt rtVar = new rt(frameLayout, launchActivity, sq3Var, (byte) 14);
+                frameLayout.a = rtVar;
+                ImageView imageView = new ImageView(launchActivity);
+                imageView.setImageResource(2131231041);
+                xtb.s(imageView, zsb.O9, null, PorterDuff.Mode.SRC_IN);
+                rtVar.addView(imageView);
+                rtVar.setVisibility(8);
+                frameLayout.addView(rtVar, rxe.c(56.0f, 56));
+                LinearLayout linearLayout = new LinearLayout(launchActivity);
+                frameLayout.x = linearLayout;
+                linearLayout.setOrientation(1);
+                linearLayout.setVisibility(8);
+                TextView textView = new TextView(launchActivity);
+                frameLayout.y = textView;
+                textView.setTextSize(1, 20.0f);
+                textView.setText(ue6.M0(2131751603, null));
+                textView.setTypeface(gl.o());
+                textView.setPadding(gl.M(24.0f), gl.M(19.0f), gl.M(24.0f), gl.M(19.0f));
+                linearLayout.addView(textView, rxe.o(-1, -2));
+                qb9 qb9Var = new qb9(launchActivity, null);
+                frameLayout.E = qb9Var;
+                qb9Var.setLayoutManager(new a86());
+                qb9Var.setAdapter(new c30((jn4) frameLayout, launchActivity));
+                qb9Var.setOnItemClickListener(new aj4(frameLayout, (byte) 1));
+                linearLayout.addView(qb9Var, rxe.l(1.0f, -1, 0));
+                frameLayout.addView(linearLayout, rxe.d(-1, -1.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
+                frameLayout.d();
+                frameLayout.setFitsSystemWindows(true);
+                frameLayout.setWillNotDraw(false);
+                a = frameLayout;
+                launchActivity.v0.addView((View) frameLayout, new FrameLayout.LayoutParams(-1, -1));
+                jn4 jn4Var2 = a;
+                jn4Var2.a.setVisibility(0);
+                qua quaVar = new qua(new vm4(0.0f));
+                quaVar.m = pp1.j(1000.0f, 750.0f, 0.75f);
+                quaVar.b(new s10(jn4Var2, (byte) 4));
+                quaVar.h();
             } else {
-                String[] stringArray2 = resources.getStringArray(i);
-                ArrayList arrayList3 = new ArrayList();
-                for (String str2 : stringArray2) {
-                    arrayList3.add(Base64.decode(str2, 0));
-                }
-                arrayList.add(arrayList3);
+                jn4Var.getClass();
+                launchActivity.v0.removeView(a);
+                a = null;
             }
-            return arrayList;
-        } finally {
-            obtainTypedArray.recycle();
-        }
-    }
-
-    public static void c(XmlResourceParser xmlResourceParser) {
-        int i = 1;
-        while (i > 0) {
-            int next = xmlResourceParser.next();
-            if (next != 2) {
-                if (next == 3) {
-                    i--;
-                }
-            } else {
-                i++;
+            if (z2) {
+                sja.t1 = z;
+                sja.x();
             }
         }
     }

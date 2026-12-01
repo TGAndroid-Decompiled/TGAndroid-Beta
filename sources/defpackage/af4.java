@@ -1,16 +1,22 @@
 package defpackage;
+public final class af4 extends ey2 {
+    public bf4 a;
+    public Object b;
+    public Object c;
+    public mf4 d;
+    public Object e;
+    public final bf4 f;
+    public int h;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class af4 extends FrameLayout {
-    public nta a;
-
-    public nta getSubtitleTextView() {
-        return this.a;
+    public af4(bf4 bf4Var, ey2 ey2Var) {
+        super(ey2Var);
+        this.f = bf4Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= Integer.MIN_VALUE;
+        return this.f.b(null, this);
     }
 }

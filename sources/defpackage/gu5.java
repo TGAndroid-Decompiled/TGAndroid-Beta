@@ -1,84 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class gu5 implements Runnable {
-    public final byte a;
-    public final ty2 b;
-    public final String c;
+import java.math.RoundingMode;
+public abstract class gu5 {
+    public static final int[] a;
 
-    public gu5(ty2 ty2Var, String str, byte b) {
-        this.a = b;
-        this.b = ty2Var;
-        this.c = str;
-    }
-
-    @Override
-    public final void run() {
-        int i;
-        switch (this.a) {
-            case 0:
-                Utilities.g.c(new gu5(this.b, this.c, (byte) 1));
-                return;
-            default:
-                ty2 ty2Var = this.b;
-                String str = this.c;
-                hu5 hu5Var = (hu5) ty2Var.c;
-                String lowerCase = str.trim().toLowerCase();
-                if (lowerCase.isEmpty()) {
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    hu5Var.getClass();
-                    hl.d3(new uf4(hu5Var, arrayList, arrayList2, (byte) 29));
-                    return;
-                }
-                ?? r5 = 0;
-                String S0 = xd6.D0().S0(lowerCase, true, false);
-                if (lowerCase.equals(S0) || S0.isEmpty()) {
-                    S0 = null;
-                }
-                if (S0 != null) {
-                    i = 1;
-                } else {
-                    i = 0;
-                }
-                int i2 = i + 1;
-                String[] strArr = new String[i2];
-                strArr[0] = lowerCase;
-                if (S0 != null) {
-                    strArr[1] = S0;
-                }
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                int i3 = 0;
-                while (i3 < hu5Var.n.w.size()) {
-                    tv2 tv2Var = (tv2) hu5Var.n.w.get(i3);
-                    String lowerCase2 = wv2.m(r5, tv2Var.i, tv2Var.j).toLowerCase();
-                    String S02 = xd6.D0().S0(lowerCase2, true, r5);
-                    if (lowerCase2.equals(S02)) {
-                        S02 = null;
-                    }
-                    int i4 = r5;
-                    int i5 = i4;
-                    while (true) {
-                        if (i4 < i2) {
-                            String str2 = strArr[i4];
-                            if (lowerCase2.startsWith(str2) || jl9.s(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || jl9.s(" ", str2, S02)))) {
-                                i5 = 1;
-                            }
-                            if (i5 != 0) {
-                                arrayList4.add(hl.s0(tv2Var.i, tv2Var.j, str2));
-                                arrayList3.add(tv2Var);
-                            } else {
-                                i4++;
-                            }
-                        }
-                    }
-                    i3++;
-                    r5 = 0;
-                }
-                hl.d3(new uf4(hu5Var, arrayList3, arrayList4, (byte) 29));
-                return;
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
         }
     }
 }

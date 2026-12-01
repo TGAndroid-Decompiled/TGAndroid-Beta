@@ -65,7 +65,7 @@ public class NetworkMonitor {
         if (z) {
             return;
         }
-        j17.c("Expected to be true");
+        h27.c("Expected to be true");
     }
 
     public static NetworkMonitorAutoDetect createAndSetAutoDetectForTest(Context context, String str) {

@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class vxe {
-    public static float a(float f, float f2, float f3, float f4) {
-        double d = f - f3;
-        double d2 = f2 - f4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+public final class vxe implements dv7 {
+    public static final vxe a = new Object();
+
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)));
     }
 
-    public static float b(int i, int i2, int i3, int i4) {
-        double d = i - i3;
-        double d2 = i2 - i4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

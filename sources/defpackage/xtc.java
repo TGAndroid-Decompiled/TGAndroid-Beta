@@ -1,16 +1,42 @@
 package defpackage;
-public final class xtc extends nx0 {
+
+import android.view.View;
+public final class xtc implements yt3 {
+    public final byte a;
+    public final duc b;
+
+    public xtc(duc ducVar, byte b) {
+        this.a = b;
+        this.b = ducVar;
+    }
+
     @Override
-    public final void q0() {
-        super.q0();
-        try {
-            int v0 = xrb.v0(xrb.a7, this.J0);
-            t0(v0);
-            if (this.H0 != v0) {
-                K(v0);
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public final void a(qua quaVar, float f, float f2) {
+        byte b = this.a;
+        duc ducVar = this.b;
+        switch (b) {
+            case 0:
+                ducVar.C = f;
+                ducVar.a.invalidate();
+                return;
+            case 1:
+                ducVar.c0 = f;
+                rl1 rl1Var = ducVar.a;
+                rl1Var.invalidate();
+                if (rl1Var.getParent() instanceof View) {
+                    ((View) rl1Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            default:
+                ducVar.a0 = f;
+                rl1 rl1Var2 = ducVar.a;
+                rl1Var2.invalidate();
+                if (rl1Var2.getParent() instanceof View) {
+                    ((View) rl1Var2.getParent()).invalidate();
+                    return;
+                }
+                return;
         }
     }
 }

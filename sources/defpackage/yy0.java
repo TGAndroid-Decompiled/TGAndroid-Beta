@@ -1,18 +1,25 @@
 package defpackage;
 public final class yy0 {
-    public final int a;
-    public final int b;
-    public final short c;
-    public final boolean d;
-    public final int e;
-    public final int f;
+    public boolean a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public vsb g;
 
-    public yy0(int i, long j, int i2, int i3, boolean z, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
-        this.e = i4;
-        this.f = i5;
+    public yy0(yy0 yy0Var) {
+        this.a = yy0Var.a;
+        this.b = yy0Var.b;
+        this.c = yy0Var.c;
+        this.d = yy0Var.d;
+        this.e = yy0Var.e;
+        this.f = yy0Var.f;
+        this.g = yy0Var.g;
+    }
+
+    public yy0() {
+        this.b = 1;
+        this.f = 1;
     }
 }

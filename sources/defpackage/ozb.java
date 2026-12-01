@@ -1,29 +1,16 @@
 package defpackage;
-public enum ozb extends p0c {
+public enum ozb extends s1c {
     public ozb() {
-        super("Comment", 46);
+        super("ScriptDataEscapeStart", 19);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        pxb pxbVar = zxbVar.n;
-        char i = kk1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != 65535) {
-                    pxbVar.e.append(kk1Var.g('-', 0));
-                    return;
-                }
-                zxbVar.l(this);
-                zxbVar.i();
-                zxbVar.c = p0c.a;
-                return;
-            }
-            zxbVar.a(p0c.l0);
+    public final void c(czb czbVar, wk1 wk1Var) {
+        if (wk1Var.m('-')) {
+            czbVar.f('-');
+            czbVar.a(s1c.K);
             return;
         }
-        zxbVar.m(this);
-        kk1Var.a();
-        pxbVar.e.append((char) 65533);
+        czbVar.c = s1c.f;
     }
 }

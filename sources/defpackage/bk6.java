@@ -1,71 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class bk6 extends View implements qrb {
-    public final TextPaint a;
-    public final Paint b;
-    public final String c;
-    public final Rect d;
-    public View e;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class bk6 implements Runnable {
+    public final byte a;
+    public final fk6 b;
 
-    public bk6(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        this.d = new Rect();
-        this.c = xd6.M0(2131748473, null);
-        textPaint.setTextSize(hl.M(14.0f));
-        updateColors();
+    public bk6(fk6 fk6Var, byte b) {
+        this.a = b;
+        this.b = fk6Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        super.onDraw(canvas);
-        View view = this.e;
-        Rect rect = this.d;
-        if (view != null) {
-            M = ((((getWidth() - rect.width()) - hl.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f;
-        } else {
-            M = hl.M(64.0f);
+    public final void run() {
+        int i;
+        byte b = this.a;
+        fk6 fk6Var = this.b;
+        switch (b) {
+            case 0:
+                fk6Var.o();
+                return;
+            case 1:
+                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "sms");
+                xk6 xk6Var = fk6Var.w;
+                i = ((e) xk6Var).currentAccount;
+                premiumPreviewFragment.setCurrentAccount(i);
+                xk6Var.presentFragment(premiumPreviewFragment);
+                return;
+            case 2:
+                xk6 xk6Var2 = fk6Var.w;
+                xk6Var2.I1(0, true, null, true);
+                xk6Var2.y1(ue6.M0(2131745790, null), ue6.M0(2131751978, null));
+                return;
+            case 3:
+                xk6 xk6Var3 = fk6Var.w;
+                xk6Var3.I1(0, true, null, true);
+                xk6Var3.y1(ue6.M0(2131745790, null), ue6.M0(2131751978, null));
+                return;
+            default:
+                fk6Var.b.setLoading(false);
+                return;
         }
-        Paint paint = this.b;
-        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - hl.M(8.0f)) - M, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - hl.M(8.0f), getHeight() / 2.0f, paint);
-        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + hl.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + hl.M(8.0f) + M, getHeight() / 2.0f, paint);
-        int height = getHeight();
-        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + height) / 2.0f, this.a);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        View view = this.e;
-        if (view != null) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), 1073741824);
-        }
-        super.onMeasure(i, i2);
-        String str = this.c;
-        this.a.getTextBounds(str, 0, str.length(), this.d);
-    }
-
-    public void setMeasureAfter(View view) {
-        this.e = view;
-    }
-
-    @Override
-    public final void updateColors() {
-        this.a.setColor(xrb.w0(null, xrb.y6, false));
-        this.b.setColor(xrb.w0(null, xrb.zj, false));
-        invalidate();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

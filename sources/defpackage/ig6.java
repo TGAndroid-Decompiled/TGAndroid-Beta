@@ -1,61 +1,30 @@
 package defpackage;
+public final class ig6 implements Runnable {
+    public final byte a;
+    public final og6 b;
+    public final Integer c;
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
-public final class ig6 {
-    public final String a;
-    public final LocusId b;
+    public ig6(og6 og6Var, Integer num, byte b) {
+        this.a = b;
+        this.b = og6Var;
+        this.c = num;
+    }
 
-    public ig6(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            this.a = str;
-            if (Build.VERSION.SDK_INT >= 29) {
-                this.b = rr.c(str);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Integer num = this.c;
+        og6 og6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!og6Var.b.isEmpty()) {
+                    gl.d3(new ig6(og6Var, num, (byte) 1));
+                    return;
+                }
                 return;
-            } else {
-                this.b = null;
+            default:
+                og6Var.getNotificationCenter().k(77, num);
                 return;
-            }
         }
-        wd6.i("id cannot be empty");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ig6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((ig6) obj).a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str == null) {
-                return true;
-            }
-            return false;
-        }
-        return str2.equals(str);
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return 31 + hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        int length = this.a.length();
-        sb.append(length + "_chars");
-        sb.append("]");
-        return sb.toString();
     }
 }

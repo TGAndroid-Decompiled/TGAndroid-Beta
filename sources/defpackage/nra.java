@@ -1,46 +1,48 @@
 package defpackage;
-public final class nra implements di7 {
-    public final float a;
-    public final short b;
+public final class nra {
+    public static final nra c = new nra(-1, -1);
+    public final int a;
+    public final int b;
 
-    public nra(float f, int i) {
-        this.a = f;
-        this.b = i;
+    static {
+        new nra(0, 0);
+        String str = ghc.a;
     }
 
-    @Override
-    public final np4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
+    public nra(int i, int i2) {
+        boolean z;
+        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        u1f.f(z);
+        this.a = i;
+        this.b = i2;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && nra.class == obj.getClass()) {
-                nra nraVar = (nra) obj;
-                if (this.a == nraVar.a && this.b == nraVar.b) {
-                    return true;
-                }
-                return false;
-            }
+        if (obj == null) {
             return false;
         }
-        return true;
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof nra) {
+            nra nraVar = (nra) obj;
+            if (this.a == nraVar.a && this.b == nraVar.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
+        int i = this.a;
+        return this.b ^ ((i << 16) | (i >>> 16));
     }
 
     public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override
-    public final void b(rv6 rv6Var) {
+        return this.a + "x" + this.b;
     }
 }

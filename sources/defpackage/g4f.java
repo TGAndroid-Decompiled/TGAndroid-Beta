@@ -1,17 +1,24 @@
 package defpackage;
-
-import java.io.Serializable;
 public abstract class g4f {
-    public static jjb a(jjb jjbVar) {
-        if (!(jjbVar instanceof ljb)) {
-            if (jjbVar instanceof kjb) {
-                return jjbVar;
-            }
-            if (jjbVar instanceof Serializable) {
-                return new kjb(jjbVar);
-            }
-            return new ljb(jjbVar);
+    public final byte a = 1;
+
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
         }
-        return jjbVar;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = id9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
+        }
     }
 }

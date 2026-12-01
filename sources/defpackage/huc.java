@@ -1,42 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class huc extends TextView {
-    public final zoc a;
-    public final h55 b;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.a;
+public final class huc implements ed, nhc, ohc {
+    public final zvc a;
 
-    public huc(Context context, h55 h55Var) {
-        super(context);
-        this.b = h55Var;
-        this.a = new zoc(this, (byte) 10);
-    }
-
-    public final void a() {
-        String M0;
-        zoc zocVar = this.a;
-        removeCallbacks(zocVar);
-        int k = this.b.k();
-        if (k > 0) {
-            M0 = xd6.a0(null, null, 2131742583, h55.a(k));
-        } else {
-            M0 = xd6.M0(2131742582, null);
-        }
-        setText(M0);
-        if (k > 0 && isAttachedToWindow()) {
-            postDelayed(zocVar, 1000L);
-        }
+    public huc(zvc zvcVar) {
+        this.a = zvcVar;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
+    public final Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.b0(cdcVar, view));
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.a0((cdc) obj, (View) obj2);
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        zvc zvcVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            zvcVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 }

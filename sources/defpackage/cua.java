@@ -1,89 +1,121 @@
 package defpackage;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class cua extends qk1 {
-    public long[] l;
-    public long[][] m;
-    public int n;
+import java.util.Iterator;
+public final class cua implements Iterator {
+    public String b;
+    public final CharSequence c;
+    public final nk1 d;
+    public final nu8 h;
+    public int a = 2;
+    public int e = 0;
+    public int f = Integer.MAX_VALUE;
 
-    public cua(qk1 qk1Var, long j) {
-        this.d = new ArrayList();
-        this.e = 0L;
-        this.f = Long.MAX_VALUE;
-        this.g = 0.0f;
-        this.h = 0.0f;
-        this.i = 0;
-        this.j = 0;
-        int binarySearch = Arrays.binarySearch(qk1Var.a, j);
-        int i = binarySearch - 4;
-        int i2 = binarySearch + 4;
-        if (i < 0) {
-            i2 += -i;
-            i = 0;
-        }
-        long[] jArr = qk1Var.a;
-        if (i2 > jArr.length - 1) {
-            i -= i2 - jArr.length;
-            i2 = jArr.length - 1;
-        }
-        i = i < 0 ? 0 : i;
-        int i3 = (i2 - i) + 1;
-        this.a = new long[i3];
-        this.b = new float[i3];
-        this.d = new ArrayList();
-        for (int i4 = 0; i4 < qk1Var.d.size(); i4++) {
-            pk1 pk1Var = new pk1();
-            pk1Var.a = new long[i3];
-            pk1Var.c = ((pk1) qk1Var.d.get(i4)).c;
-            pk1Var.d = ((pk1) qk1Var.d.get(i4)).d;
-            pk1Var.g = ((pk1) qk1Var.d.get(i4)).g;
-            pk1Var.h = ((pk1) qk1Var.d.get(i4)).h;
-            pk1Var.i = ((pk1) qk1Var.d.get(i4)).i;
-            this.d.add(pk1Var);
-        }
-        int i5 = 0;
-        while (i <= i2) {
-            this.a[i5] = qk1Var.a[i];
-            for (int i6 = 0; i6 < this.d.size(); i6++) {
-                ((pk1) this.d.get(i6)).a[i5] = ((pk1) qk1Var.d.get(i6)).a[i];
-            }
-            i5++;
-            i++;
-        }
-        this.k = 86400000L;
-        e();
+    public cua(nu8 nu8Var, zo4 zo4Var, CharSequence charSequence) {
+        this.h = nu8Var;
+        this.d = (nk1) zo4Var.b;
+        this.c = charSequence;
     }
 
     @Override
-    public final void e() {
-        super.e();
-        this.n = 0;
-        int length = this.b.length;
-        int size = this.d.size();
-        int max = Math.max(1, Math.round(length / 140.0f));
-        int i = length / max;
-        this.m = (long[][]) Array.newInstance(Long.TYPE, size, i);
-        long[] jArr = new long[size];
-        for (int i2 = 0; i2 < length; i2++) {
-            for (int i3 = 0; i3 < size; i3++) {
-                long j = ((pk1) this.d.get(i3)).a[i2];
-                if (j > jArr[i3]) {
-                    jArr[i3] = j;
+    public final boolean hasNext() {
+        boolean z;
+        String str;
+        int i;
+        if (this.a != 4) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u1f.p(z);
+        int F = vo8.F(this.a);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.a = 4;
+            int i2 = this.e;
+            while (true) {
+                int i3 = this.e;
+                if (i3 != -1) {
+                    qk1 qk1Var = (qk1) this.h.b;
+                    CharSequence charSequence = this.c;
+                    int length = charSequence.length();
+                    u1f.m(i3, length);
+                    while (true) {
+                        if (i3 < length) {
+                            if (qk1Var.b(charSequence.charAt(i3))) {
+                                break;
+                            }
+                            i3++;
+                        } else {
+                            i3 = -1;
+                            break;
+                        }
+                    }
+                    if (i3 == -1) {
+                        i3 = charSequence.length();
+                        this.e = -1;
+                        i = -1;
+                    } else {
+                        i = i3 + 1;
+                        this.e = i;
+                    }
+                    if (i == i2) {
+                        int i4 = i + 1;
+                        this.e = i4;
+                        if (i4 > charSequence.length()) {
+                            this.e = -1;
+                        }
+                    } else {
+                        nk1 nk1Var = this.d;
+                        if (i2 < i3) {
+                            charSequence.charAt(i2);
+                            nk1Var.getClass();
+                            charSequence.charAt(i3 - 1);
+                            nk1Var.getClass();
+                        }
+                        int i5 = this.f;
+                        if (i5 == 1) {
+                            i3 = charSequence.length();
+                            this.e = -1;
+                            if (i3 > i2) {
+                                charSequence.charAt(i3 - 1);
+                                nk1Var.getClass();
+                            }
+                        } else {
+                            this.f = i5 - 1;
+                        }
+                        str = charSequence.subSequence(i2, i3).toString();
+                    }
+                } else {
+                    this.a = 3;
+                    str = null;
+                    break;
                 }
             }
-            if (i2 % max == 0) {
-                for (int i4 = 0; i4 < size; i4++) {
-                    this.m[i4][this.n] = jArr[i4];
-                    jArr[i4] = 0;
-                }
-                int i5 = this.n + 1;
-                this.n = i5;
-                if (i5 >= i) {
-                    return;
-                }
+            this.b = str;
+            if (this.a != 3) {
+                this.a = 1;
+                return true;
             }
         }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            this.a = 2;
+            String str = this.b;
+            this.b = null;
+            return str;
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,19 +1,16 @@
 package defpackage;
-public final class b35 extends lo8 {
-    public final byte r;
 
-    public b35(int i, int i2, int i3, int i4, trb trbVar, byte b) {
-        super(i, i2, i3, i4, trbVar);
-        this.r = b;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+public abstract class b35 {
+    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
+
+    public boolean a(bed bedVar) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override
-    public final int c(int i) {
-        switch (this.r) {
-            case 0:
-                return xrb.D0(i);
-            default:
-                return xrb.D0(i);
-        }
+    public void b() {
+        throw new UnsupportedOperationException();
     }
 }

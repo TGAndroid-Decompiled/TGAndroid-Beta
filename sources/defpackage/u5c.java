@@ -1,34 +1,33 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class u5c {
+public final class u5c implements Runnable {
     public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+    public final l6c b;
 
-    public u5c(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = i3;
+    public u5c(l6c l6cVar, byte b) {
+        this.a = b;
+        this.b = l6cVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && u5c.class == obj.getClass()) {
-                u5c u5cVar = (u5c) obj;
-                if (this.a == u5cVar.a && this.c == u5cVar.c && this.d == u5cVar.d && Arrays.equals(this.b, u5cVar.b)) {
-                    return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        l6c l6cVar = this.b;
+        switch (b) {
+            case 0:
+                if (l6cVar.i()) {
+                    l6cVar.j();
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            default:
+                b6c b6cVar = l6cVar.K;
+                b6cVar.F1(true);
+                z5c z5cVar = l6cVar.y;
+                z5cVar.F1(true);
+                l6cVar.N.a(true, true);
+                gl.W3(z5cVar);
+                gl.W3(b6cVar);
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
     }
 }

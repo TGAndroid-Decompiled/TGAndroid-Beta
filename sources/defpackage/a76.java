@@ -1,87 +1,57 @@
 package defpackage;
 
-import android.view.View;
-public final class a76 {
-    public fs2 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class a76 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public final void a() {
-        int j;
-        boolean z = this.d;
-        fs2 fs2Var = this.a;
-        if (z) {
-            j = fs2Var.f();
-        } else {
-            j = fs2Var.j();
-        }
-        this.c = j;
-    }
-
-    public final void b(int i, View view) {
-        int k;
-        fs2 fs2Var = this.a;
-        int i2 = 0;
-        if (Integer.MIN_VALUE == fs2Var.a) {
-            k = 0;
-        } else {
-            k = fs2Var.k() - fs2Var.a;
-        }
-        if (k >= 0) {
-            boolean z = this.d;
-            fs2 fs2Var2 = this.a;
-            if (z) {
-                int a = fs2Var2.a(view);
-                fs2 fs2Var3 = this.a;
-                if (Integer.MIN_VALUE != fs2Var3.a) {
-                    i2 = fs2Var3.k() - fs2Var3.a;
-                }
-                this.c = i2 + a;
-            } else {
-                this.c = fs2Var2.d(view);
-            }
-            this.b = i;
-            return;
-        }
+    public a76(int i, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
+        this.a = (byte) 20;
         this.b = i;
-        boolean z2 = this.d;
-        fs2 fs2Var4 = this.a;
-        if (z2) {
-            int f = (fs2Var4.f() - k) - this.a.a(view);
-            this.c = this.a.f() - f;
-            if (f > 0) {
-                int b = this.c - this.a.b(view);
-                int j = this.a.j();
-                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
-                if (min < 0) {
-                    this.c = Math.min(f, -min) + this.c;
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        int d = fs2Var4.d(view);
-        int j2 = d - this.a.j();
-        this.c = d;
-        if (j2 > 0) {
-            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
-            if (f2 < 0) {
-                this.c -= Math.min(j2, -f2);
-            }
-        }
+        this.c = tL_error;
+        this.d = eVar;
+        this.e = tL_payments_assignPlayMarketTransaction;
     }
 
-    public final void c() {
-        this.b = -1;
-        this.c = Integer.MIN_VALUE;
-        this.d = false;
-        this.e = false;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a76.run():void");
     }
 
-    public final String toString() {
-        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
+    public a76(rha rhaVar, nha nhaVar, int i, ArrayList arrayList) {
+        this.a = (byte) 27;
+        this.c = rhaVar;
+        this.e = nhaVar;
+        this.b = i;
+        this.d = arrayList;
+    }
+
+    public a76(Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public a76(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
+    public a76(Object obj, Object obj2, Object obj3, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = i;
     }
 }

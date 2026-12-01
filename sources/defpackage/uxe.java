@@ -1,16 +1,15 @@
 package defpackage;
 public abstract class uxe {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+    public static j56 a(qt4 qt4Var) {
+        pi5 pi5Var = pi5.d;
+        ?? obj = new Object();
+        obj.a = qt4Var;
+        obj.b = pi5Var;
+        return obj;
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
-        }
-        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+    public static slb b(qt4 qt4Var) {
+        qt4Var.getClass();
+        return new slb(qt4Var);
     }
 }

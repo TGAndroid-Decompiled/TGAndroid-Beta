@@ -11,7 +11,7 @@ public final class GroupCallEngine {
     }
 
     public static String getDebugOverride() {
-        return ef7.e1().getString("dbg_group_call_engine", "");
+        return fg7.e1().getString("dbg_group_call_engine", "");
     }
 
     public static String getName(int i) {
@@ -19,7 +19,7 @@ public final class GroupCallEngine {
         if (!TextUtils.isEmpty(debugOverride)) {
             return debugOverride;
         }
-        return ef7.s1(i).l4.I.f;
+        return fg7.s1(i).l4.I.f;
     }
 
     public static boolean isReference(int i) {
@@ -27,7 +27,7 @@ public final class GroupCallEngine {
     }
 
     public static void setDebugOverride(String str) {
-        SharedPreferences.Editor edit = ef7.e1().edit();
+        SharedPreferences.Editor edit = fg7.e1().edit();
         if (TextUtils.isEmpty(str)) {
             edit.remove("dbg_group_call_engine");
         } else {

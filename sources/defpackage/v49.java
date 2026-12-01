@@ -1,50 +1,65 @@
 package defpackage;
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public abstract class v49 {
-    public static final DecelerateInterpolator a = new DecelerateInterpolator();
-    public static final LinearInterpolator b;
-    public static final u49 c;
-    public static final u49 d;
-    public static final u49 e;
-    public static final u49 f;
-    public static final u49 g;
-    public static final u49 h;
-    public static final u49 i;
-    public static final u49 j;
-    public static final u49 k;
-    public static final u49 l;
-    public static final u49 m;
-    public static final u49 n;
-    public static final u49 o;
-    public static final u49 p;
-    public static final u49 q;
-    public static final u49 r;
-    public static final u49 s;
-    public static final u49 t;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class v49 extends Drawable {
+    private static Path c;
+    public final Paint a = new Paint(3);
+    public Bitmap b;
 
-    static {
-        LinearInterpolator linearInterpolator = new LinearInterpolator();
-        b = linearInterpolator;
-        c = w49.j(new DecelerateInterpolator(), 0, 240, 240, false);
-        d = w49.j(linearInterpolator, 0, 240, 240, false);
-        e = w49.j(new DecelerateInterpolator(), 220, 240, 240, false);
-        f = w49.j(new v43(0.7f, -0.6f, 0.4f, 1.0f), 0, 200, 560, false);
-        g = w49.j(new v43(0.7f, -0.6f, 0.4f, 1.0f), 200, 400, 560, true);
-        h = w49.j(new DecelerateInterpolator(), 0, 150, 560, false);
-        i = w49.j(new DecelerateInterpolator(), 210, 425, 560, false);
-        v43 v43Var = v43.h;
-        j = w49.j(v43Var, 0, 320, 560, false);
-        k = w49.j(v43Var, 40, 320, 560, false);
-        l = w49.j(new DecelerateInterpolator(), 0, 250, 560, false);
-        m = w49.j(v43Var, 0, 460, 560, false);
-        n = w49.j(v43Var, 0, 325, 560, false);
-        o = w49.j(new DecelerateInterpolator(), 150, 250, 560, false);
-        p = w49.j(new DecelerateInterpolator(), 200, 480, 560, false);
-        q = w49.j(v43Var, 60, 320, 560, false);
-        r = w49.j(v43Var, 90, 380, 560, false);
-        s = w49.j(v43Var, 110, 440, 560, false);
-        t = w49.j(new DecelerateInterpolator(), 200, 460, 560, false);
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
+            return;
+        }
+        Bitmap bitmap = this.b;
+        if (bitmap == null || bitmap.getWidth() != bounds.width() || this.b.getHeight() != bounds.height()) {
+            this.b = Bitmap.createBitmap(bounds.width(), bounds.height(), Bitmap.Config.ARGB_8888);
+            Path path = new Path();
+            Matrix matrix = new Matrix();
+            matrix.setScale(bounds.width() / 52.0f, bounds.height() / 52.0f);
+            Path path2 = c;
+            if (path2 == null) {
+                path2 = c1f.d("M25.0339 38.8535L16.4947 44.2223C15.6075 44.7802 14.4361 44.5131 13.8782 43.6258C13.6038 43.1893 13.5188 42.6601 13.6426 42.1598L15.0264 36.5704C15.4811 34.7334 16.7041 33.1809 18.3835 32.3088L26.359 28.1671C26.7894 27.9436 26.9572 27.4137 26.7337 26.9833C26.5595 26.6481 26.1903 26.4617 25.8172 26.5208L16.9312 27.9261C14.8088 28.2617 12.6463 27.6475 11.0173 26.2465L7.5978 23.3054C6.8032 22.622 6.71306 21.4239 7.39646 20.6293C7.7225 20.2503 8.18486 20.0153 8.68322 19.9753L18.8056 19.1622C19.5221 19.1046 20.1443 18.6473 20.4134 17.9809L24.2843 8.39097C24.6766 7.41912 25.7823 6.94929 26.7542 7.34157C27.232 7.53443 27.6108 7.91321 27.8037 8.39097L31.6745 17.9809C31.9435 18.6473 32.5659 19.1046 33.2822 19.1622L43.4582 19.9795C44.5029 20.0634 45.2817 20.9784 45.1978 22.023C45.1582 22.5159 44.9279 22.9737 44.5559 23.2992L36.7229 30.1527C36.1947 30.6149 35.9647 31.3308 36.125 32.0141L38.5201 42.2261C38.7594 43.2465 38.1263 44.2677 37.106 44.507C36.6119 44.6228 36.0921 44.536 35.6626 44.2659L27.054 38.8535C26.4366 38.4654 25.6513 38.4654 25.0339 38.8535Z");
+                c = path2;
+            }
+            path2.transform(matrix, path);
+            Paint paint = new Paint(1);
+            paint.setColor(-1);
+            new Canvas(this.b).drawPath(path, paint);
+        }
+        canvas.drawBitmap(this.b, bounds.left, bounds.top, this.a);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

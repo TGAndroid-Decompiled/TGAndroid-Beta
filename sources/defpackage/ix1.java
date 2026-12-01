@@ -1,40 +1,65 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
-public final class ix1 implements k99, hj {
-    public final ChatActivityEnterView a;
+public final class ix1 extends wz1 {
+    public final ChatActivityEnterView G;
 
-    public ix1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
-    }
-
-    public final void a(boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        kc kcVar = chatActivityEnterView.W1;
-        l lVar = chatActivityEnterView.D2;
-        if (lVar != null) {
-            lVar.invalidate();
-        }
-        if (!z) {
-            fsc fscVar = chatActivityEnterView.S1;
-            if (fscVar != null) {
-                l99 l99Var = chatActivityEnterView.i1;
-                fscVar.c(Math.round(Math.max(1.0f, (l99Var.w - l99Var.s) * l99Var.r)));
-            }
-            hl.r(kcVar);
-            hl.e3(kcVar, 300L);
-        }
+    public ix1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
+        super(activity);
+        this.G = chatActivityEnterView;
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.F1(z, i, i2, 0L, true);
-        z87 z87Var = chatActivityEnterView.M0;
-        if (z87Var != null) {
-            z87Var.g();
-            chatActivityEnterView.M0 = null;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        ChatActivityEnterView chatActivityEnterView = this.G;
+        Paint paint = chatActivityEnterView.F2;
+        float[] fArr = chatActivityEnterView.f7;
+        float[] fArr2 = chatActivityEnterView.e7;
+        int i = ChatActivityEnterView.X7;
+        if (chatActivityEnterView.r0()) {
+            if (chatActivityEnterView.d7 == null) {
+                o69 o69Var = new o69(2131623977, gl.M(28.0f), gl.M(28.0f), false, null);
+                chatActivityEnterView.d7 = o69Var;
+                o69Var.E(true);
+                chatActivityEnterView.d7.p0 = false;
+                int J0 = chatActivityEnterView.J0(zsb.Vf);
+                o69 o69Var2 = chatActivityEnterView.d7;
+                o69Var2.a0 = true;
+                o69Var2.L(J0, "Cup Grey");
+                chatActivityEnterView.d7.L(J0, "Box_Grey 2");
+                chatActivityEnterView.d7.L(J0, "Box Grey");
+                chatActivityEnterView.d7.j();
+                chatActivityEnterView.d7.M(this);
+                chatActivityEnterView.d7.O(true, 0.0f);
+            }
+            o69 o69Var3 = chatActivityEnterView.d7;
+            float width = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            float f2 = 1.0f;
+            if (getScaleX() != 0.0f) {
+                f = getScaleX();
+            } else {
+                f = 1.0f;
+            }
+            if (getScaleY() != 0.0f) {
+                f2 = getScaleY();
+            }
+            if (chatActivityEnterView.l0(chatActivityEnterView.a2, fArr2) && chatActivityEnterView.l0(this, fArr)) {
+                width = pp1.z(fArr2[0], fArr[0], f, width);
+            }
+            float M = gl.M(14.0f) / f;
+            float M2 = gl.M(14.0f) / f2;
+            o69Var3.setBounds(Math.round(width - M), Math.round(height - M2), Math.round(width + M), Math.round(height + M2));
+            o69Var3.draw(canvas);
+            return;
+        }
+        super.onDraw(canvas);
+        if (getTag() != null && chatActivityEnterView.e2 != null && !chatActivityEnterView.X0 && !this.x && !nv6.d0(chatActivityEnterView.R).v0[0].isEmpty() && paint != null) {
+            canvas.drawCircle(gl.M(9.0f) + (getWidth() / 2), (getHeight() / 2) - gl.M(8.0f), gl.M(5.0f), paint);
         }
     }
 }

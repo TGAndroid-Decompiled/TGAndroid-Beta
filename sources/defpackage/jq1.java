@@ -1,21 +1,22 @@
 package defpackage;
 
 import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class jq1 extends xy3 {
-    public final cv1 Q1;
+import org.telegram.tgnet.TLRPC;
+public final class jq1 extends ab2 {
+    public final ov1 N;
 
-    public jq1(cv1 cv1Var, e eVar, Activity activity, trb trbVar, ArrayList arrayList) {
-        super(eVar, activity, trbVar, arrayList);
-        this.Q1 = cv1Var;
+    public jq1(ov1 ov1Var, Activity activity, int i, TLRPC.Document document, vsb vsbVar) {
+        super(activity, i, document, vsbVar);
+        this.N = ov1Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        cv1 cv1Var = this.Q1;
-        cv1Var.getClass();
-        cv1Var.x6(false, true, 0.0f);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        float y = getY();
+        ov1 ov1Var = this.N;
+        float y2 = ov1Var.g1.getY() + y;
+        this.K = ov1Var.m1.getBackgroundSizeY();
+        this.J = y2;
     }
 }

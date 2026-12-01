@@ -1,26 +1,46 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class uk1 {
-    public final byte a;
-    public int b;
-    public float c;
-    public float d;
-    public ValueAnimator e;
-    public float f = 0.0f;
-    public final wk1 g;
+import java.util.Iterator;
+public final class uk1 implements Iterator {
+    public final int a;
+    public boolean b;
+    public int c;
 
-    public uk1(wk1 wk1Var, int i) {
-        this.g = wk1Var;
-        this.a = i;
+    public uk1(char c, char c2) {
+        boolean z;
+        this.a = c2;
+        if (uu5.b(c, c2) <= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        this.c = z ? c : c2;
     }
 
-    public final void a() {
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.e = ofFloat;
-        ofFloat.setDuration(600L);
-        this.e.setInterpolator(pf0.D1);
-        this.e.addUpdateListener(new g0(this, (byte) 27));
-        this.e.start();
+    @Override
+    public final boolean hasNext() {
+        return this.b;
+    }
+
+    @Override
+    public final Object next() {
+        int i = this.c;
+        if (i == this.a) {
+            if (this.b) {
+                this.b = false;
+            } else {
+                a95.m();
+                return null;
+            }
+        } else {
+            this.c = i + 1;
+        }
+        return Character.valueOf((char) i);
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

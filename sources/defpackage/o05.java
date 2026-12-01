@@ -1,15 +1,18 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public interface o05 {
-    int a();
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class o05 extends FrameLayout {
+    public View a;
+    public TextView b;
 
-    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), 1073741824));
+    }
 
-    int f();
-
-    int g();
-
-    boolean h();
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 }

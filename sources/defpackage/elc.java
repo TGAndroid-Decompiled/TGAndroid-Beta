@@ -1,13 +1,12 @@
 package defpackage;
+public interface elc {
+    public static final gpf C = new gpf((byte) 28);
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class elc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        return view.dispatchApplyWindowInsets(windowInsets);
-    }
+    void a(hlc hlcVar);
 
-    public static CharSequence b(View view) {
-        return view.getStateDescription();
-    }
+    void onFirstFrameRendered();
+
+    void q();
+
+    void t();
 }

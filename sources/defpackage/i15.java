@@ -1,10 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class i15 implements e15 {
-    public static final i15 a = new Object();
+import android.graphics.RectF;
+import android.view.View;
+public final class i15 {
+    public final View a;
+    public final y05 b;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF e = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public boolean h;
+    public boolean i;
 
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+    public i15(View view, y05 y05Var) {
+        this.a = view;
+        this.b = y05Var;
     }
 }

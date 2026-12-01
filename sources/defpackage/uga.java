@@ -1,25 +1,10 @@
 package defpackage;
-public abstract class uga {
-    public final boolean a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
+public interface uga {
+    Object a(dy2 dy2Var);
 
-    public uga(int i) {
-        this.b = true;
-        this.c = true;
-        this.a = true;
-        a();
-    }
+    Boolean b();
 
-    public abstract void a();
+    jt3 c();
 
-    public abstract void b(float f, float f2);
-
-    public uga() {
-        this.b = true;
-        this.c = true;
-        a();
-    }
+    Double d();
 }

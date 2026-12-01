@@ -1,45 +1,30 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
 import android.app.Activity;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class y10 extends FrameLayout {
-    public final de0[] a;
-    public boolean b;
-    public AnimatorSet c;
-    public long d;
-    public final i20 e;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class y10 extends r69 {
+    public final s20 E;
+    public float r;
+    public float s;
+    public boolean w;
+    public final p1 x;
+    public final float y;
 
-    public y10(i20 i20Var, Activity activity) {
+    public y10(s20 s20Var, Activity activity, float f) {
         super(activity);
-        this.e = i20Var;
-        this.a = new de0[2];
-        for (int i = 0; i < 2; i++) {
-            this.a[i] = new de0(activity);
-            this.a[i].getImageReceiver().h1 = new wg(this, i, (byte) 1);
-            this.a[i].setRoundRadius(hl.M(4.0f));
-            if (i == 1) {
-                this.a[i].setVisibility(8);
-            }
-            addView(this.a[i], rwe.c(-1.0f, -1));
-        }
+        this.E = s20Var;
+        this.y = f;
+        this.x = new p1(this, (byte) 4);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        i20 i20Var = this.e;
-        if (action == 0) {
-            if (this.a[this.b ? 1 : 0].getImageReceiver().B()) {
-                i20Var.R0(true, true);
-                this.d = SystemClock.elapsedRealtime();
-                return true;
-            }
-        } else if (action != 2 && SystemClock.elapsedRealtime() - this.d >= 400) {
-            i20Var.R0(false, true);
-        }
-        return true;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y10.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

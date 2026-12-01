@@ -1,25 +1,29 @@
 package defpackage;
+public final class hd0 implements fb1 {
+    public final gd0[] a;
 
-import android.window.BackEvent;
-public final class hd0 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final int d;
+    public hd0(gd0[] gd0VarArr) {
+        this.a = gd0VarArr;
+    }
 
-    public hd0(BackEvent backEvent) {
-        yn ynVar = yn.a;
-        float d = ynVar.d(backEvent);
-        float e = ynVar.e(backEvent);
-        float b = ynVar.b(backEvent);
-        int c = ynVar.c(backEvent);
-        this.a = d;
-        this.b = e;
-        this.c = b;
-        this.d = c;
+    @Override
+    public final void a(Throwable th) {
+        b();
+    }
+
+    public final void b() {
+        for (gd0 gd0Var : this.a) {
+            kq3 kq3Var = gd0Var.f;
+            if (kq3Var != null) {
+                kq3Var.dispose();
+            } else {
+                uu5.e("handle");
+                throw null;
+            }
+        }
     }
 
     public final String toString() {
-        return "BackEventCompat{touchX=" + this.a + ", touchY=" + this.b + ", progress=" + this.c + ", swipeEdge=" + this.d + '}';
+        return "DisposeHandlersOnCancel[" + this.a + ']';
     }
 }

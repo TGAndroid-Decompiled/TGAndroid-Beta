@@ -1,12 +1,21 @@
 package defpackage;
 
-import java.io.IOException;
-public final class wj2 extends IOException {
-    public wj2(long r4, int r6, long r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wj2.<init>(long, int, long):void");
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class wj2 extends c4 {
+    public static final Parcelable.Creator<wj2> CREATOR = new s31((byte) 8);
+    public final boolean a;
+
+    public wj2(boolean z) {
+        this.a = z;
     }
 
-    public wj2(int i) {
-        this(-9223372036854775807L, i, -9223372036854775807L);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u3f.s(parcel, r);
     }
 }

@@ -1,28 +1,12 @@
 package defpackage;
-
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
 public abstract class y9f {
-    public static boolean a(yea yeaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof tmd) {
-            collection = ((tmd) collection).zza();
+    public static int a(Object obj) {
+        int hashCode;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
-        boolean z = false;
-        if ((collection instanceof Set) && collection.size() > yeaVar.size()) {
-            Iterator<E> it = yeaVar.iterator();
-            while (it.hasNext()) {
-                if (collection.contains(it.next())) {
-                    it.remove();
-                    z = true;
-                }
-            }
-            return z;
-        }
-        for (Object obj : collection) {
-            z |= yeaVar.remove(obj);
-        }
-        return z;
+        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
     }
 }

@@ -1,29 +1,31 @@
 package defpackage;
 
-import android.view.View;
-public final class y1a implements View.OnClickListener {
-    public final byte a;
-    public final c2a b;
+import android.app.Activity;
+public final class y1a extends xm3 {
+    public final yk3 J0;
+    public final Activity K0;
+    public final fk3 L0;
 
-    public y1a(c2a c2aVar, byte b) {
-        this.a = b;
-        this.b = c2aVar;
+    public y1a(fk3 fk3Var, Activity activity, yk3 yk3Var, int i, int i2, fd3 fd3Var, boolean z, yk3 yk3Var2, Activity activity2) {
+        super(activity, yk3Var, i, i2, fd3Var, z);
+        this.L0 = fk3Var;
+        this.J0 = yk3Var2;
+        this.K0 = activity2;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        c2a c2aVar = this.b;
-        switch (b) {
-            case 0:
-                if (c2aVar.Z == null) {
-                    c2aVar.dismiss();
-                    return;
-                }
-                return;
-            default:
-                c2aVar.dismiss();
-                return;
+    public final void f() {
+        y0a y0aVar;
+        int i = this.C0;
+        super.f();
+        fk3 fk3Var = this.L0;
+        if (!fk3Var.L0 && (y0aVar = fk3Var.b0) != null) {
+            y0aVar.z0(0);
+            fk3Var.L0 = true;
         }
+        if (b() != 0 || i == 0 || this.E0 > 0) {
+            return;
+        }
+        fk3Var.c0.e(false, false);
     }
 }

@@ -1,22 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-public final class q4b extends ra9 {
-    public int f3;
-    public final q5b g3;
+import android.os.Bundle;
+public final class q4b extends ov1 {
+    public final boolean Nd;
+    public final z4b Od;
 
-    public q4b(q5b q5bVar, Context context) {
-        super(context, null);
-        this.g3 = q5bVar;
+    public q4b(z4b z4bVar, Bundle bundle, boolean z) {
+        super(bundle);
+        this.Od = z4bVar;
+        this.Nd = z;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        v4b v4bVar;
-        super.onMeasure(i, i2);
-        if (this.f3 != getMeasuredHeight() && (v4bVar = this.g3.X) != null) {
-            v4bVar.f();
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (!this.Nd) {
+            this.Od.show();
         }
-        this.f3 = getMeasuredHeight();
     }
 }

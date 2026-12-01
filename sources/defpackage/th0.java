@@ -1,33 +1,21 @@
 package defpackage;
-public final class th0 {
-    public static final String b;
-    public static final String c;
-    public static final th0 d;
-    public static final th0 e;
-    public final boolean a;
 
-    static {
-        o31 o31Var = bpb.c;
-        b = "\u200e";
-        c = "\u200f";
-        d = new th0(false);
-        e = new th0(true);
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class th0 extends c4 {
+    public static final Parcelable.Creator<th0> CREATOR = new hbd((byte) 18);
+    public final PendingIntent a;
+
+    public th0(PendingIntent pendingIntent) {
+        t1f.h(pendingIntent);
+        this.a = pendingIntent;
     }
 
-    public th0(boolean z) {
-        o31 o31Var = bpb.a;
-        this.a = z;
-    }
-
-    public static int a(java.lang.CharSequence r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.th0.a(java.lang.CharSequence):int");
-    }
-
-    public static int b(java.lang.CharSequence r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.th0.b(java.lang.CharSequence):int");
-    }
-
-    public final android.text.SpannableStringBuilder c(java.lang.CharSequence r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.th0.c(java.lang.CharSequence):android.text.SpannableStringBuilder");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.k(parcel, 1, this.a, i);
+        u3f.s(parcel, r);
     }
 }

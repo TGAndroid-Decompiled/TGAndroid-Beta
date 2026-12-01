@@ -1,19 +1,28 @@
 package defpackage;
+public final class sca implements g21 {
+    public final h31 a;
+    public final uca b;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class sca implements View.OnLongClickListener {
-    public final TLRPC.TL_authorization a;
-    public final yca b;
-
-    public sca(yca ycaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = ycaVar;
-        this.a = tL_authorization;
+    public sca(uca ucaVar, h31 h31Var) {
+        this.b = ucaVar;
+        this.a = h31Var;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
-        this.b.E0(this.a.country);
-        return true;
+    public final void a() {
+        this.b.G.add(this.a);
+    }
+
+    @Override
+    public final void b() {
+        this.b.G.remove(this.a);
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public final void d(h31 h31Var) {
     }
 }

@@ -1,46 +1,45 @@
 package defpackage;
+public final class g08 implements xt3 {
+    public final byte a;
+    public final i18 b;
+    public final boolean c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class g08 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public float U;
-    public float V;
-    public final w41 W;
-    public boolean a0;
-
-    public g08(h08 h08Var, Context context) {
-        super(context, h08Var.w1);
-        this.W = new w41(this);
-        this.a0 = true;
+    public g08(i18 i18Var, boolean z, byte b) {
+        this.a = b;
+        this.b = i18Var;
+        this.c = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float a = this.W.a(0.05f);
-        int i = (a > 1.0f ? 1 : (a == 1.0f ? 0 : -1));
-        if (i < 0) {
-            canvas.save();
-            canvas.scale(a, a, this.U, this.V);
+    public final void a(qua quaVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        boolean z2 = this.c;
+        i18 i18Var = this.b;
+        switch (b) {
+            case 0:
+                s08 s08Var = i18Var.m1;
+                if (quaVar == i18Var.s1) {
+                    i18Var.s1 = null;
+                    if (!z2) {
+                        s08Var.setVisibility(8);
+                        gb8.e(i18Var.v1).g();
+                        s08Var.getAdapter().f();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                c08 c08Var = i18Var.c1;
+                if (quaVar == i18Var.l1) {
+                    i18Var.l1 = null;
+                    if (!z2) {
+                        c08Var.setVisibility(8);
+                    }
+                    c08Var.setMaskProvider(null);
+                    return;
+                }
+                return;
         }
-        super.dispatchDraw(canvas);
-        if (i < 0) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        w41 w41Var = this.W;
-        if (action == 0) {
-            this.U = motionEvent.getX();
-            this.V = motionEvent.getY();
-            w41Var.c(this.a0);
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            w41Var.c(false);
-        }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

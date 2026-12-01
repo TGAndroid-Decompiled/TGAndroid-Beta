@@ -1,73 +1,31 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.LaunchActivity;
-public final class h86 extends te5 {
-    public h86(k86 k86Var, Bundle bundle) {
-        super(bundle);
+public final class h86 extends fja {
+    public final l86 Q2;
+
+    public h86(l86 l86Var, Context context, String str, String str2, vsb vsbVar) {
+        super(context, null, str, false, str2, false, vsbVar);
+        this.Q2 = l86Var;
     }
 
     @Override
-    public final void q0(HashSet hashSet) {
-        if (hashSet.size() == 1) {
-            TLRPC.User X1 = getMessagesController().X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = getMessagesController().Y1(X1.id);
-            if (Y1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = getMessagesController().o1(X1.id);
-                getConnectionsManager().sendRequest(tL_users_getFullUser, new yw3(this, X1, (byte) 17));
-                return;
+    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (!z) {
+            return;
+        }
+        if (fl6Var != null && fl6Var.m() == 1) {
+            long j = ((TLRPC.Dialog) fl6Var.n(0)).id;
+            if (j != 0 && j != yfc.h(this.a).e()) {
+                a0 = ue6.a0(null, null, 2131748930, fg7.s1(this.a).A1(j, true));
+            } else {
+                a0 = ue6.M0(2131748931, null);
             }
-            yoc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, getAccountInstance());
         } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(createconferencecall, new yw3(this, hashSet, (byte) 18));
+            a0 = ue6.a0(null, null, 2131748933, ue6.G(i, "Chats", new Object[0]));
         }
-        finishFragment();
-    }
-
-    public final void y0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
-        int i = 0;
-        if (tLObject instanceof TLRPC.Updates) {
-            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-            ef7.s1(this.currentAccount).j4(updates.users, false);
-            ef7.s1(this.currentAccount).c4(updates.chats, false);
-            ArrayList z0 = ef7.z0(updates, TL_update.TL_updateGroupCall.class);
-            int size = z0.size();
-            TLRPC.GroupCall groupCall = null;
-            while (i < size) {
-                Object obj = z0.get(i);
-                i++;
-                groupCall = ((TL_update.TL_updateGroupCall) obj).call;
-            }
-            if (LaunchActivity.H1 != null && groupCall != null) {
-                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
-                tL_inputGroupCall.id = groupCall.id;
-                tL_inputGroupCall.access_hash = groupCall.access_hash;
-                yoc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
-            }
-        } else if (tLObject instanceof TL_phone.groupCall) {
-            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
-            ef7.s1(this.currentAccount).j4(groupcall.users, false);
-            ef7.s1(this.currentAccount).c4(groupcall.chats, false);
-            if (LaunchActivity.H1 != null) {
-                TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
-                TLRPC.GroupCall groupCall2 = groupcall.call;
-                tL_inputGroupCall2.id = groupCall2.id;
-                tL_inputGroupCall2.access_hash = groupCall2.access_hash;
-                yoc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
-            }
-        } else if (tL_error != null) {
-            k86.d().g0(tL_error, false);
-        }
+        this.Q2.e(gl.T2(a0));
     }
 }

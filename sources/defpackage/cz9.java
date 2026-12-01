@@ -1,180 +1,164 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.app.Dialog;
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
 import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Timer;
-public abstract class cz9 extends qa9 {
-    public boolean E;
-    public int F;
-    public int G;
-    public ArrayList H;
-    public ArrayList I;
-    public String J;
-    public int K;
-    public Context c;
-    public ArrayList d;
-    public ArrayList e;
-    public jz9 f;
-    public ik6 h;
-    public Timer n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public long y;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class cz9 extends Dialog {
+    public static final int P = 0;
+    public ViewGroup E;
+    public Drawable F;
+    public ul0 G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public boolean M;
+    public boolean N;
+    public ValueAnimator O;
+    public final Context a;
+    public final vsb b;
+    public Bitmap c;
+    public BitmapShader d;
+    public Paint e;
+    public Matrix f;
+    public final c25 h;
+    public final wl0 n;
+    public float r;
+    public final f56 s;
+    public final sra w;
+    public hx5 x;
+    public FrameLayout y;
 
-    @Override
-    public final boolean D(ub9 ub9Var) {
-        int i = ub9Var.f;
-        if (i != 0 && i != 2 && i != 3) {
-            return false;
-        }
-        return true;
+    public cz9(Context context, vsb vsbVar) {
+        super(context, 2131755352);
+        this.K = 1.0f;
+        this.L = 1.0f;
+        this.N = false;
+        this.a = context;
+        this.b = vsbVar;
+        f56 f56Var = new f56((byte) 18, context, this);
+        this.s = f56Var;
+        f56Var.setOnClickListener(new ds8(this, (byte) 12));
+        sra sraVar = new sra(context, null);
+        this.w = sraVar;
+        sraVar.setClipToPadding(false);
+        f56Var.addView(sraVar, rxe.e(-1, -1, 119));
+        c25 c25Var = new c25();
+        this.h = c25Var;
+        wl0 wl0Var = new wl0(c25Var, c25Var, c25Var);
+        this.n = wl0Var;
+        wl0Var.h = new xnc(f56Var);
+        wl0Var.i = f56Var;
+        fc9 fc9Var = new fc9(this, (byte) 7);
+        WeakHashMap weakHashMap = imc.a;
+        amc.i(f56Var, fc9Var);
     }
 
-    public final Object E(int i) {
-        int size = this.d.size();
-        int size2 = this.I.size();
-        jz9 jz9Var = this.f;
-        int size3 = jz9Var.e.size();
-        ArrayList arrayList = jz9Var.j;
-        int size4 = arrayList.size();
-        if (i >= 0 && i < size) {
-            return this.d.get(i);
-        }
-        int i2 = i - size;
-        if (size2 > 0) {
-            if (i2 != 0) {
-                if (i2 > 0 && i2 <= size2) {
-                    return this.I.get(i2 - 1);
-                }
-                i2 -= size2 + 1;
-            } else {
-                return null;
-            }
-        }
-        if (i2 >= 0 && i2 < size4) {
-            return arrayList.get(i2);
-        }
-        int i3 = i2 - size4;
-        if (i3 > 0 && i3 <= size3) {
-            return jz9Var.e.get(i3 - 1);
-        }
-        return null;
+    public static void d(ihc ihcVar) {
+        gl.k2(new hm9(ihcVar, (byte) 2), 15.0f);
     }
 
-    public abstract void F();
-
-    public final void G(String str) {
-        try {
-            Timer timer = this.n;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public final void a(Runnable runnable, boolean z) {
+        float f;
+        ValueAnimator valueAnimator = this.O;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        this.d.clear();
-        this.I.clear();
-        this.e.clear();
-        if (this.r) {
-            this.f.g(null, true, false, this.s, this.w, this.y, this.x, 0, 0);
-        }
-        f();
-        if (!TextUtils.isEmpty(str)) {
-            Timer timer2 = new Timer();
-            this.n = timer2;
-            timer2.schedule(new ty2(this, str, (byte) 3), 200L, 300L);
-        }
-    }
-
-    @Override
-    public final int b() {
-        jz9 jz9Var = this.f;
-        this.K = -1;
-        int size = this.d.size();
-        if (!this.I.isEmpty()) {
-            this.K = size;
-            size += this.I.size() + 1;
-        }
-        int size2 = jz9Var.e.size();
-        if (size2 != 0) {
-            size += size2 + 1;
-        }
-        int size3 = jz9Var.j.size();
-        if (size3 != 0) {
-            return size + size3;
-        }
-        return size;
-    }
-
-    @Override
-    public final int d(int i) {
-        Object E = E(i);
-        if (E == null) {
-            return 1;
-        }
-        if (E instanceof String) {
-            if ("section".equals((String) E)) {
-                return 1;
-            }
-            return 2;
-        } else if (E instanceof tv2) {
-            return 3;
+        float f2 = this.r;
+        if (z) {
+            f = 1.0f;
         } else {
-            return 0;
+            f = 0.0f;
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.O = ofFloat;
+        ofFloat.addUpdateListener(new t79(this, (byte) 12));
+        this.O.addListener(new pw(this, z, runnable, (byte) 11));
+        this.O.setInterpolator(q53.h);
+        this.O.setDuration(350L);
+        this.O.start();
+    }
+
+    public final void b() {
+        super.dismiss();
+    }
+
+    public final void c() {
+        super.dismiss();
     }
 
     @Override
-    public final void t(defpackage.ub9 r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cz9.t(ub9, int):void");
+    public final void dismiss() {
+        if (this.N) {
+            return;
+        }
+        this.N = true;
+        a(new rm1(this, (byte) 3), false);
+        this.s.invalidate();
+    }
+
+    public final void e(hx5 hx5Var) {
+        int i = zsb.E8;
+        vsb vsbVar = this.b;
+        hx5Var.W(zsb.p1(0.06f, zsb.v0(i, vsbVar)));
+        hx5Var.T(this.n, ezd.k(vsbVar), false);
+        this.x = hx5Var;
+        this.E = hx5Var.F;
+        FrameLayout frameLayout = new FrameLayout(this.a);
+        this.y = frameLayout;
+        frameLayout.addView(this.E, rxe.c(-2.0f, -2));
+        this.w.addView(this.y, rxe.c(-2.0f, -2));
+    }
+
+    public final void f(defpackage.yc2 r29, android.text.style.CharacterStyle r30, android.text.SpannableString r31, boolean r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cz9.f(yc2, android.text.style.CharacterStyle, android.text.SpannableString, boolean):void");
     }
 
     @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        qy8 qy8Var;
-        View view;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            view = new pob(16, context, false);
-                        } else {
-                            ul4 ul4Var = new ul4(context, null);
-                            ul4Var.setIsSingleCell(true);
-                            ul4Var.setViewType(29);
-                            vsb.h(xrb.d6, null, ul4Var);
-                            qy8Var = ul4Var;
-                        }
-                    } else {
-                        view = new a72(context, (byte) 23);
-                        view.setId(9);
-                        view.setTag(-33024);
-                    }
-                    return new ub9(view);
-                }
-                qy8 qy8Var2 = new qy8(context, null);
-                qy8Var2.O0 = true;
-                qy8Var2.G0 = true;
-                qy8Var = qy8Var2;
-            } else {
-                p75 p75Var = new p75(26, null, context);
-                p75Var.setNoBackground(true);
-                qy8Var = p75Var;
-            }
-        } else {
-            qy8 qy8Var3 = new qy8(context, null);
-            qy8Var3.O0 = true;
-            qy8Var3.G0 = true;
-            qy8Var = qy8Var3;
+    public final boolean isShowing() {
+        return !this.N;
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        f56 f56Var = this.s;
+        setContentView(f56Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        attributes.softInputMode = 16;
+        attributes.flags = (attributes.flags & (-3)) | (-1945959040);
+        gl.m(attributes);
+        window.setAttributes(attributes);
+        f56Var.setSystemUiVisibility(256);
+        gl.k3(f56Var, !zsb.I.o());
+    }
+
+    @Override
+    public final void show() {
+        if (!gl.L1(getContext())) {
+            return;
         }
-        view = qy8Var;
-        return new ub9(view);
+        super.show();
+        d(new ym8(this, (byte) 15));
+        a(null, true);
     }
 }

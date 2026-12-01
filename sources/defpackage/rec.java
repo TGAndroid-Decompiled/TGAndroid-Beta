@@ -1,12 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class rec extends vl {
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
+public final class rec extends dg0 {
+    public ByteBuffer d;
+
+    static {
+        Logger.getLogger(rec.class.getName());
+    }
+
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, hl.M(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    }
+
+    public final String toString() {
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

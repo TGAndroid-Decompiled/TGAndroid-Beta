@@ -1,45 +1,61 @@
 package defpackage;
-public final class pi0 extends vxb {
-    public final int c;
-    public final int d;
 
-    public pi0(vxb vxbVar, int i, int i2) {
-        super(vxbVar);
-        this.c = i;
-        this.d = i2;
+import android.os.Parcel;
+public final class pi0 {
+    public byte a;
+    public Object b;
+
+    public pi0(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
     }
 
-    @Override
-    public final void a(qj0 qj0Var, byte[] bArr) {
-        int i = 0;
-        while (true) {
-            int i2 = this.d;
-            if (i < i2) {
-                if (i == 0 || (i == 31 && i2 <= 62)) {
-                    qj0Var.b(31, 5);
-                    if (i2 > 62) {
-                        qj0Var.b(i2 - 31, 16);
-                    } else if (i == 0) {
-                        qj0Var.b(Math.min(i2, 31), 5);
+    public final String a(mhf mhfVar) {
+        String str;
+        ssd ssdVar = (ssd) this.b;
+        byte b = this.a;
+        try {
+            if (ssdVar.E != null) {
+                hkd hkdVar = ssdVar.E;
+                String packageName = ssdVar.C.getPackageName();
+                if (b != 2) {
+                    if (b != 3) {
+                        if (b != 4) {
+                            if (b != 5) {
+                                if (b != 6) {
+                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
+                                } else {
+                                    str = "START_CONNECTION";
+                                }
+                            } else {
+                                str = "IS_FEATURE_SUPPORTED";
+                            }
+                        } else {
+                            str = "CONSUME_ASYNC";
+                        }
                     } else {
-                        qj0Var.b(i2 - 31, 5);
+                        str = "ACKNOWLEDGE_PURCHASE";
                     }
+                } else {
+                    str = "LAUNCH_BILLING_FLOW";
                 }
-                qj0Var.b(bArr[this.c + i], 8);
-                i++;
-            } else {
-                return;
+                bsd bsdVar = new bsd(mhfVar);
+                ljd ljdVar = (ljd) hkdVar;
+                Parcel X = ljdVar.X();
+                X.writeString(packageName);
+                X.writeString(str);
+                int i = jjd.a;
+                X.writeStrongBinder(bsdVar);
+                ljdVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
             }
+            throw null;
+        } catch (Exception e) {
+            ssdVar.F(95, 28, xtd.p);
+            drd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            mhfVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("<");
-        int i = this.c;
-        sb.append(i);
-        sb.append("::");
-        sb.append((i + this.d) - 1);
-        sb.append('>');
-        return sb.toString();
     }
 }

@@ -1,13 +1,17 @@
 package defpackage;
+public final class tle implements dv7 {
+    public static final tle a = new Object();
 
-import java.io.IOException;
-public abstract class tle {
-    public static void a(t73 t73Var) {
-        if (t73Var != null) {
-            try {
-                t73Var.close();
-            } catch (IOException unused) {
-            }
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

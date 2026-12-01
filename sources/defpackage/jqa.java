@@ -1,11 +1,22 @@
 package defpackage;
 public final class jqa {
-    public float a;
-    public float b;
-    public boolean c;
+    public static final jqa a;
+    public static final jqa b;
+    public static final jqa[] c;
 
-    public jqa(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    static {
+        ?? r0 = new Enum("GLASS", 0);
+        a = r0;
+        ?? r1 = new Enum("ACCENT", 1);
+        b = r1;
+        c = new jqa[]{r0, r1};
+    }
+
+    public static jqa valueOf(String str) {
+        return (jqa) Enum.valueOf(jqa.class, str);
+    }
+
+    public static jqa[] values() {
+        return (jqa[]) c.clone();
     }
 }

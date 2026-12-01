@@ -1,172 +1,64 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class io0 extends FrameLayout {
-    public final lo0 a;
+import org.telegram.ui.ProfileActivity;
+public final class io0 implements Runnable {
+    public final byte a;
+    public final ov1 b;
+    public final long c;
 
-    public io0(lo0 lo0Var, Activity activity) {
-        super(activity);
-        this.a = lo0Var;
-        setWillNotDraw(false);
-        jo0 jo0Var = new jo0(lo0Var, getContext());
-        jo0 jo0Var2 = new jo0(lo0Var, getContext());
-        jo0 jo0Var3 = new jo0(lo0Var, getContext());
-        jo0Var.b(2131231088, xd6.M0(2131753649, null));
-        jo0Var2.b(2131231121, xd6.M0(2131749316, null));
-        jo0Var3.b(2131231131, xd6.M0(2131750787, null));
-        jo0Var.setOnClickListener(new View.OnClickListener(this) {
-            public final io0 b;
+    public io0(long j, ov1 ov1Var) {
+        this.a = (byte) 7;
+        this.c = j;
+        this.b = ov1Var;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                trb trbVar;
-                byte b = r2;
-                io0 io0Var = this.b;
-                switch (b) {
-                    case 0:
-                        lo0 lo0Var2 = io0Var.a;
-                        long j = lo0Var2.S;
-                        yg1 yg1Var = lo0Var2.V;
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = lo0Var2.U;
-                        int i = s66.R2;
-                        if (yg1Var != null && tL_premium_boostsStatus != null && lo0Var2.getParentActivity() != null) {
-                            s66 s66Var = new s66(19, lo0Var2.getCurrentAccount(), lo0Var2.getResourceProvider(), lo0Var2.getParentActivity(), lo0Var2);
-                            s66Var.s1(yg1Var);
-                            s66Var.r1(tL_premium_boostsStatus, true);
-                            s66Var.t1(j);
-                            s66Var.b2 = null;
-                            lo0Var2.showDialog(s66Var);
-                            return;
-                        }
-                        return;
-                    case 1:
-                        lo0 lo0Var3 = io0Var.a;
-                        lo0Var3.x0(true);
-                        long j2 = lo0Var3.S;
-                        trbVar = ((e) lo0Var3).resourceProvider;
-                        dn0.E0(lo0Var3, trbVar, j2, null);
-                        dn0.o1.I0 = new o1(io0Var, (byte) 5);
-                        return;
-                    default:
-                        lo0 lo0Var4 = io0Var.a;
-                        s66 s66Var2 = new s66(31, lo0Var4.T, lo0Var4.getResourceProvider(), io0Var.getContext(), lo0Var4);
-                        s66Var2.r1(lo0Var4.U, true);
-                        s66Var2.t1(lo0Var4.S);
-                        lo0Var4.showDialog(s66Var2);
-                        return;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ov1 ov1Var = this.b;
+        long j = this.c;
+        switch (b) {
+            case 0:
+                p31.b0(ov1Var).I(2131624223, ue6.M0(2131744741, null), gl.T2(ue6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
+                return;
+            case 1:
+                ov1Var.getMessagesController().e3(0, j, true);
+                return;
+            case 2:
+                ov1Var.e6.put(j, 0);
+                l6c l6cVar = ov1Var.g2;
+                if (l6cVar != null) {
+                    l6cVar.setAllTopicsHidden(false);
                 }
-            }
-        });
-        jo0Var2.setOnClickListener(new View.OnClickListener(this) {
-            public final io0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                trb trbVar;
-                byte b = r2;
-                io0 io0Var = this.b;
-                switch (b) {
-                    case 0:
-                        lo0 lo0Var2 = io0Var.a;
-                        long j = lo0Var2.S;
-                        yg1 yg1Var = lo0Var2.V;
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = lo0Var2.U;
-                        int i = s66.R2;
-                        if (yg1Var != null && tL_premium_boostsStatus != null && lo0Var2.getParentActivity() != null) {
-                            s66 s66Var = new s66(19, lo0Var2.getCurrentAccount(), lo0Var2.getResourceProvider(), lo0Var2.getParentActivity(), lo0Var2);
-                            s66Var.s1(yg1Var);
-                            s66Var.r1(tL_premium_boostsStatus, true);
-                            s66Var.t1(j);
-                            s66Var.b2 = null;
-                            lo0Var2.showDialog(s66Var);
-                            return;
-                        }
-                        return;
-                    case 1:
-                        lo0 lo0Var3 = io0Var.a;
-                        lo0Var3.x0(true);
-                        long j2 = lo0Var3.S;
-                        trbVar = ((e) lo0Var3).resourceProvider;
-                        dn0.E0(lo0Var3, trbVar, j2, null);
-                        dn0.o1.I0 = new o1(io0Var, (byte) 5);
-                        return;
-                    default:
-                        lo0 lo0Var4 = io0Var.a;
-                        s66 s66Var2 = new s66(31, lo0Var4.T, lo0Var4.getResourceProvider(), io0Var.getContext(), lo0Var4);
-                        s66Var2.r1(lo0Var4.U, true);
-                        s66Var2.t1(lo0Var4.S);
-                        lo0Var4.showDialog(s66Var2);
-                        return;
+                if (j == ov1Var.s4) {
+                    ov1Var.D0.J(false);
+                    return;
                 }
-            }
-        });
-        jo0Var3.setOnClickListener(new View.OnClickListener(this) {
-            public final io0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                trb trbVar;
-                byte b = r2;
-                io0 io0Var = this.b;
-                switch (b) {
-                    case 0:
-                        lo0 lo0Var2 = io0Var.a;
-                        long j = lo0Var2.S;
-                        yg1 yg1Var = lo0Var2.V;
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = lo0Var2.U;
-                        int i = s66.R2;
-                        if (yg1Var != null && tL_premium_boostsStatus != null && lo0Var2.getParentActivity() != null) {
-                            s66 s66Var = new s66(19, lo0Var2.getCurrentAccount(), lo0Var2.getResourceProvider(), lo0Var2.getParentActivity(), lo0Var2);
-                            s66Var.s1(yg1Var);
-                            s66Var.r1(tL_premium_boostsStatus, true);
-                            s66Var.t1(j);
-                            s66Var.b2 = null;
-                            lo0Var2.showDialog(s66Var);
-                            return;
-                        }
-                        return;
-                    case 1:
-                        lo0 lo0Var3 = io0Var.a;
-                        lo0Var3.x0(true);
-                        long j2 = lo0Var3.S;
-                        trbVar = ((e) lo0Var3).resourceProvider;
-                        dn0.E0(lo0Var3, trbVar, j2, null);
-                        dn0.o1.I0 = new o1(io0Var, (byte) 5);
-                        return;
-                    default:
-                        lo0 lo0Var4 = io0Var.a;
-                        s66 s66Var2 = new s66(31, lo0Var4.T, lo0Var4.getResourceProvider(), io0Var.getContext(), lo0Var4);
-                        s66Var2.r1(lo0Var4.U, true);
-                        s66Var2.t1(lo0Var4.S);
-                        lo0Var4.showDialog(s66Var2);
-                        return;
-                }
-            }
-        });
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(0);
-        linearLayout.addView(jo0Var, rwe.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
-        if (ef7.s1(lo0Var.T).l4.X1.f && gd2.N(lo0Var.j0)) {
-            linearLayout.addView(jo0Var2, rwe.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+                return;
+            case 3:
+                ov1 ov1Var2 = this.b;
+                h31 v = p31.v(ov1Var2.getParentActivity(), ov1Var2, null, 1, this.c, 1, ov1Var2.getThemedColor(zsb.wj), ov1Var2.getThemedColor(zsb.yj), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                return;
+            case 4:
+                ov1Var.presentFragment(ov1.fa(j));
+                return;
+            case 5:
+                ov1Var.presentFragment(ProfileActivity.P2(j));
+                return;
+            case 6:
+                ov1Var.f9(j);
+                return;
+            default:
+                ov1Var.presentFragment(new ProfileActivity(rw6.k(j, "user_id"), null));
+                return;
         }
-        linearLayout.addView(jo0Var3, rwe.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
-        addView(linearLayout, rwe.d(-2, -2.0f, 1, 0.0f, 19.0f, 0.0f, 0.0f));
+    }
+
+    public io0(ov1 ov1Var, long j, byte b) {
+        this.a = b;
+        this.b = ov1Var;
+        this.c = j;
     }
 }

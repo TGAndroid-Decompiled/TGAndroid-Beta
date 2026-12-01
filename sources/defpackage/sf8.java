@@ -1,61 +1,15 @@
 package defpackage;
+public final class sf8 extends krb {
+    public final byte q0;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
-import org.telegram.ui.PhotoViewer;
-public final class sf8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final tf8 b;
-
-    public sf8(tf8 tf8Var, byte b) {
-        this.a = b;
-        this.b = tf8Var;
+    public sf8(dcb dcbVar, d73 d73Var, byte b) {
+        super(dcbVar, d73Var);
+        this.q0 = b;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        tf8 tf8Var = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) tf8Var.b;
-                photoViewer.R1.getNextView().setText((CharSequence) null);
-                qf8 qf8Var = photoViewer.U1;
-                qf8Var.l0 = false;
-                if (qf8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) qf8Var.o0.getLayoutParams()).topMargin = qf8Var.m0;
-                    qf8Var.m0 = -1;
-                    qf8Var.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                ((PhotoViewer) tf8Var.b).R1.setTranslationY(0.0f);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                qf8 qf8Var = ((PhotoViewer) this.b.b).U1;
-                Method method = qf8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(qf8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        ed4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
+    public final int n() {
+        byte b = this.q0;
+        return 0;
     }
 }

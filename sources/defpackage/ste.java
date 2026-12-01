@@ -1,17 +1,12 @@
 package defpackage;
-public final class ste implements cu7 {
-    public static final ste a = new Object();
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)), 6)));
+import java.io.IOException;
+public final class ste extends IOException {
+    public ste(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ste.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ste(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 }

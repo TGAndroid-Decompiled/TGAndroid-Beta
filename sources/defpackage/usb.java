@@ -1,136 +1,74 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.SharedPreferences;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-public final class usb implements yt2 {
-    public final IdentityHashMap a = new IdentityHashMap();
-    public boolean b;
-    public boolean c;
-    public HashSet d;
-    public boolean e;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+public final class usb {
+    public String a = "";
+    public String b = "";
+    public String c = "";
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public float k;
+    public long l;
+    public long m;
+    public long n;
+    public boolean o;
+    public ysb p;
+    public xsb q;
+    public float r;
+    public ArrayList s;
+    public TLRPC.WallPaper t;
 
     public final void a() {
-        this.a.clear();
-        this.d = null;
-        this.e = false;
+        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
+        t0d.e(this.a).delete();
+        t0d.e(this.b).delete();
     }
 
-    @Override
-    public final void accept(Object obj) {
-        b((View) obj);
+    public final String b() {
+        xsb xsbVar = this.q;
+        ysb ysbVar = this.p;
+        if (xsbVar != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(ysbVar.a);
+            sb.append("_");
+            return jm9.k(sb, this.q.a, "_owp");
+        }
+        return m00.k(new StringBuilder(), ysbVar.a, "_owp");
     }
 
-    public final void b(View view) {
-        mb9 recycledViewPool;
-        if (view != null && this.a.put(view, Boolean.TRUE) == null) {
-            int i = 0;
-            if (!this.c) {
-                if (view instanceof qrb) {
-                    try {
-                        ((qrb) view).updateColors();
-                    } catch (Exception e) {
-                        ed4.g(e, true);
-                    }
-                }
-                try {
-                    vsb.a0(view);
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
-                }
-                Drawable background = view.getBackground();
-                if (background instanceof qrb) {
-                    try {
-                        ((qrb) background).updateColors();
-                    } catch (Exception e3) {
-                        ed4.g(e3, true);
-                    }
-                    background.invalidateSelf();
-                }
-                Drawable foreground = view.getForeground();
-                if (foreground instanceof qrb) {
-                    try {
-                        ((qrb) foreground).updateColors();
-                    } catch (Exception e4) {
-                        ed4.g(e4, true);
-                    }
-                    foreground.invalidateSelf();
-                }
-                view.invalidate();
-            } else {
-                HashSet hashSet = this.d;
-                if (view instanceof qrb) {
-                    ((qrb) view).addColorKeys(hashSet);
-                }
-                qsb o = vsb.o(view, false);
-                if (o != null) {
-                    for (int i2 = 0; i2 < 6; i2++) {
-                        psb psbVar = o.a[i2];
-                        if (psbVar != null) {
-                            vsb.f(psbVar, hashSet);
-                        }
-                    }
-                    if (o.b != null) {
-                        for (int i3 = 0; i3 < o.b.size(); i3++) {
-                            vsb.f((psb) o.b.get(i3), hashSet);
-                        }
-                    }
-                    if (o.c != null) {
-                        for (int i4 = 0; i4 < o.c.size(); i4++) {
-                            vsb.f((psb) o.c.get(i4), hashSet);
-                        }
-                    }
-                    psb psbVar2 = o.e;
-                    if (psbVar2 != null) {
-                        vsb.f(psbVar2, hashSet);
-                    }
-                    psb psbVar3 = o.f;
-                    if (psbVar3 != null) {
-                        vsb.f(psbVar3, hashSet);
-                    }
-                }
+    public final void c() {
+        try {
+            String b = b();
+            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("wall", this.a);
+            jSONObject.put("owall", this.b);
+            jSONObject.put("pColor", this.d);
+            jSONObject.put("pGrColor", this.e);
+            jSONObject.put("pGrColor2", this.f);
+            jSONObject.put("pGrColor3", this.g);
+            jSONObject.put("pGrAngle", this.h);
+            String str = this.c;
+            if (str == null) {
+                str = "";
             }
-            if (view instanceof RecyclerView) {
-                RecyclerView recyclerView = (RecyclerView) view;
-                boolean z = this.b;
-                for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
-                    b(recyclerView.getChildAt(i5));
-                }
-                for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
-                    b(recyclerView.X(i6));
-                }
-                for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
-                    b(recyclerView.P(i7));
-                }
-                for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
-                    b(recyclerView.Q(i8));
-                }
-                if (z && (recycledViewPool = recyclerView.getRecycledViewPool()) != null) {
-                    ArrayList arrayList = new ArrayList();
-                    SparseArray sparseArray = recycledViewPool.a;
-                    for (int i9 = 0; i9 < sparseArray.size(); i9++) {
-                        ArrayList arrayList2 = ((lb9) sparseArray.valueAt(i9)).a;
-                        for (int i10 = 0; i10 < arrayList2.size(); i10++) {
-                            arrayList.add(((ub9) arrayList2.get(i10)).a);
-                        }
-                    }
-                    while (i < arrayList.size()) {
-                        b((View) arrayList.get(i));
-                        i++;
-                    }
-                }
-            } else if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                while (i < viewGroup.getChildCount()) {
-                    b(viewGroup.getChildAt(i));
-                    i++;
-                }
-            }
+            jSONObject.put("wallSlug", str);
+            jSONObject.put("wBlur", this.i);
+            jSONObject.put("wMotion", this.j);
+            jSONObject.put("pIntensity", this.k);
+            edit.putString(b, jSONObject.toString());
+            edit.commit();
+        } catch (Throwable th) {
+            zd4.g(th, true);
         }
     }
 }

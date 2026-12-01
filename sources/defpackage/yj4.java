@@ -1,6 +1,11 @@
 package defpackage;
 
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class yj4 {
-    public final FirebaseMessaging a;
+import android.graphics.drawable.AnimatedVectorDrawable;
+import android.graphics.drawable.Drawable;
+public abstract class yj4 {
+    public static void a(Drawable drawable) {
+        if (drawable instanceof AnimatedVectorDrawable) {
+            ((AnimatedVectorDrawable) drawable).start();
+        }
+    }
 }

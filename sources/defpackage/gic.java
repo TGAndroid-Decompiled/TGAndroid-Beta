@@ -1,25 +1,31 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class gic implements Runnable {
+import org.telegram.tgnet.OutputSerializedData;
+public final class gic implements phc {
     public final byte a;
-    public final VideoCapturerDevice b;
+    public final OutputSerializedData b;
 
-    public gic(VideoCapturerDevice videoCapturerDevice, byte b) {
+    public gic(OutputSerializedData outputSerializedData, byte b) {
         this.a = b;
-        this.b = videoCapturerDevice;
+        this.b = outputSerializedData;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        VideoCapturerDevice videoCapturerDevice = this.b;
+        OutputSerializedData outputSerializedData = this.b;
         switch (b) {
             case 0:
-                videoCapturerDevice.lambda$onDestroy$8();
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                return;
+            case 1:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                return;
+            case 2:
+                outputSerializedData.writeByteArray((byte[]) obj);
                 return;
             default:
-                videoCapturerDevice.lambda$onDestroy$9();
+                outputSerializedData.writeString((String) obj);
                 return;
         }
     }

@@ -1,42 +1,89 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class fy4 implements TextWatcher {
-    public final gy4 a;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public abstract class fy4 extends pb9 {
+    public final vsb c;
+    public boolean d;
+    public e e;
+    public TLRPC.TL_payments_checkedGiftCode f;
+    public String h;
+    public px0 n;
 
-    public fy4(gy4 gy4Var) {
-        this.a = gy4Var;
+    public fy4(vsb vsbVar) {
+        this.c = vsbVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        oj j;
-        String obj;
-        int indexOf;
-        if (editable != null && !editable.toString().isEmpty() && !".".equals(editable.toString())) {
-            z = false;
+    public final boolean D(vc9 vc9Var) {
+        return false;
+    }
+
+    public abstract void E();
+
+    public abstract void F(TLObject tLObject);
+
+    @Override
+    public final int b() {
+        return 5;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i != 0) {
+            if (i == 1) {
+                return 1;
+            }
+            if (i == 2) {
+                return 2;
+            }
+            if (i == 3) {
+                return 3;
+            }
+            if (i == 4) {
+                return 4;
+            }
+            return 5;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(defpackage.vc9 r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fy4.t(vc9, int):void");
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        View n86Var;
+        Context context = viewGroup.getContext();
+        vsb vsbVar = this.c;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            n86Var = new ki5(context, vsbVar);
+                        } else {
+                            n86Var = new View(context);
+                        }
+                    } else {
+                        n86Var = new n8(context, vsbVar);
+                        n86Var.setPadding(0, 0, 0, gl.M(14.0f));
+                    }
+                } else {
+                    n86Var = new hqb(context, vsbVar);
+                }
+            } else {
+                n86Var = new hnb(context, vsbVar);
+            }
         } else {
-            z = true;
+            n86Var = new n86(context, vsbVar);
         }
-        if (!z && (indexOf = (obj = editable.toString()).indexOf(46)) >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-        }
-        gy4 gy4Var = this.a;
-        if (!z) {
-            j = oj.i(editable.toString(), gy4Var.A1.a);
-        } else {
-            j = oj.j(0L, gy4Var.A1.a);
-        }
-        gy4Var.F0(j, false, false, true);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        return rw6.h(n86Var, n86Var, -1, -2);
     }
 }

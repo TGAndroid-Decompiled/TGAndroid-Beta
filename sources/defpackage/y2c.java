@@ -1,211 +1,361 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.Build;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.InsetDrawable;
+import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class y2c extends rqa {
-    public boolean m0;
-    public final Paint n0;
-    public final r3c o0;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class y2c extends e {
+    public ov1 E;
+    public int F;
+    public on G;
+    public long a;
+    public long b;
+    public long c;
+    public vpb d;
+    public EditTextBoldCursor e;
+    public x2c f;
+    public ne0[] h;
+    public String n;
+    public boolean r;
+    public co2 s;
+    public of9 w;
+    public TLRPC.TL_forumTopic x;
+    public nq4 y;
 
-    public y2c(r3c r3cVar, Context context) {
-        super(context, null);
-        this.o0 = r3cVar;
-        setWillNotDraw(false);
-        this.n0 = new Paint();
+    public static y2c e0(long j, long j2) {
+        Bundle k = rw6.k(j, "chat_id");
+        k.putLong("topic_id", j2);
+        ?? eVar = new e(k);
+        eVar.h = new ne0[2];
+        eVar.n = "";
+        eVar.G = new on((int[]) null);
+        return eVar;
     }
 
     @Override
-    public final void H(Canvas canvas, float f, Rect rect, Paint paint, boolean z) {
-        if (Build.VERSION.SDK_INT >= 29 && qia.f()) {
-            r3c r3cVar = this.o0;
-            if (r3cVar.j1 != null) {
-                canvas.save();
-                canvas.translate(0.0f, -f);
-                r3cVar.j1.e(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
-                canvas.restore();
-                int alpha = paint.getAlpha();
-                paint.setAlpha(178);
-                canvas.drawRect(rect, paint);
-                paint.setAlpha(alpha);
-                return;
-            }
-        }
-        canvas.drawRect(rect, paint);
-    }
-
-    @Override
-    public final void J(Canvas canvas, ArrayList arrayList) {
-        int i = 0;
-        while (true) {
-            r3c r3cVar = this.o0;
-            if (i < r3cVar.O.getChildCount()) {
-                View childAt = r3cVar.O.getChildAt(i);
-                if (childAt.getY() < hl.M(100.0f) && childAt.getVisibility() == 0) {
-                    int save = canvas.save();
-                    canvas.translate(childAt.getX() + r3cVar.O.getX(), childAt.getY() + r3cVar.O.getY() + getY());
-                    if (arrayList != null && (childAt instanceof oqa)) {
-                        arrayList.add((oqa) childAt);
-                    }
-                    childAt.draw(canvas);
-                    canvas.restoreToCount(save);
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int measuredWidth;
-        int measuredHeight;
-        r3c r3cVar = this.o0;
-        j15 j15Var = r3cVar.k1;
-        j15 j15Var2 = r3cVar.j1;
-        gr3 gr3Var = r3cVar.i1;
-        if (Build.VERSION.SDK_INT >= 31 && gr3Var != null) {
-            r3cVar.x0();
-            gk3 gk3Var = r3cVar.N0;
-            if (gk3Var != null) {
-                measuredWidth = gk3Var.fragmentView.getMeasuredWidth();
-            } else {
-                measuredWidth = getMeasuredWidth();
-            }
-            gk3 gk3Var2 = r3cVar.N0;
-            if (gk3Var2 != null) {
-                measuredHeight = gk3Var2.fragmentView.getMeasuredHeight();
-            } else {
-                measuredHeight = getMeasuredHeight();
-            }
-            if (j15Var2 != null && !j15Var2.r && j15Var2.k(measuredWidth, measuredHeight)) {
-                gr3Var.b(j15Var2.i(measuredWidth, measuredHeight), -3);
-                j15Var2.j();
-            }
-            if (j15Var != null && !j15Var.r && j15Var.k(measuredWidth, measuredHeight)) {
-                gr3Var.b(j15Var.i(measuredWidth, measuredHeight), -2);
-                j15Var.j();
-            }
-        }
-        super.dispatchDraw(canvas);
-        if (r3cVar.isInPreviewMode()) {
-            int themedColor = r3cVar.getThemedColor(xrb.d6);
-            Paint paint = this.n0;
-            paint.setColor(themedColor);
-            paint.setAlpha((int) (r3cVar.X * 255.0f));
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getWidth(), hl.m, paint);
-            canvas2.drawLine(0.0f, 0.0f, 0.0f, getHeight(), xrb.j0);
+    public final View createView(Context context) {
+        ne0[] ne0VarArr = this.h;
+        TLRPC.TL_forumTopic tL_forumTopic = this.x;
+        a aVar = this.actionBar;
+        if (tL_forumTopic != null) {
+            aVar.setTitle(ue6.M0(2131751173, null));
         } else {
-            canvas2 = canvas;
+            aVar.setTitle(ue6.M0(2131747997, null));
         }
-        if (r3cVar.N0 == null) {
-            hl.P(canvas2, this, r3cVar.getThemedColor(xrb.d6), r3cVar.h1, 1.0f);
+        this.actionBar.setBackButtonImage(2131231246);
+        this.actionBar.setActionBarMenuOnItemClick(new u2c(this));
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.x;
+        a aVar2 = this.actionBar;
+        if (tL_forumTopic2 == null) {
+            aVar2.x().e(1, ue6.M0(2131751710, null));
+        } else {
+            aVar2.x().a(2, 2131231248);
         }
+        a aVar3 = this.actionBar;
+        int i = zsb.a7;
+        xtb.h(i, getResourceProvider(), aVar3);
+        this.actionBar.setCastShadows(false);
+        sra sraVar = new sra(context, null);
+        this.fragmentView = sraVar;
+        xtb.h(i, getResourceProvider(), sraVar);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        sraVar.addView(linearLayout);
+        li5 li5Var = new li5(context);
+        TLRPC.TL_forumTopic tL_forumTopic3 = this.x;
+        if (tL_forumTopic3 != null && tL_forumTopic3.id == 1) {
+            li5Var.setText(ue6.M0(2131751706, null));
+        } else {
+            li5Var.setText(ue6.M0(2131751658, null));
+        }
+        FrameLayout frameLayout = new FrameLayout(context);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.e = editTextBoldCursor;
+        editTextBoldCursor.setHintText(ue6.M0(2131751070, null));
+        xtb.A(this.e, zsb.Me, getResourceProvider());
+        xtb.X(this.e, zsb.Le, getResourceProvider());
+        this.e.setPadding(gl.M(0.0f), this.e.getPaddingTop(), gl.M(0.0f), this.e.getPaddingBottom());
+        this.e.setBackground(null);
+        this.e.setSingleLine(true);
+        EditTextBoldCursor editTextBoldCursor2 = this.e;
+        editTextBoldCursor2.setInputType(editTextBoldCursor2.getInputType() | 16384);
+        frameLayout.addView(this.e, rxe.d(-1, -1.0f, 0, 51.0f, 4.0f, 21.0f, 4.0f));
+        this.e.addTextChangedListener(new uk6(this, (byte) 19));
+        w2c w2cVar = new w2c(context, (byte) 0);
+        w2cVar.setOnClickListener(new View.OnClickListener(this) {
+            public final y2c b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                vpb vpbVar;
+                byte b = r2;
+                y2c y2cVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (y2cVar.b == 0 && y2cVar.x == null) {
+                            nq4 nq4Var = y2cVar.y;
+                            int i2 = nq4Var.e + 1;
+                            nq4Var.e = i2;
+                            int[] iArr = nq4.k;
+                            if (i2 > 5) {
+                                nq4Var.e = 0;
+                                i2 = 0;
+                            }
+                            int[] iArr2 = nq4Var.h;
+                            int i3 = iArr[i2];
+                            nq4Var.i = i3;
+                            nq4Var.h = (int[]) nq4.l.get(i3);
+                            if (zsb.I.o()) {
+                                nq4Var.h = new int[]{yn2.f(0.2f, nq4Var.h[0], -1), yn2.f(0.2f, nq4Var.h[1], -1)};
+                            }
+                            nq4Var.invalidateSelf();
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                            ofFloat.addUpdateListener(new kk(nq4Var, iArr2, (byte) 16));
+                            ofFloat.setDuration(200L);
+                            ofFloat.start();
+                            y2cVar.F = iArr[nq4Var.e];
+                            return;
+                        }
+                        return;
+                    default:
+                        y2cVar.d.setChecked(!vpbVar.d.h);
+                        return;
+                }
+            }
+        });
+        for (int i2 = 0; i2 < 2; i2++) {
+            ne0 ne0Var = new ne0(context);
+            ne0VarArr[i2] = ne0Var;
+            w2cVar.addView(ne0Var, rxe.e(28, 28, 17));
+        }
+        frameLayout.addView(w2cVar, rxe.d(40, 40.0f, 16, 10.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        linearLayout2.addView(li5Var);
+        linearLayout2.addView(frameLayout);
+        int M = gl.M(16.0f);
+        int i3 = zsb.d6;
+        Drawable d0 = zsb.d0(M, getThemedColor(i3));
+        ttb M2 = xtb.M(i3);
+        vsb resourceProvider = getResourceProvider();
+        linearLayout2.setBackground(d0);
+        xtb.j(linearLayout2, d0, M2, null, resourceProvider);
+        linearLayout.addView(linearLayout2, rxe.t(-1, -2, 48, 9, 1, 9, 0));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setClipChildren(false);
+        TLRPC.TL_forumTopic tL_forumTopic4 = this.x;
+        if (tL_forumTopic4 != null && tL_forumTopic4.id == 1) {
+            ImageView k = nf4.k(context, 2131232152);
+            xtb.s(k, zsb.rd, getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+            w2cVar.addView(k, rxe.e(22, 22, 17));
+            frameLayout2.addView(new View(context), rxe.c(8.0f, -1));
+            FrameLayout frameLayout3 = new FrameLayout(context);
+            InsetDrawable d02 = zsb.d0(gl.M(16.0f), getThemedColor(i3));
+            ttb M3 = xtb.M(i3);
+            vsb resourceProvider2 = getResourceProvider();
+            frameLayout3.setBackground(d02);
+            xtb.j(frameLayout3, d02, M3, null, resourceProvider2);
+            vpb vpbVar = new vpb(context);
+            this.d = vpbVar;
+            vpbVar.getCheckBox().setDrawIconType(0);
+            this.d.d(ue6.M0(2131751172, null), !this.x.hidden, false, false);
+            vpb vpbVar2 = this.d;
+            int themedColor = getThemedColor(i3);
+            int i4 = zsb.i6;
+            xtb.R(vpbVar2, zsb.Z(themedColor, getThemedColor(i4), 16, 16), xtb.M(i3), xtb.M(i4), getResourceProvider());
+            this.d.setOnClickListener(new View.OnClickListener(this) {
+                public final y2c b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(View view) {
+                    vpb vpbVar3;
+                    byte b = r2;
+                    y2c y2cVar = this.b;
+                    switch (b) {
+                        case 0:
+                            if (y2cVar.b == 0 && y2cVar.x == null) {
+                                nq4 nq4Var = y2cVar.y;
+                                int i22 = nq4Var.e + 1;
+                                nq4Var.e = i22;
+                                int[] iArr = nq4.k;
+                                if (i22 > 5) {
+                                    nq4Var.e = 0;
+                                    i22 = 0;
+                                }
+                                int[] iArr2 = nq4Var.h;
+                                int i32 = iArr[i22];
+                                nq4Var.i = i32;
+                                nq4Var.h = (int[]) nq4.l.get(i32);
+                                if (zsb.I.o()) {
+                                    nq4Var.h = new int[]{yn2.f(0.2f, nq4Var.h[0], -1), yn2.f(0.2f, nq4Var.h[1], -1)};
+                                }
+                                nq4Var.invalidateSelf();
+                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                                ofFloat.addUpdateListener(new kk(nq4Var, iArr2, (byte) 16));
+                                ofFloat.setDuration(200L);
+                                ofFloat.start();
+                                y2cVar.F = iArr[nq4Var.e];
+                                return;
+                            }
+                            return;
+                        default:
+                            y2cVar.d.setChecked(!vpbVar3.d.h);
+                            return;
+                    }
+                }
+            });
+            frameLayout3.addView(this.d, rxe.e(-1, 50, 119));
+            frameLayout2.addView(frameLayout3, rxe.d(-1, 56.0f, 48, 9.0f, 8.0f, 9.0f, 0.0f));
+            iqb iqbVar = new iqb(context);
+            iqbVar.setText(ue6.M0(2131751171, null));
+            frameLayout2.addView(iqbVar, rxe.d(-1, -2.0f, 48, 0.0f, 58.0f, 0.0f, 0.0f));
+        } else {
+            x2c x2cVar = new x2c(this, this, getParentActivity());
+            this.f = x2cVar;
+            x2cVar.setAnimationsEnabled(this.fragmentBeginToShow);
+            this.f.setClipChildren(false);
+            frameLayout2.addView(this.f, rxe.d(-1, -1.0f, 0, 12.0f, 12.0f, 12.0f, 12.0f));
+            co2 e = qq4.e(this.F, "");
+            this.y = (nq4) e.a;
+            this.w = new of9(context);
+            co2 co2Var = new co2(e, this.w, 0, 0);
+            co2Var.x = true;
+            this.f.setForumIconDrawable(co2Var);
+            this.s = co2Var;
+            of9 of9Var = this.w;
+            ne0 ne0Var2 = ne0VarArr[0];
+            ArrayList arrayList = of9Var.n;
+            if (!arrayList.contains(ne0Var2)) {
+                arrayList.add(ne0Var2);
+            }
+            of9 of9Var2 = this.w;
+            ne0 ne0Var3 = ne0VarArr[1];
+            ArrayList arrayList2 = of9Var2.n;
+            if (!arrayList2.contains(ne0Var3)) {
+                arrayList2.add(ne0Var3);
+            }
+            ne0VarArr[0].setImageDrawable(this.s);
+            gl.U3(ne0VarArr[0], true, 1.0f, true, false);
+            gl.U3(ne0VarArr[1], false, 1.0f, true, false);
+            this.y.d.add(ne0VarArr[0]);
+            this.y.d.add(ne0VarArr[1]);
+        }
+        linearLayout.addView(frameLayout2, rxe.c(-1.0f, -1));
+        TLRPC.TL_forumTopic tL_forumTopic5 = this.x;
+        if (tL_forumTopic5 != null) {
+            this.e.setText(tL_forumTopic5.title);
+            f0(Long.valueOf(this.x.icon_emoji_id), true);
+        } else {
+            f0(0L, true);
+        }
+        return this.fragmentView;
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        float f;
-        r3c r3cVar = this.o0;
-        aVar = ((e) r3cVar).actionBar;
-        if (view == aVar && !r3cVar.isInPreviewMode()) {
-            aVar2 = ((e) r3cVar).actionBar;
-            float y = aVar2.getY();
-            aVar3 = ((e) r3cVar).actionBar;
-            float height = aVar3.getHeight();
-            tmc tmcVar = r3cVar.b1;
-            if (tmcVar != null && tmcVar.getVisibility() != 8) {
-                f = r3cVar.b1.getMeasuredHeight();
+    public final void f0(Long l, boolean z) {
+        long longValue;
+        ne0[] ne0VarArr = this.h;
+        if (this.f != null && this.w != null) {
+            if (l == null) {
+                longValue = 0;
             } else {
-                f = 0.0f;
+                longValue = l.longValue();
             }
-            int i = (int) (y + ((int) ((f * r3cVar.X) + height)));
-            ((ActionBarLayout) r3cVar.getParentLayout()).n(canvas, (int) ((1.0f - r3cVar.X) * 255.0f), i);
-            float f2 = r3cVar.X;
-            if (f2 > 0.0f) {
-                if (f2 < 1.0f) {
-                    int alpha = xrb.j0.getAlpha();
-                    xrb.j0.setAlpha((int) (alpha * r3cVar.X));
-                    float f3 = i;
-                    canvas.drawLine(0.0f, f3, getMeasuredWidth(), f3, xrb.j0);
-                    xrb.j0.setAlpha(alpha);
-                } else {
-                    float f4 = i;
-                    canvas.drawLine(0.0f, f4, getMeasuredWidth(), f4, xrb.j0);
+            this.f.setSelected(Long.valueOf(longValue));
+            if (this.b != longValue) {
+                if (!z && longValue != 0 && !getUserConfig().p()) {
+                    TLRPC.Document e = vl.e(this.currentAccount, l.longValue());
+                    if (e != null) {
+                        p31.b0(this).r(e, gl.T2(ue6.M0(2131743511, null)), ue6.M0(2131746754, null), new t2c(this, (byte) 0)).j();
+                        return;
+                    }
+                    return;
                 }
-            }
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onLayout(boolean r10, int r11, int r12, int r13, int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y2c.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        r3c r3cVar = this.o0;
-        xu8 xu8Var = r3cVar.p0;
-        if (xu8Var != null) {
-            this.m0 = true;
-            ViewGroup.LayoutParams layoutParams = xu8Var.getLayoutParams();
-            int M = hl.M(51.0f);
-            int i4 = r3cVar.h1;
-            layoutParams.height = M + i4;
-            r3cVar.p0.setPadding(0, 0, 0, i4);
-            this.m0 = false;
-        }
-        int i5 = 0;
-        for (int i6 = 0; i6 < getChildCount(); i6++) {
-            View childAt = getChildAt(i6);
-            if (childAt instanceof a) {
-                childAt.measure(i, 0);
-                i5 = childAt.getMeasuredHeight();
-            }
-        }
-        int i7 = 0;
-        while (i7 < getChildCount()) {
-            View childAt2 = getChildAt(i7);
-            if (!(childAt2 instanceof a)) {
-                if (childAt2.getFitsSystemWindows()) {
-                    measureChildWithMargins(childAt2, i, 0, i2, 0);
+                this.b = longValue;
+                if (longValue != 0) {
+                    vl vlVar = new vl(10, this.currentAccount, longValue);
+                    vlVar.setColorFilter(zsb.v3);
+                    ne0VarArr[1].setAnimatedEmojiDrawable(vlVar);
+                    ne0VarArr[1].setImageDrawable(null);
                 } else {
-                    i3 = i5;
-                    measureChildWithMargins(childAt2, i, 0, i2, i3);
-                    i7++;
-                    i5 = i3;
+                    u56 u56Var = new u56(1, null);
+                    u56Var.a(this.n);
+                    this.w.b(u56Var, false);
+                    ne0VarArr[1].setImageDrawable(this.s);
+                    ne0VarArr[1].setAnimatedEmojiDrawable(null);
                 }
+                ne0 ne0Var = ne0VarArr[0];
+                ne0 ne0Var2 = ne0VarArr[1];
+                ne0VarArr[0] = ne0Var2;
+                ne0VarArr[1] = ne0Var;
+                gl.U3(ne0Var2, true, 0.5f, true, true);
+                gl.U3(ne0VarArr[1], false, 0.5f, true, true);
             }
-            i3 = i5;
-            i7++;
-            i5 = i3;
         }
-        setMeasuredDimension(size, size2);
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.m0) {
-            return;
+    public final boolean onFragmentCreate() {
+        this.a = -this.arguments.getLong("chat_id");
+        long j = this.arguments.getLong("topic_id", 0L);
+        this.c = j;
+        if (j != 0) {
+            TLRPC.TL_forumTopic f = getMessagesController().h4.f(-this.a, this.c);
+            this.x = f;
+            if (f == null) {
+                return false;
+            }
+            this.F = f.icon_color;
+        } else {
+            this.F = nq4.k[Math.abs(Utilities.b.nextInt() % 6)];
         }
-        super.requestLayout();
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        this.e.requestFocus();
+        gl.F3(this.e);
+    }
+
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z && this.r) {
+            removeSelfFromStack();
+        }
+        this.G.e();
+        x2c x2cVar = this.f;
+        if (x2cVar != null) {
+            x2cVar.setAnimationsEnabled(this.fragmentBeginToShow);
+        }
+    }
+
+    @Override
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        super.onTransitionAnimationStart(z, z2);
+        if (z) {
+            this.G.d();
+        }
     }
 }

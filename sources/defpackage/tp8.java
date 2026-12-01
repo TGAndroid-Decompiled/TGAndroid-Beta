@@ -1,33 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-public final class tp8 extends ImageView {
+import android.animation.ValueAnimator;
+public final class tp8 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final vp8 b;
+    public final xp8 b;
 
-    public tp8(vp8 vp8Var, Context context, int i, int i2) {
-        super(context);
-        this.b = vp8Var;
-        this.a = i;
-        setBackground(xrb.f0(1090519039, 1, -1));
-        setScaleType(ImageView.ScaleType.CENTER);
-        setImageResource(i2);
-        setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        setOnClickListener(new ib(this, i, (byte) 5));
+    public tp8(xp8 xp8Var, byte b) {
+        this.a = b;
+        this.b = xp8Var;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(hl.M(40.0f), hl.M(40.0f));
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xp8 xp8Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xp8Var.E2.getLayoutParams().height = gl.V1(floatValue, xp8Var.F2[0].getHeight(), xp8Var.F2[1].getHeight());
+                xp8Var.E2.requestLayout();
+                return;
+            default:
+                xp8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xp8Var.c.invalidate();
+                return;
+        }
     }
 }

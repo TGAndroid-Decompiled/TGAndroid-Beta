@@ -1,54 +1,41 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.tl.TL_stars;
-public final class wf9 implements Comparator {
+import android.content.Context;
+public final class wf9 implements Runnable {
     public final byte a;
-    public final eh9 b;
+    public final Runnable b;
+    public final p31 c;
+    public final Context d;
+    public final vsb e;
 
-    public wf9(eh9 eh9Var, byte b) {
+    public wf9(Runnable runnable, p31 p31Var, Context context, vsb vsbVar, byte b) {
         this.a = b;
-        this.b = eh9Var;
+        this.b = runnable;
+        this.c = p31Var;
+        this.d = context;
+        this.e = vsbVar;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        eh9 eh9Var = this.b;
+        vsb vsbVar = this.e;
+        Context context = this.d;
+        p31 p31Var = this.c;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                vg9 vg9Var = eh9Var.e;
-                Integer num = (Integer) vg9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj).backdrop_id));
-                Integer num2 = (Integer) vg9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj2).backdrop_id));
-                if (num == null) {
-                    return 1;
-                }
-                if (num2 == null) {
-                    return -1;
-                }
-                return num2.intValue() - num.intValue();
+                runnable.run();
+                p31Var.c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 10), vsbVar)).j();
+                return;
             case 1:
-                vg9 vg9Var2 = eh9Var.e;
-                Integer num3 = (Integer) vg9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj).document.id));
-                Integer num4 = (Integer) vg9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj2).document.id));
-                if (num3 == null) {
-                    return 1;
-                }
-                if (num4 == null) {
-                    return -1;
-                }
-                return num4.intValue() - num3.intValue();
+                runnable.run();
+                p31Var.c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 12), vsbVar)).j();
+                return;
             default:
-                vg9 vg9Var3 = eh9Var.e;
-                Integer num5 = (Integer) vg9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj).document.id));
-                Integer num6 = (Integer) vg9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj2).document.id));
-                if (num5 == null) {
-                    return 1;
-                }
-                if (num6 == null) {
-                    return -1;
-                }
-                return num6.intValue() - num5.intValue();
+                runnable.run();
+                p31Var.c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 13), vsbVar)).j();
+                return;
         }
     }
 }

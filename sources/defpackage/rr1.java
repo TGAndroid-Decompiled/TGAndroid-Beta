@@ -1,76 +1,87 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class rr1 extends nv1 {
-    public hf0 e;
-    public int f;
-    public final boolean h;
-    public final cv1 n;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class rr1 extends rl1 {
+    public final ov1 z2;
 
-    public rr1(cv1 cv1Var, Context context, boolean z) {
-        super(context);
-        this.n = cv1Var;
-        this.h = z;
+    public rr1(ov1 ov1Var, vsb vsbVar, Context context) {
+        super(vsbVar, context, false);
+        this.z2 = ov1Var;
     }
 
     @Override
-    public final void d() {
-        int i;
-        try {
-            int themedColor = this.n.getThemedColor(xrb.nf);
-            if (this.e != null) {
-                Drawable background = getBackground();
-                Drawable drawable = this.e;
-                if (background == drawable) {
-                    if (themedColor != this.f) {
-                        xrb.F1(drawable, 436207615 & themedColor, true);
-                    }
-                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
-                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-                    }
-                    this.f = themedColor;
-                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
-                        getTextView().setTextColor(themedColor);
-                        return;
-                    }
+    public final void onDraw(Canvas canvas) {
+        a aVar;
+        ov1 ov1Var = this.z2;
+        if (ov1Var.T8 == null) {
+            float y = ((ov1Var.A0.getY() + ov1Var.R9) - getY()) - gl.M(4.0f);
+            aVar = ((e) ov1Var).actionBar;
+            if (aVar.getVisibility() == 0 || ov1Var.Ca != null) {
+                y -= a.getCurrentActionBarHeight() / 2.0f;
+            }
+            if (y > 0.0f) {
+                if (y < getMeasuredHeight()) {
+                    canvas.save();
+                    canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
+                    super.onDraw(canvas);
+                    canvas.restore();
+                    return;
                 }
+                return;
             }
-            if (this.h) {
-                i = hl.M(4.0f);
-            } else {
-                i = 0;
-            }
-            int i2 = i;
-            hf0 W = xrb.W(hl.M(19.0f), themedColor & 436207615, i2, hl.M(3.0f), 0, hl.M(3.0f));
-            this.e = W;
-            setBackground(W);
-            if (getImageView() != null) {
-                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-            }
-            this.f = themedColor;
-            if (getTextView() == null) {
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
+            super.onDraw(canvas);
         }
     }
 
     @Override
-    public final void setEditButton(boolean z) {
-        int i;
-        super.setEditButton(z);
-        if (this.h) {
-            TextView textView = getTextView();
-            if (z) {
-                i = hl.M(116.0f);
-            } else {
-                i = Integer.MAX_VALUE;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() != 0.0f) {
+            ov1 ov1Var = this.z2;
+            aVar = ((e) ov1Var).actionBar;
+            if (!aVar.C() && !ov1Var.a8()) {
+                return super.onInterceptTouchEvent(motionEvent);
             }
-            textView.setMaxWidth(i);
+            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() != 0.0f) {
+            ov1 ov1Var = this.z2;
+            aVar = ((e) ov1Var).actionBar;
+            if (!aVar.C() && !ov1Var.a8()) {
+                return super.onTouchEvent(motionEvent);
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        int i;
+        super.setAlpha(f);
+        if (f > 0.0f) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        setVisibility(i);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

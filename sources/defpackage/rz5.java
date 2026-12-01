@@ -1,77 +1,65 @@
 package defpackage;
+public final class rz5 {
+    public static final rz5 d = new rz5();
+    public final un3 a = new un3((byte) 14);
+    public final gpf b = fnd.a;
+    public final xl6 c = new xl6((byte) 26);
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class rz5 extends FrameLayout implements qrb {
-    public final xpa a;
-    public final jc0 b;
-    public boolean c;
-    public int d;
-    public final sz5 e;
-
-    public rz5(sz5 sz5Var, Context context) {
-        super(context);
-        this.e = sz5Var;
-        int i = xrb.i6;
-        this.d = xrb.w0(null, i, false);
-        xpa xpaVar = new xpa(context);
-        this.a = xpaVar;
-        xpaVar.setTextSize(16);
-        xpaVar.setEllipsizeByGradient(true);
-        xpaVar.setRightPadding(hl.M(68.0f));
-        vsb.W(xpaVar, xrb.j5, null);
-        addView(xpaVar, rwe.d(0, -2.0f, 19, 19.0f, 0.0f, 19.0f, 0.0f));
-        jc0 jc0Var = new jc0(context, false);
-        this.b = jc0Var;
-        jc0Var.a.a = true;
-        jc0Var.setStyle(11);
-        jc0Var.setAvatarsTextSize(hl.M(22.0f));
-        addView(jc0Var, rwe.d(56, -1.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
-        setBackground(xrb.Y(xrb.w0(null, i, false), 0, 4));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
-        }
-        this.c = true;
-        xpa xpaVar = this.a;
-        xpaVar.setVisibility(8);
-        super.onMeasure(i, i2);
-        xpaVar.setVisibility(0);
-        xpaVar.getLayoutParams().width = getMeasuredWidth();
-        this.c = false;
-        this.e.g();
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.c) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int w0 = xrb.w0(null, xrb.i6, false);
-            if (w0 != this.d) {
-                this.d = w0;
-                xrb.F1(getBackground(), w0, true);
-                invalidate();
+    public final Object a(i06 i06Var, String str) {
+        byte b;
+        i06Var.getClass();
+        d7c d7cVar = new d7c(str);
+        Object l = new mqf(this, a9d.c, d7cVar, i06Var.d()).l(i06Var);
+        String str2 = (String) d7cVar.f;
+        int i = d7cVar.b;
+        while (i != -1 && i < str2.length()) {
+            int i2 = i + 1;
+            char charAt = str2.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                d7cVar.b = i2;
+                b = mvd.a(charAt);
+                break;
             }
-        } catch (Exception e) {
-            ed4.g(e, true);
+            i = i2;
         }
+        d7cVar.b = str2.length();
+        b = 10;
+        if (b == 10) {
+            return l;
+        }
+        d7c.m(d7cVar, "Expected EOF after parsing, but had " + str.charAt(d7cVar.b - 1) + " instead", 0, 6);
+        throw null;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final String b(i06 i06Var, Object obj) {
+        char[] cArr;
+        Object removeLast;
+        i06Var.getClass();
+        kk1 kk1Var = new kk1((byte) 1);
+        jk1 jk1Var = jk1.c;
+        synchronized (jk1Var) {
+            js jsVar = jk1Var.a;
+            cArr = null;
+            if (jsVar.isEmpty()) {
+                removeLast = null;
+            } else {
+                removeLast = jsVar.removeLast();
+            }
+            char[] cArr2 = (char[]) removeLast;
+            if (cArr2 != null) {
+                jk1Var.b -= cArr2.length;
+                cArr = cArr2;
+            }
+        }
+        if (cArr == null) {
+            cArr = new char[128];
+        }
+        kk1Var.b = cArr;
+        try {
+            new m30(new z31(kk1Var, (byte) 3), this, a9d.c, new m30[a9d.n.h()]).j(i06Var, obj);
+            return kk1Var.toString();
+        } finally {
+            kk1Var.b();
+        }
     }
 }

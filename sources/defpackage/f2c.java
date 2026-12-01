@@ -1,25 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class f2c implements Runnable {
-    public final byte a;
-    public final p2c b;
-    public final long c;
-    public final ArrayList d;
-    public final boolean e;
-    public final long f;
-
-    public f2c(p2c p2cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
-        this.a = b;
-        this.b = p2cVar;
-        this.c = j;
-        this.d = arrayList;
-        this.e = z;
-        this.f = j2;
+import android.view.View;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import j$.util.Objects;
+public abstract class f2c {
+    public static OnBackInvokedDispatcher a(View view) {
+        return view.findOnBackInvokedDispatcher();
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f2c.run():void");
+    public static OnBackInvokedCallback b(Runnable runnable) {
+        Objects.requireNonNull(runnable);
+        return new to(runnable, (byte) 5);
+    }
+
+    public static void c(Object obj, Object obj2) {
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
+    }
+
+    public static void d(Object obj, Object obj2) {
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

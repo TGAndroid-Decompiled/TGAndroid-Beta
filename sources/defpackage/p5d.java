@@ -1,35 +1,104 @@
 package defpackage;
-public final class p5d {
-    public final s4d a;
-    public final q5d[] b;
-    public final double c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final w5d g;
-    public final boolean h;
-    public final boolean i;
 
-    public p5d(s4d s4dVar, q5d[] q5dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, w5d w5dVar, boolean z, boolean z2) {
-        this.g = w5dVar;
-        this.h = z;
-        this.i = z2;
-        this.a = s4dVar;
-        this.b = q5dVarArr;
-        this.c = d;
-        this.d = i;
-        this.e = i2;
-        this.f = i5;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
+import java.io.IOException;
+public final class p5d implements Continuation {
+    public static void b() {
+        throw new UnsupportedOperationException();
     }
 
-    public final boolean a() {
-        if (this.a.e()) {
-            for (q5d q5dVar : this.b) {
-                if (q5dVar.a.e()) {
-                }
-            }
-            return true;
+    public static void c(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
+    }
+
+    public static void d(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void e(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
+    }
+
+    public static void f(int i, Object obj) {
+        String obj2 = obj.toString();
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
+    }
+
+    public static void g(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static void h(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void i(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
+    }
+
+    public static void j(String str) {
+        throw new NullPointerException(str);
+    }
+
+    public static void k(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static void l() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
+    }
+
+    public static void m(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    }
+
+    public static void n(String str) {
+        throw new IOException(str);
+    }
+
+    public static void o(String str) {
+        throw new zzsx(str);
+    }
+
+    @Override
+    public final Object then(Task task) {
+        int i;
+        Task forException;
+        String message;
+        task.getClass();
+        we4 we4Var = we4.e;
+        boolean isSuccessful = task.isSuccessful();
+        wh0 wh0Var = nad.b;
+        if (isSuccessful) {
+            wh0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(we4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
         }
-        return false;
+        Log.e(wh0Var.b, wh0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception != null && (message = exception.getMessage()) != null && dib.f(0, 2, message, "test_number_token is invalid") >= 0) {
+            wh0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new ek4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
+        } else {
+            if (exception instanceof zn) {
+                i = ((zn) exception).getStatus().a;
+            } else {
+                i = 55501;
+            }
+            forException = Tasks.forException(new ek4(i, "Failed to fetch the Verification Support Info"));
+        }
+        forException.getClass();
+        return forException;
     }
 }

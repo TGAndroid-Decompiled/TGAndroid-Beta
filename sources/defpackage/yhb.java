@@ -1,18 +1,42 @@
 package defpackage;
-
-import android.graphics.Bitmap;
 public final class yhb {
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+    public static final yhb e;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
-    public yhb(Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    static {
+        ?? obj = new Object();
+        obj.a = true;
+        obj.b = true;
+        obj.c = false;
+        obj.d = false;
+        e = obj;
+        obj.a = true;
+        obj.b = true;
+        obj.c = false;
+        obj.d = false;
+    }
+
+    public static String a(String str, Class cls, boolean z) {
+        if (cls == null) {
+            return "ANONYMOUS";
+        }
+        if (cls.isArray()) {
+            Class<?> componentType = cls.getComponentType();
+            StringBuffer stringBuffer = new StringBuffer();
+            stringBuffer.append(a(componentType.getName(), componentType, z));
+            stringBuffer.append("[]");
+            return stringBuffer.toString();
+        } else if (z) {
+            int lastIndexOf = str.lastIndexOf(46);
+            if (lastIndexOf != -1) {
+                str = str.substring(lastIndexOf + 1);
+            }
+            return str.replace('$', '.');
+        } else {
+            return str.replace('$', '.');
+        }
     }
 }

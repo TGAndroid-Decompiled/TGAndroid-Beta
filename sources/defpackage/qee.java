@@ -1,12 +1,17 @@
 package defpackage;
-
-import java.nio.charset.Charset;
-public abstract class qee {
-    public static final Object a;
+public final class qee implements dv7 {
+    public static final qee a = new Object();
 
     static {
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        a = new Object();
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

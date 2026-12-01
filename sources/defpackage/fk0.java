@@ -1,39 +1,22 @@
 package defpackage;
 
-import org.telegram.messenger.video.AudioConversions;
-public final class fk0 extends h00 {
-    public final long b;
-    public int c;
+import android.graphics.Bitmap;
+public final class fk0 extends ab3 {
+    public Bitmap a;
+    public final hk0 b;
 
-    public fk0(long j) {
-        this.b = j;
+    public fk0(hk0 hk0Var) {
+        this.b = hk0Var;
     }
 
     @Override
-    public final short a() {
-        if (c()) {
-            this.c--;
-            return (short) 0;
-        }
-        oj4.i("Audio input has no remaining value.");
-        return (short) 0;
+    public final void clear() {
+        this.a = null;
+        super.clear();
     }
 
     @Override
-    public final boolean c() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d() {
-        this.c = 0;
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        this.c = AudioConversions.usToShorts(this.b, i, i2);
+    public final void release() {
+        this.b.o(this);
     }
 }

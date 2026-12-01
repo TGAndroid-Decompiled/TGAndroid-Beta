@@ -1,65 +1,31 @@
 package defpackage;
+public final class bo3 implements Runnable {
+    public final byte a;
+    public final ho3 b;
+    public final String c;
 
-import android.os.SystemClock;
-import android.util.Log;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-public final class bo3 implements hq7 {
-    public final String a;
-    public final long[] b;
-    public final co3 c;
-    public final File[] d;
-    public final File e;
-    public final CountDownLatch f;
-
-    public bo3(String str, long[] jArr, co3 co3Var, File[] fileArr, File file, CountDownLatch countDownLatch) {
-        this.a = str;
-        this.b = jArr;
-        this.c = co3Var;
-        this.d = fileArr;
-        this.e = file;
-        this.f = countDownLatch;
+    public bo3(ho3 ho3Var, String str, byte b) {
+        this.a = b;
+        this.b = ho3Var;
+        this.c = str;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        Object obj;
-        File file;
-        if (objArr.length != 0) {
-            Object obj2 = objArr[0];
-            String str = this.a;
-            if (str.equals(obj2)) {
-                this.b[0] = SystemClock.elapsedRealtime();
-                if (i == lq7.X1) {
-                    this.c.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
-                    return;
-                }
-                if (i == lq7.Y1) {
-                    if (objArr.length > 1) {
-                        Object obj3 = objArr[1];
-                        if (obj3 instanceof File) {
-                            file = (File) obj3;
-                            this.d[0] = file;
-                        }
-                    }
-                    file = this.e;
-                    this.d[0] = file;
-                } else if (i == lq7.Z1) {
-                    StringBuilder p = tn8.p("speech models: ", str, " download failed (");
-                    if (objArr.length > 1) {
-                        obj = objArr[1];
-                    } else {
-                        obj = "";
-                    }
-                    p.append(obj);
-                    p.append(")");
-                    Log.d("Dictation", p.toString());
-                    ef7.e1().edit().remove("speech_models_checked").apply();
-                } else {
-                    return;
-                }
-                this.f.countDown();
-            }
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        ho3 ho3Var = this.b;
+        switch (b) {
+            case 0:
+                ho3Var.D(str);
+                return;
+            default:
+                ho3Var.L = str;
+                gn3 gn3Var = new gn3(r8c.z0(r8c.E0(str, null, null)), 0L, null, false);
+                gn3Var.e = str;
+                gn3Var.f = 2131232495;
+                ho3Var.c(gn3Var);
+                return;
         }
     }
 }

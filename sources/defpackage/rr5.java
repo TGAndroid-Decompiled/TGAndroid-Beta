@@ -1,23 +1,25 @@
 package defpackage;
-
-import android.graphics.Paint;
-import android.graphics.RectF;
 public final class rr5 {
-    public long a;
-    public float b;
-    public float c;
-    public boolean d;
-    public float e;
-    public final RectF f = new RectF();
-    public int g;
-    public final Paint h;
-    public final int i;
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public rr5(int i) {
-        this.i = i;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public rr5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
+    }
+
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

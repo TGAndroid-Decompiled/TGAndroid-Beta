@@ -1,19 +1,19 @@
 package defpackage;
-public final class g2 extends lx2 {
-    public xv9 a;
+public final class g2 extends ey2 {
+    public ww9 a;
     public Object b;
-    public final d39 c;
+    public final nu8 c;
     public int d;
 
-    public g2(d39 d39Var, kx2 kx2Var) {
-        super(kx2Var);
-        this.c = d39Var;
+    public g2(nu8 nu8Var, dy2 dy2Var) {
+        super(dy2Var);
+        this.c = nu8Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
         this.b = obj;
         this.d |= Integer.MIN_VALUE;
-        return this.c.j(null, this);
+        return this.c.k(null, this);
     }
 }

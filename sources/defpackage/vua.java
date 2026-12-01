@@ -1,27 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class vua extends jdc {
-    public final ava Q;
+import android.graphics.PointF;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class vua {
+    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
+    public static final Pattern b;
+    public static final Pattern c;
+    public static final Pattern d;
 
-    public vua(ava avaVar, ra9 ra9Var, Context context, int i, wl8 wl8Var, trb trbVar) {
-        super(ra9Var, context, i, 0, true, wl8Var, trbVar);
-        this.Q = avaVar;
+    static {
+        String str = ghc.a;
+        Locale locale = Locale.US;
+        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        d = Pattern.compile("\\\\an(\\d+)");
     }
 
-    @Override
-    public final void t(ub9 ub9Var, int i) {
-        super.t(ub9Var, i);
-        View view = ub9Var.a;
-        if (!(view instanceof yua)) {
-            return;
+    public static PointF a(String str) {
+        String group;
+        String group2;
+        Matcher matcher = b.matcher(str);
+        Matcher matcher2 = c.matcher(str);
+        boolean find = matcher.find();
+        boolean find2 = matcher2.find();
+        if (find) {
+            if (find2) {
+                xkd.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
+            }
+            group = matcher.group(1);
+            group2 = matcher.group(2);
+        } else if (find2) {
+            group = matcher2.group(1);
+            group2 = matcher2.group(2);
+        } else {
+            return null;
         }
-        yua yuaVar = (yua) view;
-        wua wuaVar = yuaVar.w;
-        boolean b1 = this.Q.b1(wuaVar);
-        yuaVar.c.f(b1, false);
-        yuaVar.r.a(b1, false);
-        yuaVar.setOnClickListener(new b19(this, wuaVar, (byte) 16));
+        group.getClass();
+        float parseFloat = Float.parseFloat(group.trim());
+        group2.getClass();
+        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

@@ -1,33 +1,18 @@
 package defpackage;
+public final class rd4 {
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final ud4 d;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class rd4 implements Runnable {
-    public final byte a;
-    public final zd4 b;
-    public final TLRPC.TL_messages_sendMultiMedia c;
-    public final Object[] d;
-
-    public rd4(zd4 zd4Var, TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = zd4Var;
-        this.c = tL_messages_sendMultiMedia;
-        this.d = objArr;
+    public rd4(ud4 ud4Var, boolean z, String str, boolean z2) {
+        this.d = ud4Var;
+        this.a = z;
+        this.b = str;
+        this.c = z2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        zd4 zd4Var = this.b;
-        switch (b) {
-            case 0:
-                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
-                zd4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (vaa) objArr[4], booleanValue);
-                return;
-            default:
-                zd4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (vaa) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                return;
-        }
+    public final void a() {
+        ud4.K.c(new pa1(this, this.a, this.b, this.c, (byte) 2));
     }
 }

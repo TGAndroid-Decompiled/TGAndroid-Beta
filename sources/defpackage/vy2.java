@@ -1,182 +1,332 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class vy2 extends e {
-    public ra9 a;
-    public n34 b;
-    public sy2 c;
-    public r32 d;
-    public boolean e;
-    public boolean f;
-    public final boolean h;
-    public boolean n;
-    public uy2 r;
-    public final ArrayList s;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicLongFieldUpdater;
+import sun.misc.Unsafe;
+public final class vy2 extends Thread {
+    public static final AtomicIntegerFieldUpdater r = AtomicIntegerFieldUpdater.newUpdater(vy2.class, "workerCtl$volatile");
+    public static final long s = dx.a.objectFieldOffset(vy2.class.getDeclaredField("workerCtl$volatile"));
+    public final v8d a;
+    public final fd9 b;
+    public wy2 c;
+    public long d;
+    public long e;
+    public int f;
+    public boolean h;
+    private volatile int indexInArray;
+    public final xy2 n;
+    private volatile Object nextParkedWorker;
+    private volatile int workerCtl$volatile;
 
-    public vy2(ArrayList arrayList, boolean z) {
-        super(null);
-        if (arrayList != null && !arrayList.isEmpty()) {
-            this.s = new ArrayList(arrayList);
-        }
-        this.h = z;
+    public vy2(xy2 xy2Var, int i) {
+        this.n = xy2Var;
+        setDaemon(true);
+        setContextClassLoader(xy2.class.getClassLoader());
+        this.a = new v8d();
+        this.b = new Object();
+        this.c = wy2.d;
+        this.nextParkedWorker = xy2.w;
+        int nanoTime = (int) System.nanoTime();
+        this.f = nanoTime == 0 ? 42 : nanoTime;
+        f(i);
     }
 
-    public static oqb Y(Context context) {
-        float f;
-        oqb oqbVar = new oqb(context);
-        float f2 = 12.0f;
-        if (xd6.a0) {
-            f = 16.0f;
-        } else {
-            f = 12.0f;
-        }
-        int M = hl.M(f);
-        if (!xd6.a0) {
-            f2 = 16.0f;
-        }
-        oqbVar.setPadding(M, 0, hl.M(f2), 0);
-        xc xcVar = new xc();
-        xcVar.b = new yv2(oqbVar, (byte) 1);
-        oqbVar.addOnAttachStateChangeListener(xcVar);
-        return oqbVar;
-    }
-
-    public static SpannableStringBuilder Z(ry2 ry2Var) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        String E0 = xd6.E0(ry2Var.d);
-        if (E0 != null) {
-            spannableStringBuilder.append((CharSequence) E0).append((CharSequence) " ");
-            spannableStringBuilder.setSpan(new qy2((byte) 0), E0.length(), E0.length() + 1, 0);
-        }
-        spannableStringBuilder.append((CharSequence) ry2Var.a);
-        return spannableStringBuilder;
-    }
-
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xrb.B6));
-        hashSet.add(Integer.valueOf(xrb.I6));
-        hashSet.add(Integer.valueOf(xrb.d7));
-        hashSet.add(Integer.valueOf(xrb.i6));
-        hashSet.add(Integer.valueOf(xrb.t8));
-        hashSet.add(Integer.valueOf(xrb.A8));
-        hashSet.add(Integer.valueOf(xrb.v8));
-        hashSet.add(Integer.valueOf(xrb.s8));
-    }
-
-    @Override
-    public final View createView(Context context) {
-        this.actionBar.setBackButtonImage(2131231246);
-        this.actionBar.setAllowOverlayTitle(false);
-        this.actionBar.setTitle(xd6.M0(2131752091, null));
-        vsb.h(xrb.d6, null, this.actionBar);
-        a aVar = this.actionBar;
-        int i = xrb.G6;
-        int i2 = 1;
-        vsb.l(aVar, 1, i, null);
-        vsb.l(this.actionBar, 3, xrb.u8, null);
-        vsb.l(this.actionBar, 5, i, null);
-        this.actionBar.setActionBarMenuOnItemClick(new ug2(this, (byte) 8));
-        r7 a = this.actionBar.t().a(0, 2131232505);
-        a.N();
-        a.I = new q10(this, (byte) 8);
-        a.setSearchFieldHint(xd6.M0(2131745556, null));
-        this.actionBar.L(xrb.w0(null, xrb.y6, false), true);
-        this.actionBar.L(xrb.w0(null, i, false), false);
-        this.actionBar.setSearchCursorColor(xrb.w0(null, i, false));
-        this.f = false;
-        this.e = false;
-        sy2 sy2Var = new sy2(this, context, this.s, this.n);
-        this.c = sy2Var;
-        this.d = new r32(this, context, sy2Var.s);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        n34 n34Var = new n34(context, null);
-        this.b = n34Var;
-        n34Var.c();
-        this.b.setShowAtCenter(true);
-        this.b.setText(xd6.M0(2131747890, null));
-        ra9 ra9Var = new ra9(context, null);
-        this.a = ra9Var;
-        ra9Var.setSectionsType(3);
-        this.a.setEmptyView(this.b);
-        this.a.setVerticalScrollBarEnabled(false);
-        this.a.setFastScrollEnabled(0);
-        this.a.setFastScrollVisible(true);
-        this.a.setLayoutManager(new e76(1, false));
-        this.a.setAdapter(this.c);
-        ra9 ra9Var2 = this.a;
-        if (!xd6.a0) {
-            i2 = 2;
-        }
-        ra9Var2.setVerticalScrollbarPosition(i2);
-        frameLayout.addView(this.a, rwe.c(-1.0f, -1));
-        frameLayout.addView(this.b, rwe.c(-1.0f, -1));
-        this.a.setOnItemClickListener(new u(this, (byte) 17));
-        this.a.setOnScrollListener(new dp2(this, (byte) 2));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new xsb(this.actionBar, 134217728, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.C8));
-        arrayList.add(new xsb(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.D8));
-        arrayList.add(new xsb(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.l7));
-        arrayList.add(new xsb(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.m7));
-        arrayList.add(new xsb(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.n7));
-        arrayList.add(new xsb(this.b, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.c7));
-        return arrayList;
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        if (fn2.h(xrb.w0(null, xrb.d6, true)) > 0.699999988079071d) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        sy2 sy2Var = this.c;
-        if (sy2Var != null) {
-            sy2Var.X(false);
-        }
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        try {
-            super.onThemeColorsChanged();
-            a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.L(xrb.w0(null, xrb.y6, false), true);
-                a aVar2 = this.actionBar;
-                int i = xrb.G6;
-                aVar2.L(xrb.w0(null, i, false), false);
-                this.actionBar.setSearchCursorColor(xrb.w0(null, i, false));
-            }
-            ra9 ra9Var = this.a;
-            if (ra9Var != null) {
-                ra9Var.A1();
-                if (this.a.getFastScroll() != null) {
-                    this.a.getFastScroll().invalidate();
+    public final vob a(boolean z) {
+        vob e;
+        vob e2;
+        long j;
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        wy2 wy2Var = this.c;
+        xy2 xy2Var = this.n;
+        vob vobVar = null;
+        boolean z2 = true;
+        v8d v8dVar = this.a;
+        wy2 wy2Var2 = wy2.a;
+        if (wy2Var != wy2Var2) {
+            AtomicLongFieldUpdater atomicLongFieldUpdater = xy2.r;
+            do {
+                j = atomicLongFieldUpdater.get(xy2Var);
+                if (((int) ((9223367638808264704L & j) >> 42)) == 0) {
+                    v8dVar.getClass();
+                    long j2 = v8d.f;
+                    loop1: while (true) {
+                        unsafe = dx.a;
+                        vob vobVar2 = (vob) unsafe.getObjectVolatile(v8dVar, j2);
+                        if (vobVar2 == null || !vobVar2.b) {
+                            break;
+                        }
+                        do {
+                            unsafe2 = dx.a;
+                            if (unsafe2.compareAndSwapObject(v8dVar, v8d.f, vobVar2, (Object) null)) {
+                                vobVar = vobVar2;
+                                break loop1;
+                            }
+                        } while (unsafe2.getObjectVolatile(v8dVar, j2) == vobVar2);
+                    }
+                    int intVolatile = unsafe.getIntVolatile(v8dVar, v8d.e);
+                    int intVolatile2 = unsafe.getIntVolatile(v8dVar, v8d.g);
+                    while (true) {
+                        if (intVolatile != intVolatile2 && dx.a.getIntVolatile(v8dVar, v8d.d) != 0) {
+                            intVolatile2--;
+                            vob c = v8dVar.c(intVolatile2, true);
+                            if (c != null) {
+                                vobVar = c;
+                                break;
+                            }
+                        } else {
+                            break;
+                        }
+                    }
+                    if (vobVar == null) {
+                        vob vobVar3 = (vob) xy2Var.f.d();
+                        if (vobVar3 == null) {
+                            return i(1);
+                        }
+                        return vobVar3;
+                    }
+                    return vobVar;
                 }
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
+            } while (!xy2.r.compareAndSet(xy2Var, j, j - 4398046511104L));
+            this.c = wy2Var2;
         }
+        if (z) {
+            if (d(xy2Var.a << 1) != 0) {
+                z2 = false;
+            }
+            if (z2 && (e2 = e()) != null) {
+                return e2;
+            }
+            v8dVar.getClass();
+            vob vobVar4 = (vob) dx.a(v8d.f, v8dVar, null);
+            if (vobVar4 == null) {
+                vobVar4 = v8dVar.b();
+            }
+            if (vobVar4 != null) {
+                return vobVar4;
+            }
+            if (!z2 && (e = e()) != null) {
+                return e;
+            }
+        } else {
+            vob e3 = e();
+            if (e3 != null) {
+                return e3;
+            }
+        }
+        return i(3);
+    }
+
+    public final int b() {
+        return this.indexInArray;
+    }
+
+    public final Object c() {
+        return this.nextParkedWorker;
+    }
+
+    public final int d(int i) {
+        int i2 = this.f;
+        int i3 = i2 ^ (i2 << 13);
+        int i4 = i3 ^ (i3 >> 17);
+        int i5 = i4 ^ (i4 << 5);
+        this.f = i5;
+        int i6 = i - 1;
+        if ((i6 & i) == 0) {
+            return i5 & i6;
+        }
+        return (i5 & Integer.MAX_VALUE) % i;
+    }
+
+    public final vob e() {
+        int d = d(2);
+        xy2 xy2Var = this.n;
+        r25 r25Var = xy2Var.f;
+        r25 r25Var2 = xy2Var.e;
+        if (d == 0) {
+            vob vobVar = (vob) r25Var2.d();
+            if (vobVar != null) {
+                return vobVar;
+            }
+            return (vob) r25Var.d();
+        }
+        vob vobVar2 = (vob) r25Var.d();
+        if (vobVar2 != null) {
+            return vobVar2;
+        }
+        return (vob) r25Var2.d();
+    }
+
+    public final void f(int i) {
+        String valueOf;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.n.d);
+        sb.append("-worker-");
+        if (i == 0) {
+            valueOf = "TERMINATED";
+        } else {
+            valueOf = String.valueOf(i);
+        }
+        sb.append(valueOf);
+        setName(sb.toString());
+        this.indexInArray = i;
+    }
+
+    public final void g(Object obj) {
+        this.nextParkedWorker = obj;
+    }
+
+    public final boolean h(wy2 wy2Var) {
+        boolean z;
+        wy2 wy2Var2 = this.c;
+        if (wy2Var2 == wy2.a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            xy2.r.addAndGet(this.n, 4398046511104L);
+        }
+        if (wy2Var2 != wy2Var) {
+            this.c = wy2Var;
+        }
+        return z;
+    }
+
+    public final vob i(int i) {
+        int i2;
+        long j;
+        boolean z;
+        vob vobVar;
+        long j2;
+        long j3;
+        int i3;
+        Unsafe unsafe;
+        int i4 = i;
+        AtomicLongFieldUpdater atomicLongFieldUpdater = xy2.r;
+        xy2 xy2Var = this.n;
+        int i5 = (int) (atomicLongFieldUpdater.get(xy2Var) & 2097151);
+        vob vobVar2 = null;
+        if (i5 < 2) {
+            return null;
+        }
+        int d = d(i5);
+        int i6 = 0;
+        long j4 = Long.MAX_VALUE;
+        while (i6 < i5) {
+            d++;
+            if (d > i5) {
+                d = 1;
+            }
+            vy2 vy2Var = (vy2) xy2Var.h.b(d);
+            if (vy2Var != null && vy2Var != this) {
+                v8d v8dVar = vy2Var.a;
+                if (i4 == 3) {
+                    vobVar = v8dVar.b();
+                    i2 = i5;
+                    j = 0;
+                } else {
+                    v8dVar.getClass();
+                    Unsafe unsafe2 = dx.a;
+                    int intVolatile = unsafe2.getIntVolatile(v8dVar, v8d.e);
+                    j = 0;
+                    int intVolatile2 = unsafe2.getIntVolatile(v8dVar, v8d.g);
+                    if (i4 == 1) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    while (true) {
+                        if (intVolatile != intVolatile2) {
+                            if (z) {
+                                i2 = i5;
+                                if (dx.a.getIntVolatile(v8dVar, v8d.d) == 0) {
+                                    break;
+                                }
+                            } else {
+                                i2 = i5;
+                            }
+                            int i7 = intVolatile + 1;
+                            vob c = v8dVar.c(intVolatile, z);
+                            if (c == null) {
+                                intVolatile = i7;
+                                i5 = i2;
+                            } else {
+                                vobVar = c;
+                                break;
+                            }
+                        } else {
+                            i2 = i5;
+                            break;
+                        }
+                    }
+                    vobVar = vobVar2;
+                }
+                fd9 fd9Var = this.b;
+                if (vobVar != null) {
+                    fd9Var.a = vobVar;
+                    j3 = -1;
+                    j2 = -1;
+                } else {
+                    j2 = -1;
+                    long j5 = v8d.f;
+                    while (true) {
+                        vob vobVar3 = (vob) dx.a.getObjectVolatile(v8dVar, j5);
+                        if (vobVar3 == null) {
+                            break;
+                        }
+                        if (vobVar3.b) {
+                            i3 = 1;
+                        } else {
+                            i3 = 2;
+                        }
+                        if ((i3 & i) == 0) {
+                            break;
+                        }
+                        zob.f.getClass();
+                        v8d v8dVar2 = v8dVar;
+                        long nanoTime = System.nanoTime() - vobVar3.a;
+                        long j6 = zob.b;
+                        if (nanoTime < j6) {
+                            j3 = j6 - nanoTime;
+                            break;
+                        }
+                        do {
+                            unsafe = dx.a;
+                            if (unsafe.compareAndSwapObject(v8dVar2, v8d.f, vobVar3, (Object) null)) {
+                                fd9Var.a = vobVar3;
+                                j3 = -1;
+                                break;
+                            }
+                        } while (unsafe.getObjectVolatile(v8dVar2, j5) == vobVar3);
+                        v8dVar = v8dVar2;
+                    }
+                    j3 = -2;
+                }
+                if (j3 == j2) {
+                    vob vobVar4 = (vob) fd9Var.a;
+                    fd9Var.a = null;
+                    return vobVar4;
+                } else if (j3 > j) {
+                    j4 = Math.min(j4, j3);
+                }
+            } else {
+                i2 = i5;
+            }
+            i6++;
+            i4 = i;
+            i5 = i2;
+            vobVar2 = null;
+        }
+        if (j4 == Long.MAX_VALUE) {
+            j4 = 0;
+        }
+        this.e = j4;
+        return null;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vy2.run():void");
     }
 }

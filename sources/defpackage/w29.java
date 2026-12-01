@@ -1,6 +1,6 @@
 package defpackage;
-public interface w29 {
-    void d(String str);
 
-    void z(x29 x29Var);
+import java.util.List;
+public interface w29 {
+    void a(ri0 ri0Var, List list);
 }

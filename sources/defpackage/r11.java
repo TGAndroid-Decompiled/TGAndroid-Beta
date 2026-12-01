@@ -1,70 +1,101 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public abstract class r11 extends a21 {
-    private q11 button;
-    private int childrenMeasuredWidth;
-    trb resourcesProvider;
-    public p21 timerView;
-    private boolean wrapWidth;
+import android.os.Build;
+import j$.util.Objects;
+import java.lang.Thread;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public abstract class r11 {
+    public static boolean a = true;
+    public static final boolean b;
+    public static final String c;
+    public static final byte d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static String h;
+    public static final boolean i;
+    public static final boolean j;
+    public static Boolean k;
 
-    public r11(Context context, trb trbVar) {
-        super(context, trbVar);
-        this.resourcesProvider = trbVar;
-    }
-
-    public q11 getButton() {
-        return this.button;
-    }
-
-    @Override
-    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        q11 q11Var = this.button;
-        if (q11Var != null && view != q11Var) {
-            i2 = b00.A(12.0f, q11Var.getMeasuredWidth(), i2);
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT <= 29) {
+            z = true;
+        } else {
+            z = false;
         }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
-        if (view != this.button) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
-        }
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        this.childrenMeasuredWidth = 0;
-        if (this.wrapWidth) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
-        }
-        super.onMeasure(i, i2);
-        if (this.button != null && View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
-        }
-    }
-
-    public void setButton(q11 q11Var) {
-        q11 q11Var2 = this.button;
-        if (q11Var2 != null) {
-            removeCallback(q11Var2);
-            removeView(this.button);
-        }
-        this.button = q11Var;
-        if (q11Var != null) {
-            addCallback(q11Var);
-            addView(q11Var, 0, rwe.h(-2.0f, -2.0f, 8388629));
+        b = z;
+        c = "13.4.2";
+        d = (byte) 4;
+        e = "014b35b6184100b085b0d0572f9b5103";
+        f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
+        g = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
+        h = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
+        i = true;
+        j = true;
+        if (a.b != null) {
+            a.b.getSharedPreferences("systemConfig", 0);
+            a = true;
+            final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+                @Override
+                public final void uncaughtException(Thread thread, Throwable th) {
+                    zd4.i(th, false);
+                    Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
+                    if (uncaughtExceptionHandler != null) {
+                        uncaughtExceptionHandler.uncaughtException(thread, th);
+                    }
+                }
+            });
         }
     }
 
-    public void setTimer() {
-        p21 p21Var = new p21(getContext(), this.resourcesProvider);
-        this.timerView = p21Var;
-        p21Var.b = 5000L;
-        addView(p21Var, rwe.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+    public static boolean a() {
+        boolean z;
+        Boolean bool = k;
+        if (bool == null) {
+            if (a.b != null && "org.telegram.messenger.beta".equals(a.b.getPackageName())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            bool = Boolean.valueOf(z);
+            k = bool;
+        }
+        return bool.booleanValue();
     }
 
-    public void setWrapWidth() {
-        this.wrapWidth = true;
+    public static boolean b() {
+        lt8 lt8Var;
+        if (!ni0.n) {
+            a.t();
+            a();
+            a.q();
+            if (ni0.h().j() && (lt8Var = ni0.l) != null) {
+                ArrayList arrayList = lt8Var.h;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    ArrayList arrayList2 = ((kt8) obj).b.a;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj2 = arrayList2.get(i3);
+                        i3++;
+                        jt8 jt8Var = (jt8) obj2;
+                        for (String str : fg7.s1(yfc.t0).l4.J3.f) {
+                            if (Objects.equals(jt8Var.c, str)) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 }

@@ -1,44 +1,74 @@
 package defpackage;
-public final class i90 extends g03 {
-    public final j90 a;
-    public final String b;
-    public final String c;
-    public final long d;
 
-    public i90(j90 j90Var, String str, String str2, long j) {
-        this.a = j90Var;
-        this.b = str;
-        this.c = str2;
-        this.d = j;
+import java.util.List;
+public final class i90 extends p03 {
+    public final String a;
+    public final String b;
+    public final List c;
+    public final p03 d;
+    public final int e;
+
+    public i90(String str, String str2, List list, p03 p03Var, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = list;
+        this.d = p03Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof g03) {
-                i90 i90Var = (i90) ((g03) obj);
-                if (this.a.equals(i90Var.a) && this.b.equals(i90Var.b) && this.c.equals(i90Var.c) && this.d == i90Var.d) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof p03) {
+            i90 i90Var = (i90) ((p03) obj);
+            if (this.a.equals(i90Var.a)) {
+                String str = i90Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.c.equals(i90Var.c)) {
+                        p03 p03Var = i90Var.d;
+                        p03 p03Var2 = this.d;
+                        if (p03Var2 != null ? p03Var2.equals(p03Var) : p03Var == null) {
+                            if (this.e == i90Var.e) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.d;
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+        int hashCode;
+        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
+        int i = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        int hashCode3 = (((hashCode2 ^ hashCode) * 1000003) ^ this.c.hashCode()) * 1000003;
+        p03 p03Var = this.d;
+        if (p03Var != null) {
+            i = p03Var.hashCode();
+        }
+        return ((hashCode3 ^ i) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
+        StringBuilder sb = new StringBuilder("Exception{type=");
         sb.append(this.a);
-        sb.append(", parameterKey=");
+        sb.append(", reason=");
         sb.append(this.b);
-        sb.append(", parameterValue=");
+        sb.append(", frames=");
         sb.append(this.c);
-        sb.append(", templateVersion=");
-        return uv6.q(sb, this.d, "}");
+        sb.append(", causedBy=");
+        sb.append(this.d);
+        sb.append(", overflowCount=");
+        return jm9.k(sb, this.e, "}");
     }
 }

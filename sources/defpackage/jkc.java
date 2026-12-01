@@ -1,7 +1,22 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class jkc {
-    public Bitmap a;
-    public float b;
+import android.graphics.SurfaceTexture;
+public interface jkc {
+    void onError(lkc lkcVar, Exception exc);
+
+    void onRenderedFirstFrame();
+
+    void onRenderedFirstFrame(tj tjVar);
+
+    void onSeekFinished(tj tjVar);
+
+    void onSeekStarted(tj tjVar);
+
+    void onStateChanged(boolean z, int i);
+
+    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+
+    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
+
+    void onVideoSizeChanged(int i, int i2, int i3, float f);
 }

@@ -1,53 +1,55 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class h04 implements Runnable {
-    public final byte a;
-    public final u24 b;
+import android.text.InputFilter;
+import android.widget.TextView;
+public final class h04 extends upe {
+    public final g04 a;
 
-    public h04(u24 u24Var, byte b) {
-        this.a = b;
-        this.b = u24Var;
+    public h04(TextView textView) {
+        this.a = new g04(textView);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        u24 u24Var = this.b;
-        switch (b) {
-            case 0:
-                m04 m04Var = u24Var.x.R.H0;
-                if (!m04Var.G) {
-                    m04Var.d(true);
-                    Utilities.B(new h04(u24Var, (byte) 1), new t24(u24Var, (byte) 0));
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = u24Var.r;
-                ArrayList arrayList2 = u24Var.h;
-                v24 v24Var = u24Var.x;
-                a34 a34Var = v24Var.R;
-                if (v24Var.N == u24Var.b) {
-                    arrayList2.remove(arrayList);
-                    v24Var.F = u24Var.c;
-                    v24Var.G = u24Var.d;
-                    v24Var.H = u24Var.e;
-                    v24Var.I = u24Var.f;
-                    v24Var.J = arrayList2;
-                    v24Var.K = u24Var.n;
-                    v24Var.L = new ArrayList(arrayList);
-                    a34Var.H0.d(false);
-                    xa9 adapter = a34Var.E0.getAdapter();
-                    v24 v24Var2 = a34Var.A0;
-                    if (adapter != v24Var2) {
-                        a34Var.E0.setAdapter(v24Var2);
-                    }
-                    v24Var.f();
-                    return;
-                }
-                return;
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        boolean z;
+        if (py3.j != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!z) {
+            return inputFilterArr;
+        }
+        return this.a.a(inputFilterArr);
+    }
+
+    @Override
+    public final void b(boolean z) {
+        boolean z2;
+        if (py3.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z2) {
+            return;
+        }
+        this.a.b(z);
+    }
+
+    @Override
+    public final void c(boolean z) {
+        boolean z2;
+        if (py3.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        g04 g04Var = this.a;
+        if (!z2) {
+            g04Var.c = z;
+        } else {
+            g04Var.c(z);
         }
     }
 }

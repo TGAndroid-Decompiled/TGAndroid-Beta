@@ -1,95 +1,76 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-public final class cy9 extends Drawable {
-    public int a = 255;
-    public final l86 b;
-    public final int[] c;
-    public final fc2 d;
-    public final int[] e;
-    public final Bitmap f;
-    public final RectF g;
-    public final Paint h;
-    public final Paint i;
-    public final StaticLayout j;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class cy9 {
+    public long a;
+    public boolean b;
+    public int c;
+    public z77 d;
+    public int e;
+    public long f;
+    public long g;
+    public long h;
+    public boolean i;
+    public int j;
+    public int k;
 
-    public cy9(l86 l86Var, int[] iArr, fc2 fc2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
-        this.b = l86Var;
-        this.c = iArr;
-        this.d = fc2Var;
-        this.e = iArr2;
-        this.f = bitmap;
-        this.g = rectF;
-        this.h = paint;
-        this.i = paint2;
-        this.j = staticLayout;
+    public static cy9 a(int i, TLRPC.Message message) {
+        ?? obj = new Object();
+        obj.a = z77.Q1(yfc.h(i).e(), message);
+        obj.b = false;
+        obj.c = message.id;
+        obj.d = new z77(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        return obj;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.a <= 0) {
-            return;
-        }
-        RectF rectF = hl.P;
-        rectF.set(getBounds());
-        float f = rectF.left;
-        CornerPathEffect cornerPathEffect = l86.w;
-        rectF.left = f - (hl.M(5.0f) / 2.0f);
-        canvas.save();
-        canvas.saveLayerAlpha(rectF, this.a, 31);
-        int[] iArr = this.c;
-        canvas.translate(iArr[0], iArr[1]);
-        l86 l86Var = this.b;
-        fc2 fc2Var = this.d;
-        if (fc2Var != null && fc2Var.L0()) {
-            a67 a67Var = fc2Var.L6;
-            if (a67Var != null && a67Var.c != null) {
-                canvas.save();
-                fc2Var.setBackgroundTopY(true);
-                canvas.translate(0.0f, -fc2Var.L6.r);
-                canvas.drawPaint(fc2Var.L6.c);
-                canvas.restore();
+    public static cy9 b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
+        TLRPC.Message message;
+        ?? obj = new Object();
+        obj.a = bh3.n(saveddialog.peer);
+        obj.b = saveddialog.pinned;
+        obj.c = saveddialog.top_message;
+        obj.f = saveddialog.unread_count;
+        obj.g = saveddialog.read_inbox_max_id;
+        obj.h = saveddialog.read_outbox_max_id;
+        int i2 = 0;
+        while (true) {
+            if (i2 < arrayList.size()) {
+                message = (TLRPC.Message) arrayList.get(i2);
+                if (obj.c == message.id) {
+                    break;
+                }
+                i2++;
             } else {
-                canvas.translate(-iArr[0], -iArr[1]);
-                int[] iArr2 = this.e;
-                canvas.translate(iArr2[0], fc2Var.getPaddingTop() + iArr2[1]);
-                fc2Var.M0(canvas, true, false);
-                canvas.translate(-iArr2[0], (-iArr2[1]) - fc2Var.getPaddingTop());
-                canvas.translate(iArr[0], iArr[1]);
+                message = null;
+                break;
             }
-            Bitmap bitmap = this.f;
-            if (bitmap != null) {
-                canvas.save();
-                RectF rectF2 = this.g;
-                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
-                canvas.restore();
-            }
-        } else {
-            canvas.drawPath(l86Var, this.i);
         }
-        canvas.clipPath(l86Var);
-        this.j.draw(canvas);
-        canvas.restore();
+        TLRPC.Message message2 = message;
+        if (message2 != null) {
+            obj.d = new z77(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        }
+        return obj;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public final int c() {
+        TLRPC.Message message;
+        z77 z77Var = this.d;
+        if (z77Var != null && (message = z77Var.k) != null) {
+            if ((message.flags & 32768) != 0) {
+                return message.edit_date;
+            }
+            return message.date;
+        }
+        return this.j;
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean d() {
+        TLRPC.Message message;
+        z77 z77Var = this.d;
+        if (z77Var != null && (message = z77Var.k) != null && (message.action instanceof TLRPC.TL_messageActionHistoryClear)) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,51 +1,21 @@
 package defpackage;
+public final class xqa extends tm4 {
+    public final vqa a;
+    public final wqa b;
+    public float c = 1.0f;
 
-import android.os.Bundle;
-import android.widget.LinearLayout;
-public abstract class xqa extends LinearLayout {
-    public boolean a() {
-        return this instanceof nh6;
+    public xqa(vqa vqaVar, wqa wqaVar) {
+        this.a = vqaVar;
+        this.b = wqaVar;
     }
 
-    public boolean b() {
-        return this instanceof nh6;
+    @Override
+    public final float a(Object obj) {
+        return this.a.get(obj) * this.c;
     }
 
-    public boolean c(boolean z) {
-        return true;
-    }
-
-    public String getHeaderName() {
-        return "";
-    }
-
-    public void d() {
-    }
-
-    public void e() {
-    }
-
-    public void g() {
-    }
-
-    public void h(String str) {
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void k(Bundle bundle) {
-    }
-
-    public void l(Bundle bundle) {
-    }
-
-    public void updateColors() {
-    }
-
-    public void m(Bundle bundle, boolean z) {
+    @Override
+    public final void b(Object obj, float f) {
+        this.b.b(obj, f / this.c);
     }
 }

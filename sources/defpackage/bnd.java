@@ -1,47 +1,90 @@
 package defpackage;
 
-import org.xmlpull.v1.XmlPullParser;
+import android.os.Bundle;
+import java.util.LinkedHashMap;
 public abstract class bnd {
-    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
-    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
-    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
+    public static final ck7 a = new ck7((byte) 25);
+    public static final jge b = new Object();
+    public static final pi5 c = new pi5((byte) 25);
 
-    public static defpackage.ih2 a(java.lang.String r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bnd.a(java.lang.String):ih2");
+    public static final ey9 a(i33 i33Var) {
+        gy9 gy9Var;
+        Bundle bundle;
+        i33Var.getClass();
+        ly9 ly9Var = (ly9) i33Var.b(a);
+        if (ly9Var != null) {
+            smc smcVar = (smc) i33Var.b(b);
+            if (smcVar != null) {
+                Bundle bundle2 = (Bundle) i33Var.b(c);
+                String str = (String) i33Var.b(n9f.e);
+                if (str != null) {
+                    ky9 d = ly9Var.g().d();
+                    if (d instanceof gy9) {
+                        gy9Var = (gy9) d;
+                    } else {
+                        gy9Var = null;
+                    }
+                    if (gy9Var != null) {
+                        LinkedHashMap linkedHashMap = c(smcVar).b;
+                        ey9 ey9Var = (ey9) linkedHashMap.get(str);
+                        if (ey9Var == null) {
+                            Class[] clsArr = ey9.f;
+                            gy9Var.a();
+                            Bundle bundle3 = gy9Var.c;
+                            if (bundle3 != null) {
+                                bundle = bundle3.getBundle(str);
+                            } else {
+                                bundle = null;
+                            }
+                            Bundle bundle4 = gy9Var.c;
+                            if (bundle4 != null) {
+                                bundle4.remove(str);
+                            }
+                            Bundle bundle5 = gy9Var.c;
+                            if (bundle5 != null && bundle5.isEmpty()) {
+                                gy9Var.c = null;
+                            }
+                            ey9 a2 = b4f.a(bundle, bundle2);
+                            linkedHashMap.put(str, a2);
+                            return a2;
+                        }
+                        return ey9Var;
+                    }
+                    nmb.g("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
+                    return null;
+                }
+                te6.j("CreationExtras must have a value by `VIEW_MODEL_KEY`");
+                return null;
+            }
+            te6.j("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
+            return null;
+        }
+        te6.j("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
+        return null;
     }
 
-    public static yc9 b(XmlPullParser xmlPullParser, String str, String str2) {
-        long j;
-        pq5 p = sq5.p();
-        String concat = str.concat(":Item");
-        String concat2 = str.concat(":Directory");
-        do {
-            xmlPullParser.next();
-            if (a8f.c(xmlPullParser, concat)) {
-                String concat3 = str2.concat(":Mime");
-                String concat4 = str2.concat(":Semantic");
-                String concat5 = str2.concat(":Length");
-                String concat6 = str2.concat(":Padding");
-                String a2 = a8f.a(xmlPullParser, concat3);
-                String a3 = a8f.a(xmlPullParser, concat4);
-                String a4 = a8f.a(xmlPullParser, concat5);
-                String a5 = a8f.a(xmlPullParser, concat6);
-                if (a2 != null && a3 != null) {
-                    long j2 = 0;
-                    if (a4 != null) {
-                        j = Long.parseLong(a4);
-                    } else {
-                        j = 0;
-                    }
-                    if (a5 != null) {
-                        j2 = Long.parseLong(a5);
-                    }
-                    p.c(new xj7(a2, a3, j, j2));
-                } else {
-                    return yc9.e;
-                }
-            }
-        } while (!a8f.b(xmlPullParser, concat2));
-        return p.f();
+    public static final void b(ly9 ly9Var) {
+        b66 b66Var = ly9Var.m().b;
+        if (b66Var != b66.b && b66Var != b66.c) {
+            te6.j("Failed requirement.");
+        } else if (ly9Var.g().d() == null) {
+            gy9 gy9Var = new gy9(ly9Var.g(), (smc) ly9Var);
+            ly9Var.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", gy9Var);
+            ly9Var.m().a(new ma9(gy9Var, (byte) 2));
+        }
+    }
+
+    public static final hy9 c(smc smcVar) {
+        i33 i33Var;
+        n9f n9fVar = new n9f((byte) 25);
+        rmc f = smcVar.f();
+        if (smcVar instanceof oh5) {
+            i33Var = ((oh5) smcVar).d();
+        } else {
+            i33Var = g33.b;
+        }
+        f.getClass();
+        i33Var.getClass();
+        return (hy9) new ds9(f, n9fVar, i33Var).p(id9.a(hy9.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
     }
 }

@@ -6,15 +6,15 @@ import java.nio.ShortBuffer;
 public class AudioBufferConverter {
     private static final int BYTES_PER_SHORT = 2;
     private static final String TAG = "AudioBufferConverter";
-    private final i30 mRemixer = new ak2((byte) 17);
-    private final p30 mResampler = new sh5((byte) 17);
+    private final s30 mRemixer = new tk2((byte) 17);
+    private final z30 mResampler = new pi5((byte) 17);
 
     private void checkChannels(int i, int i2) {
         if (i != 6 || (i2 != 1 && i2 != 2)) {
             if (i != 1 && i != 2) {
-                fhc.f(se4.o(i, "Input channel count (", ") not supported."));
+                hic.f(nf4.o(i, "Input channel count (", ") not supported."));
             } else if (i2 != 1 && i2 != 2) {
-                fhc.f(se4.o(i2, "Output channel count (", ") not supported."));
+                hic.f(nf4.o(i2, "Output channel count (", ") not supported."));
             }
         }
     }
@@ -28,16 +28,16 @@ public class AudioBufferConverter {
 
     public int calculateRequiredOutputSize(int i, int i2, int i3, int i4, int i5) {
         checkChannels(i3, i5);
-        return (int) Math.ceil((this.mRemixer.s1(i, i3, i5) * i4) / i2);
+        return (int) Math.ceil((this.mRemixer.p1(i, i3, i5) * i4) / i2);
     }
 
     public ShortBuffer convert(ShortBuffer shortBuffer, int i, int i2, int i3, int i4) {
         checkChannels(i2, i4);
-        int s1 = this.mRemixer.s1(shortBuffer.remaining(), i2, i4);
-        ShortBuffer createBuffer = createBuffer(s1);
-        this.mRemixer.t0(shortBuffer, i2, createBuffer, i4);
+        int p1 = this.mRemixer.p1(shortBuffer.remaining(), i2, i4);
+        ShortBuffer createBuffer = createBuffer(p1);
+        this.mRemixer.j0(shortBuffer, i2, createBuffer, i4);
         createBuffer.rewind();
-        ShortBuffer createBuffer2 = createBuffer(((int) Math.ceil((s1 * i3) / i)) + 10);
+        ShortBuffer createBuffer2 = createBuffer(((int) Math.ceil((p1 * i3) / i)) + 10);
         this.mResampler.s(createBuffer, i, createBuffer2, i3, i4);
         createBuffer2.limit(createBuffer2.position());
         createBuffer2.rewind();

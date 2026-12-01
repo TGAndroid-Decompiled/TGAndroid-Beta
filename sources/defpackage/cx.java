@@ -1,109 +1,759 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.graphics.Color;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public abstract class cx {
-    public static TLRPC.Document a(TLRPC.WebPage webPage, long j) {
-        if (webPage != null && webPage.cached_page != null) {
-            TLRPC.Document document = webPage.document;
-            if (document != null && document.id == j) {
-                return document;
-            }
-            for (int i = 0; i < webPage.cached_page.documents.size(); i++) {
-                TLRPC.Document document2 = webPage.cached_page.documents.get(i);
-                if (document2.id == j) {
-                    return document2;
-                }
-            }
-        }
-        return null;
+import org.telegram.ui.j;
+import org.telegram.ui.o;
+public final class cx extends pb9 {
+    public TLRPC.WebPage F;
+    public TL_iv.pageBlockChannel G;
+    public boolean H;
+    public int I;
+    public final boolean J;
+    public int[] K;
+    public int L;
+    public final o N;
+    public final Activity c;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final HashMap h = new HashMap();
+    public final HashMap n = new HashMap();
+    public final HashMap r = new HashMap();
+    public final HashMap s = new HashMap();
+    public final ArrayList w = new ArrayList();
+    public final HashMap x = new HashMap();
+    public final ArrayList y = new ArrayList();
+    public final HashMap E = new HashMap();
+    public final c1 M = new c1(this, (byte) 25);
+
+    public cx(o oVar, Activity activity, boolean z) {
+        this.N = oVar;
+        this.c = activity;
+        this.J = z;
     }
 
-    public static TLRPC.Document b(TL_iv.RichMessage richMessage, long j) {
-        if (richMessage == null) {
-            return null;
+    public static int I(TL_iv.PageBlock pageBlock) {
+        if (pageBlock instanceof TL_iv.pageBlockParagraph) {
+            return 0;
         }
-        for (int i = 0; i < richMessage.documents.size(); i++) {
-            TLRPC.Document document = richMessage.documents.get(i);
-            if (document.id == j) {
-                return document;
+        if (!(pageBlock instanceof TL_iv.pageBlockHeader) && !o.H(pageBlock)) {
+            if (pageBlock instanceof TL_iv.pageBlockDivider) {
+                return 2;
             }
+            if (pageBlock instanceof TL_iv.pageBlockEmbed) {
+                return 3;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockSubtitle) {
+                return 4;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockVideo) {
+                return 5;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                return 6;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                return 7;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
+                return 8;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+                return 9;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockAuthorDate) {
+                return 10;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockTitle) {
+                return 11;
+            }
+            if (pageBlock instanceof uw) {
+                return 12;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockFooter) {
+                return 13;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockPreformatted) {
+                return 14;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockSubheader) {
+                return 15;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockEmbedPost) {
+                return 16;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockCollage) {
+                return 17;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockChannel) {
+                return 18;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockAudio) {
+                return 19;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockKicker) {
+                return 20;
+            }
+            if (pageBlock instanceof ww) {
+                return 21;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockMap) {
+                return 22;
+            }
+            if (pageBlock instanceof yw) {
+                return 23;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                return 24;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockTable) {
+                return 25;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockRelatedArticles) {
+                return 26;
+            }
+            if (pageBlock instanceof zw) {
+                return 28;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockMath) {
+                return 92;
+            }
+            if (pageBlock instanceof sw) {
+                return I(((sw) pageBlock).b);
+            }
+            if (pageBlock instanceof TL_iv.pageBlockCover) {
+                return I(((TL_iv.pageBlockCover) pageBlock).cover);
+            }
+            return 100;
         }
-        return null;
+        return 1;
     }
 
-    public static File c(TLObject tLObject) {
-        zc4.H(wec.t0);
-        File K = zc4.K(tLObject, null, false, true);
-        if (K != null && K.exists()) {
-            return K;
+    @Override
+    public final boolean D(vc9 vc9Var) {
+        int i = vc9Var.f;
+        if (i != 23 && i != 24) {
+            return false;
         }
-        File K2 = zc4.K(tLObject, null, true, true);
-        if (K2 != null && K2.exists()) {
-            return K2;
-        }
-        if (K != null) {
-            return K;
-        }
-        return K2;
+        return true;
     }
 
-    public static TLRPC.Photo d(long j, TLObject tLObject) {
-        if (tLObject instanceof TL_iv.RichMessage) {
-            return f((TL_iv.RichMessage) tLObject, j);
-        }
-        if (tLObject instanceof TL_iv.Page) {
-            TL_iv.Page page = (TL_iv.Page) tLObject;
-            for (int i = 0; i < page.photos.size(); i++) {
-                TLRPC.Photo photo = page.photos.get(i);
-                if (photo.id == j) {
-                    return photo;
-                }
+    public final void E(cx cxVar, TL_iv.PageBlock pageBlock) {
+        boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+        ArrayList arrayList = this.f;
+        int i = 0;
+        if (z) {
+            TL_iv.pageBlockPhoto pageblockphoto = (TL_iv.pageBlockPhoto) pageBlock;
+            TLRPC.Photo e = bx.e(this.F, pageblockphoto.photo_id);
+            if (e != null) {
+                pageblockphoto.thumb = ud4.x(e.sizes, 56, true, null, false);
+                pageblockphoto.thumbObject = e;
+                arrayList.add(pageBlock);
             }
-            return null;
-        } else if (!(tLObject instanceof TLRPC.WebPage)) {
-            return null;
+        } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && bx.g(cxVar.F, pageBlock)) {
+            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
+            TLRPC.Document a = bx.a(this.F, pageblockvideo.video_id);
+            if (a != null) {
+                pageblockvideo.thumb = ud4.x(a.thumbs, 56, true, null, false);
+                pageblockvideo.thumbObject = a;
+                arrayList.add(pageBlock);
+            }
         } else {
-            return e((TLRPC.WebPage) tLObject, j);
-        }
-    }
-
-    public static TLRPC.Photo e(TLRPC.WebPage webPage, long j) {
-        if (webPage != null && webPage.cached_page != null) {
-            TLRPC.Photo photo = webPage.photo;
-            if (photo != null && photo.id == j) {
-                return photo;
-            }
-            for (int i = 0; i < webPage.cached_page.photos.size(); i++) {
-                TLRPC.Photo photo2 = webPage.cached_page.photos.get(i);
-                if (photo2.id == j) {
-                    return photo2;
+            boolean z2 = pageBlock instanceof TL_iv.pageBlockSlideshow;
+            o oVar = this.N;
+            if (z2) {
+                TL_iv.pageBlockSlideshow pageblockslideshow = (TL_iv.pageBlockSlideshow) pageBlock;
+                int size = pageblockslideshow.items.size();
+                while (i < size) {
+                    TL_iv.PageBlock pageBlock2 = pageblockslideshow.items.get(i);
+                    pageBlock2.groupId = oVar.Z;
+                    E(cxVar, pageBlock2);
+                    i++;
                 }
+                oVar.Z++;
+            } else if (pageBlock instanceof TL_iv.pageBlockCollage) {
+                TL_iv.pageBlockCollage pageblockcollage = (TL_iv.pageBlockCollage) pageBlock;
+                int size2 = pageblockcollage.items.size();
+                while (i < size2) {
+                    TL_iv.PageBlock pageBlock3 = pageblockcollage.items.get(i);
+                    pageBlock3.groupId = oVar.Z;
+                    E(cxVar, pageBlock3);
+                    i++;
+                }
+                oVar.Z++;
+            } else if (pageBlock instanceof TL_iv.pageBlockCover) {
+                E(cxVar, ((TL_iv.pageBlockCover) pageBlock).cover);
             }
         }
-        return null;
     }
 
-    public static TLRPC.Photo f(TL_iv.RichMessage richMessage, long j) {
-        if (richMessage == null) {
-            return null;
-        }
-        for (int i = 0; i < richMessage.photos.size(); i++) {
-            TLRPC.Photo photo = richMessage.photos.get(i);
-            if (photo.id == j) {
-                return photo;
+    public final void F(defpackage.cx r24, org.telegram.tgnet.tl.TL_iv.PageBlock r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cx.F(cx, org.telegram.tgnet.tl.TL_iv$PageBlock, int, int, int):void");
+    }
+
+    public final void G(Object obj, TL_iv.PageBlock pageBlock) {
+        if (!(obj instanceof TL_iv.textEmpty)) {
+            HashMap hashMap = this.x;
+            if (hashMap.containsKey(obj)) {
+                return;
             }
+            hashMap.put(obj, pageBlock);
+            this.y.add(obj);
         }
-        return null;
     }
 
-    public static boolean g(TLRPC.WebPage webPage, TL_iv.PageBlock pageBlock) {
-        TLRPC.Document a;
-        if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-            return a77.J4(a);
+    public final void H(int r28, defpackage.vc9 r29, org.telegram.tgnet.tl.TL_iv.PageBlock r30, int r31, int r32, boolean r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cx.H(int, vc9, org.telegram.tgnet.tl.TL_iv$PageBlock, int, int, boolean):void");
+    }
+
+    public final boolean J(sw swVar) {
+        TL_iv.PageBlock w = o.w(swVar.a);
+        if (w instanceof TL_iv.pageBlockDetails) {
+            return ((TL_iv.pageBlockDetails) w).open;
+        }
+        if (w instanceof sw) {
+            sw swVar2 = (sw) w;
+            TL_iv.PageBlock w2 = o.w(swVar2.b);
+            if (!(w2 instanceof TL_iv.pageBlockDetails) || ((TL_iv.pageBlockDetails) w2).open) {
+                return J(swVar2);
+            }
+            return false;
         }
         return false;
+    }
+
+    public final void K(TL_iv.PageBlock pageBlock) {
+        if (pageBlock instanceof TL_iv.pageBlockEmbedPost) {
+            TL_iv.PageBlock pageBlock2 = (TL_iv.pageBlockEmbedPost) pageBlock;
+            L(null, pageBlock2.caption.text);
+            L(null, pageBlock2.caption.credit);
+            G(pageBlock2.caption.text, pageBlock2);
+            G(pageBlock2.caption.credit, pageBlock2);
+        } else if (pageBlock instanceof TL_iv.pageBlockParagraph) {
+            TL_iv.PageBlock pageBlock3 = (TL_iv.pageBlockParagraph) pageBlock;
+            L(null, pageBlock3.text);
+            G(pageBlock3.text, pageBlock3);
+        } else if (pageBlock instanceof TL_iv.pageBlockKicker) {
+            TL_iv.PageBlock pageBlock4 = (TL_iv.pageBlockKicker) pageBlock;
+            L(null, pageBlock4.text);
+            G(pageBlock4.text, pageBlock4);
+        } else if (pageBlock instanceof TL_iv.pageBlockFooter) {
+            TL_iv.PageBlock pageBlock5 = (TL_iv.pageBlockFooter) pageBlock;
+            L(null, pageBlock5.text);
+            G(pageBlock5.text, pageBlock5);
+        } else if (pageBlock instanceof TL_iv.pageBlockHeader) {
+            TL_iv.PageBlock pageBlock6 = (TL_iv.pageBlockHeader) pageBlock;
+            L(null, pageBlock6.text);
+            G(pageBlock6.text, pageBlock6);
+        } else if (o.H(pageBlock)) {
+            TL_iv.RichText richText = pageBlock.text;
+            L(null, richText);
+            G(richText, pageBlock);
+        } else if (pageBlock instanceof TL_iv.pageBlockPreformatted) {
+            TL_iv.PageBlock pageBlock7 = (TL_iv.pageBlockPreformatted) pageBlock;
+            L(null, pageBlock7.text);
+            G(pageBlock7.text, pageBlock7);
+        } else if (pageBlock instanceof TL_iv.pageBlockSubheader) {
+            TL_iv.PageBlock pageBlock8 = (TL_iv.pageBlockSubheader) pageBlock;
+            L(null, pageBlock8.text);
+            G(pageBlock8.text, pageBlock8);
+        } else {
+            int i = 0;
+            if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
+                TL_iv.pageBlockSlideshow pageblockslideshow = (TL_iv.pageBlockSlideshow) pageBlock;
+                L(null, pageblockslideshow.caption.text);
+                L(null, pageblockslideshow.caption.credit);
+                G(pageblockslideshow.caption.text, pageblockslideshow);
+                G(pageblockslideshow.caption.credit, pageblockslideshow);
+                int size = pageblockslideshow.items.size();
+                while (i < size) {
+                    K(pageblockslideshow.items.get(i));
+                    i++;
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+                TL_iv.PageBlock pageBlock9 = (TL_iv.pageBlockPhoto) pageBlock;
+                L(null, pageBlock9.caption.text);
+                L(null, pageBlock9.caption.credit);
+                G(pageBlock9.caption.text, pageBlock9);
+                G(pageBlock9.caption.credit, pageBlock9);
+            } else if (pageBlock instanceof uw) {
+                uw uwVar = (uw) pageBlock;
+                TL_iv.RichText richText2 = uwVar.e;
+                if (richText2 != null) {
+                    L(null, richText2);
+                    G(uwVar.e, uwVar);
+                    return;
+                }
+                TL_iv.PageBlock pageBlock10 = uwVar.d;
+                if (pageBlock10 != null) {
+                    K(pageBlock10);
+                }
+            } else if (pageBlock instanceof ww) {
+                ww wwVar = (ww) pageBlock;
+                TL_iv.RichText richText3 = wwVar.e;
+                if (richText3 != null) {
+                    L(null, richText3);
+                    G(wwVar.e, wwVar);
+                    return;
+                }
+                TL_iv.PageBlock pageBlock11 = wwVar.d;
+                if (pageBlock11 != null) {
+                    K(pageBlock11);
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockCollage) {
+                TL_iv.pageBlockCollage pageblockcollage = (TL_iv.pageBlockCollage) pageBlock;
+                L(null, pageblockcollage.caption.text);
+                L(null, pageblockcollage.caption.credit);
+                G(pageblockcollage.caption.text, pageblockcollage);
+                G(pageblockcollage.caption.credit, pageblockcollage);
+                int size2 = pageblockcollage.items.size();
+                while (i < size2) {
+                    K(pageblockcollage.items.get(i));
+                    i++;
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockEmbed) {
+                TL_iv.PageBlock pageBlock12 = (TL_iv.pageBlockEmbed) pageBlock;
+                L(null, pageBlock12.caption.text);
+                L(null, pageBlock12.caption.credit);
+                G(pageBlock12.caption.text, pageBlock12);
+                G(pageBlock12.caption.credit, pageBlock12);
+            } else if (pageBlock instanceof TL_iv.pageBlockSubtitle) {
+                TL_iv.PageBlock pageBlock13 = (TL_iv.pageBlockSubtitle) pageBlock;
+                L(null, pageBlock13.text);
+                G(pageBlock13.text, pageBlock13);
+            } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                TL_iv.pageBlockBlockquote pageblockblockquote = (TL_iv.pageBlockBlockquote) pageBlock;
+                L(null, pageblockblockquote.text);
+                L(null, pageblockblockquote.caption);
+                G(pageblockblockquote.text, pageblockblockquote);
+                G(pageblockblockquote.caption, pageblockblockquote);
+            } else if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+                L(null, pageblockdetails.title);
+                G(pageblockdetails.title, pageblockdetails);
+                int size3 = pageblockdetails.blocks.size();
+                while (i < size3) {
+                    K(pageblockdetails.blocks.get(i));
+                    i++;
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockVideo) {
+                TL_iv.PageBlock pageBlock14 = (TL_iv.pageBlockVideo) pageBlock;
+                L(null, pageBlock14.caption.text);
+                L(null, pageBlock14.caption.credit);
+                G(pageBlock14.caption.text, pageBlock14);
+                G(pageBlock14.caption.credit, pageBlock14);
+            } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                TL_iv.pageBlockPullquote pageblockpullquote = (TL_iv.pageBlockPullquote) pageBlock;
+                L(null, pageblockpullquote.text);
+                L(null, pageblockpullquote.caption);
+                G(pageblockpullquote.text, pageblockpullquote);
+                G(pageblockpullquote.caption, pageblockpullquote);
+            } else if (pageBlock instanceof TL_iv.pageBlockAudio) {
+                TL_iv.PageBlock pageBlock15 = (TL_iv.pageBlockAudio) pageBlock;
+                L(null, pageBlock15.caption.text);
+                L(null, pageBlock15.caption.credit);
+                G(pageBlock15.caption.text, pageBlock15);
+                G(pageBlock15.caption.credit, pageBlock15);
+            } else if (pageBlock instanceof TL_iv.pageBlockTable) {
+                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
+                L(null, pageblocktable.title);
+                G(pageblocktable.title, pageblocktable);
+                int size4 = pageblocktable.rows.size();
+                for (int i2 = 0; i2 < size4; i2++) {
+                    TL_iv.pageTableRow pagetablerow = pageblocktable.rows.get(i2);
+                    int size5 = pagetablerow.cells.size();
+                    for (int i3 = 0; i3 < size5; i3++) {
+                        TL_iv.pageTableCell pagetablecell = pagetablerow.cells.get(i3);
+                        L(null, pagetablecell.text);
+                        G(pagetablecell.text, pageblocktable);
+                    }
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockTitle) {
+                TL_iv.PageBlock pageBlock16 = (TL_iv.pageBlockTitle) pageBlock;
+                L(null, pageBlock16.text);
+                G(pageBlock16.text, pageBlock16);
+            } else if (pageBlock instanceof TL_iv.pageBlockCover) {
+                K(((TL_iv.pageBlockCover) pageBlock).cover);
+            } else if (pageBlock instanceof TL_iv.pageBlockAuthorDate) {
+                TL_iv.pageBlockAuthorDate pageblockauthordate = (TL_iv.pageBlockAuthorDate) pageBlock;
+                L(null, pageblockauthordate.author);
+                G(pageblockauthordate.author, pageblockauthordate);
+            } else if (pageBlock instanceof TL_iv.pageBlockMap) {
+                TL_iv.PageBlock pageBlock17 = (TL_iv.pageBlockMap) pageBlock;
+                L(null, pageBlock17.caption.text);
+                L(null, pageBlock17.caption.credit);
+                G(pageBlock17.caption.text, pageBlock17);
+                G(pageBlock17.caption.credit, pageBlock17);
+            } else if (pageBlock instanceof TL_iv.pageBlockRelatedArticles) {
+                TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = (TL_iv.pageBlockRelatedArticles) pageBlock;
+                L(null, pageblockrelatedarticles.title);
+                G(pageblockrelatedarticles.title, pageblockrelatedarticles);
+            }
+        }
+    }
+
+    public final void L(TL_iv.RichText richText, TL_iv.RichText richText2) {
+        if (richText2 != null) {
+            richText2.parentRichText = richText;
+            if (richText2 instanceof TL_iv.textFixed) {
+                L(richText2, ((TL_iv.textFixed) richText2).text);
+            } else if (richText2 instanceof TL_iv.textItalic) {
+                L(richText2, ((TL_iv.textItalic) richText2).text);
+            } else if (richText2 instanceof TL_iv.textBold) {
+                L(richText2, ((TL_iv.textBold) richText2).text);
+            } else if (richText2 instanceof TL_iv.textUnderline) {
+                L(richText2, ((TL_iv.textUnderline) richText2).text);
+            } else if (richText2 instanceof TL_iv.textStrike) {
+                L(richText2, ((TL_iv.textStrike) richText2).text);
+            } else if (richText2 instanceof TL_iv.textEmail) {
+                L(richText2, ((TL_iv.textEmail) richText2).text);
+            } else if (richText2 instanceof TL_iv.textPhone) {
+                L(richText2, ((TL_iv.textPhone) richText2).text);
+            } else if (richText2 instanceof TL_iv.textUrl) {
+                L(richText2, ((TL_iv.textUrl) richText2).text);
+            } else if (richText2 instanceof TL_iv.textConcat) {
+                int size = richText2.texts.size();
+                for (int i = 0; i < size; i++) {
+                    L(richText2, richText2.texts.get(i));
+                }
+            } else if (richText2 instanceof TL_iv.textSubscript) {
+                L(richText2, ((TL_iv.textSubscript) richText2).text);
+            } else if (richText2 instanceof TL_iv.textSuperscript) {
+                L(richText2, ((TL_iv.textSuperscript) richText2).text);
+            } else if (richText2 instanceof TL_iv.textMarked) {
+                L(richText2, ((TL_iv.textMarked) richText2).text);
+            } else if (richText2 instanceof TL_iv.textSpoiler) {
+                L(richText2, ((TL_iv.textSpoiler) richText2).text);
+            } else if (richText2 instanceof TL_iv.textAnchor) {
+                TL_iv.textAnchor textanchor = (TL_iv.textAnchor) richText2;
+                L(richText2, textanchor.text);
+                String lowerCase = textanchor.name.toLowerCase();
+                this.h.put(lowerCase, Integer.valueOf(this.e.size()));
+                TL_iv.RichText richText3 = textanchor.text;
+                boolean z = richText3 instanceof TL_iv.textPlain;
+                HashMap hashMap = this.r;
+                if (z) {
+                    if (!TextUtils.isEmpty(((TL_iv.textPlain) richText3).text)) {
+                        hashMap.put(lowerCase, textanchor);
+                    }
+                } else if (!(richText3 instanceof TL_iv.textEmpty)) {
+                    hashMap.put(lowerCase, textanchor);
+                }
+                this.n.put(lowerCase, -1);
+            }
+        }
+    }
+
+    public final void M() {
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        ArrayList arrayList2 = this.e;
+        int size = arrayList2.size();
+        for (int i = 0; i < size; i++) {
+            TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList2.get(i);
+            TL_iv.PageBlock w = o.w(pageBlock);
+            if (!(w instanceof sw) || J((sw) w)) {
+                arrayList.add(pageBlock);
+            }
+        }
+        if (arrayList.size() < 100) {
+            Utilities.e.a(this.M);
+            Utilities.e.d(this.M, 100L);
+        }
+    }
+
+    @Override
+    public final int b() {
+        int i;
+        TLRPC.WebPage webPage = this.F;
+        if (webPage != null && webPage.cached_page != null) {
+            i = this.d.size();
+            if (this.F.cached_page.local == null) {
+                i++;
+            }
+        } else {
+            i = 0;
+        }
+        if (this.J) {
+            return i + 1;
+        }
+        return i;
+    }
+
+    @Override
+    public final int d(int i) {
+        TL_iv.Page page;
+        if (this.J) {
+            if (i == 0) {
+                return 2147483646;
+            }
+            i--;
+        }
+        ArrayList arrayList = this.d;
+        if (i == arrayList.size()) {
+            TLRPC.WebPage webPage = this.F;
+            if (webPage != null && (page = webPage.cached_page) != null && page.web) {
+                return 91;
+            }
+            return 90;
+        }
+        return I((TL_iv.PageBlock) arrayList.get(i));
+    }
+
+    @Override
+    public final void f() {
+        M();
+        super.f();
+    }
+
+    @Override
+    public final void g(int i) {
+        M();
+        super.g(i);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
+        M();
+        super.j(i, i2);
+    }
+
+    @Override
+    public final void l(int i, int i2) {
+        M();
+        super.l(i, i2);
+    }
+
+    @Override
+    public final void n(int i, int i2, Object obj) {
+        M();
+        super.n(i, i2, obj);
+    }
+
+    @Override
+    public final void p(int i, int i2) {
+        M();
+        super.p(i, i2);
+    }
+
+    @Override
+    public final void q(int i, int i2) {
+        M();
+        super.q(i, i2);
+    }
+
+    @Override
+    public final void t(vc9 vc9Var, int i) {
+        if (this.J) {
+            i--;
+        }
+        int i2 = i;
+        if (i2 >= 0) {
+            ArrayList arrayList = this.d;
+            if (i2 < arrayList.size()) {
+                H(vc9Var.f, vc9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
+            }
+        }
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        TextView textView;
+        View avVar;
+        View wvVar;
+        Activity activity = this.c;
+        if (i != 2147483646) {
+            o oVar = this.N;
+            switch (i) {
+                case 0:
+                    avVar = new av(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 1:
+                    avVar = new uu(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 2:
+                    textView = new ou(activity);
+                    break;
+                case 3:
+                    avVar = new j(oVar, activity, this);
+                    textView = avVar;
+                    break;
+                case 4:
+                    avVar = new qv(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 5:
+                    wvVar = new wv(activity, oVar, this, 0);
+                    textView = wvVar;
+                    break;
+                case 6:
+                    avVar = new gv(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 7:
+                    avVar = new cu(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 8:
+                    avVar = new ov(oVar, activity, this);
+                    textView = avVar;
+                    break;
+                case 9:
+                    wvVar = new bv(activity, oVar, this, 0);
+                    textView = wvVar;
+                    break;
+                case 10:
+                    avVar = new bu(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 11:
+                    avVar = new uv(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 12:
+                    avVar = new wu(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 13:
+                    avVar = new tu(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 14:
+                    avVar = new fv(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 15:
+                    avVar = new pv(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 16:
+                    avVar = new su(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 17:
+                    avVar = new lu(oVar, activity, this);
+                    textView = avVar;
+                    break;
+                case 18:
+                    wvVar = new du(activity, oVar, this, 0);
+                    textView = wvVar;
+                    break;
+                case 19:
+                    avVar = new au(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 20:
+                    avVar = new vu(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 21:
+                    avVar = new zu(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 22:
+                    avVar = new xu(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 23:
+                    avVar = new hv(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 24:
+                    avVar = new nu(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 25:
+                    avVar = new tv(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 26:
+                    avVar = new iv(activity, oVar, this);
+                    textView = avVar;
+                    break;
+                case 27:
+                    View view = new View(activity);
+                    view.setImportantForAccessibility(2);
+                    textView = view;
+                    break;
+                case 28:
+                    textView = new jv(activity, oVar);
+                    break;
+                default:
+                    switch (i) {
+                        case 90:
+                            textView = new lw(oVar, activity, false);
+                            break;
+                        case 91:
+                            textView = new lw(oVar, activity, true);
+                            break;
+                        case 92:
+                            textView = new yu(activity, oVar);
+                            break;
+                        default:
+                            TextView textView2 = new TextView(activity);
+                            textView2.setBackgroundColor(-65536);
+                            textView2.setTextColor(-16777216);
+                            textView2.setTextSize(1, 20.0f);
+                            textView = textView2;
+                            break;
+                    }
+            }
+        } else {
+            View u72Var = new u72(activity, (byte) 2);
+            u72Var.setImportantForAccessibility(2);
+            textView = u72Var;
+        }
+        textView.setLayoutParams(new hc9(-1, -2));
+        textView.setFocusable(true);
+        return new vc9(textView);
+    }
+
+    @Override
+    public final void y(vc9 vc9Var) {
+        int i;
+        int i2 = vc9Var.f;
+        if (i2 != 90 && i2 != 91) {
+            return;
+        }
+        lw lwVar = (lw) vc9Var.a;
+        TL_iv.Page page = this.F.cached_page;
+        if (page != null) {
+            i = page.views;
+        } else {
+            i = 0;
+        }
+        TextView textView = lwVar.b;
+        TextView textView2 = lwVar.a;
+        if (i == 0) {
+            lwVar.c = false;
+            textView.setVisibility(8);
+            textView2.setGravity(17);
+        } else {
+            lwVar.c = true;
+            textView.setVisibility(0);
+            textView2.setGravity(21);
+            textView.setText(ue6.H(',', "Views", i));
+        }
+        int i3 = zsb.M6;
+        int w0 = zsb.w0(null, i3, false);
+        int i4 = zsb.y6;
+        textView2.setTextColor(zsb.w0(null, i4, false));
+        textView.setTextColor(zsb.w0(null, i4, false));
+        textView2.setBackgroundColor(Color.argb(34, Color.red(w0), Color.green(w0), Color.blue(w0)));
+        xtb.X(textView2, i4, null);
+        xtb.X(textView, i4, null);
+        xtb.i(textView2, xtb.g(i3, 34), null);
     }
 }

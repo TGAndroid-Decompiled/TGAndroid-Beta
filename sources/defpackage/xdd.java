@@ -1,26 +1,62 @@
 package defpackage;
 
 import android.content.Context;
-public final class xdd implements xld, ht3, dr2, eof {
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return jt3.d(context, str, z);
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class xdd extends s25 {
+    public final Bundle F;
+
+    public xdd(df4 df4Var, z25 z25Var, a35 a35Var, Context context, Looper looper) {
+        super(212, df4Var, z25Var, a35Var, context, looper);
+        this.F = new Bundle();
     }
 
     @Override
-    public final int b(Context context, String str) {
-        return jt3.a(context, str);
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        if (queryLocalInterface instanceof red) {
+            return (red) queryLocalInterface;
+        }
+        return new k9d(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
     }
 
     @Override
-    public final Object b0(km2 km2Var) {
-        return new md9(km2Var.d(jfe.class));
+    public final ga4[] f() {
+        return lod.b;
     }
 
     @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

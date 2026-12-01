@@ -1,34 +1,17 @@
 package defpackage;
+public final class uq7 extends p99 {
+    public static final uq7 c;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
-public abstract class uq7 {
-    public static Notification.BubbleMetadata a(wq7 wq7Var) {
-        PendingIntent pendingIntent;
-        boolean z;
-        if (wq7Var == null || (pendingIntent = wq7Var.a) == null) {
-            return null;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(p99.b);
+    }
+
+    public static uq7 a() {
+        if (p99.a) {
+            return new Exception();
         }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = wq7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder deleteIntent = builder.setIcon(fue.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null);
-        boolean z2 = true;
-        if ((wq7Var.d & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
-        if ((wq7Var.d & 2) == 0) {
-            z2 = false;
-        }
-        Notification.BubbleMetadata.Builder suppressNotification = autoExpandBubble.setSuppressNotification(z2);
-        int i = wq7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
-        }
-        return suppressNotification.build();
+        return c;
     }
 }

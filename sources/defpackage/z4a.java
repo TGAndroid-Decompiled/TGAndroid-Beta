@@ -1,61 +1,42 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class z4a extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final y4a b;
-    public final boolean[] c;
-    public final boolean d;
-    public final y4a e;
-    public final b5a f;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class z4a extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final Integer b;
+    public final e6a c;
 
-    public z4a(b5a b5aVar, boolean z, y4a y4aVar, boolean[] zArr, boolean z2, y4a y4aVar2) {
-        this.f = b5aVar;
-        this.a = z;
-        this.b = y4aVar;
-        this.c = zArr;
-        this.d = z2;
-        this.e = y4aVar2;
+    public z4a(e6a e6aVar, Integer num) {
+        this.c = e6aVar;
+        this.b = num;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        y4a y4aVar;
-        b5a b5aVar = this.f;
-        i46 i46Var = b5aVar.s;
-        boolean z = this.a;
-        if (z) {
-            f = 1.0f;
+    public final void getOutline(View view, Outline outline) {
+        float intValue;
+        e6a e6aVar = this.c;
+        byte b = e6aVar.e1;
+        Integer num = this.b;
+        if (num == null) {
+            intValue = view.getWidth() / 2.0f;
         } else {
-            f = 0.0f;
+            intValue = num.intValue();
         }
-        b5aVar.J = f;
-        hl.X1(b5aVar.c, b5aVar.d, f, b5aVar.e);
-        i46Var.invalidate();
-        if (!z) {
-            b5aVar.w.setAlpha(b5aVar.J);
+        float M = intValue + gl.M(20.0f);
+        float width = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
+        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
+        boolean m = e6aVar.m();
+        Rect rect = this.a;
+        if (m) {
+            int paddingLeft = (int) ((M - (e6aVar.b1 * M)) + view.getPaddingLeft());
+            float A = nf4.A(1.0f, e6aVar.c1, height, view.getPaddingTop());
+            rect.set(paddingLeft, (int) nf4.A(1.0f, e6aVar.c1, gl.M(b), A), (int) (((width - M) * e6aVar.b1) + view.getPaddingLeft() + M), (int) nf4.A(1.0f, e6aVar.c1, gl.M(b), view.getPaddingTop() + height));
+        } else {
+            rect.set((int) ((M - (e6aVar.b1 * M)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width - M) * e6aVar.b1) + view.getPaddingLeft() + M), (int) ((height * e6aVar.c1) + view.getPaddingTop()));
         }
-        if (b5aVar.J < 0.5f && !z && (y4aVar = this.b) != null) {
-            boolean[] zArr = this.c;
-            if (!zArr[0]) {
-                zArr[0] = true;
-                y4aVar.run();
-            }
-        }
-        if (!z) {
-            if (this.d) {
-                b5aVar.a.b = false;
-                b5aVar.Q.i0.invalidate();
-            }
-            lq7.e().k(lq7.k1, 4);
-        }
-        b5aVar.L = null;
-        i46Var.invalidate();
-        y4a y4aVar2 = this.e;
-        if (y4aVar2 != null) {
-            y4aVar2.run();
-        }
+        outline.setRoundRect(rect, gl.M(12.0f));
     }
 }

@@ -1,156 +1,302 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import java.io.IOException;
-public final class q4c implements Runnable {
-    public static final Object f = new Object();
-    public static Boolean h;
-    public static Boolean n;
-    public final Context a;
-    public final ei7 b;
-    public final PowerManager.WakeLock c;
-    public final o4c d;
-    public final long e;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class q4c extends tg3 {
+    public boolean b5;
+    public int c5;
+    public TLRPC.TL_forumTopic d5;
+    public vl e5;
+    public Drawable f5;
+    public boolean g5;
+    public boolean h5;
+    public boolean i5;
+    public Boolean j5;
+    public float k5;
+    public ValueAnimator l5;
+    public final t4c m5;
 
-    public q4c(o4c o4cVar, Context context, ei7 ei7Var, long j) {
-        this.d = o4cVar;
-        this.a = context;
-        this.e = j;
-        this.b = ei7Var;
-        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
+    public q4c(t4c t4cVar, Context context, boolean z) {
+        super(context, z);
+        byte b;
+        this.m5 = t4cVar;
+        this.c5 = -1;
+        this.y = false;
+        if (t4cVar.isInPreviewMode()) {
+            b = 11;
+        } else {
+            b = 50;
+        }
+        this.J = b;
+        this.V = 24.0f;
+        this.K = (byte) 64;
+        this.L = (byte) 76;
+        this.o1 = true;
     }
 
-    public static boolean a(Context context) {
-        boolean booleanValue;
-        boolean booleanValue2;
-        synchronized (f) {
-            Boolean bool = n;
-            if (bool == null) {
-                booleanValue = b(context, "android.permission.ACCESS_NETWORK_STATE", bool);
-            } else {
-                booleanValue = bool.booleanValue();
+    @Override
+    public final boolean K() {
+        return this.i5;
+    }
+
+    public final void n0() {
+        Drawable drawable = this.f5;
+        boolean z = drawable instanceof pq4;
+        t4c t4cVar = this.m5;
+        if (z) {
+            ((pq4) drawable).a(yn2.f(this.k5, t4cVar.getThemedColor(zsb.R9), t4cVar.getThemedColor(zsb.L7)));
+        }
+        Drawable[] drawableArr = this.i0;
+        if (drawableArr != null) {
+            Drawable drawable2 = drawableArr[0];
+            if (drawable2 instanceof pq4) {
+                ((pq4) drawable2).a(yn2.f(this.k5, t4cVar.getThemedColor(zsb.R9), t4cVar.getThemedColor(zsb.L7)));
             }
-            Boolean valueOf = Boolean.valueOf(booleanValue);
-            n = valueOf;
-            booleanValue2 = valueOf.booleanValue();
         }
-        return booleanValue2;
+        invalidate();
     }
 
-    public static boolean b(Context context, String str, Boolean bool) {
-        boolean z;
-        if (bool != null) {
-            return bool.booleanValue();
+    public final void o0(boolean z) {
+        boolean z2;
+        if (this.j5 == null) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
-        if (context.checkCallingOrSelfPermission(str) == 0) {
+        ValueAnimator valueAnimator = this.l5;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.l5 = null;
+        }
+        this.j5 = Boolean.valueOf(z);
+        float f = 0.0f;
+        if (z2) {
+            float f2 = this.k5;
+            if (z) {
+                f = 1.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.l5 = ofFloat;
+            ofFloat.addUpdateListener(new v1c(this, (byte) 3));
+            this.l5.setInterpolator(q53.g);
+            this.l5.start();
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.k5 = f;
+        n0();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.g5 = true;
+        vl vlVar = this.e5;
+        if (vlVar != null) {
+            vlVar.b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.g5 = false;
+        vl vlVar = this.e5;
+        if (vlVar != null) {
+            vlVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        v29 v29Var;
+        int M;
+        ya yaVar;
+        t4c t4cVar = this.m5;
+        if (t4cVar.getMessagesController().B2(-t4cVar.a)) {
+            super.onDraw(canvas);
+            return;
+        }
+        if (this.l0 && (yaVar = this.r2) != null) {
+            f = yaVar.getProgress() * gl.M(30.0f);
+        } else {
+            f = 0.0f;
+        }
+        this.G3 = f;
+        canvas.save();
+        float f2 = this.G3;
+        int i = -gl.M(4.0f);
+        this.F3 = i;
+        canvas.translate(f2, i);
+        canvas.drawColor(t4cVar.getThemedColor(zsb.d6));
+        super.onDraw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(this.x1, 0.0f);
+        if (this.b5) {
+            if (this.u2) {
+                M = 0;
+            } else {
+                M = gl.M(this.J);
+            }
+            boolean z = ue6.a0;
+            float f3 = this.x1;
+            if (z) {
+                canvas.drawLine(0.0f - f3, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, zsb.j0);
+            } else {
+                canvas.drawLine(M - f3, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, zsb.j0);
+            }
+        }
+        if ((!this.h5 || (v29Var = this.f2) == null || v29Var.C != 0.0f) && (this.e5 != null || this.f5 != null)) {
+            int M2 = gl.M(10.0f);
+            int M3 = gl.M(10.0f);
+            int M4 = gl.M(28.0f);
+            vl vlVar = this.e5;
+            boolean z2 = ue6.a0;
+            if (vlVar != null) {
+                if (z2) {
+                    vlVar.setBounds((getWidth() - M2) - M4, M3, getWidth() - M2, M4 + M3);
+                } else {
+                    vlVar.setBounds(M2, M3, M2 + M4, M4 + M3);
+                }
+                this.e5.draw(canvas);
+            } else {
+                Drawable drawable = this.f5;
+                if (z2) {
+                    drawable.setBounds((getWidth() - M2) - M4, M3, getWidth() - M2, M4 + M3);
+                } else {
+                    drawable.setBounds(M2, M3, M2 + M4, M4 + M3);
+                }
+                this.f5.draw(canvas);
+            }
+        }
+        canvas.restore();
+    }
+
+    public void setAnimatedEmojiDrawable(vl vlVar) {
+        vl vlVar2 = this.e5;
+        if (vlVar2 != vlVar) {
+            if (vlVar2 != null && this.g5) {
+                vlVar2.o(this);
+            }
+            if (vlVar != null) {
+                vlVar.setColorFilter(zsb.v3);
+            }
+            this.e5 = vlVar;
+            if (vlVar != null && this.g5) {
+                vlVar.b(this);
+            }
+        }
+    }
+
+    public void setForumIcon(Drawable drawable) {
+        this.f5 = drawable;
+    }
+
+    public void setTopicIcon(TLRPC.TL_forumTopic tL_forumTopic) {
+        boolean z;
+        boolean z2;
+        int i;
+        int i2;
+        boolean z3;
+        this.d5 = tL_forumTopic;
+        boolean z4 = false;
+        if (tL_forumTopic != null && tL_forumTopic.closed) {
             z = true;
         } else {
             z = false;
         }
-        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
-        }
-        return z;
-    }
-
-    public static boolean c(Context context) {
-        boolean booleanValue;
-        boolean booleanValue2;
-        synchronized (f) {
-            Boolean bool = h;
-            if (bool == null) {
-                booleanValue = b(context, "android.permission.WAKE_LOCK", bool);
+        this.i5 = z;
+        if (this.l0) {
+            if (tL_forumTopic != null && tL_forumTopic.hidden) {
+                z3 = true;
             } else {
-                booleanValue = bool.booleanValue();
+                z3 = false;
             }
-            Boolean valueOf = Boolean.valueOf(booleanValue);
-            h = valueOf;
-            booleanValue2 = valueOf.booleanValue();
+            o0(z3);
         }
-        return booleanValue2;
-    }
-
-    public final synchronized boolean d() {
-        NetworkInfo networkInfo;
-        boolean z;
-        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
-        if (connectivityManager != null) {
-            networkInfo = connectivityManager.getActiveNetworkInfo();
+        if (tL_forumTopic != null && tL_forumTopic.id == 1) {
+            z2 = true;
         } else {
-            networkInfo = null;
+            z2 = false;
         }
-        if (networkInfo != null) {
-            if (networkInfo.isConnected()) {
-                z = true;
+        this.h5 = z2;
+        t4c t4cVar = this.m5;
+        if (tL_forumTopic != null && this != t4cVar.d1) {
+            if (tL_forumTopic.hidden) {
+                this.M1 = true;
+                this.N1 = zsb.d9;
+                this.O1 = zsb.c9;
+                this.P1 = "Unhide";
+                this.Q1 = 2131743531;
+                this.R1 = zsb.y1;
+            } else {
+                this.M1 = true;
+                this.N1 = zsb.c9;
+                this.O1 = zsb.d9;
+                this.P1 = "Hide";
+                this.Q1 = 2131749071;
+                this.R1 = zsb.x1;
             }
+            invalidate();
         }
-        z = false;
-        return z;
+        if (this.l0) {
+            return;
+        }
+        if (tL_forumTopic != null) {
+            if (tL_forumTopic.id == 1) {
+                setAnimatedEmojiDrawable(null);
+                setForumIcon(qq4.d(getContext(), 1.0f, t4cVar.getThemedColor(zsb.rd), false));
+            } else if (tL_forumTopic.icon_emoji_id != 0) {
+                setForumIcon(null);
+                vl vlVar = this.e5;
+                if (vlVar == null || vlVar.h() != tL_forumTopic.icon_emoji_id) {
+                    if (t4cVar.v0) {
+                        i = 13;
+                    } else {
+                        i = 10;
+                    }
+                    i2 = ((e) t4cVar).currentAccount;
+                    setAnimatedEmojiDrawable(new vl(i, i2, tL_forumTopic.icon_emoji_id));
+                }
+            }
+            if (tL_forumTopic != null && tL_forumTopic.hidden) {
+                z4 = true;
+            }
+            o0(z4);
+            y();
+        }
+        setAnimatedEmojiDrawable(null);
+        setForumIcon(qq4.f(tL_forumTopic));
+        if (tL_forumTopic != null) {
+            z4 = true;
+        }
+        o0(z4);
+        y();
     }
 
     @Override
-    public final void run() {
-        o4c o4cVar = this.d;
-        Context context = this.a;
-        boolean c = c(context);
-        PowerManager.WakeLock wakeLock = this.c;
-        if (c) {
-            wakeLock.acquire(180000L);
-        }
+    public final void updateColors() {
+        super.updateColors();
         try {
-            try {
-                try {
-                    o4cVar.c(true);
-                    if (!this.b.e()) {
-                        o4cVar.c(false);
-                        if (!c(context)) {
-                            return;
-                        }
-                    } else if (a(context) && !d()) {
-                        new p4c(this, this).a();
-                        if (!c(context)) {
-                            return;
-                        }
-                    } else {
-                        if (o4cVar.d()) {
-                            o4cVar.c(false);
-                        } else {
-                            o4cVar.e(this.e);
-                        }
-                        if (c(context)) {
-                            wakeLock.release();
-                            return;
-                        }
-                        return;
-                    }
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                } catch (IOException e) {
-                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
-                    o4cVar.c(false);
-                    if (c(context)) {
-                        wakeLock.release();
-                    }
-                }
-            } catch (Throwable th) {
-                if (c(context)) {
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused2) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                }
-                throw th;
+            if (this.j5 != null) {
+                n0();
             }
-        } catch (RuntimeException unused3) {
-            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
+    }
+
+    @Override
+    public final void y() {
+        super.y();
+        n0();
     }
 }

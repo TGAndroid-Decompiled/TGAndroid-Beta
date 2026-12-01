@@ -1,35 +1,64 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-public abstract class odd {
-    public static final mh0 a = new mh0("GoogleSignInCommon", new String[0]);
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class odd extends s25 {
+    public final jpb F;
 
-    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
-        a.a("getSignInIntent()", new Object[0]);
-        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
-        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
-        intent.setPackage(context.getPackageName());
-        intent.setClass(context, SignInHubActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("config", signInConfiguration);
-        intent.putExtra("config", bundle);
-        return intent;
+    public odd(Context context, Looper looper, df4 df4Var, jpb jpbVar, z25 z25Var, a35 a35Var) {
+        super(270, df4Var, z25Var, a35Var, context, looper);
+        this.F = jpbVar;
     }
 
-    public static void b(Context context) {
-        pdd.x1(context).B1();
-        Set<d25> set = d25.a;
-        synchronized (set) {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        for (d25 d25Var : set) {
-            d25Var.b();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        if (queryLocalInterface instanceof gdd) {
+            return (gdd) queryLocalInterface;
         }
-        e25.a();
+        return new k9d(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override
+    public final ga4[] f() {
+        return hod.c;
+    }
+
+    @Override
+    public final Bundle h() {
+        jpb jpbVar = this.F;
+        jpbVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = jpbVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
     }
 }

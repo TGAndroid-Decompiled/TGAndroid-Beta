@@ -1,44 +1,16 @@
 package defpackage;
 
-import org.webrtc.DataChannel;
-import org.webrtc.NativeLifecycleLock;
-public final class a73 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
-    public final byte a;
-    public final DataChannel b;
-
-    public a73(DataChannel dataChannel, byte b) {
-        this.a = b;
-        this.b = dataChannel;
-    }
+import java.io.Closeable;
+public final class a73 implements Closeable {
+    public j19 a;
+    public ot5 b;
+    public j19 c;
+    public f33 d;
+    public j19 e;
+    public j19 f;
 
     @Override
-    public final Object call() {
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 1:
-                return DataChannel.a(dataChannel);
-            case 2:
-            default:
-                return DataChannel.b(dataChannel);
-            case 3:
-                return DataChannel.i(dataChannel);
-            case 4:
-                return DataChannel.e(dataChannel);
-        }
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 0:
-                DataChannel.d(dataChannel);
-                return;
-            default:
-                DataChannel.g(dataChannel);
-                return;
-        }
+    public final void close() {
+        ((tw9) this.e.mo14get()).close();
     }
 }

@@ -1,289 +1,139 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.text.TextPaint;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.widget.EditText;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public class nx7 extends FrameLayout implements qrb {
-    public static final upa J;
-    public static final upa K;
-    public static final upa L;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public final trb H;
-    public float I;
-    public final RectF a;
-    public String b;
-    public final Paint c;
-    public final TextPaint d;
-    public final pta e;
-    public float f;
-    public final pta h;
-    public float n;
-    public final pta r;
-    public float s;
-    public final float w;
-    public final float x;
-    public EditTextBoldCursor y;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class nx7 {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    static {
-        upa upaVar = new upa(new xr7((byte) 5), new xr7((byte) 6));
-        upaVar.c = 100.0f;
-        J = upaVar;
-        upa upaVar2 = new upa(new xr7((byte) 7), new xr7((byte) 8));
-        upaVar2.c = 100.0f;
-        K = upaVar2;
-        upa upaVar3 = new upa(new xr7((byte) 9), new xr7((byte) 10));
-        upaVar3.c = 100.0f;
-        L = upaVar3;
+    public nx7(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    public nx7(Context context, trb trbVar) {
-        super(context);
-        this.a = new RectF();
-        this.b = "";
-        Paint paint = new Paint(1);
-        this.c = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        this.e = new pta(this, J);
-        this.h = new pta(this, K);
-        this.r = new pta(this, L);
-        float max = Math.max(2, hl.M(0.5f));
-        this.w = max;
-        this.x = hl.M(1.6667f);
-        this.H = trbVar;
-        setWillNotDraw(false);
-        textPaint.setTextSize(hl.M(16.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(max);
-        f();
-        setPadding(0, hl.M(6.0f), 0, 0);
-    }
-
-    public static void d(pta ptaVar, float f) {
-        float f2 = f * 100.0f;
-        qta qtaVar = ptaVar.m;
-        if (qtaVar != null && f2 == ((float) qtaVar.i)) {
-            return;
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
         }
-        ptaVar.d();
-        qta qtaVar2 = new qta(f2);
-        qtaVar2.b(500.0f);
-        qtaVar2.a(1.0f);
-        qtaVar2.i = f2;
-        ptaVar.m = qtaVar2;
-        ptaVar.h();
-    }
-
-    private void setColor(int i) {
-        this.c.setColor(i);
-        invalidate();
-    }
-
-    public final void a(float f) {
-        d(this.r, f);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.H6));
-        hashSet.add(Integer.valueOf(xrb.I6));
-        hashSet.add(Integer.valueOf(xrb.q7));
-        hashSet.add(Integer.valueOf(xrb.k6));
-        hashSet.add(Integer.valueOf(xrb.l6));
-    }
-
-    public final void b(float f, float f2, boolean z) {
-        if (!z) {
-            this.f = f;
-            this.n = f2;
-            if (!this.E) {
-                float f3 = this.x;
-                float f4 = this.w;
-                this.c.setStrokeWidth(((f3 - f4) * f) + f4);
-            }
-            f();
-            return;
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
         }
-        d(this.e, f);
-        d(this.h, f2);
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
+        }
+        return null;
     }
 
-    public final void c(boolean z, boolean z2) {
-        float f;
-        float f2 = 0.0f;
-        if (z) {
-            f = 1.0f;
+    public static defpackage.nx7 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nx7.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):nx7");
+    }
+
+    public static nx7 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4;
+        long j5 = wallettransaction.amount;
+        if (j5 != 0) {
+            j4 = Math.abs(j5);
         } else {
-            f = 0.0f;
+            j4 = j;
         }
-        if (z2) {
-            f2 = 1.0f;
-        }
-        b(f, f2, true);
+        return new nx7(i, 2131232869, true, 0, j4, j2, 0L, j3, 0, str, 2131742663);
     }
 
-    public final void e(EditTextBoldCursor editTextBoldCursor) {
-        this.y = editTextBoldCursor;
-        invalidate();
+    public static SpannableStringBuilder f(int i, long j) {
+        return i4b.a1(true, ue6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
     }
 
-    public final void f() {
-        float f;
-        int i = xrb.H6;
-        trb trbVar = this.H;
-        int v0 = xrb.v0(i, trbVar);
-        int v02 = xrb.v0(xrb.I6, trbVar);
-        float f2 = 0.0f;
-        if (this.E && !this.G) {
-            f = 0.0f;
-        } else {
-            f = this.n;
+    public final CharSequence b() {
+        byte b = this.a;
+        long j = this.e;
+        long j2 = this.f;
+        switch (b) {
+            case 0:
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742703, j2);
+            case 1:
+                if (j != 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742692, j2);
+            case 2:
+                return f(2131742702, Math.abs(j));
+            case 3:
+                if (j2 != 0) {
+                    return f(2131742696, j2);
+                }
+                return ue6.M0(2131742697, null);
+            case 4:
+                return ue6.M0(2131742695, null);
+            case 5:
+                return ue6.M0(2131742698, null);
+            case 6:
+                return ue6.M0(2131742701, null);
+            case 7:
+                return ue6.M0(2131742700, null);
+            case 8:
+                return ue6.M0(2131742699, null);
+            case 9:
+                return f(2131742694, j2);
+            default:
+                return "";
         }
-        int f3 = fn2.f(f, v0, v02);
-        int i2 = xrb.q7;
-        this.d.setColor(fn2.f(this.s, f3, xrb.v0(i2, trbVar)));
-        int v03 = xrb.v0(xrb.k6, trbVar);
-        int v04 = xrb.v0(xrb.l6, trbVar);
-        if (!this.E || this.G) {
-            f2 = this.f;
-        }
-        setColor(fn2.f(this.s, fn2.f(f2, v03, v04), xrb.v0(i2, trbVar)));
     }
 
-    public EditText getAttachedEditText() {
-        return this.y;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        boolean z;
-        float f3;
-        float f4;
-        float f5;
-        super.onDraw(canvas);
-        int i = xrb.H6;
-        trb trbVar = this.H;
-        int v0 = xrb.v0(i, trbVar);
-        int v02 = xrb.v0(xrb.I6, trbVar);
-        if (this.E && !this.G) {
-            f = 0.0f;
-        } else {
-            f = this.n;
-        }
-        int f6 = fn2.f(f, v0, v02);
-        int i2 = xrb.q7;
-        int f7 = fn2.f(this.s, f6, xrb.v0(i2, trbVar));
-        TextPaint textPaint = this.d;
-        textPaint.setColor(f7);
-        int v03 = xrb.v0(xrb.k6, trbVar);
-        int v04 = xrb.v0(xrb.l6, trbVar);
-        if (this.E && !this.G) {
-            f2 = 0.0f;
-        } else {
-            f2 = this.f;
-        }
-        int f8 = fn2.f(this.s, fn2.f(f2, v03, v04), xrb.v0(i2, trbVar));
-        Paint paint = this.c;
-        paint.setColor(f8);
-        float paddingTop = getPaddingTop() + ((textPaint.getTextSize() / 2.0f) - hl.M(1.75f));
-        float textSize = (textPaint.getTextSize() / 2.0f) + (getHeight() / 2.0f);
-        EditTextBoldCursor editTextBoldCursor = this.y;
-        if ((editTextBoldCursor == null || editTextBoldCursor.length() != 0 || !TextUtils.isEmpty(this.y.getHint())) && !this.E && !this.F) {
-            z = false;
-        } else {
-            z = true;
-        }
-        boolean z2 = z;
-        if (z2) {
-            float f9 = 1.0f - this.n;
-            paddingTop += (textSize - paddingTop) * f9;
-            f3 = f9 * this.I;
-        } else {
-            f3 = 0.0f;
-        }
-        float f10 = paddingTop;
-        float strokeWidth = paint.getStrokeWidth();
-        float f11 = 0.75f;
-        if (z2) {
-            f11 = se4.A(1.0f, this.n, 0.25f, 0.75f);
-        }
-        float f12 = f11;
-        float measureText = textPaint.measureText(this.b) * f12;
-        canvas.save();
-        RectF rectF = this.a;
-        rectF.set(hl.M(10.0f) + getPaddingLeft(), getPaddingTop(), (getWidth() - hl.M(18.0f)) - getPaddingRight(), (strokeWidth * 2.0f) + getPaddingTop());
-        canvas.clipRect(rectF, Region.Op.DIFFERENCE);
-        rectF.set(getPaddingLeft() + strokeWidth, getPaddingTop() + strokeWidth, (getWidth() - strokeWidth) - getPaddingRight(), (getHeight() - strokeWidth) - getPaddingBottom());
-        canvas.drawRoundRect(rectF, hl.M(8.0f), hl.M(8.0f), paint);
-        canvas.restore();
-        float M = hl.M(10.0f) + getPaddingLeft();
-        float paddingTop2 = getPaddingTop() + strokeWidth;
-        float width = ((getWidth() - strokeWidth) - getPaddingRight()) - hl.M(6.0f);
-        float f13 = (measureText / 2.0f) + M;
-        float M2 = ((M + measureText) + hl.M(10.0f)) - f13;
-        if (z2) {
-            f4 = this.n;
-        } else {
-            f4 = 1.0f;
-        }
-        canvas.drawLine((M2 * f4) + f13, paddingTop2, width, paddingTop2, paint);
-        float M3 = f13 + hl.M(4.0f);
-        float f14 = M - M3;
-        if (z2) {
-            f5 = this.n;
-        } else {
-            f5 = 1.0f;
-        }
-        canvas.drawLine(M, paddingTop2, (f14 * f5) + M3, paddingTop2, paint);
-        canvas.save();
-        canvas.scale(f12, f12, hl.M(18.0f) + getPaddingLeft(), f10);
-        canvas.drawText(this.b, hl.M(14.0f) + getPaddingLeft() + f3, f10, textPaint);
-        canvas.restore();
-    }
-
-    public void setForceForceUseCenter(boolean z) {
-        this.E = z;
-        this.G = z;
-        invalidate();
-    }
-
-    public void setForceUseCenter(boolean z) {
-        this.E = z;
-        invalidate();
-    }
-
-    public void setForceUseCenter2(boolean z) {
-        this.F = z;
-    }
-
-    public void setLeftPadding(float f) {
-        this.I = f;
-        invalidate();
-    }
-
-    public void setText(String str) {
-        this.b = str;
-        invalidate();
-    }
-
-    public void updateColors() {
-        try {
-            f();
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return ue6.M0(2131742689, null);
+            case 1:
+                return ue6.M0(2131742686, null);
+            case 2:
+                return ue6.M0(2131742691, null);
+            case 3:
+                return ue6.M0(2131742688, null);
+            case 4:
+                return ue6.M0(2131742687, null);
+            case 5:
+                return ue6.M0(2131742698, null);
+            case 6:
+                return ue6.M0(2131742701, null);
+            case 7:
+                return ue6.M0(2131742700, null);
+            case 8:
+                return ue6.M0(2131742699, null);
+            case 9:
+                return ue6.M0(2131742690, null);
+            default:
+                return "";
         }
     }
 }

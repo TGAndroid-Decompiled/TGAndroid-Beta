@@ -1,14 +1,74 @@
 package defpackage;
-public interface wf3 {
-    void k(ag3 ag3Var);
+public final class wf3 {
+    public final x49 a;
+    public final byte b;
+    public final byte c;
 
-    boolean m();
+    public wf3(x49 x49Var, int i, int i2) {
+        v1f.a(x49Var, "Null dependency anInterface.");
+        this.a = x49Var;
+        this.b = i;
+        this.c = i2;
+    }
 
-    void o(ag3 ag3Var);
+    public static wf3 a(x49 x49Var) {
+        return new wf3(x49Var, 1, 0);
+    }
 
-    void r();
+    public static wf3 b(Class cls) {
+        return new wf3(1, 0, cls);
+    }
 
-    void u(ag3 ag3Var);
+    public final boolean equals(Object obj) {
+        if (obj instanceof wf3) {
+            wf3 wf3Var = (wf3) obj;
+            if (this.a.equals(wf3Var.a) && this.b == wf3Var.b && this.c == wf3Var.c) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
 
-    void v(ag3 ag3Var);
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c;
+    }
+
+    public final String toString() {
+        String str;
+        String str2;
+        StringBuilder sb = new StringBuilder("Dependency{anInterface=");
+        sb.append(this.a);
+        sb.append(", type=");
+        byte b = this.b;
+        if (b == 1) {
+            str = "required";
+        } else if (b == 0) {
+            str = "optional";
+        } else {
+            str = "set";
+        }
+        sb.append(str);
+        sb.append(", injection=");
+        byte b2 = this.c;
+        if (b2 != 0) {
+            if (b2 != 1) {
+                if (b2 == 2) {
+                    str2 = "deferred";
+                } else {
+                    h27.c(jm9.j(b2, "Unsupported injection: "));
+                    return null;
+                }
+            } else {
+                str2 = "provider";
+            }
+        } else {
+            str2 = "direct";
+        }
+        return m00.k(sb, str2, "}");
+    }
+
+    public wf3(int i, int i2, Class cls) {
+        this(x49.a(cls), i, i2);
+    }
 }

@@ -1,20 +1,17 @@
 package defpackage;
-public final class eue {
-    public final Long a;
-    public final vte b;
-    public final use c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+public final class eue implements dv7 {
+    public static final eue a = new Object();
 
-    public eue(hr2 hr2Var) {
-        this.a = (Long) hr2Var.a;
-        this.b = (vte) hr2Var.b;
-        this.c = (use) hr2Var.c;
-        this.d = (Integer) hr2Var.d;
-        this.e = (Integer) hr2Var.e;
-        this.f = (Integer) hr2Var.f;
-        this.g = (Integer) hr2Var.h;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

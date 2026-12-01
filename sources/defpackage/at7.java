@@ -1,85 +1,69 @@
 package defpackage;
 
-import android.content.Context;
 import android.content.Intent;
-import android.net.Uri;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class at7 extends d6 {
-    public final Context a;
-    public final dt7 b;
+import org.telegram.messenger.a;
+import org.telegram.ui.PopupNotificationActivity;
+public final class at7 implements Runnable {
+    public final byte a;
+    public final lt7 b;
+    public final ArrayList c;
 
-    public at7(dt7 dt7Var, Context context) {
-        this.b = dt7Var;
-        this.a = context;
+    public at7(lt7 lt7Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = lt7Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final void b(int i) {
-        int i2;
-        int i3;
-        cpa cpaVar;
-        dt7 dt7Var = this.b;
-        trb trbVar = dt7Var.f;
-        SparseArray sparseArray = dt7Var.J;
-        if (i == -1) {
-            cpaVar = ((e) dt7Var).simpleActionBar;
-            if (cpaVar.y()) {
-                dt7Var.c0();
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                lt7 lt7Var = this.b;
+                lt7Var.x = this.c;
+                Intent intent = new Intent(a.b, PopupNotificationActivity.class);
+                intent.putExtra("force", true);
+                intent.putExtra("currentAccount", lt7Var.currentAccount);
+                intent.setFlags(268763140);
+                a.b.startActivity(intent);
+                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
                 return;
-            } else {
-                dt7Var.finishFragment();
+            case 1:
+                lt7 lt7Var2 = this.b;
+                ArrayList arrayList = this.c;
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    lt7Var2.w.remove(arrayList.get(i));
+                }
+                kr7.e().k(258, new Object[0]);
                 return;
-            }
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, trbVar, dt7Var.getParentActivity());
-            String G = xd6.G(sparseArray.size(), "DeleteTones", new Object[0]);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = G;
-            idVar.U = hl.T2(xd6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
-            alertDialog$Builder.g(xd6.M0(2131752562, null), new xr7((byte) 2));
-            alertDialog$Builder.j(xd6.M0(2131751555, null), new fp6(this, (byte) 22));
-            TextView textView = (TextView) alertDialog$Builder.o().c(-1);
-            if (textView != null) {
-                vsb.X(textView, xrb.q7, trbVar);
-            }
-        } else if (i == 2) {
-            int size = sparseArray.size();
-            Context context = this.a;
-            if (size == 1) {
-                Intent intent = new Intent(context, LaunchActivity.class);
-                intent.setAction("android.intent.action.SEND");
-                i3 = ((e) dt7Var).currentAccount;
-                Uri a = ((bt7) sparseArray.valueAt(0)).a(i3);
-                if (a != null) {
-                    intent.putExtra("android.intent.extra.STREAM", a);
-                    context.startActivity(intent);
+            case 2:
+                lt7 lt7Var3 = this.b;
+                ArrayList arrayList2 = this.c;
+                int size2 = arrayList2.size();
+                for (int i2 = 0; i2 < size2; i2++) {
+                    lt7Var3.w.remove(arrayList2.get(i2));
                 }
-            } else {
-                Intent intent2 = new Intent(context, LaunchActivity.class);
-                intent2.setAction("android.intent.action.SEND_MULTIPLE");
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
-                    i2 = ((e) dt7Var).currentAccount;
-                    Uri a2 = ((bt7) sparseArray.valueAt(i4)).a(i2);
-                    if (a2 != null) {
-                        arrayList.add(a2);
-                    }
+                kr7.e().k(258, new Object[0]);
+                return;
+            case 3:
+                lt7 lt7Var4 = this.b;
+                ArrayList arrayList3 = this.c;
+                int size3 = arrayList3.size();
+                for (int i3 = 0; i3 < size3; i3++) {
+                    lt7Var4.w.remove(arrayList3.get(i3));
                 }
-                if (!arrayList.isEmpty()) {
-                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
-                    context.startActivity(intent2);
+                kr7.e().k(258, new Object[0]);
+                return;
+            default:
+                lt7 lt7Var5 = this.b;
+                ArrayList arrayList4 = this.c;
+                int size4 = arrayList4.size();
+                for (int i4 = 0; i4 < size4; i4++) {
+                    lt7Var5.w.remove(arrayList4.get(i4));
                 }
-            }
-            dt7Var.c0();
-            dt7Var.h0();
-            dt7Var.e.f();
+                kr7.e().k(258, new Object[0]);
+                return;
         }
     }
 }

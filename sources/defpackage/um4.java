@@ -1,26 +1,74 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class um4 implements dt3 {
-    public final ArrayList a;
-    public final x33 b;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+public abstract class um4 extends j3a {
+    public final boolean d;
 
-    public um4(x33 x33Var, ArrayList arrayList) {
-        this.b = x33Var;
-        this.a = arrayList;
+    public um4(boolean z) {
+        this.d = z;
     }
 
     @Override
-    public final void a(pta ptaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = ptaVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
+    public final boolean a() {
+        if (k() > j()) {
+            return true;
         }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(ptaVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        if (k() < i()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void c(boolean z) {
+        float h = h();
+        if (z) {
+            h *= -1.0f;
+        }
+        l(Math.min(i(), Math.max(j(), k() + h)));
+    }
+
+    @Override
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.e(view, accessibilityNodeInfo);
+        if (this.d) {
+            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
+            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
         }
     }
+
+    @Override
+    public final boolean g(View view, int i, Bundle bundle) {
+        if (super.g(view, i, bundle)) {
+            return true;
+        }
+        if (i == s4.j.a()) {
+            l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
+            return true;
+        }
+        return false;
+    }
+
+    public float h() {
+        return 0.05f;
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.0f;
+    }
+
+    public abstract float k();
+
+    public abstract void l(float f);
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class yid {
-    public static final hof a = new hof((byte) 19);
+public final class yid extends k9d {
 }

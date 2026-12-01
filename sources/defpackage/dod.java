@@ -1,4 +1,14 @@
 package defpackage;
 public abstract class dod {
-    public static final l94[] a = {new l94("app_client", 4), new l94("carrier_auth", 1), new l94("wear3_oem_companion", 1), new l94("wear_consent", 2), new l94("wear_consent_recordoptin", 1), new l94("wear_consent_supervised", 1), new l94("wear_fast_pair_account_key_sync", 1), new l94("wear_get_related_configs", 1), new l94("wear_get_node_id", 1), new l94("wear_retry_connection", 1), new l94("wear_set_cloud_sync_setting_by_node", 1), new l94("wear_update_config", 1), new l94("wear_update_connection_retry_strategy", 1), new l94("wearable_services", 1)};
+    public static final ga4 a;
+    public static final ga4[] b;
+
+    static {
+        ga4 ga4Var = new ga4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        ga4 ga4Var2 = new ga4("fpnv_get_consent_screen_intent", -1, 1L, true);
+        ga4 ga4Var3 = new ga4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        ga4 ga4Var4 = new ga4("fpnv_get_verification_support_info", -1, 1L, true);
+        a = ga4Var4;
+        b = new ga4[]{ga4Var, ga4Var2, ga4Var3, ga4Var4, new ga4("fpnv_test_sessions", -1, 1L, true), new ga4("fpnv_verify_phone_number", -1, 1L, true)};
+    }
 }

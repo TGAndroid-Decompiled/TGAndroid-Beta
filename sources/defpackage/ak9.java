@@ -1,6 +1,10 @@
 package defpackage;
-public final class ak9 implements qqa {
-    @Override
-    public final void K(int i, boolean z) {
-    }
+public interface ak9 {
+    boolean a(int i, int i2);
+
+    void b();
+
+    tk9 getCaptionEditText();
+
+    xk0 getRow();
 }

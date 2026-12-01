@@ -1,34 +1,55 @@
 package defpackage;
+public final class p6c {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final jq4 g;
+    public final boolean h;
+    public final qr5 i;
+    public final qr5 j;
+    public final int k;
+    public final int l;
+    public final boolean m;
+    public final r6c[] n;
 
-import java.io.File;
-public final class p6c implements hq7 {
-    public final String a;
-    public final lq7 b;
-    public final a77 c;
-
-    public p6c(String str, lq7 lq7Var, a77 a77Var, zb2 zb2Var) {
-        this.a = str;
-        this.b = lq7Var;
-        this.c = a77Var;
+    public p6c(o6c o6cVar) {
+        this.a = o6cVar.a;
+        this.b = o6cVar.b;
+        this.c = o6cVar.c;
+        this.d = o6cVar.d;
+        this.e = o6cVar.e;
+        this.f = o6cVar.f;
+        jq4 jq4Var = o6cVar.g;
+        jq4Var.getClass();
+        this.g = jq4Var;
+        this.h = o6cVar.h;
+        this.n = o6cVar.i;
+        this.k = o6cVar.j;
+        this.i = o6cVar.k;
+        this.j = o6cVar.l;
+        this.m = o6cVar.m;
+        this.l = o6cVar.n;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (!this.a.equals(objArr[0])) {
-            return;
-        }
-        lq7 lq7Var = this.b;
-        int i3 = lq7.Y1;
-        lq7Var.n(this, i3);
-        lq7Var.n(this, lq7.Z1);
-        a77 a77Var = this.c;
-        if (i == i3 && objArr.length > 1) {
-            Object obj = objArr[1];
-            if (obj instanceof File) {
-                s6c.D(a77Var, ((File) obj).getAbsolutePath());
-                return;
-            }
-        }
-        s6c.r(a77Var);
+    public final o6c a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.h = this.h;
+        obj.i = this.n;
+        obj.j = this.k;
+        obj.k = this.i;
+        obj.l = this.j;
+        obj.m = this.m;
+        obj.n = this.l;
+        return obj;
     }
 }

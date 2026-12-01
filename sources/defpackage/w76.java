@@ -1,28 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class w76 extends u1 {
-    public final byte b = 1;
+import android.view.View;
+public final class w76 {
+    public ys2 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
 
-    public w76(Context context) {
-        super(context, (byte) 9);
+    public final void a() {
+        int j;
+        boolean z = this.d;
+        ys2 ys2Var = this.a;
+        if (z) {
+            j = ys2Var.f();
+        } else {
+            j = ys2Var.j();
+        }
+        this.c = j;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
-            case 0:
-                super.dispatchDraw(canvas);
+    public final void b(int i, View view) {
+        int k;
+        ys2 ys2Var = this.a;
+        int i2 = 0;
+        if (Integer.MIN_VALUE == ys2Var.a) {
+            k = 0;
+        } else {
+            k = ys2Var.k() - ys2Var.a;
+        }
+        if (k >= 0) {
+            boolean z = this.d;
+            ys2 ys2Var2 = this.a;
+            if (z) {
+                int a = ys2Var2.a(view);
+                ys2 ys2Var3 = this.a;
+                if (Integer.MIN_VALUE != ys2Var3.a) {
+                    i2 = ys2Var3.k() - ys2Var3.a;
+                }
+                this.c = i2 + a;
+            } else {
+                this.c = ys2Var2.d(view);
+            }
+            this.b = i;
+            return;
+        }
+        this.b = i;
+        boolean z2 = this.d;
+        ys2 ys2Var4 = this.a;
+        if (z2) {
+            int f = (ys2Var4.f() - k) - this.a.a(view);
+            this.c = this.a.f() - f;
+            if (f > 0) {
+                int b = this.c - this.a.b(view);
+                int j = this.a.j();
+                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
+                if (min < 0) {
+                    this.c = Math.min(f, -min) + this.c;
+                    return;
+                }
                 return;
-            default:
-                super.dispatchDraw(canvas);
-                invalidate();
-                return;
+            }
+            return;
+        }
+        int d = ys2Var4.d(view);
+        int j2 = d - this.a.j();
+        this.c = d;
+        if (j2 > 0) {
+            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
+            if (f2 < 0) {
+                this.c -= Math.min(j2, -f2);
+            }
         }
     }
 
-    public w76(c86 c86Var, Context context) {
-        super(context, (byte) 9);
+    public final void c() {
+        this.b = -1;
+        this.c = Integer.MIN_VALUE;
+        this.d = false;
+        this.e = false;
+    }
+
+    public final String toString() {
+        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
     }
 }

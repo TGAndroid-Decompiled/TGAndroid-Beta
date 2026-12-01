@@ -1,26 +1,32 @@
 package defpackage;
-public final class xha implements Runnable {
-    public final byte a;
-    public final aia b;
-    public final int c;
-    public final String d;
 
-    public xha(aia aiaVar, int i, String str) {
-        this.a = (byte) 1;
-        this.b = aiaVar;
-        this.c = i;
-        this.d = str;
+import android.view.View;
+public final class xha implements yt3 {
+    public final byte a;
+    public final int[] b;
+    public final gr7 c;
+    public final View d;
+
+    public xha(gr7 gr7Var, View view, int[] iArr, byte b) {
+        this.a = b;
+        this.c = gr7Var;
+        this.d = view;
+        this.b = iArr;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xha.run():void");
-    }
-
-    public xha(aia aiaVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = aiaVar;
-        this.d = str;
-        this.c = i;
+    public final void a(qua quaVar, float f, float f2) {
+        byte b = this.a;
+        int[] iArr = this.b;
+        View view = this.d;
+        gr7 gr7Var = this.c;
+        switch (b) {
+            case 0:
+                ((fja) gr7Var).F0((ija) view, iArr, f / 1000.0f);
+                return;
+            default:
+                ((nia) gr7Var).d.F0(view, iArr, f / 1000.0f);
+                return;
+        }
     }
 }

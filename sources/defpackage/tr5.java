@@ -1,23 +1,42 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class tr5 extends c4 {
-    public static final Parcelable.Creator<tr5> CREATOR = new w7e((byte) 7);
+import j$.util.Objects;
+import java.util.Map;
+public final class tr5 extends vec {
+    public final vec b;
+    public Object c;
+    public vec d;
 
-    public final boolean equals(Object obj) {
-        if (this == obj || (obj instanceof tr5)) {
-            return true;
+    public tr5(pr5 pr5Var) {
+        super((byte) 0);
+        ee9 ee9Var = pr5Var.e;
+        as5 as5Var = ee9Var.a;
+        if (as5Var == null) {
+            as5Var = ee9Var.c();
+            ee9Var.a = as5Var;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 0;
+        this.b = as5Var.n();
+        this.c = null;
+        this.d = qx5.e;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        u2f.s(parcel, u2f.r(parcel, 20293));
+    public final boolean hasNext() {
+        if (!this.d.hasNext() && !this.b.hasNext()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((ir5) entry.getValue()).n();
+        }
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return new jr5(obj, this.d.next());
     }
 }

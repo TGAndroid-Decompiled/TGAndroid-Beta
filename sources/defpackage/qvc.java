@@ -1,26 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class qvc extends FrameLayout {
-    public final tvc a;
-
-    public qvc(tvc tvcVar, Context context) {
-        super(context);
-        this.a = tvcVar;
-    }
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class qvc extends CharacterStyle implements UpdateAppearance {
+    public int a;
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        myc mycVar = this.a.j;
-        mycVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (mycVar.d()) {
-            postInvalidateOnAnimation();
-        }
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(this.a);
     }
 }

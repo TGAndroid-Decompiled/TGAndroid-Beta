@@ -1,36 +1,25 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayList;
+import java.util.Map;
 public abstract class sye {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((w5c) obj).a.g.t;
-            if (oi7.m(str2)) {
-                return "video/mp4";
-            }
-            if (oi7.i(str2)) {
-                z = true;
-            } else if (oi7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
-            }
+    public static int a(int i) {
+        if (i < 3) {
+            b2e.b(i, "expectedSize");
+            return i + 1;
+        } else if (i < 1073741824) {
+            return (int) Math.ceil(i / 0.75d);
+        } else {
+            return Integer.MAX_VALUE;
         }
-        if (z) {
-            return "audio/mp4";
+    }
+
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
         }
-        if (str != null) {
-            return str;
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
         }
-        return "application/mp4";
+        return false;
     }
 }

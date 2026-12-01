@@ -1,40 +1,37 @@
 package defpackage;
-public final class fk7 implements di7 {
-    public final int a;
 
-    public fk7(int i) {
-        this.a = i;
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class fk7 extends FutureTask {
+    public final mx a;
+
+    public fk7(mx mxVar, ek7 ek7Var) {
+        super(ek7Var);
+        this.a = mxVar;
     }
 
     @Override
-    public final np4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void done() {
+        mx mxVar = this.a;
+        AtomicBoolean atomicBoolean = mxVar.d;
+        try {
+            Object obj = get();
+            if (!atomicBoolean.get()) {
+                mxVar.b(obj);
+            }
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (!atomicBoolean.get()) {
+                mxVar.b(null);
+            }
+        } catch (ExecutionException e2) {
+            hic.g("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            hic.g("An error occurred while executing doInBackground()", th);
         }
-        if ((obj instanceof fk7) && this.a == ((fk7) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
-
-    @Override
-    public final void b(rv6 rv6Var) {
     }
 }

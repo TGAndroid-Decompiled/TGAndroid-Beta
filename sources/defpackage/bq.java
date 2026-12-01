@@ -1,55 +1,118 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
 import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-public final class bq implements PopupWindow.OnDismissListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.widget.ListAdapter;
+public final class bq extends wa6 implements dq {
+    public CharSequence T;
+    public yp U;
+    public final Rect V;
+    public int W;
+    public final eq X;
 
-    public bq(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public bq(eq eqVar, Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 2130968938);
+        this.X = eqVar;
+        this.V = new Rect();
+        this.F = eqVar;
+        this.O = true;
+        this.P.setFocusable(true);
+        this.G = new zp(this, (byte) 0);
     }
 
     @Override
-    public final void onDismiss() {
-        View view;
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ViewTreeObserver viewTreeObserver = ((cq) obj2).X.getViewTreeObserver();
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.removeGlobalOnLayoutListener((up) obj);
-                    return;
-                }
-                return;
-            default:
-                jw5 jw5Var = (jw5) obj2;
-                jw5Var.m = null;
-                jw5Var.w((ViewGroup) obj);
-                View view2 = jw5Var.A0;
-                if (view2 != null) {
-                    view2.setPressed(false);
-                    jw5Var.A0 = null;
-                }
-                if (jw5Var.z0 != null && (view = jw5Var.f) != null) {
-                    view.setOnTouchListener(null);
-                }
-                jw5Var.z0 = null;
-                jw5Var.Q();
-                Runnable runnable = jw5Var.p;
-                if (runnable != null) {
-                    runnable.run();
-                    jw5Var.p = null;
-                    return;
-                }
-                return;
+    public final CharSequence d() {
+        return this.T;
+    }
+
+    @Override
+    public final void i(CharSequence charSequence) {
+        this.T = charSequence;
+    }
+
+    @Override
+    public final void l(int i) {
+        this.W = i;
+    }
+
+    @Override
+    public final void m(int i, int i2) {
+        ViewTreeObserver viewTreeObserver;
+        mp mpVar = this.P;
+        boolean isShowing = mpVar.isShowing();
+        s();
+        mpVar.setInputMethodMode(2);
+        h();
+        ct3 ct3Var = this.c;
+        ct3Var.setChoiceMode(1);
+        vp.d(ct3Var, i);
+        vp.c(ct3Var, i2);
+        eq eqVar = this.X;
+        int selectedItemPosition = eqVar.getSelectedItemPosition();
+        ct3 ct3Var2 = this.c;
+        if (mpVar.isShowing() && ct3Var2 != null) {
+            ct3Var2.setListSelectionHidden(false);
+            ct3Var2.setSelection(selectedItemPosition);
+            if (ct3Var2.getChoiceMode() != 0) {
+                ct3Var2.setItemChecked(selectedItemPosition, true);
+            }
         }
+        if (!isShowing && (viewTreeObserver = eqVar.getViewTreeObserver()) != null) {
+            tp tpVar = new tp(this, (byte) 1);
+            viewTreeObserver.addOnGlobalLayoutListener(tpVar);
+            mpVar.setOnDismissListener(new aq(this, tpVar, (byte) 0));
+        }
+    }
+
+    @Override
+    public final void p(ListAdapter listAdapter) {
+        super.p(listAdapter);
+        this.U = (yp) listAdapter;
+    }
+
+    public final void s() {
+        int i;
+        int i2;
+        mp mpVar = this.P;
+        Drawable background = mpVar.getBackground();
+        eq eqVar = this.X;
+        Rect rect = eqVar.n;
+        if (background != null) {
+            background.getPadding(rect);
+            if (foc.a(eqVar)) {
+                i = rect.right;
+            } else {
+                i = -rect.left;
+            }
+        } else {
+            i = 0;
+            rect.right = 0;
+            rect.left = 0;
+        }
+        int paddingLeft = eqVar.getPaddingLeft();
+        int paddingRight = eqVar.getPaddingRight();
+        int width = eqVar.getWidth();
+        int i3 = eqVar.h;
+        if (i3 == -2) {
+            int a = eqVar.a(this.U, mpVar.getBackground());
+            int i4 = (eqVar.getContext().getResources().getDisplayMetrics().widthPixels - rect.left) - rect.right;
+            if (a > i4) {
+                a = i4;
+            }
+            r(Math.max(a, (width - paddingLeft) - paddingRight));
+        } else if (i3 == -1) {
+            r((width - paddingLeft) - paddingRight);
+        } else {
+            r(i3);
+        }
+        if (foc.a(eqVar)) {
+            i2 = (((width - paddingRight) - this.e) - this.W) + i;
+        } else {
+            i2 = paddingLeft + this.W + i;
+        }
+        this.f = i2;
     }
 }

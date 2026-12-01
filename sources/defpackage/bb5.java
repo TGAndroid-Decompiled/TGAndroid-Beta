@@ -1,52 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.util.HashSet;
-public final class bb5 extends lc3 {
-    public float F;
-    public ValueAnimator G;
-    public final HashSet H = new HashSet();
-    public final HashSet I = new HashSet();
-    public float J;
-    public float K;
-    public final lb5 L;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bb5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final kd5 b;
+    public final jc5 c;
 
-    public bb5(lb5 lb5Var) {
-        this.L = lb5Var;
+    public bb5(jc5 jc5Var, kd5 kd5Var, byte b) {
+        this.a = b;
+        this.c = jc5Var;
+        this.b = kd5Var;
     }
 
     @Override
-    public final void g() {
-        super.g();
-        this.I.clear();
-        this.H.clear();
-        this.K = Float.MAX_VALUE;
-        this.L.J1.invalidate();
-    }
-
-    @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.q.isEmpty();
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        jc5 jc5Var = this.c;
+        kd5 kd5Var = this.b;
+        switch (b) {
+            case 0:
+                if (kd5Var.getParent() != null) {
+                    jc5Var.b.removeView(kd5Var);
+                    return;
+                }
+                return;
+            default:
+                if (kd5Var.getParent() != null) {
+                    jc5Var.b.removeView(kd5Var);
+                    return;
+                }
+                return;
         }
-        if (!isEmpty || !isEmpty2 || !isEmpty3) {
-            this.F = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new gi4(this, (byte) 7));
-            this.G.addListener(new mn2(this, (byte) 27));
-            this.G.setDuration(350L);
-            this.G.setInterpolator(v43.f);
-            this.G.start();
-            lb5 lb5Var = this.L;
-            lb5Var.J1.invalidate();
-            lb5Var.T3.invalidate();
-        }
-        super.m();
     }
 }

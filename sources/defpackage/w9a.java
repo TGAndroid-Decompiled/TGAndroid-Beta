@@ -1,45 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class w9a implements RequestDelegate {
+public final class w9a implements Runnable {
     public final byte a;
-    public final kba b;
-    public final TLRPC.InputMedia c;
-    public final vaa d;
+    public final kca b;
+    public final TLRPC.Updates c;
+    public final TLRPC.Message d;
+    public final boolean e;
 
-    public w9a(kba kbaVar, TLRPC.InputMedia inputMedia, vaa vaaVar, byte b) {
+    public w9a(kca kcaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
         this.a = b;
-        this.b = kbaVar;
-        this.c = inputMedia;
-        this.d = vaaVar;
+        this.b = kcaVar;
+        this.c = updates;
+        this.d = message;
+        this.e = z;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.e;
+        TLRPC.Message message = this.d;
+        TLRPC.Updates updates = this.c;
+        kca kcaVar = this.b;
+        switch (b) {
             case 0:
-                final kba kbaVar = this.b;
-                final TLRPC.InputMedia inputMedia = this.c;
-                final vaa vaaVar = this.d;
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.kaa.run():void");
-                    }
-                });
+                kcaVar.getMessagesController().Y3(updates, false);
+                gl.d3(new kaa(kcaVar, message, z, (byte) 1));
                 return;
             default:
-                final kba kbaVar2 = this.b;
-                final TLRPC.InputMedia inputMedia2 = this.c;
-                final vaa vaaVar2 = this.d;
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.kaa.run():void");
-                    }
-                });
+                kcaVar.getMessagesController().Y3(updates, false);
+                gl.d3(new kaa(kcaVar, message, z, (byte) 0));
                 return;
         }
     }

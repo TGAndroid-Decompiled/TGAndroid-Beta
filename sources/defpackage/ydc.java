@@ -1,127 +1,56 @@
 package defpackage;
+public final class ydc extends zy9 {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-import sun.misc.Unsafe;
-public final class ydc extends aec {
-    public final byte b;
-
-    public ydc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public ydc(defpackage.dy2 r3, defpackage.qy2 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ydc.<init>(dy2, qy2):void");
     }
 
-    @Override
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (bec.g) {
-                    return bec.e(j, obj);
-                }
-                if (((byte) ((bec.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (bec.g) {
-                    return bec.e(j, obj);
-                }
-                if (((byte) ((bec.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
+    public final boolean S() {
+        boolean z;
+        if (this.threadLocalIsSet && this.f.get() == null) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.f.remove();
+        return !z;
+    }
+
+    public final void T(qy2 qy2Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new w18(qy2Var, obj));
     }
 
     @Override
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            w18 w18Var = (w18) this.f.get();
+            if (w18Var != null) {
+                tnd.a((qy2) w18Var.a, w18Var.b);
+            }
+            this.f.remove();
         }
-    }
-
-    @Override
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
+        Object a = j4e.a(obj);
+        dy2 dy2Var = this.e;
+        qy2 context = dy2Var.getContext();
+        ydc ydcVar = null;
+        Object c = tnd.c(context, null);
+        if (c != tnd.a) {
+            ydcVar = mje.c(dy2Var, context, c);
         }
-    }
-
-    @Override
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (bec.g) {
-                    bec.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    bec.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (bec.g) {
-                    bec.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    bec.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (bec.g) {
-                    bec.k(j, obj, b);
-                    return;
-                } else {
-                    bec.l(j, obj, b);
-                    return;
-                }
-            default:
-                if (bec.g) {
-                    bec.k(j, obj, b);
-                    return;
-                } else {
-                    bec.l(j, obj, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+        try {
+            this.e.resumeWith(a);
+            if (ydcVar != null && !ydcVar.S()) {
                 return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
+            }
+            tnd.a(context, c);
+        } catch (Throwable th) {
+            if (ydcVar == null || ydcVar.S()) {
+                tnd.a(context, c);
+            }
+            throw th;
         }
-    }
-
-    @Override
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        byte b = this.b;
-        return false;
     }
 }

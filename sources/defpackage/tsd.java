@@ -1,338 +1,126 @@
 package defpackage;
 
-import j$.util.Map;
 import j$.util.Objects;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.NavigableSet;
 import java.util.Set;
-import java.util.SortedMap;
-import java.util.TreeMap;
-public final class tsd extends jrd implements NavigableMap, Map {
-    public static final tsd f;
-    public final transient evd c;
-    public final transient drd d;
-    public final transient tsd e;
+public abstract class tsd extends q9d implements Set, j$.util.Set {
+    public static final int r = 0;
+    public transient dsd n;
 
-    static {
-        evd E = btd.E(iud.b);
-        jpd jpdVar = drd.n;
-        f = new tsd(E, uud.w, null);
-    }
-
-    public tsd(evd evdVar, drd drdVar, tsd tsdVar) {
-        this.c = evdVar;
-        this.d = drdVar;
-        this.e = tsdVar;
-    }
-
-    public static tsd c(TreeMap treeMap) {
-        boolean z;
-        iud iudVar = iud.b;
-        Comparator comparator = treeMap.comparator();
-        int i = 1;
-        int i2 = 0;
-        if (comparator != null && iudVar != comparator) {
-            z = false;
-        } else {
-            z = true;
-        }
-        Set entrySet = treeMap.entrySet();
-        if (entrySet == null) {
-            Iterator it = entrySet.iterator();
-            ArrayList arrayList = new ArrayList();
-            it.getClass();
-            while (it.hasNext()) {
-                arrayList.add(it.next());
-            }
-            entrySet = arrayList;
-        }
-        Map.Entry[] entryArr = (Map.Entry[]) entrySet.toArray(jrd.b);
-        int length = entryArr.length;
-        if (length != 0) {
-            if (length != 1) {
-                Object[] objArr = new Object[length];
-                Object[] objArr2 = new Object[length];
-                if (z) {
-                    while (i2 < length) {
-                        Map.Entry entry = entryArr[i2];
-                        Objects.requireNonNull(entry);
-                        Object key = entry.getKey();
-                        Object value = entry.getValue();
-                        aaf.a(key, value);
-                        objArr[i2] = key;
-                        objArr2[i2] = value;
-                        i2++;
+    public static tsd y(int i, Object... objArr) {
+        if (i != 0) {
+            if (i != 1) {
+                int z = z(i);
+                Object[] objArr2 = new Object[z];
+                int i2 = z - 1;
+                int i3 = 0;
+                int i4 = 0;
+                for (int i5 = 0; i5 < i; i5++) {
+                    Object obj = objArr[i5];
+                    if (obj != null) {
+                        int hashCode = obj.hashCode();
+                        int rotateLeft = (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+                        while (true) {
+                            int i6 = rotateLeft & i2;
+                            Object obj2 = objArr2[i6];
+                            if (obj2 == null) {
+                                objArr[i4] = obj;
+                                objArr2[i6] = obj;
+                                i3 += hashCode;
+                                i4++;
+                                break;
+                            } else if (!obj2.equals(obj)) {
+                                rotateLeft++;
+                            }
+                        }
+                    } else {
+                        p5d.j(jm9.j(i5, "at index "));
+                        return null;
                     }
-                } else {
-                    Arrays.sort(entryArr, 0, length, new uw6((byte) 15));
-                    Map.Entry entry2 = entryArr[0];
-                    Objects.requireNonNull(entry2);
-                    Object key2 = entry2.getKey();
-                    objArr[0] = key2;
-                    Object value2 = entry2.getValue();
-                    objArr2[0] = value2;
-                    aaf.a(objArr[0], value2);
-                    while (i < length) {
-                        Map.Entry entry3 = entryArr[i - 1];
-                        Objects.requireNonNull(entry3);
-                        Map.Entry entry4 = entryArr[i];
-                        Objects.requireNonNull(entry4);
-                        Object key3 = entry4.getKey();
-                        Object value3 = entry4.getValue();
-                        aaf.a(key3, value3);
-                        objArr[i] = key3;
-                        objArr2[i] = value3;
-                        if (iudVar.compare(key2, key3) != 0) {
-                            i++;
-                            key2 = key3;
-                        } else {
-                            wd6.i(se4.r("Multiple entries with same key: ", String.valueOf(entry3), " and ", String.valueOf(entry4)));
-                            return null;
+                }
+                Arrays.fill(objArr, i4, i, (Object) null);
+                if (i4 == 1) {
+                    Object obj3 = objArr[0];
+                    Objects.requireNonNull(obj3);
+                    return new fxd(obj3);
+                }
+                if (z(i4) < z / 2) {
+                    return y(i4, objArr);
+                }
+                if (i4 <= 0) {
+                    objArr = Arrays.copyOf(objArr, i4);
+                }
+                return new bwd(i3, i2, i4, objArr, objArr2);
+            }
+            Object obj4 = objArr[0];
+            Objects.requireNonNull(obj4);
+            return new fxd(obj4);
+        }
+        return bwd.G;
+    }
+
+    public static int z(int i) {
+        int max = Math.max(i, 2);
+        if (max < 751619276) {
+            int highestOneBit = Integer.highestOneBit(max - 1);
+            do {
+                highestOneBit <<= 1;
+            } while (highestOneBit * 0.7d < max);
+            return highestOneBit;
+        } else if (max < 1073741824) {
+            return 1073741824;
+        } else {
+            te6.j("collection too large");
+            return 0;
+        }
+    }
+
+    public dsd A() {
+        dsd dsdVar = this.n;
+        if (dsdVar == null) {
+            dsd B = B();
+            this.n = B;
+            return B;
+        }
+        return dsdVar;
+    }
+
+    public dsd B() {
+        Object[] array = toArray(q9d.f);
+        jqd jqdVar = dsd.n;
+        return dsd.A(array.length, array);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj != this) {
+            if (!(obj instanceof tsd) || !(this instanceof bwd) || !(((tsd) obj) instanceof bwd) || ((bwd) this).w == obj.hashCode()) {
+                if (obj != this) {
+                    if (obj instanceof Set) {
+                        Set set = (Set) obj;
+                        try {
+                            if (size() == set.size()) {
+                                if (containsAll(set)) {
+                                    return true;
+                                }
+                                return false;
+                            }
+                            return false;
+                        } catch (ClassCastException | NullPointerException unused) {
+                            return false;
                         }
                     }
+                    return false;
                 }
-                return new tsd(new evd(drd.A(length, objArr), iudVar), drd.A(length, objArr2), null);
+                return true;
             }
-            Map.Entry entry5 = entryArr[0];
-            Objects.requireNonNull(entry5);
-            Object key4 = entry5.getKey();
-            Object value4 = entry5.getValue();
-            Object[] objArr3 = {key4};
-            for (int i3 = 0; i3 < 1; i3++) {
-                if (objArr3[i3] == null) {
-                    p4d.j(jl9.j(i3, "at index "));
-                    return null;
-                }
-            }
-            evd evdVar = new evd(drd.A(1, objArr3), iudVar);
-            Object[] objArr4 = {value4};
-            while (i2 < 1) {
-                if (objArr4[i2] != null) {
-                    i2++;
-                } else {
-                    p4d.j(jl9.j(i2, "at index "));
-                    return null;
-                }
-            }
-            return new tsd(evdVar, drd.A(1, objArr4), null);
+            return false;
         }
-        return d(iudVar);
-    }
-
-    public static tsd d(Comparator comparator) {
-        if (iud.b != comparator) {
-            evd E = btd.E(comparator);
-            jpd jpdVar = drd.n;
-            return new tsd(E, uud.w, null);
-        }
-        return f;
+        return true;
     }
 
     @Override
-    public final Map.Entry ceilingEntry(Object obj) {
-        return tailMap(obj, true).firstEntry();
-    }
-
-    @Override
-    public final Object ceilingKey(Object obj) {
-        Map.Entry ceilingEntry = ceilingEntry(obj);
-        if (ceilingEntry == null) {
-            return null;
-        }
-        return ceilingEntry.getKey();
-    }
-
-    @Override
-    public final Comparator comparator() {
-        return this.c.s;
-    }
-
-    @Override
-    public final NavigableSet descendingKeySet() {
-        return this.c.descendingSet();
-    }
-
-    @Override
-    public final NavigableMap descendingMap() {
-        qud uodVar;
-        tsd tsdVar = this.e;
-        if (tsdVar == null) {
-            boolean isEmpty = isEmpty();
-            evd evdVar = this.c;
-            if (isEmpty) {
-                Comparator comparator = evdVar.s;
-                if (comparator instanceof qud) {
-                    uodVar = (qud) comparator;
-                } else {
-                    uodVar = new uod(comparator);
-                }
-                return d(uodVar.a());
-            }
-            return new tsd((evd) evdVar.descendingSet(), this.d.y(), this);
-        }
-        return tsdVar;
-    }
-
-    @Override
-    public final tsd headMap(Object obj, boolean z) {
-        obj.getClass();
-        return h(0, this.c.F(obj, z));
-    }
-
-    @Override
-    public final tsd subMap(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.c.s.compare(obj, obj2) <= 0) {
-            return headMap(obj2, z2).tailMap(obj, z);
-        }
-        wd6.i(v9f.a("expected fromKey <= toKey but %s > %s", obj, obj2));
-        return null;
-    }
-
-    @Override
-    public final Map.Entry firstEntry() {
-        if (isEmpty()) {
-            return null;
-        }
-        return (Map.Entry) entrySet().A().get(0);
-    }
-
-    @Override
-    public final Object firstKey() {
-        return this.c.first();
-    }
-
-    @Override
-    public final Map.Entry floorEntry(Object obj) {
-        return headMap(obj, true).lastEntry();
-    }
-
-    @Override
-    public final Object floorKey(Object obj) {
-        Map.Entry floorEntry = floorEntry(obj);
-        if (floorEntry == null) {
-            return null;
-        }
-        return floorEntry.getKey();
-    }
-
-    @Override
-    public final tsd tailMap(Object obj, boolean z) {
-        obj.getClass();
-        return h(this.c.G(obj, z), this.d.size());
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tsd.get(java.lang.Object):java.lang.Object");
-    }
-
-    public final tsd h(int i, int i2) {
-        drd drdVar = this.d;
-        if (i == 0) {
-            if (i2 != drdVar.size()) {
-                i = 0;
-            } else {
-                return this;
-            }
-        }
-        evd evdVar = this.c;
-        if (i == i2) {
-            return d(evdVar.s);
-        }
-        return new tsd(evdVar.H(i, i2), drdVar.subList(i, i2), null);
-    }
-
-    @Override
-    public final SortedMap headMap(Object obj) {
-        return headMap(obj, false);
-    }
-
-    @Override
-    public final Map.Entry higherEntry(Object obj) {
-        return tailMap(obj, false).firstEntry();
-    }
-
-    @Override
-    public final Object higherKey(Object obj) {
-        Map.Entry higherEntry = higherEntry(obj);
-        if (higherEntry == null) {
-            return null;
-        }
-        return higherEntry.getKey();
-    }
-
-    @Override
-    public final Set keySet() {
-        return this.c;
-    }
-
-    @Override
-    public final Map.Entry lastEntry() {
-        if (isEmpty()) {
-            return null;
-        }
-        return (Map.Entry) entrySet().A().get(this.d.size() - 1);
-    }
-
-    @Override
-    public final Object lastKey() {
-        return this.c.last();
-    }
-
-    @Override
-    public final Map.Entry lowerEntry(Object obj) {
-        return headMap(obj, false).lastEntry();
-    }
-
-    @Override
-    public final Object lowerKey(Object obj) {
-        Map.Entry lowerEntry = lowerEntry(obj);
-        if (lowerEntry == null) {
-            return null;
-        }
-        return lowerEntry.getKey();
-    }
-
-    @Override
-    public final NavigableSet navigableKeySet() {
-        return this.c;
-    }
-
-    @Override
-    public final Map.Entry pollFirstEntry() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Map.Entry pollLastEntry() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int size() {
-        return this.d.size();
-    }
-
-    @Override
-    public final SortedMap subMap(Object obj, Object obj2) {
-        return subMap(obj, true, obj2, false);
-    }
-
-    @Override
-    public final SortedMap tailMap(Object obj) {
-        return tailMap(obj, true);
-    }
-
-    @Override
-    public final Collection values() {
-        return this.d;
+    public int hashCode() {
+        return mbf.a(this);
     }
 }

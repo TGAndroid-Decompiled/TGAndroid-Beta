@@ -1,143 +1,88 @@
 package defpackage;
 
+import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-public final class nw3 extends sr3 {
-    public int N;
-    public int O;
-    public ArrayList P;
-    public final ArrayList Q = new ArrayList();
-    public final boolean R = oa6.e(8200);
-    public final pw3 S;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.webkit.WebView;
+public final class nw3 extends WebView {
+    public final byte a;
+    public final Context b;
+    public final KeyEvent.Callback c;
 
-    public nw3(pw3 pw3Var) {
-        this.S = pw3Var;
-    }
-
-    public static void m(Canvas canvas, wl wlVar, ow3 ow3Var, float f) {
-        if (wlVar != null) {
-            wlVar.setAlpha((int) (f * 255.0f));
-            wlVar.draw(canvas);
-        } else if (ow3Var.f != null) {
-            canvas.save();
-            ImageReceiver imageReceiver = ow3Var.f;
-            canvas.clipRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), ow3Var.f.x());
-            ow3Var.f.setAlpha(f);
-            ow3Var.f.h(canvas, null);
-            canvas.restore();
-        }
+    public nw3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
+        super(context);
+        this.a = b;
+        this.c = callback;
+        this.b = context2;
     }
 
     @Override
-    public final void a(Canvas canvas, long j, int i, int i2, float f) {
-        boolean z;
-        if (this.P == null) {
-            return;
-        }
-        boolean z2 = true;
-        if (!this.S.d0() && this.P.size() > 4 && this.R) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            for (int i3 = 0; i3 < this.P.size(); i3++) {
-                if (((ow3) this.P.get(i3)).getScale() != 1.0f) {
-                    break;
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.draw(canvas);
+                ViewParent parent = getParent();
+                wg8 wg8Var = (wg8) this.c;
+                if (parent != wg8Var && wg8Var.h.getVisibility() == 0) {
+                    canvas.drawColor(-16777216);
+                    wg8Var.j(canvas, getWidth(), getHeight());
+                    return;
                 }
-            }
-        }
-        z2 = z;
-        if (z2) {
-            i(System.currentTimeMillis());
-            d(canvas, f);
-            k();
-            return;
-        }
-        super.a(canvas, j, i, i2, f);
-    }
-
-    @Override
-    public final void c(Canvas canvas) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.Q;
-            if (i < arrayList.size()) {
-                ow3 ow3Var = (ow3) arrayList.get(i);
-                ow3Var.getClass();
-                wl wlVar = ow3Var.d;
-                if (wlVar != null) {
-                    wlVar.setColorFilter(this.S.p3);
-                }
-                ow3Var.r.h(canvas, ow3Var.n[this.L]);
-                i++;
-            } else {
                 return;
-            }
-        }
-    }
-
-    @Override
-    public final void d(Canvas canvas, float f) {
-        wl wlVar;
-        if (this.P != null) {
-            canvas.save();
-            canvas.translate(-this.O, 0.0f);
-            for (int i = 0; i < this.P.size(); i++) {
-                ow3 ow3Var = (ow3) this.P.get(i);
-                ow3Var.getClass();
-                float scale = ow3Var.getScale();
-                float alpha = ow3Var.getAlpha() * f;
-                Rect rect = hl.Q;
-                rect.set(ow3Var.getPaddingLeft() + ((int) ow3Var.getX()), ow3Var.getPaddingTop(), (ow3Var.getWidth() + ((int) ow3Var.getX())) - ow3Var.getPaddingRight(), ow3Var.getHeight() - ow3Var.getPaddingBottom());
-                wl wlVar2 = ow3Var.d;
-                if (wlVar2 != null) {
-                    wlVar2.setBounds(rect);
-                }
-                ImageReceiver imageReceiver = ow3Var.f;
-                if (imageReceiver != null) {
-                    imageReceiver.j0(rect);
-                }
-                PorterDuffColorFilter porterDuffColorFilter = this.S.p3;
-                if (porterDuffColorFilter != null && (wlVar = ow3Var.d) != null) {
-                    wlVar.setColorFilter(porterDuffColorFilter);
-                }
-                if (scale != 1.0f) {
-                    canvas.save();
-                    canvas.scale(scale, scale, rect.centerX(), rect.centerY());
-                    m(canvas, wlVar2, ow3Var, alpha);
-                    canvas.restore();
-                } else {
-                    m(canvas, wlVar2, ow3Var, alpha);
-                }
-            }
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void g() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.Q;
-            if (i < arrayList.size()) {
-                op5 op5Var = ((ow3) arrayList.get(i)).n[this.L];
-                if (op5Var != null) {
-                    op5Var.c();
-                }
-                i++;
-            } else {
-                this.S.invalidate();
+            default:
+                super.draw(canvas);
                 return;
-            }
         }
     }
 
     @Override
-    public final void i(long r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nw3.i(long):void");
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                gl.u((Activity) this.b, true);
+                super.onAttachedToWindow();
+                return;
+            default:
+                gl.u(this.b, true);
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                gl.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                gl.u(this.b, false);
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if (onTouchEvent) {
+                    int action = motionEvent.getAction();
+                    rw3 rw3Var = (rw3) this.c;
+                    if (action == 1) {
+                        rw3Var.C0 = false;
+                    } else {
+                        rw3Var.C0 = true;
+                    }
+                }
+                return onTouchEvent;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

@@ -1,35 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class sab extends FrameLayout {
-    public t98 a;
-    public long b;
-    public ArrayList c;
-    public boolean d;
-    public final zfb e;
+import java.util.List;
+public final class sab implements qhc {
+    public final tab a;
+    public final boolean b;
+    public final int c;
+    public final List d;
 
-    public sab(zfb zfbVar, Context context) {
-        super(context);
-        this.e = zfbVar;
-    }
-
-    public final void a(boolean z) {
-        if (this.d != z) {
-            this.d = z;
-            invalidate();
-            this.a.setIsVisible(z);
-            this.e.A();
-        }
+    public sab(tab tabVar, boolean z, int i, List list) {
+        this.a = tabVar;
+        this.b = z;
+        this.c = i;
+        this.d = list;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (!this.d) {
-            return;
-        }
-        super.dispatchDraw(canvas);
+    public final Object a(Object obj) {
+        Integer num = (Integer) obj;
+        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
     }
 }

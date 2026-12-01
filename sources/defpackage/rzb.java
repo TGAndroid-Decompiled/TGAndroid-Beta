@@ -1,17 +1,34 @@
 package defpackage;
-public enum rzb extends p0c {
+public enum rzb extends s1c {
     public rzb() {
-        super("CharacterReferenceInRcdata", 3);
+        super("ScriptDataEscapedDash", 22);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        int[] c = zxbVar.c(null, false);
-        if (c == null) {
-            zxbVar.f('&');
-        } else {
-            zxbVar.h(new String(c, 0, c.length));
+    public final void c(czb czbVar, wk1 wk1Var) {
+        if (wk1Var.j()) {
+            czbVar.l(this);
+            czbVar.c = s1c.a;
+            return;
         }
-        zxbVar.c = p0c.c;
+        char d = wk1Var.d();
+        qzb qzbVar = s1c.L;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    czbVar.f(d);
+                    czbVar.c = qzbVar;
+                    return;
+                }
+                czbVar.c = s1c.O;
+                return;
+            }
+            czbVar.f(d);
+            czbVar.c = s1c.N;
+            return;
+        }
+        czbVar.m(this);
+        czbVar.f((char) 65533);
+        czbVar.c = qzbVar;
     }
 }

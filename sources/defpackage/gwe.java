@@ -1,32 +1,44 @@
 package defpackage;
+public abstract class gwe {
+    public static final void a(d7c d7cVar, String str) {
+        d7cVar.l(d7cVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+        throw null;
+    }
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class gwe extends v15 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public static final CharSequence b(int i, CharSequence charSequence) {
+        String str;
+        int length;
+        charSequence.getClass();
+        if (charSequence.length() >= 200) {
+            String str2 = ".....";
+            if (i == -1) {
+                if (charSequence.length() - 60 > 0) {
+                    return "....." + charSequence.subSequence(length, charSequence.length()).toString();
+                }
+            } else {
+                int i2 = i - 30;
+                int i3 = i + 30;
+                if (i2 > 0) {
+                    str = ".....";
+                } else {
+                    str = "";
+                }
+                if (i3 >= charSequence.length()) {
+                    str2 = "";
+                }
+                StringBuilder sb = new StringBuilder(str);
+                if (i2 < 0) {
+                    i2 = 0;
+                }
+                int length2 = charSequence.length();
+                if (i3 > length2) {
+                    i3 = length2;
+                }
+                sb.append(charSequence.subSequence(i2, i3).toString());
+                sb.append(str2);
+                return sb.toString();
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-        if (queryLocalInterface instanceof pef) {
-            return (pef) queryLocalInterface;
-        }
-        return new pef(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 11925000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.clearcut.service.START";
+        return charSequence;
     }
 }

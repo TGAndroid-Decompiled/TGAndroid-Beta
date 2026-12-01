@@ -1,29 +1,17 @@
 package defpackage;
+public final class vee implements dv7 {
+    public static final vee a = new Object();
 
-import java.util.AbstractMap;
-public final class vee extends bde {
-    public final bfe r;
-
-    public vee(bfe bfeVar) {
-        super((byte) 5);
-        this.r = bfeVar;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Object get(int i) {
-        bfe bfeVar = this.r;
-        yaf.a(i, bfeVar.x);
-        Object[] objArr = bfeVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.x;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

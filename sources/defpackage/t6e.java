@@ -1,11 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public abstract class t6e {
-    public static final int a = 0;
+public final class t6e implements dv7 {
+    public static final t6e a = new Object();
 
     static {
-        Map map = Collections.EMPTY_MAP;
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

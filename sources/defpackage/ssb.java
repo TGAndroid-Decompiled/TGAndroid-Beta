@@ -1,6 +1,8 @@
 package defpackage;
 
-import android.view.View;
+import java.util.HashSet;
 public interface ssb {
-    int e(View view);
+    void addColorKeys(HashSet hashSet);
+
+    void updateColors();
 }

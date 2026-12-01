@@ -1,50 +1,17 @@
 package defpackage;
 public final class ia0 {
-    public static final int h = 0;
     public final String a;
-    public final int b;
+    public final String b;
     public final String c;
-    public final String d;
-    public final long e;
-    public final long f;
-    public final String g;
+    public final cb0 d;
+    public final int e;
 
-    static {
-        byte b = (byte) (((byte) (0 | 2)) | 1);
-        if (b == 3) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((b & 1) == 0) {
-            sb.append(" expiresInSecs");
-        }
-        if ((b & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
-        }
-        llb.g(ls2.n("Missing required properties:", sb));
-    }
-
-    public ia0(String str, int i, String str2, String str3, long j, long j2, String str4) {
+    public ia0(String str, String str2, String str3, cb0 cb0Var, int i) {
         this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = str3;
-        this.e = j;
-        this.f = j2;
-        this.g = str4;
-    }
-
-    public final ha0 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        obj.h = (byte) 3;
-        return obj;
+        this.b = str2;
+        this.c = str3;
+        this.d = cb0Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
@@ -60,42 +27,45 @@ public final class ia0 {
                 } else if (!str2.equals(str)) {
                     return false;
                 }
-                if (tn8.c(this.b, ia0Var.b)) {
-                    String str3 = ia0Var.c;
-                    String str4 = this.c;
-                    if (str4 == null) {
-                        if (str3 != null) {
-                            return false;
-                        }
-                    } else if (!str4.equals(str3)) {
+                String str3 = ia0Var.b;
+                String str4 = this.b;
+                if (str4 == null) {
+                    if (str3 != null) {
                         return false;
                     }
-                    String str5 = ia0Var.d;
-                    String str6 = this.d;
-                    if (str6 == null) {
-                        if (str5 != null) {
-                            return false;
-                        }
-                    } else if (!str6.equals(str5)) {
-                        return false;
-                    }
-                    if (this.e == ia0Var.e && this.f == ia0Var.f) {
-                        String str7 = ia0Var.g;
-                        String str8 = this.g;
-                        if (str8 == null) {
-                            if (str7 == null) {
-                                return true;
-                            }
-                            return false;
-                        } else if (str8.equals(str7)) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
+                } else if (!str4.equals(str3)) {
                     return false;
                 }
-                return false;
+                String str5 = ia0Var.c;
+                String str6 = this.c;
+                if (str6 == null) {
+                    if (str5 != null) {
+                        return false;
+                    }
+                } else if (!str6.equals(str5)) {
+                    return false;
+                }
+                cb0 cb0Var = ia0Var.d;
+                cb0 cb0Var2 = this.d;
+                if (cb0Var2 == null) {
+                    if (cb0Var != null) {
+                        return false;
+                    }
+                } else if (!cb0Var2.equals(cb0Var)) {
+                    return false;
+                }
+                int i = ia0Var.e;
+                int i2 = this.e;
+                if (i2 == 0) {
+                    if (i == 0) {
+                        return true;
+                    }
+                    return false;
+                } else if (vo8.c(i2, i)) {
+                    return true;
+                } else {
+                    return false;
+                }
             }
             return false;
         }
@@ -106,6 +76,7 @@ public final class ia0 {
         int hashCode;
         int hashCode2;
         int hashCode3;
+        int hashCode4;
         int i = 0;
         String str = this.a;
         if (str == null) {
@@ -113,67 +84,58 @@ public final class ia0 {
         } else {
             hashCode = str.hashCode();
         }
-        int F = (((hashCode ^ 1000003) * 1000003) ^ tn8.F(this.b)) * 1000003;
-        String str2 = this.c;
+        int i2 = (hashCode ^ 1000003) * 1000003;
+        String str2 = this.b;
         if (str2 == null) {
             hashCode2 = 0;
         } else {
             hashCode2 = str2.hashCode();
         }
-        int i2 = (F ^ hashCode2) * 1000003;
-        String str3 = this.d;
+        int i3 = (i2 ^ hashCode2) * 1000003;
+        String str3 = this.c;
         if (str3 == null) {
             hashCode3 = 0;
         } else {
             hashCode3 = str3.hashCode();
         }
-        long j = this.e;
-        long j2 = this.f;
-        int i3 = (((((i2 ^ hashCode3) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        String str4 = this.g;
-        if (str4 != null) {
-            i = str4.hashCode();
+        int i4 = (i3 ^ hashCode3) * 1000003;
+        cb0 cb0Var = this.d;
+        if (cb0Var == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = cb0Var.hashCode();
         }
-        return i3 ^ i;
+        int i5 = (i4 ^ hashCode4) * 1000003;
+        int i6 = this.e;
+        if (i6 != 0) {
+            i = vo8.F(i6);
+        }
+        return i5 ^ i;
     }
 
     public final String toString() {
         String str;
-        StringBuilder sb = new StringBuilder("PersistedInstallationEntry{firebaseInstallationId=");
+        StringBuilder sb = new StringBuilder("InstallationResponse{uri=");
         sb.append(this.a);
-        sb.append(", registrationStatus=");
-        int i = this.b;
+        sb.append(", fid=");
+        sb.append(this.b);
+        sb.append(", refreshToken=");
+        sb.append(this.c);
+        sb.append(", authToken=");
+        sb.append(this.d);
+        sb.append(", responseCode=");
+        int i = this.e;
         if (i != 1) {
             if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            str = "null";
-                        } else {
-                            str = "REGISTER_ERROR";
-                        }
-                    } else {
-                        str = "REGISTERED";
-                    }
-                } else {
-                    str = "UNREGISTERED";
-                }
+                str = "null";
             } else {
-                str = "NOT_GENERATED";
+                str = "BAD_CONFIG";
             }
         } else {
-            str = "ATTEMPT_MIGRATION";
+            str = "OK";
         }
         sb.append(str);
-        sb.append(", authToken=");
-        sb.append(this.c);
-        sb.append(", refreshToken=");
-        sb.append(this.d);
-        sb.append(", expiresInSecs=");
-        sb.append(this.e);
-        sb.append(", tokenCreationEpochInSecs=");
-        sb.append(this.f);
-        sb.append(", fisError=");
-        return b00.k(sb, this.g, "}");
+        sb.append("}");
+        return sb.toString();
     }
 }

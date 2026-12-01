@@ -1,19 +1,5 @@
 package defpackage;
-public final class snd extends ngd {
-    public final transient Object[] e;
-
-    public snd(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.snd.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
+public abstract class snd {
+    public static final yd3 a = new yd3("NONE", (byte) 2);
+    public static final yd3 b = new yd3("PENDING", (byte) 2);
 }

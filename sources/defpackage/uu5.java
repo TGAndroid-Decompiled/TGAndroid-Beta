@@ -1,52 +1,58 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class uu5 implements View.OnClickListener {
-    public final byte a;
-    public final TLRPC.User b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final qa9 h;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class uu5 {
+    public static final hc a = new hc((byte) 1);
 
-    public uu5(qa9 qa9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.h = qa9Var;
-        this.b = user;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == null) {
+            if (obj2 == null) {
+                return true;
+            }
+            return false;
+        }
+        return obj.equals(obj2);
     }
 
-    @Override
-    public final void onClick(View view) {
-        int i;
-        trb trbVar;
-        byte b = this.a;
-        qa9 qa9Var = this.h;
-        switch (b) {
-            case 0:
-                ev5 ev5Var = ((zu5) qa9Var).c;
-                pnb.b(ev5Var.getContext(), ev5Var.a, -ev5Var.a2, this.b, this.c, this.d, this.e, this.f, ev5Var.J0);
-                return;
-            case 1:
-                ProfileActivity profileActivity = ((lv8) qa9Var).e;
-                Activity parentActivity = profileActivity.getParentActivity();
-                i = ((e) profileActivity).currentAccount;
-                long a = profileActivity.a();
-                trbVar = ((e) profileActivity).resourceProvider;
-                pnb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, trbVar);
-                return;
-            default:
-                yma ymaVar = ((lla) qa9Var).f;
-                pnb.b(ymaVar.getContext(), ymaVar.y1.getCurrentAccount(), ymaVar.m1, this.b, this.c, this.d, this.e, this.f, ymaVar.I1);
-                return;
+    public static int b(int i, int i2) {
+        if (i < i2) {
+            return -1;
         }
+        if (i == i2) {
+            return 0;
+        }
+        return 1;
+    }
+
+    public static Task c(Task task, Task task2) {
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        iv2 iv2Var = new iv2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
+        hc hcVar = a;
+        task.continueWithTask(hcVar, iv2Var);
+        task2.continueWithTask(hcVar, iv2Var);
+        return taskCompletionSource.getTask();
+    }
+
+    public static void d(RuntimeException runtimeException, String str) {
+        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
+        int length = stackTrace.length;
+        int i = -1;
+        for (int i2 = 0; i2 < length; i2++) {
+            if (str.equals(stackTrace[i2].getClassName())) {
+                i = i2;
+            }
+        }
+        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
+    }
+
+    public static void e(String str) {
+        RuntimeException runtimeException = new RuntimeException(rw6.o("lateinit property ", str, " has not been initialized"));
+        d(runtimeException, uu5.class.getName());
+        throw runtimeException;
     }
 }

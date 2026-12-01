@@ -1,3 +1,5 @@
 package defpackage;
-public final class ad1 {
+
+import android.app.Service;
+public abstract class ad1 extends Service {
 }

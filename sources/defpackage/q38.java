@@ -1,49 +1,118 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class q38 implements Comparator {
-    public final int a(TLRPC.SecureValueError secureValueError) {
-        if (secureValueError instanceof TLRPC.TL_secureValueError) {
-            return 0;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFrontSide) {
-            return 1;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorReverseSide) {
-            return 2;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorSelfie) {
-            return 3;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFile) {
-            return 4;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFiles) {
-            return 5;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFile) {
-            return 6;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFiles) {
-            return 7;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorData) {
-            return g48.g1(((TLRPC.TL_secureValueErrorData) secureValueError).field);
-        }
-        return 100;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class q38 extends FrameLayout implements ssb {
+    public boolean a;
+    public int b;
+    public final int c;
+    public final vsb d;
+    public final FrameLayout e;
+    public final ne0 f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
+    public String w;
+
+    public q38(int i, vsb vsbVar, Context context) {
+        super(context);
+        this.c = i;
+        this.d = vsbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, rxe.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
+        ne0 ne0Var = new ne0(context);
+        this.f = ne0Var;
+        ne0Var.setImageResource(2131232040);
+        a();
+        frameLayout.addView(ne0Var, rxe.e(36, 36, 17));
+        TextView b = r5f.b(context, 15.0f, zsb.G6, true, null);
+        this.h = b;
+        b.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        b.setEllipsize(truncateAt);
+        addView(b, rxe.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
+        int i2 = zsb.y6;
+        TextView b2 = r5f.b(context, 13.0f, i2, false, null);
+        this.n = b2;
+        b2.setSingleLine();
+        b2.setEllipsize(truncateAt);
+        addView(b2, rxe.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.r = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231250);
+        xtb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        int i3 = zsb.i6;
+        rf0 f0 = zsb.f0(zsb.v0(i3, vsbVar), 1, -1);
+        ttb M = xtb.M(i3);
+        imageView.setBackground(f0);
+        xtb.j(imageView, f0, null, M, vsbVar);
+        addView(imageView, rxe.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
+    }
+
+    public final void a() {
+        this.b = zsb.p1(0.3f, zsb.v0(zsb.G6, this.d));
+        this.a = true;
+        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int a = a((TLRPC.SecureValueError) obj);
-        int a2 = a((TLRPC.SecureValueError) obj2);
-        if (a < a2) {
-            return -1;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        super.onDraw(canvas);
+        if (this.s) {
+            Paint U0 = zsb.U0("paintDivider", this.d);
+            if (U0 == null) {
+                U0 = zsb.j0;
+            }
+            Paint paint = U0;
+            float f2 = 72.0f;
+            if (ue6.a0) {
+                f = 0.0f;
+            } else {
+                f = 72.0f;
+            }
+            float M = gl.M(f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            int width = getWidth();
+            if (!ue6.a0) {
+                f2 = 0.0f;
+            }
+            canvas.drawRect(M, measuredHeight, width - gl.M(f2), getMeasuredHeight(), paint);
         }
-        if (a > a2) {
-            return 1;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        ne0 ne0Var;
+        int p1;
+        try {
+            if (this.a && (ne0Var = this.f) != null && (p1 = zsb.p1(0.3f, zsb.v0(zsb.G6, this.d))) != this.b) {
+                this.b = p1;
+                ne0Var.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
-        return 0;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

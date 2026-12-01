@@ -1,61 +1,29 @@
 package defpackage;
+public final class zdc implements oy2, py2 {
+    public static final zdc a = new Object();
 
-import java.lang.reflect.Field;
-import sun.misc.Unsafe;
-public final class zdc extends aec {
     @Override
-    public final boolean h() {
-        if (!super.h()) {
-            return false;
-        }
-        try {
-            Class<?> cls = this.a.getClass();
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getByte", Object.class, cls2);
-            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
-            cls.getMethod("getBoolean", Object.class, cls2);
-            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
-            cls.getMethod("getFloat", Object.class, cls2);
-            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
-            cls.getMethod("getDouble", Object.class, cls2);
-            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
-            return true;
-        } catch (Throwable th) {
-            bec.i(th);
-            return false;
-        }
+    public final Object fold(Object obj, gu4 gu4Var) {
+        return gu4Var.invoke(obj, this);
     }
 
     @Override
-    public final boolean i() {
-        Unsafe unsafe = this.a;
-        if (unsafe != null) {
-            try {
-                Class<?> cls = unsafe.getClass();
-                cls.getMethod("objectFieldOffset", Field.class);
-                Class<?> cls2 = Long.TYPE;
-                cls.getMethod("getLong", Object.class, cls2);
-                if (bec.c() != null) {
-                    try {
-                        Class<?> cls3 = unsafe.getClass();
-                        cls3.getMethod("getByte", cls2);
-                        cls3.getMethod("putByte", cls2, Byte.TYPE);
-                        cls3.getMethod("getInt", cls2);
-                        cls3.getMethod("putInt", cls2, Integer.TYPE);
-                        cls3.getMethod("getLong", cls2);
-                        cls3.getMethod("putLong", cls2, cls2);
-                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
-                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
-                        return true;
-                    } catch (Throwable th) {
-                        bec.i(th);
-                        return false;
-                    }
-                }
-            } catch (Throwable th2) {
-                bec.i(th2);
-            }
-        }
-        return false;
+    public final oy2 get(py2 py2Var) {
+        return hje.a(this, py2Var);
+    }
+
+    @Override
+    public final qy2 minusKey(py2 py2Var) {
+        return hje.b(this, py2Var);
+    }
+
+    @Override
+    public final qy2 plus(qy2 qy2Var) {
+        return hje.c(this, qy2Var);
+    }
+
+    @Override
+    public final py2 getKey() {
+        return this;
     }
 }

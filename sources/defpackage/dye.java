@@ -1,18 +1,20 @@
 package defpackage;
 
-import android.media.MediaFormat;
-import java.nio.ByteBuffer;
-import java.util.List;
+import android.content.Context;
 public abstract class dye {
-    public static void a(MediaFormat mediaFormat, String str, int i) {
-        if (i != -1) {
-            mediaFormat.setInteger(str, i);
-        }
+    public static ir2 a(String str, String str2) {
+        ka0 ka0Var = new ka0(str, str2);
+        hr2 b = ir2.b(ka0.class);
+        b.e = true;
+        b.f = new gr2(ka0Var, (byte) 1);
+        return b.b();
     }
 
-    public static void b(MediaFormat mediaFormat, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            mediaFormat.setByteBuffer(jl9.j(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
-        }
+    public static ir2 b(String str, dt3 dt3Var) {
+        hr2 b = ir2.b(ka0.class);
+        b.e = true;
+        b.a(wf3.b(Context.class));
+        b.f = new c54(str, dt3Var, (byte) 16);
+        return b.b();
     }
 }

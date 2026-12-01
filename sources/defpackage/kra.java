@@ -1,97 +1,50 @@
 package defpackage;
+public final class kra extends as5 {
+    public final transient Object d;
 
-import java.util.Map;
-public final class kra implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final jra c;
-
-    public kra(jra jraVar, Comparable comparable, Object obj) {
-        this.c = jraVar;
-        this.a = comparable;
-        this.b = obj;
+    public kra(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((kra) obj).a);
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
-                    }
-                } else {
-                    equals = comparable.equals(key);
-                }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
+    public final or5 h() {
+        return or5.u(this.d);
     }
 
     @Override
     public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
-        } else {
-            hashCode = comparable.hashCode();
-        }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
+        return this.d.hashCode();
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
     }
 
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final vec iterator() {
+        return new sx5(this.d);
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
     public final String toString() {
-        return this.a + "=" + this.b;
+        return "[" + this.d.toString() + ']';
     }
 }

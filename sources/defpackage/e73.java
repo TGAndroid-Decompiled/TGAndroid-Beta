@@ -1,20 +1,31 @@
 package defpackage;
-public enum e73 implements mt7 {
-    COLLECTION_UNKNOWN(0),
-    COLLECTION_SDK_NOT_INSTALLED(1),
-    COLLECTION_ENABLED(2),
-    COLLECTION_DISABLED(3),
-    COLLECTION_DISABLED_REMOTE(4),
-    COLLECTION_SAMPLED(5);
-    
-    public final byte a;
+public final class e73 extends y58 {
+    public final byte c;
+    public final float d;
 
-    e73(int i) {
-        this.a = i;
+    public e73(float f, byte b) {
+        super(0, Float.valueOf(Math.max(f, 0.0f)));
+        this.c = b;
+        switch (b) {
+            case 1:
+                super(2, Float.valueOf(Math.max(f, 0.0f)));
+                this.d = Math.max(f, 0.0f);
+                return;
+            default:
+                this.d = Math.max(f, 0.0f);
+                return;
+        }
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final String toString() {
+        byte b = this.c;
+        float f = this.d;
+        switch (b) {
+            case 0:
+                return "[Dash: length=" + f + "]";
+            default:
+                return "[Gap: length=" + f + "]";
+        }
     }
 }

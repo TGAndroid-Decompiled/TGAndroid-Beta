@@ -1,55 +1,52 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 public final class gaa implements Runnable {
-    public final kba a;
-    public final TLRPC.TL_messages_forwardMessages b;
+    public final TL_stories.StoryItem E;
+    public final u9a F;
+    public final long G;
+    public final boolean H;
+    public final long I;
+    public final jaa J;
+    public final xm8 a;
+    public final ArrayList b;
     public final long c;
-    public final int d;
-    public final boolean e;
+    public final k5 d;
+    public final CharSequence e;
     public final boolean f;
-    public final ik6 h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final a77 s;
-    public final TLRPC.Peer w;
+    public final ArrayList h;
+    public final z77 n;
+    public final z77 r;
+    public final z77 s;
+    public final boolean w;
+    public final int x;
+    public final int y;
 
-    public gaa(int i, long j, ik6 ik6Var, a77 a77Var, kba kbaVar, ArrayList arrayList, ArrayList arrayList2, TLRPC.Peer peer, TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages, boolean z, boolean z2) {
-        this.a = kbaVar;
-        this.b = tL_messages_forwardMessages;
+    public gaa(xm8 xm8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, z77 z77Var, z77 z77Var2, z77 z77Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, u9a u9aVar, long j2, boolean z3, long j3, jaa jaaVar) {
+        this.a = xm8Var;
+        this.b = arrayList;
         this.c = j;
-        this.d = i;
-        this.e = z;
-        this.f = z2;
-        this.h = ik6Var;
-        this.n = arrayList;
-        this.r = arrayList2;
-        this.s = a77Var;
-        this.w = peer;
+        this.d = k5Var;
+        this.e = charSequence;
+        this.f = z;
+        this.h = arrayList2;
+        this.n = z77Var;
+        this.r = z77Var2;
+        this.s = z77Var3;
+        this.w = z2;
+        this.x = i;
+        this.y = i2;
+        this.E = storyItem;
+        this.F = u9aVar;
+        this.G = j2;
+        this.H = z3;
+        this.I = j3;
+        this.J = jaaVar;
     }
 
     @Override
     public final void run() {
-        final kba kbaVar = this.a;
-        ConnectionsManager connectionsManager = kbaVar.getConnectionsManager();
-        final int i = this.d;
-        final long j = this.c;
-        final ik6 ik6Var = this.h;
-        final a77 a77Var = this.s;
-        final ArrayList arrayList = this.n;
-        final ArrayList arrayList2 = this.r;
-        final TLRPC.Peer peer = this.w;
-        final TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages = this.b;
-        final boolean z = this.e;
-        final boolean z2 = this.f;
-        connectionsManager.sendRequest(tL_messages_forwardMessages, new RequestDelegate() {
-            @Override
-            public final void run(org.telegram.tgnet.TLObject r33, org.telegram.tgnet.TLRPC.TL_error r34) {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.taa.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
-            }
-        }, 68);
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gaa.run():void");
     }
 }

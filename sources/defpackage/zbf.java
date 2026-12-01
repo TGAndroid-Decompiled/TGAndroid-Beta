@@ -1,83 +1,54 @@
 package defpackage;
-
-import java.util.ListIterator;
-public final class zbf extends tdc implements ListIterator {
-    public final int b;
-    public int c;
-    public final lgf d;
-
-    public zbf(lgf lgfVar, int i) {
-        super((byte) 3);
-        int size = lgfVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = lgfVar;
+public abstract class zbf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
             return;
         }
-        js3.g(abf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+        if (i >= 0) {
+            if (i2 < 0) {
+                te6.j(jm9.j(i2, "negative size: "));
+                return;
+            }
+            a = ccf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = ccf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
-        return false;
+        throw new IndexOutOfBoundsException(a);
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+    public static void b(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
         }
-        return false;
+        dt3.g(d(i, i2, "index"));
     }
 
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
+    public static void c(int i, int i2, int i3) {
+        String d;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
         }
-        d85.m();
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                d = ccf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                d = d(i2, i3, "end index");
+            }
+        } else {
+            d = d(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(d);
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return ccf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return ccf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        te6.j(jm9.j(i2, "negative size: "));
         return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        d85.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

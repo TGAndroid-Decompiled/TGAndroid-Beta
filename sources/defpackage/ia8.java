@@ -1,220 +1,210 @@
 package defpackage;
-public final class ia8 implements jac {
-    public final mv3 a;
-    public final ae1 b = new ae1(10, new byte[10]);
-    public byte c = 0;
-    public int d;
-    public rwb e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public int j;
-    public boolean k;
 
-    public ia8(mv3 mv3Var) {
-        this.a = mv3Var;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ia8 implements View.OnClickListener {
+    public final byte a;
+    public final oa8 b;
+
+    public ia8(oa8 oa8Var, byte b) {
+        this.a = b;
+        this.b = oa8Var;
     }
 
     @Override
-    public final void a(int i, i18 i18Var) {
-        int i2;
-        byte b;
-        byte b2;
-        int i3;
-        long j;
-        this.e.getClass();
-        int i4 = i & 1;
-        int i5 = -1;
-        byte b3 = 2;
-        int i6 = 0;
-        byte b4 = 3;
-        mv3 mv3Var = this.a;
-        if (i4 != 0) {
-            byte b5 = this.c;
-            if (b5 != 0 && b5 != 1) {
-                if (b5 != 2) {
-                    if (b5 == 3) {
-                        if (this.j != -1) {
-                            xjd.f("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
-                        }
-                        mv3Var.e();
-                    } else {
-                        llb.c();
-                        return;
-                    }
-                } else {
-                    xjd.f("PesReader", "Unexpected start indicator reading extended header");
+    public final void onClick(View view) {
+        byte b = this.a;
+        oa8 oa8Var = this.b;
+        switch (b) {
+            case 0:
+                ua8 ua8Var = oa8Var.x;
+                zab zabVar = ua8Var.E1.b;
+                if (zabVar != null) {
+                    zabVar.a();
+                    ua8Var.h1();
                 }
-            }
-            if (i18Var.c == 0) {
-                mv3Var.f();
-            }
-            this.c = (byte) 1;
-            this.d = 0;
-        }
-        int i7 = i;
-        while (i18Var.a() > 0) {
-            byte b6 = this.c;
-            if (b6 != 0) {
-                ae1 ae1Var = this.b;
-                if (b6 != 1) {
-                    if (b6 != b3) {
-                        if (b6 == b4) {
-                            int a = i18Var.a();
-                            int i8 = this.j;
-                            if (i8 == i5) {
-                                i3 = i6;
-                            } else {
-                                i3 = a - i8;
-                            }
-                            if (i3 > 0) {
-                                a -= i3;
-                                i18Var.M(i18Var.b + a);
-                            }
-                            mv3Var.b(i18Var);
-                            int i9 = this.j;
-                            if (i9 != i5) {
-                                int i10 = i9 - a;
-                                this.j = i10;
-                                if (i10 == 0) {
-                                    mv3Var.e();
-                                    this.c = (byte) 1;
-                                    this.d = i6;
-                                }
-                            }
-                            i2 = i6;
-                            b = b4;
-                        } else {
-                            llb.c();
-                            return;
-                        }
+                oa8 oa8Var2 = ua8Var.j1;
+                if (oa8Var2 != null) {
+                    oa8Var2.a();
+                    return;
+                }
+                return;
+            case 1:
+                ua8 ua8Var2 = oa8Var.x;
+                ua8Var2.u0();
+                oa8 oa8Var3 = ua8Var2.j1;
+                if (oa8Var3 != null) {
+                    oa8Var3.a();
+                    return;
+                }
+                return;
+            case 2:
+                oa8Var.x.t3.b();
+                return;
+            case 3:
+                ua8 ua8Var3 = oa8Var.x;
+                nv6.d0(ua8Var3.s2).R1(ua8Var3.r1);
+                ua8Var3.I1.l0(ua8Var3.r1, true, false);
+                oa8 oa8Var4 = ua8Var3.j1;
+                if (oa8Var4 != null) {
+                    oa8Var4.a();
+                    return;
+                }
+                return;
+            case 4:
+                ua8 ua8Var4 = oa8Var.x;
+                ua8Var4.a1(ua8Var4.r1);
+                oa8 oa8Var5 = ua8Var4.j1;
+                if (oa8Var5 != null) {
+                    oa8Var5.a();
+                    return;
+                }
+                return;
+            case 5:
+                ua8 ua8Var5 = oa8Var.x;
+                ua8Var5.a1(ua8Var5.r1);
+                oa8 oa8Var6 = ua8Var5.j1;
+                if (oa8Var6 != null) {
+                    oa8Var6.a();
+                    return;
+                }
+                return;
+            case 6:
+                ua8 ua8Var6 = oa8Var.x;
+                ua8Var6.M0();
+                oa8 oa8Var7 = ua8Var6.j1;
+                if (oa8Var7 != null) {
+                    oa8Var7.a();
+                    return;
+                }
+                return;
+            case 7:
+                ua8 ua8Var7 = oa8Var.x;
+                gl.g(ua8Var7.E1.b());
+                ua8Var7.I0();
+                oa8 oa8Var8 = ua8Var7.j1;
+                if (oa8Var8 != null) {
+                    oa8Var8.a();
+                    return;
+                }
+                return;
+            case 8:
+                ua8 ua8Var8 = oa8Var.x;
+                ua8Var8.T0(false);
+                oa8 oa8Var9 = ua8Var8.j1;
+                if (oa8Var9 != null) {
+                    oa8Var9.a();
+                    return;
+                }
+                return;
+            case 9:
+                ua8 ua8Var9 = oa8Var.x;
+                ta8 ta8Var = ua8Var9.E1;
+                ta8Var.a.translated = false;
+                mbb mbbVar = fg7.s1(ua8Var9.s2).O1().k;
+                TL_stories.StoryItem storyItem = ta8Var.a;
+                mbbVar.k(storyItem.dialogId, storyItem);
+                ua8Var9.f0();
+                ua8Var9.c1(false);
+                oa8 oa8Var10 = ua8Var9.j1;
+                if (oa8Var10 != null) {
+                    oa8Var10.a();
+                    return;
+                }
+                return;
+            case 10:
+                ua8 ua8Var10 = oa8Var.x;
+                ta8 ta8Var2 = ua8Var10.E1;
+                ta8Var2.a.translated = true;
+                ua8Var10.f0();
+                pa8 pa8Var = ua8Var10.G1;
+                if (pa8Var != null) {
+                    khb khbVar = ((bhb) pa8Var).d;
+                    khbVar.Z0 = true;
+                    khbVar.U();
+                }
+                mbb mbbVar2 = fg7.s1(ua8Var10.s2).O1().k;
+                TL_stories.StoryItem storyItem2 = ta8Var2.a;
+                mbbVar2.k(storyItem2.dialogId, storyItem2);
+                long currentTimeMillis = System.currentTimeMillis();
+                ea8 ea8Var = new ea8(oa8Var, (byte) 0);
+                aac aacVar = fg7.s1(ua8Var10.s2).j4;
+                TL_stories.StoryItem storyItem3 = ta8Var2.a;
+                ht htVar = new ht(ea8Var, currentTimeMillis, (byte) 24);
+                HashSet hashSet = aacVar.K;
+                if (storyItem3 != null) {
+                    Object obj = new Object();
+                    String B0 = r8c.B0();
+                    if (storyItem3.translatedText != null && TextUtils.equals(storyItem3.translatedLng, B0)) {
+                        htVar.run();
+                    } else if (hashSet.contains(obj)) {
+                        htVar.run();
                     } else {
-                        if (b(i18Var, ae1Var.b, Math.min(10, this.i)) && b(i18Var, null, this.i)) {
-                            ae1Var.l(i6);
-                            int i11 = 4;
-                            if (this.f) {
-                                ae1Var.n(4);
-                                ae1Var.n(1);
-                                ae1Var.n(1);
-                                long f = (ae1Var.f(b4) << 30) | (ae1Var.f(15) << 15) | ae1Var.f(15);
-                                ae1Var.n(1);
-                                if (!this.h && this.g) {
-                                    ae1Var.n(4);
-                                    ae1Var.n(1);
-                                    ae1Var.n(1);
-                                    ae1Var.n(1);
-                                    this.e.b((ae1Var.f(b4) << 30) | (ae1Var.f(15) << 15) | ae1Var.f(15));
-                                    this.h = true;
-                                }
-                                j = this.e.b(f);
-                            } else {
-                                j = -9223372036854775807L;
-                            }
-                            if (!this.k) {
-                                i11 = 0;
-                            }
-                            i7 |= i11;
-                            mv3Var.g(i7, j);
-                            this.c = (byte) 3;
-                            this.d = 0;
-                            b4 = 3;
-                            i5 = -1;
-                            b3 = 2;
-                            i6 = 0;
-                        } else {
-                            b = b4;
-                            i2 = i6;
-                        }
-                    }
-                } else {
-                    b = b4;
-                    if (b(i18Var, ae1Var.b, 9)) {
-                        if (e()) {
-                            b2 = 2;
-                        } else {
-                            b2 = 0;
-                        }
-                        this.c = b2;
-                        i2 = 0;
-                        this.d = 0;
-                    } else {
-                        i2 = 0;
+                        hashSet.add(obj);
+                        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
+                        tL_messages_translateText.flags |= 2;
+                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                        tL_textWithEntities.text = storyItem3.caption;
+                        tL_textWithEntities.entities = storyItem3.entities;
+                        tL_messages_translateText.text.add(tL_textWithEntities);
+                        tL_messages_translateText.to_lang = aac.D(B0);
+                        aacVar.getConnectionsManager().sendRequest(tL_messages_translateText, new xn0(aacVar, storyItem3, B0, obj, htVar, tL_textWithEntities, (byte) 6));
                     }
                 }
-            } else {
-                i2 = i6;
-                b = b4;
-                i18Var.O(i18Var.a());
-            }
-            b4 = b;
-            i6 = i2;
-            i5 = -1;
-            b3 = 2;
+                ua8Var10.c1(false);
+                ua8Var10.X2 = true;
+                ua8Var10.A0.E(true);
+                oa8 oa8Var11 = ua8Var10.j1;
+                if (oa8Var11 != null) {
+                    oa8Var11.a();
+                    return;
+                }
+                return;
+            case 11:
+                ua8 ua8Var11 = oa8Var.x;
+                ua8Var11.M0();
+                oa8 oa8Var12 = ua8Var11.j1;
+                if (oa8Var12 != null) {
+                    oa8Var12.a();
+                    return;
+                }
+                return;
+            case 12:
+                ua8 ua8Var12 = oa8Var.x;
+                gl.g(ua8Var12.E1.b());
+                ua8Var12.I0();
+                oa8 oa8Var13 = ua8Var12.j1;
+                if (oa8Var13 != null) {
+                    oa8Var13.a();
+                    return;
+                }
+                return;
+            case 13:
+                ua8 ua8Var13 = oa8Var.x;
+                ua8Var13.T0(false);
+                oa8 oa8Var14 = ua8Var13.j1;
+                if (oa8Var14 != null) {
+                    oa8Var14.a();
+                    return;
+                }
+                return;
+            case 14:
+                cd6 cd6Var = cd6.N;
+                if (cd6Var != null) {
+                    cd6Var.H();
+                }
+                oa8 oa8Var15 = oa8Var.x.j1;
+                if (oa8Var15 != null) {
+                    oa8Var15.a();
+                    return;
+                }
+                return;
+            default:
+                oa8Var.x.u3.b();
+                return;
         }
-    }
-
-    public final boolean b(i18 i18Var, byte[] bArr, int i) {
-        int min = Math.min(i18Var.a(), i - this.d);
-        if (min <= 0) {
-            return true;
-        }
-        if (bArr == null) {
-            i18Var.O(min);
-        } else {
-            i18Var.k(this.d, min, bArr);
-        }
-        int i2 = this.d + min;
-        this.d = i2;
-        if (i2 == i) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void c(rwb rwbVar, r84 r84Var, iac iacVar) {
-        this.e = rwbVar;
-        this.a.h(r84Var, iacVar);
-    }
-
-    @Override
-    public final void d() {
-        this.c = (byte) 0;
-        this.d = 0;
-        this.h = false;
-        this.a.d();
-    }
-
-    public final boolean e() {
-        ae1 ae1Var = this.b;
-        ae1Var.l(0);
-        int f = ae1Var.f(24);
-        if (f != 1) {
-            b00.p(f, "Unexpected start code prefix: ", "PesReader");
-            this.j = -1;
-            return false;
-        }
-        ae1Var.n(8);
-        int f2 = ae1Var.f(16);
-        ae1Var.n(5);
-        this.k = ae1Var.e();
-        ae1Var.n(2);
-        this.f = ae1Var.e();
-        this.g = ae1Var.e();
-        ae1Var.n(6);
-        int f3 = ae1Var.f(8);
-        this.i = f3;
-        if (f2 == 0) {
-            this.j = -1;
-            return true;
-        }
-        int i = (f2 - 3) - f3;
-        this.j = i;
-        if (i < 0) {
-            xjd.f("PesReader", "Found negative packet payload size: " + this.j);
-            this.j = -1;
-        }
-        return true;
     }
 }

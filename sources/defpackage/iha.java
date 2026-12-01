@@ -1,87 +1,176 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-public final class iha extends vu3 {
-    public boolean W;
-    public int a0;
-    public int b0;
-    public ValueAnimator c0;
-    public final dia d0;
-
-    public iha(dia diaVar, Context context, pha phaVar, trb trbVar) {
-        super(context, phaVar, null, 1, true, trbVar);
-        this.d0 = diaVar;
-    }
-
-    @Override
-    public final void c(float f) {
-        this.d0.U0();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.W) {
-            lu3 editText = this.d0.n1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.b0 - editText.getScrollY()) + (this.a0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new q79(editText, (byte) 26));
-            ValueAnimator valueAnimator = this.c0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.c0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(v43.f);
-            ofFloat.start();
-            this.W = false;
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void f() {
-        super.f();
-        a34 emojiView = getEmojiView();
-        dia diaVar = this.d0;
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(diaVar.B2.d);
-        }
-        FrameLayout frameLayout = diaVar.X1;
-        if (frameLayout != null) {
-            frameLayout.bringToFront();
-        }
-        hha hhaVar = diaVar.m1;
-        if (hhaVar != null) {
-            hhaVar.bringToFront();
-        }
-        hha hhaVar2 = diaVar.p1;
-        if (hhaVar2 != null) {
-            hhaVar2.bringToFront();
-        }
-    }
-
-    @Override
-    public final void q(int i, int i2) {
-        dia diaVar = this.d0;
-        hha hhaVar = diaVar.m1;
-        if (!TextUtils.isEmpty(getEditText().getText())) {
-            this.W = true;
-            this.a0 = getEditText().getMeasuredHeight();
-            this.b0 = getEditText().getScrollY();
-            invalidate();
+import android.content.SharedPreferences;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public abstract class iha {
+    public static void a(int i, long j, ku0 ku0Var) {
+        TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
+        TLRPC.UserFull Y1 = fg7.s1(i).Y1(j);
+        if (Y1 == null) {
+            fg7.s1(i).f3(X1, 0, true, new u61(ku0Var, i, X1, (byte) 4));
         } else {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.W = false;
+            b(i, X1, Y1, ku0Var);
         }
-        diaVar.q2 = hhaVar.getTop() + diaVar.p2;
-        hhaVar.invalidate();
+    }
+
+    public static void b(final int i, final TLRPC.User user, final TLRPC.UserFull userFull, final ku0 ku0Var) {
+        if (userFull.bot_can_manage_emoji_status) {
+            ku0Var.a(Boolean.FALSE, "allowed");
+            return;
+        }
+        Context X = gl.X(LaunchActivity.H1);
+        if (X == null) {
+            X = a.b;
+        }
+        final Context context = X;
+        TLRPC.User f = yfc.h(i).f();
+        final boolean[] zArr = new boolean[1];
+        final boolean[] zArr2 = new boolean[1];
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
+        hha hhaVar = new hha(f);
+        int i2 = zsb.L5;
+        int w0 = zsb.w0(null, i2, false);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.c0 = hhaVar;
+        hdVar.d0 = w0;
+        hdVar.e0 = -1;
+        alertDialog$Builder.m(i2, null);
+        alertDialog$Builder.a.U = gl.T2(ue6.a0(null, null, 2131753073, lgc.r(user), lgc.r(user)));
+        alertDialog$Builder.j(ue6.M0(2131753075, null), new ed() {
+            @Override
+            public final void r(hd hdVar2, int i3) {
+                int i4 = i;
+                boolean p = yfc.h(i4).p();
+                boolean[] zArr3 = zArr2;
+                boolean[] zArr4 = zArr;
+                ku0 ku0Var2 = ku0Var;
+                if (!p) {
+                    new kp8(new e(null), 12, false).show();
+                    if (!zArr3[0] && !zArr4[0]) {
+                        zArr4[0] = true;
+                        ku0Var2.a(Boolean.TRUE, "cancelled");
+                        return;
+                    }
+                    return;
+                }
+                zArr3[0] = true;
+                TLRPC.User user2 = user;
+                iha.e(context, i4, user2.id);
+                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
+                toggleuseremojistatuspermission.bot = fg7.s1(i4).q1(user2);
+                toggleuseremojistatuspermission.enabled = true;
+                ConnectionsManager.getInstance(i4).sendRequest(toggleuseremojistatuspermission, new zr8(zArr4, ku0Var2, userFull));
+            }
+        });
+        alertDialog$Builder.g(ue6.M0(2131753074, null), null);
+        hd hdVar2 = alertDialog$Builder.a;
+        hdVar2.show();
+        hdVar2.setOnDismissListener(new r13(zArr2, zArr, context, i, user, ku0Var));
+    }
+
+    public static void c() {
+        Context context = a.b;
+        if (context != null) {
+            for (int i = 0; i < 4; i++) {
+                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
+            }
+        }
+    }
+
+    public static boolean d(Activity activity, int i, long j) {
+        if (activity == null) {
+            return false;
+        }
+        return rw6.w("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
+    }
+
+    public static void e(Context context, int i, long j) {
+        if (context == null) {
+            return;
+        }
+        SharedPreferences.Editor edit = context.getSharedPreferences("botemojistatus_" + i, 0).edit();
+        edit.putBoolean("requested_" + j, true).apply();
+    }
+
+    public static void f(final int i, final TLRPC.User user, long j, final int i2, final ku0 ku0Var) {
+        TLRPC.Document e = vl.e(i, j);
+        if (e != null) {
+            g(i, user, e, i2, new bha(ku0Var, e, (byte) 1));
+        } else {
+            vl.g(i).b(j, new sl() {
+                @Override
+                public final void a(TLRPC.Document document) {
+                    gl.d3(new tz0(i, user, document, i2, ku0Var));
+                }
+            });
+        }
+    }
+
+    public static void g(int i, TLRPC.User user, TLRPC.Document document, int i2, phc phcVar) {
+        SpannableStringBuilder T2;
+        if (document instanceof TLRPC.TL_documentEmpty) {
+            phcVar.a("SUGGESTED_EMOJI_INVALID");
+            return;
+        }
+        Context X = gl.X(LaunchActivity.H1);
+        if (X == null) {
+            X = a.b;
+        }
+        ConnectionsManager.getInstance(i).getCurrentTime();
+        TLRPC.User f = yfc.h(i).f();
+        boolean[] zArr = new boolean[1];
+        boolean[] zArr2 = new boolean[1];
+        if (i2 > 0) {
+            int i3 = i2 / 86400;
+            int i4 = i2 - (86400 * i3);
+            int i5 = i4 / 3600;
+            int round = Math.round((i4 - (i5 * 3600)) / 60.0f);
+            StringBuilder sb = new StringBuilder();
+            if (i3 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(ue6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
+            }
+            if (i5 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(ue6.G(i5, "BotEmojiStatusSetRequestForHour", new Object[0]));
+            }
+            if (round > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(ue6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
+            }
+            T2 = gl.T2(ue6.a0(null, null, 2131753070, lgc.r(user), sb));
+        } else {
+            T2 = gl.T2(ue6.a0(null, null, 2131753071, lgc.r(user)));
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
+        hha hhaVar = new hha(f, document);
+        int i6 = zsb.L5;
+        int w0 = zsb.w0(null, i6, false);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.c0 = hhaVar;
+        hdVar.d0 = w0;
+        hdVar.e0 = -1;
+        alertDialog$Builder.m(i6, null);
+        alertDialog$Builder.a.U = T2;
+        alertDialog$Builder.j(ue6.M0(2131753076, null), new bn0(i, zArr2, document, i2, zArr, phcVar));
+        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+        hd hdVar2 = alertDialog$Builder.a;
+        hdVar2.show();
+        hdVar2.setOnDismissListener(new bf(zArr2, zArr, phcVar, (byte) 8));
     }
 }

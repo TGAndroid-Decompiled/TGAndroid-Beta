@@ -1,56 +1,263 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class cd2 implements Runnable {
-    public final ed2 a;
+public final class cd2 {
+    public final yc2 a;
+    public int b;
+    public lk2 c;
+    public String d;
+    public y2d e;
+    public Drawable f;
+    public int g = -1;
 
-    public cd2(ed2 ed2Var) {
-        this.a = ed2Var;
+    public cd2(yc2 yc2Var) {
+        this.a = yc2Var;
     }
 
-    @Override
-    public final void run() {
+    public final void a(Canvas canvas) {
+        yc2 yc2Var = this.a;
+        ml mlVar = yc2Var.U0;
+        u07 u07Var = yc2Var.fc;
+        Drawable drawable = (Drawable) u07Var.d;
+        if (drawable == null) {
+            drawable = m00.e((Context) u07Var.b, 2131231653);
+            u07Var.d = drawable;
+        }
+        int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
+        int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
+        int z = (int) pp1.z(mlVar.N0, intrinsicWidth, 2.0f, mlVar.L0);
+        int interpolation = (int) ((((mlVar.O0 / 2.0f) - intrinsicHeight) + mlVar.M0) - ((1.0f - q53.k.getInterpolation(mlVar.i1)) * gl.M(16.0f)));
+        drawable.setAlpha((int) (Math.min(1.0f, mlVar.i1 * 5.0f) * 255.0f));
+        drawable.setBounds(z, interpolation, intrinsicWidth + z, intrinsicHeight + interpolation);
+        drawable.draw(canvas);
+        if (mlVar.i1 < 1.0f) {
+            yc2Var.invalidate();
+        }
+    }
+
+    public final void b(Canvas canvas) {
         int i;
-        ed2 ed2Var = this.a;
-        ik6 ik6Var = ed2Var.P;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int i2 = 0;
-        boolean z = false;
-        while (i2 < ik6Var.m()) {
-            long j = ik6Var.j(i2);
-            if (uptimeMillis - ((TLRPC.GroupCallParticipant) ik6Var.f(j)).lastSpeakTime >= 500) {
-                ik6Var.l(j);
-                int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                k5 k5Var = ed2Var.C;
-                String str = null;
-                if (i3 > 0) {
-                    TLRPC.User X1 = ef7.s1(k5Var.a).X1(Long.valueOf(j));
-                    StringBuilder o = tn8.o(j, "remove from speaking ", " ");
-                    if (X1 != null) {
-                        str = X1.first_name;
-                    }
-                    ls2.w(o, str, "GroupCall");
-                    i = i2;
+        float f;
+        float f2;
+        float f3;
+        String C;
+        float abs;
+        float f4;
+        RectF rectF;
+        float f5;
+        yc2 yc2Var;
+        ImageReceiver imageReceiver;
+        fd2 fd2Var;
+        float f6;
+        float f7;
+        float f8;
+        int i2;
+        yc2 yc2Var2 = this.a;
+        int i3 = yc2Var2.a6;
+        ImageReceiver imageReceiver2 = yc2Var2.F7;
+        fd2 fd2Var2 = yc2Var2.vb;
+        RectF rectF2 = yc2Var2.c4;
+        ml mlVar = yc2Var2.U0;
+        if (yc2Var2.e3 != null) {
+            if (yc2Var2.Q5.O3()) {
+                zsb.H2.setColor(zsb.v0(zsb.Wc, yc2Var2.dc));
+                TextPaint textPaint = zsb.I2;
+                if (yc2Var2.A2()) {
+                    i2 = zsb.Cc;
                 } else {
-                    i = i2;
-                    TLRPC.Chat M0 = ef7.s1(k5Var.a).M0(Long.valueOf(-j));
-                    StringBuilder o2 = tn8.o(j, "remove from speaking ", " ");
-                    if (M0 != null) {
-                        str = M0.title;
-                    }
-                    ls2.w(o2, str, "GroupCall");
+                    i2 = zsb.Bc;
                 }
-                i2 = i - 1;
-                z = true;
+                textPaint.setColor(zsb.v0(i2, yc2Var2.dc));
+            } else {
+                zsb.H2.setColor(zsb.v0(zsb.Vc, yc2Var2.dc));
+                TextPaint textPaint2 = zsb.I2;
+                if (yc2Var2.A2()) {
+                    i = zsb.Ae;
+                } else {
+                    i = zsb.ze;
+                }
+                textPaint2.setColor(zsb.v0(i, yc2Var2.dc));
             }
-            i2++;
-        }
-        if (ik6Var.m() > 0) {
-            hl.e3(ed2Var.Q, 550L);
-        }
-        if (z) {
-            lq7.f(ed2Var.C.a).k(lq7.x2, Long.valueOf(ed2Var.c), Long.valueOf(ed2Var.b.id), Boolean.FALSE);
+            if (z77.n1(yc2Var2.Q5.k) instanceof TLRPC.TL_messageMediaGeoLive) {
+                int x = (int) (mlVar.x() + gl.M(30.0f));
+                if (yc2Var2.h3 && !fd2Var2.j) {
+                    fd2Var2.l = null;
+                    fd2Var2.n = null;
+                    fd2Var2.o = null;
+                    yc2Var = yc2Var2;
+                    imageReceiver = imageReceiver2;
+                    f3 = 2.0f;
+                    f = 1.0f;
+                    f2 = 255.0f;
+                } else {
+                    yc2Var2.T9 = true;
+                    StaticLayout staticLayout = yc2Var2.e3;
+                    StaticLayout staticLayout2 = yc2Var2.x3;
+                    f = 1.0f;
+                    boolean z = false;
+                    if (fd2Var2.j) {
+                        float f9 = fd2Var2.m;
+                        String str = fd2Var2.l;
+                        staticLayout = fd2Var2.n;
+                        StaticLayout staticLayout3 = fd2Var2.o;
+                        f2 = 255.0f;
+                        abs = f9;
+                        f4 = 1.0f - fd2Var2.L1;
+                        C = str;
+                        staticLayout2 = staticLayout3;
+                        f3 = 2.0f;
+                    } else {
+                        f2 = 255.0f;
+                        if (z77.n1(yc2Var2.Q5.k).period == Integer.MAX_VALUE) {
+                            C = "";
+                            f4 = 1.0f;
+                            abs = 1.0f;
+                            f3 = 2.0f;
+                            z = true;
+                        } else {
+                            f3 = 2.0f;
+                            C = ue6.C(Math.abs(z77.n1(yc2Var2.Q5.k).period - (ConnectionsManager.getInstance(i3).getCurrentTime() - yc2Var2.Q5.k.date)));
+                            abs = 1.0f - (Math.abs(ConnectionsManager.getInstance(i3).getCurrentTime() - yc2Var2.Q5.k.date) / z77.n1(yc2Var2.Q5.k).period);
+                            f4 = 1.0f;
+                        }
+                    }
+                    float f10 = f4;
+                    rectF2.set(mlVar.w() - gl.M(43.0f), x - gl.M(15.0f), mlVar.w() - gl.M(13.0f), gl.M(15.0f) + x);
+                    if (yc2Var2.Q5.O3()) {
+                        Paint paint = zsb.l2;
+                        int i4 = zsb.Mb;
+                        paint.setColor(zsb.v0(i4, yc2Var2.dc));
+                        zsb.F2.setColor(zsb.v0(i4, yc2Var2.dc));
+                    } else {
+                        Paint paint2 = zsb.l2;
+                        int i5 = zsb.ud;
+                        paint2.setColor(zsb.v0(i5, yc2Var2.dc));
+                        zsb.F2.setColor(zsb.v0(i5, yc2Var2.dc));
+                    }
+                    int alpha = zsb.H2.getAlpha();
+                    int alpha2 = zsb.I2.getAlpha();
+                    int alpha3 = zsb.F2.getAlpha();
+                    int i6 = (f10 > 1.0f ? 1 : (f10 == 1.0f ? 0 : -1));
+                    if (i6 != 0) {
+                        f5 = 50.0f;
+                        rectF = rectF2;
+                        zsb.H2.setAlpha((int) (alpha * f10));
+                        zsb.I2.setAlpha((int) (alpha2 * f10));
+                        zsb.F2.setAlpha((int) (alpha3 * f10));
+                        canvas.save();
+                        canvas.translate(0.0f, (-gl.M(50.0f)) * fd2Var2.L1);
+                    } else {
+                        rectF = rectF2;
+                        f5 = 50.0f;
+                    }
+                    zsb.l2.setAlpha((int) (f10 * f5));
+                    StaticLayout staticLayout4 = staticLayout2;
+                    canvas.drawCircle(rectF.centerX(), rectF.centerY(), gl.M(15.0f), zsb.l2);
+                    zsb.l2.setAlpha((int) (f10 * f2));
+                    StaticLayout staticLayout5 = staticLayout;
+                    yc2Var = yc2Var2;
+                    imageReceiver = imageReceiver2;
+                    RectF rectF3 = rectF;
+                    canvas.drawArc(rectF3, -90.0f, abs * (-360.0f), false, zsb.l2);
+                    if (z) {
+                        if (this.f == null) {
+                            this.f = yc2Var.getContext().getResources().getDrawable(2131231135).mutate();
+                        }
+                        if (zsb.F2.getColor() != this.g) {
+                            Drawable drawable = this.f;
+                            int color = zsb.F2.getColor();
+                            this.g = color;
+                            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+                        }
+                        fd2Var = fd2Var2;
+                        f6 = abs;
+                        this.f.setBounds(pp1.A(2, (int) rectF3.centerX(), this.f), pp1.y(2, (int) rectF3.centerY(), this.f), pp1.w(2, (int) rectF3.centerX(), this.f), pp1.i(2, (int) rectF3.centerY(), this.f));
+                        this.f.draw(canvas);
+                    } else {
+                        fd2Var = fd2Var2;
+                        f6 = abs;
+                        float measureText = zsb.F2.measureText(C);
+                        int length = C.length();
+                        if (length > 4) {
+                            f7 = 0.75f;
+                        } else if (length > 3) {
+                            f7 = 0.85f;
+                        } else {
+                            f7 = 1.0f;
+                        }
+                        canvas.save();
+                        canvas.scale(f7, f7, rectF3.centerX(), rectF3.centerY());
+                        canvas.drawText(C, rectF3.centerX() - (measureText / f3), gl.M(4.0f) + x, zsb.F2);
+                        canvas.restore();
+                    }
+                    if (staticLayout5 != null && staticLayout4 != null) {
+                        canvas.save();
+                        canvas.translate(mlVar.L0 + gl.M(10.0f), mlVar.x() + gl.M(10.0f));
+                        staticLayout5.draw(canvas);
+                        canvas.translate(0.0f, gl.M(23.0f));
+                        staticLayout4.draw(canvas);
+                        canvas.restore();
+                    }
+                    if (i6 != 0) {
+                        zsb.H2.setAlpha(alpha);
+                        zsb.I2.setAlpha(alpha2);
+                        zsb.F2.setAlpha(alpha3);
+                        canvas.restore();
+                    }
+                    fd2 fd2Var3 = fd2Var;
+                    fd2Var3.m = f6;
+                    fd2Var3.l = C;
+                    fd2Var3.n = staticLayout5;
+                    fd2Var3.o = staticLayout4;
+                }
+                if (mlVar.G()) {
+                    f8 = f;
+                } else {
+                    f8 = mlVar.i1;
+                }
+                if (f8 > 0.0f) {
+                    if (mlVar.E() || mlVar.G()) {
+                        int M = (int) (((mlVar.N0 / f3) + mlVar.L0) - gl.M(31.0f));
+                        int M2 = (int) ((((mlVar.O0 / f3) + mlVar.M0) - gl.M(38.0f)) - ((f - q53.k.getInterpolation(f8)) * gl.M(16.0f)));
+                        u07 u07Var = yc2Var.fc;
+                        Drawable drawable2 = (Drawable) u07Var.c;
+                        if (drawable2 == null) {
+                            drawable2 = m00.e((Context) u07Var.b, 2131231641);
+                            u07Var.c = drawable2;
+                        }
+                        tf0.s(M, M2, drawable2);
+                        float f11 = f8 * 5.0f;
+                        drawable2.setAlpha((int) (Math.min(f, f11) * f2));
+                        drawable2.draw(canvas);
+                        ImageReceiver imageReceiver3 = imageReceiver;
+                        imageReceiver3.i0(gl.M(5.0f) + M, gl.M(5.0f) + M2, gl.M(52.0f), gl.M(52.0f));
+                        imageReceiver3.setAlpha(Math.min(1.0f, f11));
+                        imageReceiver3.h(canvas, null);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            canvas.save();
+            canvas.translate(mlVar.L0 + gl.M(6.0f), mlVar.x() + gl.M(8.0f));
+            yc2Var2.e3.draw(canvas);
+            if (yc2Var2.x3 != null) {
+                canvas.translate(0.0f, gl.M(21.0f));
+                yc2Var2.x3.draw(canvas);
+            }
+            canvas.restore();
         }
     }
 }

@@ -1,41 +1,31 @@
 package defpackage;
-public final class ly0 extends za9 {
-    public final za9 a;
-    public final my0 b;
 
-    public ly0(my0 my0Var, za9 za9Var) {
-        this.b = my0Var;
-        this.a = za9Var;
+import android.animation.ValueAnimator;
+public final class ly0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final sy0 b;
+
+    public ly0(sy0 sy0Var, byte b) {
+        this.a = b;
+        this.b = sy0Var;
     }
 
     @Override
-    public final void a() {
-        this.a.a();
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        this.a.b(i + (!((oy0) this.b.f).J1 ? 1 : 0), i2);
-    }
-
-    @Override
-    public final void c(int i, int i2, Object obj) {
-        this.a.c(i + (!((oy0) this.b.f).J1 ? 1 : 0), i2, obj);
-    }
-
-    @Override
-    public final void d(int i, int i2) {
-        this.a.d(i + (!((oy0) this.b.f).J1 ? 1 : 0), i2);
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        int i3 = !((oy0) this.b.f).J1 ? 1 : 0;
-        this.a.e(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final void f(int i, int i2) {
-        this.a.f(i + (!((oy0) this.b.f).J1 ? 1 : 0), i2);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        sy0 sy0Var = this.b;
+        switch (b) {
+            case 0:
+                sy0Var.W = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sy0Var.invalidate();
+                return;
+            case 1:
+                sy0Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            default:
+                sy0Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sy0Var.invalidate();
+                return;
+        }
     }
 }

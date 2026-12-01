@@ -1,80 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import org.telegram.ui.p;
-public final class d68 extends FrameLayout {
-    public final Paint a;
-    public float b;
-    public pta c;
-    public final p d;
+public final class d68 implements Runnable {
+    public final byte a;
+    public final p b;
 
-    public d68(p pVar, Context context) {
-        super(context);
-        this.d = pVar;
-        this.a = new Paint(1);
-        setWillNotDraw(false);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        float f;
-        float f2;
-        pta ptaVar = this.c;
-        if (ptaVar != null) {
-            ptaVar.d();
-        }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z2) {
-            float f3 = this.b;
-            if (f3 == f) {
-                return;
-            }
-            pta ptaVar2 = new pta(new yl4(f3 * 100.0f));
-            qta qtaVar = new qta(f * 100.0f);
-            if (z) {
-                f2 = 500.0f;
-            } else {
-                f2 = 650.0f;
-            }
-            qtaVar.b(f2);
-            qtaVar.a(1.0f);
-            ptaVar2.m = qtaVar;
-            this.c = ptaVar2;
-            ptaVar2.b(new h10(this, (byte) 11));
-            this.c.a(new iw0(this, (byte) 6));
-            this.c.h();
-            return;
-        }
-        this.b = f;
-        TextView textView = this.d.V;
-        if (textView != null) {
-            textView.setAlpha((f * 0.2f) + 0.8f);
-        }
-        invalidate();
+    public d68(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        super.onDraw(canvas);
-        int i = xrb.O6;
-        p pVar = this.d;
-        canvas.drawColor(pVar.getThemedColor(i));
-        int themedColor = pVar.getThemedColor(xrb.Vi);
-        Paint paint = this.a;
-        paint.setColor(themedColor);
-        if (xd6.a0) {
-            M = getWidth() - hl.M(28.0f);
-        } else {
-            M = hl.M(28.0f);
+    public final void run() {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.f[0].requestFocus();
+                gl.F3(pVar.f[0]);
+                return;
+            case 1:
+                if (pVar.e0 != null) {
+                    pVar.z0();
+                    pVar.e0 = null;
+                    return;
+                }
+                return;
+            case 2:
+                pVar.h0();
+                return;
+            default:
+                pVar.getMessagesController().c4 = null;
+                if (pVar.g1 == 3 && !pVar.isFinishing()) {
+                    pVar.g1 = 4;
+                    g78 g78Var = pVar.a1;
+                    if (g78Var != null) {
+                        g78Var.c(4);
+                    }
+                    pVar.finishFragment();
+                    return;
+                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
+                    pVar.finishFragment();
+                    return;
+                } else {
+                    return;
+                }
         }
-        canvas.drawCircle(M, -hl.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

@@ -503,7 +503,7 @@ public class FastDatePrinter implements DatePrinter, Serializable {
                                                     break;
                                                 }
                                             default:
-                                                wd6.i("Illegal pattern component: ".concat(parseToken));
+                                                te6.j("Illegal pattern component: ".concat(parseToken));
                                                 return null;
                                         }
                                         numberRule2 = textField;
@@ -803,7 +803,7 @@ public class FastDatePrinter implements DatePrinter, Serializable {
                 this.mSize = i2;
                 return;
             }
-            vd8.d();
+            we8.d();
             throw null;
         }
 

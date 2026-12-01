@@ -1,4 +1,12 @@
 package defpackage;
-public interface iv7 {
-    mw2 a(mw2 mw2Var);
+
+import java.nio.ByteBuffer;
+public final class iv7 {
+    public final byte a;
+    public final ByteBuffer b;
+
+    public iv7(int i, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = byteBuffer;
+    }
 }

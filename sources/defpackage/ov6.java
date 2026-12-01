@@ -1,52 +1,71 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ov6 extends c4 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final boolean d;
-    public static final rg6 e = new rg6("MediaLiveSeekableRange", null);
-    public static final Parcelable.Creator<ov6> CREATOR = new opd((byte) 1);
-
-    public ov6(long j, long j2, boolean z, boolean z2) {
-        this.a = Math.max(j, 0L);
-        this.b = Math.max(j2, 0L);
-        this.c = z;
-        this.d = z2;
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
+import android.net.Uri;
+import android.os.Bundle;
+public abstract class ov6 {
+    public static MediaDescription a(MediaDescription.Builder builder) {
+        return builder.build();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ov6)) {
-            return false;
-        }
-        ov6 ov6Var = (ov6) obj;
-        if (this.a == ov6Var.a && this.b == ov6Var.b && this.c == ov6Var.c && this.d == ov6Var.d) {
-            return true;
-        }
-        return false;
+    public static MediaDescription.Builder b() {
+        return new MediaDescription.Builder();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
+    public static CharSequence c(MediaDescription mediaDescription) {
+        return mediaDescription.getDescription();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        u2f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        u2f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        u2f.s(parcel, r);
+    public static Bundle d(MediaDescription mediaDescription) {
+        return mediaDescription.getExtras();
+    }
+
+    public static Bitmap e(MediaDescription mediaDescription) {
+        return mediaDescription.getIconBitmap();
+    }
+
+    public static Uri f(MediaDescription mediaDescription) {
+        return mediaDescription.getIconUri();
+    }
+
+    public static String g(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaId();
+    }
+
+    public static CharSequence h(MediaDescription mediaDescription) {
+        return mediaDescription.getSubtitle();
+    }
+
+    public static CharSequence i(MediaDescription mediaDescription) {
+        return mediaDescription.getTitle();
+    }
+
+    public static void j(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setDescription(charSequence);
+    }
+
+    public static void k(MediaDescription.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
+    }
+
+    public static void l(MediaDescription.Builder builder, Bitmap bitmap) {
+        builder.setIconBitmap(bitmap);
+    }
+
+    public static void m(MediaDescription.Builder builder, Uri uri) {
+        builder.setIconUri(uri);
+    }
+
+    public static void n(MediaDescription.Builder builder, String str) {
+        builder.setMediaId(str);
+    }
+
+    public static void o(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setSubtitle(charSequence);
+    }
+
+    public static void p(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setTitle(charSequence);
     }
 }

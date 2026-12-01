@@ -1,3 +1,3 @@
 package defpackage;
-public interface y56 {
+public final class y56 {
 }

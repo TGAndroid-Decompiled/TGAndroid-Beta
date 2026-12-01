@@ -1,12 +1,13 @@
 package defpackage;
+public final class a56 extends rl4 {
+    @Override
+    public final void b() {
+        setVisibility(8);
+    }
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class a56 {
-    public static final j5 b = new j5("LibraryVersion", "", (byte) 2);
-    public static final a56 c = new a56();
-    public final ConcurrentHashMap a = new ConcurrentHashMap();
-
-    public final java.lang.String a(java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a56.a(java.lang.String):java.lang.String");
+    @Override
+    public final void c(boolean z) {
+        setVisibility(0);
+        super.c(z);
     }
 }

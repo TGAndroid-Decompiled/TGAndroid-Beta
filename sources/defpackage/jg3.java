@@ -1,40 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class jg3 implements ak3, wu2 {
-    public final ng3 a;
+import android.animation.ValueAnimator;
+public final class jg3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final tg3 b;
 
-    public jg3(ng3 ng3Var) {
-        this.a = ng3Var;
+    public jg3(tg3 tg3Var, byte b) {
+        this.a = b;
+        this.b = tg3Var;
     }
 
     @Override
-    public final boolean E() {
-        return false;
-    }
-
-    @Override
-    public final void b(TLRPC.User user) {
-        this.a.p0(user);
-    }
-
-    @Override
-    public final boolean q(gk3 gk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r3c r3cVar) {
-        if (!arrayList.isEmpty()) {
-            long j = ((th7) arrayList.get(0)).a;
-            if (ig3.D(j)) {
-                ng3 ng3Var = this.a;
-                ng3Var.p0(ng3Var.getMessagesController().X1(Long.valueOf(j)));
-                return true;
-            }
-            return true;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        tg3 tg3Var = this.b;
+        switch (b) {
+            case 0:
+                tg3Var.W3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tg3Var.invalidate();
+                return;
+            case 1:
+                tg3Var.X3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tg3Var.invalidate();
+                return;
+            default:
+                tg3Var.z4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tg3Var.invalidate();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean s(gk3 gk3Var) {
-        return false;
     }
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class ese implements cu7 {
-    public static final ese a = new Object();
-
-    static {
-        irb.z(irb.r(qtd.class, new isd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class ese {
+    public static final java.lang.Object a(defpackage.mo4 r8, defpackage.ht8 r9, boolean r10, defpackage.ey2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ese.a(mo4, ht8, boolean, ey2):java.lang.Object");
     }
 }

@@ -1,31 +1,34 @@
 package defpackage;
-public final class i3b implements Runnable {
-    public final byte a;
-    public final y3b b;
 
-    public i3b(y3b y3bVar, byte b) {
-        this.a = b;
-        this.b = y3bVar;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class i3b extends ClickableSpan {
+    public final yx0[] a;
+    public final Context b;
+    public final boolean c;
+
+    public i3b(yx0[] yx0VarArr, Context context, boolean z) {
+        this.a = yx0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        y3b y3bVar = this.b;
-        switch (b) {
-            case 0:
-                y3bVar.N1 = true;
-                y3bVar.F0(null);
-                hl.e3(new i3b(y3bVar, (byte) 1), 240L);
-                return;
-            case 1:
-                y3bVar.dismiss();
-                return;
-            default:
-                n3b n3bVar = y3bVar.s1;
-                n3bVar.G = false;
-                n3bVar.invalidate();
-                return;
+    public final void onClick(View view) {
+        int i;
+        this.a[0].dismiss();
+        if (this.c) {
+            i = 2131744576;
+        } else {
+            i = 2131744573;
         }
+        y01.u(this.b, ue6.M0(i, null));
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

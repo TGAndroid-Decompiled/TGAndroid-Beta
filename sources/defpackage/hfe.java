@@ -1,3 +1,8 @@
 package defpackage;
-public final class hfe extends k8d {
+public abstract class hfe {
+    public static final int a = 0;
+
+    static {
+        System.currentTimeMillis();
+    }
 }

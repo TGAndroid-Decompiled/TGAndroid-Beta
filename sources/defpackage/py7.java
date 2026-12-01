@@ -1,70 +1,171 @@
 package defpackage;
 
+import android.app.Dialog;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-public final class py7 extends TextView {
-    public boolean a;
-    public Drawable b;
+import android.content.ContextWrapper;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class py7 extends Dialog implements sn5 {
+    public final ActionBarLayout a;
+    public final FrameLayout b;
+    public final l38 c;
 
     public py7(Context context) {
-        super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
+        super(context, 2131755352);
+        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
+        this.a = actionBarLayout;
+        actionBarLayout.setFragmentStack(new ArrayList());
+        tn5 tn5Var = new tn5(new cv0(this, (byte) 7));
+        tn5Var.c = true;
+        actionBarLayout.R(tn5Var);
+        actionBarLayout.setDelegate(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
+        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
+        if (gl.P1() && !gl.E && !gl.O1()) {
+            frameLayout.setBackgroundColor(-1728053248);
+            frameLayout.setOnClickListener(new uu7(this, (byte) 1));
+            actionBarLayout.setRemoveActionBarExtraHeight(true);
+            ds9.b(actionBarLayout.getView());
+        }
+        l38 l38Var = new l38(context);
+        this.c = l38Var;
+        frameLayout.addView(l38Var, rxe.c(-1.0f, -1));
+        setContentView(frameLayout);
+    }
+
+    public final void c(e eVar) {
+        boolean z;
+        if (gl.P1() && !gl.E && !gl.O1()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a.T(eVar, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, hl.M(-1.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int D = tn8.D(16.0f, getHeight(), 2);
-            boolean z = xd6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(hl.M(7.0f), D, hl.M(23.0f), hl.M(16.0f) + D);
-            } else {
-                drawable.setBounds(getWidth() - hl.M(23.0f), D, getWidth() - hl.M(7.0f), hl.M(16.0f) + D);
-            }
-            this.b.draw(canvas);
+    public final void e(int[] iArr) {
+        if (gl.P1() && !gl.E && !gl.O1()) {
+            iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(530.0f), View.MeasureSpec.getSize(iArr[0])), 1073741824);
+            iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(528.0f), View.MeasureSpec.getSize(iArr[1])), 1073741824);
         }
     }
 
-    public void setCurrent(boolean z) {
-        float f;
-        this.a = z;
-        if (z) {
-            float f2 = 12.0f;
-            if (xd6.a0) {
-                f = 27.0f;
-            } else {
-                f = 12.0f;
+    @Override
+    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
+        return true;
+    }
+
+    @Override
+    public final boolean j() {
+        return false;
+    }
+
+    @Override
+    public final boolean k(ActionBarLayout actionBarLayout) {
+        if (actionBarLayout.getFragmentStack().size() <= 1) {
+            dismiss();
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean l(ActionBarLayout actionBarLayout, tn5 tn5Var) {
+        e eVar = tn5Var.a;
+        return true;
+    }
+
+    @Override
+    public final void onBackPressed() {
+        if (this.c.getVisibility() == 0) {
+            if (getOwnerActivity() != null) {
+                getOwnerActivity().finish();
+                return;
             }
-            int M = hl.M(f);
-            int M2 = hl.M(6.0f);
-            if (!xd6.a0) {
-                f2 = 27.0f;
-            }
-            setPadding(M, M2, hl.M(f2), hl.M(6.0f));
-            setBackground(prb.d(0, prb.b(1090519039), hl.M(32.0f)));
+            return;
+        }
+        ActionBarLayout actionBarLayout = this.a;
+        actionBarLayout.G();
+        if (actionBarLayout.getFragmentStack().size() <= 1) {
+            dismiss();
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            window.addFlags(-2147483392);
         } else {
-            setPadding(hl.M(24.0f), hl.M(14.0f), hl.M(24.0f), hl.M(14.0f));
-            setBackground(prb.d(0, prb.b(-14145495), 0.0f));
+            window.addFlags(-2147417856);
         }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(2131232541);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        window.setWindowAnimations(2131755178);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        boolean z = true;
+        if (i >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
         }
-        invalidate();
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        FrameLayout frameLayout = this.b;
+        frameLayout.setSystemUiVisibility(1280);
+        frameLayout.setOnApplyWindowInsetsListener(new ss((byte) 2));
+        if (i >= 26) {
+            if (yn2.h(zsb.w0(null, zsb.d6, true)) < 0.9d) {
+                z = false;
+            }
+            gl.j3(this, z);
+        }
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        Context context = getContext();
+        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (context instanceof LaunchActivity) {
+            ((LaunchActivity) context).A0.add(this.c);
+        }
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        Context context = getContext();
+        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (context instanceof LaunchActivity) {
+            ((LaunchActivity) context).A0.remove(this.c);
+        }
+    }
+
+    @Override
+    public final void a(float f) {
+    }
+
+    @Override
+    public final void b(ActionBarLayout actionBarLayout, boolean z) {
     }
 }

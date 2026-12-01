@@ -1,19 +1,25 @@
 package defpackage;
-public final class ij6 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
 
-    public ij6(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+import android.view.View;
+public final class ij6 implements View.OnAttachStateChangeListener {
+    public boolean b;
+    public final jj6 d;
+    public long a = System.currentTimeMillis();
+    public final hj6 c = new hj6(this, (byte) 0);
+
+    public ij6(jj6 jj6Var) {
+        this.d = jj6Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ij6.run():void");
+    public final void onViewAttachedToWindow(View view) {
+        this.b = true;
+        view.post(this.c);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        this.b = false;
+        view.removeCallbacks(this.c);
     }
 }

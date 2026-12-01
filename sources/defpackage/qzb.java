@@ -1,48 +1,33 @@
 package defpackage;
-public enum qzb extends p0c {
+public enum qzb extends s1c {
     public qzb() {
-        super("CommentEnd", 48);
+        super("ScriptDataEscaped", 21);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        pxb pxbVar = zxbVar.n;
-        char d = kk1Var.d();
-        ozb ozbVar = p0c.k0;
-        if (d != 0) {
-            if (d != '!') {
-                if (d != '-') {
-                    kyb kybVar = p0c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            zxbVar.m(this);
-                            StringBuilder sb = pxbVar.e;
-                            sb.append("--");
-                            sb.append(d);
-                            zxbVar.c = ozbVar;
-                            return;
-                        }
-                        zxbVar.l(this);
-                        zxbVar.i();
-                        zxbVar.c = kybVar;
-                        return;
-                    }
-                    zxbVar.i();
-                    zxbVar.c = kybVar;
-                    return;
-                }
-                zxbVar.m(this);
-                pxbVar.e.append('-');
-                return;
-            }
-            zxbVar.m(this);
-            zxbVar.c = p0c.n0;
+    public final void c(czb czbVar, wk1 wk1Var) {
+        if (wk1Var.j()) {
+            czbVar.l(this);
+            czbVar.c = s1c.a;
             return;
         }
-        zxbVar.m(this);
-        StringBuilder sb2 = pxbVar.e;
-        sb2.append("--");
-        sb2.append((char) 65533);
-        zxbVar.c = ozbVar;
+        char i = wk1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    czbVar.h(wk1Var.g('-', '<', 0));
+                    return;
+                } else {
+                    czbVar.a(s1c.O);
+                    return;
+                }
+            }
+            czbVar.f('-');
+            czbVar.a(s1c.M);
+            return;
+        }
+        czbVar.m(this);
+        wk1Var.a();
+        czbVar.f((char) 65533);
     }
 }

@@ -1,131 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
 import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.UndoView;
-public final class ve1 extends v86 {
-    public final byte M;
-    public final Object N;
+public final class ve1 extends EditTextBoldCursor {
+    public final byte N1;
+    public final we1 O1;
 
-    public ve1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.M = b;
-        this.N = obj;
+    public ve1(we1 we1Var, Context context, byte b) {
+        super(context);
+        this.N1 = b;
+        this.O1 = we1Var;
     }
 
     @Override
-    public final int a() {
-        switch (this.M) {
-            case 4:
-                return ((UndoView) this.N).a;
-            default:
-                return super.a();
-        }
-    }
-
-    @Override
-    public final int c() {
-        switch (this.M) {
-            case 3:
-                Integer num = ((fpb) this.N).d;
-                if (num != null) {
-                    return num.intValue();
-                }
-                return super.c();
-            default:
-                return super.c();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.M;
-        Object obj = this.N;
-        switch (b) {
-            case 2:
-                super.onDraw(canvas);
-                ((ch2) obj).f();
-                return;
-            case 3:
-                fpb fpbVar = (fpb) obj;
-                fpbVar.b();
-                super.onDraw(canvas);
-                fpbVar.a();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        String str;
-        byte b = this.M;
-        Object obj = this.N;
-        int i = 0;
+    public final vsb getResourcesProvider() {
+        byte b = this.N1;
+        we1 we1Var = this.O1;
         switch (b) {
             case 0:
-                if (charSequence != 0) {
-                    charSequence = hl.T2(charSequence.toString());
-                    int indexOf = charSequence.toString().indexOf(10);
-                    if (indexOf >= 0) {
-                        charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new kp4(xrb.p7, ((we1) obj).e.getResourceProvider()), 0, indexOf, 33);
-                    }
-                    xbc[] xbcVarArr = (xbc[]) charSequence.getSpans(0, charSequence.length(), xbc.class);
-                    while (i < xbcVarArr.length) {
-                        charSequence.setSpan(new b31(this, (byte) 1), charSequence.getSpanStart(xbcVarArr[i]), charSequence.getSpanEnd(xbcVarArr[i]), 33);
-                        charSequence.removeSpan(xbcVarArr[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                return;
-            case 1:
-                ii1 ii1Var = (ii1) obj;
-                if (charSequence != 0) {
-                    charSequence = hl.T2(charSequence.toString());
-                    int indexOf2 = charSequence.toString().indexOf(10);
-                    if (indexOf2 >= 0) {
-                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new kp4(xrb.p7, ii1Var.getResourceProvider()), 0, indexOf2, 33);
-                    }
-                    xbc[] xbcVarArr2 = (xbc[]) charSequence.getSpans(0, charSequence.length(), xbc.class);
-                    EditTextBoldCursor editTextBoldCursor = ii1Var.y;
-                    if (editTextBoldCursor != null && editTextBoldCursor.getText() != null) {
-                        str = ii1Var.y.getText().toString();
-                    } else {
-                        str = "";
-                    }
-                    while (i < xbcVarArr2.length) {
-                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(xbcVarArr2[i]), charSequence.getSpanEnd(xbcVarArr2[i]), 33);
-                        charSequence.removeSpan(xbcVarArr2[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                return;
-            case 2:
-                super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
+                return we1Var.d;
             default:
-                super.setText(charSequence, bufferType);
-                return;
+                return we1Var.d;
         }
-    }
-
-    public ve1(fpb fpbVar, Context context, s86 s86Var, trb trbVar) {
-        super(context, s86Var, trbVar);
-        this.M = (byte) 3;
-        this.N = fpbVar;
-    }
-
-    public ve1(UndoView undoView, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.M = (byte) 4;
-        this.N = undoView;
     }
 }

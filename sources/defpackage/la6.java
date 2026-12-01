@@ -1,56 +1,19 @@
 package defpackage;
-
-import java.util.AbstractList;
-import java.util.ListIterator;
-public final class la6 extends v6c implements ListIterator {
-    public final byte b;
-    public final AbstractList c;
-
-    public la6(AbstractList abstractList, ListIterator listIterator, byte b) {
-        super(listIterator);
-        this.b = b;
-        this.c = abstractList;
-    }
-
-    @Override
-    public final Object a(Object obj) {
-        byte b = this.b;
-        AbstractList abstractList = this.c;
-        switch (b) {
-            case 0:
-                return ((ma6) abstractList).b.apply(obj);
-            default:
-                return ((na6) abstractList).b.apply(obj);
+public final class la6 {
+    public static ou5 a(long j, Object obj) {
+        int i;
+        ou5 ou5Var = (ou5) dfc.h(j, obj);
+        if (!((t3) ou5Var).a) {
+            int size = ou5Var.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            e19 j2 = ((e19) ou5Var).j(i);
+            dfc.o(j, obj, j2);
+            return j2;
         }
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        return ((ListIterator) this.a).hasPrevious();
-    }
-
-    @Override
-    public final int nextIndex() {
-        return ((ListIterator) this.a).nextIndex();
-    }
-
-    @Override
-    public final Object previous() {
-        return a(((ListIterator) this.a).previous());
-    }
-
-    @Override
-    public final int previousIndex() {
-        return ((ListIterator) this.a).previousIndex();
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        return ou5Var;
     }
 }

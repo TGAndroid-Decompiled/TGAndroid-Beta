@@ -1,43 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class uib extends ra9 {
-    public boolean f3;
-    public boolean g3;
-    public final xib h3;
+import android.os.SystemClock;
+import j$.util.Objects;
+public final class uib {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public boolean g;
+    public long h;
+    public final aa0 i;
 
-    public uib(xib xibVar, Context context) {
-        super(context, null);
-        this.h3 = xibVar;
+    public uib(aa0 aa0Var, int i) {
+        this.i = aa0Var;
+        this.a = i;
     }
 
-    @Override
-    public final void o0(int i) {
-        boolean canScrollHorizontally = canScrollHorizontally(-1);
-        boolean canScrollHorizontally2 = canScrollHorizontally(1);
-        if (this.f3 == canScrollHorizontally && this.g3 == canScrollHorizontally2) {
+    public final void a() {
+        Object l;
+        Object obj;
+        aa0 aa0Var = this.i;
+        wlb wlbVar = (wlb) aa0Var.f;
+        y74 y74Var = (y74) aa0Var.a;
+        if (y74Var.h() == 2 && y74Var.s() && y74Var.v0() == 0) {
+            zwb y0 = y74Var.y0();
+            if (y0.p()) {
+                l = null;
+            } else {
+                l = y0.l(y74Var.A());
+            }
+            int k0 = y74Var.k0();
+            int L = y74Var.L();
+            long b0 = y74Var.b0();
+            long max = Math.max(0L, y74Var.o() - Math.max(0L, b0 - y74Var.k()));
+            if (l != null && k0 == -1) {
+                b0 -= ghc.i0(y0.g(l, (wwb) aa0Var.e).e);
+            }
+            ((ulb) aa0Var.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            boolean z = this.g;
+            int i = this.a;
+            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+                obj = l;
+                if (b0 == this.e && max == this.f) {
+                    if (elapsedRealtime - this.h >= i) {
+                        ((t74) aa0Var.c).a.t1(new k74(2, new yib(1, i), 1003));
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                obj = l;
+            }
+            this.g = true;
+            this.h = elapsedRealtime;
+            this.b = obj;
+            this.c = k0;
+            this.d = L;
+            this.e = b0;
+            this.f = max;
+            wlbVar.g(1);
+            wlbVar.a.sendEmptyMessageDelayed(1, i);
             return;
         }
-        ecb ecbVar = this.h3.d;
-        if (ecbVar != null) {
-            ecbVar.invalidate();
+        if (this.g) {
+            wlbVar.g(1);
         }
-        this.f3 = canScrollHorizontally;
-        this.g3 = canScrollHorizontally2;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        ax2 previewDelegate;
-        cx2 e = cx2.e();
-        xib xibVar = this.h3;
-        uib uibVar = xibVar.e;
-        previewDelegate = xibVar.getPreviewDelegate();
-        boolean h = e.h(motionEvent, uibVar, previewDelegate, this.o2);
-        if (!super.onInterceptTouchEvent(motionEvent) && !h) {
-            return false;
-        }
-        return true;
+        this.g = false;
     }
 }

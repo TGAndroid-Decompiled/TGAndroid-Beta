@@ -1,140 +1,250 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class zc2 implements RequestDelegate {
-    public final byte a;
-    public final ed2 b;
+public final class zc2 {
+    public final yc2 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public int f = 0;
+    public ArrayList g;
+    public boolean h;
 
-    public zc2(ed2 ed2Var, byte b) {
-        this.a = b;
-        this.b = ed2Var;
+    public zc2(yc2 yc2Var) {
+        this.a = yc2Var;
     }
 
-    @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final ed2 ed2Var = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                long elapsedRealtime = SystemClock.elapsedRealtime();
-                                ed2 ed2Var2 = ed2Var;
-                                ed2Var2.N = elapsedRealtime;
-                                ed2Var2.O = false;
-                                if (tLObject2 != null) {
-                                    TL_phone.groupParticipants groupparticipants = (TL_phone.groupParticipants) tLObject2;
-                                    ef7.s1(ed2Var2.C.a).j4(groupparticipants.users, false);
-                                    ef7.s1(ed2Var2.C.a).c4(groupparticipants.chats, false);
-                                    TLRPC.GroupCall groupCall = ed2Var2.b;
-                                    int i = groupCall.participants_count;
-                                    int i2 = groupparticipants.count;
-                                    if (i != i2) {
-                                        groupCall.participants_count = i2;
-                                        if (g11.a) {
-                                            b00.q(ed2Var2.b.participants_count, new StringBuilder("new participants reload count "));
-                                        }
-                                        lq7.f(ed2Var2.C.a).k(166, Long.valueOf(ed2Var2.c), Long.valueOf(ed2Var2.b.id), Boolean.FALSE);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                boolean z = tLObject2 instanceof TL_phone.groupCall;
-                                ed2 ed2Var3 = ed2Var;
-                                if (z) {
-                                    TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject2;
-                                    ed2Var3.b = groupcall.call;
-                                    ef7.s1(ed2Var3.C.a).j4(groupcall.users, false);
-                                    ef7.s1(ed2Var3.C.a).c4(groupcall.chats, false);
-                                    ArrayList<TLRPC.GroupCallParticipant> arrayList = groupcall.participants;
-                                    String str = groupcall.participants_next_offset;
-                                    TLRPC.GroupCall groupCall2 = groupcall.call;
-                                    ed2Var3.n(arrayList, true, "", str, groupCall2.version, groupCall2.participants_count);
-                                    return;
-                                }
-                                ed2Var3.getClass();
-                                return;
-                        }
-                    }
-                });
+    public final void a() {
+        int i;
+        yc2 yc2Var = this.a;
+        yc2Var.A0(0);
+        if (this.b) {
+            boolean z = this.d;
+            if (this.c) {
+                boolean z2 = (z ? 1 : 0) | true;
+                i = (z ? 1 : 0) + 1;
+                z = z2;
+            } else {
+                i = z ? 1 : 0;
+            }
+            if (this.e) {
+                z = (z ? 1 : 0) | true;
+                i++;
+            }
+            if (i == 0) {
+                this.g = null;
+                this.f = 0;
                 return;
-            case 1:
-                ed2Var.getClass();
-                if (tLObject != null) {
-                    ef7.s1(ed2Var.C.a).Y3((TLRPC.Updates) tLObject, false);
-                    return;
+            }
+            yc2Var.v0 = gl.M(60.0f) + yc2Var.v0;
+            if (z != this.f) {
+                this.f = 0;
+                int D = vo8.D(75.0f, yc2Var.b7, i);
+                float O = (yc2Var.b7 - gl.O(37.0f)) / i;
+                ArrayList arrayList = this.g;
+                if (arrayList == null) {
+                    this.g = new ArrayList(i);
+                } else {
+                    arrayList.clear();
                 }
-                return;
-            case 2:
-                ed2Var.getClass();
-                if (tLObject != null) {
-                    ef7.s1(ed2Var.C.a).Y3((TLRPC.Updates) tLObject, false);
-                    return;
+                if (this.d) {
+                    this.f |= 1;
+                    this.g.add(yc2.w0(5, ue6.M0(2131743200, "ViewContact"), D, O));
                 }
-                return;
-            default:
-                ed2Var.getClass();
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                long elapsedRealtime = SystemClock.elapsedRealtime();
-                                ed2 ed2Var2 = ed2Var;
-                                ed2Var2.N = elapsedRealtime;
-                                ed2Var2.O = false;
-                                if (tLObject2 != null) {
-                                    TL_phone.groupParticipants groupparticipants = (TL_phone.groupParticipants) tLObject2;
-                                    ef7.s1(ed2Var2.C.a).j4(groupparticipants.users, false);
-                                    ef7.s1(ed2Var2.C.a).c4(groupparticipants.chats, false);
-                                    TLRPC.GroupCall groupCall = ed2Var2.b;
-                                    int i = groupCall.participants_count;
-                                    int i2 = groupparticipants.count;
-                                    if (i != i2) {
-                                        groupCall.participants_count = i2;
-                                        if (g11.a) {
-                                            b00.q(ed2Var2.b.participants_count, new StringBuilder("new participants reload count "));
-                                        }
-                                        lq7.f(ed2Var2.C.a).k(166, Long.valueOf(ed2Var2.c), Long.valueOf(ed2Var2.b.id), Boolean.FALSE);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                boolean z = tLObject2 instanceof TL_phone.groupCall;
-                                ed2 ed2Var3 = ed2Var;
-                                if (z) {
-                                    TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject2;
-                                    ed2Var3.b = groupcall.call;
-                                    ef7.s1(ed2Var3.C.a).j4(groupcall.users, false);
-                                    ef7.s1(ed2Var3.C.a).c4(groupcall.chats, false);
-                                    ArrayList<TLRPC.GroupCallParticipant> arrayList = groupcall.participants;
-                                    String str = groupcall.participants_next_offset;
-                                    TLRPC.GroupCall groupCall2 = groupcall.call;
-                                    ed2Var3.n(arrayList, true, "", str, groupCall2.version, groupCall2.participants_count);
-                                    return;
-                                }
-                                ed2Var3.getClass();
-                                return;
-                        }
+                if (this.c) {
+                    this.f |= 2;
+                    this.g.add(yc2.w0(30, ue6.M0(2131745137, "SharedContactMessage"), D, O));
+                }
+                if (this.e) {
+                    this.f |= 4;
+                    this.g.add(yc2.w0(31, ue6.M0(2131745138, "SharedContactAdd"), D, O));
+                }
+            }
+        }
+    }
+
+    public final void b(Canvas canvas) {
+        int i;
+        boolean z;
+        float f;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        float f2;
+        h51 h51Var;
+        int i2;
+        float f3;
+        yc2 yc2Var = this.a;
+        Drawable[] drawableArr = yc2Var.J2;
+        ml mlVar = yc2Var.U0;
+        qf9 qf9Var = yc2Var.q8;
+        if (qf9Var == null) {
+            qf9Var = new qf9(yc2Var);
+            yc2Var.q8 = qf9Var;
+        }
+        int a = qf9Var.a(yc2Var.Q5, yc2Var.wa, yc2Var.xa, yc2Var.dc, 4);
+        if (yc2Var.Ta == null) {
+            yc2Var.Ta = new h51(yc2Var, 2.0f, 2.0f);
+        }
+        int M = (int) (mlVar.L0 - gl.M(13.0f));
+        int M2 = yc2Var.e7 - gl.M(62.0f);
+        l99 l99Var = yc2Var.O;
+        if (!l99Var.p) {
+            M2 -= l99Var.n;
+        }
+        if (yc2Var.x7) {
+            if (yc2Var.I3()) {
+                f3 = 39.3f;
+            } else {
+                f3 = 41.0f;
+            }
+            M2 -= gl.M(f3);
+        }
+        int i3 = M2;
+        if (yc2Var.v2 == null) {
+            yc2Var.v2 = new RectF();
+        }
+        int backgroundDrawableRight = yc2Var.getBackgroundDrawableRight();
+        int M3 = gl.M(10.0f);
+        if (yc2Var.Q5.O3() && !yc2Var.C6 && !yc2Var.K) {
+            i = gl.M(6.0f);
+        } else {
+            i = 0;
+        }
+        float extraTextX = (backgroundDrawableRight - (M3 + i)) - yc2Var.getExtraTextX();
+        fd2 fd2Var = yc2Var.vb;
+        if (fd2Var.x0) {
+            extraTextX += fd2Var.i0;
+        }
+        yc2Var.v2.set(M, mlVar.M0 - gl.M(9.0f), extraTextX, gl.M(38.0f) + i3);
+        float a2 = yc2Var.Ta.a(0.0125f);
+        if (a2 != 1.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            canvas.save();
+            canvas.scale(a2, a2, yc2Var.v2.centerX(), yc2Var.v2.centerY());
+        }
+        Drawable drawable = drawableArr[0];
+        if (drawable != null) {
+            yc2Var.L2[0] = 0;
+            f = 2.0f;
+            drawable.setBounds(M, (int) (mlVar.M0 - gl.M(9.0f)), (int) extraTextX, gl.M(38.0f) + i3);
+            if (yc2Var.I2 != zsb.p1(0.1f, yc2Var.q8.h())) {
+                Drawable drawable2 = drawableArr[0];
+                int p1 = zsb.p1(0.1f, yc2Var.q8.h());
+                yc2Var.I2 = p1;
+                zsb.F1(drawable2, p1, true);
+            }
+            drawableArr[0].draw(canvas);
+        } else {
+            f = 2.0f;
+        }
+        float floor = (float) Math.floor(sja.U0 / 3.0f);
+        int i4 = (int) floor;
+        float f4 = 1.0f;
+        yc2Var.q8.c(floor, floor, floor, 1.0f, canvas, yc2Var.v2);
+        yc2Var.q8.f(canvas, yc2Var.v2, 1.0f);
+        zsb.R2.setColor(a);
+        zsb.S2.setColor(zsb.v0(zsb.Xd, yc2Var.dc));
+        if (yc2Var.Q5.O3()) {
+            zsb.S2.setColor(zsb.v0(zsb.Wc, yc2Var.dc));
+        } else {
+            zsb.S2.setColor(zsb.v0(zsb.Vc, yc2Var.dc));
+        }
+        if (yc2Var.o2 != null) {
+            canvas.save();
+            canvas.translate(mlVar.L0 + mlVar.N0 + gl.M(9.0f), gl.M(27.0f) + yc2Var.hb);
+            iua.g(canvas, yc2Var.o2);
+            canvas.restore();
+        }
+        if (yc2Var.e3 != null) {
+            canvas.save();
+            canvas.translate(mlVar.L0 + mlVar.N0 + gl.M(9.0f), gl.M(50.0f) + yc2Var.hb);
+            iua.g(canvas, yc2Var.e3);
+            canvas.restore();
+        }
+        ArrayList arrayList = this.g;
+        if (arrayList != null && arrayList.size() > 0) {
+            zsb.M2.setColor(a);
+            zsb.Y1.setColor(zsb.p1(0.1f, a));
+            int alpha = zsb.M2.getAlpha();
+            zsb.M2.setAlpha((int) (alpha * 0.18f));
+            canvas.drawRect(yc2Var.v2.left + gl.M(10.0f), gl.M(f) + i3, yc2Var.v2.right - gl.M(7.0f), Math.max(1, gl.M(0.66f)) + gl.M(f) + i3, zsb.M2);
+            zsb.M2.setAlpha(alpha);
+            int M4 = gl.M(f) + i3;
+            float M5 = gl.M(3.0f) + M;
+            ArrayList arrayList2 = this.g;
+            if (arrayList2 != null && arrayList2.size() > 1) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            int i5 = yc2Var.q8.x;
+            int i6 = 0;
+            while (i6 < this.g.size()) {
+                uc2 uc2Var = (uc2) this.g.get(i6);
+                float f5 = uc2Var.b;
+                RectF rectF = uc2Var.e;
+                float min = Math.min(f5 + M5, yc2Var.v2.right);
+                rectF.set(M5, M4, min, gl.M(36.0f) + M4);
+                if (z2 && uc2Var.g == null) {
+                    yc2Var.eb = i5;
+                    if (i6 == this.g.size() - 1) {
+                        i2 = i4;
+                    } else {
+                        i2 = 0;
                     }
-                });
-                return;
+                    z3 = false;
+                    rf0 a0 = zsb.a0(i5, 0, 0, i2, 0);
+                    uc2Var.g = a0;
+                    a0.setCallback(yc2Var);
+                } else {
+                    z3 = false;
+                }
+                rf0 rf0Var = uc2Var.g;
+                float f6 = f4;
+                if (rf0Var != null) {
+                    rf0Var.setBounds((int) M5, M4, (int) min, gl.M(36.0f) + M4);
+                    uc2Var.g.draw(canvas);
+                }
+                if (!z && (h51Var = uc2Var.f) != null) {
+                    f2 = h51Var.a(0.02f);
+                    if (f2 != f6) {
+                        z4 = true;
+                    } else {
+                        z4 = z3;
+                    }
+                } else {
+                    z4 = z3;
+                    f2 = f6;
+                }
+                if (z4) {
+                    canvas.save();
+                    canvas.scale(f2, f2, rectF.centerX(), rectF.centerY());
+                }
+                if (uc2Var.d != null) {
+                    canvas.save();
+                    canvas.translate(uc2Var.c + M5, gl.M(10.5f) + M4);
+                    uc2Var.d.draw(canvas);
+                    canvas.restore();
+                }
+                if (z4) {
+                    canvas.restore();
+                }
+                M5 += uc2Var.b;
+                i6++;
+                f4 = f6;
+            }
+        }
+        if (z) {
+            canvas.restore();
         }
     }
 }

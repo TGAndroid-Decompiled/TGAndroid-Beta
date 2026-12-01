@@ -1,12 +1,24 @@
 package defpackage;
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
 public interface t3d {
-    String[] O0();
+    void a(boolean z, p3d p3dVar, float f, boolean z2);
 
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
+    TextureView b(View view, boolean z, float f, int i, boolean z2);
 
-    StaticsBoundaryInterface getStatics();
+    void c();
+
+    void d(float f);
+
+    void e();
+
+    TextureView f(View view, boolean z, int i, int i2, boolean z2);
+
+    void g(w3d w3dVar, boolean z);
+
+    ViewGroup h();
+
+    boolean i();
 }

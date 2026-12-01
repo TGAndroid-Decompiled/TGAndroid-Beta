@@ -1,29 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Vibrator;
-import android.text.Spanned;
+import android.text.Editable;
+import android.text.TextWatcher;
 import org.telegram.ui.Components.NumberTextView;
-public final class wh extends il2 {
-    public final Context b;
-    public final NumberTextView c;
+public final class wh implements TextWatcher {
+    public final short a;
+    public final NumberTextView b;
 
-    public wh(int i, Context context, NumberTextView numberTextView) {
-        super(i);
-        this.b = context;
-        this.c = numberTextView;
+    public wh(int i, NumberTextView numberTextView) {
+        this.a = i;
+        this.b = numberTextView;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && charSequence != null && filter.length() != charSequence.length()) {
-            Vibrator vibrator = (Vibrator) this.b.getSystemService("vibrator");
-            if (vibrator != null) {
-                vibrator.vibrate(200L);
+    public final void afterTextChanged(Editable editable) {
+        boolean z = false;
+        int codePointCount = this.a - Character.codePointCount(editable, 0, editable.length());
+        NumberTextView numberTextView = this.b;
+        if (codePointCount < 30) {
+            if (numberTextView.getVisibility() == 0) {
+                z = true;
             }
-            hl.A3(this.c);
+            numberTextView.a(codePointCount, z);
+            gl.S3(numberTextView, true);
+            return;
         }
-        return filter;
+        gl.S3(numberTextView, false);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

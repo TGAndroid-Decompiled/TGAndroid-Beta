@@ -97,7 +97,7 @@ public class SurfaceTextureHelper {
                 this.oesTextureId = generateTexture;
                 SurfaceTexture surfaceTexture = new SurfaceTexture(generateTexture);
                 this.surfaceTexture = surfaceTexture;
-                surfaceTexture.setOnFrameAvailableListener(new ra1(this, (byte) 3), handler);
+                surfaceTexture.setOnFrameAvailableListener(new db1(this, (byte) 3), handler);
                 return;
             } catch (RuntimeException e) {
                 this.eglBase.release();
@@ -105,7 +105,7 @@ public class SurfaceTextureHelper {
                 throw e;
             }
         }
-        llb.g("SurfaceTextureHelper must be created on the handler thread");
+        nmb.g("SurfaceTextureHelper must be created on the handler thread");
         throw null;
     }
 
@@ -185,14 +185,14 @@ public class SurfaceTextureHelper {
                 }
                 return;
             }
-            llb.g("Unexpected release.");
+            nmb.g("Unexpected release.");
             return;
         }
-        llb.g("Wrong thread.");
+        nmb.g("Wrong thread.");
     }
 
     public void returnTextureFrame() {
-        this.handler.post(new ujb(this, (byte) 2));
+        this.handler.post(new wkb(this, (byte) 2));
     }
 
     private void tryDeliverTextureFrame() {
@@ -224,7 +224,7 @@ public class SurfaceTextureHelper {
             }
             return;
         }
-        llb.g("Wrong thread.");
+        nmb.g("Wrong thread.");
     }
 
     public void updateTexImage() {
@@ -239,11 +239,11 @@ public class SurfaceTextureHelper {
 
     public void dispose() {
         Logging.d("SurfaceTextureHelper", "dispose()");
-        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new ujb(this, (byte) 1));
+        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new wkb(this, (byte) 1));
     }
 
     public void forceFrame() {
-        this.handler.post(new ujb(this, (byte) 3));
+        this.handler.post(new wkb(this, (byte) 3));
     }
 
     public Handler getHandler() {
@@ -259,20 +259,20 @@ public class SurfaceTextureHelper {
     }
 
     public void setFrameRotation(int i) {
-        this.handler.post(new yg7(this, i, (byte) 22));
+        this.handler.post(new yh7(this, i, (byte) 22));
     }
 
     public void setTextureSize(int i, int i2) {
         if (i > 0) {
             if (i2 > 0) {
                 this.surfaceTexture.setDefaultBufferSize(i, i2);
-                this.handler.post(new at(this, i, i2, (byte) 14));
+                this.handler.post(new zs(this, i, i2, (byte) 14));
                 return;
             }
-            wd6.i(jl9.j(i2, "Texture height must be positive, but was "));
+            te6.j(jm9.j(i2, "Texture height must be positive, but was "));
             return;
         }
-        wd6.i(jl9.j(i, "Texture width must be positive, but was "));
+        te6.j(jm9.j(i, "Texture width must be positive, but was "));
     }
 
     public void startListening(VideoSink videoSink) {
@@ -281,13 +281,13 @@ public class SurfaceTextureHelper {
             this.handler.post(this.setListenerRunnable);
             return;
         }
-        llb.g("SurfaceTextureHelper listener has already been set.");
+        nmb.g("SurfaceTextureHelper listener has already been set.");
     }
 
     public void stopListening() {
         Logging.d("SurfaceTextureHelper", "stopListening()");
         this.handler.removeCallbacks(this.setListenerRunnable);
-        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new ujb(this, (byte) 0));
+        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new wkb(this, (byte) 0));
     }
 
     @Deprecated

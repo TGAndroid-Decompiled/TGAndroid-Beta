@@ -1,13 +1,14 @@
 package defpackage;
 public abstract class nnd {
-    public static final l94 a;
-    public static final l94[] b;
+    public static final Object a = new Object();
 
-    static {
-        l94 l94Var = new l94("sms_code_autofill", 2L);
-        l94 l94Var2 = new l94("sms_code_browser", 2L);
-        l94 l94Var3 = new l94("sms_retrieve", 1L);
-        a = l94Var3;
-        b = new l94[]{l94Var, l94Var2, l94Var3, new l94("user_consent", 3L)};
+    public static final Object a(gta gtaVar, int i) {
+        Object obj;
+        gtaVar.getClass();
+        int a2 = wr3.a(gtaVar.c, i, gtaVar.a);
+        if (a2 >= 0 && (obj = gtaVar.b[a2]) != a) {
+            return obj;
+        }
+        return null;
     }
 }

@@ -1,35 +1,37 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class i98 implements Runnable {
-    public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public final int c;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class i98 extends co2 {
+    public final byte E;
 
-    public i98(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = i;
+    public i98(Drawable drawable, Drawable drawable2, int i, int i2) {
+        super(drawable, drawable2, i, i2);
+        this.E = (byte) 3;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
-            case 0:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    return;
-                }
-                return;
-            default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    return;
-                }
-                return;
-        }
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.E;
+    }
+
+    public i98(Drawable drawable, Drawable drawable2, byte b) {
+        super(drawable, drawable2);
+        this.E = b;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
     }
 }

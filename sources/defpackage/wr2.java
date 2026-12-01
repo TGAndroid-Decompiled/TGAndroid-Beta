@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.os.Handler;
-import android.os.Looper;
-public abstract class wr2 {
-    public static Handler a(Looper looper) {
-        return Handler.createAsync(looper);
-    }
+public interface wr2 {
+    Object X(dn2 dn2Var);
 }

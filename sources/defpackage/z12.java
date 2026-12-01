@@ -1,7 +1,58 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-public interface z12 {
-    void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
+import android.content.Context;
+import android.widget.TextView;
+public final class z12 extends a22 {
+    public byte b;
+    public final j22 c;
+
+    public z12(j22 j22Var, Context context) {
+        super(context);
+        this.c = j22Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        vsb vsbVar = j22Var.a;
+        j25 j25Var = new j25(context);
+        j25Var.d = vsbVar;
+        j25Var.R = true;
+        j25Var.U = true;
+        TextView textView = j25Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
+        j25Var.b(false);
+        j25Var.b.setLayoutParams(rxe.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        j25Var.x = zsb.v0(zsb.Tl, vsbVar);
+        j25Var.s = zsb.v0(zsb.Rl, vsbVar);
+        j25Var.w = zsb.v0(zsb.Sl, vsbVar);
+        j25Var.a();
+        this.a = j25Var;
+        addView(j25Var, rxe.c(-1.0f, -1));
+    }
+
+    public final void a(int i, String str, i25 i25Var) {
+        this.a.setText(str);
+        this.a.setTabAnimation(i25Var);
+        this.b = i;
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        if (this.b == this.c.f2) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.a.f(z2, z);
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b(false);
+    }
 }

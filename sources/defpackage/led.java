@@ -1,82 +1,52 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-public final class led extends yea {
-    public final vp2 b;
-    public final rgd c;
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+public final class led extends ug0 {
+    public final byte q;
 
-    public led(rgd rgdVar, vp2 vp2Var) {
-        super((byte) 2);
-        this.c = rgdVar;
-        vp2Var.getClass();
-        this.b = vp2Var;
+    public led(dcd dcdVar, byte b) {
+        super(z40.a, dcdVar);
+        this.q = b;
     }
 
     @Override
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (d3Var.hasNext()) {
-                d3Var.next();
-                d3Var.remove();
-            } else {
+    public final void a(aj9 aj9Var) {
+        a(aj9Var);
+    }
+
+    @Override
+    public final aj9 d(Status status) {
+        byte b = this.q;
+        return status;
+    }
+
+    @Override
+    public final void n(s25 s25Var) {
+        switch (this.q) {
+            case 0:
+                fed fedVar = (fed) s25Var;
+                ped pedVar = (ped) fedVar.k();
+                ied iedVar = new ied(this, (byte) 0);
+                GoogleSignInOptions googleSignInOptions = fedVar.F;
+                Parcel e = pedVar.e();
+                int i = ced.a;
+                e.writeStrongBinder(iedVar);
+                ced.c(e, googleSignInOptions);
+                pedVar.f(e, 102);
                 return;
-            }
+            default:
+                fed fedVar2 = (fed) s25Var;
+                ped pedVar2 = (ped) fedVar2.k();
+                ied iedVar2 = new ied(this, (byte) 1);
+                GoogleSignInOptions googleSignInOptions2 = fedVar2.F;
+                Parcel e2 = pedVar2.e();
+                int i2 = ced.a;
+                e2.writeStrongBinder(iedVar2);
+                ced.c(e2, googleSignInOptions2);
+                pedVar2.f(e2, 103);
+                return;
         }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj && !this.b.keySet().equals(obj)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            this.c.d -= size;
-            if (size > 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
     }
 }

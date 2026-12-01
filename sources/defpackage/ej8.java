@@ -1,6 +1,8 @@
 package defpackage;
+
+import android.text.StaticLayout;
 public final class ej8 {
-    static {
-        g4f.a(new l40((byte) 6));
-    }
+    public StaticLayout a;
+    public float b;
+    public float c;
 }

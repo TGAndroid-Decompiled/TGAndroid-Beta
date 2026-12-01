@@ -1,12 +1,17 @@
 package defpackage;
+public final class pje implements dv7 {
+    public static final pje a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class pje {
-    public static final pje c = new pje();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final o15 a = new o15((byte) 2);
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)));
+    }
 
-    public final defpackage.hke a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pje.a(java.lang.Class):hke");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

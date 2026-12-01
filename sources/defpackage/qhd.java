@@ -1,6 +1,4 @@
 package defpackage;
-public @interface qhd {
-    int zza();
-
-    khd zzb() default khd.a;
+public abstract class qhd extends j9d implements uhd {
+    public static final int b = 0;
 }

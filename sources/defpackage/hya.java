@@ -1,171 +1,175 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Camera;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-public final class hya extends View {
-    public float E;
-    public float F;
-    public final Camera G;
-    public final cn3 H;
-    public final RectF I;
-    public cya a;
-    public cya b;
-    public cya c;
-    public float d;
-    public float e;
-    public float f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public bya s;
-    public bya w;
-    public bya x;
-    public float y;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+public final class hya implements View.OnClickListener {
+    public final byte a;
+    public final sya b;
 
-    public hya(Context context) {
-        super(context);
-        this.G = new Camera();
-        this.H = new cn3((byte) 8);
-        this.I = new RectF();
-    }
-
-    public final void a(Canvas canvas, bya byaVar, float f, float f2, float f3, int[] iArr, int[] iArr2, int[] iArr3) {
-        float f4;
-        float f5;
-        float f6;
-        if (byaVar != null) {
-            Matrix matrix = byaVar.d;
-            Paint paint = byaVar.c;
-            float f7 = (f - 0.5f) / 1.5f;
-            float l = Utilities.l(1.0f - Math.abs(f7));
-            float max = Math.max(0.8f * f2, hl.M(180.0f));
-            float v = dp1.v(f7, max, 1.8f, f2 / 2.0f);
-            float min = Math.min(hl.M(176.0f), f3) / 2.0f;
-            float f8 = v - max;
-            float f9 = v + max;
-            canvas.saveLayerAlpha(f8, 0.0f, f9, f3, 255, 31);
-            matrix.reset();
-            matrix.postTranslate(v, min);
-            byaVar.e.setLocalMatrix(matrix);
-            paint.setAlpha((int) (l * 255.0f));
-            canvas.drawRect(f8, 0.0f, f9, f3, paint);
-            canvas.save();
-            float M = hl.M(90.0f);
-            RectF rectF = this.I;
-            rectF.set(f8, 0.0f, f8 + M, f3);
-            cn3 cn3Var = this.H;
-            cn3Var.r(canvas, rectF, 0, 1.0f);
-            rectF.set(f9 - M, 0.0f, f9, f3);
-            cn3Var.r(canvas, rectF, 2, 1.0f);
-            canvas.restore();
-            canvas.restore();
-            for (int i = 0; i < iArr.length; i++) {
-                float width = (getWidth() / (iArr.length - 1)) * i;
-                if (width >= f8 && width <= f9) {
-                    f6 = Math.min(Utilities.l((width - f8) / max), Utilities.l(1.0f - ((width - (f9 - max)) / max)));
-                } else {
-                    f6 = 0.0f;
-                }
-                iArr[i] = xrb.v(iArr[i], xrb.p1(l * f6, byaVar.g));
-            }
-            for (int i2 = 0; i2 < iArr2.length; i2++) {
-                float width2 = (getWidth() / (iArr2.length - 1)) * i2;
-                if (width2 >= f8 && width2 <= f9) {
-                    f5 = Math.min(Utilities.l((width2 - f8) / max), Utilities.l(1.0f - ((width2 - (f9 - max)) / max)));
-                } else {
-                    f5 = 0.0f;
-                }
-                iArr2[i2] = xrb.v(iArr2[i2], xrb.p1(l * f5, byaVar.f));
-            }
-            for (int i3 = 0; i3 < iArr3.length; i3++) {
-                float width3 = (getWidth() / (iArr2.length - 1)) * i3;
-                if (width3 >= f8 && width3 <= f9) {
-                    f4 = Math.min(Utilities.l((width3 - f8) / max), Utilities.l(1.0f - ((width3 - (f9 - max)) / max)));
-                } else {
-                    f4 = 0.0f;
-                }
-                iArr3[i3] = xrb.v(iArr3[i3], xrb.p1(l * f4, byaVar.h));
-            }
-        }
-    }
-
-    public final void b(Canvas canvas, cya cyaVar, float f, boolean z) {
-        if (cyaVar == null) {
-            return;
-        }
-        ImageReceiver imageReceiver = cyaVar.d;
-        float f2 = f;
-        if (z) {
-            f2 = Math.max(0.5f, f2);
-        }
-        float f3 = imageReceiver.L0;
-        float f4 = imageReceiver.M0;
-        float f5 = imageReceiver.N0;
-        float f6 = imageReceiver.O0;
-        float alpha = imageReceiver.getAlpha();
-        float f7 = (f2 - 0.5f) / 1.5f;
-        float l = Utilities.l(1.0f - Math.abs(f7));
-        float width = (getWidth() / 2.0f) - (hl.M(220.0f) * f7);
-        float M = hl.M(80.0f);
-        float S1 = hl.S1(0.85f, 1.0f, l);
-        float M2 = hl.M(160.0f);
-        canvas.save();
-        float f8 = ((M2 / 2.0f) * f7) + width;
-        canvas.translate(f8, M);
-        Camera camera = this.G;
-        camera.save();
-        camera.rotateY(f7 * (-30.0f));
-        camera.applyToCanvas(canvas);
-        camera.restore();
-        canvas.translate(-f8, -M);
-        float f9 = M2 * S1;
-        float f10 = f9 / 2.0f;
-        imageReceiver.i0(width - f10, M - f10, f9, f9);
-        imageReceiver.setAlpha(l);
-        imageReceiver.h(canvas, null);
-        imageReceiver.i0(f3, f4, f5, f6);
-        imageReceiver.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    public final void c() {
-        boolean z;
-        if (this.a == null && this.b == null && this.c == null && this.s == null && this.w == null && this.x == null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.c = null;
-        this.b = null;
-        this.a = null;
-        this.f = 0.0f;
-        this.e = 0.0f;
-        this.d = 0.0f;
-        this.r = false;
-        this.n = false;
-        this.h = false;
-        this.x = null;
-        this.w = null;
-        this.s = null;
-        this.F = 0.0f;
-        this.E = 0.0f;
-        this.y = 0.0f;
-        if (z) {
-            invalidate();
-        }
+    public hya(sya syaVar, byte b) {
+        this.a = b;
+        this.b = syaVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        b(canvas, this.a, this.d, this.h);
-        b(canvas, this.b, this.e, this.n);
-        b(canvas, this.c, this.f, this.r);
+    public final void onClick(View view) {
+        TL_stars.StarGift starGift;
+        TL_stars.StarGift starGift2;
+        TL_stars.StarGift starGift3;
+        qya qyaVar;
+        byte b = this.a;
+        boolean z = true;
+        sya syaVar = this.b;
+        switch (b) {
+            case 0:
+                if (syaVar.Q.getAlpha() >= 1.0f) {
+                    syaVar.h0.run();
+                    return;
+                }
+                return;
+            case 1:
+                if (syaVar.Q.getAlpha() >= 1.0f) {
+                    syaVar.h0.run();
+                    return;
+                }
+                return;
+            case 2:
+                syaVar.b((iya) view);
+                return;
+            case 3:
+                syaVar.b((iya) view);
+                return;
+            case 4:
+                sya syaVar2 = this.b;
+                LinearLayout linearLayout = syaVar2.H;
+                qya[] qyaVarArr = syaVar2.n;
+                if (syaVar2.getAlpha() >= 1.0f && !syaVar2.i0) {
+                    if (syaVar2.k0) {
+                        syaVar2.a(syaVar2.a0, syaVar2.b0, syaVar2.c0, syaVar2.d0);
+                        return;
+                    }
+                    ArrayList arrayList = new ArrayList();
+                    for (qya qyaVar2 : qyaVarArr) {
+                        if (qyaVar2 != null) {
+                            TL_stars.StarGift starGift4 = qyaVar2.h;
+                            if (starGift4 != null) {
+                                starGift3 = starGift4;
+                            } else {
+                                starGift3 = null;
+                            }
+                            if (starGift3 != null) {
+                                if (starGift4 == null) {
+                                    starGift4 = null;
+                                }
+                                arrayList.add(starGift4);
+                            }
+                        }
+                    }
+                    if (!arrayList.isEmpty() && syaVar2.f0 != null) {
+                        TextView textView = syaVar2.L;
+                        syaVar2.i0 = true;
+                        syaVar2.k0 = false;
+                        kj5 kj5Var = syaVar2.U;
+                        if (kj5Var != null) {
+                            kj5Var.f(true);
+                            syaVar2.U = null;
+                        }
+                        textView.setText("");
+                        syaVar2.M.setText(ue6.a0(null, null, 2131749714, bc.I0(syaVar2.getGiftsSuccessChance())));
+                        for (int i = 0; i < qyaVarArr.length; i++) {
+                            qya qyaVar3 = qyaVarArr[i];
+                            if (qyaVar3 != null) {
+                                qyaVar3.setClickable(false);
+                                qya qyaVar4 = qyaVarArr[i];
+                                TL_stars.StarGift starGift5 = qyaVar4.h;
+                                if (starGift5 == null) {
+                                    starGift5 = null;
+                                }
+                                if (starGift5 == null) {
+                                    qyaVar4.animate().alpha(0.0f).start();
+                                }
+                            }
+                        }
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < qyaVarArr.length) {
+                                qya qyaVar5 = qyaVarArr[i2];
+                                if (qyaVar5 != null) {
+                                    TL_stars.StarGift starGift6 = qyaVar5.h;
+                                    if (starGift6 != null) {
+                                        starGift2 = starGift6;
+                                    } else {
+                                        starGift2 = null;
+                                    }
+                                    if (starGift2 != null) {
+                                        if (starGift6 == null) {
+                                            starGift6 = null;
+                                        }
+                                        textView.setText(starGift6.title + " #" + ue6.E(starGift6.num, ','));
+                                    }
+                                }
+                                i2++;
+                            }
+                        }
+                        syaVar2.R.animate().alpha(0.0f).start();
+                        linearLayout.animate().alpha(0.0f).start();
+                        syaVar2.S.animate().alpha(1.0f).start();
+                        syaVar2.Q.animate().alpha(0.25f).start();
+                        syaVar2.K.d();
+                        ArrayList arrayList2 = new ArrayList();
+                        for (qya qyaVar6 : qyaVarArr) {
+                            TL_stars.StarGift starGift7 = qyaVar6.h;
+                            if (starGift7 != null) {
+                                starGift = starGift7;
+                            } else {
+                                starGift = null;
+                            }
+                            if (starGift != null) {
+                                if (starGift7 == null) {
+                                    starGift7 = null;
+                                }
+                                arrayList2.add(starGift7);
+                            }
+                        }
+                        syaVar2.f0.a(arrayList2, new td7(syaVar2, arrayList2, (byte) 12), new lna(syaVar2, (byte) 10));
+                        return;
+                    }
+                    gl.C3(linearLayout);
+                    return;
+                }
+                return;
+            default:
+                qya qyaVar7 = (qya) view;
+                TL_stars.StarGift starGift8 = qyaVar7.h;
+                if (starGift8 == null) {
+                    starGift8 = null;
+                }
+                if (starGift8 != null && !qyaVar7.n) {
+                    qyaVar7.a(null, true);
+                    syaVar.d(true);
+                    return;
+                }
+                int i3 = 0;
+                while (true) {
+                    qya[] qyaVarArr2 = syaVar.n;
+                    if (i3 < qyaVarArr2.length && (qyaVar = qyaVarArr2[i3]) != view) {
+                        if (qyaVar != null) {
+                            TL_stars.StarGift starGift9 = qyaVar.h;
+                            if (starGift9 == null) {
+                                starGift9 = null;
+                            }
+                            if (starGift9 != null) {
+                                z = false;
+                            }
+                        }
+                        i3++;
+                    }
+                }
+                syaVar.g0.a(new vv9(syaVar, qyaVar7, (byte) 11), Boolean.valueOf(z));
+                return;
+        }
     }
 }

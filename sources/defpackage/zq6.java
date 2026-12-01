@@ -1,7 +1,12 @@
 package defpackage;
-public final class zq6 {
-    public a77 a;
-    public nic b;
-    public int c;
-    public boolean d;
+
+import java.io.File;
+public final class zq6 extends File {
+    @Override
+    public final boolean delete() {
+        if (r11.a) {
+            zd4.d("delete voice file (joined)");
+        }
+        return super.delete();
+    }
 }

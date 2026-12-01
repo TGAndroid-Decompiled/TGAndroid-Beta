@@ -1,15 +1,33 @@
 package defpackage;
-public final class nd3 implements an8 {
-    public final xd3 a;
-    public final sd3 b;
+public final class nd3 implements lkb {
+    public final byte a;
+    public final Object b;
 
-    public nd3(xd3 xd3Var, sd3 sd3Var) {
-        this.a = xd3Var;
-        this.b = sd3Var;
+    public nd3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean apply(java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nd3.apply(java.lang.Object):boolean");
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    return (x27) ((Class) obj).getConstructor(null).newInstance(null);
+                } catch (Exception e) {
+                    ska.k(e);
+                    return null;
+                }
+            case 1:
+                return (kd3) obj;
+            case 2:
+                return (se3) obj;
+            case 3:
+                return (ud3) obj;
+            default:
+                return (fw9) obj;
+        }
     }
 }

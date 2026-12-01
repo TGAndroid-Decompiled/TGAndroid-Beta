@@ -1,100 +1,190 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class vj3 extends Drawable {
-    public final byte a;
-    public Paint b;
-    public RectF c;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class vj3 implements wf5 {
+    public final hd a;
+    public final yk3 b;
 
-    public vj3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.c = new RectF();
-                this.b = new Paint(1);
-                return;
-            default:
-                return;
-        }
+    public vj3(yk3 yk3Var, hd hdVar) {
+        this.b = yk3Var;
+        this.a = hdVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.c;
-                rectF.set(getBounds());
-                rectF.inset(0.0f, (rectF.height() - hl.M(28.0f)) / 2.0f);
-                canvas.drawRoundRect(rectF, hl.M(14.0f), hl.M(14.0f), this.b);
-                return;
-            case 1:
-                RectF rectF2 = this.c;
-                rectF2.set(0.0f, 0.0f, hl.M(30.0f), hl.M(30.0f));
-                canvas.drawRoundRect(rectF2, hl.O(8.0f), hl.O(8.0f), this.b);
-                return;
-            default:
-                RectF rectF3 = this.c;
-                rectF3.set(getBounds());
-                float height = rectF3.height() * 0.2f;
-                canvas.drawRoundRect(rectF3, height, height, this.b);
-                return;
-        }
-    }
+    public final void a(xf5 xf5Var, final long j) {
+        final e[] eVarArr = {xf5Var, null};
+        phc phcVar = new phc(this) {
+            public final vj3 b;
 
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-            default:
-                return -3;
-        }
-    }
+            {
+                this.b = this;
+            }
 
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            case 1:
-                this.b.setAlpha(i);
-                return;
-            default:
-                this.b.setAlpha(i);
-                return;
-        }
-    }
+            @Override
+            public final void a(Object obj) {
+                byte b = r5;
+                e[] eVarArr2 = eVarArr;
+                long j2 = j;
+                vj3 vj3Var = this.b;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        yk3 yk3Var = vj3Var.b;
+                        Boolean bool = yk3Var.H.has_username;
+                        if (bool != null && bool.booleanValue()) {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("step", 1);
+                            bundle.putLong("chat_id", j2);
+                            bundle.putBoolean("forcePublic", yk3Var.H.has_username.booleanValue());
+                            ui1 ui1Var = new ui1(bundle);
+                            ui1Var.v0 = new o92(runnable, (byte) 18);
+                            yk3Var.presentFragment(ui1Var);
+                            eVarArr2[1] = ui1Var;
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        yk3 yk3Var2 = vj3Var.b;
+                        yk3Var2.l5(yk3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new bi3(vj3Var, eVarArr2, (byte) 4));
+                        return;
+                }
+            }
+        };
+        phc phcVar2 = new phc(this) {
+            public final vj3 b;
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return;
-            default:
-                this.b.setColorFilter(colorFilter);
-                return;
-        }
-    }
+            {
+                this.b = this;
+            }
 
-    private final void a(ColorFilter colorFilter) {
-    }
+            @Override
+            public final void a(Object obj) {
+                byte b = r5;
+                e[] eVarArr2 = eVarArr;
+                long j2 = j;
+                vj3 vj3Var = this.b;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        yk3 yk3Var = vj3Var.b;
+                        Boolean bool = yk3Var.H.has_username;
+                        if (bool != null && bool.booleanValue()) {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("step", 1);
+                            bundle.putLong("chat_id", j2);
+                            bundle.putBoolean("forcePublic", yk3Var.H.has_username.booleanValue());
+                            ui1 ui1Var = new ui1(bundle);
+                            ui1Var.v0 = new o92(runnable, (byte) 18);
+                            yk3Var.presentFragment(ui1Var);
+                            eVarArr2[1] = ui1Var;
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        yk3 yk3Var2 = vj3Var.b;
+                        yk3Var2.l5(yk3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new bi3(vj3Var, eVarArr2, (byte) 4));
+                        return;
+                }
+            }
+        };
+        hd hdVar = this.a;
+        Utilities.u(0, phcVar, phcVar2, new p9c(this, hdVar, j, (byte) 2), new phc(this) {
+            public final vj3 b;
 
-    private final void b(ColorFilter colorFilter) {
-    }
+            {
+                this.b = this;
+            }
 
-    public vj3(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new RectF();
-        paint.setAlpha(45);
-        paint.setColor(i);
+            @Override
+            public final void a(Object obj) {
+                boolean z;
+                byte b = r4;
+                vj3 vj3Var = this.b;
+                switch (b) {
+                    case 0:
+                        Runnable runnable = (Runnable) obj;
+                        yk3 yk3Var = vj3Var.b;
+                        if (yk3Var.H.bot_admin_rights != null) {
+                            TLRPC.User X1 = yk3Var.getMessagesController().X1(Long.valueOf(yk3Var.I));
+                            fg7 messagesController = yk3Var.getMessagesController();
+                            TLRPC.RequestPeerType requestPeerType = yk3Var.H;
+                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
+                            Boolean bool = requestPeerType.bot_participant;
+                            if (bool != null && bool.booleanValue()) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            boolean z2 = z;
+                            messagesController.d5(j, X1, tL_chatAdminRights, null, false, yk3Var, z2, true, null, runnable, new sd(runnable, (byte) 14));
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        Runnable runnable2 = (Runnable) obj;
+                        yk3 yk3Var2 = vj3Var.b;
+                        if (yk3Var2.H.user_admin_rights != null) {
+                            fg7 messagesController2 = yk3Var2.getMessagesController();
+                            long j2 = j;
+                            yk3Var2.getMessagesController().d5(j2, yfc.h(yk3Var2.getAccountInstance().a).f(), te2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
+                            return;
+                        }
+                        runnable2.run();
+                        return;
+                }
+            }
+        }, new phc(this) {
+            public final vj3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj) {
+                boolean z;
+                byte b = r4;
+                vj3 vj3Var = this.b;
+                switch (b) {
+                    case 0:
+                        Runnable runnable = (Runnable) obj;
+                        yk3 yk3Var = vj3Var.b;
+                        if (yk3Var.H.bot_admin_rights != null) {
+                            TLRPC.User X1 = yk3Var.getMessagesController().X1(Long.valueOf(yk3Var.I));
+                            fg7 messagesController = yk3Var.getMessagesController();
+                            TLRPC.RequestPeerType requestPeerType = yk3Var.H;
+                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
+                            Boolean bool = requestPeerType.bot_participant;
+                            if (bool != null && bool.booleanValue()) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            boolean z2 = z;
+                            messagesController.d5(j, X1, tL_chatAdminRights, null, false, yk3Var, z2, true, null, runnable, new sd(runnable, (byte) 14));
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        Runnable runnable2 = (Runnable) obj;
+                        yk3 yk3Var2 = vj3Var.b;
+                        if (yk3Var2.H.user_admin_rights != null) {
+                            fg7 messagesController2 = yk3Var2.getMessagesController();
+                            long j2 = j;
+                            yk3Var2.getMessagesController().d5(j2, yfc.h(yk3Var2.getAccountInstance().a).f(), te2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
+                            return;
+                        }
+                        runnable2.run();
+                        return;
+                }
+            }
+        }, new r9c(this, hdVar, j, eVarArr, (byte) 3));
     }
 }

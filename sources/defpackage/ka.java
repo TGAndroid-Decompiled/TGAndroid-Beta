@@ -1,14 +1,16 @@
 package defpackage;
-public abstract class ka {
-    public int a;
-    public boolean b;
 
-    public ka(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
+import java.util.ArrayList;
+public abstract class ka extends pb9 {
+    public final ia c = new ia();
 
-    public boolean a(ka kaVar) {
-        return false;
+    public final void E(ArrayList arrayList, ArrayList arrayList2) {
+        if (arrayList2 == null) {
+            arrayList2 = new ArrayList();
+        }
+        ia iaVar = this.c;
+        iaVar.b = arrayList;
+        iaVar.c = arrayList2;
+        h28.a(iaVar, true).c(this);
     }
 }

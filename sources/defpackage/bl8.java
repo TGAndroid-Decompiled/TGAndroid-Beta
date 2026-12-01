@@ -1,203 +1,152 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class bl8 implements b24 {
-    public final hl8 a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class bl8 extends z6b {
+    public boolean a = false;
+    public final Paint b = new Paint(1);
+    public final int c = yfc.t0;
+    public long d = 0;
+    public boolean e = false;
+    public final RectF f = new RectF();
+    public float g;
+    public final boolean h;
+    public final vsb i;
 
-    public bl8(hl8 hl8Var) {
-        this.a = hl8Var;
+    public bl8(vsb vsbVar, boolean z) {
+        this.h = z;
+        this.i = vsbVar;
     }
 
     @Override
-    public final boolean A() {
-        return false;
+    public final void c(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final long a() {
-        return 0L;
+    public final void d() {
+        this.d = System.currentTimeMillis();
+        this.e = true;
+        invalidateSelf();
     }
 
     @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
+    public final void draw(Canvas canvas) {
+        int i;
+        float f;
+        int i2;
+        int M = gl.M(10.0f);
+        int M2 = ((gl.M(18.0f) - M) / 2) + getBounds().top;
+        if (!this.a) {
+            M2 += gl.M(1.0f);
+        }
+        int i3 = M2;
+        boolean z = this.h;
+        if (z) {
+            i = zsb.p9;
         } else {
-            z = false;
+            i = zsb.pa;
         }
-        hl8 hl8Var = this.a;
-        hl8Var.C0 = z;
-        hl8Var.e.requestLayout();
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        EditTextBoldCursor editField = this.a.c0.getEditField();
-        if (editField == null) {
-            return false;
+        int v0 = zsb.v0(i, this.i);
+        Paint paint = this.b;
+        paint.setColor(v0);
+        RectF rectF = this.f;
+        rectF.set(0.0f, i3, M, i3 + M);
+        float f2 = this.g;
+        float f3 = 0.5f;
+        if (f2 < 0.5f) {
+            f = jm9.e(f2, 0.5f, 1.0f, 35.0f);
+        } else {
+            f = ((f2 - 0.5f) * 35.0f) / 0.5f;
         }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        EditTextBoldCursor editField = this.a.c0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = bw3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void n() {
-        trb trbVar;
-        hl8 hl8Var = this.a;
-        Activity parentActivity = hl8Var.getParentActivity();
-        trbVar = ((e) hl8Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, trbVar, parentActivity);
-        String M0 = xd6.M0(2131752025, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        idVar.U = xd6.M0(2131752026, null);
-        alertDialog$Builder.j(xd6.M0(2131752056, null), new o28(this, (byte) 10));
-        alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        hm hmVar;
-        hl8 hl8Var = this.a;
-        EditTextBoldCursor editField = hl8Var.c0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                hmVar = new hm(document, editField.getPaint().getFontMetricsInt());
+        int i4 = (int) f;
+        int i5 = 0;
+        while (i5 < 3) {
+            int M3 = gl.M(9.2f);
+            float f4 = f3;
+            float f5 = this.g;
+            float M4 = (M3 + (gl.M(5.0f) * i5)) - (gl.M(5.0f) * f5);
+            if (i5 == 2) {
+                paint.setAlpha(Math.min(255, (int) ((f5 * 255.0f) / f4)));
+            } else if (i5 == 0) {
+                if (f5 > f4) {
+                    paint.setAlpha((int) ((1.0f - ((f5 - f4) / f4)) * 255.0f));
+                } else {
+                    paint.setAlpha(255);
+                }
             } else {
-                hmVar = new hm(j, editField.getPaint().getFontMetricsInt());
+                paint.setAlpha(255);
             }
-            hmVar.cacheType = hl8Var.S.c;
-            spannableString.setSpan(hmVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            ed4.g(e, true);
+            canvas.drawCircle(M4, (M / 2) + i3, gl.M(1.2f), paint);
+            i5++;
+            f3 = f4;
+        }
+        paint.setAlpha(255);
+        canvas.drawArc(rectF, i4, 360 - (i4 << 1), true, paint);
+        if (z) {
+            i2 = zsb.d6;
+        } else {
+            i2 = zsb.s8;
+        }
+        paint.setColor(zsb.w0(null, i2, false));
+        canvas.drawCircle(gl.M(4.0f), ((M / 2) + i3) - gl.M(2.0f), gl.M(1.0f), paint);
+        f();
+    }
+
+    @Override
+    public final void e() {
+        this.g = 0.0f;
+        this.e = false;
+    }
+
+    public final void f() {
+        if (this.e) {
+            if (!kr7.f(this.c).g()) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j = currentTimeMillis - this.d;
+                this.d = currentTimeMillis;
+                if (j > 50) {
+                    j = 50;
+                }
+                float f = this.g;
+                if (f >= 1.0f) {
+                    f = 0.0f;
+                    this.g = 0.0f;
+                }
+                float f2 = (((float) j) / 300.0f) + f;
+                this.g = f2;
+                if (f2 > 1.0f) {
+                    this.g = 1.0f;
+                }
+                a();
+                return;
+            }
+            gl.e3(new xi8(this, (byte) 2), 100L);
         }
     }
 
     @Override
-    public final boolean z() {
-        return this.a.C0;
+    public final int getIntrinsicHeight() {
+        return gl.M(18.0f);
     }
 
     @Override
-    public final void g(aac aacVar) {
+    public final int getIntrinsicWidth() {
+        return gl.M(20.0f);
     }
 
     @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void p() {
+    public final void setAlpha(int i) {
     }
 
     @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, w67 w67Var, boolean z, int i) {
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

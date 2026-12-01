@@ -1,19 +1,18 @@
 package defpackage;
-
-import android.content.Context;
-public final class a04 extends o24 {
-    public final a34 I;
-
-    public a04(a34 a34Var, Context context) {
-        super(a34Var, context, 1);
-        this.I = a34Var;
+public final class a04 extends pp8 {
+    @Override
+    public final void invalidate() {
+        if (rl5.b(this)) {
+            return;
+        }
+        super.invalidate();
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.I.K.invalidate();
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (rl5.b(this)) {
+            return;
         }
+        super.invalidate(i, i2, i3, i4);
     }
 }

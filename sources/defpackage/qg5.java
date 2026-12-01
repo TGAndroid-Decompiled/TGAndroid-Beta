@@ -1,26 +1,126 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qg5 extends c4 {
-    public static final Parcelable.Creator<qg5> CREATOR = new opd((byte) 3);
-    public final String a;
-    public final byte[] b;
-    public final int c;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+public final class qg5 extends pb9 {
+    public final Context c;
+    public final i0a d;
+    public og5 e;
+    public int f;
+    public boolean h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public final rg5 x;
 
-    public qg5(int i, String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
+    public qg5(rg5 rg5Var, Context context) {
+        this.x = rg5Var;
+        this.c = context;
+        i0a i0aVar = new i0a(true);
+        this.d = i0aVar;
+        i0aVar.a = new pg5(this);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.c(parcel, 3, this.b);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        u2f.s(parcel, r);
+    public final void A(vc9 vc9Var) {
+        View view = vc9Var.a;
+        if (view instanceof rm6) {
+            ((rm6) view).a();
+        }
+    }
+
+    @Override
+    public final boolean D(vc9 vc9Var) {
+        View view = vc9Var.a;
+        if ((!(view instanceof rm6) || !this.x.V1.contains(Long.valueOf(((rm6) view).getUserId()))) && vc9Var.f == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.f;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 2;
+        }
+        if (i == this.r) {
+            return 3;
+        }
+        if (i != this.w && i != this.s) {
+            return 0;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void f() {
+        this.f = 1;
+        i0a i0aVar = this.d;
+        int size = i0aVar.g.size();
+        if (size != 0) {
+            int i = this.f;
+            this.s = i;
+            this.f = size + 1 + i;
+        } else {
+            this.s = -1;
+        }
+        int size2 = i0aVar.e.size();
+        if (size2 != 0) {
+            int i2 = this.f;
+            this.w = i2;
+            this.f = size2 + 1 + i2;
+        } else {
+            this.w = -1;
+        }
+        int i3 = this.f;
+        this.f = i3 + 1;
+        this.r = i3;
+        super.f();
+    }
+
+    @Override
+    public final void t(defpackage.vc9 r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qg5.t(vc9, int):void");
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        rm6 rm6Var;
+        if (i != 0) {
+            Context context = this.c;
+            if (i != 1) {
+                if (i != 2) {
+                    rm6Var = new View(context);
+                } else {
+                    ?? view = new View(context);
+                    view.setLayoutParams(new hc9(-1, gl.M(56.0f)));
+                    rm6Var = view;
+                }
+            } else {
+                ?? m85Var = new m85(context, null);
+                xtb.h(zsb.ah, null, m85Var);
+                m85Var.setTextColor(zsb.Hh);
+                rm6Var = m85Var;
+            }
+        } else {
+            rm6 rm6Var2 = new rm6(this.c, 2, 2, false, null);
+            rm6Var2.setCustomRightImage(2131232200);
+            rm6Var2.setNameColor(zsb.w0(null, zsb.eh, false));
+            int w0 = zsb.w0(null, zsb.ch, false);
+            int w02 = zsb.w0(null, zsb.gh, false);
+            rm6Var2.P = true;
+            rm6Var2.I = w0;
+            rm6Var2.J = w02;
+            rm6Var2.setDividerColor(zsb.kh);
+            rm6Var = rm6Var2;
+        }
+        return new vc9(rm6Var);
     }
 }

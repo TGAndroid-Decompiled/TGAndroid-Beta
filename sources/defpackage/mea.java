@@ -1,30 +1,51 @@
 package defpackage;
+public final class mea {
+    public static final lea Companion = new Object();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
-public final class mea extends UndoView {
-    public final SessionsActivity k0;
-
-    public mea(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.k0 = sessionsActivity;
+    public mea(int i, String str, String str2, int i2, long j) {
+        if (15 == (i & 15)) {
+            this.a = str;
+            this.b = str2;
+            this.c = i2;
+            this.d = j;
+            return;
+        }
+        n1f.a(i, 15, kea.a.d());
+        throw null;
     }
 
-    @Override
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-            resetauthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.k0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new bo7(this, tL_authorization, (byte) 22));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        super.d(i, z);
+        if (!(obj instanceof mea)) {
+            return false;
+        }
+        mea meaVar = (mea) obj;
+        if (uu5.a(this.a, meaVar.a) && uu5.a(this.b, meaVar.b) && this.c == meaVar.c && this.d == meaVar.d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        long j = this.d;
+        return ((et2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)));
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public mea(long j, String str, String str2, int i) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

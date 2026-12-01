@@ -1,61 +1,25 @@
 package defpackage;
+public final class fj9 extends ky5 {
+    public final ly5 e;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class fj9 implements iqb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final hj9 d;
-
-    public fj9(hj9 hj9Var, Layout layout, int i, int i2) {
-        this.d = hj9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public fj9(ly5 ly5Var) {
+        this.e = ly5Var;
     }
 
     @Override
-    public final Layout a() {
-        return this.a;
+    public final boolean k() {
+        return false;
     }
 
     @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        mk0 mk0Var = this.d.f;
-        if (mk0Var != null) {
-            TL_iv.PageBlock pageBlock = mk0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                return cq9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
-            }
-            return "";
+    public final void l(Throwable th) {
+        Object v = j().v();
+        boolean z = v instanceof br2;
+        ly5 ly5Var = this.e;
+        if (z) {
+            ly5Var.resumeWith(i3f.a(((br2) v).a));
+        } else {
+            ly5Var.resumeWith(skd.a(v));
         }
-        return "";
-    }
-
-    @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
     }
 }

@@ -1,27 +1,29 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class xpc implements ggc {
+import android.app.Activity;
+import android.content.Intent;
+public final class xpc implements ed {
     public final byte a;
-    public final VoIPService b;
+    public final Activity b;
+    public final Intent c;
 
-    public xpc(VoIPService voIPService, byte b) {
+    public xpc(Activity activity, Intent intent, byte b) {
         this.a = b;
-        this.b = voIPService;
+        this.b = activity;
+        this.c = intent;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void r(hd hdVar, int i) {
         byte b = this.a;
-        VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
+        Intent intent = this.c;
+        Activity activity = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                activity.startActivity(intent);
                 return;
             default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                activity.startActivity(intent);
                 return;
         }
     }

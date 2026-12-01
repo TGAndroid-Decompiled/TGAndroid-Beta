@@ -1,106 +1,81 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class px9 extends Drawable {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final TextPaint c;
-    public int d;
-    public String e;
-    public final int f;
-    public int g;
-    public final short h;
+import java.nio.ByteBuffer;
+public final class px9 extends h2 {
+    public static final li4 n;
+    public static final li4 r;
+    public static final li4 s;
+    public static final li4 w;
+    public long e;
+    public long[] f;
+    public int h;
 
-    public px9(int i) {
-        String M0;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.g = 255;
-        this.h = (short) 255;
-        this.f = i;
-        jl9.o(textPaint, hl.M(11.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.M(1.0f));
-        if (i != 0) {
-            if (i != 2) {
-                M0 = xd6.M0(2131750800, null);
-            } else {
-                M0 = xd6.M0(2131744992, null);
+    static {
+        aa4 aa4Var = new aa4(px9.class, "SampleSizeBox.java");
+        n = aa4Var.e(aa4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        aa4Var.e(aa4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
+        aa4Var.e(aa4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
+        r = aa4Var.e(aa4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        aa4Var.e(aa4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
+        s = aa4Var.e(aa4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
+        w = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
+    }
+
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = tve.g(byteBuffer);
+        int a = b1e.a(tve.g(byteBuffer));
+        this.h = a;
+        if (this.e == 0) {
+            this.f = new long[a];
+            for (int i = 0; i < this.h; i++) {
+                this.f[i] = tve.g(byteBuffer);
             }
-        } else {
-            M0 = xd6.M0(2131745582, null);
         }
-        this.e = M0;
-        this.d = (int) Math.ceil(textPaint.measureText(M0));
     }
 
-    public final void a() {
-        String M0;
-        int i = this.f;
-        if (i != 0) {
-            if (i != 2) {
-                M0 = xd6.M0(2131750800, null);
-            } else {
-                M0 = xd6.M0(2131744992, null);
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.e);
+        if (this.e == 0) {
+            byteBuffer.putInt(this.f.length);
+            long[] jArr = this.f;
+            for (long j : jArr) {
+                byteBuffer.putInt((int) j);
             }
+            return;
+        }
+        byteBuffer.putInt(this.h);
+    }
+
+    @Override
+    public final long getContentSize() {
+        int i;
+        if (this.e == 0) {
+            i = this.f.length << 2;
         } else {
-            M0 = xd6.M0(2131745582, null);
+            i = 0;
         }
-        if (!M0.equals(this.e)) {
-            this.e = M0;
-            this.d = (int) Math.ceil(this.c.measureText(M0));
+        return i + 12;
+    }
+
+    public final String toString() {
+        int length;
+        a4d b = aa4.b(w, this, this);
+        rg9.a().getClass();
+        rg9.b(b);
+        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
+        pp1.r(aa4.b(n, this, this));
+        sb.append(this.e);
+        sb.append(";sampleCount=");
+        pp1.r(aa4.b(r, this, this));
+        if (this.e > 0) {
+            length = this.h;
+        } else {
+            length = this.f.length;
         }
-    }
-
-    public final void b(int i) {
-        this.c.setColor(i);
-        this.b.setColor(i);
-        this.g = Color.alpha(i);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        canvas.drawRoundRect(rectF, hl.M(2.0f), hl.M(2.0f), this.b);
-        canvas.drawText(this.e, rectF.left + hl.M(5.0f), rectF.top + hl.M(12.0f), this.c);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return hl.M(16.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return hl.M(10.0f) + this.d;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.h != i) {
-            int i2 = (int) ((i / 255.0f) * this.g);
-            this.b.setAlpha(i2);
-            this.c.setAlpha(i2);
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        return rw6.q(sb, length, "]");
     }
 }

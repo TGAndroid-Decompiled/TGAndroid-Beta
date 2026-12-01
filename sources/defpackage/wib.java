@@ -1,105 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public final class wib extends View {
-    public static final int h = 0;
-    public String a;
-    public Drawable b;
-    public boolean c;
+import android.os.SystemClock;
+import j$.util.Objects;
+public final class wib {
+    public final int a;
+    public Object b;
+    public int c;
     public int d;
-    public final mm e;
-    public final xib f;
+    public boolean e;
+    public long f;
+    public final aa0 g;
 
-    public wib(xib xibVar, Context context) {
-        super(context);
-        this.f = xibVar;
-        this.d = 0;
-        this.e = new mm(350L, this, new OvershootInterpolator(5.0f));
+    public wib(aa0 aa0Var, int i) {
+        this.g = aa0Var;
+        this.a = i;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (isPressed()) {
-            f = 1.0f;
+    public final void a() {
+        Object l;
+        long j;
+        aa0 aa0Var = this.g;
+        wwb wwbVar = (wwb) aa0Var.e;
+        wlb wlbVar = (wlb) aa0Var.f;
+        y74 y74Var = (y74) aa0Var.a;
+        zwb y0 = y74Var.y0();
+        if (y0.p()) {
+            l = null;
         } else {
-            f = 0.0f;
+            l = y0.l(y74Var.A());
         }
-        float e = ((1.0f - this.e.e(false, f)) * 0.2f) + 0.8f;
-        if (this.b != null) {
-            int height = getHeight() - getPaddingBottom();
-            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            canvas.scale(e, e, getWidth() / 2, (getPaddingTop() + height) / 2);
-            Drawable drawable = this.b;
-            if (drawable instanceof wl) {
-                ((wl) drawable).p(System.currentTimeMillis());
+        int k0 = y74Var.k0();
+        int L = y74Var.L();
+        long k = y74Var.k();
+        if (l != null && k0 == -1) {
+            y0.g(l, wwbVar);
+            k -= ghc.i0(wwbVar.e);
+            j = ghc.i0(wwbVar.d);
+        } else if (k0 != -1) {
+            j = y74Var.getDuration();
+        } else {
+            j = -9223372036854775807L;
+        }
+        boolean g = y74Var.g();
+        if (g && j != -9223372036854775807L && k >= j) {
+            ((ulb) aa0Var.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            boolean z = this.e;
+            int i = this.a;
+            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+                if (elapsedRealtime - this.f >= i) {
+                    ((t74) aa0Var.c).a.t1(new k74(2, new yib(3, i), 1003));
+                    return;
+                }
+                return;
             }
-            this.b.draw(canvas);
+            this.e = true;
+            this.f = elapsedRealtime;
+            this.b = l;
+            this.c = k0;
+            this.d = L;
+            wlbVar.g(3);
+            wlbVar.a.sendEmptyMessageDelayed(3, i);
+            return;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof wl) {
-            ((wl) drawable).b(this);
+        wlbVar.g(3);
+        if (g && j != -9223372036854775807L) {
+            wlbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil(((float) (j - k)) / y74Var.i().a));
         }
-        this.c = true;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof wl) {
-            ((wl) drawable).o(this);
-        }
-        this.c = false;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int M = hl.M(3.0f);
-        float f2 = 6.66f;
-        if (this.d == 0) {
-            f = 0.0f;
-        } else {
-            f = 6.66f;
-        }
-        int M2 = hl.M(f + 3.0f);
-        int M3 = hl.M(3.0f);
-        if (this.d != 0) {
-            f2 = 0.0f;
-        }
-        setPadding(M, M2, M3, hl.M(f2 + 3.0f));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.M(44.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(52.0f), 1073741824));
-    }
-
-    public void setDirection(int i) {
-        this.d = i;
-        invalidate();
-    }
-
-    public void setImageDrawable(Drawable drawable) {
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof wl) {
-            ((wl) drawable2).o(this);
-        }
-        this.b = drawable;
-        if ((drawable instanceof wl) && this.c) {
-            ((wl) drawable).b(this);
-        }
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        invalidate();
+        this.e = false;
     }
 }

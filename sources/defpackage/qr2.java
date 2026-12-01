@@ -1,40 +1,66 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-public final class qr2 extends h2 {
-    public static final yj3 f;
-    public List e;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.concurrent.Executor;
+public final class qr2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
+    public Runnable b;
+    public final sr2 d;
+    public final long a = SystemClock.uptimeMillis() + 10000;
+    public boolean c = false;
 
-    static {
-        f94 f94Var = new f94(qr2.class, "CompositionTimeToSample.java");
-        f94Var.e(f94Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
-        f = f94Var.e(f94Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
+    public qr2(sr2 sr2Var) {
+        this.d = sr2Var;
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = zzd.a(tue.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new pr2(zzd.a(tue.g(byteBuffer)), byteBuffer.getInt()));
+    public final void a(View view) {
+        if (!this.c) {
+            this.c = true;
+            view.getViewTreeObserver().addOnDrawListener(this);
         }
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (pr2 pr2Var : this.e) {
-            byteBuffer.putInt(pr2Var.a);
-            byteBuffer.putInt(pr2Var.b);
+    public final void execute(Runnable runnable) {
+        this.b = runnable;
+        View decorView = this.d.getWindow().getDecorView();
+        if (this.c) {
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                decorView.invalidate();
+                return;
+            } else {
+                decorView.postInvalidate();
+                return;
+            }
+        }
+        decorView.postOnAnimation(new od2(this, (byte) 12));
+    }
+
+    @Override
+    public final void onDraw() {
+        boolean z;
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
+            this.b = null;
+            px pxVar = this.d.s;
+            synchronized (pxVar.c) {
+                z = pxVar.b;
+            }
+            if (z) {
+                this.c = false;
+                this.d.getWindow().getDecorView().post(this);
+            }
+        } else if (SystemClock.uptimeMillis() > this.a) {
+            this.c = false;
+            this.d.getWindow().getDecorView().post(this);
         }
     }
 
     @Override
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
+    public final void run() {
+        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
     }
 }

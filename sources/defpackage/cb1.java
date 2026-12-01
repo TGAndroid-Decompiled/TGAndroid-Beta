@@ -1,16 +1,38 @@
 package defpackage;
 
-import android.animation.TimeInterpolator;
-public final class cb1 implements TimeInterpolator {
+import org.telegram.messenger.camera.CameraView;
+public final class cb1 implements Runnable {
     public final byte a;
+    public final CameraView.CameraGLThread b;
+
+    public cb1(CameraView.CameraGLThread cameraGLThread, byte b) {
+        this.a = b;
+        this.b = cameraGLThread;
+    }
 
     @Override
-    public final float getInterpolation(float f) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        CameraView.CameraGLThread cameraGLThread = this.b;
+        switch (b) {
             case 0:
-                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
+                CameraView.CameraGLThread.g(cameraGLThread);
+                return;
+            case 1:
+                CameraView.CameraGLThread.e(cameraGLThread);
+                return;
+            case 2:
+                CameraView.CameraGLThread.f(cameraGLThread);
+                return;
+            case 3:
+                CameraView.CameraGLThread.d(cameraGLThread);
+                return;
+            case 4:
+                CameraView.CameraGLThread.a(cameraGLThread);
+                return;
             default:
-                return f;
+                CameraView.CameraGLThread.b(cameraGLThread);
+                return;
         }
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class gm2 extends fm2 {
+public final class gm2 extends oyb {
+    public int s;
 }

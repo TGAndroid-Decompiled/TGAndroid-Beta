@@ -1,63 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class wcb extends mmc {
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+public final class wcb implements xcb, z0d {
     public final byte a;
-    public final Context b;
-    public final udb c;
+    public final File b;
 
-    public wcb(udb udbVar, Context context, byte b) {
+    public wcb(File file, byte b) {
         this.a = b;
-        this.c = udbVar;
-        this.b = context;
+        this.b = file;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((pdb) view).b(i2);
-                return;
+    public final InputStream b() {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 2:
+                return new FileInputStream(file);
+            case 3:
+                if (!file.exists()) {
+                    return null;
+                }
+                return new FileInputStream(file);
+            case 4:
+                if (!file.exists()) {
+                    return null;
+                }
+                return new FileInputStream(file);
             default:
-                ((pdb) view).b(i2);
-                return;
+                return new FileInputStream(file);
         }
     }
 
     @Override
-    public final View d(int i) {
+    public final Bitmap h(BitmapFactory.Options options) {
         byte b = this.a;
-        Context context = this.b;
-        udb udbVar = this.c;
+        File file = this.b;
         switch (b) {
             case 0:
-                return new pdb(udbVar, context);
+                return BitmapFactory.decodeFile(file.getPath(), options);
             default:
-                return new pdb(udbVar, context);
-        }
-    }
-
-    @Override
-    public final int e() {
-        switch (this.a) {
-            case 0:
-                return 2;
-            default:
-                return 1;
-        }
-    }
-
-    @Override
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    return 0;
-                }
-                return this.c.G1;
-            default:
-                return 5;
+                return BitmapFactory.decodeFile(file.getPath(), options);
         }
     }
 }

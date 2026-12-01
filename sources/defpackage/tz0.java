@@ -1,19 +1,54 @@
 package defpackage;
-public final class tz0 {
-    public final uz0 a;
-    public final String b;
+
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tz0 implements Runnable {
+    public final byte a;
+    public final Object b;
     public final int c;
     public final int d;
-    public mz0 e;
-    public mz0 f;
-    public int g;
-    public long h;
-    public boolean i;
+    public final Object e;
+    public final Object f;
 
-    public tz0(uz0 uz0Var, String str, int i, int i2) {
-        this.a = uz0Var;
-        this.b = str;
+    public tz0(int i, TLRPC.User user, TLRPC.Document document, int i2, ku0 ku0Var) {
+        this.a = (byte) 9;
         this.c = i;
+        this.b = user;
+        this.f = document;
+        this.d = i2;
+        this.e = ku0Var;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tz0.run():void");
+    }
+
+    public tz0(j01 j01Var, int i, Object obj, int i2, a01 a01Var, byte b) {
+        this.a = b;
+        this.b = j01Var;
+        this.c = i;
+        this.f = obj;
+        this.d = i2;
+        this.e = a01Var;
+    }
+
+    public tz0(Object obj, Object obj2, int i, Object obj3, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.f = obj2;
+        this.c = i;
+        this.e = obj3;
+        this.d = i2;
+    }
+
+    public tz0(MediaController mediaController, int i, TLRPC.TL_error tL_error, TLObject tLObject, int i2) {
+        this.a = (byte) 2;
+        this.b = mediaController;
+        this.c = i;
+        this.f = tL_error;
+        this.e = tLObject;
         this.d = i2;
     }
 }

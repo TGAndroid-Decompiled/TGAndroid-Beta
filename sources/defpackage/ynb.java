@@ -1,10 +1,15 @@
 package defpackage;
-public final class ynb {
-    public final String a;
-    public final fp6 b;
 
-    public ynb(String str, fp6 fp6Var) {
-        this.a = str;
-        this.b = fp6Var;
-    }
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
+public interface ynb {
+    rnb c(TL_iv.pageTableCell pagetablecell, int i);
+
+    Paint getHeaderPaint();
+
+    Paint getLinePaint();
+
+    Paint getStripPaint();
+
+    void j(rnb rnbVar, int i);
 }

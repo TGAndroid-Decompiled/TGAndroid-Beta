@@ -1,19 +1,29 @@
 package defpackage;
-public final class yn4 extends lx2 {
-    public zn4 a;
-    public Object b;
-    public final zn4 c;
-    public int d;
 
-    public yn4(zn4 zn4Var, kx2 kx2Var) {
-        super(kx2Var);
-        this.c = zn4Var;
+import android.view.View;
+public final class yn4 implements View.OnClickListener {
+    public final byte a;
+    public final io4 b;
+
+    public yn4(io4 io4Var, byte b) {
+        this.a = b;
+        this.b = io4Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.c(null, this);
+    public final void onClick(View view) {
+        byte b = this.a;
+        io4 io4Var = this.b;
+        switch (b) {
+            case 0:
+                io4Var.f();
+                return;
+            case 1:
+                io4Var.f();
+                return;
+            default:
+                io4Var.f();
+                return;
+        }
     }
 }

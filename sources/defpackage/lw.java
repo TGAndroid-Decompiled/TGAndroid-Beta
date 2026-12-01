@@ -1,155 +1,42 @@
 package defpackage;
 
+import android.app.Activity;
 import android.view.View;
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.ui.o;
-public final class lw implements jg8 {
-    public final TLRPC.WebPage a;
-    public final List b;
-    public final o c;
+public final class lw extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
+    public final boolean d;
 
-    public lw(o oVar, TLRPC.WebPage webPage, List list) {
-        this.c = oVar;
-        this.a = webPage;
-        this.b = list;
-    }
-
-    @Override
-    public final boolean a(int i) {
-        if (i < this.b.size() && i >= 0 && cx.g(this.a, get(i))) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final File b(int i) {
-        TLRPC.Document a;
-        TLRPC.PhotoSize x;
-        if (i < this.b.size() && i >= 0) {
-            TL_iv.PageBlock pageBlock = get(i);
-            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            TLRPC.WebPage webPage = this.a;
-            if (z) {
-                TLRPC.Photo e = cx.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                if (e != null && (x = zc4.x(e.sizes, hl.Z0(false), false, null, false)) != null) {
-                    return cx.c(x);
-                }
-            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = cx.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-                return cx.c(a);
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final String c(int i) {
-        TLObject d = d(i);
-        if (d instanceof TLRPC.Photo) {
-            d = zc4.x(((TLRPC.Photo) d).sizes, hl.Z0(false), false, null, false);
-        }
-        return zc4.s(null, d);
-    }
-
-    @Override
-    public final TLObject d(int i) {
-        if (i < this.b.size() && i >= 0) {
-            TL_iv.PageBlock pageBlock = get(i);
-            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-            TLRPC.WebPage webPage = this.a;
-            if (z) {
-                return cx.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-            }
-            if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                return cx.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean e(int i) {
-        if (i < this.b.size() && i >= 0 && !cx.g(this.a, get(i))) {
-            dx dxVar = this.c.v0[0].c;
-            TL_iv.PageBlock pageBlock = get(i);
-            dxVar.getClass();
-            if (dx.I(pageBlock) == 5) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        TLRPC.PhotoSize x;
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize x2 = zc4.x(((TLRPC.Photo) tLObject).sizes, hl.Z0(false), false, null, false);
-            if (x2 != null) {
-                int i = x2.size;
-                iArr[0] = i;
-                if (i == 0) {
-                    iArr[0] = -1;
-                }
-                return x2;
-            }
-            iArr[0] = -1;
-            return null;
-        } else if (!(tLObject instanceof TLRPC.Document) || (x = zc4.x(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
-            return null;
+    public lw(o oVar, Activity activity, boolean z) {
+        super(activity);
+        int i;
+        this.d = z;
+        setTag(90);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        if (z) {
+            i = 2131746637;
         } else {
-            int i2 = x.size;
-            iArr[0] = i2;
-            if (i2 == 0) {
-                iArr[0] = -1;
-            }
-            return x;
+            i = 2131746638;
         }
+        nf4.v(12.0f, i, 1, textView, null);
+        textView.setGravity(17);
+        textView.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
+        addView(textView, rxe.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        textView2.setTextSize(1, 12.0f);
+        textView2.setGravity(19);
+        textView2.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
+        addView(textView2, rxe.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final Object g() {
-        return this.a;
-    }
-
-    @Override
-    public final TL_iv.PageBlock get(int i) {
-        return (TL_iv.PageBlock) this.b.get(i);
-    }
-
-    @Override
-    public final List getAll() {
-        return this.b;
-    }
-
-    @Override
-    public final void h(TL_iv.PageBlock pageBlock) {
-        o oVar = this.c;
-        int childCount = oVar.v0[0].b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = oVar.v0[0].b.getChildAt(i);
-            if (childAt instanceof pv) {
-                pv pvVar = (pv) childAt;
-                int indexOf = pvVar.e.items.indexOf(pageBlock);
-                if (indexOf != -1) {
-                    pvVar.b.x(indexOf, false);
-                    return;
-                }
-            }
-        }
-    }
-
-    @Override
-    public final java.lang.CharSequence i(int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lw.i(int):java.lang.CharSequence");
-    }
-
-    @Override
-    public final int j() {
-        return this.b.size();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(44.0f), 1073741824));
     }
 }

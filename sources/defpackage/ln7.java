@@ -1,22 +1,18 @@
 package defpackage;
+public final class ln7 {
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int f;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.view.View;
-public final class ln7 extends View.BaseSavedState {
-    public static final Parcelable.Creator<ln7> CREATOR = new rz6((byte) 4);
-    public int a;
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" scrollPosition=");
-        return jl9.k(sb, this.a, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.a);
+    public ln7(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = i4;
     }
 }

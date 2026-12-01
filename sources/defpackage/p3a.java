@@ -1,39 +1,42 @@
 package defpackage;
+public final class p3a {
+    public final s3a a;
+    public final s3a b;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLRPC;
-public final class p3a implements ngc {
-    public final byte a;
-    public final LinkedHashSet b;
-    public final Runnable c;
-
-    public p3a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = linkedHashSet;
-        this.c = runnable;
+    public p3a(s3a s3aVar, s3a s3aVar2) {
+        this.a = s3aVar;
+        this.b = s3aVar2;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        LinkedHashSet linkedHashSet = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                if (arrayList != null) {
-                    linkedHashSet.addAll(arrayList);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && p3a.class == obj.getClass()) {
+                p3a p3aVar = (p3a) obj;
+                if (this.a.equals(p3aVar.a) && this.b.equals(p3aVar.b)) {
+                    return true;
                 }
-                runnable.run();
-                return;
-            default:
-                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
-                if (tL_emojiList != null) {
-                    linkedHashSet.addAll(tL_emojiList.document_id);
-                }
-                runnable.run();
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("[");
+        s3a s3aVar = this.a;
+        sb.append(s3aVar);
+        s3a s3aVar2 = this.b;
+        if (s3aVar.equals(s3aVar2)) {
+            str = "";
+        } else {
+            str = ", " + s3aVar2;
+        }
+        return m00.k(sb, str, "]");
     }
 }

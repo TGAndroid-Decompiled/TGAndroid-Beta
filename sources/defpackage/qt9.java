@@ -1,33 +1,24 @@
 package defpackage;
 
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_phone;
-public final class qt9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
-    public final ut9 a;
+import android.content.Context;
+import java.io.File;
+public final class qt9 {
+    public final Context a;
+    public final ut5 b;
+    public File c;
+    public st9 d;
+    public xt9 e;
+    public tt9 f;
+    public ut9 g;
+    public int h;
+    public boolean i = true;
+    public boolean j;
+    public th4 k;
+    public hpb l;
+    public t25 m;
 
-    public qt9(ut9 ut9Var) {
-        this.a = ut9Var;
-    }
-
-    @Override
-    public final void run(long j, int[] iArr) {
-        ut9 ut9Var = this.a;
-        if (ut9Var.P == null) {
-            return;
-        }
-        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
-        getgroupparticipants.call = ut9Var.f;
-        getgroupparticipants.offset = "";
-        int i = 0;
-        while (i < iArr.length) {
-            i = se4.g(iArr[i], i, 1, getgroupparticipants.sources);
-        }
-        ConnectionsManager.getInstance(ut9Var.e).sendRequest(getgroupparticipants, new za7(ut9Var, iArr, j, (byte) 15));
-    }
-
-    @Override
-    public final void run(int i, String str) {
-        this.a.s(i, str);
+    public qt9(Context context, ut5 ut5Var) {
+        this.a = context;
+        this.b = ut5Var;
     }
 }

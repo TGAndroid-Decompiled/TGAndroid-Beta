@@ -1,17 +1,18 @@
 package defpackage;
-public final class erd implements cu7 {
-    public static final erd a = new Object();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class erd {
+    public static final int a = 0;
 
     static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
+        erd.class.getClassLoader();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        throw new ClassCastException();
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

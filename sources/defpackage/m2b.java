@@ -1,34 +1,99 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class m2b extends ReplacementSpan {
-    public final Paint a;
-    public final mob b;
-    public final int c;
+import android.os.Bundle;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class m2b implements Runnable {
+    public final byte a;
+    public final yx0[] b;
+    public final TL_stars.StarsTransaction c;
+    public final long d;
 
-    public m2b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(xrb.p1(0.1f, i));
-        this.b = new mob(str, 13.0f, hl.o());
+    public m2b(yx0[] yx0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
+        this.a = (byte) 3;
+        this.b = yx0VarArr;
+        this.d = j;
+        this.c = starsTransaction;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = hl.P;
-        int i6 = i3 + i5;
-        rectF.set(f, (i6 - hl.M(20.0f)) / 2.0f, hl.M(12.0f) + f + this.b.c, (hl.M(20.0f) + i6) / 2.0f);
-        canvas.drawRoundRect(rectF, hl.M(4.0f), hl.M(4.0f), this.a);
-        int i7 = this.c;
-        this.b.c(f + hl.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TL_stars.StarsTransaction starsTransaction = this.c;
+        yx0[] yx0VarArr = this.b;
+        switch (b) {
+            case 0:
+                yx0VarArr[0].dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        S.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        S.presentFragment(ov1.fa(j));
+                        return;
+                    }
+                }
+                return;
+            case 1:
+                yx0VarArr[0].dismiss();
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        S2.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        S2.presentFragment(ov1.fa(j));
+                        return;
+                    }
+                }
+                return;
+            case 2:
+                yx0VarArr[0].dismiss();
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        S3.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        S3.presentFragment(ov1.fa(j));
+                        return;
+                    }
+                }
+                return;
+            case 3:
+                yx0VarArr[0].dismiss();
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", -j);
+                    bundle.putInt("message_id", starsTransaction.msg_id);
+                    S4.presentFragment(new ov1(bundle));
+                    return;
+                }
+                return;
+            default:
+                yx0VarArr[0].dismiss();
+                e S5 = LaunchActivity.S();
+                if (S5 != null) {
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        S5.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        S5.presentFragment(ov1.fa(j));
+                        return;
+                    }
+                }
+                return;
+        }
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (hl.M(12.0f) + this.b.c);
+    public m2b(yx0[] yx0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
+        this.a = b;
+        this.b = yx0VarArr;
+        this.c = starsTransaction;
+        this.d = j;
     }
 }

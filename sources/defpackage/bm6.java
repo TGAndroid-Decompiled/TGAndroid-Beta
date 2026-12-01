@@ -1,28 +1,14 @@
 package defpackage;
 
-import android.view.View;
-public final class bm6 implements Runnable {
-    public final lm6 a;
+import java.util.logging.Logger;
+public final class bm6 extends r00 {
+    public static final Logger r = Logger.getLogger(bm6.class.getName());
 
-    public bm6(lm6 lm6Var) {
-        this.a = lm6Var;
+    public bm6(java.io.BufferedInputStream r28, long r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bm6.<init>(java.io.BufferedInputStream, long):void");
     }
 
-    @Override
-    public final void run() {
-        lm6 lm6Var = this.a;
-        if (lm6Var.b == null) {
-            return;
-        }
-        for (int i = 0; i < lm6Var.b.getChildCount(); i++) {
-            View childAt = lm6Var.b.getChildAt(i);
-            if (childAt instanceof im6) {
-                im6 im6Var = (im6) childAt;
-                if (im6Var.J) {
-                    im6Var.b(im6Var.n, im6Var.r);
-                }
-            }
-        }
-        hl.e3(this, 500L);
+    public static long b(defpackage.cm6 r29, long r30, defpackage.h21 r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bm6.b(cm6, long, h21):long");
     }
 }

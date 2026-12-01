@@ -1,26 +1,34 @@
 package defpackage;
-public final class k80 extends rz2 {
-    public final l80 a;
+public final class k80 extends er2 {
+    public final fa0 a;
 
-    public k80(l80 l80Var) {
-        this.a = l80Var;
+    public k80(fa0 fa0Var) {
+        dr2 dr2Var = dr2.a;
+        this.a = fa0Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (obj != this) {
+            if (obj instanceof er2) {
+                if (this.a.equals(((k80) ((er2) obj)).a)) {
+                    Object obj2 = dr2.a;
+                    if (obj2.equals(obj2)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        if (obj instanceof rz2) {
-            return this.a.equals(((k80) ((rz2) obj)).a);
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ dr2.a.hashCode();
     }
 
     public final String toString() {
-        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + dr2.a + "}";
     }
 }

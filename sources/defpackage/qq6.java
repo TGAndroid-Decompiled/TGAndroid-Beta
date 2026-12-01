@@ -1,161 +1,94 @@
 package defpackage;
 
-import android.app.DownloadManager;
-import android.content.ContentValues;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Environment;
-import android.provider.MediaStore;
-import android.text.TextUtils;
-import android.webkit.MimeTypeMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.concurrent.CountDownLatch;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class qq6 implements hq7 {
-    public k5 a;
-    public id b;
-    public ArrayList c;
-    public HashMap d;
-    public float e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public CountDownLatch r;
-    public oh7 s;
-    public boolean w;
+import org.telegram.tgnet.tl.TL_update;
+public final class qq6 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final gr7 d;
 
-    public final void a(java.io.File r28, java.io.File r29, java.lang.String r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qq6.a(java.io.File, java.io.File, java.lang.String):void");
-    }
-
-    public final boolean b(a77 a77Var) {
-        TLRPC.MessageMedia n1;
-        TLRPC.Photo photo;
-        TLRPC.PhotoSize x;
-        ?? r2;
-        ?? r6;
-        boolean z = false;
-        if (!a77Var.D3() || (n1 = a77.n1(a77Var.k)) == null || (photo = n1.photo) == null || n1.document == null || (x = zc4.x(photo.sizes, hl.Z0(true), false, null, true)) == null) {
-            return false;
-        }
-        zc4.H(this.a.a);
-        File K = zc4.K(x, null, false, true);
-        File K2 = zc4.K(n1.document, null, false, true);
-        if (K != null && K.exists()) {
-            r2 = 0;
-        } else {
-            r2 = 1;
-        }
-        if (K2 != null && K2.exists()) {
-            r6 = 0;
-        } else {
-            r6 = 1;
-        }
-        int i = r2 + r6;
-        if (i > 0) {
-            this.r = new CountDownLatch(i);
-            hl.d3(new kt6(this, (boolean) r2, x, a77Var, n1.photo, (boolean) r6, n1.document));
-            this.r.await();
-        }
-        if (!this.f) {
-            if (K == null || !K.exists()) {
-                K = zc4.K(x, null, true, true);
-            }
-            if (K2 == null || !K2.exists()) {
-                K2 = zc4.K(n1.document, null, true, true);
-            }
-            if (K != null && K.exists() && K2 != null && K2.exists()) {
-                String E = zc4.E(K);
-                if (TextUtils.isEmpty(E)) {
-                    E = "jpg";
-                }
-                String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(E.toLowerCase());
-                if (TextUtils.isEmpty(mimeTypeFromExtension)) {
-                    mimeTypeFromExtension = "image/jpeg";
-                }
-                String q0 = hl.q0(0, E);
-                if (Build.VERSION.SDK_INT >= 29) {
-                    ContentValues contentValues = new ContentValues();
-                    Uri contentUri = MediaStore.Downloads.getContentUri("external_primary");
-                    contentValues.put("relative_path", new File(Environment.DIRECTORY_DOWNLOADS, "Telegram") + File.separator);
-                    contentValues.put("_display_name", q0);
-                    contentValues.put("mime_type", mimeTypeFromExtension);
-                    Uri insert = a.b.getContentResolver().insert(contentUri, contentValues);
-                    if (insert != null) {
-                        OutputStream openOutputStream = a.b.getContentResolver().openOutputStream(insert);
-                        if (openOutputStream != null) {
-                            try {
-                                MediaController.M0(K, K2, openOutputStream, null);
-                                z = !this.f;
-                                openOutputStream.close();
-                            } catch (Throwable th) {
-                                try {
-                                    openOutputStream.close();
-                                } catch (Throwable th2) {
-                                    th.addSuppressed(th2);
-                                }
-                                throw th;
-                            }
-                        }
-                        if (z) {
-                            this.n++;
-                        } else {
-                            try {
-                                a.b.getContentResolver().delete(insert, null, null);
-                            } catch (Exception unused) {
-                            }
-                        }
-                    }
-                } else {
-                    File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Telegram");
-                    file.mkdirs();
-                    File file2 = new File(file, q0);
-                    if (!file2.exists()) {
-                        file2.createNewFile();
-                    }
-                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                    try {
-                        MediaController.M0(K, K2, fileOutputStream, null);
-                        fileOutputStream.close();
-                        if (this.f) {
-                            file2.delete();
-                        } else {
-                            ((DownloadManager) a.b.getSystemService("download")).addCompletedDownload(file2.getName(), file2.getName(), false, mimeTypeFromExtension, file2.getAbsolutePath(), file2.length(), true);
-                            this.n++;
-                        }
-                    } catch (Throwable th3) {
-                        try {
-                            fileOutputStream.close();
-                        } catch (Throwable th4) {
-                            th3.addSuppressed(th4);
-                        }
-                        throw th3;
-                    }
-                }
-                float size = (100.0f / this.c.size()) + this.e;
-                this.e = size;
-                hl.d3(new oq6(this, (int) size, (byte) 3));
-                return true;
-            }
-        }
-        return true;
+    public qq6(gr7 gr7Var, int i, int i2, byte b) {
+        this.a = b;
+        this.d = gr7Var;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        HashMap hashMap = this.d;
-        if (i != lq7.Y1 && i != lq7.Z1) {
-            if (i == lq7.X1 && hashMap.containsKey((String) objArr[0])) {
-                hl.d3(new oq6(this, (int) b00.B(((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue()), this.c.size(), 100.0f, this.e), (byte) 0));
-            }
-        } else if (hashMap.remove((String) objArr[0]) != null) {
-            this.r.countDown();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        gr7 gr7Var = this.d;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                gl.d3(new tz0((MediaController) gr7Var, this.b, tL_error, tLObject, this.c));
+                return;
+            case 1:
+                fg7 fg7Var = (fg7) gr7Var;
+                LongSparseIntArray longSparseIntArray = fg7Var.P0;
+                int i = 0;
+                if (tL_error == null) {
+                    TLRPC.updates_Difference updates_difference = (TLRPC.updates_Difference) tLObject;
+                    if (updates_difference instanceof TLRPC.TL_updates_differenceTooLong) {
+                        gl.d3(new oq1(fg7Var, updates_difference, this.b, this.c, (byte) 7));
+                        return;
+                    }
+                    if (updates_difference instanceof TLRPC.TL_updates_differenceSlice) {
+                        TLRPC.TL_updates_state tL_updates_state = updates_difference.intermediate_state;
+                        fg7Var.Y0(tL_updates_state.pts, tL_updates_state.date, tL_updates_state.qts, true);
+                    }
+                    fl6 fl6Var = new fl6();
+                    fl6 fl6Var2 = new fl6();
+                    for (int i2 = 0; i2 < updates_difference.users.size(); i2++) {
+                        TLRPC.User user = updates_difference.users.get(i2);
+                        fl6Var.k(user.id, user);
+                    }
+                    for (int i3 = 0; i3 < updates_difference.chats.size(); i3++) {
+                        TLRPC.Chat chat = updates_difference.chats.get(i3);
+                        fl6Var2.k(chat.id, chat);
+                    }
+                    ArrayList arrayList = new ArrayList();
+                    if (!updates_difference.other_updates.isEmpty()) {
+                        while (i < updates_difference.other_updates.size()) {
+                            TLRPC.Update update = updates_difference.other_updates.get(i);
+                            if (update instanceof TL_update.TL_updateMessageID) {
+                                arrayList.add((TL_update.TL_updateMessageID) update);
+                                updates_difference.other_updates.remove(i);
+                            } else {
+                                if (fg7.V1(update) == 2) {
+                                    long S1 = fg7.S1(update);
+                                    int i4 = longSparseIntArray.get(S1);
+                                    if (i4 == 0 && (i4 = fg7Var.getMessagesStorage().O(S1)) != 0) {
+                                        longSparseIntArray.put(S1, i4);
+                                    }
+                                    if (i4 != 0 && fg7.T1(update) <= i4) {
+                                        updates_difference.other_updates.remove(i);
+                                    }
+                                }
+                                i++;
+                            }
+                            i--;
+                            i++;
+                        }
+                    }
+                    gl.d3(new sq6(fg7Var, updates_difference, (byte) 20));
+                    fg7Var.getMessagesStorage().a.c(new hz4(fg7Var, updates_difference, arrayList, fl6Var, fl6Var2, (byte) 22));
+                    return;
+                }
+                fg7Var.Y1 = false;
+                fg7Var.getConnectionsManager().setIsUpdating(false);
+                zd4.b("received: isUpdating = false");
+                return;
+            default:
+                gl.d3(new cka((coa) gr7Var, tL_error, this.b, this.c, tLObject, (byte) 0));
+                return;
         }
     }
 }

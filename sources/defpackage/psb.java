@@ -1,67 +1,133 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
-public final class psb {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public trb f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public ssb n;
-    public tsb o;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class psb extends Drawable {
+    public final byte a = 1;
+    public final int b;
+    public final int c;
+    public Object d;
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        if (weakReference != null && weakReference.get() == null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        trb trbVar = this.f;
-        if (trbVar == null) {
-            WeakReference weakReference = this.e;
-            if (weakReference != null) {
-                trbVar = (trb) weakReference.get();
-            } else {
-                trbVar = null;
-            }
-        }
-        return vsb.P(i, i2, b, f, trbVar);
-    }
-
-    public final void c(int i, int i2, int i3, float f, trb trbVar) {
-        this.a = i;
-        this.b = i2;
+    public psb(int i, int i2, int i3) {
+        this.b = i;
         this.c = i3;
-        this.d = f;
-        if (trbVar == null) {
-            this.e = null;
-            this.f = null;
-            return;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(i);
+        paint.setColor(i2);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int i;
+        float f;
+        byte b = this.a;
+        int i2 = this.c;
+        switch (b) {
+            case 0:
+                Rect bounds = getBounds();
+                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
+                return;
+            default:
+                Rect bounds2 = getBounds();
+                int i3 = this.b;
+                if (i3 == 7) {
+                    RectF rectF = (RectF) this.d;
+                    if (rectF == null) {
+                        rectF = new RectF();
+                        this.d = rectF;
+                    }
+                    rectF.set(bounds2);
+                    if (i2 <= 0) {
+                        f = gl.M(6.0f);
+                    } else {
+                        f = i2;
+                    }
+                    canvas.drawRoundRect((RectF) this.d, f, f, zsb.z);
+                    return;
+                }
+                if (i3 != 1 && i3 != 6) {
+                    if (i3 == 3) {
+                        i = Math.max(bounds2.width(), bounds2.height()) / 2;
+                    } else {
+                        i = (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
+                    }
+                } else {
+                    if (i2 <= 0) {
+                        i2 = gl.M(20.0f);
+                    }
+                    i = i2;
+                }
+                canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, zsb.z);
+                return;
         }
-        Class<?> cls = trbVar.getClass();
-        if (!cls.isSynthetic() && !cls.getName().contains("$$Lambda") && !cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = new WeakReference(trbVar);
-            this.f = null;
-            return;
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return this.c + this.b;
+            default:
+                return super.getIntrinsicHeight();
         }
-        this.e = null;
-        this.f = trbVar;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return this.c + this.b;
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            default:
+                return 0;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                ((Paint) this.d).setAlpha(i);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                ((Paint) this.d).setColorFilter(colorFilter);
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public psb(int i, int i2) {
+        this.b = i;
+        this.c = i2;
     }
 }

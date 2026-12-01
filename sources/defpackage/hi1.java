@@ -1,57 +1,29 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class hi1 implements TextWatcher {
-    public final byte a;
+import android.widget.Toast;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
+public final class hi1 implements ResultCallback {
+    public final int a;
+    public final ii1 b;
 
-    public hi1(nbc nbcVar) {
-        this.a = (byte) 2;
+    public hi1(ii1 ii1Var, int i) {
+        this.b = ii1Var;
+        this.a = i;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
+    public final void onComplete(Object obj) {
+        kr7.f(this.a).d(new l31(this, (List) obj, (byte) 24));
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public hi1(byte b) {
-        this.a = b;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(Editable editable) {
-    }
-
-    private final void c(Editable editable) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void g(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void h(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void i(int i, int i2, int i3, CharSequence charSequence) {
+    public final void onError(Throwable th) {
     }
 }

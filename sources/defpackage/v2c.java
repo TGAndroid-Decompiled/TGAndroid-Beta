@@ -1,17 +1,18 @@
 package defpackage;
-public final class v2c extends pw5 {
-    public final r3c T;
-
-    public v2c(r3c r3cVar, q3c q3cVar) {
-        super(q3cVar);
-        this.T = r3cVar;
-    }
+public final class v2c extends sra {
+    public boolean m0;
 
     @Override
-    public final boolean r() {
-        if (this.T.y > 0) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        Q();
+        if (getKeyboardHeight() == 0 && !this.m0) {
+            int i3 = fg7.d1().getInt("kbd_height", gl.M(200.0f));
+            this.f = i3;
+            setPadding(0, 0, 0, i3);
+        } else {
+            this.m0 = true;
+            setPadding(0, 0, 0, 0);
         }
-        return false;
+        super.onMeasure(i, i2);
     }
 }

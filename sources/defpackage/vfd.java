@@ -1,46 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class vfd extends v15 {
-    public final Context F;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class vfd extends c4 {
+    public static final Parcelable.Creator<vfd> CREATOR = new bfd((byte) 11);
+    public final long a;
 
-    public vfd(ie4 ie4Var, b25 b25Var, c25 c25Var, Context context, Looper looper) {
-        super(45, ie4Var, b25Var, c25Var, context, looper);
-        this.F = context;
+    public vfd(long j) {
+        this.a = j;
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vfd) || this.a != ((vfd) obj).a) {
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        if (queryLocalInterface instanceof nle) {
-            return (nle) queryLocalInterface;
-        }
-        return new nle(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 12200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
-    }
-
-    @Override
-    public final boolean x() {
         return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        u3f.s(parcel, r);
     }
 }

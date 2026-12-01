@@ -1,30 +1,37 @@
 package defpackage;
+
+import org.telegram.ui.Dictation.DictationAsr;
 public final class jn3 implements Runnable {
     public final byte a;
-    public final on3 b;
-    public final String c;
+    public final boolean[] b;
+    public final s7c c;
 
-    public jn3(on3 on3Var, String str, byte b) {
+    public jn3(boolean[] zArr, s7c s7cVar, byte b) {
         this.a = b;
-        this.b = on3Var;
-        this.c = str;
+        this.b = zArr;
+        this.c = s7cVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        on3 on3Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                on3Var.D(str);
+                boolean[] zArr = this.b;
+                s7c s7cVar = this.c;
+                sn3[] sn3VarArr = DictationAsr.a;
+                if (!zArr[0]) {
+                    s7cVar.a(null, null, true);
+                    return;
+                }
                 return;
             default:
-                on3Var.L = str;
-                om3 om3Var = new om3(p7c.F0(p7c.K0(str, null, null)), 0L, null, false);
-                om3Var.e = str;
-                om3Var.f = 2131232495;
-                on3Var.c(om3Var);
+                boolean[] zArr2 = this.b;
+                s7c s7cVar2 = this.c;
+                sn3[] sn3VarArr2 = DictationAsr.a;
+                if (!zArr2[0]) {
+                    s7cVar2.a(null, null, true);
+                    return;
+                }
                 return;
         }
     }

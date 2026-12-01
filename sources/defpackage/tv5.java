@@ -1,16 +1,28 @@
 package defpackage;
-public abstract class tv5 extends zg0 {
-    static {
-        qg6.a(tv5.class);
+
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tv5 implements RequestDelegate {
+    public final byte a;
+    public final wv5 b;
+
+    public tv5(wv5 wv5Var, byte b) {
+        this.a = b;
+        this.b = wv5Var;
     }
 
-    public static byte[] d(String str) {
-        byte[] bArr = new byte[4];
-        if (str != null) {
-            for (int i = 0; i < Math.min(4, str.length()); i++) {
-                bArr[i] = (byte) str.charAt(i);
-            }
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        wv5 wv5Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new uv5(wv5Var, tL_error, tLObject, (byte) 0));
+                return;
+            default:
+                gl.d3(new tj5(wv5Var, tL_error, (byte) 11));
+                return;
         }
-        return bArr;
     }
 }

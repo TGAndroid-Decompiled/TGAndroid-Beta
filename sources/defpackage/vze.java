@@ -1,37 +1,21 @@
 package defpackage;
-public final class vze extends jbe {
-    private static final vze zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? jbeVar = new jbe();
-        zzb = jbeVar;
-        jbe.k(vze.class, jbeVar);
-    }
+import java.io.Serializable;
+public enum vze {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(xse.class, xse.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    public static vze n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new l9e(zzb);
-                }
-                return new jbe();
-            }
-            return new bke(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", e0e.i});
-        }
-        return (byte) 1;
+    vze(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

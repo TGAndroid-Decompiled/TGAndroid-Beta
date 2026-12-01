@@ -1,44 +1,42 @@
 package defpackage;
-public final class pof extends lgf {
-    public static final pof r = new pof(0, new Object[0]);
-    public final transient Object[] h;
+public final class pof extends npf {
+    public final transient int h;
     public final transient int n;
+    public final npf r;
 
-    public pof(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+    public pof(npf npfVar, int i, int i2) {
+        super((byte) 3);
+        this.r = npfVar;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
     public final Object get(int i) {
-        abf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+        kdf.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
     @Override
     public final int i() {
-        return this.n;
+        return this.r.j() + this.h + this.n;
     }
 
     @Override
     public final int j() {
-        return 0;
+        return this.r.j() + this.h;
     }
 
     @Override
     public final Object[] k() {
-        return this.h;
+        return this.r.k();
+    }
+
+    @Override
+    public final npf subList(int i, int i2) {
+        kdf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
     }
 
     @Override

@@ -1,17 +1,35 @@
 package defpackage;
-public final class bue implements cu7 {
-    public static final bue a = new Object();
+public final class bue extends ice {
+    private static final bue zzb;
 
     static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+        ?? iceVar = new ice();
+        zzb = iceVar;
+        ice.k(bue.class, iceVar);
+    }
+
+    public static bue n() {
+        return zzb;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new kae(zzb);
+                }
+                return new ice();
+            }
+            return new ale(zzb, "\u0004\u0000", null);
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

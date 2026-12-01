@@ -1,10 +1,17 @@
 package defpackage;
-public final class vz0 {
-    public final String a;
-    public final int b;
 
-    public vz0(String str, int i) {
-        this.a = str;
-        this.b = Math.max(0, i);
+import java.util.Comparator;
+public final class vz0 implements Comparator {
+    public final byte a;
+    public final Object b;
+
+    public vz0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final int compare(java.lang.Object r13, java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz0.compare(java.lang.Object, java.lang.Object):int");
     }
 }

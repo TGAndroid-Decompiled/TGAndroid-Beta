@@ -1,12 +1,17 @@
 package defpackage;
+public final class ute implements dv7 {
+    public static final ute a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ute {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    static {
+        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

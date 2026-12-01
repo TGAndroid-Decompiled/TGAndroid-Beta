@@ -1,14 +1,26 @@
 package defpackage;
-public final class ux5 extends wt4 implements mt4 {
-    public static final ux5 a = new wt4(3, wx5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+public abstract class ux5 {
+    public static final Integer a;
 
-    @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = wx5.c;
-        ((wx5) obj).getClass();
-        if (!(obj3 instanceof iq2)) {
-            return obj3;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
         }
-        throw ((iq2) obj3).a;
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

@@ -1,13 +1,50 @@
 package defpackage;
-public final class s9 implements w5a {
-    public final Object a;
 
-    public final Object a() {
-        if (qnd.b == null) {
-            qnd.b = new Exception();
+import android.content.Intent;
+import java.util.ArrayList;
+import java.util.Iterator;
+public final class s9 {
+    public final byte a;
+
+    public final Object a(Intent intent, int i) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                if (i == -1 && intent != null) {
+                    String[] stringArrayExtra = intent.getStringArrayExtra("androidx.activity.result.contract.extra.PERMISSIONS");
+                    int[] intArrayExtra = intent.getIntArrayExtra("androidx.activity.result.contract.extra.PERMISSION_GRANT_RESULTS");
+                    if (intArrayExtra != null && stringArrayExtra != null) {
+                        ArrayList arrayList = new ArrayList(intArrayExtra.length);
+                        for (int i2 : intArrayExtra) {
+                            if (i2 == 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            arrayList.add(Boolean.valueOf(z));
+                        }
+                        ArrayList arrayList2 = new ArrayList();
+                        for (String str : stringArrayExtra) {
+                            if (str != null) {
+                                arrayList2.add(str);
+                            }
+                        }
+                        Iterator it = arrayList2.iterator();
+                        Iterator it2 = arrayList.iterator();
+                        ArrayList arrayList3 = new ArrayList(Math.min(xm2.c(arrayList2, 10), xm2.c(arrayList, 10)));
+                        while (it.hasNext() && it2.hasNext()) {
+                            arrayList3.add(new w18(it.next(), it2.next()));
+                        }
+                        return ao6.e(arrayList3);
+                    }
+                }
+                return g44.a;
+            case 1:
+                return new q9(intent, i);
+            case 2:
+                return new q9(intent, i);
+            default:
+                return new q9(intent, i);
         }
-        synchronized (qnd.a) {
-        }
-        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
     }
 }

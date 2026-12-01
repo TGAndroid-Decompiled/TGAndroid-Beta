@@ -1,29 +1,27 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class qv9 extends tf0 {
-    public int d;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class qv9 extends ul0 {
+    public final RectF j0;
+
+    public qv9(rv9 rv9Var) {
+        super(rv9Var, rv9Var, rv9Var);
+        this.j0 = new RectF();
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = tue.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.S.m;
+        if (!rect.isEmpty() && this.c != 0) {
+            RectF rectF = this.j0;
+            rectF.set(rect);
+            canvas.save();
+            canvas.clipPath(m());
+            t39.c(canvas, rectF, 0.0f, this.c / 255.0f);
+            canvas.restore();
         }
-        if (obj != null && qv9.class == obj.getClass() && this.d == ((qv9) obj).d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

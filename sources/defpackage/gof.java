@@ -1,3 +1,3 @@
 package defpackage;
-public interface gof extends iof {
+public abstract class gof {
 }

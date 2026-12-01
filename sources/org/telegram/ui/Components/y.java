@@ -13,9 +13,9 @@ public final class y extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         ThemeEditorView.EditorAlert editorAlert = this.a;
-        editorAlert.m1.setVisibility(4);
+        editorAlert.i1.setVisibility(4);
+        editorAlert.l1.setVisibility(4);
         editorAlert.p1.setVisibility(4);
-        editorAlert.t1.setVisibility(4);
-        editorAlert.B1 = false;
+        editorAlert.x1 = false;
     }
 }

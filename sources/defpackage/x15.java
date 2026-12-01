@@ -1,13 +1,17 @@
 package defpackage;
 
-import android.os.Looper;
+import android.graphics.Bitmap;
+import android.graphics.NinePatch;
 public final class x15 {
-    public static final x15 c = new x15(new jnf((byte) 13), Looper.getMainLooper());
-    public final jnf a;
-    public final Looper b;
+    public final NinePatch a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
 
-    public x15(jnf jnfVar, Looper looper) {
-        this.a = jnfVar;
-        this.b = looper;
+    public x15(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
+        this.a = ninePatch;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
     }
 }

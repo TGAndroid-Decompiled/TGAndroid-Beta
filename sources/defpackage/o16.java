@@ -1,29 +1,30 @@
 package defpackage;
 
-import org.telegram.ui.LanguageSelectActivity;
-public final class o16 implements Runnable {
-    public final byte a;
-    public final LanguageSelectActivity b;
+import android.content.Context;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class o16 extends t8b {
+    public final y16 A0;
 
-    public o16(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
+    public o16(y16 y16Var, Context context, PointF pointF, float f, float f2, mra mraVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, mraVar, document, obj);
+        this.A0 = y16Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.k0();
-                return;
-            case 1:
-                languageSelectActivity.a.f();
-                return;
-            default:
-                languageSelectActivity.g0();
-                return;
+    public final void q(o69 o69Var) {
+        PhotoViewer photoViewer = ((qg8) this.A0).j2;
+        lkc lkcVar = photoViewer.G2;
+        if (lkcVar == null) {
+            return;
         }
+        long S = lkcVar.S();
+        long j = photoViewer.s8;
+        long j2 = 0;
+        if (j > 0) {
+            j2 = j / 1000;
+        }
+        o69Var.P(S - j2);
     }
 }

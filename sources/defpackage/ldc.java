@@ -1,75 +1,117 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public abstract class ldc extends e {
-    public wa a;
-    public m84 b;
-    public int c;
-    public int d;
+import android.net.Uri;
+import java.io.IOException;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.MulticastSocket;
+import java.net.SocketTimeoutException;
+public final class ldc extends cg0 {
+    public final byte[] a;
+    public final DatagramPacket b;
+    public Uri c;
+    public DatagramSocket d;
+    public MulticastSocket e;
+    public InetAddress f;
+    public boolean h;
+    public int n;
 
     public ldc() {
-        super(null);
-        this.c = -1;
-    }
-
-    public void Y(java.util.ArrayList r9, defpackage.jdc r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ldc.Y(java.util.ArrayList, jdc):void");
-    }
-
-    public CharSequence Z() {
-        return xd6.M0(2131752698, null);
-    }
-
-    public void a0(acc accVar, View view) {
-        if (accVar.d == 1) {
-            s41 d = s41.d(this.currentAccount);
-            TL_account.createBusinessChatLink createbusinesschatlink = new TL_account.createBusinessChatLink();
-            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
-            createbusinesschatlink.link = tL_inputBusinessChatLink;
-            tL_inputBusinessChatLink.message = "";
-            ConnectionsManager.getInstance(d.a).sendRequest(createbusinesschatlink, new q41(d, (byte) 1));
-        } else if (accVar.a == 29) {
-            Object obj = accVar.H;
-            if (obj instanceof n41) {
-                Bundle j = uv6.j(6, "chatMode");
-                j.putString("business_link", ((n41) obj).a.link);
-                presentFragment(new cv1(j));
-            }
-        }
-    }
-
-    public boolean b0(acc accVar, View view) {
-        return false;
+        super(true);
+        byte[] bArr = new byte[2000];
+        this.a = bArr;
+        this.b = new DatagramPacket(bArr, 0, 2000);
     }
 
     @Override
-    public View createView(Context context) {
-        fr8 fr8Var = new fr8(this, (byte) 25);
-        cpa cpaVar = this.simpleActionBar;
-        if (cpaVar != null) {
-            cpaVar.setBackButtonDrawable(new gd0(false));
-            this.simpleActionBar.setTitle(Z());
-            this.simpleActionBar.setActionBarMenuOnItemClick(fr8Var);
-        } else {
-            this.actionBar.setBackButtonDrawable(new gd0(false));
-            this.actionBar.setAllowOverlayTitle(true);
-            this.actionBar.setTitle(Z());
-            this.actionBar.setActionBarMenuOnItemClick(fr8Var);
+    public final void close() {
+        this.c = null;
+        MulticastSocket multicastSocket = this.e;
+        if (multicastSocket != null) {
+            try {
+                InetAddress inetAddress = this.f;
+                inetAddress.getClass();
+                multicastSocket.leaveGroup(inetAddress);
+            } catch (IOException unused) {
+            }
+            this.e = null;
         }
-        this.b = new m84(context, null, (byte) 3);
-        if (!useSimpleActionBar()) {
-            vsb.h(xrb.a7, null, this.b);
+        DatagramSocket datagramSocket = this.d;
+        if (datagramSocket != null) {
+            datagramSocket.close();
+            this.d = null;
         }
-        wa waVar = new wa(this, this, new b8b(this, (byte) 10), new kdc(this), new kdc(this));
-        this.a = waVar;
-        this.b.addView(waVar, rwe.c(-1.0f, -1));
-        m84 m84Var = this.b;
-        this.fragmentView = m84Var;
-        return m84Var;
+        this.f = null;
+        this.n = 0;
+        if (this.h) {
+            this.h = false;
+            transferEnded();
+        }
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.c;
+    }
+
+    @Override
+    public final long open(t83 t83Var) {
+        Uri uri = t83Var.a;
+        this.c = uri;
+        String host = uri.getHost();
+        host.getClass();
+        int port = this.c.getPort();
+        transferInitializing(t83Var);
+        try {
+            this.f = InetAddress.getByName(host);
+            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
+            if (this.f.isMulticastAddress()) {
+                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
+                this.e = multicastSocket;
+                multicastSocket.joinGroup(this.f);
+                this.d = this.e;
+            } else {
+                this.d = new DatagramSocket(inetSocketAddress);
+            }
+            this.d.setSoTimeout(8000);
+            this.h = true;
+            transferStarted(t83Var);
+            return -1L;
+        } catch (IOException e) {
+            throw new q83(e, 2001);
+        } catch (SecurityException e2) {
+            throw new q83(e2, 2006);
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.n;
+        DatagramPacket datagramPacket = this.b;
+        if (i3 == 0) {
+            try {
+                DatagramSocket datagramSocket = this.d;
+                datagramSocket.getClass();
+                datagramSocket.receive(datagramPacket);
+                int length = datagramPacket.getLength();
+                this.n = length;
+                bytesTransferred(length);
+            } catch (SocketTimeoutException e) {
+                throw new q83(e, 2002);
+            } catch (IOException e2) {
+                throw new q83(e2, 2001);
+            }
+        }
+        int length2 = datagramPacket.getLength();
+        int i4 = this.n;
+        int min = Math.min(i4, i2);
+        System.arraycopy(this.a, length2 - i4, bArr, i, min);
+        this.n -= min;
+        return min;
     }
 }

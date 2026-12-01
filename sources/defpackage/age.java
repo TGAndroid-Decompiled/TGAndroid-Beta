@@ -1,31 +1,58 @@
 package defpackage;
-public final class age extends sge {
-    public final char[] e;
 
-    public age(ufe ufeVar) {
-        super(ufeVar, (Character) null);
-        this.e = new char[512];
-        if (ufeVar.b.length == 16) {
-            for (int i = 0; i < 256; i++) {
-                char[] cArr = this.e;
-                char[] cArr2 = ufeVar.b;
-                cArr[i] = cArr2[i >>> 4];
-                cArr[i | 256] = cArr2[i & 15];
-            }
-            return;
-        }
-        vd8.d();
-        throw null;
+import java.util.Iterator;
+import java.util.Map;
+public final class age extends wee {
+    public final transient nhd s;
+    public final transient Object[] w;
+    public final transient int x;
+
+    public age(nhd nhdVar, Object[] objArr, int i) {
+        super((byte) 5);
+        this.s = nhdVar;
+        this.w = objArr;
+        this.x = i;
+    }
+
+    public final aee A() {
+        return new ufe(this);
     }
 
     @Override
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        t9f.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.s.get(key))) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        aee aeeVar = this.n;
+        if (aeeVar == null) {
+            aeeVar = A();
+            this.n = aeeVar;
+        }
+        return aeeVar.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        aee aeeVar = this.n;
+        if (aeeVar == null) {
+            aeeVar = A();
+            this.n = aeeVar;
+        }
+        return aeeVar.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.x;
     }
 }

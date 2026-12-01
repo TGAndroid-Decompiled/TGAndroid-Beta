@@ -1,88 +1,75 @@
 package defpackage;
+public final class qqf implements xqf {
+    public final nnf a;
+    public final hrf b;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
-import com.google.android.gms.cast.CastDevice;
-public final class qqf extends v15 {
-    public static final rg6 I = new rg6("CastClientImplCxless", null);
-    public final CastDevice F;
-    public final Bundle G;
-    public final String H;
-
-    public qqf(Context context, Looper looper, ie4 ie4Var, CastDevice castDevice, Bundle bundle, String str, b25 b25Var, c25 c25Var) {
-        super(10, ie4Var, b25Var, c25Var, context, looper);
-        this.F = castDevice;
-        this.G = bundle;
-        this.H = str;
+    public qqf(hrf hrfVar, sof sofVar, nnf nnfVar) {
+        this.b = hrfVar;
+        this.a = nnfVar;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Object obj) {
+        this.b.getClass();
+        grf grfVar = ((zof) obj).zzc;
+        if (grfVar.d) {
+            grfVar.d = false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        if (queryLocalInterface instanceof fgd) {
-            return (fgd) queryLocalInterface;
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override
+    public final boolean b(zof zofVar, zof zofVar2) {
+        this.b.getClass();
+        if (!zofVar.zzc.equals(zofVar2.zzc)) {
+            return false;
         }
-        return new fgd(iBinder);
-    }
-
-    @Override
-    public final void c() {
-        try {
-            try {
-                ((fgd) k()).Z();
-            } finally {
-                super.c();
-            }
-        } catch (RemoteException | IllegalStateException e) {
-            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
-        }
-    }
-
-    @Override
-    public final l94[] f() {
-        return rnd.e;
-    }
-
-    @Override
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        I.b("getRemoteService()", new Object[0]);
-        CastDevice castDevice = this.F;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        bundle.putString("connectionless_client_record_id", this.H);
-        Bundle bundle2 = this.G;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 19390000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
         return true;
+    }
+
+    @Override
+    public final void c(Object obj, Object obj2) {
+        yqf.o(this.b, obj, obj2);
+    }
+
+    @Override
+    public final int d(zof zofVar) {
+        this.b.getClass();
+        grf grfVar = zofVar.zzc;
+        int i = grfVar.c;
+        if (i == -1) {
+            grfVar.c = 0;
+            return 0;
+        }
+        return i;
+    }
+
+    @Override
+    public final int e(zof zofVar) {
+        this.b.getClass();
+        zofVar.zzc.getClass();
+        return 506991;
+    }
+
+    @Override
+    public final boolean f(Object obj) {
+        et2.t(obj);
+        throw null;
+    }
+
+    @Override
+    public final void g(Object obj, gge ggeVar) {
+        et2.t(obj);
+        throw null;
+    }
+
+    @Override
+    public final zof zzc() {
+        nnf nnfVar = this.a;
+        if (nnfVar instanceof zof) {
+            return (zof) ((zof) nnfVar).h(4, null);
+        }
+        return ((yof) ((zof) nnfVar).h(5, null)).b();
     }
 }

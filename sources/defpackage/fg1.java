@@ -1,128 +1,150 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
+import android.content.DialogInterface;
+import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
-public final class fg1 implements ngc {
-    public final byte a = 0;
-    public final long b;
-    public final Object c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class fg1 implements ol1 {
+    public final hg1 a;
 
-    public fg1(int i, long j, nx0 nx0Var, trb trbVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
-        this.d = i;
-        this.f = connectedbotstarref;
-        this.g = nx0Var;
-        this.c = context;
-        this.b = j;
-        this.e = trbVar;
+    public fg1(hg1 hg1Var) {
+        this.a = hg1Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        int i;
-        SpannableStringBuilder T2;
-        byte b = this.a;
-        long j = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
-        Object obj4 = this.g;
-        Object obj5 = this.f;
-        switch (b) {
-            case 0:
-                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj5;
-                nx0 nx0Var = (nx0) obj4;
-                Context context = (Context) obj3;
-                trb trbVar = (trb) obj2;
-                TL_payments.connectedBotStarRef connectedbotstarref2 = (TL_payments.connectedBotStarRef) obj;
-                int i2 = this.d;
-                long j2 = this.b;
-                if (connectedbotstarref2 == null) {
-                    TLRPC.User X1 = ef7.s1(i2).X1(Long.valueOf(connectedbotstarref.bot_id));
-                    if (X1 != null) {
-                        ef7.s1(i2).f3(X1, 0, true, new dg1(nx0Var, context, i2, j2, trbVar, (byte) 1));
-                        return;
-                    }
-                    return;
-                }
-                nx0Var.dismiss();
-                pg1.J0(context, i2, connectedbotstarref2, j2, trbVar);
-                return;
-            case 1:
-                qf7 qf7Var = (qf7) obj5;
-                Context context2 = (Context) obj3;
-                trb trbVar2 = (trb) obj2;
-                e31 e31Var = (e31) obj4;
-                String str = (String) obj;
-                if (str != null) {
-                    yv7.g(j);
-                    qf7Var.run();
-                    lw7.t(context2, this.d, trbVar2, e31Var, str, null);
-                    return;
-                }
-                return;
-            default:
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj4;
-                int[] iArr = (int[]) obj3;
-                ArrayList arrayList = (ArrayList) obj2;
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
-                r3c r3cVar = ((b3c) obj5).b;
-                if (tL_messages_invitedUsers2 != null) {
-                    tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
-                }
-                int i3 = iArr[0] + 1;
-                iArr[0] = i3;
-                if (i3 == this.d) {
-                    if (tL_messages_invitedUsers.missing_invitees.isEmpty()) {
-                        e31 b0 = e31.b0(r3cVar);
-                        TLRPC.Chat M0 = r3cVar.getMessagesController().M0(Long.valueOf(j));
-                        b0.getClass();
-                        if (arrayList.size() == 0) {
-                            T2 = null;
-                        } else if (arrayList.size() == 1) {
-                            if (gd2.V(M0)) {
-                                T2 = hl.T2(xd6.a0("HasBeenAddedToChannel", null, 2131749110, "**" + jfc.k((TLRPC.User) arrayList.get(0), true) + "**"));
-                            } else {
-                                T2 = hl.T2(xd6.a0("HasBeenAddedToGroup", null, 2131749109, "**" + jfc.k((TLRPC.User) arrayList.get(0), true) + "**"));
-                            }
-                        } else if (gd2.V(M0)) {
-                            T2 = hl.T2(xd6.G(arrayList.size(), "AddedMembersToChannel", new Object[0]));
-                        } else {
-                            T2 = hl.T2(xd6.G(arrayList.size(), "AddedSubscribersToChannel", new Object[0]));
-                        }
-                        b0.V(arrayList, T2, null, null).j();
-                        return;
-                    }
-                    TLRPC.Chat M02 = r3cVar.getMessagesController().M0(Long.valueOf(j));
-                    i = ((e) r3cVar).currentAccount;
-                    jj.f(i, M02, tL_messages_invitedUsers);
-                    return;
-                }
-                return;
+    public final void I(long j) {
+        kg1 kg1Var = this.a.n;
+        if (j < 0) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -j);
+            if (fg7.s1(kg1.m0(kg1Var)).C(bundle, kg1Var, null, null)) {
+                kg1Var.presentFragment(new ov1(bundle), true);
+            }
+        } else if (j != yfc.h(kg1.n0(kg1Var)).e()) {
+            Bundle k = rw6.k(j, "user_id");
+            kg1Var.I0(k, j);
+            ProfileActivity profileActivity = new ProfileActivity(k, null);
+            profileActivity.x3(0);
+            kg1Var.presentFragment(profileActivity);
         }
     }
 
-    public fg1(long j, qf7 qf7Var, Context context, int i, trb trbVar, e31 e31Var) {
-        this.b = j;
-        this.f = qf7Var;
-        this.c = context;
-        this.d = i;
-        this.e = trbVar;
-        this.g = e31Var;
+    @Override
+    public final long a() {
+        return -this.a.n.f.id;
     }
 
-    public fg1(b3c b3cVar, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, ArrayList arrayList, long j) {
-        this.f = b3cVar;
-        this.g = tL_messages_invitedUsers;
-        this.c = iArr;
-        this.d = i;
-        this.e = arrayList;
-        this.b = j;
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
+    }
+
+    @Override
+    public final boolean j0(rl1 rl1Var, float f, float f2) {
+        kg1 kg1Var = this.a.n;
+        int i = kg1.R0;
+        return kg1Var.L0(rl1Var, 0.0f, 0.0f);
+    }
+
+    @Override
+    public final void o(rl1 rl1Var) {
+        kg1 kg1Var = this.a.n;
+        z77 messageObject = rl1Var.getMessageObject();
+        if (messageObject.D == 22) {
+            ki1 ki1Var = new ki1(a());
+            ki1Var.m0 = kg1Var;
+            kg1Var.presentFragment(ki1Var);
+            return;
+        }
+        PhotoViewer.r0().T1(null, kg1Var, null);
+        TLRPC.PhotoSize x = ud4.x(messageObject.p0, 640, false, null, false);
+        if (x != null) {
+            PhotoViewer.r0().k1(x.location, iq5.i(x, messageObject.k.action.photo), kg1Var.D0);
+            return;
+        }
+        PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, kg1Var.D0);
+    }
+
+    @Override
+    public final e w() {
+        return this.a.n;
+    }
+
+    @Override
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        Object obj;
+        kg1 kg1Var = this.a.n;
+        if (kg1Var.C0) {
+            return;
+        }
+        if (kg1Var.A0.containsKey(tL_chatInviteExported.link)) {
+            obj = kg1Var.A0.get(tL_chatInviteExported.link);
+        } else {
+            obj = null;
+        }
+        if (obj == null) {
+            TLRPC.TL_messages_getExportedChatInvite tL_messages_getExportedChatInvite = new TLRPC.TL_messages_getExportedChatInvite();
+            tL_messages_getExportedChatInvite.peer = kg1Var.getMessagesController().j1(-kg1Var.f.id);
+            tL_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
+            kg1Var.C0 = true;
+            final boolean[] zArr = new boolean[1];
+            hd hdVar = new hd(3, null, kg1Var.getParentActivity());
+            hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                @Override
+                public final void onCancel(DialogInterface dialogInterface) {
+                    fg1.this.a.n.C0 = false;
+                    zArr[0] = true;
+                }
+            });
+            hdVar.q(300L);
+            kg1Var.getConnectionsManager().bindRequestToGuid(kg1Var.getConnectionsManager().sendRequest(tL_messages_getExportedChatInvite, new mu0(this, tL_chatInviteExported, zArr, hdVar, (byte) 2)), kg1.o0(kg1Var));
+        } else if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
+            kg1Var.d1((TLRPC.TL_messages_exportedChatInvite) obj, kg1Var.B0);
+        } else {
+            et2.u(null, 2131748659, p31.b0(kg1Var), 2131624080, 36);
+        }
+    }
+
+    @Override
+    public final void J(rl1 rl1Var) {
+    }
+
+    @Override
+    public final void b0(rl1 rl1Var) {
+    }
+
+    @Override
+    public final void i(rl1 rl1Var) {
+    }
+
+    @Override
+    public final void C(rl1 rl1Var, int i) {
+    }
+
+    @Override
+    public final void k(rl1 rl1Var, String str) {
+    }
+
+    @Override
+    public final void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void n(rl1 rl1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

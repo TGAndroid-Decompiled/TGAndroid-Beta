@@ -1,14 +1,27 @@
 package defpackage;
+public final class vwb extends zwb {
+    @Override
+    public final int b(Object obj) {
+        return -1;
+    }
 
-import android.content.Context;
-import android.content.ContextWrapper;
-public abstract class vwb extends ContextWrapper {
-    public static final Object a = null;
+    @Override
+    public final wwb f(int i, wwb wwbVar, boolean z) {
+        throw new IndexOutOfBoundsException();
+    }
 
-    public static void a(Context context) {
-        if (!(context.getResources() instanceof wwb)) {
-            context.getResources();
-            int i = rhc.a;
-        }
+    @Override
+    public final int h() {
+        return 0;
+    }
+
+    @Override
+    public final Object l(int i) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override
+    public final int o() {
+        return 0;
     }
 }

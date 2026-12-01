@@ -1,41 +1,71 @@
 package defpackage;
 
+import android.view.View;
+import java.io.Serializable;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class to1 implements Runnable {
-    public final byte a = 1;
-    public final cv1 b;
-    public final TLRPC.TL_attachMenuBot c;
-    public final TLRPC.TL_error d;
-    public final TLRPC.User e;
+import org.telegram.tgnet.tl.TL_iv;
+public final class to1 implements View.OnClickListener {
+    public final byte a;
+    public final ov1 b;
+    public final int c;
+    public final ArrayList d;
+    public final String e;
+    public final String f;
+    public final Serializable h;
+    public final TLRPC.InputPeer n;
+    public final int[] r;
+    public final boolean s;
+    public final so1 w;
+    public final Object x;
 
-    public to1(cv1 cv1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
-        this.b = cv1Var;
-        this.c = tL_attachMenuBot;
-        this.d = tL_error;
-        this.e = user;
+    public to1(ov1 ov1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, TLRPC.InputPeer inputPeer, int[] iArr, CharSequence charSequence, boolean z, so1 so1Var) {
+        this.a = (byte) 2;
+        this.b = ov1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.h = strArr;
+        this.e = str;
+        this.f = str2;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = charSequence;
+        this.s = z;
+        this.w = so1Var;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        TLRPC.User user = this.e;
-        TLRPC.TL_error tL_error = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        cv1 cv1Var = this.b;
+        Object obj = this.x;
+        Serializable serializable = this.h;
         switch (b) {
             case 0:
-                cv1Var.j9(tL_attachMenuBot, tL_error, user);
+                this.b.t8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
+                return;
+            case 1:
+                this.b.u8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (CharSequence) obj, this.s, this.w);
                 return;
             default:
-                cv1Var.h9(tL_attachMenuBot, tL_error, user);
+                boolean z = this.s;
+                so1 so1Var = this.w;
+                this.b.v8(this.c, this.d, (String[]) serializable, this.e, this.f, this.n, this.r, (CharSequence) obj, z, so1Var);
                 return;
         }
     }
 
-    public to1(cv1 cv1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        this.b = cv1Var;
-        this.d = tL_error;
-        this.c = tL_attachMenuBot;
-        this.e = user;
+    public to1(ov1 ov1Var, int i, ArrayList arrayList, String str, String str2, String str3, TLRPC.InputPeer inputPeer, int[] iArr, Object obj, boolean z, so1 so1Var, byte b) {
+        this.a = b;
+        this.b = ov1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = str;
+        this.f = str2;
+        this.h = str3;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = obj;
+        this.s = z;
+        this.w = so1Var;
     }
 }

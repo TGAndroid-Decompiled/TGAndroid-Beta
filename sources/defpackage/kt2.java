@@ -1,41 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class kt2 implements Runnable {
-    public final byte a;
-    public final ConnectionsManager b;
-    public final int c;
+import java.util.Set;
+public final class kt2 extends ys2 {
+    public Object d;
 
-    public kt2(ConnectionsManager connectionsManager, int i, byte b) {
-        this.a = b;
-        this.b = connectionsManager;
-        this.c = i;
+    public final lt2 u(mt2 mt2Var) {
+        lt2 lt2Var = new lt2(s(), (Set) this.d, this.a);
+        q(mt2Var, lt2Var);
+        return lt2Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.u(connectionsManager, i);
-                return;
-            case 1:
-                ConnectionsManager.A(connectionsManager, i);
-                return;
-            case 2:
-                connectionsManager.cancelRequest(i, true);
-                return;
-            case 3:
-                connectionsManager.cancelRequest(i, true);
-                return;
-            case 4:
-                connectionsManager.cancelRequest(i, true);
-                return;
-            default:
-                connectionsManager.cancelRequest(i, true);
-                return;
-        }
+    public final nt2 v(mt2 mt2Var) {
+        nt2 nt2Var = new nt2(this.a, s(), (String) this.d);
+        q(mt2Var, nt2Var);
+        return nt2Var;
+    }
+
+    public final ot2 w(mt2 mt2Var) {
+        ot2 ot2Var = new ot2(s(), (Set) this.d, this.a);
+        q(mt2Var, ot2Var);
+        return ot2Var;
     }
 }

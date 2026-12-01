@@ -1,72 +1,63 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.p;
-public final class om2 extends EditTextBoldCursor {
-    public final byte N1;
-    public final int O1;
-    public final p P1;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class om2 extends FrameLayout {
+    public final hn a;
+    public final View b;
+    public final vsb c;
 
-    public om2(p pVar, Context context, int i, byte b) {
+    public om2(Context context, vsb vsbVar) {
         super(context);
-        this.N1 = b;
-        this.P1 = pVar;
-        this.O1 = i;
+        int i;
+        this.c = vsbVar;
+        hn hnVar = new hn(context, false, false, false);
+        this.a = hnVar;
+        int i2 = zsb.G6;
+        xtb.U(hnVar, i2, vsbVar);
+        hnVar.setTextSize(gl.M(14.0f));
+        if (ue6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        hnVar.setGravity(i);
+        hnVar.setImportantForAccessibility(2);
+        hnVar.setOnWidthUpdatedListener(new od2(this, (byte) 9));
+        addView(hnVar, rxe.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        View view = new View(context);
+        this.b = view;
+        Drawable mutate = getContext().getResources().getDrawable(2131230874).mutate();
+        xtb.x(this, mutate, i2, vsbVar, PorterDuff.Mode.MULTIPLY);
+        view.setBackground(mutate);
+        addView(view, rxe.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
-    @Override
-    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
-        switch (this.N1) {
-            case 1:
-                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = hl.M(40.0f) + rect.bottom;
-                return globalVisibleRect;
-            default:
-                return super.getGlobalVisibleRect(rect, point);
+    public final void a() {
+        float c = this.a.getDrawable().c() + gl.M(1.0f);
+        boolean z = ue6.a0;
+        View view = this.b;
+        if (z) {
+            view.setTranslationX(-c);
+        } else {
+            view.setTranslationX(c);
         }
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.N1) {
-            case 1:
-                super.invalidate();
-                this.P1.F[this.O1 - 1].invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(46.0f), 1073741824));
+        a();
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 0:
-                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
-                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
-                    int i = this.O1 + 1;
-                    if (editTextBoldCursorArr[i].isFocused()) {
-                        hl.F3(editTextBoldCursorArr[i]);
-                    } else {
-                        editTextBoldCursorArr[i].requestFocus();
-                    }
-                }
-                return false;
-            default:
-                if (getAlpha() != 1.0f) {
-                    return false;
-                }
-                if (!isFocused()) {
-                    requestFocus();
-                    return false;
-                }
-                hl.F3(this);
-                return super.onTouchEvent(motionEvent);
-        }
+    public void setColor(int i) {
+        vsb vsbVar = this.c;
+        int v0 = zsb.v0(i, vsbVar);
+        xtb.U(this.a, i, vsbVar);
+        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
     }
 }

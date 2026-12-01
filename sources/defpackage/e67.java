@@ -1,64 +1,150 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Paint;
-import android.text.TextPaint;
-public final class e67 extends fl1 {
-    public final TextPaint A2;
-    public final g67 B2;
-    public final xl0 z2;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import j$.util.Objects;
+public final class e67 implements Menu {
+    public final hx5 a;
+    public final qv0 b;
+    public final Runnable c;
+    public final ig0 d;
 
-    public e67(g67 g67Var, Context context, i67 i67Var) {
-        super(i67Var, context, false);
-        this.B2 = g67Var;
-        this.z2 = new xl0(g67Var.d, this, 10, false);
-        TextPaint textPaint = new TextPaint(1);
-        this.A2 = textPaint;
-        textPaint.setTypeface(hl.o());
-        textPaint.setTextSize(hl.M(Math.max(16, qia.S0) - 2));
-        textPaint.setColor(-1);
+    public e67(hx5 hx5Var, fv3 fv3Var) {
+        Objects.requireNonNull(fv3Var);
+        qv0 qv0Var = new qv0(fv3Var, (byte) 1);
+        Runnable onPremiumMenuLockClickListener = fv3Var.getOnPremiumMenuLockClickListener();
+        ig0 ig0Var = new ig0(fv3Var, (byte) 4);
+        this.a = hx5Var;
+        this.b = qv0Var;
+        this.c = onPremiumMenuLockClickListener;
+        this.d = ig0Var;
     }
 
     @Override
-    public final Paint Q(String str) {
-        float f;
-        float f2;
-        if (!"paintChatActionText".equals(str) && !"paintChatActionText2".equals(str)) {
-            if ("paintChatActionBackground".equals(str)) {
-                yz7 yz7Var = this.B2.h;
-                yz7Var.x0 = true;
-                boolean z = yz7Var.D0;
-                xl0 xl0Var = this.z2;
-                if (xl0Var.r != z) {
-                    xl0Var.r = z;
-                    if (xl0Var.i == 10) {
-                        ColorMatrix colorMatrix = new ColorMatrix();
-                        colorMatrix.setSaturation(1.6f);
-                        if (xl0Var.r) {
-                            f = 0.97f;
-                        } else {
-                            f = 0.92f;
-                        }
-                        hl.m2(colorMatrix, f);
-                        if (xl0Var.r) {
-                            f2 = 0.12f;
-                        } else {
-                            f2 = -0.06f;
-                        }
-                        hl.h(colorMatrix, f2);
-                        xl0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                        xl0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                    }
-                }
-                Paint c = xl0Var.c(1.0f);
-                if (c != null) {
-                    return c;
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        if (i2 != 2131296504 || ((Boolean) this.d.run()).booleanValue()) {
+            Runnable runnable = this.c;
+            if ((i2 != 2131296505 || runnable == null) && (runnable == null || !ko4.r.contains(Integer.valueOf(i2)) || !fg7.s1(yfc.t0).M3())) {
+                lm3 lm3Var = new lm3(this, i2, (byte) 24);
+                hx5 hx5Var = this.a;
+                hx5Var.b(0, charSequence, lm3Var, false);
+                if (runnable != null && ko4.r.contains(Integer.valueOf(i2))) {
+                    hx5Var.P(runnable);
                 }
             }
-            return super.Q(str);
         }
-        return this.A2;
+        return null;
+    }
+
+    @Override
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        return 0;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(CharSequence charSequence) {
+        return null;
+    }
+
+    @Override
+    public final MenuItem findItem(int i) {
+        return null;
+    }
+
+    @Override
+    public final MenuItem getItem(int i) {
+        return null;
+    }
+
+    @Override
+    public final boolean hasVisibleItems() {
+        return false;
+    }
+
+    @Override
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean performIdentifierAction(int i, int i2) {
+        return false;
+    }
+
+    @Override
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i) {
+        return null;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        return null;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return null;
+    }
+
+    @Override
+    public final void clear() {
+    }
+
+    @Override
+    public final void close() {
+    }
+
+    @Override
+    public final void removeGroup(int i) {
+    }
+
+    @Override
+    public final void removeItem(int i) {
+    }
+
+    @Override
+    public final void setQwertyMode(boolean z) {
+    }
+
+    @Override
+    public final void setGroupEnabled(int i, boolean z) {
+    }
+
+    @Override
+    public final void setGroupVisible(int i, boolean z) {
+    }
+
+    @Override
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final MenuItem add(CharSequence charSequence) {
+        return null;
+    }
+
+    @Override
+    public final MenuItem add(int i) {
+        return null;
+    }
+
+    @Override
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        add(i, i2, i3, ue6.M0(i4, null));
+        return null;
     }
 }

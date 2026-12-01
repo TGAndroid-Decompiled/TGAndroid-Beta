@@ -1,4 +1,9 @@
 package defpackage;
-public final class g74 {
-    public final n74 a;
+
+import android.media.MediaDataSource;
+import android.media.MediaMetadataRetriever;
+public abstract class g74 {
+    public static void a(MediaMetadataRetriever mediaMetadataRetriever, MediaDataSource mediaDataSource) {
+        mediaMetadataRetriever.setDataSource(mediaDataSource);
+    }
 }

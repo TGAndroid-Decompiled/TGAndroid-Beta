@@ -1,52 +1,114 @@
 package defpackage;
 
-import java.util.List;
-public final class f17 implements r17, s17 {
+import android.os.Bundle;
+public final class f17 implements s17 {
     public final byte a;
-    public final x17 b;
-    public final int c;
+    public final t17 b;
 
-    public f17(x17 x17Var, int i, byte b) {
-        this.a = b;
-        this.b = x17Var;
-        this.c = i;
+    public f17(t17 t17Var, f79 f79Var) {
+        this.a = (byte) 1;
+        this.b = t17Var;
     }
 
     @Override
-    public final void c(yj8 yj8Var, cz6 cz6Var, List list) {
+    public final void a(a07 a07Var) {
         byte b = this.a;
-        int i = this.c;
-        x17 x17Var = this.b;
-        switch (b) {
-            case 1:
-                yj8Var.Z(x17Var.f(cz6Var, yj8Var, i), list);
-                return;
-            case 2:
-                if (list.size() == 1) {
-                    yj8Var.A0(x17Var.f(cz6Var, yj8Var, i), (lv6) list.get(0));
-                    return;
-                } else {
-                    yj8Var.r0(list, x17Var.f(cz6Var, yj8Var, i), x17Var.f(cz6Var, yj8Var, i + 1));
-                    return;
-                }
-            default:
-                yj8Var.Z(x17Var.f(cz6Var, yj8Var, i), list);
-                return;
-        }
-    }
-
-    @Override
-    public final void e(yj8 yj8Var, cz6 cz6Var) {
-        byte b = this.a;
-        int i = this.c;
-        x17 x17Var = this.b;
+        t17 t17Var = this.b;
         switch (b) {
             case 0:
-                yj8Var.W(x17Var.f(cz6Var, yj8Var, i));
+                t17Var.j.m(a07Var);
+                return;
+            case 1:
+                b17 b17Var = t17Var.j;
+                b17Var.t();
+                if (b17Var.t.S0() != null) {
+                    gpf gpfVar = b17Var.e;
+                    b17Var.q(a07Var);
+                    gpfVar.getClass();
+                    bte.c(new afa(-6));
+                    return;
+                }
+                return;
+            case 2:
+                b17 b17Var2 = t17Var.j;
+                b17Var2.t();
+                b17Var2.t.S();
+                return;
+            case 3:
+                b17 b17Var3 = t17Var.j;
+                b17Var3.t();
+                b17Var3.t.C();
+                return;
+            case 4:
+                b17 b17Var4 = t17Var.j;
+                b17Var4.t();
+                b17Var4.t.L0();
+                return;
+            case 5:
+                b17 b17Var5 = t17Var.j;
+                b17Var5.t();
+                b17Var5.t.K0();
+                return;
+            case 6:
+                b17 b17Var6 = t17Var.j;
+                b17Var6.getClass();
+                cr5 c = bte.c(Boolean.TRUE);
+                x07 x07Var = new x07(b17Var6, a07Var, true);
+                c.b(new vu4(c, x07Var, (byte) 0), new sf2(b17Var6, (byte) 3));
+                return;
+            case 7:
+                b17 b17Var7 = t17Var.j;
+                b17Var7.t();
+                b17Var7.t.a();
+                return;
+            case 8:
+                b17 b17Var8 = t17Var.j;
+                b17Var8.t();
+                b17Var8.t.stop();
+                return;
+            case 9:
+                b17 b17Var9 = t17Var.j;
+                b17Var9.t();
+                al8 al8Var = b17Var9.t;
+                if (ghc.d0(al8Var, b17Var9.p)) {
+                    ghc.L(al8Var);
+                    return;
+                } else if (al8Var != null && al8Var.m0(1)) {
+                    al8Var.b();
+                    return;
+                } else {
+                    return;
+                }
+            case 10:
+                b17 b17Var10 = t17Var.j;
+                b17Var10.t();
+                b17Var10.t.J0();
+                return;
+            case 11:
+                b17 b17Var11 = t17Var.j;
+                b17Var11.t();
+                b17Var11.t.d0();
                 return;
             default:
-                yj8Var.O(x17Var.f(cz6Var, yj8Var, i));
+                b17 b17Var12 = t17Var.j;
+                b17Var12.t();
+                al8 al8Var2 = b17Var12.t;
+                String str = ghc.a;
+                if (al8Var2 != null && al8Var2.m0(1)) {
+                    al8Var2.b();
+                    return;
+                }
                 return;
         }
+    }
+
+    public f17(t17 t17Var, byte b) {
+        this.a = b;
+        this.b = t17Var;
+    }
+
+    public f17(t17 t17Var, bea beaVar, Bundle bundle) {
+        this.a = (byte) 0;
+        this.b = t17Var;
     }
 }

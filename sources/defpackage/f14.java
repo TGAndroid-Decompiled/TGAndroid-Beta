@@ -1,60 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class f14 extends jz3 {
-    public final a34 g0;
+import androidx.recyclerview.widget.RecyclerView;
+public final class f14 extends r85 {
+    public final w34 Q;
 
-    public f14(a34 a34Var, Context context, trb trbVar, boolean z, sz3 sz3Var, boolean z2) {
-        super(context, trbVar, true, false, true, z, 0, sz3Var, xrb.v0(xrb.v6, trbVar), z2);
-        this.g0 = a34Var;
+    public f14(w34 w34Var) {
+        super(5);
+        this.Q = w34Var;
     }
 
     @Override
-    public final boolean d() {
-        return this.g0.V0;
-    }
-
-    @Override
-    public final void e() {
-        a34 a34Var = this.g0;
-        ArrayList arrayList = a34Var.o1;
-        if (arrayList.size() > 0 && ((TLRPC.StickerSetCovered) arrayList.get(0)).set != null && ef7.s1(a34Var.d1).Z3.getLong("emoji_featured_hidden", 0L) != ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
-            wec.h(wec.t0);
+    public final int n0(int i, qi2 qi2Var, sc9 sc9Var) {
+        int n0 = super.n0(i, qi2Var, sc9Var);
+        w34 w34Var = this.Q;
+        if (n0 != 0 && w34Var.E0.getScrollState() == 1) {
+            w34Var.Y1 = false;
+            w34Var.Z();
         }
-    }
-
-    @Override
-    public final boolean g(o14 o14Var) {
-        if (!o14Var.f && !this.g0.q1.contains(Long.valueOf(o14Var.b.id))) {
-            return false;
+        if (w34Var.U0 == null) {
+            p14 p14Var = new p14(w34Var, w34Var.d1, w34Var.u1.a(), w34Var.u1.f(), (byte) 0);
+            w34Var.U0 = p14Var;
+            p14Var.a();
         }
-        return true;
+        w34Var.U0.b();
+        return n0;
     }
 
     @Override
-    public final ColorFilter getEmojiColorFilter() {
-        return this.g0.f2;
-    }
-
-    @Override
-    public final boolean h(int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f14.h(int):boolean");
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            a34 a34Var = this.g0;
-            View view = a34Var.P;
-            if (view != null) {
-                view.setTranslationY(f);
-            }
-            a34Var.K.invalidate();
+    public final void u0(RecyclerView recyclerView, sc9 sc9Var, int i) {
+        try {
+            c86 c86Var = new c86(recyclerView.getContext(), 2);
+            c86Var.a = i;
+            v0(c86Var);
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
     }
 }

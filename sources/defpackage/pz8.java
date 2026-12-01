@@ -1,88 +1,56 @@
 package defpackage;
 
-import java.io.IOException;
-public final class pz8 implements rw9 {
-    public final int a;
-    public final boolean b;
-    public final rz8 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class pz8 extends spb {
+    public final t4b a0;
+    public final int b0;
+    public final xi8 c0;
 
-    public pz8(rz8 rz8Var, int i, boolean z) {
-        this.c = rz8Var;
-        this.a = i;
-        this.b = z;
+    public pz8(int i, vsb vsbVar, Context context) {
+        super(context, vsbVar);
+        int i2;
+        this.a0 = new t4b(1, 15);
+        this.c0 = new xi8(this, (byte) 19);
+        if (i == 1) {
+            i2 = zsb.Wk;
+        } else {
+            i2 = zsb.Dk;
+        }
+        this.b0 = i2;
     }
 
     @Override
-    public final int a() {
-        if (this.b) {
-            return 4;
+    public final void dispatchDraw(Canvas canvas) {
+        boolean e = mb6.e(131072);
+        xi8 xi8Var = this.c0;
+        if (e) {
+            t4b t4bVar = this.a0;
+            t4bVar.d();
+            t4bVar.a(canvas, zsb.w0(null, this.b0, false));
+            li2.d().a(15, xi8Var);
+        } else {
+            li2.d().g(xi8Var);
         }
-        return 0;
+        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final void g() {
-        int i = this.a;
-        rz8 rz8Var = this.c;
-        rz8Var.M[i].C();
-        wz6 wz6Var = rz8Var.y;
-        int v3 = rz8Var.d.v3(rz8Var.W);
-        IOException iOException = (IOException) wz6Var.d;
-        if (iOException == null) {
-            vc6 vc6Var = (vc6) wz6Var.c;
-            if (vc6Var != null) {
-                if (v3 == Integer.MIN_VALUE) {
-                    v3 = vc6Var.a;
-                }
-                IOException iOException2 = vc6Var.e;
-                if (iOException2 != null && vc6Var.f > v3) {
-                    throw iOException2;
-                }
-                return;
-            }
-            return;
-        }
-        throw iOException;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        li2.d().g(this.c0);
     }
 
     @Override
-    public final int h(ao4 ao4Var, ea3 ea3Var, int i) {
-        rz8 rz8Var = this.c;
-        if (rz8Var.B()) {
-            return -3;
-        }
-        int i2 = this.a;
-        rz8Var.v(i2);
-        int F = rz8Var.M[i2].F(ao4Var, ea3Var, i, rz8Var.j0);
-        if (F == -3) {
-            rz8Var.x(i2);
-        }
-        return F;
-    }
-
-    @Override
-    public final boolean j() {
-        rz8 rz8Var = this.c;
-        if (!rz8Var.B() && rz8Var.M[this.a].A(rz8Var.j0)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int n(long j) {
-        rz8 rz8Var = this.c;
-        if (rz8Var.B()) {
-            return 0;
-        }
-        int i = this.a;
-        rz8Var.v(i);
-        pw9 pw9Var = rz8Var.M[i];
-        int x = pw9Var.x(j, rz8Var.j0);
-        pw9Var.L(x);
-        if (x == 0) {
-            rz8Var.x(i);
-        }
-        return x;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        r69 r69Var = this.e;
+        float width = (r69Var.getWidth() / 2.0f) + r69Var.getX();
+        float y = r69Var.getY();
+        float height = ((r69Var.getHeight() / 2.0f) + (y + r69Var.getPaddingTop())) - gl.M(3.0f);
+        RectF rectF = gl.P;
+        rectF.set(width - gl.M(16.0f), height - gl.M(16.0f), width + gl.M(16.0f), height + gl.M(16.0f));
+        this.a0.g(rectF);
     }
 }

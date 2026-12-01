@@ -1,108 +1,171 @@
 package defpackage;
 
-import android.app.ActivityManager;
-import android.app.Application;
 import android.content.Context;
-import android.os.Build;
-import android.os.Process;
-import java.util.ArrayList;
-import java.util.List;
-public final class bs8 {
-    public static final bs8 a = new Object();
+import android.graphics.Canvas;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
+public final class bs8 extends FrameLayout {
+    public he0 a;
+    public final yc2 b;
+    public Drawable c;
+    public final Drawable d;
+    public final z77 e;
+    public final PrivacyControlActivity f;
 
-    public static ArrayList a(Context context) {
-        ActivityManager activityManager;
-        List<ActivityManager.RunningAppProcessInfo> list;
-        context.getClass();
-        int i = context.getApplicationInfo().uid;
-        String str = context.getApplicationInfo().processName;
-        Object systemService = context.getSystemService("activity");
-        if (systemService instanceof ActivityManager) {
-            activityManager = (ActivityManager) systemService;
-        } else {
-            activityManager = null;
-        }
-        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
-            list = j34.a;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : list) {
-            if (obj != null) {
-                arrayList.add(obj);
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
-                arrayList2.add(obj2);
-            }
-        }
-        ArrayList arrayList3 = new ArrayList(em2.c(arrayList2, 10));
-        int size2 = arrayList2.size();
-        while (i2 < size2) {
-            Object obj3 = arrayList2.get(i2);
-            i2++;
-            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
-            ?? obj4 = new Object();
-            String str2 = runningAppProcessInfo.processName;
-            if (str2 != null) {
-                obj4.e = str2;
-                obj4.a = runningAppProcessInfo.pid;
-                obj4.b = runningAppProcessInfo.importance;
-                obj4.d = (byte) (((byte) (obj4.d | 1)) | 2);
-                obj4.c = xt5.a(str2, str);
-                obj4.d = (byte) (obj4.d | 4);
-                arrayList3.add(obj4.a());
-            } else {
-                p4d.j("Null processName");
-                return null;
-            }
-        }
-        return arrayList3;
+    public bs8(PrivacyControlActivity privacyControlActivity, Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        this.f = privacyControlActivity;
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        this.d = zsb.W0(context, 2131231236, zsb.b7);
+        setPadding(0, gl.M(11.0f), 0, gl.M(11.0f));
+        i = ((e) privacyControlActivity).currentAccount;
+        fg7 s1 = fg7.s1(i);
+        i2 = ((e) privacyControlActivity).currentAccount;
+        TLRPC.User X1 = s1.X1(Long.valueOf(yfc.h(i2).e()));
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.message = ue6.M0(2131746553, null);
+        tL_message.date = ((int) (System.currentTimeMillis() / 1000)) - 3540;
+        tL_message.dialog_id = 1L;
+        tL_message.flags = 261;
+        tL_message.from_id = new TLRPC.TL_peerUser();
+        tL_message.id = 1;
+        TLRPC.TL_messageFwdHeader tL_messageFwdHeader = new TLRPC.TL_messageFwdHeader();
+        tL_message.fwd_from = tL_messageFwdHeader;
+        tL_messageFwdHeader.from_name = pw2.m(0, X1.first_name, X1.last_name);
+        tL_message.media = new TLRPC.TL_messageMediaEmpty();
+        tL_message.out = false;
+        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+        tL_message.peer_id = tL_peerUser;
+        i3 = ((e) privacyControlActivity).currentAccount;
+        tL_peerUser.user_id = yfc.h(i3).e();
+        i4 = ((e) privacyControlActivity).currentAccount;
+        z77 z77Var = new z77(i4, tL_message, true, false);
+        this.e = z77Var;
+        z77Var.T = 1L;
+        z77Var.S1 = false;
+        i5 = ((e) privacyControlActivity).currentAccount;
+        yc2 yc2Var = new yc2(context, i5);
+        this.b = yc2Var;
+        yc2Var.setDelegate(new tff((byte) 23));
+        yc2Var.f6 = false;
+        yc2Var.setFullyDraw(true);
+        yc2Var.z3(z77Var, null, false, false, false, false);
+        addView(yc2Var, rxe.o(-1, -2));
     }
 
-    public final b03 b(Context context) {
-        Object obj;
-        String str;
-        context.getClass();
-        int myPid = Process.myPid();
-        ArrayList a2 = a(context);
-        int size = a2.size();
-        int i = 0;
-        while (true) {
-            if (i < size) {
-                obj = a2.get(i);
-                i++;
-                if (((d90) ((b03) obj)).b == myPid) {
-                    break;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.f.O0();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.O0();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.O0();
+        he0 he0Var = this.a;
+        if (he0Var != null) {
+            he0Var.dispose();
+            this.a = null;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Drawable s0 = zsb.s0();
+        if (s0 != null && this.c != s0) {
+            he0 he0Var = this.a;
+            if (he0Var != null) {
+                he0Var.dispose();
+                this.a = null;
+            }
+            this.c = s0;
+        }
+        Drawable drawable = this.c;
+        if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof sk7)) {
+            if (drawable instanceof BitmapDrawable) {
+                if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
+                    canvas.save();
+                    float f = 2.0f / gl.p;
+                    canvas.scale(f, f);
+                    this.c.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+                } else {
+                    int measuredHeight = getMeasuredHeight();
+                    float max = Math.max(getMeasuredWidth() / this.c.getIntrinsicWidth(), measuredHeight / this.c.getIntrinsicHeight());
+                    int ceil = (int) Math.ceil(this.c.getIntrinsicWidth() * max);
+                    int ceil2 = (int) Math.ceil(this.c.getIntrinsicHeight() * max);
+                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
+                    int i = (measuredHeight - ceil2) / 2;
+                    canvas.save();
+                    canvas.clipRect(0, 0, ceil, getMeasuredHeight());
+                    this.c.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
                 }
+                this.c.draw(canvas);
+                canvas.restore();
             } else {
-                obj = null;
-                break;
+                super.onDraw(canvas);
+            }
+        } else {
+            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            Drawable drawable2 = this.c;
+            if (drawable2 instanceof ie0) {
+                this.a = ((ie0) drawable2).b(canvas, this);
+            } else {
+                drawable2.draw(canvas);
             }
         }
-        b03 b03Var = (b03) obj;
-        if (b03Var == null) {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 > 33) {
-                str = Process.myProcessName();
-                str.getClass();
-            } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
-                str = "";
-            }
-            ?? obj2 = new Object();
-            obj2.e = str;
-            obj2.a = myPid;
-            obj2.b = 0;
-            obj2.c = false;
-            obj2.d = (byte) (((byte) (((byte) (obj2.d | 1)) | 2)) | 4);
-            return obj2.a();
+        if ((getParent() instanceof qb9) && ((qb9) getParent()).g1()) {
+            return;
         }
-        return b03Var;
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        Drawable drawable3 = this.d;
+        drawable3.setBounds(0, 0, measuredWidth2, measuredHeight2);
+        drawable3.draw(canvas);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void dispatchSetPressed(boolean z) {
     }
 }

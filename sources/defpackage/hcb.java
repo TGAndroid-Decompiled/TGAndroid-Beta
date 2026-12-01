@@ -1,44 +1,23 @@
 package defpackage;
+public final class hcb implements rn3 {
+    public final ocb a;
+    public final int b;
+    public final icb c;
+    public final long d;
+    public final long e;
+    public final long f;
 
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-public final class hcb implements View.OnApplyWindowInsetsListener {
-    public final icb a;
-
-    public hcb(icb icbVar) {
-        this.a = icbVar;
+    public hcb(ocb ocbVar, int i, icb icbVar, long j, long j2, long j3) {
+        this.a = ocbVar;
+        this.b = i;
+        this.c = icbVar;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        icb icbVar = this.a;
-        ecb ecbVar = icbVar.b;
-        Rect rect = icbVar.h;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 30) {
-            Insets insets = windowInsets.getInsets(647);
-            i = insets.left;
-            i2 = insets.top;
-            i3 = insets.right;
-            i4 = insets.bottom;
-            rect.set(i, i2, i3, i4);
-        } else {
-            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        }
-        ecbVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        ecbVar.requestLayout();
-        if (i5 >= 30) {
-            windowInsets2 = WindowInsets.CONSUMED;
-            return windowInsets2;
-        }
-        return windowInsets.consumeSystemWindowInsets();
+    public final void a(java.lang.String r36, int[] r37, boolean r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hcb.a(java.lang.String, int[], boolean):void");
     }
 }

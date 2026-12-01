@@ -1,41 +1,18 @@
 package defpackage;
 
-import java.util.Locale;
-import java.util.UUID;
-public final class sda {
-    public final pvb a;
-    public final tgc b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class sda implements View.OnClickListener {
+    public final TLRPC.TL_authorization a;
+    public final zda b;
 
-    public sda(pvb pvbVar, tgc tgcVar) {
-        pvbVar.getClass();
-        tgcVar.getClass();
-        this.a = pvbVar;
-        this.b = tgcVar;
+    public sda(zda zdaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = zdaVar;
+        this.a = tL_authorization;
     }
 
-    public final lda a(lda ldaVar) {
-        String str;
-        int i;
-        String str2;
-        this.b.getClass();
-        UUID randomUUID = UUID.randomUUID();
-        randomUUID.getClass();
-        String uuid = randomUUID.toString();
-        uuid.getClass();
-        String lowerCase = jhb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        if (ldaVar != null && (str2 = ldaVar.b) != null) {
-            str = str2;
-        } else {
-            str = lowerCase;
-        }
-        if (ldaVar != null) {
-            i = ldaVar.c + 1;
-        } else {
-            i = 0;
-        }
-        int i2 = i;
-        this.a.getClass();
-        return new lda(pvb.a().b, lowerCase, str, i2);
+    @Override
+    public final void onClick(View view) {
+        this.b.y0(this.a.country);
     }
 }

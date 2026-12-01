@@ -1,7 +1,102 @@
 package defpackage;
-public final class wm0 extends kt7 {
+
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.util.Pair;
+public final class wm0 extends ReplacementSpan {
+    public final Drawable a;
+    public final Drawable b;
+    public boolean c;
+    public boolean d;
+    public final gn e;
+    public final TextPaint f;
+    public final int h;
+
+    public wm0(yc2 yc2Var, TextPaint textPaint, int i) {
+        this.f = textPaint;
+        gn gnVar = new gn(false, false, true);
+        this.e = gnVar;
+        gnVar.n(0.3f, 250L, q53.h);
+        gnVar.setCallback(yc2Var);
+        gnVar.w(gl.M(11.5f));
+        gnVar.x(gl.o());
+        gnVar.t("", true, true);
+        gnVar.b = 17;
+        Drawable mutate = yc2Var.getContext().getDrawable(2131231937).mutate();
+        this.a = mutate;
+        Drawable mutate2 = yc2Var.getContext().getDrawable(2131231938).mutate();
+        this.b = mutate2;
+        mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+        this.h = i;
+        gnVar.t(i > 1 ? String.valueOf(i) : "", false, true);
+    }
+
+    public static Pair a(yc2 yc2Var, TextPaint textPaint, int i) {
+        SpannableString spannableString = new SpannableString("d");
+        wm0 wm0Var = new wm0(yc2Var, textPaint, i);
+        spannableString.setSpan(wm0Var, 0, 1, 33);
+        return new Pair(spannableString, wm0Var);
+    }
+
+    public final int b() {
+        int i;
+        if (this.d) {
+            i = 8;
+        } else {
+            i = 0;
+        }
+        return (int) (this.e.e() + gl.M(i + 16));
+    }
+
     @Override
-    public final CharSequence d(int i) {
-        return xd6.G(i, "Hours", new Object[0]);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        TextPaint textPaint = this.f;
+        int color = textPaint.getColor();
+        gn gnVar = this.e;
+        TextPaint textPaint2 = gnVar.a;
+        TextPaint textPaint3 = gnVar.a;
+        int color2 = textPaint2.getColor();
+        Drawable drawable = this.b;
+        Drawable drawable2 = this.a;
+        if (color != color2) {
+            gnVar.u(textPaint.getColor());
+            int color3 = textPaint3.getColor();
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            drawable2.setColorFilter(new PorterDuffColorFilter(color3, mode));
+            drawable.setColorFilter(new PorterDuffColorFilter(textPaint3.getColor(), mode));
+        }
+        canvas.save();
+        if (this.d && !this.c) {
+            i6 = gl.M(8.0f);
+        } else {
+            i6 = 0;
+        }
+        canvas.translate(f + i6, -gl.M(0.2f));
+        if (this.h == 1) {
+            canvas.translate(gl.M(1.5f), 0.0f);
+            drawable2.draw(canvas);
+        } else {
+            drawable.draw(canvas);
+        }
+        canvas.translate(gl.M(16.0f), 0.0f);
+        Rect rect = gl.Q;
+        rect.set(0, 0, (int) gnVar.c(), (int) gnVar.e);
+        gnVar.setBounds(rect);
+        gnVar.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return b();
     }
 }

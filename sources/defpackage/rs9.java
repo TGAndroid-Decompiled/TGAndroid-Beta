@@ -1,24 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import java.io.File;
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
 public final class rs9 {
-    public final Context a;
-    public final xs5 b;
-    public File c;
-    public ts9 d;
-    public ys9 e;
-    public us9 f;
-    public vs9 g;
-    public int h;
-    public boolean i = true;
-    public boolean j;
-    public bj4 k;
-    public eob l;
-    public n25 m;
+    public final boolean a;
+    public final ByteBuffer b;
+    public final MediaCodec.BufferInfo c;
 
-    public rs9(Context context, xs5 xs5Var) {
-        this.a = context;
-        this.b = xs5Var;
+    public rs9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = z;
+        this.b = byteBuffer;
+        this.c = bufferInfo;
     }
 }

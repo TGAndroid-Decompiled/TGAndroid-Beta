@@ -1,17 +1,10 @@
 package defpackage;
+public final class o35 {
+    public final dn2 a;
+    public final su2 b;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class o35 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-
-    public o35(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void run(org.telegram.tgnet.TLObject r19, org.telegram.tgnet.TLRPC.TL_error r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o35.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public o35(dn2 dn2Var, su2 su2Var) {
+        this.a = dn2Var;
+        this.b = su2Var;
     }
 }

@@ -1,31 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class dk8 implements us4 {
-    public final byte a = 1;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+public final class dk8 implements Parcelable {
+    public static final Parcelable.Creator<dk8> CREATOR = new p07((byte) 11);
+    public final String a;
+    public final CharSequence b;
+    public final int c;
+    public final Bundle d;
 
-    public dk8() {
+    public dk8(Parcel parcel) {
+        String readString = parcel.readString();
+        readString.getClass();
+        this.a = readString;
+        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        charSequence.getClass();
+        this.b = charSequence;
+        this.c = parcel.readInt();
+        this.d = parcel.readBundle(t07.class.getClassLoader());
     }
 
     @Override
-    public final Object invoke() {
-        hca[] hcaVarArr;
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = new ArrayList(0);
-                if (arrayList.isEmpty()) {
-                    arrayList = null;
-                }
-                if (arrayList == null || (hcaVarArr = (hca[]) arrayList.toArray(new hca[0])) == null) {
-                    return jld.a;
-                }
-                return hcaVarArr;
-            default:
-                ygb ygbVar = ygb.a;
-                return new a96(ur8.a);
-        }
+    public final int describeContents() {
+        return 0;
     }
 
-    public dk8(ek8 ek8Var) {
+    public final String toString() {
+        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        TextUtils.writeToParcel(this.b, parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeBundle(this.d);
     }
 }

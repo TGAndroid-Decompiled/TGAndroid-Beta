@@ -1,119 +1,20 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class z8e extends aec {
-    public final byte b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class z8e extends c4 {
+    public static final Parcelable.Creator<z8e> CREATOR = new w8e((byte) 11);
+    public final int a;
 
-    public z8e(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public z8e(int i) {
+        this.a = i;
     }
 
     @Override
-    public final double A(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
-    }
-
-    @Override
-    public final byte B(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (b9e.h) {
-                    return b9e.m(j, obj);
-                }
-                return b9e.n(j, obj);
-            default:
-                if (b9e.h) {
-                    return b9e.m(j, obj);
-                }
-                return b9e.n(j, obj);
-        }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        byte b = this.b;
-        int floatToIntBits = Float.floatToIntBits(f);
-        switch (b) {
-            case 0:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-            default:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (b9e.h) {
-                    b9e.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    b9e.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (b9e.h) {
-                    b9e.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    b9e.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean y(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (b9e.h) {
-                    if (b9e.m(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (b9e.n(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-            default:
-                if (b9e.h) {
-                    if (b9e.m(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (b9e.n(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final float z(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u3f.s(parcel, r);
     }
 }

@@ -1,11 +1,21 @@
 package defpackage;
-public enum tyb extends p0c {
+public final class tyb extends kx5 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
+
     public tyb() {
-        super("ScriptDataDoubleEscapeStart", 27);
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        p0c.a(zxbVar, kk1Var, p0c.S, p0c.L);
+    public final kx5 s() {
+        kx5.t(this.e);
+        kx5.t(this.f);
+        kx5.t(this.g);
+        return this;
     }
 }

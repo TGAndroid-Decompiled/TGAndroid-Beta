@@ -1,53 +1,65 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class of4 implements Comparator {
-    public final byte a;
-    public final LongSparseIntArray b;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+public final class of4 extends Thread {
+    public final byte a = 0;
+    public final Object b;
 
-    public of4(LongSparseIntArray longSparseIntArray, byte b) {
-        this.a = b;
-        this.b = longSparseIntArray;
+    public of4(uqa uqaVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = uqaVar;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        LongSparseIntArray longSparseIntArray = this.b;
-        Long l = (Long) obj;
-        Long l2 = (Long) obj2;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                int i = longSparseIntArray.get(l.longValue());
-                int i2 = longSparseIntArray.get(l2.longValue());
-                if (i > i2) {
-                    return 1;
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(sja.e0)) {
+                    ArrayList d1 = gl.d1();
+                    int size = d1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) d1.get(i);
+                            if (file.getAbsolutePath().startsWith(sja.e0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
                 }
-                if (i >= i2) {
-                    return 0;
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
                 }
-                return -1;
-            case 1:
-                int i3 = longSparseIntArray.get(l.longValue());
-                int i4 = longSparseIntArray.get(l2.longValue());
-                if (i3 > i4) {
-                    return 1;
-                }
-                if (i3 >= i4) {
-                    return 0;
-                }
-                return -1;
+                zd4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                gl.d3(new zw3(this, (byte) 22));
+                return;
             default:
-                int i5 = longSparseIntArray.get(l.longValue());
-                int i6 = longSparseIntArray.get(l2.longValue());
-                if (i5 < i6) {
-                    return 1;
-                }
-                if (i5 <= i6) {
-                    return 0;
-                }
-                return -1;
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        ska.k(e);
+                        return;
+                    }
+                } while (((uqa) this.b).j());
+                return;
         }
+    }
+
+    public of4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

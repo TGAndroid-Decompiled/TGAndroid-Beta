@@ -1,71 +1,71 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-public final class krb implements SensorEventListener {
-    @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (!a.x && a.w) {
-            if (f > 500.0f) {
-                ceil = 1.0f;
-                xrb.h = 1.0f;
-            } else {
-                ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-                xrb.h = ceil;
-            }
-            long j = 1800;
-            if (ceil <= xrb.q) {
-                MediaController z = MediaController.z();
-                if (z.J) {
-                    if (!z.I()) {
-                        a77 a77Var = z.v0;
-                        if (a77Var != null && (a77.Q4(a77Var.k) || z.v0.g4())) {
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-                if (xrb.j) {
-                    xrb.j = false;
-                    hl.r(xrb.l);
-                }
-                if (!xrb.k) {
-                    xrb.k = true;
-                    sv svVar = xrb.m;
-                    if (Math.abs(xrb.i - SystemClock.elapsedRealtime()) < 12000) {
-                        j = 12000;
-                    }
-                    hl.e3(svVar, j);
-                    return;
-                }
-                return;
-            }
-            if (xrb.k) {
-                xrb.k = false;
-                hl.r(xrb.m);
-            }
-            if (!xrb.j) {
-                xrb.j = true;
-                sv svVar2 = xrb.l;
-                if (Math.abs(xrb.i - SystemClock.elapsedRealtime()) < 12000) {
-                    j = 12000;
-                }
-                hl.e3(svVar2, j);
-            }
-        }
+import android.graphics.Canvas;
+import android.text.Layout;
+public class krb extends nrb {
+    public final dcb p0;
+
+    public krb(dcb dcbVar, d73 d73Var) {
+        this.p0 = dcbVar;
+        this.g0 = d73Var;
+    }
+
+    public final void V(Canvas canvas) {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        int v0 = zsb.v0(zsb.De, this.g0);
+        this.o.setColor(v0);
+        this.p.setColor(v0);
+        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final void h(int i, fk2 fk2Var, boolean z) {
+        fk2Var.d = this.p0.getStaticTextLayout();
+        fk2Var.b = 0.0f;
+        fk2Var.c = 0.0f;
+        fk2Var.a = 0;
+    }
+
+    @Override
+    public final int j(int i, int i2, int i3, int i4, irb irbVar, boolean z) {
+        jrb jrbVar = (jrb) irbVar;
+        if (i2 < 0) {
+            i2 = 1;
+        }
+        Layout staticTextLayout = jrbVar.getStaticTextLayout();
+        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
+            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
+        }
+        fk2 fk2Var = this.a0;
+        Layout layout = (Layout) fk2Var.d;
+        if (layout != null) {
+            int i5 = (int) (i - fk2Var.c);
+            int i6 = 0;
+            while (true) {
+                if (i6 < layout.getLineCount()) {
+                    if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                        break;
+                    }
+                    i6++;
+                } else {
+                    i6 = -1;
+                    break;
+                }
+            }
+            if (i6 >= 0) {
+                try {
+                    return fk2Var.a + layout.getOffsetForHorizontal(i6, i5);
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                }
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final int l() {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

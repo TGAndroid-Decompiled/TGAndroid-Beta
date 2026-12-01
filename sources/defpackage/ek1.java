@@ -1,47 +1,56 @@
 package defpackage;
-public final class ek1 extends dk1 {
-    public final byte a;
-    public final char b;
 
-    public ek1(char c, byte b) {
-        this.a = b;
-        this.b = c;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class ek1 extends y3a {
+    public final l11 g;
+    public final AtomicReferenceArray h;
+
+    public ek1(long j, ek1 ek1Var, l11 l11Var, int i) {
+        super(j, ek1Var, i);
+        this.g = l11Var;
+        this.h = new AtomicReferenceArray(n11.b << 1);
     }
 
     @Override
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                    return true;
-                }
-                return false;
-            default:
-                if (c != this.b) {
-                    return true;
-                }
-                return false;
-        }
+    public final int g() {
+        return n11.b;
     }
 
     @Override
-    public final hk1 c() {
-        switch (this.a) {
-            case 0:
-                return new ek1(this.b, (byte) 1);
-            default:
-                return new ek1(this.b, (byte) 0);
-        }
+    public final void h(int r5, defpackage.qy2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ek1.h(int, qy2):void");
     }
 
-    public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
-            case 0:
-                return "CharMatcher.is('" + hk1.d(c) + "')";
-            default:
-                return "CharMatcher.isNot('" + hk1.d(c) + "')";
+    public final boolean k(int i, Object obj, Object obj2) {
+        AtomicReferenceArray atomicReferenceArray;
+        int i2 = (i << 1) + 1;
+        do {
+            atomicReferenceArray = this.h;
+            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
+                return true;
+            }
+        } while (atomicReferenceArray.get(i2) == obj);
+        return false;
+    }
+
+    public final Object l(int i) {
+        return this.h.get((i << 1) + 1);
+    }
+
+    public final void m(int i, boolean z) {
+        if (z) {
+            l11 l11Var = this.g;
+            l11Var.getClass();
+            l11Var.F((this.d * n11.b) + i);
         }
+        i();
+    }
+
+    public final void n(int i, Object obj) {
+        this.h.set(i << 1, obj);
+    }
+
+    public final void o(int i, yd3 yd3Var) {
+        this.h.set((i << 1) + 1, yd3Var);
     }
 }

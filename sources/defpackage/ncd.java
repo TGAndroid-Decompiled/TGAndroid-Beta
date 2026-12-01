@@ -1,39 +1,16 @@
 package defpackage;
+public final class ncd {
+    public final eb6 a;
+    public final ga4[] b;
+    public final boolean c;
+    public final short d;
+    public final wd9 e;
 
-import android.os.Bundle;
-public final class ncd implements b25, c25 {
-    public final zn a;
-    public final boolean b;
-    public xad c;
-
-    public ncd(zn znVar, boolean z) {
-        this.a = znVar;
-        this.b = z;
-    }
-
-    @Override
-    public final void onConnected(Bundle bundle) {
-        r0f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override
-    public final void onConnectionFailed(gt2 gt2Var) {
-        zn znVar = this.a;
-        boolean z = this.b;
-        r0f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        xad xadVar = this.c;
-        xadVar.a.lock();
-        try {
-            xadVar.m.x1(gt2Var, znVar, z);
-        } finally {
-            xadVar.a.unlock();
-        }
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        r0f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    public ncd(wd9 wd9Var, eb6 eb6Var, ga4[] ga4VarArr, boolean z, int i) {
+        this.e = wd9Var;
+        this.a = eb6Var;
+        this.b = ga4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

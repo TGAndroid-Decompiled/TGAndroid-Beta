@@ -1,18 +1,31 @@
 package defpackage;
-public final class wz8 extends xz8 implements kz5, kt4 {
-    public final void c() {
-        ((wz8) getReflected()).c();
+
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class wz8 implements Runnable {
+    public final byte a;
+    public final av8 b;
+
+    public wz8(av8 av8Var, byte b) {
+        this.a = b;
+        this.b = av8Var;
     }
 
     @Override
-    public final hz5 computeReflected() {
-        hc9.a.getClass();
-        return this;
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        c();
-        throw null;
+    public final void run() {
+        byte b = this.a;
+        av8 av8Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ProfileStoriesView.t0;
+                ProfileActivity profileActivity = av8Var.v0;
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.Z2(false);
+                return;
+            default:
+                av8Var.invalidate();
+                return;
+        }
     }
 }

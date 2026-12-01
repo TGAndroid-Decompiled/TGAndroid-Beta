@@ -1,46 +1,41 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class mkb extends h2 {
-    public static final yj3 f;
-    public static final yj3 h;
-    public long[] e;
+import java.io.Serializable;
+public final class mkb implements lkb, Serializable {
+    public final transient Object a = new Object();
+    public final lkb b;
+    public volatile transient boolean c;
+    public transient Object d;
 
-    static {
-        f94 f94Var = new f94(mkb.class, "SyncSampleBox.java");
-        f94Var.e(f94Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
-        f = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
-        h = f94Var.e(f94Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
+    public mkb(lkb lkbVar) {
+        this.b = lkbVar;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = zzd.a(tue.g(byteBuffer));
-        this.e = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.e[i] = tue.g(byteBuffer);
+    public final Object get() {
+        if (!this.c) {
+            synchronized (this.a) {
+                if (!this.c) {
+                    Object obj = this.b.get();
+                    this.d = obj;
+                    this.c = true;
+                    return obj;
+                }
+            }
         }
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.length);
-        for (long j : this.e) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.e.length << 2) + 8;
+        return this.d;
     }
 
     public final String toString() {
-        a3d b = f94.b(f, this, this);
-        qf9.a().getClass();
-        qf9.b(b);
-        return jl9.k(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
+        Object obj;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

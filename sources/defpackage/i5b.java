@@ -1,35 +1,38 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class i5b implements wd2 {
-    public final TLRPC.TL_chatChannelParticipant a;
-    public final boolean b;
-    public final boolean[] c;
+import java.nio.ByteBuffer;
+public final class i5b extends vi2 {
+    public static final li4 h;
+    public static final li4 n;
+    public long[] f;
 
-    public i5b(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
-        this.a = tL_chatChannelParticipant;
-        this.b = z;
-        this.c = zArr;
+    static {
+        aa4 aa4Var = new aa4(i5b.class, "StaticChunkOffsetBox.java");
+        h = aa4Var.e(aa4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = aa4Var.e(aa4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
-        if (i == 0) {
-            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-            channelParticipant.admin_rights = null;
-            channelParticipant.rank = "";
-            return;
-        }
-        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
-        channelParticipant2.admin_rights = tL_chatAdminRights;
-        channelParticipant2.rank = str;
-        if (this.b) {
-            this.c[0] = true;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = b1e.a(tve.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = tve.g(byteBuffer);
         }
     }
 
     @Override
-    public final void a(TLRPC.User user) {
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

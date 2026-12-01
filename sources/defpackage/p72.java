@@ -1,26 +1,136 @@
 package defpackage;
-public final class p72 implements Runnable {
-    public final byte a;
-    public final nu3 b;
 
-    public p72(nu3 nu3Var, byte b) {
-        this.a = b;
-        this.b = nu3Var;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class p72 implements x24 {
+    public final phc a;
+    public final r41 b;
+
+    public p72(phc phcVar, r41 r41Var) {
+        this.a = phcVar;
+        this.b = r41Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        nu3 nu3Var = this.b;
-        switch (b) {
-            case 0:
-                mu3 mu3Var = nu3Var.d;
-                mu3Var.requestFocus();
-                hl.F3(mu3Var);
-                return;
-            default:
-                hl.u1(nu3Var.d);
-                return;
-        }
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        this.a.a(new vl8(null, document));
+        this.b.W(true);
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, int i) {
+        this.a.a(new vl8(obj, document));
+        this.b.W(true);
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void g(cbc cbcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void j(int i) {
+    }
+
+    @Override
+    public final void m(String str) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
     }
 }

@@ -1,74 +1,57 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class srb {
-    public String a = "";
-    public String b = "";
-    public String c = "";
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public boolean j;
-    public float k;
-    public long l;
-    public long m;
-    public long n;
-    public boolean o;
-    public wrb p;
-    public vrb q;
-    public float r;
-    public ArrayList s;
-    public TLRPC.WallPaper t;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class srb extends MetricAffectingSpan {
+    public final int a;
+    public final rrb b;
 
-    public final void a() {
-        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
-        tzc.e(this.a).delete();
-        tzc.e(this.b).delete();
-    }
-
-    public final String b() {
-        vrb vrbVar = this.q;
-        wrb wrbVar = this.p;
-        if (vrbVar != null) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(wrbVar.a);
-            sb.append("_");
-            return jl9.k(sb, this.q.a, "_owp");
+    public srb(rrb rrbVar, int i) {
+        this.b = rrbVar;
+        if (i > 0) {
+            this.a = i;
         }
-        return b00.k(new StringBuilder(), wrbVar.a, "_owp");
     }
 
-    public final void c() {
-        try {
-            String b = b();
-            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("wall", this.a);
-            jSONObject.put("owall", this.b);
-            jSONObject.put("pColor", this.d);
-            jSONObject.put("pGrColor", this.e);
-            jSONObject.put("pGrColor2", this.f);
-            jSONObject.put("pGrColor3", this.g);
-            jSONObject.put("pGrAngle", this.h);
-            String str = this.c;
-            if (str == null) {
-                str = "";
+    public final void a(TextPaint textPaint) {
+        rrb rrbVar = this.b;
+        if (xyd.a(rrbVar.a, 49152)) {
+            float textSize = textPaint.getTextSize();
+            textPaint.setTextSize(0.75f * textSize);
+            if (xyd.a(rrbVar.a, 32768)) {
+                textPaint.baselineShift -= (int) (textSize * 0.35f);
+            } else if (xyd.a(rrbVar.a, 16384)) {
+                textPaint.baselineShift += (int) (textSize * 0.12f);
             }
-            jSONObject.put("wallSlug", str);
-            jSONObject.put("wBlur", this.i);
-            jSONObject.put("wMotion", this.j);
-            jSONObject.put("pIntensity", this.k);
-            edit.putString(b, jSONObject.toString());
-            edit.commit();
-        } catch (Throwable th) {
-            ed4.g(th, true);
         }
+    }
+
+    public final boolean b() {
+        if ((this.b.a & 256) > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
     }
 }

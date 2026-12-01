@@ -1,212 +1,283 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
+import android.graphics.RectF;
+import android.text.TextPaint;
 import android.view.MotionEvent;
-public abstract class oo9 extends sn9 {
-    public final vo9 Z;
-    public final vo9 a0;
-    public final vo9[] b0;
-    public final boolean c0;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class oo9 extends View implements arb {
+    public boolean E;
+    public r89 F;
+    public final int a;
+    public vsb b;
+    public z77 c;
+    public TL_iv.RichMessage d;
+    public wp9 e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public boolean s;
+    public brb w;
+    public int x;
+    public int y;
 
-    public oo9(wo9 wo9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2, Layout.Alignment alignment) {
-        super(wo9Var, rect, i);
-        boolean z;
-        vo9 vo9Var;
-        if (alignment == Layout.Alignment.ALIGN_CENTER) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c0 = z;
-        vo9 vo9Var2 = new vo9(wo9Var, spannableStringBuilder, this.c, alignment);
-        this.Z = vo9Var2;
-        if (!TextUtils.isEmpty(spannableStringBuilder2)) {
-            vo9Var = new vo9(wo9Var, spannableStringBuilder2, this.c, alignment);
-        } else {
-            vo9Var = null;
-        }
-        this.a0 = vo9Var;
-        this.b0 = vo9Var == null ? new vo9[]{vo9Var2} : new vo9[]{vo9Var2, vo9Var};
+    public oo9(int i, vsb vsbVar, Context context) {
+        super(context);
+        this.x = -1;
+        this.y = -1;
+        this.E = true;
+        this.a = i;
+        this.b = vsbVar;
+        kr7.i(this);
     }
 
     @Override
-    public final int J() {
-        int i;
-        Rect rect = this.b;
-        int j0 = j0() + this.Z.b.getHeight() + rect.top;
-        vo9 vo9Var = this.a0;
-        if (vo9Var != null) {
-            i = vo9Var.b.getHeight();
-        } else {
-            i = 0;
-        }
-        return j0 + i + rect.bottom;
-    }
-
-    @Override
-    public final int K() {
-        vo9 vo9Var = this.a0;
-        if (vo9Var == null) {
-            vo9Var = this.Z;
-        }
-        Rect rect = this.b;
-        return vo9Var.q() + rect.left + rect.right;
-    }
-
-    @Override
-    public final int L() {
-        int i;
-        Rect rect = this.b;
-        int i2 = rect.left;
-        int r = this.Z.r();
-        vo9 vo9Var = this.a0;
-        if (vo9Var != null) {
-            i = vo9Var.r();
-        } else {
-            i = 0;
-        }
-        return Math.max(r, i) + i2 + rect.right;
-    }
-
-    @Override
-    public final iqb[] N() {
-        return this.b0;
-    }
-
-    @Override
-    public final void U() {
-        this.Z.k(this.Y);
-        vo9 vo9Var = this.a0;
-        if (vo9Var != null) {
-            vo9Var.k(this.Y);
-        }
-    }
-
-    @Override
-    public final void W() {
-        this.Z.h(this.Y);
-        vo9 vo9Var = this.a0;
-        if (vo9Var != null) {
-            vo9Var.h(this.Y);
-        }
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        canvas.save();
-        vo9 vo9Var = this.Z;
-        canvas.translate(k0(vo9Var), 0.0f);
-        vo9Var.d(canvas, vo9Var.T);
-        canvas.restore();
-        vo9 vo9Var2 = this.a0;
-        if (vo9Var2 != null) {
-            canvas.save();
-            canvas.translate(k0(vo9Var2), j0() + vo9Var.b.getHeight());
-            vo9Var2.d(canvas, vo9Var2.T);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        int i;
-        vo9 vo9Var = this.Z;
-        int height = vo9Var.b.getHeight();
-        float y = motionEvent.getY();
-        int i2 = 0;
-        if (y >= 0.0f && y < height) {
-            i = k0(vo9Var);
-        } else {
-            vo9Var = this.a0;
-            if (vo9Var == null || y < j0() + height) {
-                return false;
+    public final void k(ArrayList arrayList) {
+        if (this.e != null) {
+            int i = this.f;
+            int i2 = this.h;
+            for (int i3 = 0; i3 < this.e.n.size(); i3++) {
+                arrayList.add(new bq9((lrb) this.e.n.get(i3), i, i2, (byte) 3));
             }
-            int k0 = k0(vo9Var);
-            i2 = j0() + height;
-            i = k0;
         }
-        motionEvent.offsetLocation(-i, -i2);
-        boolean t = vo9Var.t(motionEvent);
-        motionEvent.offsetLocation(i, i2);
-        return t;
     }
 
     @Override
-    public final Layout a() {
-        return this.Z.b;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        wp9 wp9Var = this.e;
+        if (wp9Var != null) {
+            wp9Var.b(this);
+            this.e.a0(0);
+        }
     }
 
     @Override
-    public final void a0(int i, int i2, int i3) {
-        vo9 vo9Var = this.Z;
-        vo9Var.c = (k0(vo9Var) + i) - vo9Var.f;
-        vo9Var.d = i2;
-        vo9Var.e = i3;
-        vo9 vo9Var2 = this.a0;
-        if (vo9Var2 != null) {
-            vo9Var2.c = (k0(vo9Var2) + i) - vo9Var2.f;
-            vo9Var2.d = j0() + vo9Var.b.getHeight() + i2;
-            vo9Var2.e = i3;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        wp9 wp9Var = this.e;
+        if (wp9Var != null) {
+            wp9Var.f(this);
         }
     }
 
-    public final int j0() {
-        if (this.a0 != null) {
-            return hl.M(2.0f);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        int i;
+        boolean z2;
+        if (this.e != null) {
+            float height = (getHeight() - this.h) - this.r;
+            if (this.e.t() > (getHeight() - this.h) - this.r) {
+                z = true;
+            } else {
+                z = false;
+            }
+            canvas.save();
+            if (z) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            }
+            canvas.translate(this.f, this.h);
+            wp9 wp9Var = this.e;
+            wp9Var.R(this.f, Math.max(0, (getWidth() - this.e.C) - this.f));
+            TextPaint textPaint = wp9Var.w;
+            if (wp9Var.D()) {
+                i = zsb.Yc;
+            } else {
+                i = zsb.Xc;
+            }
+            textPaint.linkColor = zsb.v0(i, wp9Var.D);
+            if (height > 0.0f) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            wp9Var.h(canvas, null, z2, 0.0f, height);
+            if (this.e.B()) {
+                this.e.i(canvas, null);
+            }
+            if (z) {
+                canvas.translate(-this.f, -this.h);
+                canvas.save();
+                RectF rectF = gl.P;
+                rectF.set(0.0f, getHeight() - gl.M(24.0f), getWidth(), getHeight());
+                this.e.z.s(canvas, rectF, 3, 1.0f);
+                canvas.restore();
+                canvas.restore();
+            }
+            canvas.restore();
+            brb brbVar = this.w;
+            if (brbVar != null && brbVar.w()) {
+                int i2 = this.f;
+                int i3 = this.h;
+                for (int i4 = 0; i4 < this.e.n.size(); i4++) {
+                    lrb lrbVar = (lrb) this.e.n.get(i4);
+                    canvas.save();
+                    canvas.translate(lrbVar.getX() + i2, lrbVar.getY() + i3);
+                    this.w.Y(canvas, this, i4);
+                    canvas.restore();
+                }
+            }
         }
-        return 0;
     }
 
-    public final int k0(vo9 vo9Var) {
-        int M;
-        int r;
-        Rect rect = this.b;
-        boolean z = this.c0;
-        wo9 wo9Var = this.a;
-        if (z) {
-            M = (((wo9Var.C + wo9Var.T) - wo9Var.S) - vo9Var.r()) / 2;
-            r = rect.left;
-        } else if (!wo9Var.H()) {
-            return 0;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        TL_iv.RichMessage richMessage;
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = (size - this.f) - this.n;
+        int i4 = 0;
+        if (i3 > 0 && (richMessage = this.d) != null) {
+            wp9 wp9Var = this.e;
+            if (wp9Var == null || wp9Var.K(richMessage, i3)) {
+                wp9 wp9Var2 = this.e;
+                if (wp9Var2 != null) {
+                    wp9Var2.f(this);
+                }
+                wp9 wp9Var3 = new wp9(this.c, i3, (wp9) null);
+                this.e = wp9Var3;
+                wp9Var3.O = this.s;
+                wp9Var3.D = this.b;
+                wp9Var3.v = true;
+                wp9Var3.c(null, null);
+                if (isAttachedToWindow()) {
+                    this.e.b(this);
+                    this.e.a0(0);
+                }
+            }
         } else {
-            M = (((wo9Var.C + wo9Var.T) - hl.M(14.0f)) - rect.right) - rect.left;
-            r = vo9Var.r();
+            this.e = null;
         }
-        return M - r;
+        wp9 wp9Var4 = this.e;
+        if (wp9Var4 != null) {
+            i4 = wp9Var4.t();
+        }
+        int i5 = i4 + this.h + this.r;
+        int i6 = this.y;
+        if (i6 > 0 && i5 > i6) {
+            i5 = i6;
+        }
+        int i7 = this.x;
+        if (i7 > 0 && i5 < i7) {
+            i5 = i7;
+        }
+        int mode = View.MeasureSpec.getMode(i2);
+        if (mode != Integer.MIN_VALUE) {
+            if (mode == 1073741824) {
+                i5 = View.MeasureSpec.getSize(i2);
+            }
+        } else {
+            i5 = Math.min(i5, View.MeasureSpec.getSize(i2));
+        }
+        setMeasuredDimension(size, i5);
     }
 
     @Override
-    public final void m(SpannableStringBuilder spannableStringBuilder) {
-        sn9.n(spannableStringBuilder, null, this.b0);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        Runnable runnable;
+        if (!this.E) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (this.w != null) {
+            int action = motionEvent.getAction();
+            if (action != 0) {
+                if ((action == 1 || action == 2 || action == 3) && (runnable = this.F) != null) {
+                    removeCallbacks(runnable);
+                }
+            } else {
+                this.w.j0(this, (int) motionEvent.getX(), (int) motionEvent.getY());
+                r89 r89Var = this.F;
+                if (r89Var == null) {
+                    r89Var = new r89(this, (byte) 14);
+                    this.F = r89Var;
+                }
+                removeCallbacks(r89Var);
+                postDelayed(this.F, ViewConfiguration.getLongPressTimeout());
+            }
+        }
+        if (this.e != null) {
+            motionEvent.offsetLocation(-this.f, -this.h);
+            boolean L = this.e.L(motionEvent);
+            motionEvent.offsetLocation(this.f, this.h);
+            if (L) {
+                return true;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void set(TL_iv.RichMessage richMessage) {
+        if (this.d == richMessage) {
+            return;
+        }
+        this.d = richMessage;
+        z77 z77Var = this.c;
+        if (z77Var == null) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.out = true;
+            z77 z77Var2 = new z77(this.a, tL_message, false, false);
+            this.c = z77Var2;
+            z77Var = z77Var2;
+        }
+        z77Var.k.rich_message = richMessage;
+        wp9 wp9Var = this.e;
+        if (wp9Var != null) {
+            wp9Var.f(this);
+        }
+        this.e = null;
+        requestLayout();
+        invalidate();
+    }
+
+    public void setAllowActions(boolean z) {
+        this.E = z;
+    }
+
+    public void setMaxHeight(int i) {
+        this.y = i;
+    }
+
+    public void setMinHeight(int i) {
+        this.x = i;
     }
 
     @Override
-    public final boolean v(CharacterStyle characterStyle, int i, kn9 kn9Var) {
-        vo9 vo9Var = this.Z;
-        boolean o = vo9Var.o(characterStyle, kn9Var);
-        Rect rect = this.b;
-        if (o) {
-            kn9Var.e = (k0(vo9Var) + rect.left) - vo9Var.f;
-            kn9Var.f = i + rect.top;
-            return true;
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        if (this.f == i && this.h == i2 && this.n == i3 && this.r == i4) {
+            return;
         }
-        vo9 vo9Var2 = this.a0;
-        if (vo9Var2 != null && vo9Var2.o(characterStyle, kn9Var)) {
-            kn9Var.e = (k0(vo9Var2) + rect.left) - vo9Var2.f;
-            int i2 = i + rect.top;
-            kn9Var.f = j0() + vo9Var.b.getHeight() + i2;
-            return true;
-        }
-        return false;
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        requestLayout();
+        invalidate();
     }
 
-    @Override
-    public final boolean w() {
-        return this.c0;
+    public void setResourcesProvider(vsb vsbVar) {
+        this.b = vsbVar;
+        wp9 wp9Var = this.e;
+        if (wp9Var != null) {
+            wp9Var.D = vsbVar;
+        }
+    }
+
+    public void setTextSelectionHelper(brb brbVar) {
+        this.w = brbVar;
+    }
+
+    public void setTranslationLoading(boolean z) {
+        this.s = z;
+        wp9 wp9Var = this.e;
+        if (wp9Var != null) {
+            wp9Var.O = z;
+        }
+        invalidate();
     }
 }

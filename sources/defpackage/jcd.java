@@ -1,60 +1,73 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class jcd implements Handler.Callback {
-    public final du8 a;
-    public final qc9 n;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public volatile boolean e = false;
-    public final AtomicInteger f = new AtomicInteger(0);
-    public boolean h = false;
-    public final Object r = new Object();
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.view.View;
+import j$.util.Objects;
+public final class jcd {
+    public final byte a;
+    public final q2c b;
 
-    public jcd(Looper looper, du8 du8Var) {
-        this.a = du8Var;
-        this.n = new qc9(looper, this);
-    }
-
-    public final void a(c25 c25Var) {
-        r0f.h(c25Var);
-        synchronized (this.r) {
-            ArrayList arrayList = this.d;
-            if (arrayList.contains(c25Var)) {
-                String valueOf = String.valueOf(c25Var);
-                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
-                sb.append("registerConnectionFailedListener(): listener ");
-                sb.append(valueOf);
-                sb.append(" is already registered");
-                Log.w("GmsClientEvents", sb.toString());
-            } else {
-                arrayList.add(c25Var);
-            }
+    public jcd(q2c q2cVar, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                Objects.requireNonNull(q2cVar);
+                this.b = q2cVar;
+                return;
+            default:
+                Objects.requireNonNull(q2cVar);
+                this.b = q2cVar;
+                return;
         }
     }
 
-    @Override
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        if (i == 1) {
-            b25 b25Var = (b25) message.obj;
-            synchronized (this.r) {
-                if (this.e && this.a.l() && this.b.contains(b25Var)) {
-                    b25Var.onConnected(null);
+    public final int a() {
+        switch (this.a) {
+            case 0:
+                return 1;
+            default:
+                return 5;
+        }
+    }
+
+    public final void b() {
+        byte b = this.a;
+        q2c q2cVar = this.b;
+        switch (b) {
+            case 0:
+                ds9 ds9Var = (ds9) q2cVar.b;
+                rt rtVar = (rt) ds9Var.b;
+                p6f p6fVar = (p6f) ds9Var.c;
+                try {
+                    Bundle bundle = new Bundle();
+                    Parcel R = p6fVar.R();
+                    yqd.b(R, bundle);
+                    p6fVar.V(R, 2);
+                    urd.b(bundle, null);
+                    Parcel Q = p6fVar.Q(p6fVar.R(), 8);
+                    ao5 T = fv7.T(Q.readStrongBinder());
+                    Q.recycle();
+                    ds9Var.d = (View) fv7.U(T);
+                    rtVar.removeAllViews();
+                    rtVar.addView((View) ds9Var.d);
+                    return;
+                } catch (RemoteException e) {
+                    p5d.k(e);
+                    return;
                 }
-            }
-            return true;
+            default:
+                ds9 ds9Var2 = (ds9) q2cVar.b;
+                ds9Var2.getClass();
+                try {
+                    p6f p6fVar2 = (p6f) ds9Var2.c;
+                    p6fVar2.V(p6fVar2.R(), 3);
+                    return;
+                } catch (RemoteException e2) {
+                    p5d.k(e2);
+                    return;
+                }
         }
-        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-        sb.append("Don't know how to handle message: ");
-        sb.append(i);
-        Log.wtf("GmsClientEvents", sb.toString(), new Exception());
-        return false;
     }
 }

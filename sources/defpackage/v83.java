@@ -1,26 +1,19 @@
 package defpackage;
-
-import java.io.Serializable;
-public final class v83 extends lx2 {
-    public Object a;
+public final class v83 extends ey2 {
+    public oda a;
     public Object b;
-    public Serializable c;
-    public ec9 d;
-    public boolean e;
-    public int f;
-    public Object h;
-    public final a93 n;
-    public int r;
+    public final oda c;
+    public int d;
 
-    public v83(a93 a93Var, lx2 lx2Var) {
-        super(lx2Var);
-        this.n = a93Var;
+    public v83(oda odaVar, ey2 ey2Var) {
+        super(ey2Var);
+        this.c = odaVar;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.h = obj;
-        this.r |= Integer.MIN_VALUE;
-        return this.n.h(false, this);
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.i(this);
     }
 }

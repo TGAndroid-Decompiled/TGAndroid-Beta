@@ -1,52 +1,54 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class j89 extends i89 {
-    public final l89 g0;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class j89 extends ec9 {
+    public final byte a;
+    public final w89 b;
 
-    public j89(l89 l89Var, i89 i89Var, TLRPC.ReactionCount reactionCount, boolean z) {
-        super(i89Var, l89Var.l, l89Var.w, reactionCount, z, l89Var.y);
-        this.g0 = l89Var;
+    public j89(w89 w89Var, byte b) {
+        this.a = b;
+        this.b = w89Var;
     }
 
     @Override
-    public final float j() {
-        return this.g0.a;
-    }
-
-    @Override
-    public final ImageReceiver k() {
-        return (ImageReceiver) this.g0.E.get(this.r);
-    }
-
-    @Override
-    public final boolean l() {
-        return this.g0.x.O3();
-    }
-
-    @Override
-    public final boolean m() {
-        l89 l89Var = this.g0;
-        int e1 = l89Var.x.e1();
-        long c1 = l89Var.x.c1();
-        g89 g89Var = g89.B;
-        if (g89Var != null) {
-            int i = g89Var.a;
-            if (i == 2 || i == 0) {
-                long j = g89Var.o;
-                if (((j != 0 && c1 == j) || e1 == g89Var.n) && g89Var.p.equals(this.r)) {
-                    return true;
+    public final void d(Rect rect, View view, RecyclerView recyclerView, sc9 sc9Var) {
+        byte b = this.a;
+        w89 w89Var = this.b;
+        switch (b) {
+            case 0:
+                super.d(rect, view, recyclerView, sc9Var);
+                if (!w89Var.n()) {
+                    int S = RecyclerView.S(view);
+                    if (S == 0) {
+                        rect.left = gl.M(6.0f);
+                    }
+                    rect.right = gl.M(4.0f);
+                    if (S == w89Var.b0.b() - 1) {
+                        if ((!w89Var.V.isEmpty() && !fg7.s1(w89Var.K).M3()) || w89Var.n()) {
+                            rect.right = gl.M(2.0f);
+                            return;
+                        } else {
+                            rect.right = gl.M(6.0f);
+                            return;
+                        }
+                    }
+                    return;
                 }
-                return false;
-            }
-            return false;
+                rect.left = 0;
+                rect.right = 0;
+                return;
+            default:
+                int S2 = RecyclerView.S(view);
+                if (S2 == 0) {
+                    rect.left = gl.M(8.0f);
+                }
+                if (S2 == w89Var.b0.b() - 1) {
+                    rect.right = gl.M(8.0f);
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void n() {
-        this.g0.E.remove(this.r);
     }
 }

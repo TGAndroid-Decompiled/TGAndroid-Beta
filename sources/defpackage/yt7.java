@@ -1,56 +1,60 @@
 package defpackage;
-public final class yt7 {
-    public final Object a;
-    public int b;
-    public final zt7 c;
 
-    public yt7(zt7 zt7Var, int i) {
-        this.c = zt7Var;
-        this.a = zt7Var.a[i];
+import android.content.SharedPreferences;
+import org.telegram.ui.NotificationsSettingsActivity;
+public final class yt7 implements Runnable {
+    public final NotificationsSettingsActivity a;
+    public final byte b;
+    public final boolean c;
+    public final ws7 d;
+    public final int e;
+
+    public yt7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, ws7 ws7Var, int i2) {
+        this.a = notificationsSettingsActivity;
         this.b = i;
+        this.c = z;
+        this.d = ws7Var;
+        this.e = i2;
     }
 
-    public final int a() {
-        int i = this.b;
-        Object obj = this.a;
-        zt7 zt7Var = this.c;
-        if (i == -1 || i >= zt7Var.c || !mze.a(obj, zt7Var.a[i])) {
-            this.b = zt7Var.c(obj);
-        }
-        int i2 = this.b;
-        if (i2 == -1) {
-            return 0;
-        }
-        return zt7Var.b[i2];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yt7) {
-            yt7 yt7Var = (yt7) obj;
-            if (a() == yt7Var.a() && mze.a(this.a, yt7Var.a)) {
-                return true;
+    @Override
+    public final void run() {
+        int i;
+        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
+        notificationsSettingsActivity.getClass();
+        byte b = this.b;
+        boolean z = this.c;
+        if (b == 3) {
+            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit.remove("EnableAllStories");
+            } else {
+                edit.putBoolean("EnableAllStories", true);
             }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
+            edit.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+        } else if (b != 4 && b != 5) {
+            lt7 notificationsController = notificationsSettingsActivity.getNotificationsController();
+            if (!z) {
+                i = 0;
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            notificationsController.U(b, i);
         } else {
-            hashCode = obj.hashCode();
+            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit2.putBoolean("EnableReactionsMessages", false);
+                edit2.putBoolean("EnableReactionsStories", false);
+            } else {
+                edit2.putBoolean("EnableReactionsMessages", true);
+                edit2.putBoolean("EnableReactionsStories", true);
+            }
+            edit2.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+            notificationsSettingsActivity.getNotificationsController().g(b);
         }
-        return hashCode ^ a();
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        int a = a();
-        if (a == 1) {
-            return valueOf;
-        }
-        return valueOf + " x " + a;
+        this.d.e.b(0, !z, true);
+        notificationsSettingsActivity.c.g(this.e);
     }
 }

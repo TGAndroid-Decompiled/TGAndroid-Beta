@@ -1,43 +1,24 @@
 package defpackage;
 
-import org.telegram.ui.Components.l;
-public final class bz1 implements Runnable {
-    public final byte a;
-    public final l b;
-    public final gz1 c;
+import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class bz1 extends w34 {
+    public final ChatActivityEnterView V2;
 
-    public bz1(l lVar, gz1 gz1Var, byte b) {
-        this.a = b;
-        this.b = lVar;
-        this.c = gz1Var;
+    public bz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, vsb vsbVar, boolean z3, boolean z4) {
+        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, vsbVar, z3, z4);
+        this.V2 = chatActivityEnterView;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        gz1 gz1Var = this.c;
-        l lVar = this.b;
-        switch (b) {
-            case 0:
-                lVar.removeView(gz1Var);
-                return;
-            case 1:
-                lVar.removeView(gz1Var);
-                return;
-            case 2:
-                lVar.removeView(gz1Var);
-                if (lVar.a == gz1Var) {
-                    lVar.a = null;
-                    return;
-                }
-                return;
-            default:
-                lVar.removeView(gz1Var);
-                if (lVar.b == gz1Var) {
-                    lVar.b = null;
-                    return;
-                }
-                return;
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.V2;
+        if (chatActivityEnterView.W0 != null && chatActivityEnterView.d4 == 0) {
+            chatActivityEnterView.O3.o(f);
         }
     }
 }

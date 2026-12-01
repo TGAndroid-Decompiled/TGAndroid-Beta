@@ -1,38 +1,27 @@
 package defpackage;
+public final class e72 implements phc {
+    public final byte a;
+    public final b82 b;
+    public final int c;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class e72 extends kl8 {
-    public final s20 G;
-
-    public e72(s20 s20Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = s20Var;
+    public e72(b82 b82Var, int i, byte b) {
+        this.a = b;
+        this.b = b82Var;
+        this.c = i;
     }
 
     @Override
-    public final void h(py pyVar, ActionMode actionMode) {
-        if (pyVar.isFocused() && pyVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                cv1.D6(menu, ((cv1) ((h72) this.G.e).b.Z1).h, false, true, true, true);
-            }
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.c;
+        b82 b82Var = this.b;
+        switch (b) {
+            case 0:
+                b82Var.v0(i, (ll8) obj);
+                return;
+            default:
+                b82Var.v0(i, new ql8((String) obj));
+                return;
         }
-    }
-
-    @Override
-    public final void j(boolean z) {
-        ((h72) this.G.e).b0(this, z);
-    }
-
-    @Override
-    public final void k(kl8 kl8Var) {
-        ((h72) this.G.e).c0(kl8Var);
-    }
-
-    @Override
-    public final void l(py pyVar) {
-        ((h72) this.G.e).b.d1(pyVar, true);
     }
 }

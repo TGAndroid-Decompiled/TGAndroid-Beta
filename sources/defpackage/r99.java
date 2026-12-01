@@ -1,14 +1,39 @@
 package defpackage;
-public final class r99 {
-    public final my6 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+public final class r99 implements d21 {
+    @Override
+    public final boolean a() {
+        return true;
+    }
 
-    public r99(my6 my6Var, int i, int i2, boolean z) {
-        this.a = my6Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final int e(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override
+    public final int h(int i) {
+        return gl.m;
+    }
+
+    @Override
+    public final void b(float f) {
+    }
+
+    @Override
+    public final void c(h31 h31Var) {
+    }
+
+    @Override
+    public final void g(h31 h31Var) {
     }
 }

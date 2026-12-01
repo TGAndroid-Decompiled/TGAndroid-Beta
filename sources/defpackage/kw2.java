@@ -1,36 +1,19 @@
 package defpackage;
+public final class kw2 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-import android.content.ClipData;
-import android.view.ContentInfo;
-public final class kw2 implements lw2 {
-    public final ContentInfo a;
-
-    public kw2(ContentInfo contentInfo) {
-        contentInfo.getClass();
-        this.a = contentInfo;
+    public kw2(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final int a() {
-        return this.a.getFlags();
-    }
-
-    @Override
-    public final ClipData b() {
-        return this.a.getClip();
-    }
-
-    @Override
-    public final ContentInfo e() {
-        return this.a;
-    }
-
-    @Override
-    public final int f() {
-        return this.a.getSource();
-    }
-
-    public final String toString() {
-        return "ContentInfoCompat{" + this.a + "}";
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kw2.run():void");
     }
 }

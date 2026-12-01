@@ -1,7 +1,6 @@
 package defpackage;
-public final class jk0 extends hk0 {
-    @Override
-    public final void a(yud yudVar) {
-        yudVar.a(this);
-    }
+
+import android.graphics.Bitmap;
+public interface jk0 {
+    Object a(Bitmap bitmap);
 }

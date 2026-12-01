@@ -1,75 +1,51 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-public final class kl2 {
-    public static ArrayList f;
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int[] d;
-    public final ArrayList e = new ArrayList();
+import android.text.SpannableStringBuilder;
+public final class kl2 extends jl2 {
+    public SpannableStringBuilder c;
 
-    public kl2(String str) {
-        str = str == null ? "." : str;
-        this.a = str;
-        String[] split = str.split("/");
-        int length = split.length;
-        this.c = length;
-        this.d = new int[length];
-        int i = 0;
-        for (int i2 = 0; i2 < split.length; i2++) {
-            this.d[i2] = split[i2].length();
-            i = Math.max(i, split[i2].length());
+    @Override
+    public final int getSpanEnd(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanEnd(obj);
         }
-        this.b = i;
-        for (int i3 = 0; i3 < split.length; i3++) {
-            for (int i4 = 0; i4 < split[i3].length(); i4++) {
-                this.e.add(new jl2(this, i4, i3));
-            }
-        }
+        return super.getSpanEnd(obj);
     }
 
-    public static ArrayList a() {
-        if (f == null) {
-            ArrayList arrayList = new ArrayList();
-            f = arrayList;
-            arrayList.add(new kl2("./."));
-            f.add(new kl2(".."));
-            f.add(new kl2("../."));
-            f.add(new kl2("./.."));
-            f.add(new kl2("././."));
-            f.add(new kl2("..."));
-            f.add(new kl2("../.."));
-            f.add(new kl2("./../.."));
-            f.add(new kl2("../../."));
-            f.add(new kl2("../../.."));
-            boolean z = g11.a;
+    @Override
+    public final int getSpanFlags(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanFlags(obj);
         }
-        return f;
+        return super.getSpanFlags(obj);
     }
 
-    public static int b() {
-        ArrayList a = a();
-        int size = a.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = a.get(i2);
-            i2++;
-            i = Math.max(i, ((kl2) obj).e.size());
+    @Override
+    public final int getSpanStart(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanStart(obj);
         }
-        return i;
+        return super.getSpanStart(obj);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof kl2) {
-            return TextUtils.equals(this.a, ((kl2) obj).a);
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpans(i, i2, cls);
         }
-        return false;
+        return super.getSpans(i, i2, cls);
     }
 
-    public final String toString() {
-        return this.a;
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
+        }
+        return super.nextSpanTransition(i, i2, cls);
     }
 }

@@ -1,91 +1,27 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class xh8 extends TextureView implements TextureView.SurfaceTextureListener {
-    public SurfaceTexture a;
-    public TextureView.SurfaceTextureListener b;
-    public Runnable c;
-    public long d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class xh8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final yh8 b;
 
-    public xh8(Activity activity) {
-        super(activity);
-        setOpaque(false);
-        super.setSurfaceTextureListener(this);
+    public xh8(yh8 yh8Var, byte b) {
+        this.a = b;
+        this.b = yh8Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        if (this.a != null) {
-            SurfaceTexture surfaceTexture = getSurfaceTexture();
-            SurfaceTexture surfaceTexture2 = this.a;
-            if (surfaceTexture != surfaceTexture2) {
-                setSurfaceTexture(surfaceTexture2);
-            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yh8 yh8Var = this.b;
+        switch (b) {
+            case 0:
+                yh8Var.a.n.setVisibility(8);
+                return;
+            default:
+                yh8Var.a.h.setVisibility(8);
+                return;
         }
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.a = surfaceTexture;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (surfaceTexture == this.a) {
-            post(new i58(this, surfaceTexture, (byte) 18));
-            return false;
-        }
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        if (this.c != null) {
-            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
-                Runnable runnable = this.c;
-                this.c = null;
-                runnable.run();
-            }
-        }
-    }
-
-    public void setFirstFrameCallback(Runnable runnable) {
-        long j;
-        this.c = runnable;
-        SurfaceTexture surfaceTexture = this.a;
-        if (surfaceTexture != null) {
-            j = surfaceTexture.getTimestamp();
-        } else {
-            j = 0;
-        }
-        this.d = j;
-    }
-
-    @Override
-    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = surfaceTextureListener;
     }
 }

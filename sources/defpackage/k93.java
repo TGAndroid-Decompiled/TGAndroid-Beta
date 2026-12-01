@@ -1,62 +1,43 @@
 package defpackage;
+public final class k93 extends xkb implements gu4 {
+    public final byte a;
+    public byte b;
+    public final u93 c;
 
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-public final class k93 extends View implements qrb {
-    Path a;
-    public Paint b;
-    public boolean c;
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        requestLayout();
+    public k93(u93 u93Var, dy2 dy2Var, byte b) {
+        super(2, dy2Var);
+        this.a = b;
+        this.c = u93Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.drawPath(this.a, this.b);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(13.0f), 1073741824));
-        setTop(this.c);
-    }
-
-    public void setTop(boolean z) {
-        this.a.rewind();
-        this.c = z;
-        if (z) {
-            float M = hl.M(14.0f);
-            RectF rectF = hl.P;
-            rectF.set(0.0f, hl.M(4.0f), getMeasuredWidth(), hl.M(4.0f) + (getMeasuredHeight() << 1));
-            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-            return;
-        }
-        float M2 = hl.M(8.0f);
-        RectF rectF2 = hl.P;
-        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - hl.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - hl.M(4.0f));
-        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.b.setColor(xrb.w0(null, xrb.d6, false));
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        byte b = this.a;
+        u93 u93Var = this.c;
+        switch (b) {
+            case 0:
+                return new k93(u93Var, dy2Var, (byte) 0);
+            default:
+                return new k93(u93Var, dy2Var, (byte) 1);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        gec gecVar = gec.a;
+        yy2 yy2Var = (yy2) obj;
+        dy2 dy2Var = (dy2) obj2;
+        switch (b) {
+            case 0:
+                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
+            default:
+                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
+        }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k93.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

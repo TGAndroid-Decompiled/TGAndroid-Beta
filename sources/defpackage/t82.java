@@ -1,84 +1,82 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.KeyEvent;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class t82 implements ngc {
-    public final byte a;
-    public final a92 b;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class t82 implements d22 {
+    public final j22 a;
+    public final w82 b;
 
-    public t82(a92 a92Var, byte b) {
-        this.a = b;
-        this.b = a92Var;
+    public t82(w82 w82Var, j22 j22Var) {
+        this.b = w82Var;
+        this.a = j22Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        hm[] hmVarArr;
-        tob tobVar;
-        long j;
-        byte b = this.a;
-        a92 a92Var = this.b;
-        switch (b) {
-            case 0:
-                a92Var.X = (TL_stories.TL_premium_boostsStatus) obj;
-                if (!a92Var.I.keySet().equals(a92Var.K.keySet())) {
-                    a92Var.d0(false);
-                    return;
+    public final boolean B0() {
+        return false;
+    }
+
+    @Override
+    public final void p(p1 p1Var) {
+        kr7.f(this.b.J).d(p1Var);
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
+    }
+
+    @Override
+    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        en9 en9Var = this.b.K;
+        j22 j22Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = j22Var.p1;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            xk0 xk0Var = en9Var.j4;
+            en9Var.j4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
                 }
-                return;
-            case 1:
-                Boolean bool = (Boolean) obj;
-                s82 s82Var = a92Var.b0;
-                if (!a92Var.f0()) {
-                    int editTextSelectionEnd = a92Var.h.getEditTextSelectionEnd();
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a92Var.h.getText());
-                    for (hm hmVar : (hm[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), hm.class)) {
-                        if (spannableStringBuilder.getSpanEnd(hmVar) == editTextSelectionEnd) {
-                            a92Var.I.remove(Long.valueOf(hmVar.documentId));
-                            a92Var.J.remove(Long.valueOf(hmVar.documentId));
-                            a92Var.b.A(Long.valueOf(hmVar.documentId));
-                            if (hmVar.documentId == -1 && (tobVar = a92Var.r) != null) {
-                                tobVar.setChecked(false);
-                                a92Var.h.setMaxLength(a92Var.O);
-                            }
-                            if (bool.booleanValue()) {
-                                a92Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
-                                hl.r(s82Var);
-                                hl.e3(s82Var, 350L);
-                                return;
-                            }
-                            hmVar.setRemoved(new lh7(a92Var, hmVar, editTextSelectionEnd, (byte) 17));
-                            a92Var.b0(hmVar);
-                            a92Var.d0(false);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (!a92Var.isFinishing()) {
-                    a92Var.s.setLoading(false);
-                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
-                        a92Var.finishFragment();
-                        return;
-                    }
-                    gy1 gy1Var = new gy1(a92Var, tL_error, (byte) 23);
-                    if (a92Var.X == null) {
-                        j = 200;
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof rr6) {
+                    if (xk0Var != null) {
+                        en9Var.V1(xk0Var, (rr6) obj);
                     } else {
-                        j = 0;
+                        en9Var.g2((rr6) obj);
                     }
-                    hl.e3(gy1Var, j);
-                    return;
+                } else {
+                    i4++;
                 }
-                return;
-            default:
-                a92Var.V = ((Integer) obj).intValue();
-                return;
+            }
         }
+        en9Var.j4 = null;
+        j22Var.W(true);
+    }
+
+    @Override
+    public final void L() {
+    }
+
+    @Override
+    public final void b0() {
+    }
+
+    @Override
+    public final void f0(Object obj) {
+    }
+
+    @Override
+    public final void q0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void n0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class lne {
-    public boolean a(int i, int i2) {
-        return true;
+public final class lne implements dv7 {
+    public static final lne a = new Object();
+
+    static {
+        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)), 4)));
     }
 
-    public abstract boolean b(int i, int i2);
-
-    public abstract int c();
-
-    public abstract int d();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

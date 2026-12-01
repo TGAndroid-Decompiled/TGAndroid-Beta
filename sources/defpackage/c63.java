@@ -1,12 +1,27 @@
 package defpackage;
 
-import java.util.HashSet;
-public final class c63 {
-    public final pq2 a;
-    public final HashSet b = new HashSet();
-    public final HashSet c = new HashSet();
+import android.database.Cursor;
+import android.widget.Filter;
+public final class c63 extends Filter {
+    public b63 a;
 
-    public c63(pq2 pq2Var) {
-        this.a = pq2Var;
+    @Override
+    public final CharSequence convertResultToString(Object obj) {
+        return this.a.c((Cursor) obj);
+    }
+
+    @Override
+    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c63.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
+    }
+
+    @Override
+    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
+        b63 b63Var = this.a;
+        Cursor cursor = b63Var.c;
+        Object obj = filterResults.values;
+        if (obj != null && obj != cursor) {
+            b63Var.b((Cursor) obj);
+        }
     }
 }

@@ -1,29 +1,97 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class f34 extends FrameLayout {
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import org.telegram.messenger.Utilities;
+public final class f34 extends ImageView {
     public int a;
+    public vl b;
+    public boolean c;
+    public gm d;
+    public k24 e;
+    public final kq5[] f;
+    public float h;
+    public ValueAnimator n;
 
     public f34(Context context) {
-        this(context, 8);
+        super(context);
+        this.f = new kq5[2];
+        setScaleType(ImageView.ScaleType.CENTER);
+        int i = zsb.i6;
+        rf0 Y = zsb.Y(zsb.w0(null, i, false), gl.M(2.0f), gl.M(2.0f));
+        ttb M = xtb.M(i);
+        setBackground(Y);
+        xtb.j(this, Y, null, M, null);
+    }
+
+    public final void a(uw3 uw3Var, boolean z) {
+        setImageDrawable(uw3Var);
+        this.c = z;
+    }
+
+    public gm getSpan() {
+        return this.d;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.h;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / gl.r) / 100.0f) + f;
+                this.h = min;
+                this.h = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
+            }
+        }
+        float f2 = ((1.0f - this.h) * 0.2f) + 0.8f;
+        canvas.save();
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        super.onDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.view.View");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
     }
 
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
+    @Override
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.n) != null) {
+                valueAnimator.removeAllListeners();
+                this.n.cancel();
+            }
+            if (!z) {
+                float f = this.h;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.n = ofFloat;
+                    ofFloat.addUpdateListener(new ts1(this, (byte) 27));
+                    this.n.addListener(new rh2(this, (byte) 20));
+                    m00.o(5.0f, this.n);
+                    this.n.setDuration(350L);
+                    this.n.start();
+                }
+            }
         }
     }
 
-    public f34(Context context, int i) {
-        super(context);
-        this.a = i;
+    public void setSpan(gm gmVar) {
+        this.d = gmVar;
     }
 }

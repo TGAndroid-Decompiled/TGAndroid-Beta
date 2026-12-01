@@ -1,44 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ScrollView;
-public final class c8c extends ScrollView {
-    public Drawable a;
-    public mm b;
-    public boolean c;
+public final class c8c extends qb9 {
+    public final r8c f3;
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        mm mmVar = this.b;
-        if (canScrollVertically(-1)) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float e = mmVar.e(false, f) * 0.5f;
-        if (e > 0.0f) {
-            Drawable drawable = this.a;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(2131231243);
-                this.a = drawable;
-            }
-            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
-            this.a.setAlpha((int) (e * 255.0f));
-            this.a.draw(canvas);
-        }
+    public c8c(r8c r8cVar, Context context) {
+        super(context, null);
+        this.f3 = r8cVar;
     }
 
     @Override
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        super.onNestedScroll(view, i, i2, i3, i4);
-        boolean canScrollVertically = canScrollVertically(-1);
-        if (this.c != canScrollVertically) {
-            invalidate();
-            this.c = canScrollVertically;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            r8c r8cVar = this.f3;
+            if (y < r8cVar.A0(true) - getTop()) {
+                r8cVar.dismiss();
+                return true;
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
+    }
+
+    @Override
+    public final void requestChildFocus(View view, View view2) {
     }
 }

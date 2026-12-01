@@ -1,16 +1,22 @@
 package defpackage;
-public final class om7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
 
-    public om7(int i, int i2, int i3, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
+import android.os.FileObserver;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class om7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
+
+    public om7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
+    }
+
+    @Override
+    public final void onEvent(int i, String str) {
+        for (st4 st4Var : this.a) {
+            st4Var.invoke(str);
+        }
     }
 }

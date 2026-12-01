@@ -1,17 +1,12 @@
 package defpackage;
-public final class s2f implements cu7 {
-    public static final s2f a = new Object();
-
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+public abstract class s2f {
+    public static boolean a(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            float f = fArr[0];
+            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
     }
 }

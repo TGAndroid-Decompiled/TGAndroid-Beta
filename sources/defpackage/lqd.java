@@ -1,83 +1,17 @@
 package defpackage;
+public final class lqd implements dv7 {
+    public static final lqd a = new Object();
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lqd extends c4 {
-    public static final Parcelable.Creator<lqd> CREATOR = new opd((byte) 24);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final skd e;
-    public final String f;
-    public final Bundle h;
-
-    public lqd(String str, String str2, String str3, String str4, skd skdVar, String str5, Bundle bundle) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = skdVar;
-        this.f = str5;
-        if (bundle != null) {
-            this.h = bundle;
-        } else {
-            bundle = Bundle.EMPTY;
-            this.h = bundle;
-        }
-        ClassLoader classLoader = lqd.class.getClassLoader();
-        if (classLoader != null) {
-            bundle.setClassLoader(classLoader);
-            return;
-        }
-        StringBuilder sb = new StringBuilder(29);
-        sb.append((CharSequence) "expected a non-null reference", 0, 29);
-        throw new RuntimeException(sb.toString());
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ActionImpl { { actionType: '");
-        sb.append(this.a);
-        sb.append("' } { objectName: '");
-        sb.append(this.b);
-        sb.append("' } { objectUrl: '");
-        sb.append(this.c);
-        sb.append("' } ");
-        String str = this.d;
-        if (str != null) {
-            tn8.z("{ objectSameAs: '", str, "' } ", sb);
-        }
-        skd skdVar = this.e;
-        if (skdVar != null) {
-            sb.append("{ metadata: '");
-            sb.append(skdVar.toString());
-            sb.append("' } ");
-        }
-        String str2 = this.f;
-        if (str2 != null) {
-            tn8.z("{ actionStatus: '", str2, "' } ", sb);
-        }
-        Bundle bundle = this.h;
-        if (!bundle.isEmpty()) {
-            sb.append("{ ");
-            sb.append(bundle);
-            sb.append(" } ");
-        }
-        sb.append("}");
-        return sb.toString();
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 1, this.a);
-        u2f.l(parcel, 2, this.b);
-        u2f.l(parcel, 3, this.c);
-        u2f.l(parcel, 4, this.d);
-        u2f.k(parcel, 5, this.e, i);
-        u2f.l(parcel, 6, this.f);
-        u2f.b(parcel, 7, this.h);
-        u2f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

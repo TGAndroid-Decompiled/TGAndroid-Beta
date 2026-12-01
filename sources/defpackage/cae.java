@@ -1,30 +1,17 @@
 package defpackage;
+public final class cae implements dv7 {
+    public static final cae a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class cae extends dbf {
-    public final gbb a = new gbb((byte) 17);
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        gbb gbbVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) gbbVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) gbbVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new r9e(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw new ClassCastException();
     }
 }

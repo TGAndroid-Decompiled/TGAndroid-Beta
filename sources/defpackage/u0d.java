@@ -1,16 +1,23 @@
 package defpackage;
-public final class u0d {
-    public final int a;
-    public final long b;
 
-    public u0d(int i, long j) {
-        this.a = i;
-        this.b = j;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class u0d extends BitmapDrawable {
+    public final List a;
+
+    public u0d(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
     }
 
-    public static u0d a(ob3 ob3Var, i18 i18Var) {
-        ob3Var.d(i18Var.a, 0, 8, false);
-        i18Var.N(0);
-        return new u0d(i18Var.m(), i18Var.r());
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
+        }
+        if (list != null && !list.isEmpty()) {
+            return new u0d(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
     }
 }

@@ -1,53 +1,17 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
-public final class l45 implements Runnable, hq7 {
-    public boolean a;
-    public final lq7 b;
-    public final f66 c;
-    public final c d;
+import org.telegram.tgnet.RequestDelegate;
+public final class l45 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
 
-    public l45(lq7 lq7Var, f66 f66Var, c cVar) {
-        this.b = lq7Var;
-        this.c = f66Var;
-        this.d = cVar;
-    }
-
-    public final void a() {
-        if (!this.a) {
-            c cVar = this.d;
-            if (cVar.e != null) {
-                ArrayList arrayList = cVar.J;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    if (((t45) obj).d) {
-                        return;
-                    }
-                }
-                run();
-            }
-        }
+    public l45(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.c4) {
-            a();
-        }
-    }
-
-    @Override
-    public final void run() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        hl.r(this);
-        this.b.n(this, lq7.c4);
-        this.c.run();
+    public final void run(org.telegram.tgnet.TLObject r18, org.telegram.tgnet.TLRPC.TL_error r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l45.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

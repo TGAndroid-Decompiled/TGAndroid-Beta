@@ -1,76 +1,44 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class nha extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final dia c;
+import android.graphics.RectF;
+public final class nha {
+    public final g11 a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
 
-    public nha(dia diaVar, boolean z, byte b) {
-        this.a = b;
-        this.c = diaVar;
-        this.b = z;
+    public nha(g11 g11Var) {
+        this.a = g11Var;
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        dia diaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = diaVar.O1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                if (animator.equals(diaVar.y1)) {
-                    diaVar.y1 = null;
-                    return;
-                }
-                return;
+    public final void a(RectF rectF) {
+        g11 g11Var = this.a;
+        if (g11Var.n() == 4) {
+            float f = this.b;
+            float f2 = this.k;
+            float f3 = this.c;
+            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
+            rectF.union(this.d, this.e);
+            rectF.union(this.i, this.j);
+        } else {
+            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
+            float f4 = this.b;
+            float f5 = max * 1.42f;
+            float f6 = this.c;
+            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (g11Var.n() == 3) {
+                rectF.union(this.i, this.j);
+            }
         }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        dia diaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = diaVar.O1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        diaVar.N1[0].setVisibility(4);
-                    }
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                FrameLayout frameLayout = diaVar.q1;
-                if (animator.equals(diaVar.y1)) {
-                    if (!z) {
-                        diaVar.m1.setVisibility(4);
-                        FrameLayout frameLayout2 = diaVar.X1;
-                        if (frameLayout2 != null && frameLayout == null) {
-                            frameLayout2.setVisibility(4);
-                        }
-                        diaVar.p1.setVisibility(4);
-                    } else if (frameLayout != null) {
-                        frameLayout.setVisibility(4);
-                    }
-                    diaVar.y1 = null;
-                    return;
-                }
-                return;
-        }
+        float f7 = (-this.f) - 3.0f;
+        rectF.inset(f7, f7);
     }
 }

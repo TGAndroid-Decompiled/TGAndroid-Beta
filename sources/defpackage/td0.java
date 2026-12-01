@@ -1,59 +1,53 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import org.telegram.messenger.Utilities;
-public final class td0 implements Runnable {
-    public final byte a = 0;
-    public final yd0 b;
-    public final Runnable[] c;
-    public final ot5 d;
-    public final int e;
-    public final gxd[] f;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class td0 extends FrameLayout {
+    public final sd0 a;
+    public boolean b;
+    public boolean c;
+    public phc d;
 
-    public td0(yd0 yd0Var, ot5 ot5Var, Runnable[] runnableArr, int i, gxd[] gxdVarArr) {
-        this.b = yd0Var;
-        this.d = ot5Var;
-        this.c = runnableArr;
-        this.e = i;
-        this.f = gxdVarArr;
+    public td0(Activity activity, vsb vsbVar) {
+        super(activity);
+        int w0;
+        sd0 sd0Var = new sd0(this, activity);
+        this.a = sd0Var;
+        sd0Var.setHapticFeedbackEnabled(true);
+        sd0Var.setImageResource(2131232758);
+        xtb.s(sd0Var, zsb.Jf, vsbVar, PorterDuff.Mode.MULTIPLY);
+        sd0Var.setScaleType(ImageView.ScaleType.CENTER);
+        sd0Var.setContentDescription(ue6.M0(2131754916, null));
+        sd0Var.setFocusable(true);
+        sd0Var.setOnClickListener(new i10((byte) 1));
+        addView(sd0Var, rxe.e(36, 36, 17));
+        int w02 = zsb.w0(null, zsb.i6, false);
+        int M = gl.M(36.0f);
+        int i = zsb.d6;
+        if (vsbVar != null) {
+            w0 = vsbVar.i(i);
+        } else {
+            w0 = zsb.w0(null, i, false);
+        }
+        rf0 h0 = zsb.h0(M, w0, w02);
+        ttb M2 = xtb.M(i);
+        sd0Var.setBackground(h0);
+        xtb.j(sd0Var, h0, M2, null, vsbVar);
+        sd0Var.setOutlineProvider(new sr9(18));
+        sd0Var.setElevation(gl.M(1.0f));
+        sd0Var.setClipToOutline(true);
+        setClickable(true);
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                yd0 yd0Var = this.b;
-                ot5 ot5Var = this.d;
-                Runnable[] runnableArr = this.c;
-                int i = this.e;
-                gxd[] gxdVarArr = this.f;
-                try {
-                    GradientDrawable.Orientation orientation = yd0Var.getOrientation();
-                    int[] iArr = yd0Var.a;
-                    int i2 = ot5Var.a;
-                    int i3 = ot5Var.b;
-                    Rect d = yd0.d(orientation, i2, i3);
-                    Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
-                    Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
-                    hl.d3(new te(yd0Var, runnableArr, createBitmap, ot5Var, i, gxdVarArr, (byte) 2));
-                    return;
-                } catch (Throwable th) {
-                    hl.d3(new td0(yd0Var, runnableArr, ot5Var, i, gxdVarArr));
-                    throw th;
-                }
-            default:
-                this.b.e(this.c, null, this.d, this.e, this.f);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), 1073741824));
     }
 
-    public td0(yd0 yd0Var, Runnable[] runnableArr, ot5 ot5Var, int i, gxd[] gxdVarArr) {
-        this.b = yd0Var;
-        this.c = runnableArr;
-        this.d = ot5Var;
-        this.e = i;
-        this.f = gxdVarArr;
+    public void setOnBackspace(phc phcVar) {
+        this.d = phcVar;
     }
 }

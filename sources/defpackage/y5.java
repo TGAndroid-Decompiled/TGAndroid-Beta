@@ -12,9 +12,9 @@ public final class y5 extends AnimatorListenerAdapter {
     public final boolean c;
     public final Object d;
 
-    public y5(p8b p8bVar, int i, boolean z) {
+    public y5(q9b q9bVar, int i, boolean z) {
         this.a = (byte) 5;
-        this.d = p8bVar;
+        this.d = q9bVar;
         this.b = i;
         this.c = z;
     }
@@ -37,14 +37,14 @@ public final class y5 extends AnimatorListenerAdapter {
                 super.onAnimationCancel(animator);
                 return;
             case 3:
-                s12 s12Var = (s12) obj;
-                if (animator.equals(s12Var.J2)) {
-                    s12Var.J2 = null;
+                j22 j22Var = (j22) obj;
+                if (animator.equals(j22Var.V1)) {
+                    j22Var.V1 = null;
                     return;
                 }
                 return;
             case 4:
-                AnimatorSet[] animatorSetArr = ((ak6) obj).L;
+                AnimatorSet[] animatorSetArr = ((xk6) obj).L;
                 int i = !this.b ? 1 : 0;
                 AnimatorSet animatorSet = animatorSetArr[i];
                 if (animatorSet != null && animatorSet.equals(animator)) {
@@ -53,7 +53,7 @@ public final class y5 extends AnimatorListenerAdapter {
                 }
                 return;
             case 5:
-                AnimatorSet[] animatorSetArr2 = ((p8b) obj).C1;
+                AnimatorSet[] animatorSetArr2 = ((q9b) obj).y1;
                 boolean z = this.b;
                 AnimatorSet animatorSet2 = animatorSetArr2[z ? 1 : 0];
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
@@ -66,7 +66,7 @@ public final class y5 extends AnimatorListenerAdapter {
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        k12 k12Var;
+        x12 x12Var;
         byte b = this.a;
         int i = 8;
         float f = 1.0f;
@@ -75,12 +75,12 @@ public final class y5 extends AnimatorListenerAdapter {
         switch (b) {
             case 0:
                 a aVar = (a) obj;
-                xpa[] xpaVarArr = aVar.n;
-                xpa xpaVar = xpaVarArr[1];
-                if (xpaVar != null && xpaVar.getParent() != null) {
-                    ((ViewGroup) xpaVarArr[1].getParent()).removeView(xpaVarArr[1]);
+                ara[] araVarArr = aVar.n;
+                ara araVar = araVarArr[1];
+                if (araVar != null && araVar.getParent() != null) {
+                    ((ViewGroup) araVarArr[1].getParent()).removeView(araVarArr[1]);
                 }
-                xpaVarArr[1] = null;
+                araVarArr[1] = null;
                 aVar.y0 = false;
                 if (this.b && z) {
                     aVar.r.setVisibility(8);
@@ -98,65 +98,65 @@ public final class y5 extends AnimatorListenerAdapter {
                 }
                 return;
             case 2:
-                ob0 ob0Var = (ob0) obj;
-                ob0Var.H = null;
+                yb0 yb0Var = (yb0) obj;
+                yb0Var.H = null;
                 boolean z2 = this.b;
                 if (!z2) {
                     f = 0.0f;
                 }
-                ob0Var.m0(false, f);
+                yb0Var.m0(false, f);
                 if (z) {
-                    fb0 fb0Var = ob0Var.a;
-                    fb0Var.x = -1.0f;
-                    fb0Var.setExpanded(z2);
+                    pb0 pb0Var = yb0Var.a;
+                    pb0Var.x = -1.0f;
+                    pb0Var.setExpanded(z2);
                     return;
                 }
                 return;
             case 3:
                 boolean z3 = this.b;
-                s12 s12Var = (s12) obj;
-                if (animator.equals(s12Var.J2)) {
+                j22 j22Var = (j22) obj;
+                if (animator.equals(j22Var.V1)) {
                     if (!z3) {
-                        if (!s12Var.H1) {
-                            s12Var.A2.setVisibility(4);
+                        if (!j22Var.O0) {
+                            j22Var.M1.setVisibility(4);
                         }
-                        s12Var.E2.setVisibility(4);
-                    } else if (s12Var.P2 && ((k12Var = s12Var.v2) == null || k12Var.M())) {
-                        s12Var.u3.setVisibility(4);
+                        j22Var.Q1.setVisibility(4);
+                    } else if (j22Var.b2 && ((x12Var = j22Var.H1) == null || x12Var.X())) {
+                        j22Var.B2.setVisibility(4);
                     }
                     if (z) {
-                        s12Var.M1();
-                        q02 q02Var = s12Var.L2;
+                        j22Var.w1();
+                        c12 c12Var = j22Var.X1;
                         if (z3) {
                             i = 0;
                         }
-                        q02Var.setVisibility(i);
+                        c12Var.setVisibility(i);
                     }
-                    s12Var.J2 = null;
+                    j22Var.V1 = null;
                     return;
                 }
                 return;
             case 4:
-                ak6 ak6Var = (ak6) obj;
-                AnimatorSet[] animatorSetArr = ak6Var.L;
+                xk6 xk6Var = (xk6) obj;
+                AnimatorSet[] animatorSetArr = xk6Var.L;
                 boolean z4 = this.b;
                 AnimatorSet animatorSet = animatorSetArr[!z4 ? 1 : 0];
-                if (animatorSet != null && animatorSet.equals(animator) && !z && z4 && ak6Var.N.getAlpha() != 1.0f) {
-                    ak6Var.N.setAlpha(1.0f);
-                    ak6Var.N.setScaleX(1.0f);
-                    ak6Var.N.setScaleY(1.0f);
-                    ak6Var.N.setVisibility(0);
+                if (animatorSet != null && animatorSet.equals(animator) && !z && z4 && xk6Var.N.getAlpha() != 1.0f) {
+                    xk6Var.N.setAlpha(1.0f);
+                    xk6Var.N.setScaleX(1.0f);
+                    xk6Var.N.setScaleY(1.0f);
+                    xk6Var.N.setVisibility(0);
                     return;
                 }
                 return;
             default:
-                p8b p8bVar = (p8b) obj;
-                AnimatorSet[] animatorSetArr2 = p8bVar.C1;
+                q9b q9bVar = (q9b) obj;
+                AnimatorSet[] animatorSetArr2 = q9bVar.y1;
                 boolean z5 = this.b;
                 AnimatorSet animatorSet2 = animatorSetArr2[z5 ? 1 : 0];
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     if (!z) {
-                        p8bVar.D1[z5 ? 1 : 0].setVisibility(4);
+                        q9bVar.z1[z5 ? 1 : 0].setVisibility(4);
                     }
                     animatorSetArr2[z5 ? 1 : 0] = null;
                     return;

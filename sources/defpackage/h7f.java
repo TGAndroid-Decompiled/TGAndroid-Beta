@@ -1,11 +1,17 @@
 package defpackage;
+public final class h7f implements dv7 {
+    public static final h7f a = new Object();
 
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class h7f {
-    public static boolean a() {
-        if (ef7.e1().getBoolean("asr_live_text", true) && DictationAsr.G()) {
-            return true;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

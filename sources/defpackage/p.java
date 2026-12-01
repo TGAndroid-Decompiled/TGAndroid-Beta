@@ -2,17 +2,17 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.ui.Wallet.c;
-public final class p implements ggc {
+public final class p implements ihc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public p(np7 np7Var, String str, qf7 qf7Var, Activity activity) {
+    public p(mq7 mq7Var, String str, yg7 yg7Var, Activity activity) {
         this.a = (byte) 22;
-        this.b = np7Var;
+        this.b = mq7Var;
         this.c = str;
-        this.d = qf7Var;
+        this.d = yg7Var;
     }
 
     @Override
@@ -27,9 +27,9 @@ public final class p implements ggc {
         this.d = obj3;
     }
 
-    public p(c cVar, nu0 nu0Var, String str, String str2) {
+    public p(c cVar, zu0 zu0Var, String str, String str2) {
         this.a = (byte) 16;
-        this.b = nu0Var;
+        this.b = zu0Var;
         this.c = str;
         this.d = str2;
     }

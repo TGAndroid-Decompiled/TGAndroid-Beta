@@ -1,230 +1,174 @@
 package defpackage;
 
-import android.content.ClipboardManager;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.messenger.a;
-import org.telegram.ui.o;
-public final class iu3 implements ActionMode.Callback {
-    public final byte a;
-    public Object b;
-    public final Object c;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.logging.Logger;
+public final class iu3 extends dg0 {
+    public static final Logger p = Logger.getLogger(iu3.class.getName());
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public String j;
+    public int k;
+    public int l;
+    public ua3 m;
+    public pw9 n;
+    public ArrayList o;
 
-    public iu3(kqb kqbVar) {
-        this.a = (byte) 1;
-        this.c = kqbVar;
-        this.b = null;
-    }
-
-    public final void b(Menu menu) {
-        boolean z;
-        xd6.D0().y.getLanguage();
-        MenuItem findItem = menu.findItem(3);
-        if (findItem == null) {
-            return;
+    @Override
+    public final void b(ByteBuffer byteBuffer) {
+        int i;
+        int i2;
+        this.d = tve.f(byteBuffer);
+        int a = tve.a(byteBuffer.get());
+        int i3 = a >>> 7;
+        this.e = i3;
+        this.f = (a >>> 6) & 1;
+        this.g = (a >>> 5) & 1;
+        this.h = a & 31;
+        if (i3 == 1) {
+            this.k = tve.f(byteBuffer);
         }
-        if (((kqb) this.c).k0 != null && ((String) this.b) != null && !vh9.b0().contains((String) this.b)) {
-            z = true;
+        if (this.f == 1) {
+            int a2 = tve.a(byteBuffer.get());
+            this.i = a2;
+            byte[] bArr = new byte[a2];
+            byteBuffer.get(bArr);
+            try {
+                this.j = new String(bArr, "UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
+            }
+        }
+        if (this.g == 1) {
+            this.l = tve.f(byteBuffer);
+        }
+        int i4 = this.c + 4;
+        int i5 = 0;
+        if (this.e == 1) {
+            i = 2;
         } else {
-            z = false;
+            i = 0;
         }
-        findItem.setVisible(z);
-    }
-
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        a77 a77Var;
-        CharSequence r;
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                if (((lu3) obj).H(menuItem.getItemId())) {
-                    actionMode.finish();
-                    return true;
-                }
-                try {
-                    return ((ActionMode.Callback) this.b).onActionItemClicked(actionMode, menuItem);
-                } catch (Exception unused) {
-                    return true;
-                }
-            default:
-                kqb kqbVar = (kqb) obj;
-                qbb qbbVar = kqbVar.m0;
-                if (kqbVar.w()) {
-                    int itemId = menuItem.getItemId();
-                    if (itemId == 16908321) {
-                        if (kqbVar.w() && kqbVar.a()) {
-                            if (!kqbVar.B()) {
-                                CharSequence q = kqbVar.q();
-                                if (q != null) {
-                                    hl.g(q);
-                                }
-                            }
-                            kqbVar.t();
-                            kqbVar.e(true);
-                            s4f s4fVar = kqbVar.D;
-                            if (s4fVar != null) {
-                                s4fVar.b();
-                            }
-                        }
-                    } else if (itemId == 16908319) {
-                        if (!kqbVar.I() && (r = kqbVar.r(kqbVar.W, false)) != null) {
-                            kqbVar.u = 0;
-                            kqbVar.v = r.length();
-                            kqbVar.t();
-                            kqbVar.v();
-                            hl.r(qbbVar);
-                            hl.d3(qbbVar);
-                        }
-                    } else if (itemId == 3) {
-                        if (kqbVar.k0 != null) {
-                            String language = xd6.D0().y.getLanguage();
-                            ws wsVar = kqbVar.k0;
-                            CharSequence q2 = kqbVar.q();
-                            qbb qbbVar2 = new qbb(this, (byte) 19);
-                            o oVar = wsVar.a;
-                            p7c.R0(oVar.M, oVar.N, (String) this.b, language, q2, null, qbbVar2);
-                        }
-                        kqbVar.t();
-                    } else if (itemId == 2131296504) {
-                        if (kqbVar.w()) {
-                            fqb fqbVar = kqbVar.W;
-                            if (fqbVar instanceof fc2) {
-                                a77Var = ((fc2) fqbVar).getMessageObject();
-                            } else {
-                                a77Var = null;
-                            }
-                            if (a77Var != null && kqbVar.q() != null) {
-                                kqbVar.H(kqbVar.u, kqbVar.v, a77Var);
-                                kqbVar.e(true);
-                            }
-                        }
-                        kqbVar.t();
-                    } else if (itemId == 16908320) {
-                        kqbVar.C();
-                        kqbVar.t();
-                    } else if (itemId == 16908322) {
-                        kqbVar.G();
-                        kqbVar.t();
-                    } else {
-                        kqbVar.e(false);
-                    }
-                }
-                return true;
+        int i6 = i4 + i;
+        if (this.f == 1) {
+            i2 = this.i + 1;
+        } else {
+            i2 = 0;
+        }
+        int i7 = i6 + i2;
+        if (this.g == 1) {
+            i5 = 2;
+        }
+        int i8 = i7 + i5;
+        int position = byteBuffer.position();
+        int a3 = a();
+        int i9 = i8 + 2;
+        Logger logger = p;
+        if (a3 > i9) {
+            dg0 a4 = cv7.a(-1, byteBuffer);
+            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
+            int a5 = a4.a();
+            byteBuffer.position(position + a5);
+            i8 += a5;
+            if (a4 instanceof ua3) {
+                this.m = (ua3) a4;
+            }
+        }
+        int position2 = byteBuffer.position();
+        if (a() > i8 + 2) {
+            dg0 a6 = cv7.a(-1, byteBuffer);
+            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
+            int a7 = a6.a();
+            byteBuffer.position(position2 + a7);
+            i8 += a7;
+            if (a6 instanceof pw9) {
+                this.n = (pw9) a6;
+            }
+        } else {
+            logger.warning("SLConfigDescriptor is missing!");
+        }
+        while (a() - i8 > 2) {
+            int position3 = byteBuffer.position();
+            dg0 a8 = cv7.a(-1, byteBuffer);
+            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
+            int a9 = a8.a();
+            byteBuffer.position(position3 + a9);
+            i8 += a9;
+            this.o.add(a8);
         }
     }
 
-    @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                ((lu3) this.c).F();
-                return ((ActionMode.Callback) this.b).onCreateActionMode(actionMode, menu);
-            default:
-                menu.add(0, 16908321, 0, 17039361);
-                menu.add(0, 2131296504, 1, xd6.M0(2131746159, null));
-                menu.add(0, 3, 2, xd6.M0(2131743603, null));
-                menu.add(0, 16908320, 3, 17039363);
-                menu.add(0, 16908322, 4, 17039371);
-                menu.add(0, 16908319, 5, 17039373);
-                return true;
+    public final int c() {
+        int i;
+        if (this.e > 0) {
+            i = 7;
+        } else {
+            i = 5;
         }
-    }
-
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        switch (this.a) {
-            case 0:
-                ((lu3) this.c).E();
-                ((ActionMode.Callback) this.b).onDestroyActionMode(actionMode);
-                return;
-            default:
-                return;
+        if (this.f > 0) {
+            i += this.i + 1;
         }
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        Context context;
-        ClipboardManager clipboardManager;
-        boolean z;
-        kqb kqbVar;
-        fqb fqbVar;
-        switch (this.a) {
-            case 0:
-                return ((ActionMode.Callback) this.b).onPrepareActionMode(actionMode, menu);
-            default:
-                MenuItem findItem = menu.findItem(2131296504);
-                if (findItem != null) {
-                    findItem.setVisible(((kqb) this.c).d());
-                }
-                MenuItem findItem2 = menu.findItem(16908321);
-                if (findItem2 != null) {
-                    findItem2.setVisible(((kqb) this.c).a());
-                }
-                MenuItem findItem3 = menu.findItem(16908319);
-                if (findItem3 != null && (fqbVar = (kqbVar = (kqb) this.c).W) != null) {
-                    CharSequence r = kqbVar.r(fqbVar, false);
-                    if (!((kqb) this.c).a()) {
-                        findItem3.setVisible(false);
-                    } else if (((kqb) this.c).i()) {
-                        findItem3.setVisible(true);
-                    } else {
-                        kqb kqbVar2 = (kqb) this.c;
-                        if (!kqbVar2.Z && (kqbVar2.u > 0 || kqbVar2.v < r.length() - 1)) {
-                            findItem3.setVisible(true);
-                        } else {
-                            findItem3.setVisible(false);
-                        }
-                    }
-                }
-                MenuItem findItem4 = menu.findItem(16908320);
-                if (findItem4 != null) {
-                    findItem4.setVisible(((kqb) this.c) instanceof sl9);
-                }
-                MenuItem findItem5 = menu.findItem(16908322);
-                if (findItem5 != null) {
-                    kqb kqbVar3 = (kqb) this.c;
-                    if (kqbVar3 instanceof sl9) {
-                        try {
-                            jqb jqbVar = kqbVar3.C;
-                            if (jqbVar != null) {
-                                context = jqbVar.getContext();
-                            } else {
-                                context = a.b;
-                            }
-                        } catch (Exception unused) {
-                        }
-                        if (context != null && (clipboardManager = (ClipboardManager) context.getSystemService("clipboard")) != null) {
-                            if (clipboardManager.hasPrimaryClip()) {
-                                z = true;
-                                findItem5.setVisible(z);
-                            }
-                        }
-                    }
-                    z = false;
-                    findItem5.setVisible(z);
-                }
-                kqb kqbVar4 = (kqb) this.c;
-                if (kqbVar4.k0 != null && kqbVar4.q() != null) {
-                    uve.b(((kqb) this.c).q().toString(), new wpb(this, menu), new wpb(this, menu), false);
-                } else {
-                    this.b = null;
-                    b(menu);
-                }
-                return true;
+        if (this.g > 0) {
+            i += 2;
         }
+        i40 i40Var = this.m.j;
+        int i2 = 0;
+        if (i40Var != null) {
+            if (i40Var.e == 2) {
+                i2 = 4;
+            } else {
+                hic.f("can't serialize that yet");
+                return 0;
+            }
+        }
+        this.n.getClass();
+        return i2 + 15 + i + 3;
     }
 
-    public iu3(lu3 lu3Var, ActionMode.Callback callback) {
-        this.a = (byte) 0;
-        this.c = lu3Var;
-        this.b = callback;
+    public final boolean equals(java.lang.Object r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iu3.equals(java.lang.Object):boolean");
     }
 
-    private final void a(ActionMode actionMode) {
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4 = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
+        String str = this.j;
+        int i5 = 0;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i6 = (((((i4 + i) * 961) + this.k) * 31) + this.l) * 31;
+        ua3 ua3Var = this.m;
+        if (ua3Var != null) {
+            i2 = ua3Var.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        pw9 pw9Var = this.n;
+        if (pw9Var != null) {
+            i3 = pw9Var.d;
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        ArrayList arrayList = this.o;
+        if (arrayList != null) {
+            i5 = arrayList.hashCode();
+        }
+        return i8 + i5;
+    }
+
+    public final String toString() {
+        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
     }
 }

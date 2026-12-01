@@ -1,29 +1,38 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class c5c implements ValueAnimator.AnimatorUpdateListener {
+public final class c5c implements Runnable {
     public final byte a;
-    public final e5c b;
+    public final n5c b;
 
-    public c5c(e5c e5cVar, byte b) {
+    public c5c(n5c n5cVar, byte b) {
         this.a = b;
-        this.b = e5cVar;
+        this.b = n5cVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
+        a86 a86Var;
         byte b = this.a;
-        e5c e5cVar = this.b;
+        n5c n5cVar = this.b;
         switch (b) {
             case 0:
-                xm4 xm4Var = e5cVar.f;
-                xm4Var.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                xm4Var.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                xm4Var.invalidate();
+                n5cVar.P = null;
+                n5cVar.j();
                 return;
             default:
-                e5cVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                e5cVar.h();
+                long j = n5cVar.b;
+                if (!n5cVar.d && n5cVar.y > 0.0f && (a86Var = (a86) n5cVar.r.getLayoutManager()) != null && a86Var.M0() >= n5cVar.s.c.size() - 3) {
+                    if (n5cVar.i()) {
+                        n5cVar.j();
+                        return;
+                    }
+                    s3c s3cVar = fg7.s1(n5cVar.a).h4;
+                    long j2 = -j;
+                    if (!s3cVar.e(j2)) {
+                        s3cVar.o(j2);
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
     }

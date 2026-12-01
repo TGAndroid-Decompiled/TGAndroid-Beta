@@ -1,18 +1,9 @@
 package defpackage;
-public interface s11 {
-    boolean a();
+public final class s11 extends ga6 {
+    public char g;
 
-    void b(float f);
-
-    void c(w21 w21Var);
-
-    boolean d();
-
-    int e(int i);
-
-    boolean f(int i);
-
-    void g(w21 w21Var);
-
-    int h(int i);
+    @Override
+    public final void a(yvd yvdVar) {
+        yvdVar.b(this);
+    }
 }

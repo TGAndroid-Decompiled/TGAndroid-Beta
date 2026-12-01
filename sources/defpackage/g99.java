@@ -1,73 +1,127 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class g99 implements Runnable {
-    public final byte a;
-    public final i99 b;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class g99 {
+    public static g99 B;
+    public static g99 C;
+    public static int D;
+    public static long E;
+    public boolean A;
+    public final int a;
+    public final e99 b;
+    public final e99 c;
+    public final e99 d;
+    public final FrameLayout e;
+    public final g99 f;
+    public float g;
+    public float h;
+    public final d99 i;
+    public WindowManager k;
+    public boolean l;
+    public float m;
+    public final int n;
+    public final long o;
+    public final k99 p;
+    public float q;
+    public float r;
+    public boolean s;
+    public final u89 t;
+    public boolean u;
+    public final View v;
+    public boolean w;
+    public long y;
+    public boolean z;
+    public final int[] j = new int[2];
+    public final ArrayList x = new ArrayList();
 
-    public g99(i99 i99Var, byte b) {
-        this.a = b;
-        this.b = i99Var;
+    public g99(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.w89 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.k99 r41, int r42, int r43, boolean r44) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g99.<init>(android.content.Context, org.telegram.ui.ActionBar.e, w89, android.view.View, android.view.View, float, float, k99, int, int, boolean):void");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        i99 i99Var = this.b;
-        switch (b) {
-            case 0:
-                i99Var.s0 = false;
-                i99Var.A0 = false;
-                i99Var.w0 = SystemClock.elapsedRealtime();
-                i99Var.v0 = true;
-                i99Var.x0 = false;
-                i99Var.K.c(false);
-                i99Var.L.c(false);
-                i99Var.M.c(false);
-                ((qeb) i99Var.a).e(true);
-                return;
-            case 1:
-                i99Var.R = System.currentTimeMillis();
-                i99Var.S = 0L;
-                i99Var.s0 = true;
-                ((qeb) i99Var.a).a.K0.a(0L, true);
-                return;
-            case 2:
-                if (!i99Var.s0 && !i99Var.b()) {
-                    if (!((qeb) i99Var.a).a.Z()) {
-                        i99Var.x0 = false;
-                        i99Var.K.c(false);
-                        i99Var.L.c(false);
-                        i99Var.M.c(false);
-                        return;
-                    }
-                    i99Var.A0 = true;
-                    i99Var.B0 = true;
-                    ((qeb) i99Var.a).f(new g99(i99Var, (byte) 4), true);
-                    return;
+    public static String a() {
+        return e() + "_" + e() + "_nolimit_pcache";
+    }
+
+    public static void b(boolean z) {
+        g99 g99Var;
+        for (int i = 0; i < 2; i++) {
+            if (i == 0) {
+                g99Var = B;
+            } else {
+                g99Var = C;
+            }
+            if (g99Var != null) {
+                if (z) {
+                    g99Var.c();
+                } else {
+                    g99Var.l = true;
                 }
+            }
+        }
+        C = null;
+        B = null;
+    }
+
+    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.w89 r15, defpackage.tf0 r16, android.view.View r17, float r18, float r19, defpackage.k99 r20, int r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g99.d(org.telegram.ui.ActionBar.e, w89, tf0, android.view.View, float, float, k99, int, int):void");
+    }
+
+    public static int e() {
+        return (int) ((gl.M(40.0f) * 2.0f) / gl.p);
+    }
+
+    public static void f() {
+        g99 g99Var = B;
+        if (g99Var != null) {
+            g99Var.s = true;
+            g99Var.y = System.currentTimeMillis();
+            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                B.v.performHapticFeedback(3);
                 return;
-            case 3:
-                if (!i99Var.s0 && !i99Var.b()) {
-                    veb vebVar = ((qeb) i99Var.a).a.C0;
-                    if (vebVar != null) {
-                        vebVar.toggleDual();
-                    }
-                    i99Var.d(360.0f);
-                    i99Var.x0 = false;
-                    i99Var.K.c(false);
-                    i99Var.L.c(false);
-                    i99Var.M.c(false);
-                    return;
+            }
+            return;
+        }
+        g();
+        g99 g99Var2 = C;
+        if (g99Var2 != null) {
+            View view = g99Var2.v;
+            if (view instanceof yc2) {
+                ((yc2) view).O.b(g99Var2.p);
+            } else if (view instanceof rl1) {
+                ((rl1) view).F0.b(g99Var2.p);
+            }
+        }
+    }
+
+    public static void g() {
+        g99 g99Var = C;
+        if (g99Var != null && !g99Var.s) {
+            g99Var.s = true;
+            g99Var.y = System.currentTimeMillis();
+            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                View view = C.v;
+                if (view != null) {
+                    view.performHapticFeedback(3);
                 }
-                return;
-            default:
-                i99Var.R = System.currentTimeMillis();
-                i99Var.s0 = true;
-                h99 h99Var = i99Var.a;
-                i99Var.S = 0L;
-                ((qeb) h99Var).a.K0.a(0L, true);
-                return;
+            }
+        }
+    }
+
+    public final void c() {
+        try {
+            boolean z = this.w;
+            d99 d99Var = this.i;
+            if (z) {
+                this.k.removeView(d99Var);
+            } else {
+                gl.C2(d99Var);
+            }
+        } catch (Exception unused) {
         }
     }
 }

@@ -1,18 +1,11 @@
 package defpackage;
-public final class nob extends hl6 {
-    public String g;
 
-    public nob(String str) {
-        this.g = str;
-    }
-
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class nob extends ViewOutlineProvider {
     @Override
-    public final void a(yud yudVar) {
-        yudVar.o(this);
-    }
-
-    @Override
-    public final String f() {
-        return "literal=" + this.g;
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), gl.M(16.0f));
     }
 }

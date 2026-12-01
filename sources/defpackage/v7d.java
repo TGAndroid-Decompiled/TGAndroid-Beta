@@ -1,71 +1,57 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
-public final class v7d {
-    public static final AtomicIntegerFieldUpdater b;
-    public static final AtomicIntegerFieldUpdater c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
-    public static final long g;
-    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
-    private volatile int blockingTasksInBuffer$volatile;
-    private volatile int consumerIndex$volatile;
-    private volatile Object lastScheduledTask$volatile;
-    private volatile int producerIndex$volatile;
+import android.view.WindowInsets;
+public class v7d extends u7d {
+    public kt5 o;
+    public kt5 p;
+    public kt5 q;
 
-    static {
-        Unsafe unsafe = ex.a;
-        f = unsafe.objectFieldOffset(v7d.class.getDeclaredField("lastScheduledTask$volatile"));
-        b = AtomicIntegerFieldUpdater.newUpdater(v7d.class, "producerIndex$volatile");
-        g = unsafe.objectFieldOffset(v7d.class.getDeclaredField("producerIndex$volatile"));
-        e = unsafe.objectFieldOffset(v7d.class.getDeclaredField("consumerIndex$volatile"));
-        c = AtomicIntegerFieldUpdater.newUpdater(v7d.class, "blockingTasksInBuffer$volatile");
-        d = unsafe.objectFieldOffset(v7d.class.getDeclaredField("blockingTasksInBuffer$volatile"));
+    public v7d(b8d b8dVar, WindowInsets windowInsets) {
+        super(b8dVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
-    public final int a() {
-        return ex.a.getIntVolatile(this, g) - ex.a.getIntVolatile(this, e);
+    @Override
+    public kt5 h() {
+        kt5 kt5Var = this.p;
+        if (kt5Var == null) {
+            kt5 c = kt5.c(this.c.getMandatorySystemGestureInsets());
+            this.p = c;
+            return c;
+        }
+        return kt5Var;
     }
 
-    public final snb b() {
-        snb snbVar;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
-                return null;
-            }
-            int i = intVolatile & 127;
-            v7d v7dVar = this;
-            if (unsafe.compareAndSwapInt(v7dVar, j, intVolatile, intVolatile + 1) && (snbVar = (snb) v7dVar.a.getAndSet(i, null)) != null) {
-                if (snbVar.b) {
-                    c.decrementAndGet(v7dVar);
-                }
-                return snbVar;
-            }
-            this = v7dVar;
+    @Override
+    public kt5 j() {
+        kt5 kt5Var = this.o;
+        if (kt5Var == null) {
+            kt5 c = kt5.c(this.c.getSystemGestureInsets());
+            this.o = c;
+            return c;
         }
+        return kt5Var;
     }
 
-    public final snb c(int i, boolean z) {
-        int i2 = i & 127;
-        AtomicReferenceArray atomicReferenceArray = this.a;
-        snb snbVar = (snb) atomicReferenceArray.get(i2);
-        if (snbVar == null || snbVar.b != z) {
-            return null;
+    @Override
+    public kt5 l() {
+        kt5 kt5Var = this.q;
+        if (kt5Var == null) {
+            kt5 c = kt5.c(this.c.getTappableElementInsets());
+            this.q = c;
+            return c;
         }
-        while (!atomicReferenceArray.compareAndSet(i2, snbVar, null)) {
-            if (atomicReferenceArray.get(i2) != snbVar) {
-                return null;
-            }
-        }
-        if (z) {
-            c.decrementAndGet(this);
-        }
-        return snbVar;
+        return kt5Var;
+    }
+
+    @Override
+    public b8d m(int i, int i2, int i3, int i4) {
+        return b8d.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override
+    public void s(kt5 kt5Var) {
     }
 }

@@ -1,90 +1,70 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class nq6 {
-    public mq6 A;
-    public CharSequence a;
-    public boolean b;
-    public String c;
-    public long d;
-    public TLRPC.Photo e;
-    public a77 f;
-    public String g;
-    public String h;
-    public String i;
-    public String j;
-    public String k;
-    public String l;
-    public long m;
-    public ArrayList n;
-    public wq6 o;
-    public ArrayList p;
-    public ArrayList q;
-    public ArrayList r;
-    public nic s;
-    public long t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public long y;
-    public Boolean z;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+public final class nq6 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final hd c;
 
-    public abstract String a();
-
-    public final boolean b() {
-        ArrayList arrayList;
-        if (!this.b) {
-            return false;
-        }
-        nic nicVar = this.s;
-        if (nicVar != null && (nicVar.t || nicVar.a > 0 || nicVar.b > 0)) {
-            return true;
-        }
-        mq6 mq6Var = this.A;
-        if ((mq6Var == null || mq6Var.b()) && this.o == null && this.j == null && (((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null)) {
-            return false;
-        }
-        return true;
+    public nq6(hd hdVar, boolean[] zArr, byte b) {
+        this.a = b;
+        this.c = hdVar;
+        this.b = zArr;
     }
 
-    public final boolean c() {
-        Boolean bool = this.z;
-        if (bool == null) {
-            return qia.d1;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        hd hdVar = this.c;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                if (!zArr[0]) {
+                    hdVar.show();
+                    return;
+                }
+                return;
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                if (!zArr[0]) {
+                    hdVar.show();
+                    return;
+                }
+                return;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
+                try {
+                    if (hdVar.isShowing()) {
+                        hdVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    return;
+                }
+            default:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
+                try {
+                    if (hdVar.isShowing()) {
+                        hdVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    zd4.g(e2, true);
+                    return;
+                }
         }
-        return bool.booleanValue();
     }
 
-    public boolean d() {
-        if ((this instanceof uq6) && ((uq6) this).d()) {
-            return true;
-        }
-        return false;
-    }
-
-    public void e() {
-        this.a = null;
-        this.g = null;
-        this.e = null;
-        this.f = null;
-        this.c = null;
-        this.i = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.k = null;
-        this.u = false;
-        this.v = false;
-        this.w = false;
-        this.x = 0;
-        this.p = null;
-        this.s = null;
-        this.n = null;
-        this.o = null;
-        this.r = null;
-        this.A = null;
-        this.z = null;
+    public nq6(boolean[] zArr, hd hdVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = hdVar;
     }
 }

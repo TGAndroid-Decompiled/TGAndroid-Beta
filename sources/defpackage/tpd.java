@@ -1,8 +1,29 @@
 package defpackage;
-public abstract class tpd {
-    public static final int a = 0;
 
-    static {
-        tpd.class.getClassLoader();
+import java.util.AbstractMap;
+public final class tpd extends vmd {
+    public final xpd h;
+
+    public tpd(xpd xpdVar) {
+        super((byte) 1);
+        this.h = xpdVar;
+    }
+
+    @Override
+    public final Object get(int i) {
+        xpd xpdVar = this.h;
+        wef.a(i, xpdVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = xpdVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

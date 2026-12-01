@@ -1,97 +1,74 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.content.Context;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class b9b extends FrameLayout implements qrb {
-    public oqb E;
-    public float F;
-    public float G;
-    public ValueAnimator H;
-    public ValueAnimator I;
-    public zi4 J;
-    public float K;
-    public boolean L;
-    public he1 M;
-    public Paint a;
-    public Paint b;
-    public Paint c;
-    public Paint d;
-    public boolean e;
-    public eu8 f;
-    public TextView h;
-    public TextView n;
-    public TextView r;
-    public TextView s;
-    public TextView w;
-    public View x;
-    public int y;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class b9b implements m7, si7 {
+    public final q9b a;
 
-    @Override
-    public final void invalidate() {
-        TextView textView = this.s;
-        TextView textView2 = this.r;
-        TextView textView3 = this.n;
-        TextView textView4 = this.h;
-        super.invalidate();
-        this.f.invalidate();
-        int i = this.y;
-        int i2 = xrb.Mj;
-        if (i != xrb.w0(null, i2, false)) {
-            this.y = xrb.w0(null, i2, false);
-            textView4.setCompoundDrawablesWithIntrinsicBounds(xrb.K(hl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView4.setCompoundDrawablePadding(hl.M(6.0f));
-            textView3.setCompoundDrawablesWithIntrinsicBounds(xrb.K(hl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView3.setCompoundDrawablePadding(hl.M(6.0f));
-            textView2.setCompoundDrawablesWithIntrinsicBounds(xrb.K(hl.M(10.0f), fn2.o(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView2.setCompoundDrawablePadding(hl.M(6.0f));
-            textView.setCompoundDrawablesWithIntrinsicBounds(xrb.K(hl.M(10.0f), fn2.o(this.y, 127)), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView.setCompoundDrawablePadding(hl.M(6.0f));
-        }
-        vsb.X(this.E.getTextView(), xrb.G6, null);
-        vsb.h(xrb.d7, null, this.x);
+    public b9b(q9b q9bVar) {
+        this.a = q9bVar;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        zi4 zi4Var = this.J;
-        if (zi4Var != null) {
-            zi4Var.a = true;
-            AnimatorSet animatorSet = (AnimatorSet) zi4Var.d;
-            if (!animatorSet.isRunning()) {
-                animatorSet.start();
+    public final void a(String str) {
+        q9b q9bVar = this.a;
+        new ds5(q9bVar.getContext(), q9bVar.e2, null, q9bVar.H0).show();
+    }
+
+    @Override
+    public final void m(int i) {
+        String str;
+        q9b q9bVar = this.a;
+        e eVar = q9bVar.B1;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q9bVar.I1;
+        if (tL_messages_stickerSet != null) {
+            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+            if (stickerSet != null && stickerSet.emojis) {
+                str = "https://" + fg7.s1(q9bVar.a).N2 + "/addemoji/" + q9bVar.I1.set.short_name;
+            } else {
+                str = "https://" + fg7.s1(q9bVar.a).N2 + "/addstickers/" + q9bVar.I1.set.short_name;
+            }
+            String str2 = str;
+            if (i == 1) {
+                Context context = q9bVar.D1;
+                if (context == null && eVar != null) {
+                    context = eVar.getParentActivity();
+                }
+                if (context == null) {
+                    context = q9bVar.getContext();
+                }
+                e9b e9bVar = new e9b(q9bVar, context, str2, str2, q9bVar.H0);
+                if (eVar != null) {
+                    eVar.showDialog(e9bVar);
+                    if (eVar instanceof ov1) {
+                        boolean W7 = ((ov1) eVar).W7();
+                        e9bVar.g0 = W7;
+                        e9bVar.h = W7;
+                        return;
+                    }
+                    return;
+                }
+                e9bVar.show();
+            } else if (i == 2) {
+                try {
+                    gl.g(str2);
+                    new p31((FrameLayout) q9bVar.b, q9bVar.H0).k(false).j();
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                }
+            } else if (i == 3) {
+                if (q9bVar.H1) {
+                    q9bVar.A0();
+                } else {
+                    q9bVar.C0();
+                }
+            } else if (i == 4) {
+                v9b.c(q9bVar.I1.set, q9bVar.H0, q9bVar.getContext(), new d9b(q9bVar, (byte) 0));
+            } else if (i == 5) {
+                v9b.b(q9bVar.I1.set, q9bVar.H0, q9bVar.getContext(), new c9b(q9bVar, (byte) 2));
             }
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        zi4 zi4Var = this.J;
-        if (zi4Var != null) {
-            zi4Var.a = false;
-            ((AnimatorSet) zi4Var.d).cancel();
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            if (this.f != null && this.h != null && this.y != xrb.w0(null, xrb.Mj, false)) {
-                invalidate();
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

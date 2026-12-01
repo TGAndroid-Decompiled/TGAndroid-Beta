@@ -1,396 +1,227 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class gya extends bq2 {
-    public hn E;
-    public final float F;
-    public my2 G;
-    public int H;
-    public int I;
-    public final Paint J;
-    public int K;
-    public byte L;
+public final class gya extends FrameLayout {
+    public final RectF a;
+    public final Paint b;
     private final Path c;
-    public final RectF d;
-    public final s3b e;
-    public final short f;
-    public final View h;
-    public final ImageReceiver n;
-    public final ul r;
-    public RadialGradient s;
-    public final Matrix w;
-    public final mob x;
-    public final mob y;
+    public final tza d;
 
-    public gya(View view, TL_stars.StarGift starGift, int i, float f) {
-        super(view);
-        float f2;
-        String G;
-        int i2;
-        float f3;
-        int i3;
-        float f4;
-        e8d e8dVar;
-        int i4;
-        PointF pointF;
+    public gya(tza tzaVar, Context context) {
+        super(context);
+        this.d = tzaVar;
+        this.a = new RectF();
+        this.b = new Paint(1);
         this.c = new Path();
-        this.d = new RectF();
-        this.w = new Matrix();
-        this.J = new Paint(1);
-        this.K = hl.M(16.0f);
-        this.L = (byte) 0;
-        this.h = view;
-        this.F = f;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.n = imageReceiver;
-        if (i > 180) {
-            f2 = 24.0f;
-        } else {
-            f2 = 18.0f;
+        setWillNotDraw(false);
+        setClipChildren(false);
+        setClipToPadding(false);
+    }
+
+    public final float a() {
+        tza tzaVar = this.d;
+        return (tzaVar.S2.a(3) * tzaVar.u2.getMeasuredHeight()) + (tzaVar.S2.a(2) * tzaVar.s2.getMeasuredHeight()) + (tzaVar.S2.a(1) * tzaVar.j2.getMeasuredHeight()) + (tzaVar.S2.a(0) * tzaVar.X1.getMeasuredHeight()) + tzaVar.W1.getRealHeight() + 0.0f;
+    }
+
+    public final float b() {
+        vya vyaVar;
+        float max = Math.max(0.0f, getHeight() - a());
+        tza tzaVar = this.d;
+        qb9 qb9Var = tzaVar.j1;
+        int childCount = qb9Var.getChildCount() - 1;
+        while (true) {
+            if (childCount < 0) {
+                break;
+            }
+            View childAt = qb9Var.getChildAt(childCount);
+            qb9Var.getClass();
+            int S = RecyclerView.S(childAt);
+            if (S >= 0) {
+                if (S == 2) {
+                    max = childAt.getHeight() + childAt.getTranslationY() + childAt.getTop();
+                    break;
+                } else if (S == 1) {
+                    max = childAt.getY();
+                    break;
+                } else if (S == 0) {
+                    max = childAt.getY() - tzaVar.W1.getRealHeight();
+                    break;
+                }
+            }
+            childCount--;
         }
-        ul ulVar = new ul(hl.M(f2), view, false);
-        this.r = ulVar;
-        this.f = i;
-        if (starGift instanceof TL_stars.TL_starGift) {
-            float f5 = i;
-            h3b.d1(imageReceiver, starGift.sticker, (int) (0.75f * f5));
-            String str = starGift.title;
-            mob mobVar = new mob(str == null ? "Gift" : str, 16.0f, hl.o());
-            this.x = mobVar;
-            mobVar.m(-1);
-            float f6 = i - 30;
-            mobVar.o(hl.M(f6));
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-            mobVar.a();
-            mobVar.l(1);
-            if (starGift.sold_out) {
-                G = xd6.M0(2131749905, null);
+        float a = (tzaVar.S2.a(4) * tzaVar.K()) + max;
+        Float f = tzaVar.R2;
+        if (f != null && (vyaVar = tzaVar.S2) != null && vyaVar.c < 1.0f) {
+            return gl.S1(f.floatValue(), a, tzaVar.S2.c);
+        }
+        return a;
+    }
+
+    public final void c() {
+        float b = b();
+        tza tzaVar = this.d;
+        eya eyaVar = tzaVar.V1;
+        eyaVar.setTranslationY(b - eyaVar.getHeight());
+        float l = Utilities.l(gl.y1(b - eyaVar.getHeight(), 0.0f, gl.M(32.0f)));
+        eyaVar.setAlpha(tzaVar.S2.a(0) * l);
+        eyaVar.setScaleX(gl.S1(0.5f, 1.0f, l));
+        eyaVar.setScaleY(gl.S1(0.5f, 1.0f, l));
+        pza pzaVar = tzaVar.W1;
+        pzaVar.setTranslationY(b);
+        tzaVar.X1.setTranslationY(pzaVar.getRealHeight() + b);
+        tzaVar.j2.setTranslationY(pzaVar.getRealHeight() + b);
+        tzaVar.s2.setTranslationY(pzaVar.getRealHeight() + b);
+        tzaVar.u2.setTranslationY(pzaVar.getRealHeight() + b);
+        FrameLayout frameLayout = tzaVar.E;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((getTranslationY() - a()) - gl.n);
+        }
+        gl.S3(tzaVar.f2, tzaVar.j1.canScrollVertically(1));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        tza tzaVar = this.d;
+        vy0 vy0Var = tzaVar.k1;
+        FrameLayout frameLayout = tzaVar.c2;
+        tzaVar.M0(canvas, this);
+        canvas.save();
+        float b = b();
+        float M = gl.M(12.0f);
+        RectF rectF = this.a;
+        rectF.set(tzaVar.s0, b, getWidth() - tzaVar.s0, getHeight() + M);
+        int v0 = zsb.v0(zsb.h5, tzaVar.H0);
+        Paint paint = this.b;
+        paint.setColor(v0);
+        this.c.rewind();
+        this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.drawPath(this.c, paint);
+        super.dispatchDraw(canvas);
+        if (getPaddingBottom() > 0 && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
+            paint.setAlpha((int) (frameLayout.getAlpha() * 255.0f));
+            canvas.drawRect(tzaVar.s0, getHeight() - getPaddingBottom(), getWidth() - tzaVar.s0, getHeight(), paint);
+            paint.setAlpha(255);
+        }
+        c();
+        canvas.restore();
+        if (vy0Var != null && vy0Var.getVisibility() == 0 && vy0Var.getAlpha() > 0.0f) {
+            if (vy0Var.getAlpha() < 1.0f) {
+                canvas.saveLayerAlpha(vy0Var.getX(), vy0Var.getY(), vy0Var.getMeasuredWidth() + vy0Var.getX(), vy0Var.getMeasuredHeight() + vy0Var.getY(), (int) (vy0Var.getAlpha() * 255.0f), 31);
             } else {
-                G = xd6.G(starGift.availability_total, "Gift2SoldAuctionPreviewGifts", new Object[0]);
+                canvas.save();
+                canvas.clipRect(vy0Var.getX(), vy0Var.getY(), vy0Var.getX() + vy0Var.getMeasuredWidth(), vy0Var.getY() + vy0Var.getMeasuredHeight());
             }
-            mob mobVar2 = new mob(G, 13.0f, null);
-            this.y = mobVar2;
-            mobVar2.o(hl.M(f6));
-            mobVar2.a();
-            mobVar2.l(1);
-            s3b s3bVar = new s3b(1, 40);
-            this.e = s3bVar;
-            float f7 = 0.45f * f5;
-            s3bVar.f(-hl.M(f7), -hl.M(f7), hl.M(f7), hl.M(f5 * 0.25f));
-            float M = hl.M(30.0f);
-            RectF rectF = s3bVar.c;
-            int width = (int) rectF.width();
-            int height = (int) rectF.height();
-            ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
-            e8d e8dVar2 = Utilities.c;
-            PointF pointF2 = new PointF(hl.V1(e8dVar2.nextFloat(), 0, width), hl.V1(e8dVar2.nextFloat(), 0, height));
-            float floor = (float) Math.floor(M / 1.4142135623730951d);
-            int i5 = 0;
-            int ceil = (int) Math.ceil(width / floor);
-            int i6 = ceil + 1;
-            int ceil2 = (int) Math.ceil(height / floor);
-            int i7 = ceil2 + 1;
-            PointF[][] pointFArr = (PointF[][]) Array.newInstance(PointF.class, i6, i7);
-            for (int i8 = 0; i8 < i6; i8++) {
-                for (int i9 = 0; i9 < i7; i9++) {
-                    pointFArr[i8][i9] = null;
-                }
+            canvas.translate(vy0Var.getX(), vy0Var.getY());
+            vy0Var.draw(canvas);
+            canvas.restore();
+        }
+        tzaVar.L0(canvas, this);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < b()) {
+            tza tzaVar = this.d;
+            if (tzaVar.b.isAttachedToWindow()) {
+                tzaVar.dismiss();
+                return true;
             }
-            pointFArr[(int) Math.floor(pointF2.x / floor)][(int) Math.floor(pointF2.y / floor)] = pointF2;
-            arrayList.add(pointF2);
-            arrayList2.add(pointF2);
-            while (!arrayList2.isEmpty()) {
-                if (arrayList2.size() > 1) {
-                    i2 = Utilities.c.nextInt(arrayList2.size() - 1);
-                } else {
-                    i2 = i5;
-                }
-                PointF pointF3 = (PointF) arrayList2.get(i2);
-                int i10 = i5;
-                while (true) {
-                    if (i10 < 15) {
-                        f4 = floor;
-                        int i11 = i10;
-                        double V1 = hl.V1(e8dVar.nextFloat(), 1, 2) * M;
-                        double V12 = hl.V1(Utilities.c.nextFloat(), i5, 360);
-                        PointF pointF4 = new PointF((float) ((Math.cos(Math.toRadians(V12)) * V1) + pointF3.x), (float) ((Math.sin(Math.toRadians(V12)) * V1) + pointF3.y));
-                        int M2 = hl.M(15.0f) / 2;
-                        float f8 = pointF4.x;
-                        float f9 = M2;
-                        if (f8 >= f9 && f8 < width - M2) {
-                            float f10 = pointF4.y;
-                            if (f10 >= f9 && f10 < height - M2) {
-                                int floor2 = (int) Math.floor(f8 / f4);
-                                int floor3 = (int) Math.floor(pointF4.y / f4);
-                                int min = Math.min(floor2 + 1, ceil);
-                                f3 = M;
-                                int max = Math.max(floor3 - 1, 0);
-                                int min2 = Math.min(floor3 + 1, ceil2);
-                                for (int max2 = Math.max(floor2 - 1, 0); max2 <= min; max2++) {
-                                    int i12 = max;
-                                    while (i12 <= min2) {
-                                        int i13 = min;
-                                        PointF pointF5 = pointFArr[max2][i12];
-                                        int i14 = max;
-                                        if (pointF5 != null) {
-                                            i4 = ceil;
-                                            pointF = pointF3;
-                                            if (vxe.a(pointF5.x, pointF5.y, pointF4.x, pointF4.y) < f3) {
-                                                break;
-                                            }
-                                        } else {
-                                            i4 = ceil;
-                                            pointF = pointF3;
-                                        }
-                                        i12++;
-                                        max = i14;
-                                        min = i13;
-                                        ceil = i4;
-                                        pointF3 = pointF;
-                                    }
-                                }
-                                i3 = ceil;
-                                arrayList.add(pointF4);
-                                pointFArr[(int) Math.floor(pointF4.x / f4)][(int) Math.floor(pointF4.y / f4)] = pointF4;
-                                arrayList2.add(pointF4);
-                                break;
-                            }
-                        }
-                        f3 = M;
-                        i4 = ceil;
-                        pointF = pointF3;
-                        i10 = i11 + 1;
-                        floor = f4;
-                        M = f3;
-                        ceil = i4;
-                        pointF3 = pointF;
-                        i5 = 0;
-                    } else {
-                        f3 = M;
-                        i3 = ceil;
-                        f4 = floor;
-                        arrayList2.remove(i2);
-                        break;
-                    }
-                }
-                floor = f4;
-                M = f3;
-                ceil = i3;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        tza tzaVar = this.d;
+        if (view == tzaVar.k1) {
+            return false;
+        }
+        if (view != tzaVar.V1) {
+            canvas.save();
+            canvas.clipPath(this.c);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        tza tzaVar = this.d;
+        FrameLayout frameLayout = tzaVar.e2;
+        zx0 zx0Var = tzaVar.K2;
+        if (zx0Var != null) {
+            int finalHeight = tzaVar.W1.getFinalHeight();
+            int k1 = tzaVar.k1();
+            if (tzaVar.S2.d(1) && frameLayout.getVisibility() == 0) {
+                i5 = frameLayout.getMeasuredHeight();
+            } else {
                 i5 = 0;
             }
-            int size = arrayList.size();
-            ArrayList arrayList3 = s3bVar.b;
-            int size2 = size - arrayList3.size();
-            for (int i15 = 0; i15 < size2; i15++) {
-                arrayList3.add(new r3b(s3bVar));
-            }
-            int size3 = arrayList.size();
-            s3bVar.j = size3;
-            if (s3bVar.l != null) {
-                b6c b6cVar = new b6c(size3);
-                s3bVar.l = b6cVar;
-                Bitmap bitmap = s3bVar.d;
-                float width2 = bitmap.getWidth();
-                float height2 = bitmap.getHeight();
-                int i16 = 0;
-                while (i16 < b6cVar.b) {
-                    int i17 = i16;
-                    b6c.d((float[]) b6cVar.d, i17, 0.0f, 0.0f, width2, height2);
-                    i16 = i17 + 1;
-                }
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            for (int i18 = 0; i18 < s3bVar.j; i18++) {
-                r3b r3bVar = (r3b) arrayList3.get(i18);
-                PointF pointF6 = (PointF) arrayList.get(i18);
-                s3bVar.c(r3bVar, currentTimeMillis, true);
-                r3bVar.a = pointF6.x + rectF.left;
-                r3bVar.b = pointF6.y + rectF.top;
-                r3bVar.h = hl.S1(0.4f, 1.0f, Utilities.c.nextFloat());
-                r3bVar.e *= 1.25f;
-            }
-        } else if (starGift != null) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) e1b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-            TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) e1b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) e1b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class);
-            if (stargiftattributepattern != null) {
-                ulVar.i(stargiftattributepattern.document, false);
-            }
-            if (stargiftattributebackdrop != null) {
-                this.s = new RadialGradient(0.0f, 0.0f, hl.O(i) / 2.0f, new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                ulVar.k(Integer.valueOf(stargiftattributebackdrop.pattern_color | (-16777216)));
-            }
-            if (stargiftattributemodel != null) {
-                h3b.d1(imageReceiver, stargiftattributemodel.document, (int) (i * 0.75f));
-            }
+            zx0Var.H(finalHeight, k1 + i5);
         }
-        ((Paint) this.b).setShader(this.s);
-        if (view.isAttachedToWindow()) {
-            a();
-        }
+        tzaVar.J1();
     }
 
     @Override
-    public final void a() {
-        this.r.a();
-        this.n.I();
-        if (this.G != null) {
-            int currentTime = ConnectionsManager.getInstance(wec.t0).getCurrentTime();
-            int i = this.I;
-            if (currentTime >= i) {
-                i = this.H;
-            }
-            this.G.a(i - currentTime);
-        }
-    }
-
-    @Override
-    public final void b() {
-        this.r.b();
-        this.n.K();
-        my2 my2Var = this.G;
-        if (my2Var != null) {
-            my2Var.b();
-        }
-    }
-
-    public final void c(int i) {
-        mob mobVar = this.y;
-        if (mobVar != null) {
-            mobVar.m(i | (-16777216));
-        }
-    }
-
-    public final void d(int i, int i2) {
+    public final void onMeasure(int i, int i2) {
         int i3;
-        this.I = i;
-        this.H = i2;
-        if (this.G == null) {
-            this.G = new my2(new bna(this, (byte) 4));
-        }
-        int currentTime = ConnectionsManager.getInstance(wec.t0).getCurrentTime();
-        if (currentTime < i) {
-            i3 = i - currentTime;
-        } else {
-            i3 = i2 - currentTime;
-        }
-        this.G.a(i3);
-        if (this.E == null) {
-            hn hnVar = new hn(false, false, false);
-            this.E = hnVar;
-            hnVar.u(-1);
-            this.E.w(hl.M(12.0f));
-            this.E.setCallback(new jn(this, (byte) 11));
-        }
-        f();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        mob mobVar;
-        Paint paint = (Paint) this.b;
-        Rect bounds = getBounds();
-        RectF rectF = this.d;
-        rectF.set(bounds);
-        canvas.save();
-        this.c.rewind();
-        Path path = this.c;
-        float f = this.K;
-        path.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        if (this.s != null) {
-            Matrix matrix = this.w;
-            matrix.reset();
-            matrix.postTranslate(rectF.centerX(), rectF.centerY());
-            this.s.setLocalMatrix(matrix);
-            paint.setShader(this.s);
-        }
-        canvas.drawPaint(paint);
-        canvas.save();
-        canvas.translate(rectF.centerX(), rectF.centerY());
-        rua.a(canvas, this.L, this.r, rectF.width(), rectF.height(), 1.0f, this.F);
-        s3b s3bVar = this.e;
-        if (s3bVar != null) {
-            s3bVar.b(canvas, -1, 1.0f);
-        }
-        canvas.restore();
-        mob mobVar2 = this.x;
-        ImageReceiver imageReceiver = this.n;
-        if (mobVar2 != null && (mobVar = this.y) != null) {
-            if (this.E != null) {
-                Paint paint2 = this.J;
-                paint2.setColor(1342177280);
-                canvas.drawRoundRect(rectF.left + hl.M(6.0f), hl.M(6.0f) + rectF.top, rectF.left + hl.M(20.0f) + Math.max(this.E.c(), hl.M(3.0f)), rectF.top + hl.M(23.0f), hl.M(8.5f), hl.M(8.5f), paint2);
-                canvas.save();
-                canvas.translate(rectF.left + hl.M(13.0f), rectF.top + hl.M(14.0f));
-                this.E.draw(canvas);
-                canvas.restore();
-            }
-            float min = Math.min(rectF.width(), rectF.height()) * 0.6f;
-            imageReceiver.i0(rectF.centerX() - (min / 2.0f), (rectF.height() * 0.12f) + rectF.top, min, min);
-            imageReceiver.h(canvas, null);
-            mobVar2.e(canvas, rectF.centerX() - (mobVar2.j() / 2.0f), rectF.bottom - hl.M(50.0f));
-            mobVar.e(canvas, rectF.centerX() - (mobVar.j() / 2.0f), rectF.bottom - hl.M(30.0f));
-        } else {
-            float min2 = Math.min(rectF.width(), rectF.height()) * 0.75f;
-            float f2 = min2 / 2.0f;
-            imageReceiver.i0(rectF.centerX() - f2, rectF.centerY() - f2, min2, min2);
-            imageReceiver.h(canvas, null);
-        }
-        canvas.restore();
-    }
-
-    public final void e(int i, int i2) {
-        RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, hl.O(this.f) / 2.0f, new int[]{i | (-16777216), i2 | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.s = radialGradient;
-        ((Paint) this.b).setShader(radialGradient);
-    }
-
-    public final void f() {
-        mob mobVar;
-        int currentTime = ConnectionsManager.getInstance(wec.t0).getCurrentTime();
-        int i = this.H;
-        if (currentTime > i) {
-            this.E.t(xd6.M0(2131750319, null), true, true);
-        } else {
-            int i2 = this.I;
-            hn hnVar = this.E;
-            if (currentTime < i2) {
-                hnVar.t(xd6.a0(null, null, 2131750318, hl.h0(i2 - currentTime, true, false)), true, true);
+        tza tzaVar = this.d;
+        FrameLayout frameLayout = tzaVar.e2;
+        int K = tzaVar.K();
+        int i4 = 0;
+        setPadding(0, 0, 0, K);
+        pza pzaVar = tzaVar.W1;
+        pzaVar.N.setPadding(0, 0, 0, K);
+        int size = View.MeasureSpec.getSize(i2);
+        tzaVar.m1 = size;
+        int size2 = View.MeasureSpec.getSize(i);
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt instanceof kj5) {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), 1073741824));
+            } else if (childAt == tzaVar.j1) {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(size - K, 1073741824));
             } else {
-                hnVar.t(hl.h0(i - currentTime, true, false), true, true);
+                if (childAt.getLayoutParams() != null && childAt.getLayoutParams().height == -1) {
+                    i3 = size;
+                } else {
+                    i3 = 9999;
+                }
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE));
             }
         }
-        if (currentTime > this.H && (mobVar = this.y) != null) {
-            mobVar.p(xd6.M0(2131749905, null));
+        setMeasuredDimension(size2, size);
+        zx0 zx0Var = tzaVar.K2;
+        if (zx0Var != null) {
+            int finalHeight = pzaVar.getFinalHeight();
+            int k1 = tzaVar.k1();
+            if (tzaVar.S2.d(1) && frameLayout.getVisibility() == 0) {
+                i4 = frameLayout.getMeasuredHeight();
+            }
+            zx0Var.H(finalHeight, k1 + i4);
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return hl.M(this.f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return hl.M(this.f);
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        FrameLayout frameLayout = this.d.E;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((getTranslationY() - a()) - gl.n);
+        }
     }
 }

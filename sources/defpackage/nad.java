@@ -1,22 +1,17 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class nad extends fad {
-    public final WeakReference c;
+import android.content.Context;
+public final class nad implements yk4 {
+    public static final wh0 b = new wh0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final i9d a;
 
-    public nad(pad padVar) {
-        super((byte) 1);
-        this.c = new WeakReference(padVar);
-    }
-
-    @Override
-    public final void U(icd icdVar) {
-        pad padVar = (pad) this.c.get();
-        if (padVar == null) {
-            return;
-        }
-        lad ladVar = new lad(this, padVar, padVar, icdVar);
-        qad qadVar = padVar.a.e;
-        qadVar.sendMessage(qadVar.obtainMessage(1, ladVar));
+    public nad(Context context, i9d i9dVar, m33 m33Var, gad gadVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = i9dVar;
+        iy5 iy5Var = new iy5();
+        wd3 wd3Var = hq3.a;
+        hje.c(iy5Var, fm6.a);
     }
 }

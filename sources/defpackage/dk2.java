@@ -1,5 +1,41 @@
 package defpackage;
 
-import java.util.NoSuchElementException;
-public final class dk2 extends NoSuchElementException {
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
+public final class dk2 {
+    public static final yn j = new yn("ClearcutLogger.API", new ru5((byte) 10), new Object());
+    public final Context a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final int e;
+    public final mhe f;
+    public final nc4 g;
+    public final jge h;
+    public final thf i;
+
+    public dk2(Context context) {
+        ?? w25Var = new w25(context, j, (vn) null, new iof((byte) 13));
+        jge jgeVar = jge.a;
+        thf thfVar = new thf(context);
+        this.e = -1;
+        mhe mheVar = mhe.DEFAULT;
+        this.f = mheVar;
+        this.a = context;
+        this.b = context.getPackageName();
+        int i = 0;
+        try {
+            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.wtf("ClearcutLogger", "This can't happen.", e);
+        }
+        this.c = i;
+        this.e = -1;
+        this.d = "VISION";
+        this.g = w25Var;
+        this.h = jgeVar;
+        this.f = mheVar;
+        this.i = thfVar;
+    }
 }

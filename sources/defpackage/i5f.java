@@ -1,17 +1,16 @@
 package defpackage;
-public final class i5f implements cu7 {
+public final class i5f implements dv7 {
     public static final i5f a = new Object();
-
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)));
-    }
+    public static final pc4 b = new pc4("errorCode", m00.n(ksb.q(nsd.class, new hqd(1))));
+    public static final pc4 c = new pc4("durationMs", m00.n(ksb.q(nsd.class, new hqd(2))));
+    public static final pc4 d = new pc4("subjectSegmenterOptions", m00.n(ksb.q(nsd.class, new hqd(3))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        qlf qlfVar = (qlf) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.a(b, qlfVar.a);
+        ev7Var.a(c, qlfVar.b);
+        ev7Var.a(d, qlfVar.c);
     }
 }

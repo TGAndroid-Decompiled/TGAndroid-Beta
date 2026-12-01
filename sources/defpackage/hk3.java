@@ -1,72 +1,156 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.a;
-public final class hk3 extends View implements qrb {
-    public final fm0 a;
-    public final Paint b;
-    public final RectF c;
-    public final RectF d;
-    public final RectF e;
-    public final lh3 f;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class hk3 {
+    public final yk3 a;
 
-    public hk3(Context context) {
-        super(context);
-        this.a = new fm0(380L, this, v43.h);
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new RectF();
-        this.e = new RectF();
-        this.f = new lh3(this, (byte) 9);
-        updateColors();
+    public hk3(yk3 yk3Var) {
+        this.a = yk3Var;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        hl.e3(this.f, 3000L);
+    public final long a() {
+        yk3 yk3Var = this.a;
+        qj3 qj3Var = yk3Var.H3;
+        if (qj3Var != null && (qj3Var.getFragment() instanceof t4c)) {
+            return -((t4c) yk3Var.H3.getFragment()).a;
+        }
+        return 0L;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        hl.r(this.f);
+    public final void b() {
+        ArrayList arrayList;
+        int i;
+        yk3 yk3Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yk3Var.getParentActivity());
+        y1a y1aVar = yk3Var.D0.e0;
+        boolean z = y1aVar.O;
+        hd hdVar = alertDialog$Builder.a;
+        if (z && y1aVar.O()) {
+            hdVar.S = ue6.M0(2131752016, null);
+            y1a y1aVar2 = yk3Var.D0.e0;
+            if (y1aVar2.O) {
+                arrayList = y1aVar2.w0;
+            } else {
+                arrayList = y1aVar2.v0;
+            }
+            if (arrayList != null) {
+                i = arrayList.size();
+            } else {
+                i = 0;
+            }
+            hdVar.U = ue6.G(i, "ClearSearchAlertPartial", new Object[0]);
+            alertDialog$Builder.j(ue6.M0(2131752058, null), new ed(this) {
+                public final hk3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void r(hd hdVar2, int i2) {
+                    byte b = r2;
+                    hk3 hk3Var = this.b;
+                    switch (b) {
+                        case 0:
+                            hk3Var.a.D0.e0.E();
+                            return;
+                        default:
+                            yk3 yk3Var2 = hk3Var.a;
+                            boolean O = yk3Var2.D0.e0.O();
+                            fk3 fk3Var = yk3Var2.D0;
+                            if (O) {
+                                fk3Var.e0.E();
+                                return;
+                            }
+                            y1a y1aVar3 = fk3Var.e0;
+                            y1aVar3.k0.c();
+                            y1aVar3.K.clear();
+                            y1aVar3.f();
+                            return;
+                    }
+                }
+            });
+        } else {
+            hdVar.S = ue6.M0(2131752013, null);
+            hdVar.U = ue6.M0(2131752018, null);
+            alertDialog$Builder.j(ue6.M0(2131752056, null), new ed(this) {
+                public final hk3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void r(hd hdVar2, int i2) {
+                    byte b = r2;
+                    hk3 hk3Var = this.b;
+                    switch (b) {
+                        case 0:
+                            hk3Var.a.D0.e0.E();
+                            return;
+                        default:
+                            yk3 yk3Var2 = hk3Var.a;
+                            boolean O = yk3Var2.D0.e0.O();
+                            fk3 fk3Var = yk3Var2.D0;
+                            if (O) {
+                                fk3Var.e0.E();
+                                return;
+                            }
+                            y1a y1aVar3 = fk3Var.e0;
+                            y1aVar3.k0.c();
+                            y1aVar3.K.clear();
+                            y1aVar3.f();
+                            return;
+                    }
+                }
+            });
+        }
+        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+        yk3Var.showDialog(hdVar);
+        TextView textView = (TextView) hdVar.c(-1);
+        if (textView != null) {
+            xtb.X(textView, zsb.q7, yk3Var.getResourceProvider());
+        }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f = this.a.e;
-        RectF rectF = this.d;
-        RectF rectF2 = this.c;
-        RectF rectF3 = this.e;
-        hl.W1(f, rectF, rectF2, rectF3);
-        float V1 = hl.V1(f, hl.M(15.0f), 0);
-        canvas.drawRoundRect(rectF3, V1, V1, this.b);
+    public final void c() {
+        int i;
+        fk3 fk3Var = this.a.D0;
+        if (fk3Var != null) {
+            ua9 ua9Var = fk3Var.g0;
+            int i2 = fk3Var.V0;
+            if (i2 > 0) {
+                i = i2 + 1;
+            } else {
+                i = 0;
+            }
+            ua9Var.b(i);
+            fk3Var.V0 = fk3Var.e0.b();
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight();
-        int paddingTop = getPaddingTop();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, 1073741824));
-        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
-        int M = ((currentActionBarHeight / 2) + paddingTop) - hl.M(15.0f);
-        int M2 = hl.M(12.0f);
-        this.d.set(hl.M(12.0f), M, hl.M(30.0f) + M2, hl.M(30.0f) + M);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.b.setColor(xrb.w0(null, xrb.Yl, false));
-        invalidate();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void d(boolean z, boolean z2) {
+        yk3 yk3Var = this.a;
+        if (yk3Var.D0.c0.getVisibility() == 0) {
+            z2 = true;
+        }
+        if (yk3Var.l2 && yk3Var.m2) {
+            fk3 fk3Var = yk3Var.D0;
+            if (fk3Var.c0 != null) {
+                if (!z && fk3Var.e0.b() == 0) {
+                    yk3Var.D0.c0.e(false, z2);
+                } else {
+                    yk3Var.D0.c0.e(true, z2);
+                }
+            }
+        }
+        if (z && yk3Var.D0.e0.b() == 0) {
+            fk3 fk3Var2 = yk3Var.D0;
+            fk3Var2.g0.a();
+            fk3Var2.b0.invalidate();
+            fk3Var2.V0 = 0;
+        }
     }
 }

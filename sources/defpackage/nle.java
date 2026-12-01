@@ -1,16 +1,17 @@
 package defpackage;
+public final class nle implements dv7 {
+    public static final nle a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class nle implements IInterface {
-    public final IBinder a;
-
-    public nle(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        ksb.z(ksb.o(ohd.class, new lgd(1)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

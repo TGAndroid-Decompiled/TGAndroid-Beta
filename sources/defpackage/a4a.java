@@ -1,42 +1,31 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class a4a extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final Integer b;
-    public final f5a c;
+import java.util.ArrayList;
+public final class a4a extends z3a {
+    public final ArrayList j;
 
-    public a4a(f5a f5aVar, Integer num) {
-        this.c = f5aVar;
-        this.b = num;
+    public a4a(a79 a79Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(a79Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        float intValue;
-        f5a f5aVar = this.c;
-        byte b = f5aVar.e1;
-        Integer num = this.b;
-        if (num == null) {
-            intValue = view.getWidth() / 2.0f;
-        } else {
-            intValue = num.intValue();
-        }
-        float M = intValue + hl.M(20.0f);
-        float width = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean m = f5aVar.m();
-        Rect rect = this.a;
-        if (m) {
-            int paddingLeft = (int) ((M - (f5aVar.b1 * M)) + view.getPaddingLeft());
-            float A = se4.A(1.0f, f5aVar.c1, height, view.getPaddingTop());
-            rect.set(paddingLeft, (int) se4.A(1.0f, f5aVar.c1, hl.M(b), A), (int) (((width - M) * f5aVar.b1) + view.getPaddingLeft() + M), (int) se4.A(1.0f, f5aVar.c1, hl.M(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((M - (f5aVar.b1 * M)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width - M) * f5aVar.b1) + view.getPaddingLeft() + M), (int) ((height * f5aVar.c1) + view.getPaddingTop()));
-        }
-        outline.setRoundRect(rect, hl.M(12.0f));
+    public final e4a a() {
+        return new a4a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    }
+
+    @Override
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override
+    public final a79 i(kg9 kg9Var, long j) {
+        return (a79) this.j.get((int) (j - this.d));
+    }
+
+    @Override
+    public final boolean j() {
+        return true;
     }
 }

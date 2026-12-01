@@ -1,72 +1,38 @@
 package defpackage;
+public final class k8f implements dv7 {
+    public static final k8f a = new Object();
+    public static final pc4 b = new pc4("appId", m00.n(ksb.q(nsd.class, new hqd(1))));
+    public static final pc4 c = new pc4("appVersion", m00.n(ksb.q(nsd.class, new hqd(2))));
+    public static final pc4 d = new pc4("firebaseProjectId", m00.n(ksb.q(nsd.class, new hqd(3))));
+    public static final pc4 e = new pc4("mlSdkVersion", m00.n(ksb.q(nsd.class, new hqd(4))));
+    public static final pc4 f = new pc4("tfliteSchemaVersion", m00.n(ksb.q(nsd.class, new hqd(5))));
+    public static final pc4 g = new pc4("gcmSenderId", m00.n(ksb.q(nsd.class, new hqd(6))));
+    public static final pc4 h = new pc4("apiKey", m00.n(ksb.q(nsd.class, new hqd(7))));
+    public static final pc4 i = new pc4("languages", m00.n(ksb.q(nsd.class, new hqd(8))));
+    public static final pc4 j = new pc4("mlSdkInstanceId", m00.n(ksb.q(nsd.class, new hqd(9))));
+    public static final pc4 k = new pc4("isClearcutClient", m00.n(ksb.q(nsd.class, new hqd(10))));
+    public static final pc4 l = new pc4("isStandaloneMlkit", m00.n(ksb.q(nsd.class, new hqd(11))));
+    public static final pc4 m = new pc4("isJsonLogging", m00.n(ksb.q(nsd.class, new hqd(12))));
+    public static final pc4 n = new pc4("buildLevel", m00.n(ksb.q(nsd.class, new hqd(13))));
+    public static final pc4 o = new pc4("optionalModuleVersion", m00.n(ksb.q(nsd.class, new hqd(14))));
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class k8f {
-    public static d8f a;
-
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String o = uv6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-                    j = b00.j("<", o, " threw ", e.getClass().getName(), ">");
-                }
-            }
-            objArr[i2] = j;
-            i2++;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
-        }
-        return sb.toString();
-    }
-
-    public static synchronized z6f b(n5f n5fVar) {
-        z6f z6fVar;
-        synchronized (k8f.class) {
-            d8f d8fVar = a;
-            if (d8fVar == null) {
-                d8fVar = new d8f((byte) 0);
-                a = d8fVar;
-            }
-            z6fVar = (z6f) d8fVar.c(n5fVar);
-        }
-        return z6fVar;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        fnf fnfVar = (fnf) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.a(b, fnfVar.a);
+        ev7Var.a(c, fnfVar.b);
+        ev7Var.a(d, null);
+        ev7Var.a(e, fnfVar.c);
+        ev7Var.a(f, fnfVar.d);
+        ev7Var.a(g, null);
+        ev7Var.a(h, null);
+        ev7Var.a(i, fnfVar.e);
+        ev7Var.a(j, fnfVar.f);
+        ev7Var.a(k, fnfVar.g);
+        ev7Var.a(l, fnfVar.h);
+        ev7Var.a(m, fnfVar.i);
+        ev7Var.a(n, fnfVar.j);
+        ev7Var.a(o, fnfVar.k);
     }
 }

@@ -1,50 +1,57 @@
 package defpackage;
-public final class pcf extends aof {
-    private static final pcf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-
-    static {
-        pcf pcfVar = new pcf();
-        zzb = pcfVar;
-        aof.e(pcf.class, pcfVar);
-    }
-
-    public static mcf l() {
-        return (mcf) zzb.j();
-    }
-
-    public static void m(pcf pcfVar, String str) {
-        str.getClass();
-        pcfVar.zzd |= 1;
-        pcfVar.zze = str;
-    }
-
-    public static void n(pcf pcfVar, String str) {
-        str.getClass();
-        pcfVar.zzd |= 2;
-        pcfVar.zzf = str;
-    }
-
-    @Override
-    public final Object h(int i, aof aofVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+public abstract class pcf {
+    public static String a(vke vkeVar) {
+        StringBuilder sb = new StringBuilder(vkeVar.k());
+        for (int i = 0; i < vkeVar.k(); i++) {
+            byte h = vkeVar.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (h >= 32 && h <= 126) {
+                                    sb.append((char) h);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    sb.append((char) ((h & 7) + 48));
+                                    break;
+                                }
+                                break;
                         }
-                        return zzb;
+                    } else {
+                        sb.append("\\\\");
                     }
-                    return new znf(zzb);
+                } else {
+                    sb.append("\\'");
                 }
-                return new pcf();
+            } else {
+                sb.append("\\\"");
             }
-            return new xpf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        return (byte) 1;
+        return sb.toString();
     }
 }

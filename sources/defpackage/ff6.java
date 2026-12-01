@@ -1,88 +1,86 @@
 package defpackage;
 
-import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import java.io.Serializable;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-public abstract class ff6 extends og0 {
-    public final Context x;
-    public final trb y;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class ff6 implements nhc, ed {
+    public final byte a;
+    public final zf6 b;
 
-    public ff6(trb trbVar, Context context, boolean z, boolean z2) {
-        super(z, z2);
-        this.x = context;
-        this.y = trbVar;
-        new ul4(context, null).setIsSingleCell(true);
+    public ff6(zf6 zf6Var, byte b) {
+        this.a = b;
+        this.b = zf6Var;
     }
 
     @Override
-    public final boolean D(ub9 ub9Var) {
-        return true;
-    }
-
-    public final TLRPC.TL_messageMediaVenue H(int i) {
-        int i2;
-        ArrayList arrayList = this.f;
-        if (!arrayList.isEmpty() && i - 1 >= 0 && i2 < arrayList.size()) {
-            return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
-        }
-        return null;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList = this.f;
-        if (arrayList.isEmpty()) {
-            if (this.w) {
-                return 3;
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        zf6 zf6Var = this.b;
+        cdc cdcVar = (cdc) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        int i = cdcVar.d;
+        if (i != 1 && cdcVar.c != zf6Var.f) {
+            if (i == 2) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(zf6Var.getParentActivity());
+                alertDialog$Builder.a.S = ue6.M0(2131752667, null);
+                alertDialog$Builder.a.U = ue6.M0(2131752668, null);
+                alertDialog$Builder.j(ue6.M0(2131746040, null), new ff6(zf6Var, (byte) 3));
+                alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                zf6Var.showDialog(alertDialog$Builder.a);
             }
-            return 0;
-        }
-        return arrayList.size() + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0 && !this.f.isEmpty()) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(ub9 ub9Var, int i) {
-        int i2;
-        int i3 = ub9Var.f;
-        View view = ub9Var.a;
-        boolean z = true;
-        if (i3 == 0) {
-            TLRPC.TL_messageMediaVenue H = H(i);
-            hf6 hf6Var = (hf6) view;
-            if (H != null) {
-                i2 = 2;
-            } else {
-                i2 = i;
-            }
-            if (i == b() - 1) {
-                z = false;
-            }
-            hf6Var.a(H, i2, z, false);
-        } else if (i3 == 1) {
-            ((p75) view).setText(xd6.M0(2131748498, null));
-        }
-    }
-
-    @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        View p75Var;
-        trb trbVar = this.y;
-        Context context = this.x;
-        if (i == 0) {
-            p75Var = new hf6(context, trbVar);
+        } else if (zf6Var.x != null && cdcVar.c != zf6Var.f) {
+            zf6Var.x = null;
+            zf6Var.a.g3.O(true);
         } else {
-            p75Var = new p75(context, trbVar);
+            ag6 ag6Var = new ag6(8);
+            TLRPC.GeoPoint geoPoint = zf6Var.x;
+            if (geoPoint != null) {
+                TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+                tL_channelLocation.address = zf6Var.y;
+                TLRPC.GeoPoint geoPoint2 = zf6Var.x;
+                tL_channelLocation.geo_point = geoPoint2;
+                ag6Var.I0 = tL_channelLocation;
+                geoPoint = geoPoint2;
+            }
+            ag6Var.M0 = new c54(zf6Var, ag6Var, (byte) 21);
+            if (geoPoint == null && !TextUtils.isEmpty(zf6Var.y)) {
+                hd hdVar = new hd(3, null, zf6Var.getParentActivity());
+                hdVar.j0 = false;
+                hdVar.q(200L);
+                Utilities.g.c(new df6(zf6Var, ag6Var, hdVar));
+                return;
+            }
+            zf6Var.presentFragment(ag6Var);
         }
-        return new ub9(p75Var);
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        zf6 zf6Var = this.b;
+        switch (b) {
+            case 1:
+                zf6Var.a0();
+                return;
+            case 2:
+                zf6Var.finishFragment();
+                return;
+            default:
+                zf6Var.b.b(true);
+                TLRPC.UserFull Y1 = zf6Var.getMessagesController().Y1(zf6Var.getUserConfig().e());
+                TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
+                if (Y1 != null) {
+                    Y1.business_location = null;
+                    Y1.flags2 &= -3;
+                }
+                zf6Var.getConnectionsManager().sendRequest(updatebusinesslocation, new mf6(zf6Var, (byte) 1));
+                return;
+        }
     }
 }

@@ -1,22 +1,59 @@
 package defpackage;
-public abstract class lq5 {
-    public static int b(int i, int i2) {
-        if (i2 >= 0) {
-            if (i2 <= i) {
-                return i;
-            }
-            int i3 = i + (i >> 1) + 1;
-            if (i3 < i2) {
-                i3 = Integer.highestOneBit(i2 - 1) << 1;
-            }
-            if (i3 < 0) {
-                return Integer.MAX_VALUE;
-            }
-            return i3;
+
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+public final class lq5 {
+    public String a;
+    public final boolean b;
+    public Bitmap c;
+    public Drawable d;
+    public int e;
+
+    public lq5(Bitmap bitmap, String str, int i) {
+        this.c = bitmap;
+        this.a = str;
+        this.e = i;
+        if (str != null) {
+            hq5.z().D(this.a);
         }
-        wd6.i("cannot store more than MAX_VALUE elements");
-        return 0;
     }
 
-    public abstract lq5 a(Object obj);
+    public final void a() {
+        Bitmap bitmap;
+        if (this.a == null) {
+            if (this.b && (bitmap = this.c) != null) {
+                bitmap.recycle();
+            }
+            this.c = null;
+            this.d = null;
+            return;
+        }
+        boolean l = hq5.z().l(this.a);
+        if (!hq5.z().F(this.a, false) && l) {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            } else {
+                Drawable drawable = this.d;
+                if (drawable != null) {
+                    if (drawable instanceof o69) {
+                        ((o69) drawable).x(false);
+                    } else if (drawable instanceof km) {
+                        ((km) drawable).u();
+                    } else if (drawable instanceof BitmapDrawable) {
+                        ((BitmapDrawable) drawable).getBitmap().recycle();
+                    }
+                }
+            }
+        }
+        this.a = null;
+        this.c = null;
+        this.d = null;
+    }
+
+    public lq5(Bitmap bitmap) {
+        this.c = bitmap;
+        this.b = true;
+    }
 }

@@ -1,29 +1,25 @@
 package defpackage;
-public final class z20 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public z20(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public interface z20 {
+    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
 
-    private final void a() {
-        boolean z;
-        h01 h01Var = (h01) this.b;
-        Runnable runnable = (Runnable) this.c;
-        synchronized (h01Var.g) {
-            z = h01Var.h;
-        }
-        if (!z) {
-            runnable.run();
-        }
-    }
+    boolean a();
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z20.run():void");
-    }
+    ByteBuffer b();
+
+    void c(x20 x20Var);
+
+    void d(ByteBuffer byteBuffer);
+
+    v20 e(v20 v20Var);
+
+    void f();
+
+    long g(long j);
+
+    boolean isActive();
+
+    void reset();
 }

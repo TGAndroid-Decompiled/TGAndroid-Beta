@@ -1,118 +1,109 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.ui.PhotoViewer;
-public final class pi3 extends ez1 {
-    public final Object A0;
-    public final byte z0 = 4;
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class pi3 implements yl5 {
+    public final byte a;
+    public final e b;
+    public final FrameLayout c;
+    public final Object d;
 
-    public pi3(jm9 jm9Var, Context context, trb trbVar) {
-        super(2131232713, trbVar, context, true);
-        this.A0 = jm9Var;
+    public pi3(e eVar, FrameLayout frameLayout, Object obj, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = frameLayout;
+        this.d = obj;
     }
 
     @Override
-    public final boolean b() {
-        switch (this.z0) {
-            case 0:
-            case 1:
-                return false;
-            case 2:
-                return ((nk9) this.A0).h0();
-            default:
-                return super.b();
-        }
+    public final void a(qjb qjbVar, RectF rectF) {
+        byte b = this.a;
+        qjbVar.b = true;
     }
 
     @Override
-    public final boolean d() {
-        byte b = this.z0;
-        Object obj = this.A0;
+    public final void e(Canvas canvas, RectF rectF) {
+        int i;
+        Canvas canvas2;
+        RectF rectF2;
+        byte b = this.a;
+        Object obj = this.d;
+        FrameLayout frameLayout = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-            case 1:
-                return true;
-            case 2:
-                if (!((nk9) obj).M0 && this.w <= 0) {
-                    return false;
+                yk3 yk3Var = (yk3) eVar;
+                rk3 rk3Var = (rk3) frameLayout;
+                PointF pointF = (PointF) obj;
+                fk3 fk3Var = yk3Var.D0;
+                int i2 = 0;
+                if (fk3Var != null) {
+                    i = (int) (fk3Var.getAlpha() * 255.0f);
+                } else {
+                    i = 0;
                 }
-                return true;
-            case 3:
-                if (!((jm9) obj).a0 && this.w <= 0) {
-                    return false;
+                xk3[] xk3VarArr = yk3Var.f0;
+                int length = xk3VarArr.length;
+                while (i2 < length) {
+                    xk3 xk3Var = xk3VarArr[i2];
+                    if (xk3Var != null && xk3Var.getVisibility() == 0 && xk3Var.getAlpha() > 0.0f) {
+                        float s3 = yk3Var.s3();
+                        if (xk3Var.G != null && s3 > 0.0f) {
+                            if (xnc.b(xk3Var.a, rk3Var, pointF)) {
+                                canvas.save();
+                                canvas.clipRect(rectF);
+                                canvas.translate(pointF.x, pointF.y);
+                                xk3Var.a.dispatchDraw(canvas);
+                                canvas.restore();
+                            } else {
+                                return;
+                            }
+                        } else {
+                            uk3 uk3Var = xk3Var.a;
+                            canvas2 = canvas;
+                            rectF2 = rectF;
+                            fl0.b(uk3Var, canvas2, rectF2, uk3Var, rk3Var, 255 - i);
+                            i2++;
+                            canvas = canvas2;
+                            rectF = rectF2;
+                        }
+                    }
+                    canvas2 = canvas;
+                    rectF2 = rectF;
+                    i2++;
+                    canvas = canvas2;
+                    rectF = rectF2;
                 }
-                return true;
-            default:
-                return true;
-        }
-    }
-
-    @Override
-    public final int getFillColor() {
-        byte b = this.z0;
-        Object obj = this.A0;
-        switch (b) {
-            case 1:
-                int i = xrb.qg;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return ((PhotoViewer) obj).y0(i);
-            case 4:
-                return xrb.v0(xrb.S5, ((dia) obj).J0);
-            default:
-                return super.getFillColor();
-        }
-    }
-
-    @Override
-    public final boolean j() {
-        switch (this.z0) {
-            case 0:
-            case 1:
-            case 4:
-                return true;
-            case 2:
-            case 3:
-            default:
-                return super.j();
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.z0) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(xd6.G(((gk3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
+                Canvas canvas3 = canvas;
+                RectF rectF3 = rectF;
+                fk3 fk3Var2 = yk3Var.D0;
+                if (fk3Var2 != null && fk3Var2.getVisibility() == 0 && yk3Var.D0.getAlpha() > 0.0f) {
+                    fk3 fk3Var3 = yk3Var.D0;
+                    fl0.b(fk3Var3, canvas3, rectF3, fk3Var3, rk3Var, i);
+                    return;
+                }
                 return;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                s6b s6bVar = (s6b) eVar;
+                jd jdVar = (jd) obj;
+                r5b r5bVar = s6bVar.T;
+                if (r5bVar != null) {
+                    fl0.a(r5bVar, canvas, rectF, r5bVar, frameLayout);
+                }
+                hh1 hh1Var = s6bVar.j0;
+                if (hh1Var != null) {
+                    qb9 qb9Var = hh1Var.G;
+                    fl0.a(qb9Var, canvas, rectF, qb9Var, frameLayout);
+                }
+                wj1 wj1Var = s6bVar.k0;
+                if (wj1Var != null && wj1Var.getParent() == s6bVar.i0 && s6bVar.k0.getVisibility() == 0) {
+                    s6bVar.k0.d(canvas, rectF, jdVar);
+                    return;
+                }
                 return;
         }
-    }
-
-    public pi3(nk9 nk9Var, Context context, int i, trb trbVar) {
-        super(i, trbVar, context, true);
-        this.A0 = nk9Var;
-    }
-
-    public pi3(dia diaVar, Context context, trb trbVar) {
-        super(2131232713, trbVar, context, false);
-        this.A0 = diaVar;
-    }
-
-    public pi3(gk3 gk3Var, Context context, trb trbVar) {
-        super(2131232713, trbVar, context, false);
-        this.A0 = gk3Var;
-    }
-
-    public pi3(PhotoViewer photoViewer, Context context, trb trbVar) {
-        super(2131232713, trbVar, context, false);
-        this.A0 = photoViewer;
     }
 }

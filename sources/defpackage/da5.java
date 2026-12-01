@@ -1,11 +1,16 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class da5 extends nr8 {
-    public final lb5 F;
-
-    public da5(lb5 lb5Var, LaunchActivity launchActivity, boolean z) {
-        super(launchActivity, z);
-        this.F = lb5Var;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class da5 extends ec9 {
+    @Override
+    public final void d(Rect rect, View view, RecyclerView recyclerView, sc9 sc9Var) {
+        RecyclerView.S(view);
+        if (!jc5.q5) {
+            rect.set(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        } else {
+            rect.set(0, gl.M(4.0f), 0, gl.M(4.0f));
+        }
     }
 }

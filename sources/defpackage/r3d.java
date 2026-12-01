@@ -1,29 +1,27 @@
 package defpackage;
 
-import java.lang.reflect.InvocationTargetException;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
-public abstract class r3d {
-    public static final t3d a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class r3d extends AnimatorListenerAdapter {
+    public final byte a;
+    public final s3d b;
 
-    static {
-        t3d ak2Var;
-        try {
-            ak2Var = new d39((WebViewProviderFactoryBoundaryInterface) qy0.a(WebViewProviderFactoryBoundaryInterface.class, q7f.a()), (byte) 21);
-        } catch (ClassNotFoundException unused) {
-            ak2Var = new ak2((byte) 2);
-        } catch (IllegalAccessException e) {
-            e = e;
-            llb.h(e);
-            return;
-        } catch (NoSuchMethodException e2) {
-            e = e2;
-            llb.h(e);
-            return;
-        } catch (InvocationTargetException e3) {
-            e = e3;
-            llb.h(e);
-            return;
+    public r3d(s3d s3dVar, byte b) {
+        this.a = b;
+        this.b = s3dVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        s3d s3dVar = this.b;
+        switch (b) {
+            case 0:
+                s3dVar.E = null;
+                return;
+            default:
+                s3dVar.E = null;
+                return;
         }
-        a = ak2Var;
     }
 }

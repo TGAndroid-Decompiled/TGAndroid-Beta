@@ -1,34 +1,37 @@
 package defpackage;
-public final class ixc implements ngc {
-    public final byte a;
-    public final nxc b;
 
-    public ixc(nxc nxcVar, byte b) {
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class ixc implements Runnable {
+    public final byte a;
+    public final WalletEngine2 b;
+    public final byte[] c;
+    public final w75 d;
+    public final String e;
+    public final ihc f;
+
+    public ixc(WalletEngine2 walletEngine2, byte[] bArr, w75 w75Var, String str, ihc ihcVar, byte b) {
         this.a = b;
-        this.b = nxcVar;
+        this.b = walletEngine2;
+        this.c = bArr;
+        this.d = w75Var;
+        this.e = str;
+        this.f = ihcVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        nxc nxcVar = this.b;
+        ihc ihcVar = this.f;
+        String str = this.e;
+        w75 w75Var = this.d;
+        byte[] bArr = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                nxcVar.g0((ngc) obj);
-                return;
-            case 1:
-                String str = (String) obj;
-                if (str != null) {
-                    e31.b0(nxcVar).f0(str, false);
-                    return;
-                }
-                w21 I = e31.b0(nxcVar).I(2131623990, xd6.M0(2131742831, null), xd6.M0(2131742829, null));
-                I.j = 5000;
-                I.j();
-                nxcVar.a.g3.O(true);
+                walletEngine2.lambda$signMessage$14(bArr, w75Var, str, ihcVar);
                 return;
             default:
-                nxcVar.d0((Boolean) obj);
+                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, w75Var, str, ihcVar);
                 return;
         }
     }

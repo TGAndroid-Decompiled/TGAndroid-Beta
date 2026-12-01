@@ -1,27 +1,28 @@
 package defpackage;
 
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-public final class bc5 implements Runnable {
-    public final byte a;
-    public final GroupCallMessage b;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class bc5 extends ze5 {
+    public final ec5 h0;
 
-    public bc5(GroupCallMessage groupCallMessage, byte b) {
-        this.a = b;
-        this.b = groupCallMessage;
+    public bc5(ec5 ec5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.h0 = ec5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        GroupCallMessage groupCallMessage = this.b;
-        switch (b) {
-            case 0:
-                groupCallMessage.notifyStateUpdate();
-                return;
-            default:
-                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
-                return;
+    public final void d(ze5 ze5Var) {
+        jc5 jc5Var = this.h0.N;
+        jc5 jc5Var2 = jc5.o5;
+        jc5Var.v1(ze5Var);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        if (gl.P1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
     }
 }

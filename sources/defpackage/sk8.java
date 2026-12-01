@@ -1,53 +1,44 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class sk8 extends kk8 {
-    public final a77 b;
-    public final RadialProgress2 c;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
+public final class sk8 implements Handler.Callback {
+    public final u07 a;
+    public final oed b;
+    public f73 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = ghc.q(this);
+    public final pr c = new pr((byte) 1);
 
-    public sk8(a77 a77Var) {
-        this.b = a77Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document F0 = a77Var.F0();
-        if (a77.W2(F0)) {
-            TLRPC.PhotoSize x = zc4.x(F0.thumbs, hl.M(22.0f), true, null, false);
-            radialProgress2.j(zc4.x(F0.thumbs, hl.M(44.0f), true, x, true), x, F0, a77Var);
-        } else {
-            String t0 = a77.t0(F0, true);
-            if (!TextUtils.isEmpty(t0)) {
-                radialProgress2.h(t0);
-            } else {
-                radialProgress2.i(null, null, null);
+    public sk8(f73 f73Var, oed oedVar, u07 u07Var) {
+        this.f = f73Var;
+        this.b = oedVar;
+        this.a = u07Var;
+    }
+
+    @Override
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
+            }
+            qk8 qk8Var = (qk8) message.obj;
+            long j = qk8Var.a;
+            long j2 = qk8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            } else if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
             }
         }
-        radialProgress2.g(xrb.Ze, xrb.af, xrb.ld, xrb.md);
-    }
-
-    @Override
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.m(view);
-        radialProgress2.e();
-        radialProgress2.setIcon(0, false, false);
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.c.f();
-    }
-
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.p(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+        return true;
     }
 }

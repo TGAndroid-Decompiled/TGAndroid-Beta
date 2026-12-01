@@ -1,21 +1,10 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-public abstract class jn5 extends j8d {
-    public jn5() {
-        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
-    }
+import android.os.IInterface;
+public interface jn5 extends IInterface {
+    void g(int i);
 
-    public abstract void T(Status status);
+    void i(int i);
 
-    @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            kbd.d(parcel);
-            T((Status) kbd.a(parcel, Status.CREATOR));
-            return true;
-        }
-        return false;
-    }
+    void j(ek8 ek8Var);
 }

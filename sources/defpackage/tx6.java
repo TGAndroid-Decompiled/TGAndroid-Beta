@@ -1,86 +1,76 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-public final class tx6 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public final cy6 d;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.os.Bundle;
+public class tx6 extends yg3 {
+    public boolean B0 = false;
+    public cp C0;
+    public gz6 D0;
 
-    public tx6(cy6 cy6Var) {
-        Bitmap bitmap;
-        this.d = cy6Var;
-        MediaDescriptionCompat mediaDescriptionCompat = cy6Var.c0;
-        if (mediaDescriptionCompat == null) {
-            bitmap = null;
-        } else {
-            bitmap = mediaDescriptionCompat.e;
+    public tx6() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = cy6Var.c0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            openConnection.setConnectTimeout(30000);
-            openConnection.setReadTimeout(30000);
-            openInputStream = openConnection.getInputStream();
-        } else {
-            openInputStream = this.d.E.getContentResolver().openInputStream(uri);
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tx6.doInBackground(java.lang.Object[]):java.lang.Object");
+    public final Dialog P() {
+        if (this.B0) {
+            oy6 oy6Var = new oy6(n());
+            this.C0 = oy6Var;
+            Q();
+            oy6Var.f(this.D0);
+        } else {
+            sx6 sx6Var = new sx6(n());
+            this.C0 = sx6Var;
+            Q();
+            sx6Var.h(this.D0);
+        }
+        return this.C0;
+    }
+
+    public final void Q() {
+        gz6 gz6Var = this.D0;
+        if (gz6Var == null) {
+            Bundle bundle = this.f;
+            if (bundle != null) {
+                gz6Var = gz6.b(bundle.getBundle("selector"));
+                this.D0 = gz6Var;
+            }
+            if (gz6Var == null) {
+                this.D0 = gz6.c;
+            }
+        }
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        cy6 cy6Var = this.d;
-        cy6Var.d0 = null;
-        Bitmap bitmap2 = cy6Var.e0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(cy6Var.f0, uri)) {
+    public final void onConfigurationChanged(Configuration configuration) {
+        int a;
+        this.V = true;
+        cp cpVar = this.C0;
+        if (cpVar == null) {
             return;
         }
-        cy6Var.e0 = bitmap3;
-        cy6Var.h0 = bitmap;
-        cy6Var.f0 = uri;
-        cy6Var.i0 = this.c;
-        cy6Var.g0 = true;
-        cy6Var.k();
-    }
-
-    @Override
-    public final void onPreExecute() {
-        cy6 cy6Var = this.d;
-        cy6Var.g0 = false;
-        cy6Var.h0 = null;
-        cy6Var.i0 = 0;
+        int i = -2;
+        if (this.B0) {
+            oy6 oy6Var = (oy6) cpVar;
+            Context context = oy6Var.n;
+            if (!context.getResources().getBoolean(2131034115)) {
+                a = -1;
+            } else {
+                a = gze.a(context);
+            }
+            if (!context.getResources().getBoolean(2131034115)) {
+                i = -1;
+            }
+            oy6Var.getWindow().setLayout(a, i);
+            return;
+        }
+        sx6 sx6Var = (sx6) cpVar;
+        sx6Var.getWindow().setLayout(gze.a(sx6Var.getContext()), -2);
     }
 }

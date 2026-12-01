@@ -1,43 +1,39 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import java.util.ArrayList;
-public final class le0 extends pf0 {
-    @Override
-    public float getMinDistance() {
-        return 0.1f;
-    }
+import java.util.regex.Pattern;
+public final class le0 extends vs5 {
+    public static final Pattern e = Pattern.compile("`+");
+    public static final Pattern f = Pattern.compile("^`+");
 
     @Override
-    public final void k(android.graphics.Canvas r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.le0.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.n0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.o0 = i;
-            int i2 = this.o0;
-            if (i2 < this.n0) {
-                l(canvas, (tk1) arrayList.get(i2));
-                p(canvas, (tk1) arrayList.get(this.o0));
-                i = this.o0 + 1;
-            } else {
-                j(canvas);
-                m(canvas);
-                super.onDraw(canvas);
-                return;
+    public final em6 b() {
+        String a;
+        String a2 = a(f);
+        if (a2 == null) {
+            return null;
+        }
+        int i = this.d;
+        do {
+            a = a(e);
+            if (a == null) {
+                this.d = i;
+                return e(a2);
+            }
+        } while (!a.equals(a2));
+        al2 al2Var = new al2((byte) 0);
+        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
+        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
+            int length = replace.length();
+            if (y0f.b(' ', replace, 0, length) != length) {
+                replace = et2.m(1, 1, replace);
             }
         }
+        al2Var.h = replace;
+        return al2Var;
     }
 
     @Override
-    public final void o(Canvas canvas) {
+    public final char c() {
+        return '`';
     }
 }

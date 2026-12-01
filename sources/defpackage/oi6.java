@@ -1,30 +1,29 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class oi6 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class oi6 implements RequestDelegate {
     public final byte a;
     public final pi6 b;
+    public final String c;
+    public final String d;
 
-    public oi6(pi6 pi6Var, byte b) {
+    public oi6(pi6 pi6Var, String str, String str2, byte b) {
         this.a = b;
         this.b = pi6Var;
+        this.c = str;
+        this.d = str2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        pi6 pi6Var = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                s59 s59Var = pi6Var.h;
-                s59Var.getAnimatedDrawable().I(0, false, false);
-                s59Var.d();
-                EditTextBoldCursor editTextBoldCursor = pi6Var.b;
-                editTextBoldCursor.requestFocus();
-                hl.F3(editTextBoldCursor);
+                gl.d3(new li6(this.b, tL_error, this.c, this.d, tLObject));
                 return;
             default:
-                pi6Var.b.requestFocus();
+                gl.d3(new li6(this.b, tL_error, tLObject, this.c, this.d));
                 return;
         }
     }

@@ -1,25 +1,11 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
-public final class mvc implements Runnable {
-    public final nvc a;
-
-    public mvc(nvc nvcVar) {
-        this.a = nvcVar;
-    }
-
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+public final class mvc extends ShapeDrawable.ShaderFactory {
     @Override
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        nvc nvcVar = this.a;
-        WeakHashMap weakHashMap = nvcVar.e;
-        Collection.EL.removeIf(weakHashMap.entrySet(), new hh((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            nvcVar.a();
-        } else {
-            nvcVar.d.postDelayed(this, 250L);
-        }
+    public final Shader resize(int i, int i2) {
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, -765355, -2148011, Shader.TileMode.CLAMP);
     }
 }

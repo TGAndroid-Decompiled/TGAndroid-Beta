@@ -1,57 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
-public final class pea implements ma1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final SessionsActivity c;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+public final class pea {
+    public static final pea a = new Object();
+    public static final th4 b;
 
-    public pea(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    static {
+        wz5 wz5Var = new wz5();
+        wz5Var.a(oea.class, e80.a);
+        wz5Var.a(uea.class, f80.a);
+        wz5Var.a(z73.class, c80.a);
+        wz5Var.a(rr.class, b80.a);
+        wz5Var.a(xj.class, a80.a);
+        wz5Var.a(bt8.class, d80.a);
+        wz5Var.d = true;
+        b = new th4(wz5Var, (byte) 12);
     }
 
-    @Override
-    public final boolean C(String str, fa1 fa1Var) {
-        this.a = null;
-        this.b = null;
-        hl.e3(new oq9(this, str, fa1Var, (byte) 18), 750L);
-        return true;
-    }
-
-    @Override
-    public final String e0() {
-        return null;
-    }
-
-    @Override
-    public final void s(String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.TL_authorization) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-            boolean z = tL_authorization.password_pending;
-            SessionsActivity sessionsActivity = this.c;
-            if (z) {
-                sessionsActivity.e.add(0, tL_authorization);
-                sessionsActivity.V = 4;
-                sessionsActivity.o0(false);
-            } else {
-                sessionsActivity.d.add(0, tL_authorization);
-            }
-            sessionsActivity.q0();
-            sessionsActivity.a.f();
-            sessionsActivity.r.m(0L, this.a, 11);
-        } else if (this.b != null) {
-            hl.d3(new oea(this, (byte) 0));
+    public static rr a(ik4 ik4Var) {
+        String valueOf;
+        ik4Var.a();
+        Context context = ik4Var.a;
+        context.getClass();
+        String packageName = context.getPackageName();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        if (Build.VERSION.SDK_INT >= 28) {
+            valueOf = String.valueOf(packageInfo.getLongVersionCode());
+        } else {
+            valueOf = String.valueOf(packageInfo.versionCode);
         }
-    }
-
-    @Override
-    public final void L0(qk7 qk7Var) {
-    }
-
-    @Override
-    public final void onDismiss() {
+        String str = valueOf;
+        ik4Var.a();
+        String str2 = ik4Var.c.b;
+        str2.getClass();
+        Build.MODEL.getClass();
+        Build.VERSION.RELEASE.getClass();
+        packageName.getClass();
+        String str3 = packageInfo.versionName;
+        if (str3 == null) {
+            str3 = str;
+        }
+        Build.MANUFACTURER.getClass();
+        ik4Var.a();
+        bt8 f = t4.f(context);
+        ik4Var.a();
+        return new rr(str2, new xj(packageName, str3, str, f, t4.c(context)));
     }
 }

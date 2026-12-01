@@ -1,83 +1,70 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class tt8 extends kb9 {
+public final class tt8 implements Runnable {
     public final byte a;
     public final ProfileActivity b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
+    public final TLRPC.TL_channels_getParticipants e;
 
-    public tt8(ProfileActivity profileActivity, byte b) {
+    public tt8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
         this.a = b;
         this.b = profileActivity;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = tL_channels_getParticipants;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        View m;
-        byte b = this.a;
-        boolean z2 = true;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    hl.u1(profileActivity.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            default:
-                if (i == 1) {
-                    hl.u1(profileActivity.getParentActivity().getCurrentFocus());
-                }
-                if (profileActivity.G0 && i != 2) {
-                    profileActivity.G0 = false;
-                }
-                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
-                    profileActivity.z3(m, 0.0f);
-                }
-                kpa kpaVar = profileActivity.U0;
-                if (kpaVar != null) {
-                    if (i != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    profileActivity.z1 = z;
-                    if (z || profileActivity.q2) {
-                        z2 = false;
-                    }
-                    kpaVar.setEnabled(z2);
-                }
-                vu8 vu8Var = profileActivity.O;
-                boolean z3 = profileActivity.a.J1;
-                vu8Var.getClass();
-                return;
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final void run() {
         switch (this.a) {
-            case 1:
+            case 0:
+                RectF rectF = ProfileActivity.Z6;
                 ProfileActivity profileActivity = this.b;
-                ni5 ni5Var = profileActivity.X;
-                boolean z = true;
-                if (ni5Var != null) {
-                    ni5Var.f(true);
+                if (this.c == null) {
+                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
+                    profileActivity.getMessagesController().j4(tL_channels_channelParticipants.users, false);
+                    profileActivity.getMessagesController().c4(tL_channels_channelParticipants.chats, false);
+                    if (tL_channels_channelParticipants.users.size() < 200) {
+                        profileActivity.D1 = true;
+                    }
+                    if (this.e.offset == 0) {
+                        profileActivity.C1.b();
+                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
+                        profileActivity.getMessagesStorage().n1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
+                        ui7 messagesStorage = profileActivity.getMessagesStorage();
+                        messagesStorage.a.c(new di7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
+                    }
+                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
+                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+                        long B1 = z77.B1(channelParticipant.peer);
+                        tL_chatChannelParticipant.user_id = B1;
+                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
+                        if (profileActivity.C1.h(B1) < 0) {
+                            TLRPC.ChatFull chatFull = profileActivity.v2;
+                            if (chatFull.participants == null) {
+                                chatFull.participants = new TLRPC.TL_chatParticipants();
+                            }
+                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
+                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
+                        }
+                    }
                 }
-                profileActivity.F1();
-                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
-                    profileActivity.Z1(false);
-                }
-                vu8 vu8Var = profileActivity.O;
-                if (vu8Var.getY() > 0.0f) {
-                    z = false;
-                }
-                vu8Var.setPinnedToTop(z);
-                profileActivity.I3();
+                profileActivity.B1 = false;
+                profileActivity.i3();
+                profileActivity.Y3(true, false);
                 return;
             default:
+                RectF rectF2 = ProfileActivity.Z6;
+                ProfileActivity profileActivity2 = this.b;
+                profileActivity2.getNotificationCenter().d(new tt8(profileActivity2, this.c, this.d, this.e, (byte) 0));
                 return;
         }
     }

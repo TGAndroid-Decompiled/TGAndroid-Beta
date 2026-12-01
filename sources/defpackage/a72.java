@@ -1,182 +1,149 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.view.View;
-public final class a72 extends View {
-    public final byte a;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class a72 {
+    public long i;
+    public w62 k;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public ppb u;
+    public long v;
+    public final y67 x;
+    public final x67 y;
+    public final b72 z;
+    public float a = 0.0f;
+    public int b = 0;
+    public long c = 0;
+    public float d = 0.0f;
+    public float e = 0.0f;
+    public float f = 0.0f;
+    public float g = 0.0f;
+    public final ArrayList h = new ArrayList();
+    public final q53 j = q53.j;
+    public final int l = gl.M(4.0f);
+    public final int m = gl.M(2.0f) / 2;
+    public final RectF t = new RectF();
+    public final Paint w = new Paint(1);
 
-    public a72(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public a72(b72 b72Var) {
+        Drawable drawable;
+        this.z = b72Var;
+        vsb vsbVar = b72Var.Q.J;
+        if (vsbVar != null) {
+            drawable = vsbVar.getDrawable("drawableMsgOutMedia");
+        } else {
+            drawable = null;
+        }
+        this.x = (y67) (drawable == null ? zsb.P0("drawableMsgOutMedia") : drawable);
+        this.y = new x67();
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
+    public final float a() {
+        c72 c72Var = this.z.Q;
+        float d0 = c72.d0(c72Var);
+        float f = this.g;
+        float f2 = this.e;
+        float min = Math.min(1.0f, ((float) (SystemClock.elapsedRealtime() - this.c)) / 200.0f);
+        return c72Var.getPreviewScale() * gl.S1(f, f2, this.j.getInterpolation(min)) * d0;
+    }
+
+    public final void b(w62 w62Var, boolean z) {
+        long j;
+        ArrayList arrayList;
+        this.k = w62Var;
+        if (w62Var == null) {
+            return;
+        }
+        HashMap hashMap = (HashMap) w62Var.g;
+        w62Var.a();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = elapsedRealtime - this.c;
+        long j3 = 200;
+        if (j2 < 200) {
+            float f = ((float) j2) / 200.0f;
+            this.g = gl.S1(this.g, this.e, f);
+            this.f = gl.S1(this.f, this.d, f);
+        } else {
+            this.g = this.e;
+            this.f = this.d;
+        }
+        this.d = w62Var.b / 1000.0f;
+        this.e = w62Var.a;
+        if (z) {
+            j = elapsedRealtime;
+        } else {
+            j = 0;
+        }
+        this.c = j;
+        this.i = 0L;
+        ArrayList arrayList2 = new ArrayList(hashMap.keySet());
+        int size = arrayList2.size();
         int i = 0;
-        float f = 0.0f;
-        switch (this.a) {
-            case 14:
-                if (!xd6.a0) {
-                    f = hl.M(20.0f);
+        while (true) {
+            z62 z62Var = null;
+            arrayList = this.h;
+            if (i >= size) {
+                break;
+            }
+            rr6 rr6Var = (rr6) arrayList2.get(i);
+            r77 r77Var = (r77) hashMap.get(rr6Var);
+            long j4 = j3;
+            int i2 = i;
+            this.i = Math.max(this.i, rr6Var.N);
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                if (i3 >= size2) {
+                    break;
                 }
-                float f2 = f;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (xd6.a0) {
-                    i = hl.M(20.0f);
+                z62 z62Var2 = (z62) arrayList.get(i3);
+                if (z62Var2.b == rr6Var) {
+                    z62Var = z62Var2;
+                    break;
                 }
-                canvas.drawLine(f2, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xrb.j0);
-                return;
-            case 15:
-                if (!xd6.a0) {
-                    f = hl.M(20.0f);
-                }
-                float f3 = f;
-                float measuredHeight2 = getMeasuredHeight() - 1;
-                int measuredWidth2 = getMeasuredWidth();
-                if (xd6.a0) {
-                    i = hl.M(20.0f);
-                }
-                canvas.drawLine(f3, measuredHeight2, measuredWidth2 - i, getMeasuredHeight() - 1, xrb.j0);
-                return;
-            case 16:
-                if (!xd6.a0) {
-                    f = hl.M(20.0f);
-                }
-                float f4 = f;
-                float measuredHeight3 = getMeasuredHeight() - 1;
-                int measuredWidth3 = getMeasuredWidth();
-                if (xd6.a0) {
-                    i = hl.M(20.0f);
-                }
-                canvas.drawLine(f4, measuredHeight3, measuredWidth3 - i, getMeasuredHeight() - 1, xrb.j0);
-                return;
-            case 17:
-                if (!xd6.a0) {
-                    f = hl.M(20.0f);
-                }
-                float f5 = f;
-                float measuredHeight4 = getMeasuredHeight() - 1;
-                int measuredWidth4 = getMeasuredWidth();
-                if (xd6.a0) {
-                    i = hl.M(20.0f);
-                }
-                canvas.drawLine(f5, measuredHeight4, measuredWidth4 - i, getMeasuredHeight() - 1, xrb.j0);
-                return;
-            case 27:
-                super.onDraw(canvas);
-                canvas.drawLine(0.0f, hl.M(14.0f), 2.0f, getMeasuredHeight() - hl.M(14.0f), xrb.j0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+                i3++;
+            }
+            if (z62Var == null) {
+                z62 z62Var3 = new z62(this);
+                z62Var3.f(rr6Var);
+                z62Var3.d(w62Var, r77Var, z);
+                arrayList.add(z62Var3);
+            } else {
+                z62Var.d(w62Var, r77Var, z);
+            }
+            i = i2 + 1;
+            j3 = j4;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        float f;
-        float f2 = 8.0f;
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(6.0f), 1073741824));
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (hl.q.y * 0.4f), 1073741824));
-                return;
-            case 3:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(300.0f), 1073741824));
-                return;
-            case 4:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(60.0f), 1073741824));
-                return;
-            case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(52.0f), 1073741824));
-                return;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(4.0f), 1073741824));
-                return;
-            case 7:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(81.0f), 1073741824));
-                return;
-            case 8:
-                Point point = hl.q;
-                int i3 = point.x;
-                int i4 = point.y;
-                if (i3 < i4) {
-                    z = true;
+        long j5 = j3;
+        int size3 = arrayList.size();
+        int i4 = 0;
+        while (i4 < size3) {
+            z62 z62Var4 = (z62) arrayList.get(i4);
+            if (!hashMap.containsKey(z62Var4.b)) {
+                if (z62Var4.k <= 0.0f && z62Var4.h + j5 <= elapsedRealtime) {
+                    hua huaVar = z62Var4.s;
+                    if (huaVar != null) {
+                        huaVar.b(z62Var4.O.z);
+                        z62Var4.s = null;
+                    }
+                    arrayList.remove(i4);
+                    i4--;
+                    size3--;
                 } else {
-                    z = false;
+                    z62Var4.d(null, null, z);
                 }
-                float f3 = i4;
-                if (z) {
-                    f = 0.56f;
-                } else {
-                    f = 0.3f;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f3 * f), 1073741824));
-                return;
-            case 9:
-                if (lb5.u5) {
-                    f2 = 0.0f;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(f2), 1073741824));
-                return;
-            case 10:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(5.0f), 1073741824));
-                return;
-            case 11:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(16.0f), 1073741824));
-                return;
-            case 12:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(52.0f), 1073741824));
-                return;
-            case 13:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(8.0f), 1073741824));
-                return;
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 27:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 18:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(12.0f), 1073741824));
-                return;
-            case 19:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), hl.M(36.0f));
-                return;
-            case 20:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(68.0f), 1073741824));
-                return;
-            case 21:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(7.33f), 1073741824));
-                return;
-            case 22:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(16.0f), 1073741824));
-                return;
-            case 23:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(52.0f), 1073741824));
-                return;
-            case 24:
-                super.onMeasure(i, i2);
-                setPivotX(getMeasuredWidth() / 2);
-                setPivotY(getMeasuredHeight());
-                return;
-            case 25:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(52.0f), 1073741824));
-                return;
-            case 26:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(32.0f), 1073741824));
-                return;
-            case 28:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(4.0f), 1073741824));
-                return;
+            }
+            i4++;
         }
+        this.z.invalidate();
     }
 }

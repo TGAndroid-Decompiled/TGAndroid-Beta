@@ -29,30 +29,30 @@ public final class n extends AnimatorListenerAdapter {
                 oVar.i0.i();
                 oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
                 oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-                sw swVar = oVar.L;
-                if (swVar != null) {
-                    swVar.z();
+                rw rwVar = oVar.L;
+                if (rwVar != null) {
+                    rwVar.z();
                 }
-                obj = se4.m(1, oVar.e0);
+                obj = nf4.m(1, oVar.e0);
                 oVar.Q0.Q(oVar.v0[0].b);
-                ypb ypbVar = oVar.Q0;
-                ypbVar.z0 = oVar.v0[0].d;
-                ypbVar.e(true);
+                brb brbVar = oVar.Q0;
+                brbVar.z0 = oVar.v0[0].d;
+                brbVar.e(true);
                 oVar.g0(false);
                 oVar.d0();
             }
             oVar.v0[1].a();
             oVar.v0[1].setVisibility(8);
-            if (obj instanceof zv) {
-                ((zv) obj).a();
+            if (obj instanceof yv) {
+                ((yv) obj).a();
             }
             if (obj instanceof TLRPC.WebPage) {
-                g2d.o((TLRPC.WebPage) obj);
+                g3d.o((TLRPC.WebPage) obj);
             }
         } else if (!z2) {
-            sw swVar2 = oVar.L;
-            if (swVar2 != null) {
-                swVar2.release();
+            rw rwVar2 = oVar.L;
+            if (rwVar2 != null) {
+                rwVar2.release();
                 oVar.p();
             } else {
                 oVar.S();

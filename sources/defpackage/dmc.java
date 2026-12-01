@@ -1,32 +1,28 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class dmc extends x1 {
-    public static final Parcelable.Creator<dmc> CREATOR = new w1((byte) 4);
-    public int c;
-    public Parcelable d;
-    public final ClassLoader e;
-
-    public dmc(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        classLoader = classLoader == null ? dmc.class.getClassLoader() : classLoader;
-        this.c = parcel.readInt();
-        this.d = parcel.readParcelable(classLoader);
-        this.e = classLoader;
+import android.view.View;
+public abstract class dmc {
+    public static CharSequence a(View view) {
+        return view.getAccessibilityPaneTitle();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" position=");
-        return jl9.k(sb, this.c, "}");
+    public static boolean b(View view) {
+        return view.isAccessibilityHeading();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeParcelable(this.d, i);
+    public static boolean c(View view) {
+        return view.isScreenReaderFocusable();
+    }
+
+    public static void d(View view, boolean z) {
+        view.setAccessibilityHeading(z);
+    }
+
+    public static void e(View view, CharSequence charSequence) {
+        view.setAccessibilityPaneTitle(charSequence);
+    }
+
+    public static void f(View view, boolean z) {
+        view.setScreenReaderFocusable(z);
     }
 }

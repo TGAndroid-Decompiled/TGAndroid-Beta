@@ -1,25 +1,52 @@
 package defpackage;
+public final class ll7 implements dj7 {
+    public final float a;
+    public final float b;
 
-import java.io.FileInputStream;
-import java.nio.channels.FileLock;
-public final class ll7 extends lx2 {
-    public jm7 a;
-    public FileInputStream b;
-    public FileLock c;
-    public boolean d;
-    public Object e;
-    public final ml7 f;
-    public int h;
-
-    public ll7(ml7 ml7Var, kx2 kx2Var) {
-        super(kx2Var);
-        this.f = ml7Var;
+    public ll7(float f, float f2) {
+        boolean z;
+        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u1f.e("Invalid latitude or longitude", z);
+        this.a = f;
+        this.b = f2;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= Integer.MIN_VALUE;
-        return this.f.e(null, this);
+    public final jq4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ll7.class == obj.getClass()) {
+            ll7 ll7Var = (ll7) obj;
+            if (this.a == ll7Var.a && this.b == ll7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
+    }
+
+    public final String toString() {
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
+    }
+
+    @Override
+    public final void b(ow6 ow6Var) {
     }
 }

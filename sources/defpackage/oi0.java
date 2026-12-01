@@ -1,6 +1,10 @@
 package defpackage;
-public interface oi0 {
-    ni0 c(ob3 ob3Var, long j);
+public final class oi0 {
+    public final lt8 a;
+    public final String b;
 
-    void f();
+    public oi0(t07 t07Var) {
+        this.a = (lt8) t07Var.b;
+        this.b = (String) t07Var.c;
+    }
 }

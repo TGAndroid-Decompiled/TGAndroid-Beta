@@ -1,42 +1,38 @@
 package defpackage;
-public enum szb extends p0c {
+public enum szb extends s1c {
     public szb() {
-        super("CommentEndBang", 49);
+        super("ScriptDataEscapedDashDash", 23);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        pxb pxbVar = zxbVar.n;
-        char d = kk1Var.d();
-        ozb ozbVar = p0c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                kyb kybVar = p0c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        StringBuilder sb = pxbVar.e;
-                        sb.append("--!");
-                        sb.append(d);
-                        zxbVar.c = ozbVar;
-                        return;
-                    }
-                    zxbVar.l(this);
-                    zxbVar.i();
-                    zxbVar.c = kybVar;
-                    return;
-                }
-                zxbVar.i();
-                zxbVar.c = kybVar;
-                return;
-            }
-            pxbVar.e.append("--!");
-            zxbVar.c = p0c.l0;
+    public final void c(czb czbVar, wk1 wk1Var) {
+        if (wk1Var.j()) {
+            czbVar.l(this);
+            czbVar.c = s1c.a;
             return;
         }
-        zxbVar.m(this);
-        StringBuilder sb2 = pxbVar.e;
-        sb2.append("--!");
-        sb2.append((char) 65533);
-        zxbVar.c = ozbVar;
+        char d = wk1Var.d();
+        qzb qzbVar = s1c.L;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
+                        czbVar.f(d);
+                        czbVar.c = qzbVar;
+                        return;
+                    }
+                    czbVar.f(d);
+                    czbVar.c = s1c.f;
+                    return;
+                }
+                czbVar.c = s1c.O;
+                return;
+            }
+            czbVar.f(d);
+            return;
+        }
+        czbVar.m(this);
+        czbVar.f((char) 65533);
+        czbVar.c = qzbVar;
     }
 }

@@ -1,42 +1,17 @@
 package defpackage;
+public final class wue implements dv7 {
+    public static final wue a = new Object();
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
-public abstract class wue {
-    public static Object a(AbstractCollection abstractCollection, String str) {
-        Iterator it = abstractCollection.iterator();
-        if (it.hasNext()) {
-            return it.next();
-        }
-        return str;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)));
     }
 
-    public static Object b(Iterable iterable) {
-        Object next;
-        if (iterable instanceof List) {
-            List list = (List) iterable;
-            if (!list.isEmpty()) {
-                return dp1.m(1, list);
-            }
-            d85.m();
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        Iterator it = iterable.iterator();
-        do {
-            next = it.next();
-        } while (it.hasNext());
-        return next;
-    }
-
-    public static void c(List list, an8 an8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (an8Var.apply(list.get(size))) {
-                list.remove(size);
-            }
-        }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
-        }
+        throw new ClassCastException();
     }
 }

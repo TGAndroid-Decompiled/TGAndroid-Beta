@@ -1,17 +1,20 @@
 package defpackage;
-public final class hxe implements cu7 {
-    public static final hxe a = new Object();
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hxe extends c4 {
+    public static final Parcelable.Creator<hxe> CREATOR = new wre((byte) 19);
+    public final boolean a;
+
+    public hxe(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u3f.s(parcel, r);
     }
 }

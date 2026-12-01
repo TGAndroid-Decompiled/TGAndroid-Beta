@@ -1,128 +1,108 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class ji1 extends vjb implements kt4 {
-    public final byte a;
-    public boolean b;
-    public Object c;
-    public final Object d;
-    public final Object e;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+public final class ji1 implements vsb {
+    public final ki1 a;
 
-    public ji1(Object obj, Object obj2, kx2 kx2Var, byte b) {
-        super(2, kx2Var);
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
+    public ji1(ki1 ki1Var) {
+        this.a = ki1Var;
     }
 
     @Override
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        byte b = this.a;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                ji1 ji1Var = new ji1((pn4) obj3, (li1) obj2, kx2Var, (byte) 0);
-                ji1Var.c = obj;
-                return ji1Var;
-            default:
-                ji1 ji1Var2 = new ji1((a93) obj3, (kt4) obj2, kx2Var, (byte) 1);
-                ji1Var2.c = obj;
-                return ji1Var2;
+    public final boolean b() {
+        return this.a.K;
+    }
+
+    @Override
+    public final void c(float f, float f2, int i, int i2) {
+        zsb.q(f, f2, i, i2);
+    }
+
+    @Override
+    public final ColorFilter d() {
+        return zsb.v3;
+    }
+
+    @Override
+    public final Paint e(String str) {
+        if (str.equals("paintDivider")) {
+            return this.a.z0;
+        }
+        return zsb.T0(str);
+    }
+
+    @Override
+    public final boolean f() {
+        return sja.D0;
+    }
+
+    @Override
+    public final int g(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        ki1 ki1Var = this.a;
+        Drawable drawable = ki1Var.y0;
+        Drawable drawable2 = ki1Var.x0;
+        if (str.equals("drawableMsgIn")) {
+            return ki1Var.t0;
+        }
+        if (str.equals("drawableMsgInSelected")) {
+            return ki1Var.u0;
+        }
+        if (str.equals("drawableMsgOut")) {
+            return ki1Var.v0;
+        }
+        if (str.equals("drawableMsgOutSelected")) {
+            return ki1Var.w0;
+        }
+        if (str.equals("drawableMsgOutCheckRead")) {
+            drawable2.setColorFilter(i(zsb.Cb), PorterDuff.Mode.MULTIPLY);
+            return drawable2;
+        } else if (str.equals("drawableMsgOutHalfCheck")) {
+            drawable.setColorFilter(i(zsb.Cb), PorterDuff.Mode.MULTIPLY);
+            return drawable;
+        } else {
+            vsb vsbVar = ki1Var.r0;
+            if (vsbVar != null) {
+                return vsbVar.getDrawable(str);
+            }
+            return zsb.P0(str);
         }
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        edc edcVar = edc.a;
-        fy2 fy2Var = (fy2) obj;
-        kx2 kx2Var = (kx2) obj2;
-        switch (b) {
-            case 0:
-                return ((ji1) create(fy2Var, kx2Var)).invokeSuspend(edcVar);
-            default:
-                return ((ji1) create(fy2Var, kx2Var)).invokeSuspend(edcVar);
-        }
+    public final boolean h() {
+        return false;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.e;
-        gy2 gy2Var = gy2.a;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                edc edcVar = edc.a;
-                if (z) {
-                    if (z) {
-                        e2f.b(obj);
-                    } else {
-                        llb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                } else {
-                    e2f.b(obj);
-                    fy2 fy2Var = (fy2) this.c;
-                    pn4 pn4Var = (pn4) obj3;
-                    li1 li1Var = (li1) obj2;
-                    xx2 xx2Var = li1Var.a;
-                    int i = li1Var.b;
-                    if (i == -3) {
-                        i = -2;
-                    }
-                    y01 y01Var = li1Var.c;
-                    kt4 ki1Var = new ki1(li1Var, null, (byte) 0);
-                    hs8 hs8Var = new hs8(iie.b(fy2Var, xx2Var), j0e.a(i, y01Var, 4));
-                    hs8Var.R(iy2.b, hs8Var, ki1Var);
-                    this.b = true;
-                    Object a = qqe.a(pn4Var, hs8Var, true, this);
-                    if (a != gy2Var) {
-                        a = edcVar;
-                    }
-                    if (a == gy2Var) {
-                        return gy2Var;
-                    }
-                }
-                return edcVar;
-            default:
-                a93 a93Var = (a93) obj3;
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        e2f.b(obj);
-                        return obj;
-                    }
-                    llb.g("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    e2f.b(obj);
-                    fq2 a2 = x2e.a();
-                    q57 q57Var = new q57((kt4) obj2, a2, a93Var.h.p(), ((fy2) this.c).c());
-                    a3d a3dVar = a93Var.l;
-                    Object d = ((a11) a3dVar.d).d(q57Var);
-                    if (d instanceof pj1) {
-                        Throwable th = ((pj1) d).a;
-                        if (th == null) {
-                            throw new IllegalStateException("Channel was closed normally");
-                        }
-                        throw th;
-                    } else if (!(d instanceof qj1)) {
-                        if (((AtomicInteger) ((pdd) a3dVar.e).b).getAndIncrement() == 0) {
-                            czd.b((fy2) a3dVar.b, new ik4(a3dVar, null));
-                        }
-                        this.b = true;
-                        Object h = a2.h(this);
-                        if (h == gy2Var) {
-                            return gy2Var;
-                        }
-                        return h;
-                    } else {
-                        llb.g("Check failed.");
-                    }
-                }
-                return null;
+    public final int i(int i) {
+        ki1 ki1Var = this.a;
+        SparseIntArray sparseIntArray = ki1Var.s0;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
         }
+        vsb vsbVar = ki1Var.r0;
+        if (vsbVar != null) {
+            return vsbVar.i(i);
+        }
+        return zsb.w0(null, i, false);
+    }
+
+    @Override
+    public final int k(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
     }
 }

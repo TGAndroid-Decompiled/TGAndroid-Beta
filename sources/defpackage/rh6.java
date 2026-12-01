@@ -1,29 +1,28 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rh6 implements RequestDelegate {
+public final class rh6 implements ed {
     public final byte a;
-    public final sh6 b;
-    public final String c;
-    public final String d;
+    public final xk6 b;
 
-    public rh6(sh6 sh6Var, String str, String str2, byte b) {
+    public rh6(xk6 xk6Var, byte b) {
         this.a = b;
-        this.b = sh6Var;
-        this.c = str;
-        this.d = str2;
+        this.b = xk6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        xk6 xk6Var = this.b;
+        switch (b) {
             case 0:
-                hl.d3(new oh6(this.b, tL_error, this.c, this.d, tLObject));
+                xk6Var.b[xk6Var.a].e();
+                xk6Var.x1(true, true);
                 return;
             default:
-                hl.d3(new oh6(this.b, tL_error, tLObject, this.c, this.d));
+                xk6Var.m0 = true;
+                if (xk6Var.a != 0) {
+                    xk6Var.I1(0, true, null, true);
+                    return;
+                }
                 return;
         }
     }

@@ -1,38 +1,57 @@
 package defpackage;
 
-import android.content.ComponentName;
 import android.content.Context;
-public enum l46 {
-    DEFAULT("DefaultIcon", 2131231496, 2131558426, 2131754222, false),
-    VINTAGE("VintageIcon", 2131231491, 2131558419, 2131754218, false),
-    AQUA("AquaIcon", 2131231485, 2131558426, 2131754224, false),
-    PREMIUM("PremiumIcon", 2131231482, 2131558407, 2131754220, true),
-    TURBO("TurboIcon", 2131231488, 2131558414, 2131754219, true),
-    NOX("NoxIcon", 2131558402, 2131558426, 2131754221, true);
-    
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class l46 implements phc {
+    public final byte a;
+    public final LaunchActivity b;
 
-    l46(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public l46(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName == null) {
-            String packageName = context.getPackageName();
-            ComponentName componentName2 = new ComponentName(packageName, "org.telegram.messenger." + this.a);
-            this.f = componentName2;
-            return componentName2;
+    @Override
+    public final void a(Object obj) {
+        e lastFragment;
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.User user = (TLRPC.User) obj;
+                String str = LaunchActivity.C1;
+                fg7.s1(launchActivity.P).G3(null, user, null, 0, null, false, false);
+                return;
+            default:
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                String str2 = LaunchActivity.C1;
+                if (launchActivity.p0 != null && booleanValue && mb6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof ub6)) {
+                    int b2 = mb6.b();
+                    p31 b0 = p31.b0(lastFragment);
+                    nh0 nh0Var = new nh0(b2 / 100.0f, lastFragment.getThemedColor(zsb.Y5));
+                    String M0 = ue6.M0(2131748461, null);
+                    String a0 = ue6.a0("LowPowerEnabledSubtitle", null, 2131748462, String.format("%d%%", Integer.valueOf(b2)));
+                    String M02 = ue6.M0(2131751392, null);
+                    u26 u26Var = new u26(launchActivity, (byte) 9);
+                    b0.getClass();
+                    Context X = b0.X();
+                    vsb vsbVar = b0.c;
+                    e31 e31Var = new e31(X, vsbVar);
+                    e31Var.a.setImageDrawable(nh0Var);
+                    e31Var.b.setText(M0);
+                    e31Var.c.setText(a0);
+                    f31 f31Var = new f31(vsbVar, b0.X(), true);
+                    f31Var.e(M02);
+                    f31Var.b = u26Var;
+                    e31Var.setButton(f31Var);
+                    h31 b3 = b0.b(e31Var, 2750);
+                    b3.j = 5000;
+                    b3.j();
+                    return;
+                }
+                return;
         }
-        return componentName;
     }
 }

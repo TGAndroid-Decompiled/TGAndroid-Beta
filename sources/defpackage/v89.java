@@ -1,20 +1,18 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class v89 extends AnimatorListenerAdapter {
-    public final u89 a;
-    public final w89 b;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public interface v89 {
+    void j(View view, k99 k99Var, boolean z, boolean z2);
 
-    public v89(w89 w89Var, u89 u89Var) {
-        this.b = w89Var;
-        this.a = u89Var;
-    }
+    boolean k();
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        u89 u89Var = this.a;
-        u89Var.setLayerType(0, null);
-        this.b.d.removeView(u89Var);
-    }
+    boolean l();
+
+    void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+
+    void r();
+
+    boolean t();
 }

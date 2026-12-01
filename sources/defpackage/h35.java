@@ -1,32 +1,27 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class h35 implements Runnable {
-    public final byte a;
-    public final e b;
-    public final TwoStepVerificationActivity c;
+import android.os.Bundle;
+import org.telegram.messenger.a;
+public final class h35 implements z25 {
+    public final nm5 a;
 
-    public h35(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = twoStepVerificationActivity;
+    public h35(nm5 nm5Var) {
+        this.a = nm5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(twoStepVerificationActivity);
-                return;
-            default:
-                ?? obj = new Object();
-                obj.a = true;
-                eVar.showAsSheet(twoStepVerificationActivity, obj);
-                return;
+    public final void onConnected(Bundle bundle) {
+        og6 og6Var = (og6) this.a;
+        og6Var.M = true;
+        try {
+            ((un3) a.i()).checkLocationSettings(og6Var.O, new hg6(og6Var, (byte) 1));
+        } catch (Throwable th) {
+            zd4.g(th, true);
         }
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        this.a.getClass();
     }
 }

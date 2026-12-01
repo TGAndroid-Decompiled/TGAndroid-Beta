@@ -1,12 +1,17 @@
 package defpackage;
+public final class dte implements dv7 {
+    public static final dte a = new Object();
 
-import android.content.SharedPreferences;
-public abstract class dte {
-    public static void a() {
-        SharedPreferences.Editor edit = ef7.e1().edit();
-        for (pi5 pi5Var : pi5.values()) {
-            edit.remove(pi5Var.a);
+    static {
+        ksb.z(ksb.r(rud.class, new jtd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        edit.apply();
+        throw new ClassCastException();
     }
 }

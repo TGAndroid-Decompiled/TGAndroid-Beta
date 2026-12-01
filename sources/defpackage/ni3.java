@@ -1,73 +1,62 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ni3 extends ChatActivityEnterView {
-    public final gk3 Y7;
+import android.text.SpannableStringBuilder;
+import java.util.Collections;
+import org.telegram.tgnet.TLRPC;
+public final class ni3 implements Runnable {
+    public final byte a;
+    public final yk3 b;
+    public final long c;
+    public final boolean d;
 
-    public ni3(gk3 gk3Var, Activity activity, zj3 zj3Var) {
-        super(activity, zj3Var, null, false, null);
-        this.Y7 = gk3Var;
+    public ni3(yk3 yk3Var, long j, boolean z, byte b) {
+        this.a = b;
+        this.b = yk3Var;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        if (motionEvent.getAction() == 0) {
-            gk3 gk3Var = this.Y7;
-            Activity parentActivity = gk3Var.getParentActivity();
-            i = ((e) gk3Var).classGuid;
-            hl.W2(parentActivity, i);
+    public final void run() {
+        String str;
+        TLRPC.Chat chat;
+        SpannableStringBuilder T2;
+        byte b = this.a;
+        boolean z = this.d;
+        long j = this.c;
+        yk3 yk3Var = this.b;
+        switch (b) {
+            case 0:
+                yk3 yk3Var2 = this.b;
+                abb O1 = yk3Var2.getMessagesController().O1();
+                long j2 = this.c;
+                boolean z2 = this.d;
+                O1.l0(j2, z2, false);
+                t07 t07Var = new t07((byte) 10, false);
+                t07Var.b = new ni3(yk3Var2, j2, z2, (byte) 1);
+                t07Var.c = new ni3(yk3Var2, j2, z2, (byte) 2);
+                if (j2 >= 0) {
+                    TLRPC.User X1 = yk3Var2.getMessagesController().X1(Long.valueOf(j2));
+                    str = pw2.m(15, X1.first_name, null);
+                    chat = X1;
+                } else {
+                    TLRPC.Chat M0 = yk3Var2.getMessagesController().M0(Long.valueOf(-j2));
+                    str = M0.title;
+                    chat = M0;
+                }
+                if (yk3Var2.E3()) {
+                    T2 = gl.T2(ue6.a0("StoriesMovedToDialogs", null, 2131744407, str));
+                } else {
+                    T2 = gl.T2(ue6.a0("StoriesMovedToContacts", null, 2131744408, pw2.m(15, str, null)));
+                }
+                yk3Var2.T = p31.Y().V(Collections.singletonList(chat), T2, null, t07Var).j();
+                return;
+            case 1:
+                yk3Var.getMessagesController().O1().l0(j, !z, false);
+                return;
+            default:
+                yk3Var.getMessagesController().O1().l0(j, z, true);
+                return;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void f1(float f) {
-        gk3 gk3Var = this.Y7;
-        gk3Var.A1.setInputBubbleHeight(f);
-        gk3Var.N2();
-        gk3Var.O2();
-    }
-
-    @Override
-    public final int getMessagesCount() {
-        CharSequence fieldText;
-        gk3 gk3Var = this.Y7;
-        int i = gk3Var.U0;
-        ni3 ni3Var = gk3Var.D1;
-        if (ni3Var == null) {
-            fieldText = "";
-        } else {
-            fieldText = ni3Var.getFieldText();
-        }
-        return Math.max(1, i + (!TextUtils.isEmpty(fieldText) ? 1 : 0));
-    }
-
-    @Override
-    public final long getStarsPrice() {
-        gk3 gk3Var = this.Y7;
-        ArrayList arrayList = gk3Var.K2;
-        if (arrayList == null) {
-            return 0L;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            long longValue = ((Long) obj).longValue();
-            long M1 = gk3Var.getMessagesController().M1(longValue);
-            if (M1 <= 0 && longValue > 0) {
-                M1 = ig3.j(gk3Var.getMessagesController().P2(longValue));
-            }
-            j += M1;
-        }
-        return j;
     }
 }

@@ -1,76 +1,57 @@
 package defpackage;
 
 import android.content.Context;
+import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
 import java.util.ArrayList;
-public final class qx6 extends xa9 {
-    public final ArrayList c = new ArrayList();
-    public final LayoutInflater d;
+public final class qx6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
     public final Drawable e;
-    public final Drawable f;
-    public final Drawable h;
-    public final Drawable n;
-    public final rx6 r;
 
-    public qx6(rx6 rx6Var) {
-        this.r = rx6Var;
-        Context context = rx6Var.n;
-        this.d = LayoutInflater.from(context);
-        this.e = hye.d(context, 2130968868);
-        this.f = hye.d(context, 2130968877);
-        this.h = hye.d(context, 2130968874);
-        this.n = hye.d(context, 2130968873);
-        D();
+    public qx6(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
+        this.b = swd.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = swd.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = swd.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = swd.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
-    public final void D() {
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        rx6 rx6Var = this.r;
-        arrayList.add(new ox6(rx6Var.n.getString(2131689641)));
-        ArrayList arrayList2 = rx6Var.s;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            arrayList.add(new ox6((oy6) obj));
+    @Override
+    public final boolean areAllItemsEnabled() {
+        return false;
+    }
+
+    @Override
+    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qx6.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
+    }
+
+    @Override
+    public final boolean isEnabled(int i) {
+        return ((mz6) getItem(i)).g;
+    }
+
+    @Override
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        mz6 mz6Var = (mz6) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(2131296543);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
         }
-        f();
-    }
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((ox6) this.c.get(i)).b;
-    }
-
-    @Override
-    public final void t(defpackage.ub9 r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qx6.t(ub9, int):void");
-    }
-
-    @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        LayoutInflater layoutInflater = this.d;
-        if (i != 1) {
-            if (i == 2) {
-                return new px6(this, layoutInflater.inflate(2131492934, viewGroup, false));
-            }
-            llb.c();
-            return null;
-        }
-        View inflate = layoutInflater.inflate(2131492933, viewGroup, false);
-        ?? ub9Var = new ub9(inflate);
-        ub9Var.v = (TextView) inflate.findViewById(2131296568);
-        return ub9Var;
+        mz6Var.l();
     }
 }

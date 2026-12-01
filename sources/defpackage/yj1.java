@@ -1,54 +1,36 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class yj1 {
-    public final byte a;
-    public char[] b;
-    public int c;
+import android.view.View;
+public final class yj1 extends h51 {
+    public final byte k;
+    public final Object l;
 
-    public final void a(int i, int i2) {
-        int i3 = i2 + i;
-        char[] cArr = this.b;
-        if (cArr.length <= i3) {
-            int i4 = i << 1;
-            if (i3 < i4) {
-                i3 = i4;
-            }
-            this.b = Arrays.copyOf(cArr, i3);
-        }
+    public yj1(vw8 vw8Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = vw8Var;
     }
 
+    @Override
     public final void b() {
-        xj1 xj1Var = xj1.c;
-        char[] cArr = this.b;
-        xj1Var.getClass();
-        cArr.getClass();
-        synchronized (xj1Var) {
-            int i = xj1Var.b;
-            if (cArr.length + i < qs.a) {
-                xj1Var.b = i + cArr.length;
-                xj1Var.a.addLast(cArr);
-            }
-        }
-    }
-
-    public final void c(String str) {
-        str.getClass();
-        int length = str.length();
-        if (length == 0) {
-            return;
-        }
-        a(this.c, length);
-        str.getChars(0, str.length(), this.b, this.c);
-        this.c += length;
-    }
-
-    public final String toString() {
-        switch (this.a) {
+        byte b = this.k;
+        Object obj = this.l;
+        switch (b) {
             case 0:
-                return new String(this.b, 0, this.c);
+                ((yc2) obj).r2();
+                return;
+            case 1:
+                ((yc2) obj).r2();
+                return;
             default:
-                return new String(this.b, 0, this.c);
+                ((vw8) obj).invalidateSelf();
+                return;
         }
+    }
+
+    public yj1(yc2 yc2Var, yc2 yc2Var2, byte b) {
+        super(yc2Var);
+        this.k = b;
+        this.l = yc2Var2;
     }
 }

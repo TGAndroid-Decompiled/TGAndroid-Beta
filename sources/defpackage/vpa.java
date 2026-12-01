@@ -1,63 +1,61 @@
 package defpackage;
 
-import java.util.ArrayList;
-public abstract class vpa extends cb9 {
-    public boolean m;
-    public boolean n;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class vpa extends c4 {
+    public static final Parcelable.Creator<vpa> CREATOR = new hbd((byte) 24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final String n;
+    public final j29 r;
 
-    public vpa() {
-        this.a = null;
-        this.b = new ArrayList();
-        this.c = (short) 120;
-        this.d = (short) 120;
-        this.e = (short) 250;
-        this.f = (short) 250;
-        this.g = (short) 250;
-        this.l = (short) 0;
-        this.m = true;
+    public vpa(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, j29 j29Var) {
+        t1f.h(str);
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = uri;
+        this.f = str5;
+        this.h = str6;
+        this.n = str7;
+        this.r = j29Var;
     }
 
-    @Override
-    public boolean a(ub9 ub9Var, a49 a49Var, a49 a49Var2) {
-        int i;
-        int i2;
-        if (a49Var != null && ((i = a49Var.b) != (i2 = a49Var2.b) || a49Var.c != a49Var2.c || this.n)) {
-            return r(ub9Var, a49Var, i, a49Var.c, i2, a49Var2.c);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vpa)) {
+            return false;
         }
-        p(ub9Var);
-        return true;
-    }
-
-    public abstract void p(ub9 ub9Var);
-
-    public abstract boolean q(ub9 ub9Var, ub9 ub9Var2, a49 a49Var, int i, int i2, int i3, int i4);
-
-    public abstract boolean r(ub9 ub9Var, a49 a49Var, int i, int i2, int i3, int i4);
-
-    public abstract void s(ub9 ub9Var, a49 a49Var);
-
-    public boolean t(ub9 ub9Var) {
-        if (this.m && !ub9Var.h()) {
+        vpa vpaVar = (vpa) obj;
+        if (!o0f.a(this.a, vpaVar.a) || !o0f.a(this.b, vpaVar.b) || !o0f.a(this.c, vpaVar.c) || !o0f.a(this.d, vpaVar.d) || !o0f.a(this.e, vpaVar.e) || !o0f.a(this.f, vpaVar.f) || !o0f.a(this.h, vpaVar.h) || !o0f.a(this.n, vpaVar.n) || !o0f.a(this.r, vpaVar.r)) {
             return false;
         }
         return true;
     }
 
-    public final void u(ub9 ub9Var) {
-        w(ub9Var);
-        d(ub9Var);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
     }
 
-    public final void v(ub9 ub9Var) {
-        x(ub9Var);
-        d(ub9Var);
-    }
-
-    public abstract void y();
-
-    public void w(ub9 ub9Var) {
-    }
-
-    public void x(ub9 ub9Var) {
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.l(parcel, 1, this.a);
+        u3f.l(parcel, 2, this.b);
+        u3f.l(parcel, 3, this.c);
+        u3f.l(parcel, 4, this.d);
+        u3f.k(parcel, 5, this.e, i);
+        u3f.l(parcel, 6, this.f);
+        u3f.l(parcel, 7, this.h);
+        u3f.l(parcel, 8, this.n);
+        u3f.k(parcel, 9, this.r, i);
+        u3f.s(parcel, r);
     }
 }

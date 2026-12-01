@@ -1,14 +1,32 @@
 package defpackage;
-public interface de9 {
-    void B();
 
-    void o();
+import j$.util.Objects;
+public final class de9 extends or5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    void r();
+    public de9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
+    }
 
-    void t();
+    @Override
+    public final Object get(int i) {
+        u1f.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
 
-    boolean u();
+    @Override
+    public final boolean m() {
+        return true;
+    }
 
-    void x();
+    @Override
+    public final int size() {
+        return this.e;
+    }
 }

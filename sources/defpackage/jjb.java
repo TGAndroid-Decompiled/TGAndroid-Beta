@@ -1,4 +1,3 @@
 package defpackage;
-public interface jjb {
-    Object get();
+public final class jjb extends wa3 {
 }

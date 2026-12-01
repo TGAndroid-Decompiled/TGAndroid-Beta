@@ -1,3 +1,10 @@
 package defpackage;
-public final class wbd extends k8d {
+public abstract class wbd {
+    public final vbd a;
+
+    public wbd(vbd vbdVar) {
+        this.a = vbdVar;
+    }
+
+    public abstract void a();
 }

@@ -1,24 +1,49 @@
 package defpackage;
 
-import android.os.Message;
-import java.util.ArrayList;
-public final class tkb {
-    public Message a;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
+public interface tkb extends MenuItem {
+    tkb a(o57 o57Var);
 
-    public final void a() {
-        this.a = null;
-        ArrayList arrayList = ukb.b;
-        synchronized (arrayList) {
-            if (arrayList.size() < 50) {
-                arrayList.add(this);
-            }
-        }
-    }
+    o57 b();
 
-    public final void b() {
-        Message message = this.a;
-        message.getClass();
-        message.sendToTarget();
-        a();
-    }
+    @Override
+    int getAlphabeticModifiers();
+
+    @Override
+    CharSequence getContentDescription();
+
+    @Override
+    ColorStateList getIconTintList();
+
+    @Override
+    PorterDuff.Mode getIconTintMode();
+
+    @Override
+    int getNumericModifiers();
+
+    @Override
+    CharSequence getTooltipText();
+
+    @Override
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override
+    tkb setContentDescription(CharSequence charSequence);
+
+    @Override
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override
+    tkb setTooltipText(CharSequence charSequence);
 }

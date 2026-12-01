@@ -18,27 +18,27 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public class ProfileStoriesView extends View implements hq7 {
+public class ProfileStoriesView extends View implements gr7 {
     public static final int t0 = 0;
-    public u59 E;
+    public t69 E;
     public boolean F;
     public boolean G;
     public float H;
     public float I;
     public float J;
     public int K;
-    public y9b L;
-    public final nab M;
-    public final z9b N;
+    public zab L;
+    public final pbb M;
+    public final abb N;
     public float O;
     public float P;
     public final RectF Q;
     public final RectF R;
     public final RectF S;
     private final Path T;
-    public final mm U;
-    public final mm V;
-    public final mm W;
+    public final lm U;
+    public final lm V;
+    public final lm W;
     public final Paint a;
     public float a0;
     public final Paint b;
@@ -49,130 +49,130 @@ public class ProfileStoriesView extends View implements hq7 {
     public final Matrix d0;
     public final boolean e;
     public final PathMeasure e0;
-    public final i46 f;
+    public final f56 f;
     private final Path f0;
     public float g0;
-    public final wt8 h;
+    public final xu8 h;
     public float h0;
     public float i0;
     public float j0;
     public float k0;
     public boolean l0;
-    public final mm m0;
-    public final hn n;
-    public final mm n0;
-    public final es8 o0;
-    public final wy8 p0;
+    public final lm m0;
+    public final gn n;
+    public final lm n0;
+    public final li4 o0;
+    public final wz8 p0;
     public long q0;
     public int r;
     public float r0;
     public int s;
     public float s0;
-    public xy8 w;
+    public xz8 w;
     public final ArrayList x;
     public boolean y;
 
-    public ProfileStoriesView(Context context, int i, long j, boolean z, i46 i46Var, wt8 wt8Var, trb trbVar) {
+    public ProfileStoriesView(Context context, int i, long j, boolean z, f56 f56Var, xu8 xu8Var, vsb vsbVar) {
         super(context);
         Paint paint = new Paint(1);
         this.a = paint;
         Paint paint2 = new Paint(1);
         this.b = paint2;
         Paint paint3 = new Paint(1);
-        hn hnVar = new hn(false, true, true);
-        this.n = hnVar;
+        gn gnVar = new gn(false, true, true);
+        this.n = gnVar;
         Paint paint4 = new Paint(1);
         this.x = new ArrayList();
         Paint paint5 = new Paint(1);
         this.H = 1.0f;
         this.I = 1.0f;
-        this.M = new nab(this);
+        this.M = new pbb(this);
         this.Q = new RectF();
         this.R = new RectF();
         this.S = new RectF();
         this.T = new Path();
-        v43 v43Var = v43.h;
-        this.U = new mm(this, 0L, 480L, v43Var);
-        this.V = new mm(this, 0L, 240L, v43Var);
-        this.W = new mm(this, 0L, 150L, v43.f);
+        q53 q53Var = q53.h;
+        this.U = new lm(this, 0L, 480L, q53Var);
+        this.V = new lm(this, 0L, 240L, q53Var);
+        this.W = new lm(this, 0L, 150L, q53.f);
         this.a0 = 1.0f;
         this.c0 = new Path();
         this.d0 = new Matrix();
         this.e0 = new PathMeasure();
         this.f0 = new Path();
-        this.m0 = new mm(this, 0L, 350L, v43Var);
-        this.n0 = new mm(this, 0L, 350L, v43Var);
-        zt8 zt8Var = (zt8) this;
-        this.o0 = new es8(zt8Var, (byte) 2);
-        this.p0 = new wy8(zt8Var, (byte) 0);
+        this.m0 = new lm(this, 0L, 350L, q53Var);
+        this.n0 = new lm(this, 0L, 350L, q53Var);
+        av8 av8Var = (av8) this;
+        this.o0 = new li4(av8Var, (byte) 27);
+        this.p0 = new wz8(av8Var, (byte) 0);
         this.c = i;
         this.d = j;
         this.e = z;
-        this.f = i46Var;
-        this.h = wt8Var;
-        wt8Var.getImageReceiver().F1 = new wy8(zt8Var, (byte) 1);
-        this.N = ef7.s1(i).O1();
+        this.f = f56Var;
+        this.h = xu8Var;
+        xu8Var.getImageReceiver().F1 = new wz8(av8Var, (byte) 1);
+        this.N = fg7.s1(i).O1();
         paint.setColor(1526726655);
         paint.getAlpha();
-        paint.setStrokeWidth(hl.O(1.5f));
+        paint.setStrokeWidth(gl.O(1.5f));
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
         Paint.Cap cap = Paint.Cap.ROUND;
         paint.setStrokeCap(cap);
-        paint2.setColor(xrb.v0(xrb.el, trbVar));
-        paint2.setStrokeWidth(hl.O(1.5f));
+        paint2.setColor(zsb.v0(zsb.el, vsbVar));
+        paint2.setStrokeWidth(gl.O(1.5f));
         paint2.setStyle(style);
         paint2.setStrokeCap(cap);
-        paint3.setColor(xrb.v0(xrb.d6, trbVar));
-        hnVar.w(hl.M(18.0f));
-        hnVar.n(0.4f, 320L, v43Var);
-        hnVar.x(hl.o());
-        hnVar.u(-1);
-        hnVar.q(true);
-        hnVar.setCallback(this);
+        paint3.setColor(zsb.v0(zsb.d6, vsbVar));
+        gnVar.w(gl.M(18.0f));
+        gnVar.n(0.4f, 320L, q53Var);
+        gnVar.x(gl.o());
+        gnVar.u(-1);
+        gnVar.q(true);
+        gnVar.setCallback(this);
         paint4.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint5.setStrokeWidth(hl.O(2.33f));
+        paint5.setStrokeWidth(gl.O(2.33f));
         paint5.setStyle(style);
         f(false, false);
     }
 
-    public static xy8 d(xy8 xy8Var, xy8 xy8Var2, xy8 xy8Var3) {
-        if (xy8Var3 != null) {
-            RectF rectF = xy8Var3.n;
-            if (xy8Var == null) {
-                if (xy8Var2 != null) {
-                    return xy8Var2;
+    public static xz8 d(xz8 xz8Var, xz8 xz8Var2, xz8 xz8Var3) {
+        if (xz8Var3 != null) {
+            RectF rectF = xz8Var3.n;
+            if (xz8Var == null) {
+                if (xz8Var2 != null) {
+                    return xz8Var2;
                 }
                 return null;
             }
-            RectF rectF2 = xy8Var.n;
-            if (xy8Var2 != null) {
-                RectF rectF3 = xy8Var2.n;
+            RectF rectF2 = xz8Var.n;
+            if (xz8Var2 != null) {
+                RectF rectF3 = xz8Var2.n;
                 if (Math.min(Math.abs(rectF2.left - rectF.right), Math.abs(rectF2.right - rectF.left)) <= Math.min(Math.abs(rectF3.left - rectF.right), Math.abs(rectF3.right - rectF.left))) {
-                    return xy8Var2;
+                    return xz8Var2;
                 }
             }
-            return xy8Var;
+            return xz8Var;
         }
         return null;
     }
 
     private float getExpandRight() {
-        return this.j0 - (this.m0.d(this.l0) * hl.M(71.0f));
+        return this.j0 - (this.m0.d(this.l0) * gl.M(71.0f));
     }
 
-    public final void a(Canvas canvas, xy8 xy8Var, xy8 xy8Var2) {
-        if (xy8Var2 == null) {
+    public final void a(Canvas canvas, xz8 xz8Var, xz8 xz8Var2) {
+        if (xz8Var2 == null) {
             return;
         }
-        RectF rectF = xy8Var2.m;
-        RectF rectF2 = hl.P;
+        RectF rectF = xz8Var2.m;
+        RectF rectF2 = gl.P;
         rectF2.set(rectF);
-        float f = -(hl.O(1.66f) * xy8Var2.j);
+        float f = -(gl.O(1.66f) * xz8Var2.j);
         rectF2.inset(f, f);
         float centerX = rectF.centerX();
         float width = rectF.width() / 2.0f;
-        RectF rectF3 = xy8Var.m;
+        RectF rectF3 = xz8Var.m;
         float centerX2 = rectF3.centerX();
         float width2 = rectF3.width() / 2.0f;
         this.T.rewind();
@@ -194,7 +194,7 @@ public class ProfileStoriesView extends View implements hq7 {
     }
 
     public final void b(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        if (gd2.b0(wec.t0, this.d)) {
+        if (ae2.b0(yfc.t0, this.d)) {
             float height = rectF.height() * 0.32f;
             if (Math.abs(f2) == 360.0f) {
                 canvas.drawRoundRect(rectF, height, height, paint);
@@ -222,23 +222,23 @@ public class ProfileStoriesView extends View implements hq7 {
         canvas.drawArc(rectF, f, f2, false, paint);
     }
 
-    public final void c(Canvas canvas, xy8 xy8Var, xy8 xy8Var2, xy8 xy8Var3, Paint paint) {
+    public final void c(Canvas canvas, xz8 xz8Var, xz8 xz8Var2, xz8 xz8Var3, Paint paint) {
         boolean z;
         double degrees;
         double degrees2;
         float width;
-        xy8 xy8Var4 = xy8Var;
-        RectF rectF = xy8Var2.n;
-        if (xy8Var4 == null) {
-            if (xy8Var3 == null) {
+        xz8 xz8Var4 = xz8Var;
+        RectF rectF = xz8Var2.n;
+        if (xz8Var4 == null) {
+            if (xz8Var3 == null) {
                 b(0.0f, 360.0f, canvas, paint, rectF);
                 return;
             }
-            xy8Var4 = xy8Var3;
+            xz8Var4 = xz8Var3;
         } else {
-            RectF rectF2 = xy8Var4.n;
-            if (xy8Var3 != null) {
-                RectF rectF3 = xy8Var3.n;
+            RectF rectF2 = xz8Var4.n;
+            if (xz8Var3 != null) {
+                RectF rectF3 = xz8Var3.n;
                 float centerX = rectF2.centerX();
                 float width2 = rectF2.width() / 2.0f;
                 float centerX2 = rectF.centerX();
@@ -286,7 +286,7 @@ public class ProfileStoriesView extends View implements hq7 {
                 }
             }
         }
-        RectF rectF4 = xy8Var4.n;
+        RectF rectF4 = xz8Var4.n;
         float centerX4 = rectF4.centerX();
         float width5 = rectF4.width() / 2.0f;
         float centerX5 = rectF.centerX();
@@ -303,7 +303,7 @@ public class ProfileStoriesView extends View implements hq7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.y5) {
+        if (i == kr7.y5) {
             f(true, true);
         }
     }
@@ -321,17 +321,17 @@ public class ProfileStoriesView extends View implements hq7 {
         int i2;
         int i3;
         ArrayList arrayList2;
-        z9b z9bVar;
+        abb abbVar;
         int i4;
         int size;
         int i5;
         boolean z4;
         String str;
         int i6;
-        ue7 d;
+        vf7 d;
         TLRPC.PeerColor peerColor;
         int i7;
-        ue7 d2;
+        vf7 d2;
         TLRPC.PeerColor peerColor2;
         boolean z5;
         TL_stories.StoryItem storyItem;
@@ -343,7 +343,7 @@ public class ProfileStoriesView extends View implements hq7 {
             return;
         }
         int i11 = this.c;
-        long e = wec.h(i11).e();
+        long e = yfc.h(i11).e();
         long j = this.d;
         int i12 = 0;
         if (j == e) {
@@ -352,8 +352,8 @@ public class ProfileStoriesView extends View implements hq7 {
             z3 = false;
         }
         int currentTime = ConnectionsManager.getInstance(i11).getCurrentTime();
-        TL_stories.PeerStories y = ef7.s1(i11).O1().y(j);
-        TL_stories.PeerStories x = ef7.s1(i11).O1().x(j);
+        TL_stories.PeerStories y = fg7.s1(i11).O1().y(j);
+        TL_stories.PeerStories x = fg7.s1(i11).O1().x(j);
         int i13 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         if (i13 == 0) {
             peerStories = null;
@@ -497,17 +497,17 @@ public class ProfileStoriesView extends View implements hq7 {
         while (true) {
             arrayList2 = this.x;
             int size2 = arrayList2.size();
-            z9bVar = this.N;
+            abbVar = this.N;
             i4 = -1;
             if (i26 >= size2) {
                 break;
             }
-            xy8 xy8Var = (xy8) arrayList2.get(i26);
+            xz8 xz8Var = (xz8) arrayList2.get(i26);
             int i27 = 0;
             while (true) {
                 if (i27 < arrayList3.size()) {
                     storyItem = (TL_stories.StoryItem) arrayList3.get(i27);
-                    if (storyItem.id == xy8Var.a) {
+                    if (storyItem.id == xz8Var.a) {
                         break;
                     }
                     i27++;
@@ -518,21 +518,21 @@ public class ProfileStoriesView extends View implements hq7 {
                 }
             }
             if (i27 == -1) {
-                xy8Var.e = 0.0f;
+                xz8Var.e = 0.0f;
             } else {
-                xy8Var.c = i27;
-                if (!z8 && (peerStories == null || storyItem == null || storyItem.id > z9bVar.w(j))) {
+                xz8Var.c = i27;
+                if (!z8 && (peerStories == null || storyItem == null || storyItem.id > abbVar.w(j))) {
                     z6 = false;
                 } else {
                     z6 = z7;
                 }
-                xy8Var.d = z6;
+                xz8Var.d = z6;
             }
             if (!z) {
                 boolean z11 = z7;
-                xy8Var.f.f(xy8Var.d, z11);
-                xy8Var.g.e(z11, xy8Var.c);
-                xy8Var.h.e(z11, xy8Var.e);
+                xz8Var.f.f(xz8Var.d, z11);
+                xz8Var.g.e(z11, xz8Var.c);
+                xz8Var.h.e(z11, xz8Var.e);
             }
             i26++;
             z7 = true;
@@ -543,7 +543,7 @@ public class ProfileStoriesView extends View implements hq7 {
             int i29 = 0;
             while (true) {
                 if (i29 < arrayList2.size()) {
-                    if (((xy8) arrayList2.get(i29)).a == storyItem5.id) {
+                    if (((xz8) arrayList2.get(i29)).a == storyItem5.id) {
                         break;
                     }
                     i29++;
@@ -554,23 +554,23 @@ public class ProfileStoriesView extends View implements hq7 {
             }
             if (i29 == i4) {
                 storyItem5.dialogId = j;
-                xy8 xy8Var2 = new xy8(this, storyItem5);
-                xy8Var2.c = i28;
-                xy8Var2.e = 1.0f;
-                mm mmVar = xy8Var2.h;
-                mmVar.e(true, 0.0f);
+                xz8 xz8Var2 = new xz8(this, storyItem5);
+                xz8Var2.c = i28;
+                xz8Var2.e = 1.0f;
+                lm lmVar = xz8Var2.h;
+                lmVar.e(true, 0.0f);
                 if (!z8 && (peerStories == null || storyItem5.id > peerStories.max_read_id)) {
                     z5 = false;
                 } else {
                     z5 = true;
                 }
-                xy8Var2.d = z5;
+                xz8Var2.d = z5;
                 if (!z) {
-                    xy8Var2.f.f(z5, true);
-                    xy8Var2.g.e(true, xy8Var2.c);
-                    mmVar.e(true, xy8Var2.e);
+                    xz8Var2.f.f(z5, true);
+                    xz8Var2.g.e(true, xz8Var2.c);
+                    lmVar.e(true, xz8Var2.e);
                 }
-                arrayList2.add(xy8Var2);
+                arrayList2.add(xz8Var2);
             }
             i28++;
             i4 = -1;
@@ -581,14 +581,14 @@ public class ProfileStoriesView extends View implements hq7 {
             if (i30 >= arrayList2.size()) {
                 break;
             }
-            xy8 xy8Var3 = (xy8) arrayList2.get(i30);
-            if (xy8Var3.e > 0.0f) {
-                this.w = xy8Var3;
+            xz8 xz8Var3 = (xz8) arrayList2.get(i30);
+            if (xz8Var3.e > 0.0f) {
+                this.w = xz8Var3;
                 break;
             }
             i30++;
         }
-        ArrayList E = z9bVar.E(j);
+        ArrayList E = abbVar.E(j);
         if (E == null) {
             size = 0;
         } else {
@@ -609,9 +609,9 @@ public class ProfileStoriesView extends View implements hq7 {
             boolean[] zArr = {false};
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             this.b0 = ofFloat;
-            ofFloat.addUpdateListener(new lk(this, zArr, (byte) 21));
-            this.b0.addListener(new fh8(this, zArr, (byte) 4));
-            b00.o(3.0f, this.b0);
+            ofFloat.addUpdateListener(new kk(this, zArr, (byte) 22));
+            this.b0.addListener(new gi8(this, zArr, (byte) 4));
+            m00.o(3.0f, this.b0);
             this.b0.setDuration(400L);
             this.b0.setStartDelay(120L);
             this.b0.start();
@@ -619,58 +619,58 @@ public class ProfileStoriesView extends View implements hq7 {
         this.s = i5;
         if (i5 > 0) {
             z4 = false;
-            str = xd6.G(i5, "Stories", new Object[0]);
+            str = ue6.G(i5, "Stories", new Object[0]);
         } else {
             z4 = false;
             str = "";
         }
-        if (z && !xd6.a0) {
+        if (z && !ue6.a0) {
             z4 = true;
         }
         this.n.t(str, z4, true);
-        nab nabVar = this.M;
+        pbb pbbVar = this.M;
         if (i13 >= 0) {
-            TLRPC.User X1 = ef7.s1(i11).X1(Long.valueOf(j));
+            TLRPC.User X1 = fg7.s1(i11).X1(Long.valueOf(j));
             if (X1 != null) {
                 TLRPC.EmojiStatus emojiStatus = X1.emoji_status;
                 if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
-                    nabVar.c(ue7.a(emojiStatus), z);
+                    pbbVar.c(vf7.a(emojiStatus), z);
                 }
             }
-            nabVar.getClass();
+            pbbVar.getClass();
             if (X1 != null && (peerColor2 = X1.profile_color) != null) {
                 i7 = peerColor2.color;
             } else {
                 i7 = -1;
             }
-            ve7 ve7Var = ef7.s1(nabVar.a).G3;
-            if (ve7Var == null) {
+            wf7 wf7Var = fg7.s1(pbbVar.a).G3;
+            if (wf7Var == null) {
                 d2 = null;
             } else {
-                d2 = ve7Var.d(i7);
+                d2 = wf7Var.d(i7);
             }
-            nabVar.c(d2, z);
+            pbbVar.c(d2, z);
         } else {
-            TLRPC.Chat M0 = ef7.s1(i11).M0(Long.valueOf(-j));
+            TLRPC.Chat M0 = fg7.s1(i11).M0(Long.valueOf(-j));
             if (M0 != null) {
                 TLRPC.EmojiStatus emojiStatus2 = M0.emoji_status;
                 if (emojiStatus2 instanceof TLRPC.TL_emojiStatusCollectible) {
-                    nabVar.c(ue7.a(emojiStatus2), z);
+                    pbbVar.c(vf7.a(emojiStatus2), z);
                 }
             }
-            nabVar.getClass();
+            pbbVar.getClass();
             if (M0 != null && (peerColor = M0.profile_color) != null) {
                 i6 = peerColor.color;
             } else {
                 i6 = -1;
             }
-            ve7 ve7Var2 = ef7.s1(nabVar.a).G3;
-            if (ve7Var2 == null) {
+            wf7 wf7Var2 = fg7.s1(pbbVar.a).G3;
+            if (wf7Var2 == null) {
                 d = null;
             } else {
-                d = ve7Var2.d(i6);
+                d = wf7Var2.d(i6);
             }
-            nabVar.c(d, z);
+            pbbVar.c(d, z);
         }
         invalidate();
     }
@@ -687,10 +687,10 @@ public class ProfileStoriesView extends View implements hq7 {
         while (true) {
             ArrayList arrayList = this.x;
             if (i < arrayList.size()) {
-                ((xy8) arrayList.get(i)).b.I();
+                ((xz8) arrayList.get(i)).b.I();
                 i++;
             } else {
-                lq7.f(this.c).b(this, lq7.y5);
+                kr7.f(this.c).b(this, kr7.y5);
                 return;
             }
         }
@@ -704,10 +704,10 @@ public class ProfileStoriesView extends View implements hq7 {
         while (true) {
             ArrayList arrayList = this.x;
             if (i < arrayList.size()) {
-                ((xy8) arrayList.get(i)).b.K();
+                ((xz8) arrayList.get(i)).b.K();
                 i++;
             } else {
-                lq7.f(this.c).n(this, lq7.y5);
+                kr7.f(this.c).n(this, kr7.y5);
                 return;
             }
         }
@@ -718,39 +718,39 @@ public class ProfileStoriesView extends View implements hq7 {
         boolean z;
         if (this.O < 0.9f) {
             z = this.R.contains(motionEvent.getX(), motionEvent.getY());
-        } else if (motionEvent.getX() >= this.g0 && motionEvent.getX() <= this.h0 && Math.abs(motionEvent.getY() - this.i0) < hl.M(32.0f)) {
+        } else if (motionEvent.getX() >= this.g0 && motionEvent.getX() <= this.h0 && Math.abs(motionEvent.getY() - this.i0) < gl.M(32.0f)) {
             z = true;
         } else {
             z = false;
         }
-        wy8 wy8Var = this.p0;
+        wz8 wz8Var = this.p0;
         if (z && motionEvent.getAction() == 0) {
             this.q0 = System.currentTimeMillis();
             this.r0 = motionEvent.getX();
             this.s0 = motionEvent.getY();
-            hl.r(wy8Var);
-            hl.e3(wy8Var, ViewConfiguration.getLongPressTimeout());
+            gl.r(wz8Var);
+            gl.e3(wz8Var, ViewConfiguration.getLongPressTimeout());
             return true;
         }
         if (motionEvent.getAction() == 1) {
-            hl.r(wy8Var);
-            if (z && System.currentTimeMillis() - this.q0 <= ViewConfiguration.getTapTimeout() && vxe.a(this.r0, this.s0, motionEvent.getX(), motionEvent.getY()) <= hl.M(12.0f)) {
-                z9b z9bVar = this.N;
+            gl.r(wz8Var);
+            if (z && System.currentTimeMillis() - this.q0 <= ViewConfiguration.getTapTimeout() && wye.a(this.r0, this.s0, motionEvent.getX(), motionEvent.getY()) <= gl.M(12.0f)) {
+                abb abbVar = this.N;
                 long j = this.d;
-                if (z9bVar.L(j) || z9bVar.J(j) || !this.x.isEmpty()) {
+                if (abbVar.L(j) || abbVar.J(j) || !this.x.isEmpty()) {
                     e(this.o0);
                     return true;
                 }
             }
         } else if (motionEvent.getAction() == 3) {
             this.q0 = -1L;
-            hl.r(wy8Var);
+            gl.r(wz8Var);
         }
         return super.onTouchEvent(motionEvent);
     }
 
     public void setActionBarActionMode(float f) {
-        if (xrb.I.o()) {
+        if (zsb.I.o()) {
             return;
         }
         this.P = f;
@@ -792,6 +792,6 @@ public class ProfileStoriesView extends View implements hq7 {
         return true;
     }
 
-    public void e(es8 es8Var) {
+    public void e(li4 li4Var) {
     }
 }

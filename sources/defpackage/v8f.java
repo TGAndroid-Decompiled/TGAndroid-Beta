@@ -1,12 +1,13 @@
 package defpackage;
 public abstract class v8f {
-    public static int a(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+    public abstract void a();
+
+    public abstract void c(boolean z);
+
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b() {
     }
 }

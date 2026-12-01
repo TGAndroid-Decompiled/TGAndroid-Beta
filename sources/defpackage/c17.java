@@ -1,37 +1,24 @@
 package defpackage;
+public final class c17 implements Runnable {
+    public final byte a;
+    public final t17 b;
 
-import java.util.List;
-public final class c17 implements r17, s17, xt2 {
-    public final x17 a;
-    public final int b;
-    public final int c;
-
-    public c17(x17 x17Var, int i, int i2) {
-        this.a = x17Var;
-        this.b = i;
-        this.c = i2;
+    public c17(t17 t17Var, byte b) {
+        this.a = b;
+        this.b = t17Var;
     }
 
     @Override
-    public final void accept(Object obj) {
-        yj8 yj8Var = (yj8) obj;
-        x17 x17Var = this.a;
-        ((d07) x17Var.a.get()).getClass();
-        v17 v17Var = x17Var.n;
-        if (v17Var != null) {
-            v17Var.setFixedSize(this.b, this.c);
+    public final void run() {
+        byte b = this.a;
+        t17 t17Var = this.b;
+        switch (b) {
+            case 0:
+                t17Var.m0(new c17(t17Var, (byte) 1));
+                return;
+            default:
+                t17Var.p0();
+                return;
         }
-    }
-
-    @Override
-    public final void c(yj8 yj8Var, cz6 cz6Var, List list) {
-        x17 x17Var = this.a;
-        yj8Var.r0(list, x17Var.f(cz6Var, yj8Var, this.b), x17Var.f(cz6Var, yj8Var, this.c));
-    }
-
-    @Override
-    public final void e(yj8 yj8Var, cz6 cz6Var) {
-        x17 x17Var = this.a;
-        yj8Var.P(x17Var.f(cz6Var, yj8Var, this.b), x17Var.f(cz6Var, yj8Var, this.c));
     }
 }

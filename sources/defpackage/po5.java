@@ -1,88 +1,107 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
-public final class po5 implements Runnable {
-    public final byte a;
-    public final lp5 b;
-    public final String c;
+import android.net.Uri;
+import java.util.Map;
+public final class po5 implements n83 {
+    public final n83 a;
+    public final int b;
+    public final o09 c;
+    public final byte[] d;
+    public int e;
 
-    public po5(lp5 lp5Var, String str, byte b) {
-        this.a = b;
-        this.b = lp5Var;
-        this.c = str;
+    public po5(n83 n83Var, int i, o09 o09Var) {
+        boolean z;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u1f.f(z);
+        this.a = n83Var;
+        this.b = i;
+        this.c = o09Var;
+        this.d = new byte[1];
+        this.e = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        lp5 lp5Var = this.b;
-        switch (b) {
-            case 0:
-                zo5 zo5Var = (zo5) lp5Var.g.get(str);
-                if (zo5Var != null) {
-                    gp5 gp5Var = zo5Var.t;
-                    if (gp5Var != null) {
-                        gp5 gp5Var2 = new gp5(lp5Var, gp5Var.a, gp5Var.c);
-                        zo5Var.t = gp5Var2;
-                        lp5Var.n.add(gp5Var2);
+    public final void addTransferListener(v7c v7cVar) {
+        v7cVar.getClass();
+        this.a.addTransferListener(v7cVar);
+    }
+
+    @Override
+    public final void close() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(t83 t83Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        long max;
+        int i3 = this.e;
+        n83 n83Var = this.a;
+        if (i3 == 0) {
+            byte[] bArr2 = this.d;
+            int i4 = 0;
+            if (n83Var.read(bArr2, 0, 1) != -1) {
+                int i5 = (bArr2[0] & 255) << 4;
+                if (i5 != 0) {
+                    byte[] bArr3 = new byte[i5];
+                    int i6 = i5;
+                    while (i6 > 0) {
+                        int read = n83Var.read(bArr3, i4, i6);
+                        if (read != -1) {
+                            i4 += read;
+                            i6 -= read;
+                        }
                     }
-                    lp5Var.Q(false);
-                    return;
-                }
-                return;
-            case 1:
-                zo5 zo5Var2 = (zo5) lp5Var.g.get(str);
-                if (zo5Var2 != null) {
-                    yo5 yo5Var = zo5Var2.s;
-                    if (yo5Var != null) {
-                        yo5 yo5Var2 = new yo5(lp5Var, yo5Var.a);
-                        zo5Var2.s = yo5Var2;
-                        lp5Var.o.add(yo5Var2);
+                    while (true) {
+                        if (i5 <= 0) {
+                            break;
+                        } else if (bArr3[i5 - 1] == 0) {
+                            i5--;
+                        } else {
+                            j28 j28Var = new j28(i5, bArr3);
+                            o09 o09Var = this.c;
+                            if (!o09Var.y) {
+                                max = o09Var.s;
+                            } else {
+                                max = Math.max(o09Var.E.m(true), o09Var.s);
+                            }
+                            long j = max;
+                            int a = j28Var.a();
+                            x6c x6cVar = o09Var.x;
+                            x6cVar.getClass();
+                            x6cVar.e(a, j28Var);
+                            x6cVar.a(j, 1, a, 0, null);
+                            o09Var.y = true;
+                        }
                     }
-                    lp5Var.P(false);
-                    return;
                 }
-                return;
-            case 2:
-                zo5 zo5Var3 = (zo5) lp5Var.g.get(str);
-                if (zo5Var3 != null) {
-                    zo5Var3.c(null, null);
-                    return;
-                }
-                return;
-            case 3:
-                lp5Var.w.remove(str);
-                return;
-            default:
-                String x = lp5.x(str, "jpg");
-                String str2 = Utilities.a(str) + "." + x;
-                File file = new File(zc4.A(4), str2);
-                if (!file.exists()) {
-                    mp5 g = mp5.g(str);
-                    zo5 zo5Var4 = new zo5(lp5Var);
-                    zo5Var4.m = 1;
-                    zo5Var4.d = Utilities.a(str);
-                    zo5Var4.f = null;
-                    zo5Var4.i = g;
-                    zo5Var4.g = x;
-                    zo5Var4.j = null;
-                    byte b2 = g.p;
-                    if (b2 != 0) {
-                        zo5Var4.l = b2;
-                    }
-                    zo5Var4.e = str2;
-                    lp5Var.g.put(str2, zo5Var4);
-                    zo5Var4.q = new File(zc4.A(4), se4.p(Utilities.a(g.g), "_temp.jpg"));
-                    zo5Var4.p = file;
-                    yo5 yo5Var3 = new yo5(lp5Var, zo5Var4);
-                    zo5Var4.s = yo5Var3;
-                    lp5Var.o.add(yo5Var3);
-                    lp5Var.P(false);
-                    return;
-                }
-                return;
+                i3 = this.b;
+                this.e = i3;
+            }
+            return -1;
         }
+        int read2 = n83Var.read(bArr, i, Math.min(i3, i2));
+        if (read2 != -1) {
+            this.e -= read2;
+        }
+        return read2;
     }
 }

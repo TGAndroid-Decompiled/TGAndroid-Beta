@@ -1,68 +1,143 @@
 package defpackage;
 
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
-public final class kz7 implements Runnable {
-    public final byte a;
-    public final h08 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+public abstract class kz7 extends qb9 {
+    public static final Paint k3;
+    public static final Paint l3;
+    private static Path m3;
+    public static final Paint n3;
+    public final Paint f3;
+    public final Paint g3;
+    public int h3;
+    public gb8 i3;
+    public su2 j3;
 
-    public kz7(h08 h08Var, byte b) {
-        this.a = b;
-        this.b = h08Var;
+    static {
+        Paint paint = new Paint(1);
+        k3 = paint;
+        Paint paint2 = new Paint(1);
+        l3 = paint2;
+        paint.setColor(-2013265920);
+        paint2.setColor(-1996488705);
+        m3 = new Path();
+        n3 = new Paint(1);
     }
 
-    @Override
-    public final void run() {
-        int d;
-        byte b = this.a;
-        h08 h08Var = this.b;
-        switch (b) {
-            case 0:
-                k08 k08Var = h08Var.T0;
-                if (k08Var != null) {
-                    k08Var.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                new io8((e) new qu0(h08Var, (byte) 8), 14, true).show();
-                return;
-            case 2:
-                k08 k08Var2 = h08Var.T0;
-                if (k08Var2 != null) {
-                    k08Var2.invalidate();
-                    return;
-                }
-                return;
-            case 3:
-                h08Var.y0(false);
-                return;
-            default:
-                boolean z = fa8.e(h08Var.v1).k;
-                int i = 0;
-                while (true) {
-                    List list = v01.c;
-                    if (i < list.size()) {
-                        v01 v01Var = (v01) list.get(i);
-                        if (z) {
-                            d = v01Var.l();
-                        } else {
-                            d = v01Var.d();
-                        }
-                        String m = v01Var.m();
-                        m85 m85Var = new m85(h08Var, v01Var, d, (byte) 20);
-                        f08 f08Var = new f08(h08Var, h08Var.getContext());
-                        f08Var.setIcon(d);
-                        f08Var.setText(m);
-                        f08Var.setSelected(false);
-                        f08Var.setOnClickListener(new tt7(m85Var, (byte) 2));
-                        f08Var.setOnLongClickListener(new ys(h08Var, (byte) 6));
-                        h08Var.y1.a(f08Var, rwe.o(-1, 48));
-                        i++;
-                    } else {
-                        return;
-                    }
-                }
+    public kz7(Context context) {
+        super(context, null);
+        this.f3 = new Paint(1);
+        Paint paint = new Paint(1);
+        this.g3 = paint;
+        this.h3 = -1;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(2.0f));
+        setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
+        setLayoutManager(new r85(7));
+        setAdapter(new iz7(this, context));
+        setOverScrollMode(2);
+        setOnItemClickListener(new aj4(this, (byte) 14));
+    }
+
+    public static void F1(Canvas canvas, RectF rectF, int i) {
+        float f = rectF.left;
+        while (f <= rectF.right) {
+            float f2 = rectF.top;
+            while (f2 <= rectF.bottom) {
+                float f3 = i;
+                float f4 = f + f3;
+                float f5 = f2 + f3;
+                Paint paint = k3;
+                Canvas canvas2 = canvas;
+                canvas2.drawRect(f, f2, f4, f5, paint);
+                float f6 = i << 1;
+                float f7 = f + f6;
+                Paint paint2 = l3;
+                float f8 = f2;
+                canvas2.drawRect(f4, f8, f7, f5, paint2);
+                float f9 = f8 + f6;
+                canvas2.drawRect(f4, f5, f7, f9, paint);
+                canvas2.drawRect(f, f5, f4, f9, paint2);
+                canvas = canvas2;
+                f2 = f9;
+            }
+            f += i << 1;
+            canvas = canvas;
         }
+    }
+
+    public static void G1(float f, float f2, float f3, int i, Canvas canvas) {
+        Paint paint = n3;
+        paint.setColor(i);
+        if (paint.getAlpha() != 255) {
+            RectF rectF = gl.P;
+            rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
+            paint.setAlpha(255);
+            canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
+            m3.rewind();
+            m3.moveTo(rectF.centerX(), rectF.centerY());
+            m3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
+            m3.moveTo(rectF.centerX(), rectF.centerY());
+            m3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
+            m3.addArc(rectF, -45.0f, 180.0f);
+            canvas.save();
+            canvas.clipPath(m3);
+            F1(canvas, rectF, gl.M(4.0f));
+            canvas.restore();
+            paint.setColor(i);
+            canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
+            return;
+        }
+        canvas.drawCircle(f, f2, f3, paint);
+    }
+
+    public final void H1(boolean z, float f) {
+        float interpolation;
+        float f2;
+        if (z) {
+            interpolation = q53.g.getInterpolation(f);
+        } else {
+            interpolation = q53.i.getInterpolation(f);
+        }
+        float childCount = 1.0f / (getChildCount() - 1);
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (i == 0) {
+                if (interpolation == 1.0f) {
+                    f2 = 1.0f;
+                } else {
+                    f2 = 0.0f;
+                }
+                childAt.setAlpha(f2);
+            } else {
+                float f3 = i * childCount;
+                float min = Math.min(interpolation, f3) / f3;
+                childAt.setScaleX(min);
+                childAt.setScaleY(min);
+            }
+        }
+        invalidate();
+    }
+
+    public int getSelectedColorIndex() {
+        return this.h3;
+    }
+
+    public void setColorListener(su2 su2Var) {
+        this.j3 = su2Var;
+    }
+
+    public void setColorPalette(gb8 gb8Var) {
+        this.i3 = gb8Var;
+        getAdapter().f();
+    }
+
+    public void setSelectedColorIndex(int i) {
+        this.h3 = i;
+        getAdapter().f();
     }
 }

@@ -1,79 +1,78 @@
 package defpackage;
+public final class y6a extends d6 {
+    public final r7 a;
+    public final long b;
+    public final z6a c;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
-public final class y6a {
-    public final ImageReceiver a;
-    public int b;
-    public StaticLayout c;
-    public final TextPaint d;
-    public x7a e;
-    public final z6a f;
-
-    public y6a(z6a z6aVar) {
-        this.f = z6aVar;
-        ImageReceiver imageReceiver = new ImageReceiver(z6aVar);
-        this.a = imageReceiver;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        imageReceiver.A1 = true;
-        imageReceiver.q0(hl.M(6.0f));
-        textPaint.setColor(-1);
-        textPaint.setTextSize(hl.M(13.0f));
+    public y6a(z6a z6aVar, r7 r7Var, long j) {
+        this.c = z6aVar;
+        this.a = r7Var;
+        this.b = j;
     }
 
-    public final void a(int i) {
-        z6a z6aVar = this.f;
-        ArrayList arrayList = z6aVar.F;
-        if (i >= 0 && i < arrayList.size()) {
-            this.e = (x7a) arrayList.get(i);
-            boolean z = z6aVar.w;
-            ImageReceiver imageReceiver = this.a;
-            if (z) {
-                imageReceiver.I();
+    @Override
+    public final void b(int i) {
+        boolean w;
+        a8 a8Var;
+        a8 a8Var2;
+        z6a z6aVar = this.c;
+        w1b w1bVar = z6aVar.P1;
+        if (i == 1) {
+            hx5 hx5Var = z6aVar.U1;
+            if (hx5Var != null) {
+                hx5Var.v();
             }
-            x7a x7aVar = this.e;
-            TL_stories.StoryItem storyItem = x7aVar.a;
-            if (storyItem != null) {
-                pab.x(imageReceiver, storyItem);
+            hx5 I = hx5.I(z6aVar.c, z6aVar.H0, this.a);
+            z6aVar.U1 = I;
+            long e = yfc.h(z6aVar.a).e();
+            long j = this.b;
+            if (j == e) {
+                w = true;
+            } else if (j >= 0) {
+                w = false;
             } else {
-                y9b y9bVar = x7aVar.b;
-                g35[] g35VarArr = pab.a;
-                if (y9bVar.c.K) {
-                    imageReceiver.Z(mp5.g(y9bVar.f), "320_180", null, null, null, 0L, null, null, 0);
-                } else {
-                    imageReceiver.Z(mp5.g(y9bVar.e), "320_180", null, null, null, 0L, null, null, 0);
-                }
+                w = ae2.w(5, fg7.s1(z6aVar.a).M0(Long.valueOf(-j)));
             }
-            b();
-        }
-    }
-
-    public final void b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TL_stories.StoryItem storyItem = this.e.a;
-        if (storyItem != null) {
-            z6a.a(spannableStringBuilder, storyItem.views, false);
-        }
-        if (spannableStringBuilder.length() == 0) {
-            this.c = null;
-            return;
-        }
-        z6a z6aVar = this.f;
-        int i = (int) (z6aVar.K + 1.0f);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        TextPaint textPaint = this.d;
-        StaticLayout c = i4b.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, Integer.MAX_VALUE, 1, true);
-        this.c = c;
-        if (c.getLineCount() > 1) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
-            z6a.a(spannableStringBuilder2, this.e.a.views, true);
-            this.c = i4b.c(spannableStringBuilder2, textPaint, (int) (z6aVar.K + 1.0f), alignment, 0.0f, null, Integer.MAX_VALUE, 2, true);
+            a8 a8Var3 = new a8(0, I.d, I.e, false, false);
+            I.c(a8Var3);
+            I.k();
+            a8 g = I.g();
+            g.setText(ue6.M0(2131750146, null));
+            a8 g2 = I.g();
+            g2.setText(ue6.M0(2131750150, null));
+            a8 g3 = I.g();
+            g3.setText(ue6.M0(2131750145, null));
+            a8 g4 = I.g();
+            g4.setText(ue6.M0(2131750147, null));
+            if (w) {
+                I.k();
+                a8 g5 = I.g();
+                g5.setText(ue6.M0(2131750152, null));
+                a8 g6 = I.g();
+                g6.setText(ue6.M0(2131750151, null));
+                a8Var2 = g6;
+                a8Var = g5;
+            } else {
+                a8Var = null;
+                a8Var2 = null;
+            }
+            x6a x6aVar = new x6a(this, a8Var3, g, g2, g3, g4, w, a8Var, a8Var2);
+            x6aVar.run();
+            a8Var3.setOnClickListener(new b29(this, x6aVar, (byte) 9));
+            ty8.j(g, w1bVar, x6aVar, 1);
+            ty8.j(g2, w1bVar, x6aVar, 2);
+            ty8.j(g3, w1bVar, x6aVar, 4);
+            ty8.j(g4, w1bVar, x6aVar, 8);
+            if (w) {
+                ty8.j(a8Var, w1bVar, x6aVar, 256);
+                ty8.j(a8Var2, w1bVar, x6aVar, 512);
+            }
+            I.j0 = true;
+            I.O = false;
+            I.s = (short) 0;
+            I.c0();
+        } else if (i == -1) {
+            z6aVar.dismiss();
         }
     }
 }

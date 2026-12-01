@@ -1,26 +1,194 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.view.View;
 import android.widget.FrameLayout;
-public final class vyc extends FrameLayout {
-    public final xyc a;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class vyc extends e {
+    public final ArrayList a;
+    public ScrollView b;
+    public ImageView c;
+    public LinearLayout d;
+    public o51 e;
+    public Runnable f;
+    public boolean h;
 
-    public vyc(xyc xycVar, Context context) {
-        super(context);
-        this.a = xycVar;
+    public vyc() {
+        super(null);
+        this.a = new ArrayList();
+    }
+
+    public final void Y() {
+        ArrayList arrayList = this.a;
+        if (arrayList.size() != 12 && arrayList.size() != 24) {
+            return;
+        }
+        g0d g0dVar = new g0d(arrayList, new gpc(this, (byte) 20));
+        g0dVar.setCurrentAccount(this.currentAccount);
+        presentFragment(g0dVar);
+    }
+
+    public final void Z() {
+        LinearLayout linearLayout = this.d;
+        if (linearLayout != null) {
+            linearLayout.removeAllViews();
+            Context context = this.d.getContext();
+            ArrayList arrayList = this.a;
+            boolean z = true;
+            int size = (arrayList.size() + 1) / 2;
+            this.d.addView(oyc.i0(0, size, this.resourceProvider, context, arrayList), rxe.p(0, -2, 1.0f, 48));
+            this.d.addView(new View(context), rxe.o(10, 0));
+            this.d.addView(oyc.i0(size, arrayList.size(), this.resourceProvider, context, arrayList), rxe.p(0, -2, 1.0f, 48));
+            o51 o51Var = this.e;
+            if (o51Var != null) {
+                if (arrayList.size() != 12 && arrayList.size() != 24) {
+                    z = false;
+                }
+                o51Var.setEnabled(z);
+            }
+        }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        myc mycVar = this.a.j;
-        mycVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (mycVar.d()) {
-            postInvalidateOnAnimation();
+    public final View createView(Context context) {
+        int i;
+        int i2;
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setOccupyStatusBar(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        xtb.h(zsb.d6, this.resourceProvider, frameLayout);
+        this.fragmentView = frameLayout;
+        ScrollView scrollView = new ScrollView(context);
+        this.b = scrollView;
+        scrollView.setFillViewport(true);
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setClipToPadding(false);
+        this.b.setPadding(0, gl.M(96.0f), 0, 0);
+        frameLayout.addView(this.b, rxe.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(gl.M(36.0f), 0, gl.M(36.0f), gl.M(24.0f));
+        linearLayout.setClipToPadding(false);
+        this.b.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        ImageView imageView2 = this.c;
+        int i3 = zsb.G6;
+        xtb.s(imageView2, i3, this.resourceProvider, PorterDuff.Mode.SRC_IN);
+        this.c.setImageResource(2131231247);
+        ImageView imageView3 = this.c;
+        int i4 = zsb.i6;
+        xtb.R(imageView3, zsb.f0(zsb.v0(i4, this.resourceProvider), 3, -1), null, xtb.M(i4), this.resourceProvider);
+        this.c.setOnClickListener(new View.OnClickListener(this) {
+            public final vyc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                vyc vycVar = this.b;
+                switch (b) {
+                    case 0:
+                        vycVar.finishFragment();
+                        return;
+                    default:
+                        vycVar.Y();
+                        return;
+                }
+            }
+        });
+        frameLayout.addView(this.c, rxe.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
+        ne0 ne0Var = new ne0(context);
+        ne0Var.setAspectFit(true);
+        ne0Var.getImageReceiver().d = gl.u0();
+        nv6.d0(gl.u0()).f2(ne0Var, "RestrictedEmoji", "📝", "100_100");
+        ne0Var.getImageReceiver().N(1);
+        linearLayout.addView(ne0Var, rxe.t(100, 100, 1, 0, 0, 0, 12));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(gl.o());
+        textView.setGravity(1);
+        xtb.X(textView, i3, this.resourceProvider);
+        if (this.h) {
+            i = 2131742789;
+        } else {
+            i = 2131742712;
+        }
+        textView.setText(ue6.M0(i, null));
+        TextView m = vo8.m(linearLayout, textView, rxe.t(-1, -2, 1, 32, 0, 32, 10), context);
+        m.setTextSize(1, 14.0f);
+        m.setGravity(1);
+        xtb.X(m, zsb.z6, this.resourceProvider);
+        if (this.h) {
+            i2 = 2131742788;
+        } else {
+            i2 = 2131742711;
+        }
+        m.setText(ue6.M0(i2, null));
+        linearLayout.addView(m, rxe.t(-1, -2, 1, 32, 0, 32, 8));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.d = linearLayout2;
+        linearLayout2.setOrientation(0);
+        this.d.setGravity(1);
+        linearLayout.addView(this.d, rxe.t(-1, -2, 1, 4, 24, 4, 0));
+        linearLayout.addView(new View(context), rxe.l(1.0f, -1, 0));
+        o51 o51Var = new o51(this.resourceProvider, context, true);
+        this.e = o51Var;
+        o51Var.f();
+        this.e.setText(ue6.M0(2131742797, null));
+        this.e.setOnClickListener(new View.OnClickListener(this) {
+            public final vyc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                vyc vycVar = this.b;
+                switch (b) {
+                    case 0:
+                        vycVar.finishFragment();
+                        return;
+                    default:
+                        vycVar.Y();
+                        return;
+                }
+            }
+        });
+        linearLayout.addView(this.e, rxe.t(-1, 48, 1, 0, 24, 0, 0));
+        Z();
+        return this.fragmentView;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        ScrollView scrollView = this.b;
+        if (scrollView != null) {
+            scrollView.setPadding(i, gl.M(96.0f) + i2, i3, i4);
+        }
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
+            layoutParams.leftMargin = gl.M(4.0f) + i;
+            layoutParams.topMargin = gl.M(12.0f) + i2;
+            this.c.setLayoutParams(layoutParams);
         }
     }
 }

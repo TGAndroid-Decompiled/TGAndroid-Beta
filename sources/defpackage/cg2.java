@@ -1,27 +1,62 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class cg2 implements ne5 {
-    public final te5 a;
-    public final lg2 b;
+import android.os.SystemClock;
+public final class cg2 implements mp6 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public cg2(lg2 lg2Var, te5 te5Var) {
-        this.b = lg2Var;
-        this.a = te5Var;
-    }
-
-    @Override
-    public final void f(TLRPC.User user) {
-        this.b.w0(user.id, null, null, null, "", true, 0, false);
-    }
-
-    @Override
-    public final void g(int i, ArrayList arrayList) {
-        if (this.a.getParentActivity() == null) {
-            return;
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((ulb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
         }
-        lg2 lg2Var = this.b;
-        lg2Var.getMessagesController().l(lg2Var.n, lg2Var, arrayList, i, new gw(this, (byte) 6), new y42((byte) 1), null);
+    }
+
+    public final void b() {
+        if (!this.c) {
+            ((ulb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+            this.c = true;
+        }
+    }
+
+    @Override
+    public final void c(ak8 ak8Var) {
+        if (this.c) {
+            a(j());
+        }
+        this.e = ak8Var;
+    }
+
+    @Override
+    public final ak8 i() {
+        return (ak8) this.e;
+    }
+
+    @Override
+    public final long j() {
+        long j;
+        long j2 = this.a;
+        if (this.c) {
+            ((ulb) this.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+            ak8 ak8Var = (ak8) this.e;
+            if (ak8Var.a == 1.0f) {
+                j = ghc.T(elapsedRealtime);
+            } else {
+                j = elapsedRealtime * ak8Var.c;
+            }
+            return j + j2;
+        }
+        return j2;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
     }
 }

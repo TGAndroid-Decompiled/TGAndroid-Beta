@@ -1,40 +1,19 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-public final class qv2 implements Runnable {
+import java.util.Comparator;
+public final class qv2 implements Comparator {
     public final byte a;
-    public final wv2 b;
-    public final HashMap c;
-    public final HashMap d;
+    public final fg7 b;
+    public final int c;
 
-    public qv2(wv2 wv2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+    public qv2(fg7 fg7Var, int i, byte b) {
         this.a = b;
-        this.b = wv2Var;
-        this.c = hashMap;
-        this.d = hashMap2;
+        this.b = fg7Var;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                wv2 wv2Var = this.b;
-                Utilities.e.c(new qv2(wv2Var, this.c, this.d, (byte) 1));
-                if (!wv2Var.e) {
-                    wv2Var.e = true;
-                    uh7 messagesStorage = wv2Var.getMessagesStorage();
-                    messagesStorage.a.c(new ug7(messagesStorage, false, (byte) 0));
-                    return;
-                }
-                return;
-            default:
-                wv2 wv2Var2 = this.b;
-                HashMap hashMap = this.c;
-                HashMap hashMap2 = this.d;
-                wv2Var2.l0 = hashMap;
-                wv2Var2.m0 = hashMap2;
-                return;
-        }
+    public final int compare(java.lang.Object r10, java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qv2.compare(java.lang.Object, java.lang.Object):int");
     }
 }

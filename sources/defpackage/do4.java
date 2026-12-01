@@ -1,19 +1,21 @@
 package defpackage;
-public final class do4 extends lx2 {
-    public Object a;
-    public int b;
-    public final wn4 c;
-    public zn4 d;
 
-    public do4(wn4 wn4Var, kx2 kx2Var) {
-        super(kx2Var);
-        this.c = wn4Var;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
+public final class do4 extends ImageButton {
+    public final io4 a;
+
+    public do4(io4 io4Var, Context context) {
+        super(context);
+        this.a = io4Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.j(null, this);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.N) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

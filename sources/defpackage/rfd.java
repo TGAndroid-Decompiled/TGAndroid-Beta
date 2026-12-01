@@ -1,46 +1,35 @@
 package defpackage;
-public final class rfd extends zfd {
-    public final transient int r;
-    public final transient int s;
-    public final zfd w;
 
-    public rfd(zfd zfdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = zfdVar;
-        this.r = i;
-        this.s = i2;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class rfd {
+    public final ae1 a;
+
+    public rfd(ae1 ae1Var) {
+        this.a = ae1Var;
     }
 
-    @Override
-    public final Object get(int i) {
-        xdf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final zfd subList(int i, int i2) {
-        xdf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a() {
+        ae1 ae1Var = this.a;
+        nid nidVar = ae1Var.e;
+        if (nidVar != null) {
+            try {
+                le9 le9Var = ae1Var.j;
+                if (le9Var != null) {
+                    le9Var.u();
+                }
+                cid cidVar = (cid) nidVar;
+                Parcel R = cidVar.R();
+                int i = pqd.a;
+                R.writeInt(0);
+                cidVar.V(R, 1);
+            } catch (RemoteException e) {
+                ae1.m.a(e, "Unable to call %s on %s.", "onConnected", nid.class.getSimpleName());
+            }
+            ksd ksdVar = ae1Var.l;
+            if (ksdVar != null) {
+                dn2.L((dn2) ksdVar.b, new bsf(new bj8(3)));
+            }
+        }
     }
 }

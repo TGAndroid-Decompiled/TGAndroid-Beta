@@ -1,28 +1,18 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import java.util.concurrent.Executor;
 public abstract class f5f {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            j1c.a(view, charSequence);
-            return;
-        }
-        l1c l1cVar = l1c.w;
-        if (l1cVar != null && l1cVar.a == view) {
-            l1c.b(null);
-        }
-        if (TextUtils.isEmpty(charSequence)) {
-            l1c l1cVar2 = l1c.x;
-            if (l1cVar2 != null && l1cVar2.a == view) {
-                l1cVar2.a();
-            }
-            view.setOnLongClickListener(null);
-            view.setLongClickable(false);
-            view.setOnHoverListener(null);
-            return;
-        }
-        new l1c(view, charSequence);
+    public static rxd a(djb djbVar) {
+        mrd mrdVar = (mrd) uj7.c().a(mrd.class);
+        wof b = epf.b();
+        ?? zj7Var = new zj7((bxe) mrdVar.a.c(djbVar), (Executor) mrdVar.b.a.get());
+        ?? obj = new Object();
+        obj.c = aff.TYPE_THIN;
+        thb thbVar = new thb((byte) 20, false);
+        thbVar.c = djbVar.a();
+        thbVar.b = rff.NO_ERROR;
+        obj.d = new clf(thbVar);
+        ksb.c(1, new rd1(b, new px((df4) obj, 1), uff.ON_DEVICE_SUBJECT_SEGMENTATION_CREATE, b.c(), (byte) 5));
+        return zj7Var;
     }
 }

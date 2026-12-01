@@ -1,222 +1,98 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
 import android.view.View;
-import java.util.HashSet;
-public final class mz1 extends View implements qrb {
-    public LinearGradient E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public rl0 a;
-    public rl0 b;
-    public int c;
-    public int d;
-    public g15 e;
-    public int f;
-    public int h;
-    public final Paint n;
-    public LinearGradient r;
-    public LinearGradient s;
-    public trb w;
-    public final Paint x;
-    public LinearGradient y;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public interface mz1 {
+    void A1();
 
-    public mz1(Context context) {
-        super(context);
-        this.n = new Paint();
-        this.x = new Paint();
-    }
+    void B();
 
-    public final void a() {
-        this.a.setBounds(0, 0, getMeasuredWidth(), this.c);
-        this.b.setBounds(0, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight());
-        this.s = null;
-        this.r = null;
-    }
+    int B0();
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(this.f));
-    }
+    void C(boolean z);
 
-    public final LinearGradient b(boolean z) {
-        int i = this.h;
-        int o = fn2.o(i, (Color.alpha(i) << 1) / 3);
-        int o2 = fn2.o(this.h, 0);
-        if (z) {
-            return new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, o, o2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP);
-        }
-        return new LinearGradient(0.0f, getMeasuredHeight() - this.d, 0.0f, getMeasuredHeight(), new int[]{o2, o, i}, new float[]{0.0f, 0.18f, 1.0f}, Shader.TileMode.CLAMP);
-    }
+    TL_stories.StoryItem C0();
 
-    public final void c(ll0 ll0Var, ol0 ol0Var) {
-        jl0 c = ll0Var.c(this, null, false);
-        c.q(ol0Var);
-        rl0 rl0Var = new rl0(c);
-        this.a = rl0Var;
-        rl0Var.b(-hl.M(30.0f), true);
-        jl0 c2 = ll0Var.c(this, null, false);
-        c2.q(ol0Var);
-        rl0 rl0Var2 = new rl0(c2);
-        this.b = rl0Var2;
-        rl0Var2.b(hl.M(30.0f), true);
-    }
+    boolean E0(long j);
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Paint paint;
-        super.onDraw(canvas);
-        if (xrb.g1(this.w)) {
-            int w0 = xrb.w0(null, xrb.Ca, false);
-            int w02 = xrb.w0(null, xrb.Da, false);
-            int measuredHeight = getMeasuredHeight();
-            if (this.y == null || this.G != w0 || this.F != w02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
-                this.G = w0;
-                this.F = w02;
-                this.H = this.c;
-                this.I = this.d;
-                this.J = measuredHeight;
-                int[] iArr = {w0, w02, fn2.o(w02, 0)};
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-                this.E = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-            }
-            int i = this.c;
-            Paint paint2 = this.x;
-            if (i > 0 && this.a.H > 0) {
-                paint2.setShader(this.y);
-                paint2.setAlpha(this.a.H);
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint2);
-            }
-            if (this.d > 0) {
-                paint2.setShader(this.E);
-                paint2.setAlpha(255);
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
-            } else {
-                canvas2 = canvas;
-            }
-        } else {
-            canvas2 = canvas;
-            this.a.draw(canvas2);
-            this.b.draw(canvas2);
-        }
-        if (Color.alpha(this.h) != 0) {
-            int i2 = this.c;
-            Paint paint3 = this.n;
-            if (i2 > 0 && this.a.H > 0) {
-                LinearGradient linearGradient = this.r;
-                if (linearGradient == null) {
-                    linearGradient = b(true);
-                    this.r = linearGradient;
-                }
-                paint3.setShader(linearGradient);
-                paint3.setAlpha(this.a.H);
-                paint = paint3;
-                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint);
-            } else {
-                paint = paint3;
-            }
-            if (this.d > 0) {
-                LinearGradient linearGradient2 = this.s;
-                if (linearGradient2 == null) {
-                    linearGradient2 = b(false);
-                    this.s = linearGradient2;
-                }
-                paint.setShader(linearGradient2);
-                paint.setAlpha(255);
-                canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
-            }
-        }
-    }
+    void E1(boolean z);
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
+    void F1(int i, int i2, int i3, long j, long j2, boolean z);
 
-    public void setFadeHeightBottom(int i) {
-        this.b.b(i, true);
-    }
+    boolean G0();
 
-    public void setFadeHeightTop(int i) {
-        this.a.b(-i, true);
-    }
+    void G1();
 
-    public void setFadeTopAlpha(int i) {
-        rl0 rl0Var = this.a;
-        if (rl0Var.H != i) {
-            rl0Var.H = i;
-            invalidate();
-        }
-    }
+    void H0(CharSequence charSequence, boolean z, boolean z2);
 
-    public void setFadeZoneBottom(int i) {
-        if (this.d != i) {
-            this.d = i;
-            a();
-            invalidate();
-        }
-    }
+    void H1();
 
-    public void setFadeZoneTop(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a();
-            invalidate();
-        }
-    }
+    void I();
 
-    public void setIgnoreFastWay(boolean z) {
-        this.a.G = z;
-        this.b.G = z;
-    }
+    void I0();
 
-    public void setOverlayColor(int i) {
-        if (this.h != i) {
-            this.h = i;
-            this.s = null;
-            this.r = null;
-            invalidate();
-        }
-    }
+    dv1 J();
 
-    public void setResourcesProvider(trb trbVar) {
-        this.w = trbVar;
-    }
+    boolean K0();
 
-    public void setup(ll0 ll0Var) {
-        c(ll0Var, null);
-    }
+    void L();
 
-    public void setupColorKey(int i) {
-        this.f = i;
-        if (this.e == null) {
-            g15 g15Var = new g15();
-            this.e = g15Var;
-            g15Var.a(xrb.w0(null, i, false));
-            g15 g15Var2 = this.e;
-            setup(new ll0(g15Var2, g15Var2, g15Var2));
-        }
-    }
+    void O0();
 
-    @Override
-    public final void updateColors() {
-        int i;
-        g15 g15Var = this.e;
-        if (g15Var != null && (i = this.f) != -1) {
-            g15Var.a(xrb.w0(null, i, false));
-            invalidate();
-        }
-    }
+    void R1();
+
+    void W0();
+
+    void Y0();
+
+    void a();
+
+    void a1(View view, CharSequence charSequence, boolean z);
+
+    boolean b0();
+
+    void c0();
+
+    void c1(CharSequence charSequence);
+
+    boolean d1();
+
+    void e();
+
+    void e1();
+
+    void f0();
+
+    boolean i();
+
+    int j();
+
+    void j1();
+
+    TLRPC.Peer k();
+
+    void n();
+
+    void n0();
+
+    void o(float f);
+
+    void p(boolean z);
+
+    void r();
+
+    void s1();
+
+    void v();
+
+    void v1(int i);
+
+    void w(CharSequence charSequence, boolean z, int i, int i2, long j);
+
+    TLRPC.TL_channels_sendAsPeers x();
+
+    void y(float f, int i);
+
+    void z0(int i);
 }

@@ -1,11 +1,12 @@
 package defpackage;
-
-import android.os.Build;
 public abstract class m0f {
-    public static boolean a() {
-        if (Build.VERSION.SDK_INT >= 26) {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj != obj2) {
+            if (obj == null || !obj.equals(obj2)) {
+                return false;
+            }
             return true;
         }
-        return false;
+        return true;
     }
 }

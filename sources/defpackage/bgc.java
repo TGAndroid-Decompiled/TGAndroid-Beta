@@ -1,16 +1,39 @@
 package defpackage;
-public final class bgc {
-    public final byte a;
 
-    public bgc(byte b) {
-        this.a = b;
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
+public final class bgc extends hv3 {
+    public final byte F;
+    public final UserInfoActivity G;
+
+    public bgc(UserInfoActivity userInfoActivity, Context context, String str, int i, vsb vsbVar) {
+        super(context, str, true, false, i, vsbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
     }
 
-    public final java.lang.String a(int r10, int r11, byte[] r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bgc.a(int, int, byte[]):java.lang.String");
+    @Override
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.e0(true);
+                return;
+            case 1:
+                userInfoActivity.e0(true);
+                return;
+            default:
+                userInfoActivity.e0(true);
+                userInfoActivity.i0();
+                return;
+        }
     }
 
-    public final int b(java.lang.String r25, byte[] r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bgc.b(java.lang.String, byte[], int, int):int");
+    public bgc(UserInfoActivity userInfoActivity, Context context, String str, vsb vsbVar, byte b) {
+        super(context, str, false, false, -1, vsbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

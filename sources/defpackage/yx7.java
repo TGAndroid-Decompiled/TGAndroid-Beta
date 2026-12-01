@@ -1,51 +1,61 @@
 package defpackage;
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
-import android.view.View;
-public abstract class yx7 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
+import java.util.Calendar;
+import java.util.Locale;
+public final class yx7 {
+    public int a;
+    public int b;
 
-    public void a(emc emcVar, Object obj) {
-        emcVar.removeView(((mv) obj).b);
+    public yx7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
-    }
-
-    public CharSequence d(int i) {
-        return null;
-    }
-
-    public abstract Object e(emc emcVar, int i);
-
-    public boolean f(View view, Object obj) {
-        if (((mv) obj).b == view) {
-            return true;
-        }
-        return false;
-    }
-
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
+    public static String a(int i) {
+        String str;
+        String str2;
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        ue6 D0 = ue6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = ue6.c0;
+                    if (z) {
+                        str = "HH:mm";
+                    } else {
+                        str = "h:mm a";
+                    }
+                    if (z) {
+                        str2 = "HH:mm";
+                    } else {
+                        str2 = "h:mm a";
+                    }
+                    D0.c = ue6.k(str, str2, locale);
+                }
             }
         }
-        this.a.notifyChanged();
-    }
-
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
+        String format = D0.c.format(calendar.getTime());
+        if (i > 1440) {
+            return ue6.a0(null, null, 2131752721, format);
         }
+        return format;
     }
 
-    public void h(int i) {
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

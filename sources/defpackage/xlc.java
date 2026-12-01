@@ -1,63 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
 import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
-public abstract class xlc {
-    public static final yi a = new yi((byte) 20);
-    public static final yi b = new yi((byte) 21);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class xlc implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
+    public final WeakHashMap a = new WeakHashMap();
 
-    public static void a(Canvas canvas, b78 b78Var, uk7 uk7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = b78Var.getOutlineProvider();
-        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && b78Var.getClipToOutline() && outlineProvider != null) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (c == null) {
-                    c = new Path();
-                    d = new Outline();
-                    e = new Rect();
-                }
-                path = c;
-                outline = d;
-                rect = e;
-                outline.setEmpty();
-                rect.setEmpty();
-            } else {
-                path = new Path();
-                outline = new Outline();
-                rect = new Rect();
-            }
-            Path path2 = path;
-            outlineProvider.getOutline(b78Var, outline);
-            path2.rewind();
-            if (!outline.isEmpty() && outline.getRect(rect)) {
-                float radius = outline.getRadius();
-                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
-                float f = rect.left;
-                float f2 = rect.top;
-                if (i > 0) {
-                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
+    @Override
+    public final void onGlobalLayout() {
+        boolean z;
+        int i;
+        if (Build.VERSION.SDK_INT < 28) {
+            for (Map.Entry entry : this.a.entrySet()) {
+                View view = (View) entry.getKey();
+                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
+                if (view.isShown() && view.getWindowVisibility() == 0) {
+                    z = true;
                 } else {
-                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
+                    z = false;
                 }
-                int save = canvas.save();
-                canvas.clipPath(path2);
-                uk7Var.a(canvas);
-                canvas.restoreToCount(save);
-                return;
+                if (booleanValue != z) {
+                    if (z) {
+                        i = 16;
+                    } else {
+                        i = 32;
+                    }
+                    imc.h(i, view);
+                    entry.setValue(Boolean.valueOf(z));
+                }
             }
-            uk7Var.a(canvas);
-            return;
         }
-        uk7Var.a(canvas);
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
     }
 }

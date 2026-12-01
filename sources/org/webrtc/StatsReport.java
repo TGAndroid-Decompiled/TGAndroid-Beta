@@ -18,7 +18,7 @@ public class StatsReport {
             StringBuilder sb = new StringBuilder("[");
             sb.append(this.name);
             sb.append(": ");
-            return b00.k(sb, this.value, "]");
+            return m00.k(sb, this.value, "]");
         }
     }
 

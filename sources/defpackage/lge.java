@@ -1,17 +1,24 @@
 package defpackage;
-public final class lge implements cu7 {
-    public static final lge a = new Object();
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)));
+import android.os.Bundle;
+public final class lge extends ted {
+    public final sg0 g;
+
+    public lge(sg0 sg0Var, int i, Bundle bundle) {
+        super(sg0Var, i, bundle);
+        this.g = sg0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean a() {
+        this.g.o.a(zt2.f);
+        return true;
+    }
+
+    @Override
+    public final void b(zt2 zt2Var) {
+        sg0 sg0Var = this.g;
+        sg0Var.o.a(zt2Var);
+        sg0Var.s(zt2Var);
     }
 }

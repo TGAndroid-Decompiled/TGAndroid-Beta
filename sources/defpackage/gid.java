@@ -1,386 +1,243 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.MediaError;
-import com.google.android.gms.cast.MediaInfo;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class gid {
-    public static final String v;
-    public final rg6 a;
-    public final String b;
-    public er9 c;
-    public final List d;
-    public long e;
-    public o27 f;
-    public Long g;
-    public eb9 h;
-    public int i;
-    public final cjd j;
-    public final cjd k;
-    public final cjd l;
-    public final cjd m;
-    public final cjd n;
-    public final cjd o;
-    public final cjd p;
-    public final cjd q;
-    public final cjd r;
-    public final cjd s;
-    public final cjd t;
-    public final cjd u;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+public final class gid implements ev7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final pc4 f = new pc4("key", m00.n(ksb.o(ohd.class, new lgd(1))));
+    public static final pc4 g = new pc4("value", m00.n(ksb.o(ohd.class, new lgd(2))));
+    public static final aid h = aid.b;
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final h19 d = new h19(this, (byte) 1);
 
-    static {
-        Pattern pattern = sd1.a;
-        v = "urn:x-cast:com.google.cast.media";
+    public gid(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 
-    public gid() {
-        String str = v;
-        sd1.b(str);
-        this.b = str;
-        this.a = new rg6("MediaControlChannel", null);
-        this.d = DesugarCollections.synchronizedList(new ArrayList());
-        this.i = -1;
-        cjd cjdVar = new cjd(86400000L, "load");
-        this.j = cjdVar;
-        cjd cjdVar2 = new cjd(86400000L, "pause");
-        this.k = cjdVar2;
-        cjd cjdVar3 = new cjd(86400000L, "play");
-        this.l = cjdVar3;
-        cjd cjdVar4 = new cjd(86400000L, "stop");
-        cjd cjdVar5 = new cjd(10000L, "seek");
-        this.m = cjdVar5;
-        cjd cjdVar6 = new cjd(86400000L, "volume");
-        this.n = cjdVar6;
-        cjd cjdVar7 = new cjd(86400000L, "mute");
-        this.o = cjdVar7;
-        cjd cjdVar8 = new cjd(86400000L, "status");
-        this.p = cjdVar8;
-        cjd cjdVar9 = new cjd(86400000L, "activeTracks");
-        cjd cjdVar10 = new cjd(86400000L, "trackStyle");
-        cjd cjdVar11 = new cjd(86400000L, "queueInsert");
-        cjd cjdVar12 = new cjd(86400000L, "queueUpdate");
-        this.q = cjdVar12;
-        cjd cjdVar13 = new cjd(86400000L, "queueRemove");
-        cjd cjdVar14 = new cjd(86400000L, "queueReorder");
-        cjd cjdVar15 = new cjd(86400000L, "queueFetchItemIds");
-        this.r = cjdVar15;
-        cjd cjdVar16 = new cjd(86400000L, "queueFetchItemRange");
-        this.t = cjdVar16;
-        this.s = new cjd(86400000L, "queueFetchItems");
-        cjd cjdVar17 = new cjd(86400000L, "setPlaybackRate");
-        this.u = cjdVar17;
-        cjd cjdVar18 = new cjd(86400000L, "skipAd");
-        k(cjdVar);
-        k(cjdVar2);
-        k(cjdVar3);
-        k(cjdVar4);
-        k(cjdVar5);
-        k(cjdVar6);
-        k(cjdVar7);
-        k(cjdVar8);
-        k(cjdVar9);
-        k(cjdVar10);
-        k(cjdVar11);
-        k(cjdVar12);
-        k(cjdVar13);
-        k(cjdVar14);
-        k(cjdVar15);
-        k(cjdVar16);
-        k(cjdVar16);
-        k(cjdVar17);
-        k(cjdVar18);
-        d();
+    public static int j(pc4 pc4Var) {
+        ohd ohdVar = (ohd) pc4Var.b(ohd.class);
+        if (ohdVar != null) {
+            return ohdVar.zza();
+        }
+        throw new RuntimeException("Field has no @Protobuf config");
     }
 
-    public static zhd c(JSONObject jSONObject) {
-        MediaError.b(jSONObject);
-        ?? obj = new Object();
-        Pattern pattern = sd1.a;
-        if (jSONObject.has("customData")) {
-            jSONObject.optJSONObject("customData");
-        }
-        return obj;
+    @Override
+    public final ev7 a(pc4 pc4Var, Object obj) {
+        c(pc4Var, obj, true);
+        return this;
     }
 
-    public static int[] j(JSONArray jSONArray) {
-        if (jSONArray == null) {
-            return null;
-        }
-        int[] iArr = new int[jSONArray.length()];
-        for (int i = 0; i < jSONArray.length(); i++) {
-            iArr[i] = jSONArray.getInt(i);
-        }
-        return iArr;
-    }
-
-    public final void a(nid nidVar, int i, Integer num) {
-        JSONObject jSONObject = new JSONObject();
-        long l = l();
-        try {
-            jSONObject.put("requestId", l);
-            jSONObject.put("type", "QUEUE_UPDATE");
-            jSONObject.put("mediaSessionId", p());
-            if (i != 0) {
-                jSONObject.put("jump", i);
-            }
-            String b = cye.b(num);
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            int i2 = this.i;
-            if (i2 != -1) {
-                jSONObject.put("sequenceNumber", i2);
-            }
-        } catch (JSONException unused) {
-        }
-        n(l, jSONObject.toString());
-        this.q.a(l, new gbb(this, nidVar, false, (byte) 14));
-    }
-
-    public final long b(double d, long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime() - this.e;
-        if (elapsedRealtime < 0) {
-            elapsedRealtime = 0;
-        }
-        if (elapsedRealtime == 0) {
-            return j;
-        }
-        long j3 = j + ((long) (elapsedRealtime * d));
-        if (j2 > 0 && j3 > j2) {
-            return j2;
-        }
-        if (j3 < 0) {
-            return 0L;
-        }
-        return j3;
-    }
-
-    public final void d() {
-        this.e = 0L;
-        this.f = null;
-        for (cjd cjdVar : this.d) {
-            cjdVar.f(2002);
-        }
-    }
-
-    public final void e(String str, JSONObject jSONObject) {
-        if (jSONObject.has("sequenceNumber")) {
-            this.i = jSONObject.optInt("sequenceNumber", -1);
+    public final void b(pc4 pc4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
             return;
         }
-        rg6 rg6Var = this.a;
-        Log.w(rg6Var.a, rg6Var.d(str.concat(" message is missing a sequence number."), new Object[0]));
+        l((j(pc4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
     }
 
-    public final void f() {
-        eb9 eb9Var = this.h;
-        if (eb9Var != null) {
-            kd9 kd9Var = (kd9) eb9Var.b;
-            Iterator it = kd9Var.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = kd9Var.i.iterator();
-                while (it2.hasNext()) {
-                    ((jd9) it2.next()).c();
+    public final void c(pc4 pc4Var, Object obj, boolean z) {
+        if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (!z || charSequence.length() != 0) {
+                    l((j(pc4Var) << 3) | 2);
+                    byte[] bytes = charSequence.toString().getBytes(e);
+                    l(bytes.length);
+                    this.a.write(bytes);
                 }
-                return;
-            }
-            throw uv6.l(it);
-        }
-    }
-
-    public final void g() {
-        eb9 eb9Var = this.h;
-        if (eb9Var != null) {
-            kd9 kd9Var = (kd9) eb9Var.b;
-            Iterator it = kd9Var.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = kd9Var.i.iterator();
-                while (it2.hasNext()) {
-                    ((jd9) it2.next()).d();
+            } else if (obj instanceof Collection) {
+                for (Object obj2 : (Collection) obj) {
+                    c(pc4Var, obj2, false);
                 }
-                return;
-            }
-            throw uv6.l(it);
-        }
-    }
-
-    public final void h() {
-        eb9 eb9Var = this.h;
-        if (eb9Var != null) {
-            kd9 kd9Var = (kd9) eb9Var.b;
-            Iterator it = kd9Var.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = kd9Var.i.iterator();
-                while (it2.hasNext()) {
-                    ((jd9) it2.next()).e();
+            } else if (obj instanceof Map) {
+                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                    k(h, pc4Var, entry, false);
                 }
-                return;
-            }
-            throw uv6.l(it);
-        }
-    }
-
-    public final void i() {
-        eb9 eb9Var = this.h;
-        if (eb9Var != null) {
-            kd9 kd9Var = (kd9) eb9Var.b;
-            Iterator it = kd9Var.j.values().iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    if (!kd9Var.h()) {
-                        if (!kd9Var.h()) {
-                            throw null;
-                        }
-                        throw null;
-                    }
-                    throw null;
+            } else if (obj instanceof Double) {
+                b(pc4Var, ((Double) obj).doubleValue(), z);
+            } else if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (!z || floatValue != 0.0f) {
+                    l((j(pc4Var) << 3) | 5);
+                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
                 }
-                fhc.d();
-                return;
-            }
-            Iterator it2 = kd9Var.h.iterator();
-            if (!it2.hasNext()) {
-                Iterator it3 = kd9Var.i.iterator();
-                while (it3.hasNext()) {
-                    ((jd9) it3.next()).g();
-                }
-                return;
-            }
-            throw uv6.l(it2);
-        }
-    }
-
-    public final void k(cjd cjdVar) {
-        this.d.add(cjdVar);
-    }
-
-    public final long l() {
-        er9 er9Var = this.c;
-        if (er9Var == null) {
-            rg6 rg6Var = this.a;
-            Log.e(rg6Var.a, rg6Var.d("Attempt to generate requestId without a sink", new Object[0]));
-            return 0L;
-        }
-        return ((AtomicLong) er9Var.c).getAndIncrement();
-    }
-
-    public final void m() {
-        synchronized (this.d) {
-            for (cjd cjdVar : this.d) {
-                cjdVar.f(2002);
-            }
-        }
-        d();
-    }
-
-    public final void n(long j, String str) {
-        er9 er9Var = this.c;
-        if (er9Var == null) {
-            rg6 rg6Var = this.a;
-            Log.e(rg6Var.a, rg6Var.d("Attempt to send text message without a sink", new Object[0]));
-            return;
-        }
-        god godVar = (god) er9Var.b;
-        if (godVar != null) {
-            String str2 = this.b;
-            sd1.b(str2);
-            if (!TextUtils.isEmpty(str)) {
-                if (str.length() <= 524288) {
-                    tnb b = unb.b();
-                    b.a = new nld(godVar, str2, str, (byte) 1);
-                    b.d = (char) 8405;
-                    godVar.e(1, b.a()).addOnFailureListener(new ih2(er9Var, j, (byte) 8));
+            } else if (obj instanceof Number) {
+                i(pc4Var, ((Number) obj).longValue(), z);
+            } else if (obj instanceof Boolean) {
+                h(pc4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+            } else if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
                     return;
                 }
-                rg6 rg6Var2 = god.H;
-                Log.w(rg6Var2.a, rg6Var2.d("Message send failed. Message exceeds maximum size", new Object[0]));
-                wd6.i("Message exceeds maximum size524288");
+                l((j(pc4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+            } else {
+                dv7 dv7Var = (dv7) this.b.get(obj.getClass());
+                if (dv7Var != null) {
+                    k(dv7Var, pc4Var, obj, z);
+                    return;
+                }
+                yhc yhcVar = (yhc) this.c.get(obj.getClass());
+                if (yhcVar != null) {
+                    h19 h19Var = this.d;
+                    h19Var.b = false;
+                    h19Var.d = pc4Var;
+                    h19Var.c = z;
+                    yhcVar.a(obj, h19Var);
+                } else if (obj instanceof ehd) {
+                    h(pc4Var, ((ehd) obj).zza(), true);
+                } else if (obj instanceof Enum) {
+                    h(pc4Var, ((Enum) obj).ordinal(), true);
+                } else {
+                    k(aid.c, pc4Var, obj, z);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final ev7 d(pc4 pc4Var, boolean z) {
+        h(pc4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override
+    public final ev7 e(pc4 pc4Var, int i) {
+        h(pc4Var, i, true);
+        return this;
+    }
+
+    @Override
+    public final ev7 f(pc4 pc4Var, double d) {
+        b(pc4Var, d, true);
+        return this;
+    }
+
+    @Override
+    public final ev7 g(pc4 pc4Var, long j) {
+        i(pc4Var, j, true);
+        return this;
+    }
+
+    public final void h(pc4 pc4Var, int i, boolean z) {
+        if (!z || i != 0) {
+            ohd ohdVar = (ohd) pc4Var.b(ohd.class);
+            if (ohdVar != null) {
+                int ordinal = ohdVar.zzb().ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            return;
+                        }
+                        l((ohdVar.zza() << 3) | 5);
+                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+                        return;
+                    }
+                    l(ohdVar.zza() << 3);
+                    l((i << 1) ^ (i >> 31));
+                    return;
+                }
+                l(ohdVar.zza() << 3);
+                l(i);
                 return;
             }
-            wd6.i("The message payload cannot be null or empty");
-            return;
+            throw new RuntimeException("Field has no @Protobuf config");
         }
-        llb.g("Device is not connected");
     }
 
-    public final long o() {
-        MediaInfo mediaInfo;
-        MediaInfo mediaInfo2;
-        long j;
-        ov6 ov6Var;
-        o27 o27Var = this.f;
-        MediaInfo mediaInfo3 = null;
-        if (o27Var == null) {
-            mediaInfo = null;
-        } else {
-            mediaInfo = o27Var.a;
+    public final void i(pc4 pc4Var, long j, boolean z) {
+        if (!z || j != 0) {
+            ohd ohdVar = (ohd) pc4Var.b(ohd.class);
+            if (ohdVar != null) {
+                int ordinal = ohdVar.zzb().ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            return;
+                        }
+                        l((ohdVar.zza() << 3) | 1);
+                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+                        return;
+                    }
+                    l(ohdVar.zza() << 3);
+                    m((j << 1) ^ (j >> 63));
+                    return;
+                }
+                l(ohdVar.zza() << 3);
+                m(j);
+                return;
+            }
+            throw new RuntimeException("Field has no @Protobuf config");
         }
-        long j2 = 0;
-        if (mediaInfo != null && o27Var != null) {
-            Long l = this.g;
-            if (l != null) {
-                if (l.equals(4294967296000L)) {
-                    o27 o27Var2 = this.f;
-                    if (o27Var2.L != null) {
-                        long longValue = l.longValue();
-                        o27 o27Var3 = this.f;
-                        if (o27Var3 != null && (ov6Var = o27Var3.L) != null) {
-                            long j3 = ov6Var.b;
-                            j2 = !ov6Var.d ? b(1.0d, j3, -1L) : j3;
-                        }
-                        return Math.min(longValue, j2);
-                    }
-                    if (o27Var2 == null) {
-                        mediaInfo2 = null;
-                    } else {
-                        mediaInfo2 = o27Var2.a;
-                    }
-                    if (mediaInfo2 != null) {
-                        j = mediaInfo2.e;
-                    } else {
-                        j = 0;
-                    }
-                    if (j >= 0) {
-                        long longValue2 = l.longValue();
-                        o27 o27Var4 = this.f;
-                        if (o27Var4 != null) {
-                            mediaInfo3 = o27Var4.a;
-                        }
-                        if (mediaInfo3 != null) {
-                            j2 = mediaInfo3.e;
-                        }
-                        return Math.min(longValue2, j2);
-                    }
+    }
+
+    public final void k(dv7 dv7Var, pc4 pc4Var, Object obj, boolean z) {
+        t56 t56Var = new t56((byte) 1);
+        t56Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = t56Var;
+            dv7Var.a(obj, this);
+            this.a = outputStream;
+            long j = t56Var.b;
+            t56Var.close();
+            if (z && j == 0) {
+                return;
+            }
+            l((j(pc4Var) << 3) | 2);
+            m(j);
+            dv7Var.a(obj, this);
+        } catch (Throwable th) {
+            try {
+                t56Var.close();
+            } catch (Throwable th2) {
+                try {
+                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
+                } catch (Exception unused) {
                 }
-                return l.longValue();
-            } else if (this.e != 0) {
-                double d = o27Var.d;
-                long j4 = o27Var.h;
-                int i = o27Var.e;
-                if (d != 0.0d && i == 2) {
-                    return b(d, j4, mediaInfo.e);
-                }
-                return j4;
+            }
+            throw th;
+        }
+    }
+
+    public final void l(int i) {
+        while (true) {
+            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
+            OutputStream outputStream = this.a;
+            if (i2 != 0) {
+                outputStream.write((i & 127) | 128);
+                i >>>= 7;
+            } else {
+                outputStream.write(i & 127);
+                return;
             }
         }
-        return 0L;
     }
 
-    public final long p() {
-        o27 o27Var = this.f;
-        if (o27Var != null) {
-            return o27Var.b;
+    public final void m(long j) {
+        while (true) {
+            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
+            OutputStream outputStream = this.a;
+            if (i != 0) {
+                outputStream.write((((int) j) & 127) | 128);
+                j >>>= 7;
+            } else {
+                outputStream.write(((int) j) & 127);
+                return;
+            }
         }
-        throw new Exception();
     }
 }

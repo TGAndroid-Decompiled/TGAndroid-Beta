@@ -1,140 +1,183 @@
 package defpackage;
 
-import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
 import android.os.SystemClock;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class xb3 {
-    public final tj5 a;
-    public final HashMap b;
-    public final boolean c;
-    public final yb3 d;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.util.Pair;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.List;
+public final class xb3 extends Handler {
+    public final byte a = 1;
+    public boolean b;
+    public final Object c;
 
-    public xb3(yb3 yb3Var, tj5 tj5Var, boolean z) {
-        this.d = yb3Var;
-        this.a = tj5Var;
-        HashMap hashMap = new HashMap();
-        tdc n = tj5Var.a().n();
-        while (n.hasNext()) {
-            String str = (String) n.next();
-            Uri uri = (Uri) tj5Var.b.get(str);
-            uri.getClass();
-            hashMap.put(uri, new wb3(this.d, uri, str));
-        }
-        this.b = hashMap;
-        this.c = z;
+    public xb3(by6 by6Var, Looper looper) {
+        super(looper);
+        this.c = by6Var;
+        this.b = false;
     }
 
-    public final boolean a(long j, Uri uri, String str) {
-        Uri uri2;
-        HashMap hashMap = this.b;
-        u0f.p(hashMap.containsKey(uri));
-        wb3 wb3Var = (wb3) hashMap.get(uri);
-        wb3Var.getClass();
-        wb3Var.r = SystemClock.elapsedRealtime() + j;
-        yb3 yb3Var = this.d;
-        xi5 xi5Var = yb3Var.y;
-        if (((xi5Var == null || !xi5Var.k || str != null) && f(str, false)) || ((uri2 = yb3Var.I) != null && !uri.equals(uri2))) {
-            return true;
-        }
-        sq5 sq5Var = yb3Var.E;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        for (int i = 0; i < sq5Var.size(); i++) {
-            Uri b = ((tj5) sq5Var.get(i)).b();
-            xb3 xb3Var = (xb3) yb3Var.d.get(b);
-            xb3Var.getClass();
-            if (!xb3Var.c(elapsedRealtime, b)) {
-                yb3Var.I = b;
-                xb3Var.d(b, yb3Var.d(b));
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final ij5 b(Uri uri) {
-        HashMap hashMap = this.b;
-        u0f.p(hashMap.containsKey(uri));
-        wb3 wb3Var = (wb3) hashMap.get(uri);
-        wb3Var.getClass();
-        return wb3Var.e;
-    }
-
-    public final boolean c(long j, Uri uri) {
-        HashMap hashMap = this.b;
-        u0f.p(hashMap.containsKey(uri));
-        wb3 wb3Var = (wb3) hashMap.get(uri);
-        wb3Var.getClass();
-        if (j <= wb3Var.r) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d(Uri uri, Uri uri2) {
-        HashMap hashMap = this.b;
-        u0f.p(hashMap.containsKey(uri));
-        wb3 wb3Var = (wb3) hashMap.get(uri);
-        wb3Var.getClass();
-        wb3Var.c(uri2);
-    }
-
-    public final void e(Uri uri, boolean z) {
-        Uri uri2;
-        HashMap hashMap = this.b;
-        u0f.p(hashMap.containsKey(uri));
-        wb3 wb3Var = (wb3) hashMap.get(uri);
-        wb3Var.getClass();
-        if (z) {
-            uri2 = wb3Var.a();
-        } else {
-            uri2 = wb3Var.a;
-        }
-        wb3Var.c(uri2);
-    }
-
-    public final boolean f(String str, boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        tj5 tj5Var = this.a;
-        HashMap hashMap = this.b;
-        if (str != null) {
-            for (wb3 wb3Var : hashMap.values()) {
-                if (wb3Var.b.contains(str)) {
-                    wb3Var.r = 0L;
+    public final boolean a(Message message, sv6 sv6Var) {
+        Throwable iOException;
+        long min;
+        yb3 yb3Var = (yb3) message.obj;
+        if (yb3Var.b) {
+            int i = yb3Var.e + 1;
+            yb3Var.e = i;
+            ((zb3) this.c).i.getClass();
+            if (i <= 3) {
+                nd6 nd6Var = new nd6(yb3Var.a, sv6Var.a, SystemClock.elapsedRealtime());
+                nd6Var.d = sv6Var.b;
+                nd6Var.e = sv6Var.c;
+                nd6Var.f = SystemClock.elapsedRealtime() - yb3Var.c;
+                nd6Var.g = sv6Var.d;
+                od6 od6Var = new od6(nd6Var);
+                if (sv6Var.getCause() instanceof IOException) {
+                    iOException = (IOException) sv6Var.getCause();
+                } else {
+                    iOException = new IOException(sv6Var.getCause());
                 }
-            }
-        } else {
-            Iterator it = hashMap.values().iterator();
-            while (true) {
-                if (it.hasNext()) {
-                    wb3 wb3Var2 = (wb3) it.next();
-                    if (!wb3Var2.b.contains(tj5Var.d) && elapsedRealtime > wb3Var2.r) {
-                        str = (String) wb3Var2.b.iterator().next();
+                ncf ncfVar = ((zb3) this.c).i;
+                int i2 = yb3Var.e;
+                ncfVar.getClass();
+                while (iOException != null) {
+                    if (!(iOException instanceof m28) && !(iOException instanceof FileNotFoundException) && !(iOException instanceof kl5) && !(iOException instanceof vd6) && (!(iOException instanceof q83) || ((q83) iOException).a != 2008)) {
+                        iOException = iOException.getCause();
+                    } else {
+                        min = -9223372036854775807L;
                         break;
                     }
-                } else {
-                    str = null;
-                    break;
+                }
+                min = Math.min((i2 - 1) * 1000, 5000);
+                if (min != -9223372036854775807L) {
+                    synchronized (((zb3) this.c).o) {
+                        li4 li4Var = ((zb3) this.c).y;
+                        if (li4Var != null) {
+                            ((lr5) li4Var.b).c(od6Var);
+                        }
+                    }
+                    synchronized (this) {
+                        if (this.b) {
+                            return false;
+                        }
+                        sendMessageDelayed(Message.obtain(message), min);
+                        return true;
+                    }
                 }
             }
         }
-        if (str == null) {
-            return false;
+        return false;
+    }
+
+    public final synchronized void b() {
+        removeCallbacksAndMessages(null);
+        this.b = true;
+    }
+
+    @Override
+    public final void handleMessage(Message message) {
+        rv6 rv6Var;
+        od6 od6Var;
+        switch (this.a) {
+            case 0:
+                yb3 yb3Var = (yb3) message.obj;
+                try {
+                    int i = message.what;
+                    if (i != 1) {
+                        if (i == 2) {
+                            zb3 zb3Var = (zb3) this.c;
+                            rv6 p = zb3Var.k.p(zb3Var.l, (h74) yb3Var.d);
+                            synchronized (((zb3) this.c).o) {
+                                try {
+                                    li4 li4Var = ((zb3) this.c).y;
+                                    if (li4Var != null && (od6Var = p.b) != null) {
+                                        nd6 a = od6Var.a();
+                                        a.a = yb3Var.a;
+                                        a.f = SystemClock.elapsedRealtime() - yb3Var.c;
+                                        ((lr5) li4Var.b).c(new od6(a));
+                                    }
+                                } finally {
+                                }
+                            }
+                        } else {
+                            throw new RuntimeException();
+                        }
+                    } else {
+                        rv6Var = ((zb3) this.c).k.q((i74) yb3Var.d);
+                    }
+                } catch (sv6 e) {
+                    boolean a2 = a(message, e);
+                    rv6Var = e;
+                    if (a2) {
+                        return;
+                    }
+                } catch (Exception e2) {
+                    xkd.g("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
+                    rv6Var = e2;
+                }
+                ncf ncfVar = ((zb3) this.c).i;
+                long j = yb3Var.a;
+                ncfVar.getClass();
+                synchronized (this) {
+                    if (!this.b) {
+                        ((zb3) this.c).n.obtainMessage(message.what, Pair.create(yb3Var.d, rv6Var)).sendToTarget();
+                    }
+                }
+                return;
+            default:
+                by6 by6Var = (by6) this.c;
+                if (this.b) {
+                    switch (message.what) {
+                        case 1:
+                            u07.E(message.getData());
+                            String str = (String) message.obj;
+                            return;
+                        case 2:
+                            by6Var.b((PlaybackStateCompat) message.obj);
+                            return;
+                        case 3:
+                            by6Var.a((MediaMetadataCompat) message.obj);
+                            return;
+                        case 4:
+                            es6 es6Var = (es6) message.obj;
+                            return;
+                        case 5:
+                            List list = (List) message.obj;
+                            return;
+                        case 6:
+                            CharSequence charSequence = (CharSequence) message.obj;
+                            return;
+                        case 7:
+                            u07.E((Bundle) message.obj);
+                            return;
+                        case 8:
+                            by6Var.d();
+                            return;
+                        case 9:
+                            ((Integer) message.obj).getClass();
+                            return;
+                        case 10:
+                        default:
+                            return;
+                        case 11:
+                            ((Boolean) message.obj).getClass();
+                            return;
+                        case 12:
+                            ((Integer) message.obj).getClass();
+                            return;
+                    }
+                }
+                return;
         }
-        Uri b = tj5Var.b();
-        u0f.p(tj5Var.b.containsKey(str));
-        tj5Var.d = str;
-        Uri b2 = tj5Var.b();
-        yb3 yb3Var = this.d;
-        if (b.equals(yb3Var.I)) {
-            yb3Var.h(b2, z);
-        }
-        wb3 wb3Var3 = (wb3) hashMap.get(b);
-        wb3Var3.getClass();
-        wb3 wb3Var4 = (wb3) hashMap.get(b2);
-        wb3Var4.getClass();
-        wb3Var4.x = wb3Var3.x;
-        wb3Var3.x = false;
-        return true;
+    }
+
+    public xb3(zb3 zb3Var, Looper looper) {
+        super(looper);
+        this.c = zb3Var;
     }
 }

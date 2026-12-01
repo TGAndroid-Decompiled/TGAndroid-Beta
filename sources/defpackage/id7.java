@@ -1,56 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class id7 implements Runnable {
-    public final byte a;
-    public final ef7 b;
-    public final TLRPC.Dialog c;
+import j$.util.function.Consumer$CC;
+import java.util.ArrayList;
+import java.util.function.Consumer;
+public final class id7 implements Consumer {
+    public final fg7 a;
+    public final long b;
 
-    public id7(ef7 ef7Var, TLRPC.Dialog dialog, byte b) {
-        this.a = b;
-        this.b = ef7Var;
-        this.c = dialog;
+    public id7(fg7 fg7Var, long j) {
+        this.a = fg7Var;
+        this.b = j;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Dialog dialog = this.c;
-        ef7 ef7Var = this.b;
-        switch (b) {
-            case 0:
-                if (g11.a) {
-                    ed4.b("checkLastDialogMessage for " + dialog.id + " has not message");
-                }
-                if (ef7Var.getMediaDataController().T(dialog.id, 0L) == null) {
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) ef7Var.R.f(dialog.id);
-                    if (dialog2 == null) {
-                        if (g11.a) {
-                            ed4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
-                        }
-                        uh7 messagesStorage = ef7Var.getMessagesStorage();
-                        messagesStorage.a.c(new is6(messagesStorage, dialog.id, new id7(ef7Var, dialog, (byte) 2), (byte) 19));
-                        return;
-                    }
-                    if (g11.a) {
-                        StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
-                        sb.append(dialog.id);
-                        sb.append(" current dialog top message ");
-                        b00.q(dialog2.top_message, sb);
-                    }
-                    if (dialog2.top_message == 0) {
-                        ef7Var.V(3, dialog.id, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                ef7Var.U0.e(dialog.id);
-                return;
-            default:
-                ef7Var.V(3, dialog.id, false);
-                return;
-        }
+    public final void accept(Object obj) {
+        fg7 fg7Var = this.a;
+        fg7Var.getClass();
+        gl.d3(new za7(fg7Var, (ArrayList) obj, this.b, (byte) 2));
+    }
+
+    public final Consumer andThen(Consumer consumer) {
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

@@ -1,62 +1,65 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
+import android.graphics.RectF;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ag2 implements eg2 {
-    public final lg2 a;
+import org.telegram.ui.ProfileActivity;
+public final class ag2 implements RequestDelegate {
+    public final byte a;
 
-    public ag2(lg2 lg2Var) {
-        this.a = lg2Var;
+    public ag2(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void c(long j, TLObject tLObject) {
-        lg2 lg2Var = this.a;
-        ik6 ik6Var = lg2Var.K;
-        ArrayList arrayList = lg2Var.F;
-        if (ik6Var.f(j) == null) {
-            fg2 z0 = lg2Var.z0();
-            arrayList.add(tLObject);
-            lg2Var.K.k(j, tLObject);
-            Collections.sort(arrayList, new rf2(lg2Var, lg2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            lg2Var.C0(z0);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                return;
+            case 1:
+                gl.d3(new jc((byte) 10));
+                return;
+            case 2:
+                gl.d3(new hj1(tL_error, (byte) 1));
+                return;
+            case 3:
+                gl.d3(new nb7(tLObject, (byte) 1));
+                return;
+            case 4:
+                RectF rectF = ProfileActivity.Z6;
+                return;
+            case 5:
+                gl.d3(new jc((byte) 10));
+                return;
+            case 6:
+                gl.d3(new jc((byte) 10));
+                return;
+            case 7:
+                gl.d3(new jc((byte) 10));
+                return;
+            case 8:
+                gl.d3(new jc((byte) 10));
+                return;
+            case 9:
+                gl.d3(new jc((byte) 10));
+                return;
+            case 10:
+                gl.d3(new jc((byte) 10));
+                return;
+            case 11:
+                gl.d3(new jc((byte) 10));
+                return;
+            case 12:
+                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
+                return;
+            default:
+                VoIPService.lambda$callFailed$111(tLObject, tL_error);
+                return;
         }
     }
 
-    @Override
-    public final void d(long j) {
-        lg2 lg2Var = this.a;
-        ik6 ik6Var = lg2Var.K;
-        ArrayList arrayList = lg2Var.F;
-        if (ik6Var.f(j) == null) {
-            fg2 z0 = lg2Var.z0();
-            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
-            if (j > 0) {
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_channelParticipantBanned.peer = tL_peerUser;
-                tL_peerUser.user_id = j;
-            } else {
-                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                tL_channelParticipantBanned.peer = tL_peerChannel;
-                tL_peerChannel.channel_id = -j;
-            }
-            tL_channelParticipantBanned.date = lg2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantBanned.kicked_by = wec.h(lg2Var.getAccountInstance().a).n;
-            lg2Var.r.kicked_count++;
-            arrayList.add(tL_channelParticipantBanned);
-            lg2Var.K.k(j, tL_channelParticipantBanned);
-            Collections.sort(arrayList, new rf2(lg2Var, lg2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            lg2Var.C0(z0);
-        }
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
-    }
-
-    @Override
-    public final void b(long j) {
+    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

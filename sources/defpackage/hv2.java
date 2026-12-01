@@ -1,31 +1,59 @@
 package defpackage;
 
-import java.text.Collator;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class hv2 implements Comparator {
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
+public final class hv2 implements Runnable {
     public final byte a;
-    public final Collator b;
-    public final Object c;
+    public final ContactsActivity b;
 
-    public hv2(Object obj, Collator collator, byte b) {
+    public hv2(ContactsActivity contactsActivity, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = collator;
+        this.b = contactsActivity;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void run() {
+        float f;
+        int i;
         byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
+        ContactsActivity contactsActivity = this.b;
         switch (b) {
             case 0:
-                wv2 wv2Var = (wv2) obj3;
-                return collator.compare(jfc.k(wv2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), jfc.k(wv2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
+                contactsActivity.f0 = null;
+                return;
             default:
-                ik6 ik6Var = (ik6) obj3;
-                return collator.compare(jfc.k((TLRPC.User) ik6Var.f(((TLRPC.TL_contact) obj).user_id), true), jfc.k((TLRPC.User) ik6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+                z94 z94Var = contactsActivity.a;
+                if (contactsActivity.r) {
+                    f = 0.0f;
+                } else {
+                    f = 1.0f;
+                }
+                z94Var.c(f);
+                mv2 mv2Var = contactsActivity.b;
+                float f2 = z94Var.f;
+                ArrayList arrayList = mv2Var.O;
+                mv2Var.M = f2;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((v56) arrayList.get(i2)).setLetterProgress(f2);
+                }
+                mv2 mv2Var2 = contactsActivity.b;
+                if (contactsActivity.r) {
+                    i = 1;
+                } else {
+                    i = 2;
+                }
+                mv2Var2.Y(i, false);
+                contactsActivity.d.z0(0);
+                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(q53.h).withEndAction(new hv2(contactsActivity, (byte) 0));
+                contactsActivity.f0 = withEndAction;
+                withEndAction.start();
+                if (contactsActivity.r) {
+                    z94Var.e = (byte) 80;
+                    z94Var.a(1.0f);
+                    return;
+                }
+                return;
         }
     }
 }

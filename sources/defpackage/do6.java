@@ -1,700 +1,532 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.util.SparseArray;
 import j$.util.DesugarCollections;
-import java.math.RoundingMode;
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
-import java.util.UUID;
-public final class do6 implements p84 {
-    public static final byte[] r0 = {49, 10, 48, 48, 58, 48, 48, 58, 48, 48, 44, 48, 48, 48, 32, 45, 45, 62, 32, 48, 48, 58, 48, 48, 58, 48, 48, 44, 48, 48, 48, 10};
-    public static final byte[] s0;
-    public static final byte[] t0;
-    public static final byte[] u0;
-    public static final UUID v0;
-    public static final Map w0;
-    public zn6 A;
-    public co6 B;
-    public boolean C;
-    public int D;
-    public long E;
-    public final SparseArray F;
-    public boolean G;
-    public long H;
-    public int I;
-    public long J;
-    public long K;
-    public int L;
-    public boolean M;
-    public long N;
-    public long O;
-    public long P;
-    public boolean Q;
-    public long R;
-    public boolean S;
-    public long T;
-    public boolean U;
-    public byte V;
-    public long W;
-    public long X;
-    public int Y;
-    public int Z;
-    public final kb3 a;
-    public int[] a0;
-    public final ahc b;
-    public int b0;
-    public final SparseArray c;
-    public int c0;
-    public final LongSparseArray d;
-    public int d0;
-    public final boolean e;
-    public int e0;
-    public final boolean f;
-    public boolean f0;
-    public final boolean g;
-    public long g0;
-    public final nib h;
-    public int h0;
-    public final i18 i;
-    public int i0;
-    public final i18 j;
-    public int j0;
-    public final i18 k;
-    public boolean k0;
-    public final i18 l;
-    public boolean l0;
-    public final i18 m;
-    public boolean m0;
-    public final i18 n;
-    public short n0;
-    public final i18 o;
-    public byte o0;
-    public final i18 p;
-    public boolean p0;
-    public final i18 q;
-    public r84 q0;
-    public final i18 r;
-    public ByteBuffer s;
-    public long t;
-    public long u;
-    public long v;
-    public long w;
-    public long x;
-    public boolean y;
-    public boolean z;
+import java.util.TreeSet;
+import org.telegram.tgnet.tl.TL_iv;
+public final class do6 extends yvd {
+    public final ArrayList a;
+    public TL_iv.RichText b;
+    public final ArrayList c = new ArrayList();
+    public final StringBuilder d = new StringBuilder();
+    public final ko6 e = new ko6(new tff((byte) 20), new tk2((byte) 28));
+    public final ArrayDeque f;
 
-    static {
-        String str = egc.a;
-        s0 = "Format: Start, End, ReadOrder, Layer, Style, Name, MarginL, MarginR, MarginV, Effect, Text".getBytes(StandardCharsets.UTF_8);
-        t0 = new byte[]{68, 105, 97, 108, 111, 103, 117, 101, 58, 32, 48, 58, 48, 48, 58, 48, 48, 58, 48, 48, 44, 48, 58, 48, 48, 58, 48, 48, 58, 48, 48, 44};
-        u0 = new byte[]{87, 69, 66, 86, 84, 84, 10, 10, 48, 48, 58, 48, 48, 58, 48, 48, 46, 48, 48, 48, 32, 45, 45, 62, 32, 48, 48, 58, 48, 48, 58, 48, 48, 46, 48, 48, 48, 10};
-        v0 = new UUID(72057594037932032L, -9223371306706625679L);
-        HashMap hashMap = new HashMap();
-        dp1.q(0, hashMap, "htc_video_rotA-000", 90, "htc_video_rotA-090");
-        dp1.q(180, hashMap, "htc_video_rotA-180", 270, "htc_video_rotA-270");
-        w0 = DesugarCollections.unmodifiableMap(hashMap);
+    public do6(ArrayList arrayList, ArrayDeque arrayDeque) {
+        this.a = arrayList;
+        this.f = arrayDeque;
     }
 
-    public do6(nib nibVar, int i) {
-        boolean z;
-        kb3 kb3Var = new kb3();
-        this.u = -1L;
-        this.v = -9223372036854775807L;
-        this.w = -9223372036854775807L;
-        this.x = -9223372036854775807L;
-        this.H = -9223372036854775807L;
-        this.I = -1;
-        this.J = -1L;
-        this.K = -1L;
-        this.L = -1;
-        this.N = -1L;
-        this.O = -1L;
-        this.P = -1L;
-        this.R = -1L;
-        this.T = -9223372036854775807L;
-        this.a = kb3Var;
-        kb3Var.d = new zh4(this, (byte) 14);
-        this.h = nibVar;
-        this.F = new SparseArray();
-        if ((i & 1) == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.e = z;
-        this.g = (i & 2) == 0;
-        this.f = true;
-        this.b = new ahc();
-        this.d = new LongSparseArray();
-        this.c = new SparseArray();
-        this.k = new i18(4);
-        this.l = new i18(ByteBuffer.allocate(4).putInt(-1).array());
-        this.m = new i18(4);
-        this.i = new i18(hkd.a);
-        this.j = new i18(4);
-        this.n = new i18();
-        this.o = new i18();
-        this.p = new i18(8);
-        this.q = new i18();
-        this.r = new i18();
-        this.a0 = new int[1];
-        this.z = true;
-    }
-
-    public static byte[] j(long j, long j2, String str) {
-        boolean z;
-        if (j != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u0f.f(z);
-        int i = (int) (j / 3600000000L);
-        long j3 = j - (i * 3600000000L);
-        int i2 = (int) (j3 / 60000000);
-        long j4 = j3 - (i2 * 60000000);
-        int i3 = (int) (j4 / 1000000);
-        String format = String.format(Locale.US, str, Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf((int) ((j4 - (i3 * 1000000)) / j2)));
-        String str2 = egc.a;
-        return format.getBytes(StandardCharsets.UTF_8);
-    }
-
-    @Override
-    public final int b(q84 q84Var, w11 w11Var) {
-        int i = 0;
-        this.U = false;
-        boolean z = true;
-        while (z) {
-            if (this.U) {
-                return 0;
+    public static void A(ArrayList arrayList, List list, int i) {
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            if (obj instanceof bo6) {
+                list.add(((bo6) obj).a);
+            } else if (obj instanceof co6) {
+                C((co6) obj, list, i);
             }
-            ob3 ob3Var = (ob3) q84Var;
-            boolean a = this.a.a(ob3Var);
-            if (a) {
-                long j = ob3Var.d;
-                if (this.Q) {
-                    this.R = j;
-                    w11Var.a = this.P;
-                    this.Q = false;
-                    return 1;
-                }
-                if (this.S) {
-                    long j2 = this.R;
-                    if (j2 != -1) {
-                        w11Var.a = j2;
-                        this.R = -1L;
-                        return 1;
-                    }
-                }
-                long j3 = ((ob3) q84Var).d;
-                if (this.M) {
-                    this.O = j3;
-                    w11Var.a = this.N;
-                    this.M = false;
-                    return 1;
-                } else if (this.C) {
-                    long j4 = this.O;
-                    if (j4 != -1) {
-                        w11Var.a = j4;
-                        this.O = -1L;
-                        return 1;
-                    }
-                } else {
-                    continue;
-                }
-            }
-            z = a;
         }
-        while (true) {
-            SparseArray sparseArray = this.c;
-            if (i < sparseArray.size()) {
-                co6 co6Var = (co6) sparseArray.valueAt(i);
-                co6Var.d0.getClass();
-                dac dacVar = co6Var.W;
-                if (dacVar != null) {
-                    dacVar.a(co6Var.d0, co6Var.l);
+    }
+
+    public static int B(em6 em6Var) {
+        qpb qpbVar;
+        String str;
+        em6 em6Var2 = (em6) em6Var.c;
+        if (em6Var2 instanceof f28) {
+            em6 em6Var3 = (em6) em6Var2.c;
+            if ((em6Var3 instanceof qpb) && (str = (qpbVar = (qpb) em6Var3).g) != null) {
+                int i = 3;
+                if (str.length() >= 3) {
+                    int i2 = 0;
+                    if (str.charAt(0) == '[' && str.charAt(2) == ']') {
+                        char charAt = str.charAt(1);
+                        if (charAt != ' ') {
+                            if (charAt == 'x' || charAt == 'X') {
+                                i2 = 1;
+                            } else {
+                                return -1;
+                            }
+                        }
+                        if (str.length() > 3 && str.charAt(3) == ' ') {
+                            i = 4;
+                        }
+                        qpbVar.g = str.substring(i);
+                        return i2;
+                    }
+                    return -1;
                 }
-                i++;
-            } else {
                 return -1;
             }
+            return -1;
+        }
+        return -1;
+    }
+
+    public static void C(co6 co6Var, List list, int i) {
+        String lowerCase;
+        String str;
+        boolean z;
+        TL_iv.RichText l;
+        hl5 hl5Var = co6Var.a;
+        ArrayList arrayList = co6Var.c;
+        String str2 = hl5Var.a;
+        if (str2 == null) {
+            lowerCase = "";
+        } else {
+            lowerCase = str2.toLowerCase();
+        }
+        if (i >= 64) {
+            A(arrayList, list, i + 1);
+            return;
+        }
+        switch (lowerCase.hashCode()) {
+            case -1857640538:
+                if (lowerCase.equals("summary")) {
+                    return;
+                }
+                break;
+            case -1268861541:
+                str = "footer";
+                lowerCase.equals(str);
+                break;
+            case -1221270899:
+                str = "header";
+                lowerCase.equals(str);
+                break;
+            case -732377866:
+                str = "article";
+                lowerCase.equals(str);
+                break;
+            case 112:
+                str = "p";
+                lowerCase.equals(str);
+                break;
+            case 99473:
+                str = "div";
+                lowerCase.equals(str);
+                break;
+            case 108835:
+                str = "nav";
+                lowerCase.equals(str);
+                break;
+            case 3343801:
+                str = "main";
+                lowerCase.equals(str);
+                break;
+            case 93111608:
+                str = "aside";
+                lowerCase.equals(str);
+                break;
+            case 1557721666:
+                if (lowerCase.equals("details")) {
+                    TL_iv.pageBlockDetails pageblockdetails = new TL_iv.pageBlockDetails();
+                    Map map = hl5Var.c;
+                    int i2 = 0;
+                    if (map != null && map.containsKey("open")) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    pageblockdetails.open = z;
+                    pageblockdetails.title = new TL_iv.textEmpty();
+                    ArrayList arrayList2 = new ArrayList();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        boolean z2 = obj instanceof co6;
+                        if (z2) {
+                            co6 co6Var2 = (co6) obj;
+                            if ("summary".equalsIgnoreCase(co6Var2.a.a)) {
+                                StringBuilder sb = new StringBuilder();
+                                w(sb, co6Var2.c);
+                                String trim = sb.toString().trim();
+                                if (trim.isEmpty()) {
+                                    l = new TL_iv.textEmpty();
+                                } else {
+                                    l = ho6.l(trim);
+                                }
+                                pageblockdetails.title = l;
+                            }
+                        }
+                        if (obj instanceof bo6) {
+                            arrayList2.add(((bo6) obj).a);
+                        } else if (z2) {
+                            C((co6) obj, arrayList2, i + 1);
+                        }
+                    }
+                    pageblockdetails.blocks.addAll(arrayList2);
+                    list.add(pageblockdetails);
+                    return;
+                }
+                break;
+            case 1970241253:
+                str = "section";
+                lowerCase.equals(str);
+                break;
+        }
+        A(arrayList, list, i + 1);
+    }
+
+    public static void w(StringBuilder sb, ArrayList arrayList) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj instanceof bo6) {
+                TL_iv.PageBlock pageBlock = ((bo6) obj).a;
+                if (pageBlock instanceof TL_iv.pageBlockParagraph) {
+                    if (sb.length() > 0) {
+                        sb.append('\n');
+                    }
+                    sb.append(ho6.o(((TL_iv.pageBlockParagraph) pageBlock).text));
+                } else if (pageBlock instanceof TL_iv.pageBlockHeader) {
+                    if (sb.length() > 0) {
+                        sb.append('\n');
+                    }
+                    sb.append(ho6.o(((TL_iv.pageBlockHeader) pageBlock).text));
+                } else if (pageBlock instanceof TL_iv.pageBlockSubheader) {
+                    if (sb.length() > 0) {
+                        sb.append('\n');
+                    }
+                    sb.append(ho6.o(((TL_iv.pageBlockSubheader) pageBlock).text));
+                }
+            } else if (obj instanceof co6) {
+                w(sb, ((co6) obj).c);
+            }
+        }
+    }
+
+    public static void z(ArrayList arrayList, List list) {
+        List unmodifiableList;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            hl5 hl5Var = (hl5) it.next();
+            arrayList.add(hl5Var);
+            ArrayList arrayList2 = hl5Var.f;
+            if (arrayList2 == null) {
+                unmodifiableList = Collections.EMPTY_LIST;
+            } else {
+                unmodifiableList = DesugarCollections.unmodifiableList(arrayList2);
+            }
+            z(arrayList, unmodifiableList);
         }
     }
 
     @Override
-    public final boolean c(q84 q84Var) {
-        long p0;
-        int i;
-        ed edVar = new ed((byte) 16);
-        i18 i18Var = (i18) edVar.c;
-        ob3 ob3Var = (ob3) q84Var;
-        long j = ob3Var.c;
-        int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
-        long j2 = 1024;
-        if (i2 != 0 && j <= 1024) {
-            j2 = j;
+    public final void a(uk0 uk0Var) {
+        for (TL_iv.RichText richText : ho6.p(ho6.n(uk0Var, null))) {
+            TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+            pageblockblockquote.text = richText;
+            pageblockblockquote.caption = new TL_iv.textEmpty();
+            x(pageblockblockquote);
         }
-        int i3 = (int) j2;
-        ob3Var.d(i18Var.a, 0, 4, false);
-        long C = i18Var.C();
-        edVar.b = 4;
-        while (true) {
-            if (C != 440786851) {
-                int i4 = edVar.b + 1;
-                edVar.b = i4;
-                if (i4 == i3) {
+    }
+
+    @Override
+    public final void b(s11 s11Var) {
+        TL_iv.pageBlockList pageblocklist = new TL_iv.pageBlockList();
+        for (em6 em6Var = (em6) s11Var.c; em6Var != null; em6Var = (em6) em6Var.f) {
+            if (em6Var instanceof na6) {
+                int B = B(em6Var);
+                TL_iv.TL_pageListItemText tL_pageListItemText = new TL_iv.TL_pageListItemText();
+                if (B >= 0) {
+                    boolean z = true;
+                    tL_pageListItemText.checkbox = true;
+                    if (B != 1) {
+                        z = false;
+                    }
+                    tL_pageListItemText.checked = z;
+                }
+                tL_pageListItemText.text = ho6.b(ho6.n(em6Var, pageblocklist));
+                pageblocklist.items.add(tL_pageListItemText);
+            }
+        }
+        x(pageblocklist);
+    }
+
+    @Override
+    public final void f(lc4 lc4Var) {
+        TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
+        pageblockpreformatted.text = ho6.b(ho6.l(lc4Var.k));
+        String str = lc4Var.j;
+        if (str == null) {
+            str = "";
+        }
+        pageblockpreformatted.language = str;
+        x(pageblockpreformatted);
+    }
+
+    @Override
+    public final void g(ni5 ni5Var) {
+        TL_iv.RichText b = ho6.b(ho6.n(ni5Var, null));
+        if (this.c.isEmpty()) {
+            this.b = b;
+        }
+        switch (ni5Var.g) {
+            case 1:
+                TL_iv.pageBlockHeading1 pageblockheading1 = new TL_iv.pageBlockHeading1();
+                pageblockheading1.text = b;
+                x(pageblockheading1);
+                return;
+            case 2:
+                TL_iv.pageBlockHeading2 pageblockheading2 = new TL_iv.pageBlockHeading2();
+                pageblockheading2.text = b;
+                x(pageblockheading2);
+                return;
+            case 3:
+                TL_iv.pageBlockHeading3 pageblockheading3 = new TL_iv.pageBlockHeading3();
+                pageblockheading3.text = b;
+                x(pageblockheading3);
+                return;
+            case 4:
+                TL_iv.pageBlockHeading4 pageblockheading4 = new TL_iv.pageBlockHeading4();
+                pageblockheading4.text = b;
+                x(pageblockheading4);
+                return;
+            case 5:
+                TL_iv.pageBlockHeading5 pageblockheading5 = new TL_iv.pageBlockHeading5();
+                pageblockheading5.text = b;
+                x(pageblockheading5);
+                return;
+            case 6:
+                TL_iv.pageBlockHeading6 pageblockheading6 = new TL_iv.pageBlockHeading6();
+                pageblockheading6.text = b;
+                x(pageblockheading6);
+                return;
+            default:
+                TL_iv.pageBlockHeader pageblockheader = new TL_iv.pageBlockHeader();
+                pageblockheader.text = b;
+                x(pageblockheader);
+                return;
+        }
+    }
+
+    @Override
+    public final void h(el5 el5Var) {
+        StringBuilder sb = this.d;
+        String str = el5Var.g;
+        if (str == null) {
+            return;
+        }
+        try {
+            this.e.b(sb, str);
+        } catch (Throwable th) {
+            zd4.g(th, true);
+            sb.append(str);
+        }
+    }
+
+    @Override
+    public final void j(js5 js5Var) {
+        TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
+        pageblockpreformatted.text = ho6.b(ho6.l(js5Var.g));
+        pageblockpreformatted.language = "";
+        x(pageblockpreformatted);
+    }
+
+    @Override
+    public final void k(ga6 ga6Var) {
+        boolean z;
+        if (ga6Var instanceof zmb) {
+            TL_iv.pageBlockTable pageblocktable = new TL_iv.pageBlockTable();
+            pageblocktable.bordered = true;
+            pageblocktable.title = new TL_iv.textEmpty();
+            for (em6 em6Var = (em6) ((zmb) ga6Var).c; em6Var != null; em6Var = (em6) em6Var.f) {
+                boolean z2 = em6Var instanceof knb;
+                if (z2 || (em6Var instanceof bnb)) {
+                    for (em6 em6Var2 = (em6) em6Var.c; em6Var2 != null; em6Var2 = (em6) em6Var2.f) {
+                        if (em6Var2 instanceof bob) {
+                            ArrayList<TL_iv.pageTableRow> arrayList = pageblocktable.rows;
+                            TL_iv.pageTableRow pagetablerow = new TL_iv.pageTableRow();
+                            for (em6 em6Var3 = (em6) ((bob) em6Var2).c; em6Var3 != null; em6Var3 = (em6) em6Var3.f) {
+                                if (em6Var3 instanceof inb) {
+                                    ArrayList<TL_iv.pageTableCell> arrayList2 = pagetablerow.cells;
+                                    inb inbVar = (inb) em6Var3;
+                                    TL_iv.pageTableCell pagetablecell = new TL_iv.pageTableCell();
+                                    if (!z2 && !inbVar.g) {
+                                        z = false;
+                                    } else {
+                                        z = true;
+                                    }
+                                    pagetablecell.header = z;
+                                    gnb gnbVar = inbVar.h;
+                                    if (gnbVar == gnb.b) {
+                                        pagetablecell.align_center = true;
+                                    } else if (gnbVar == gnb.c) {
+                                        pagetablecell.align_right = true;
+                                    }
+                                    pagetablecell.text = ho6.b(ho6.n(inbVar, null));
+                                    pagetablecell.flags |= 128;
+                                    arrayList2.add(pagetablecell);
+                                }
+                            }
+                            arrayList.add(pagetablerow);
+                        }
+                    }
+                }
+            }
+            x(pageblocktable);
+        } else if (ga6Var instanceof vx5) {
+            TL_iv.PageBlock pageblockparagraph = new TL_iv.pageBlockParagraph();
+            pageblockparagraph.text = ho6.h(((vx5) ga6Var).g);
+            x(pageblockparagraph);
+        } else {
+            v(ga6Var);
+        }
+    }
+
+    @Override
+    public final void m(defpackage.hy7 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.do6.m(hy7):void");
+    }
+
+    @Override
+    public final void n(f28 f28Var) {
+        for (TL_iv.RichText richText : ho6.p(ho6.n(f28Var, null))) {
+            TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
+            pageblockparagraph.text = richText;
+            x(pageblockparagraph);
+        }
+    }
+
+    @Override
+    public final void p(isb isbVar) {
+        x(new TL_iv.pageBlockDivider());
+    }
+
+    public final void x(TL_iv.PageBlock pageBlock) {
+        StringBuilder sb = this.d;
+        int length = sb.length();
+        sb.append((char) 1);
+        sb.length();
+        this.c.add(new bo6(length, pageBlock));
+    }
+
+    public final void y() {
+        List unmodifiableList;
+        StringBuilder sb = this.d;
+        ArrayList arrayList = new ArrayList();
+        try {
+            ko6 ko6Var = this.e;
+            int length = sb.length();
+            hl5 hl5Var = ko6Var.b;
+            while (true) {
+                hl5 hl5Var2 = hl5Var.e;
+                if (hl5Var2 == null) {
                     break;
                 }
-                ob3Var.d(i18Var.a, 0, 1, false);
-                C = ((C << 8) & (-256)) | (i18Var.a[0] & 255);
-            } else {
-                long p02 = edVar.p0(ob3Var);
-                long j3 = edVar.b;
-                if (p02 != Long.MIN_VALUE && (i2 == 0 || j3 + p02 < j)) {
-                    while (true) {
-                        int i5 = (edVar.b > (j3 + p02) ? 1 : (edVar.b == (j3 + p02) ? 0 : -1));
-                        if (i5 < 0) {
-                            if (edVar.p0(ob3Var) == Long.MIN_VALUE || (p0 = edVar.p0(ob3Var)) < 0 || p0 > 2147483647L) {
-                                break;
-                            } else if (i != 0) {
-                                int i6 = (int) p0;
-                                ob3Var.a(i6, false);
-                                edVar.b += i6;
-                            }
-                        } else if (i5 == 0) {
-                            return true;
-                        }
-                    }
-                }
+                hl5Var = hl5Var2;
             }
+            if (length > -1) {
+                hl5Var.b(length);
+            }
+            ArrayList arrayList2 = hl5Var.f;
+            if (arrayList2 == null) {
+                unmodifiableList = Collections.EMPTY_LIST;
+            } else {
+                unmodifiableList = DesugarCollections.unmodifiableList(arrayList2);
+            }
+            if (unmodifiableList.size() > 0) {
+                arrayList.addAll(unmodifiableList);
+            } else {
+                arrayList.addAll(Collections.EMPTY_LIST);
+            }
+            ko6Var.b = new hl5("", 0, Collections.EMPTY_MAP, null);
+        } catch (Throwable th) {
+            zd4.g(th, true);
         }
-        return false;
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        this.T = -9223372036854775807L;
-        this.V = (byte) 0;
-        kb3 kb3Var = this.a;
-        kb3Var.e = (byte) 0;
-        kb3Var.b.clear();
-        ahc ahcVar = kb3Var.c;
-        ahcVar.a = false;
-        ahcVar.b = 0;
-        ahc ahcVar2 = this.b;
-        ahcVar2.a = false;
-        ahcVar2.b = 0;
-        o();
-        this.G = false;
-        this.H = -9223372036854775807L;
-        this.I = -1;
-        this.J = -1L;
-        this.K = -1L;
-        if (!this.C) {
-            this.F.clear();
-        }
+        ArrayList arrayList3 = new ArrayList();
+        z(arrayList3, arrayList);
+        HashMap hashMap = new HashMap();
+        ArrayList arrayList4 = this.c;
+        int size = arrayList4.size();
         int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.c;
-            if (i < sparseArray.size()) {
-                dac dacVar = ((co6) sparseArray.valueAt(i)).W;
-                if (dacVar != null) {
-                    dacVar.b = false;
-                    dacVar.c = 0;
-                }
-                i++;
-            } else {
-                return;
-            }
+        while (i < size) {
+            Object obj = arrayList4.get(i);
+            i++;
+            bo6 bo6Var = (bo6) obj;
+            hashMap.put(Integer.valueOf(bo6Var.b), bo6Var);
         }
-    }
-
-    @Override
-    public final List e() {
-        qq5 qq5Var = sq5.b;
-        return yc9.e;
-    }
-
-    @Override
-    public final void f(r84 r84Var) {
-        if (this.g) {
-            r84Var = new zi4(r84Var, this.h);
+        TreeSet treeSet = new TreeSet();
+        treeSet.add(0);
+        treeSet.add(Integer.valueOf(sb.length()));
+        for (Integer num : hashMap.keySet()) {
+            treeSet.add(num);
+            treeSet.add(Integer.valueOf(num.intValue() + 1));
         }
-        this.q0 = r84Var;
-    }
-
-    public final void g(int i) {
-        if (this.G) {
-            return;
+        int size2 = arrayList3.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList3.get(i2);
+            i2++;
+            hl5 hl5Var3 = (hl5) obj2;
+            treeSet.add(Integer.valueOf(hl5Var3.b));
+            treeSet.add(Integer.valueOf(hl5Var3.d));
         }
-        throw l18.a("Element " + i + " must be in a Cues", null);
-    }
-
-    public final void h(int i) {
-        if (this.B != null) {
-            return;
-        }
-        throw l18.a("Element " + i + " must be in a TrackEntry", null);
-    }
-
-    public final void i(defpackage.co6 r18, long r19, int r21, int r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.do6.i(co6, long, int, int, int):void");
-    }
-
-    public final zn6 k(int i) {
-        zn6 zn6Var = this.A;
-        if (zn6Var != null) {
-            return zn6Var;
-        }
-        throw l18.a("Element " + i + " must be in an EditionEntry", null);
-    }
-
-    public final void l() {
-        if (this.z) {
-            if (this.P == -1 || this.S) {
-                int i = 0;
-                while (true) {
-                    SparseArray sparseArray = this.c;
-                    if (i < sparseArray.size()) {
-                        if (((co6) sparseArray.valueAt(i)).X) {
-                            return;
-                        }
-                        i++;
-                    } else {
-                        r84 r84Var = this.q0;
-                        r84Var.getClass();
-                        r84Var.C();
-                        this.z = false;
-                        return;
-                    }
-                }
-            }
-        }
-    }
-
-    public final void m() {
-        if (this.C) {
-            return;
-        }
-        if (this.e && this.N != -1) {
-            this.M = true;
-            return;
-        }
-        r84 r84Var = this.q0;
-        r84Var.getClass();
-        r84Var.m0(new qc0(this.x));
-        this.C = true;
-    }
-
-    public final void n(ob3 ob3Var, int i) {
-        i18 i18Var = this.k;
-        if (i18Var.c >= i) {
-            return;
-        }
-        byte[] bArr = i18Var.a;
-        if (bArr.length < i) {
-            i18Var.c(Math.max(bArr.length << 1, i));
-        }
-        byte[] bArr2 = i18Var.a;
-        int i2 = i18Var.c;
-        ob3Var.c(bArr2, i2, i - i2, false);
-        i18Var.M(i);
-    }
-
-    public final void o() {
-        this.h0 = 0;
-        this.i0 = 0;
-        this.j0 = 0;
-        this.k0 = false;
-        this.l0 = false;
-        this.m0 = false;
-        this.n0 = (short) 0;
-        this.o0 = (byte) 0;
-        this.p0 = false;
-        this.n.K(0);
-    }
-
-    public final long p(long j) {
-        long j2 = this.v;
-        if (j2 != -9223372036854775807L) {
-            String str = egc.a;
-            return egc.b0(j, j2, 1000L, RoundingMode.DOWN);
-        }
-        throw l18.a("Can't scale timecode prior to timecodeScale being set.", null);
-    }
-
-    public final void q(defpackage.co6 r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.do6.q(co6):void");
-    }
-
-    public final int r(ob3 ob3Var, co6 co6Var, int i, boolean z) {
-        int f;
-        int f2;
-        int i2;
-        boolean z2;
-        boolean z3;
-        short s;
-        if ("S_TEXT/UTF8".equals(co6Var.c)) {
-            s(ob3Var, r0, i);
-            int i3 = this.i0;
-            o();
-            return i3;
-        } else if (!"S_TEXT/ASS".equals(co6Var.c) && !"S_TEXT/SSA".equals(co6Var.c)) {
-            if ("S_TEXT/WEBVTT".equals(co6Var.c)) {
-                s(ob3Var, u0, i);
-                int i4 = this.i0;
-                o();
-                return i4;
-            }
-            if (co6Var.X) {
-                co6Var.e0.getClass();
-                np4 h = h8d.h(ob3Var, i, co6Var.e0);
-                co6Var.e0 = h;
-                co6Var.d0.g(h);
-                co6Var.X = false;
-                l();
-            }
-            v5c v5cVar = co6Var.d0;
-            boolean z4 = this.k0;
-            i18 i18Var = this.n;
-            int i5 = 2;
-            boolean z5 = true;
-            if (!z4) {
-                boolean z6 = co6Var.j;
-                i18 i18Var2 = this.k;
-                if (z6) {
-                    this.d0 &= -1073741825;
-                    int i6 = 128;
-                    if (!this.l0) {
-                        ob3Var.c(i18Var2.a, 0, 1, false);
-                        this.h0++;
-                        byte b = i18Var2.a[0];
-                        if ((b & 128) != 128) {
-                            this.o0 = b;
-                            this.l0 = true;
-                        } else {
-                            throw l18.a("Extension bit is set in signal byte", null);
-                        }
-                    }
-                    byte b2 = this.o0;
-                    if ((b2 & 1) == 1) {
-                        if ((b2 & 2) == 2) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        this.d0 |= 1073741824;
-                        if (!this.p0) {
-                            i18 i18Var3 = this.p;
-                            ob3Var.c(i18Var3.a, 0, 8, false);
-                            this.h0 += 8;
-                            this.p0 = true;
-                            byte[] bArr = i18Var2.a;
-                            if (!z3) {
-                                i6 = 0;
-                            }
-                            bArr[0] = (byte) (i6 | 8);
-                            i18Var2.N(0);
-                            v5cVar.b(i18Var2, 1, 1);
-                            this.i0++;
-                            i18Var3.N(0);
-                            v5cVar.b(i18Var3, 8, 1);
-                            this.i0 += 8;
-                        }
-                        if (z3) {
-                            if (!this.m0) {
-                                ob3Var.c(i18Var2.a, 0, 1, false);
-                                this.h0++;
-                                i18Var2.N(0);
-                                this.n0 = i18Var2.A();
-                                this.m0 = true;
-                            }
-                            int i7 = this.n0 << 2;
-                            i18Var2.K(i7);
-                            ob3Var.c(i18Var2.a, 0, i7, false);
-                            this.h0 += i7;
-                            short s2 = (short) ((this.n0 / 2) + 1);
-                            int i8 = (s2 * 6) + 2;
-                            ByteBuffer byteBuffer = this.s;
-                            if (byteBuffer == null || byteBuffer.capacity() < i8) {
-                                this.s = ByteBuffer.allocate(i8);
-                            }
-                            this.s.position(0);
-                            this.s.putShort(s2);
-                            int i9 = 0;
-                            int i10 = 0;
-                            while (true) {
-                                s = this.n0;
-                                if (i9 >= s) {
-                                    break;
-                                }
-                                int E = i18Var2.E();
-                                int i11 = i9 % 2;
-                                int i12 = i5;
-                                ByteBuffer byteBuffer2 = this.s;
-                                int i13 = E - i10;
-                                if (i11 == 0) {
-                                    byteBuffer2.putShort((short) i13);
-                                } else {
-                                    byteBuffer2.putInt(i13);
-                                }
-                                i9++;
-                                i10 = E;
-                                i5 = i12;
-                            }
-                            i2 = i5;
-                            int i14 = (i - this.h0) - i10;
-                            int i15 = s % 2;
-                            ByteBuffer byteBuffer3 = this.s;
-                            if (i15 == 1) {
-                                byteBuffer3.putInt(i14);
-                            } else {
-                                byteBuffer3.putShort((short) i14);
-                                this.s.putInt(0);
-                            }
-                            byte[] array = this.s.array();
-                            i18 i18Var4 = this.q;
-                            i18Var4.L(i8, array);
-                            v5cVar.b(i18Var4, i8, 1);
-                            this.i0 += i8;
-                        }
-                    }
-                    i2 = 2;
+        ArrayList arrayList5 = new ArrayList();
+        Iterator it = treeSet.iterator();
+        Integer num2 = null;
+        while (it.hasNext()) {
+            Integer num3 = (Integer) it.next();
+            if (num2 != null && num3.intValue() > num2.intValue()) {
+                int intValue = num2.intValue();
+                int intValue2 = num3.intValue();
+                if (intValue2 - intValue == 1 && hashMap.containsKey(num2)) {
+                    arrayList5.add((bo6) hashMap.get(num2));
                 } else {
-                    i2 = 2;
-                    byte[] bArr2 = co6Var.k;
-                    if (bArr2 != null) {
-                        i18Var.L(bArr2.length, bArr2);
-                    }
-                }
-                if ("A_OPUS".equals(co6Var.c)) {
-                    z2 = z;
-                } else if (co6Var.h > 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z2) {
-                    this.d0 |= 268435456;
-                    this.r.K(0);
-                    int i16 = (i18Var.c + i) - this.h0;
-                    i18Var2.K(4);
-                    byte[] bArr3 = i18Var2.a;
-                    bArr3[0] = (byte) ((i16 >> 24) & 255);
-                    bArr3[1] = (byte) ((i16 >> 16) & 255);
-                    bArr3[i2] = (byte) ((i16 >> 8) & 255);
-                    bArr3[3] = (byte) (i16 & 255);
-                    v5cVar.b(i18Var2, 4, i2);
-                    this.i0 += 4;
-                }
-                this.k0 = true;
-            }
-            int i17 = i + i18Var.c;
-            if (!"V_MPEG4/ISO/AVC".equals(co6Var.c) && !"V_MPEGH/ISO/HEVC".equals(co6Var.c)) {
-                if (co6Var.W != null) {
-                    if (i18Var.c != 0) {
-                        z5 = false;
-                    }
-                    u0f.p(z5);
-                    co6Var.W.c(ob3Var);
-                }
-                while (true) {
-                    int i18 = this.h0;
-                    if (i18 >= i17) {
-                        break;
-                    }
-                    int i19 = i17 - i18;
-                    int a = i18Var.a();
-                    if (a > 0) {
-                        f2 = Math.min(i19, a);
-                        v5cVar.e(f2, i18Var);
-                    } else {
-                        f2 = v5cVar.f(ob3Var, i19, false);
-                    }
-                    this.h0 += f2;
-                    this.i0 += f2;
-                }
-            } else {
-                i18 i18Var5 = this.j;
-                byte[] bArr4 = i18Var5.a;
-                bArr4[0] = 0;
-                bArr4[1] = 0;
-                bArr4[2] = 0;
-                int i20 = co6Var.f0;
-                int i21 = 4 - i20;
-                while (this.h0 < i17) {
-                    int i22 = this.j0;
-                    if (i22 == 0) {
-                        int min = Math.min(i20, i18Var.a());
-                        ob3Var.c(bArr4, i21 + min, i20 - min, false);
-                        if (min > 0) {
-                            i18Var.k(i21, min, bArr4);
-                        }
-                        this.h0 += i20;
-                        i18Var5.N(0);
-                        this.j0 = i18Var5.E();
-                        i18 i18Var6 = this.i;
-                        i18Var6.N(0);
-                        v5cVar.e(4, i18Var6);
-                        this.i0 += 4;
-                    } else {
-                        int a2 = i18Var.a();
-                        if (a2 > 0) {
-                            f = Math.min(i22, a2);
-                            v5cVar.e(f, i18Var);
-                        } else {
-                            f = v5cVar.f(ob3Var, i22, false);
-                        }
-                        this.h0 += f;
-                        this.i0 += f;
-                        this.j0 -= f;
+                    String trim = sb.substring(intValue, intValue2).trim();
+                    if (!trim.isEmpty()) {
+                        TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
+                        pageblockparagraph.text = ho6.b(ho6.l(trim));
+                        arrayList5.add(new bo6(intValue, pageblockparagraph));
                     }
                 }
             }
-            if ("A_VORBIS".equals(co6Var.c)) {
-                i18 i18Var7 = this.l;
-                i18Var7.N(0);
-                v5cVar.e(4, i18Var7);
-                this.i0 += 4;
-            }
-            int i23 = this.i0;
-            o();
-            return i23;
-        } else {
-            s(ob3Var, t0, i);
-            int i24 = this.i0;
-            o();
-            return i24;
+            num2 = num3;
         }
-    }
-
-    public final void s(ob3 ob3Var, byte[] bArr, int i) {
-        int length = bArr.length + i;
-        i18 i18Var = this.o;
-        byte[] bArr2 = i18Var.a;
-        if (bArr2.length < length) {
-            byte[] copyOf = Arrays.copyOf(bArr, length + i);
-            i18Var.L(copyOf.length, copyOf);
-        } else {
-            System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
+        Collections.sort(arrayList3, new ic6((byte) 2));
+        co6 co6Var = new co6(null, Integer.MAX_VALUE);
+        ArrayDeque arrayDeque = new ArrayDeque();
+        arrayDeque.push(co6Var);
+        int size3 = arrayList5.size();
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < size3) {
+            Object obj3 = arrayList5.get(i4);
+            i4++;
+            bo6 bo6Var2 = (bo6) obj3;
+            while (i3 < arrayList3.size() && ((hl5) arrayList3.get(i3)).b <= bo6Var2.b) {
+                int i5 = i3 + 1;
+                hl5 hl5Var4 = (hl5) arrayList3.get(i3);
+                int i6 = hl5Var4.d;
+                int i7 = hl5Var4.b;
+                if (i6 >= bo6Var2.b) {
+                    while (arrayDeque.peek() != co6Var && ((co6) arrayDeque.peek()).b <= i7) {
+                        arrayDeque.pop();
+                    }
+                    co6 co6Var2 = new co6(hl5Var4, hl5Var4.d);
+                    ((co6) arrayDeque.peek()).c.add(co6Var2);
+                    arrayDeque.push(co6Var2);
+                }
+                i3 = i5;
+            }
+            while (arrayDeque.peek() != co6Var && ((co6) arrayDeque.peek()).b <= bo6Var2.b) {
+                arrayDeque.pop();
+            }
+            TL_iv.PageBlock pageBlock = bo6Var2.a;
+            ((co6) arrayDeque.peek()).c.add(bo6Var2);
         }
-        ob3Var.c(i18Var.a, bArr.length, i, false);
-        i18Var.N(0);
-        i18Var.M(length);
-    }
-
-    @Override
-    public final p84 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+        A(co6Var.c, this.a, 0);
     }
 }

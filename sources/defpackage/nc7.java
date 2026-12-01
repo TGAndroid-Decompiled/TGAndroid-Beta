@@ -1,75 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class nc7 implements Runnable {
     public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final fg7 b;
+    public final TLRPC.Chat c;
 
-    public nc7(c1b c1bVar, TLObject tLObject, ef7 ef7Var, TLRPC.TL_error tL_error, long j) {
-        this.a = (byte) 20;
-        this.e = c1bVar;
-        this.c = tLObject;
-        this.d = ef7Var;
-        this.f = tL_error;
-        this.b = j;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nc7.a():void");
+    public nc7(fg7 fg7Var, TLRPC.Chat chat, byte b) {
+        this.a = b;
+        this.b = fg7Var;
+        this.c = chat;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nc7.run():void");
-    }
-
-    public nc7(kt0 kt0Var, id idVar, TLObject tLObject, long j, ngc ngcVar) {
-        this.a = (byte) 1;
-        this.d = kt0Var;
-        this.e = idVar;
-        this.f = tLObject;
-        this.b = j;
-        this.c = ngcVar;
-    }
-
-    public nc7(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.e = obj2;
-        this.c = obj3;
-        this.f = obj4;
-    }
-
-    public nc7(Object obj, Object obj2, long j, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = j;
-        this.c = obj3;
-        this.f = obj4;
-    }
-
-    public nc7(Object obj, Object obj2, Object obj3, long j, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = obj3;
-        this.b = j;
-        this.f = obj4;
-    }
-
-    public nc7(Object obj, Object obj2, Object obj3, Object obj4, long j, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = obj3;
-        this.f = obj4;
-        this.b = j;
+        byte b = this.a;
+        TLRPC.Chat chat = this.c;
+        fg7 fg7Var = this.b;
+        switch (b) {
+            case 0:
+                fg7Var.getNotificationCenter().k(91, chat);
+                return;
+            case 1:
+                fg7Var.E(chat.id, true);
+                return;
+            case 2:
+                fg7Var.getNotificationCenter().k(91, chat);
+                return;
+            case 3:
+                fg7Var.getNotificationCenter().k(324, Long.valueOf(chat.id), Boolean.valueOf(chat.forum), Boolean.valueOf(chat.forum_tabs), Boolean.valueOf(chat.forum_sidebar));
+                return;
+            case 4:
+                fg7Var.h5(null);
+                fg7Var.getNotificationCenter().k(352, Long.valueOf(chat.id), Boolean.valueOf(chat.collapsed_in_dialogs));
+                fg7Var.getNotificationCenter().k(3, new Object[0]);
+                return;
+            default:
+                fg7Var.g(chat);
+                return;
+        }
     }
 }

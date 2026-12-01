@@ -1,24 +1,20 @@
 package defpackage;
-public final class j8c implements j16, i16 {
-    public final y8c a;
-    public final a77 b;
-    public final long c;
-    public final int d;
 
-    public j8c(y8c y8cVar, a77 a77Var, long j, int i) {
-        this.a = y8cVar;
-        this.b = a77Var;
-        this.c = j;
-        this.d = i;
+import android.content.Context;
+public final class j8c extends r8c {
+    public final lbb P1;
+
+    public j8c(Context context, String str, String str2, CharSequence charSequence, lbb lbbVar) {
+        super(context, str, str2, charSequence, null, 0, false, null);
+        this.P1 = lbbVar;
     }
 
     @Override
-    public final void a(String str) {
-        hl.d3(new f8c(this.a, str, this.b, this.c, this.d, (byte) 1));
-    }
-
-    @Override
-    public final void n(Exception exc) {
-        hl.d3(new aa7(this.a, this.b, this.c, this.d, (byte) 20));
+    public final void dismiss() {
+        super.dismiss();
+        lbb lbbVar = this.P1;
+        if (lbbVar != null) {
+            lbbVar.run();
+        }
     }
 }

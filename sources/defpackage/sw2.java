@@ -1,102 +1,89 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.RemoteViews;
+import android.widget.RemoteViewsService;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class sw2 implements View.OnClickListener {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.a;
+public final class sw2 implements RemoteViewsService.RemoteViewsFactory {
+    public ArrayList a;
+    public Context b;
+    public int c;
+    public k5 d;
+    public Paint e;
+    public RectF f;
+    public fl6 g;
+    public boolean h;
 
-    public sw2(yw2 yw2Var, ArrayList arrayList, boolean z) {
-        this.a = (byte) 0;
-        this.c = yw2Var;
-        this.d = arrayList;
-        this.b = z;
+    @Override
+    public final int getCount() {
+        if (this.h) {
+            return 1;
+        }
+        return ((int) Math.ceil(this.a.size() / 2.0f)) + 1;
     }
 
     @Override
-    public final void onClick(View view) {
-        String str;
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                cx2 cx2Var = ((yw2) obj2).a;
-                if (cx2Var.w != null && cx2Var.l != null) {
-                    int intValue = ((Integer) arrayList.get(((Integer) view.getTag()).intValue())).intValue();
-                    if (intValue == 0) {
-                        cx2Var.l.z(cx2Var.W);
-                    } else if (intValue == 1) {
-                        cx2Var.l.r(cx2Var.W);
-                    } else if (intValue == 2) {
-                        cx2Var.l.r(null);
-                    } else if (intValue == 3) {
-                        cx2Var.l.G(cx2Var.W);
-                    } else if (intValue == 4) {
-                        cx2Var.l.o(cx2Var.W);
-                    } else if (intValue == 5) {
-                        qu6.d0(cx2Var.r).d(2, cx2Var.b0, cx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-                    }
-                    cx2Var.d();
-                    return;
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override
+    public final RemoteViews getLoadingView() {
+        return null;
+    }
+
+    @Override
+    public final android.widget.RemoteViews getViewAt(int r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sw2.getViewAt(int):android.widget.RemoteViews");
+    }
+
+    @Override
+    public final int getViewTypeCount() {
+        return 2;
+    }
+
+    @Override
+    public final boolean hasStableIds() {
+        return true;
+    }
+
+    @Override
+    public final void onCreate() {
+        a.v();
+    }
+
+    @Override
+    public final void onDataSetChanged() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        k5 k5Var = this.d;
+        if (k5Var != null) {
+            int i = k5Var.a;
+            if (yfc.h(i).o()) {
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                fl6 fl6Var = new fl6();
+                ui7 a0 = ui7.a0(i);
+                int i2 = this.c;
+                fl6 fl6Var2 = this.g;
+                CountDownLatch countDownLatch = new CountDownLatch(1);
+                a0.a.c(new ci7(a0, i2, arrayList, 1, fl6Var2, fl6Var, arrayList3, arrayList2, countDownLatch));
+                try {
+                    countDownLatch.await();
+                } catch (Exception e) {
+                    a0.p(e, true);
                 }
-                return;
-            case 1:
-                r61 r61Var = (r61) obj2;
-                Runnable runnable = (Runnable) obj;
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    if (z) {
-                        str = "lastseen";
-                    } else {
-                        str = "readtime";
-                    }
-                    Q.presentFragment(new PremiumPreviewFragment(0, str));
-                    r61Var.dismiss();
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                Runnable runnable2 = (Runnable) obj2;
-                Runnable runnable3 = (Runnable) obj;
-                if (!z) {
-                    runnable2 = runnable3;
-                }
-                runnable2.run();
-                return;
-            default:
-                du8 du8Var = (du8) obj2;
-                Runnable runnable4 = (Runnable) obj;
-                if (z) {
-                    ((yma) du8Var.b).J.p();
-                }
-                runnable4.run();
-                return;
+                fg7.s1(i).j4(arrayList2, true);
+                fg7.s1(i).c4(arrayList3, true);
+            }
         }
     }
 
-    public sw2(du8 du8Var, boolean z, Runnable runnable) {
-        this.a = (byte) 3;
-        this.c = du8Var;
-        this.b = z;
-        this.d = runnable;
-    }
-
-    public sw2(boolean z, Object obj, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = obj;
-        this.d = runnable;
+    @Override
+    public final void onDestroy() {
     }
 }

@@ -1,40 +1,120 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class fd0 {
-    public static void a(cv1 cv1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
-        zm5 parentLayout;
-        if ((chat != null || user != null) && (parentLayout = cv1Var.getParentLayout()) != null) {
-            if (parentLayout.getPulledDialogs() == null) {
-                parentLayout.setPulledDialogs(new ArrayList());
-            }
-            for (ed0 ed0Var : parentLayout.getPulledDialogs()) {
-                if (tL_forumTopic == null) {
-                    if (ed0Var.f == j) {
-                        return;
-                    }
-                } else {
-                    TLRPC.TL_forumTopic tL_forumTopic2 = ed0Var.e;
-                    if (tL_forumTopic2 != null && tL_forumTopic2.id == tL_forumTopic.id) {
-                        return;
-                    }
-                }
-            }
-            ?? obj = new Object();
-            obj.a = cv1.class;
-            obj.b = i;
-            obj.f = j;
-            obj.h = i3;
-            obj.g = i2;
-            obj.c = chat;
-            obj.d = user;
-            obj.e = tL_forumTopic;
-            parentLayout.getPulledDialogs().add(obj);
+import java.util.List;
+public final class fd0 implements k94 {
+    public final byte a;
+    public final j28 b;
+    public final hra c;
+
+    public fd0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new j28(4);
+                this.c = new hra(-1, -1, "image/webp");
+                return;
+            default:
+                this.b = new j28(4);
+                this.c = new hra(-1, -1, "image/avif");
+                return;
         }
     }
 
-    public static defpackage.m8 b(org.telegram.ui.ActionBar.e r35, android.view.View r36, long r37, long r39, defpackage.trb r41) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd0.b(org.telegram.ui.ActionBar.e, android.view.View, long, long, trb):m8");
+    @Override
+    public final k94 a() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final int b(l94 l94Var, h21 h21Var) {
+        byte b = this.a;
+        hra hraVar = this.c;
+        switch (b) {
+            case 0:
+                return hraVar.b(l94Var, h21Var);
+            default:
+                return hraVar.b(l94Var, h21Var);
+        }
+    }
+
+    @Override
+    public final boolean c(l94 l94Var) {
+        byte b = this.a;
+        j28 j28Var = this.b;
+        switch (b) {
+            case 0:
+                ic3 ic3Var = (ic3) l94Var;
+                ic3Var.a(4, false);
+                j28Var.K(4);
+                ic3Var.d(j28Var.a, 0, 4, false);
+                if (j28Var.C() == 1718909296) {
+                    j28Var.K(4);
+                    ic3Var.d(j28Var.a, 0, 4, false);
+                    if (j28Var.C() == 1635150182) {
+                        return true;
+                    }
+                }
+                return false;
+            default:
+                j28Var.K(4);
+                ic3 ic3Var2 = (ic3) l94Var;
+                ic3Var2.d(j28Var.a, 0, 4, false);
+                if (j28Var.C() == 1380533830) {
+                    ic3Var2.a(4, false);
+                    j28Var.K(4);
+                    ic3Var2.d(j28Var.a, 0, 4, false);
+                    if (j28Var.C() == 1464156752) {
+                        return true;
+                    }
+                }
+                return false;
+        }
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        hra hraVar = this.c;
+        switch (b) {
+            case 0:
+                hraVar.d(j, j2);
+                return;
+            default:
+                hraVar.d(j, j2);
+                return;
+        }
+    }
+
+    @Override
+    public final List e() {
+        byte b = this.a;
+        mr5 mr5Var = or5.b;
+        return zd9.e;
+    }
+
+    @Override
+    public final void f(m94 m94Var) {
+        byte b = this.a;
+        hra hraVar = this.c;
+        switch (b) {
+            case 0:
+                hraVar.f(m94Var);
+                return;
+            default:
+                hraVar.f(m94Var);
+                return;
+        }
+    }
+
+    @Override
+    public final void release() {
+        byte b = this.a;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

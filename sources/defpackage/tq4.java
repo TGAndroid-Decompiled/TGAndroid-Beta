@@ -1,41 +1,69 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class tq4 implements Runnable {
-    public final FragmentContextView a;
+import android.view.View;
+import android.view.ViewConfiguration;
+public abstract class tq4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public sq4 e;
+    public sq4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public tq4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    public tq4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    }
+
+    public final void a() {
+        sq4 sq4Var = this.f;
+        View view = this.d;
+        if (sq4Var != null) {
+            view.removeCallbacks(sq4Var);
+        }
+        sq4 sq4Var2 = this.e;
+        if (sq4Var2 != null) {
+            view.removeCallbacks(sq4Var2);
+        }
+    }
+
+    public abstract lpa b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        lpa b = b();
+        if (b != null && b.a()) {
+            b.dismiss();
+            return true;
+        }
+        return true;
     }
 
     @Override
-    public final void run() {
-        String k0;
-        FragmentContextView fragmentContextView = this.a;
-        e eVar = fragmentContextView.h;
-        if (fragmentContextView.g0 != null && (eVar instanceof cv1)) {
-            ed2 groupCall = fragmentContextView.n.getGroupCall();
-            if (groupCall != null && groupCall.k()) {
-                int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
-                if (currentTime >= 86400) {
-                    k0 = xd6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]);
-                } else {
-                    k0 = hl.k0(currentTime);
-                }
-                hn hnVar = fragmentContextView.j0;
-                if (!fragmentContextView.i0) {
-                    k0 = xd6.M0(2131743084, null);
-                }
-                hnVar.t(k0, true, true);
-                hl.e3(fragmentContextView.m0, 1000L);
-                fragmentContextView.r.invalidate();
-                return;
-            }
-            fragmentContextView.h0 = false;
-            fragmentContextView.l0 = false;
-            return;
+    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tq4.onTouch(android.view.View, android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        sq4 sq4Var = this.e;
+        if (sq4Var != null) {
+            this.d.removeCallbacks(sq4Var);
         }
-        fragmentContextView.l0 = false;
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
     }
 }

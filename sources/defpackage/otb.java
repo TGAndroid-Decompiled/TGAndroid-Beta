@@ -1,321 +1,109 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.ColorFilter;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.util.SparseIntArray;
-public final class otb implements trb {
-    public trb a;
-    public final SparseIntArray b = new SparseIntArray();
-    public final Paint c = new Paint(3);
-    public final Paint d = new Paint(3);
-    public final Paint e;
-    public final TextPaint f;
-    public final TextPaint g;
-    public final TextPaint h;
-    public Bitmap i;
-    public BitmapShader j;
-    public Matrix k;
-    public final nub l;
-    public final nub m;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Cells.f;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+public final class otb extends f {
+    public final byte r3 = 1;
+    public final Object s3;
 
-    public otb(nub nubVar) {
-        this.m = nubVar;
-        this.l = nubVar;
-        Paint paint = new Paint(3);
-        this.e = paint;
-        TextPaint textPaint = new TextPaint();
-        this.f = textPaint;
-        TextPaint textPaint2 = new TextPaint();
-        this.g = textPaint2;
-        TextPaint textPaint3 = new TextPaint();
-        this.h = textPaint3;
-        textPaint.setTextSize(hl.M(Math.max(16, qia.S0) - 2));
-        textPaint2.setTextSize(hl.M(Math.max(16, qia.S0) - 2));
-        textPaint3.setTextSize(hl.M(15.0f));
-        textPaint3.setTypeface(hl.o());
-        paint.setColor(352321536);
+    public otb(f0 f0Var, Context context, e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
+        super(context, eVar, i, arrayList, arrayList2);
+        this.s3 = f0Var;
     }
 
     @Override
-    public final boolean a() {
-        fub fubVar = this.m.r1;
-        if (fubVar != null) {
-            return fubVar.a();
-        }
-        fub fubVar2 = this.l.r1;
-        if (fubVar2 != null) {
-            return fubVar2.a();
-        }
-        trb trbVar = this.a;
-        if (trbVar != null) {
-            return trbVar.a();
-        }
-        return xrb.I.o();
-    }
-
-    @Override
-    public final void b(float f, float f2, int i, int i2) {
-        BitmapShader bitmapShader;
-        Bitmap bitmap = this.i;
-        if (bitmap != null && (bitmapShader = this.j) != null) {
-            xrb.r(bitmap, bitmapShader, this.k, i, i2, f, f2);
-        } else {
-            xrb.q(f, f2, i, i2);
-        }
-    }
-
-    @Override
-    public final ColorFilter c() {
-        return xrb.v3;
-    }
-
-    @Override
-    public final Paint d(String str) {
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1490966183:
-                if (str.equals("paintChatActionText2")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 561929466:
-                if (str.equals("paintChatActionBackground")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 1712385955:
-                if (str.equals("paintChatBotButton")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 1790254137:
-                if (str.equals("paintChatActionBackgroundDarken")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 1897339317:
-                if (str.equals("paintChatActionBackgroundSelected")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 2030114297:
-                if (str.equals("paintChatActionText")) {
-                    c = 5;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
+    public final void I1(ysb ysbVar) {
+        boolean z;
+        String M0;
+        String str;
+        String str2;
+        CharSequence[] charSequenceArr;
+        boolean z2;
+        int[] iArr;
+        switch (this.r3) {
             case 0:
-                return this.g;
-            case 1:
-                return this.c;
-            case 2:
-                return this.h;
-            case 3:
-                return this.e;
-            case 4:
-                return this.d;
-            case 5:
-                return this.f;
+                f0 f0Var = ((f0) this.s3).e.a;
+                ThemeActivity themeActivity = f0Var.e;
+                if (themeActivity.getParentActivity() != null) {
+                    if ((ysbVar.G == null || ysbVar.V) && themeActivity.f != 1) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
+                        if (ysbVar.b == null) {
+                            charSequenceArr = new CharSequence[]{null, ue6.M0(2131750815, "ExportTheme")};
+                            iArr = new int[]{0, 2131232373};
+                            z2 = false;
+                        } else {
+                            TLRPC.TL_theme tL_theme = ysbVar.G;
+                            if (tL_theme != null && tL_theme.isDefault) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            String M02 = ue6.M0(2131745179, "ShareFile");
+                            String M03 = ue6.M0(2131750815, "ExportTheme");
+                            TLRPC.TL_theme tL_theme2 = ysbVar.G;
+                            if (tL_theme2 != null && (tL_theme2.isDefault || !tL_theme2.creator)) {
+                                M0 = null;
+                            } else {
+                                M0 = ue6.M0(2131751292, "Edit");
+                            }
+                            TLRPC.TL_theme tL_theme3 = ysbVar.G;
+                            if (tL_theme3 != null && tL_theme3.creator) {
+                                str = ue6.M0(2131743790, "ThemeSetUrl");
+                            } else {
+                                str = null;
+                            }
+                            if (z) {
+                                str2 = ue6.M0(2131751555, "Delete");
+                            } else {
+                                str2 = null;
+                            }
+                            boolean z3 = z;
+                            charSequenceArr = new CharSequence[]{M02, M03, M0, str, str2};
+                            z2 = z3;
+                            iArr = new int[]{2131232371, 2131232373, 2131232124, 2131232211, 2131232116};
+                        }
+                        nh nhVar = new nh(f0Var, ysbVar, (byte) 14);
+                        hd hdVar = alertDialog$Builder.a;
+                        hdVar.Q = charSequenceArr;
+                        hdVar.R = iArr;
+                        hdVar.N = nhVar;
+                        themeActivity.showDialog(hdVar);
+                        if (z2) {
+                            hdVar.l(hdVar.O0.size() - 1, zsb.w0(null, zsb.q7, false), zsb.w0(null, zsb.p7, false));
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                trb trbVar = this.a;
-                if (trbVar != null) {
-                    return trbVar.d(str);
-                }
-                return xrb.T0(str);
+                return;
         }
     }
 
     @Override
-    public final boolean e() {
-        return qia.D0;
+    public final void J1() {
+        byte b = this.r3;
+        Object obj = this.s3;
+        switch (b) {
+            case 0:
+                ((f0) obj).e.E0(false);
+                return;
+            default:
+                ((yx0) ((oed) obj).a).w0.run();
+                return;
+        }
     }
 
-    @Override
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override
-    public final boolean g() {
-        trb trbVar = this.a;
-        if (trbVar != null) {
-            return trbVar.g();
-        }
-        return xrb.b1();
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        trb trbVar = this.a;
-        if (trbVar != null) {
-            return trbVar.getDrawable(str);
-        }
-        return xrb.P0(str);
-    }
-
-    @Override
-    public final int h(int i) {
-        trb trbVar = this.a;
-        if (trbVar != null) {
-            return trbVar.h(i);
-        }
-        return xrb.w0(null, i, false);
-    }
-
-    @Override
-    public final int j(int i) {
-        trb trbVar = this.a;
-        if (trbVar != null) {
-            return trbVar.j(i);
-        }
-        return h(i);
-    }
-
-    public final void k(Drawable drawable, Drawable drawable2, Float f) {
-        Bitmap bitmap;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        int i = xrb.cd;
-        int h = h(i);
-        int h2 = h(xrb.dd);
-        if (drawable == null) {
-            drawable = drawable2;
-        }
-        boolean z = drawable instanceof sj7;
-        TextPaint textPaint = this.g;
-        TextPaint textPaint2 = this.f;
-        if ((z || (drawable instanceof BitmapDrawable)) && qia.o() != 0 && oa6.e(32)) {
-            if (z) {
-                bitmap = ((sj7) drawable).k;
-            } else if (drawable instanceof BitmapDrawable) {
-                bitmap = ((BitmapDrawable) drawable).getBitmap();
-            } else {
-                bitmap = null;
-            }
-            if (this.i != bitmap) {
-                this.i = bitmap;
-                Bitmap bitmap2 = this.i;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                this.j = new BitmapShader(bitmap2, tileMode, tileMode);
-                if (this.k == null) {
-                    this.k = new Matrix();
-                }
-            }
-            textPaint2.setColor(-1);
-            textPaint.setColor(-1);
-            textPaint2.linkColor = -1;
-            this.h.setColor(-1);
-        } else {
-            this.i = null;
-            this.j = null;
-            int i2 = xrb.Zc;
-            textPaint2.setColor(h(i2));
-            textPaint.setColor(h(i2));
-            textPaint2.linkColor = h(xrb.ad);
-        }
-        Paint paint = this.c;
-        paint.setColor(h);
-        Paint paint2 = this.d;
-        paint2.setColor(h2);
-        if (this.j != null && (this.b.indexOfKey(i) < 0 || z || (drawable instanceof BitmapDrawable))) {
-            ColorMatrix colorMatrix = new ColorMatrix();
-            if (z) {
-                float f6 = -0.06f;
-                if (((sj7) drawable).q >= 0.0f) {
-                    colorMatrix.setSaturation(1.6f);
-                    if (a()) {
-                        f5 = 0.97f;
-                    } else {
-                        f5 = 0.92f;
-                    }
-                    hl.m2(colorMatrix, f5);
-                    if (a()) {
-                        f6 = 0.12f;
-                    }
-                    hl.h(colorMatrix, f6);
-                } else {
-                    colorMatrix.setSaturation(1.1f);
-                    if (a()) {
-                        f4 = 0.4f;
-                    } else {
-                        f4 = 0.8f;
-                    }
-                    hl.m2(colorMatrix, f4);
-                    if (a()) {
-                        f6 = 0.08f;
-                    }
-                    hl.h(colorMatrix, f6);
-                }
-            } else {
-                colorMatrix.setSaturation(1.6f);
-                if (a()) {
-                    f2 = 0.9f;
-                } else {
-                    f2 = 0.84f;
-                }
-                hl.m2(colorMatrix, f2);
-                if (a()) {
-                    f3 = -0.04f;
-                } else {
-                    f3 = 0.06f;
-                }
-                hl.h(colorMatrix, f3);
-            }
-            if (z) {
-                float f7 = ((sj7) drawable).q;
-                if (f != null) {
-                    f7 = f.floatValue();
-                }
-                if (f7 >= 0.0f) {
-                    colorMatrix.setSaturation(1.8f);
-                    hl.m2(colorMatrix, 0.97f);
-                    hl.h(colorMatrix, 0.03f);
-                } else {
-                    colorMatrix.setSaturation(0.5f);
-                    hl.m2(colorMatrix, 0.35f);
-                    hl.h(colorMatrix, 0.03f);
-                }
-            } else {
-                colorMatrix.setSaturation(1.6f);
-                hl.m2(colorMatrix, 0.97f);
-                hl.h(colorMatrix, 0.06f);
-            }
-            paint.setShader(this.j);
-            paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-            paint.setAlpha(255);
-            paint2.setShader(this.j);
-            ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
-            hl.m2(colorMatrix2, 0.85f);
-            paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix2));
-            paint2.setAlpha(255);
-            return;
-        }
-        paint.setColorFilter(null);
-        paint.setShader(null);
-        paint2.setColorFilter(null);
-        paint2.setShader(null);
-    }
-
-    @Override
-    public final void i(int i, int i2) {
+    public otb(Context context, e eVar, ArrayList arrayList, ArrayList arrayList2, oed oedVar) {
+        super(context, eVar, 2, arrayList, arrayList2);
+        this.s3 = oedVar;
     }
 }

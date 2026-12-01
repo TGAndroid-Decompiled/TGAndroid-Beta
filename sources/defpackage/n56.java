@@ -1,4 +1,6 @@
 package defpackage;
-public interface n56 {
-    p56 m();
+
+import java.util.List;
+public interface n56 extends List {
+    Object a();
 }

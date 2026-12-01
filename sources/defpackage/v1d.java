@@ -1,72 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-public final class v1d extends zbc {
-    public static final int b = 0;
+import java.math.RoundingMode;
+public final class v1d implements q3a {
+    public final ys9 a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    static {
-        zbc.h(new zbc());
+    public v1d(ys9 ys9Var, int i, long j, long j2) {
+        this.a = ys9Var;
+        this.b = i;
+        this.c = j;
+        long j3 = (j2 - j) / ys9Var.c;
+        this.d = j3;
+        this.e = i(j3);
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        w1d w1dVar = (w1d) view;
-        CharSequence charSequence = accVar.o;
-        String str = (String) accVar.m;
-        long j = accVar.C;
-        ImageView imageView = w1dVar.a;
-        w1dVar.b.setText(charSequence);
-        fx0 fx0Var = w1dVar.c;
-        fx0Var.setText(str);
-        if (TextUtils.isEmpty(charSequence)) {
-            fx0Var.setTranslationY(-hl.M(14.0f));
-            fx0Var.setScaleX(1.3f);
-            fx0Var.setScaleY(1.3f);
-        } else {
-            fx0Var.setTranslationY(0.0f);
-            fx0Var.setScaleX(1.0f);
-            fx0Var.setScaleY(1.0f);
-        }
-        w1dVar.e = str;
-        if (TextUtils.isEmpty(charSequence)) {
-            if (!str.isEmpty() && !TextUtils.isEmpty(str)) {
-                charSequence = str;
-            } else {
-                charSequence = "";
-            }
-        }
-        String charSequence2 = charSequence.toString();
-        wl wlVar = w1dVar.d;
-        if (wlVar != null) {
-            wlVar.o(imageView);
-            w1dVar.d = null;
-        }
-        w1dVar.h = null;
-        if (j != 0) {
-            wl m = wl.m(wec.t0, j, null, 1);
-            w1dVar.d = m;
-            m.b(imageView);
-            imageView.setImageDrawable(w1dVar.d);
-        } else {
-            ShapeDrawable b0 = xrb.b0(hl.M(6.0f), xrb.p1(0.1f, xrb.w0(null, xrb.G6, false)));
-            w1dVar.h = b0;
-            jn2 jn2Var = new jn2(b0, new mi5(charSequence2));
-            int M = hl.M(28.0f);
-            int M2 = hl.M(28.0f);
-            jn2Var.h = M;
-            jn2Var.n = M2;
-            imageView.setImageDrawable(jn2Var);
-        }
-        w1dVar.f = z;
-        w1dVar.invalidate();
+    public final boolean c() {
+        return true;
     }
 
     @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new w1d(context);
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final p3a e(long j) {
+        ys9 ys9Var = this.a;
+        long j2 = (ys9Var.b * j) / (this.b * 1000000);
+        long j3 = this.d - 1;
+        long j4 = ghc.j(j2, 0L, j3);
+        int i = ys9Var.c;
+        long j5 = this.c;
+        long i2 = i(j4);
+        s3a s3aVar = new s3a(i2, (i * j4) + j5);
+        if (i2 < j && j4 != j3) {
+            long j6 = j4 + 1;
+            return new p3a(s3aVar, new s3a(i(j6), (i * j6) + j5));
+        }
+        return new p3a(s3aVar, s3aVar);
+    }
+
+    @Override
+    public final long h() {
+        return this.e;
+    }
+
+    public final long i(long j) {
+        long j2 = this.a.b;
+        String str = ghc.a;
+        return ghc.b0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
     }
 }

@@ -1,22 +1,17 @@
 package defpackage;
+public final class fsd implements dv7 {
+    public static final fsd a = new Object();
 
-import java.util.AbstractMap;
-public final class fsd extends drd {
-    public final lsd r;
-
-    public fsd(lsd lsdVar) {
-        super((byte) 4);
-        this.r = lsdVar;
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        tsd tsdVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(tsdVar.c.x.get(i), tsdVar.d.get(i));
-    }
-
-    @Override
-    public final int size() {
-        return this.r.s.d.size();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,29 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-public final class x7d {
-    public static final x7d b;
-    public vj0 a;
+import android.view.WindowInsets;
+public final class x7d extends w7d {
+    public static final b8d s;
 
     static {
-        ?? obj = new Object();
-        obj.a = null;
-        b = obj;
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = b8d.h(null, windowInsets);
     }
 
-    public static vj0 a(Context context) {
-        vj0 vj0Var;
-        x7d x7dVar = b;
-        synchronized (x7dVar) {
-            vj0Var = x7dVar.a;
-            if (vj0Var == null) {
-                if (context.getApplicationContext() != null) {
-                    context = context.getApplicationContext();
-                }
-                vj0Var = new vj0(context, 0);
-                x7dVar.a = vj0Var;
-            }
-        }
-        return vj0Var;
+    public x7d(b8d b8dVar, WindowInsets windowInsets) {
+        super(b8dVar, windowInsets);
+    }
+
+    @Override
+    public kt5 f(int i) {
+        return kt5.c(this.c.getInsets(a8d.a(i)));
+    }
+
+    @Override
+    public kt5 g(int i) {
+        return kt5.c(this.c.getInsetsIgnoringVisibility(a8d.a(i)));
+    }
+
+    @Override
+    public boolean p(int i) {
+        return this.c.isVisible(a8d.a(i));
     }
 }

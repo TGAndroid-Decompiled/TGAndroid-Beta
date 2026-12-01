@@ -1,33 +1,29 @@
 package defpackage;
-public final class crc implements Runnable {
-    public final byte a;
-    public final hrc b;
-    public final int c;
 
-    public crc(hrc hrcVar, int i, byte b) {
-        this.a = b;
-        this.b = hrcVar;
-        this.c = i;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+public final class crc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
+    public final VoIPService a;
+    public final int b;
+
+    public crc(VoIPService voIPService, int i) {
+        this.a = voIPService;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        hrc hrcVar = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new crc(hrcVar, i, (byte) 2));
-                return;
-            case 1:
-                hl.d3(new crc(hrcVar, i, (byte) 3));
-                return;
-            case 2:
-                hrcVar.c(i);
-                return;
-            default:
-                hrcVar.a(i);
-                return;
-        }
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.lambda$createGroupInstance$75(this.b, i, z);
+    }
+
+    @Override
+    public final void run(long j, int[] iArr) {
+        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
     }
 }

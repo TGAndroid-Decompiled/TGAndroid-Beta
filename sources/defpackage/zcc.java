@@ -1,34 +1,53 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
-public final class zcc {
-    public ycc a;
-    public final HashMap b = new HashMap();
-    public final ArrayList c = new ArrayList();
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class zcc extends MetricAffectingSpan {
+    public Typeface a;
+    public int b;
+    public int c;
 
-    public final boolean a() {
-        return !this.c.isEmpty();
+    public zcc() {
+        Typeface typeface = Typeface.DEFAULT;
+        this.c = -1;
+        this.a = typeface;
     }
 
-    public final void b(UUID uuid, Runnable runnable) {
-        this.b.put(uuid, runnable);
-        this.c.add(uuid);
-        hl.d3(new y1c(this, (byte) 10));
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.c;
-        if (arrayList.size() == 0) {
-            return;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.c;
+        if (i >= 0) {
+            this.b = zsb.w0(null, i, false);
         }
-        int size = arrayList.size() - 1;
-        UUID uuid = (UUID) arrayList.get(size);
-        HashMap hashMap = this.b;
-        hashMap.remove(uuid);
-        arrayList.remove(size);
-        ((Runnable) hashMap.get(uuid)).run();
-        hl.d3(new y1c(this, (byte) 10));
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i2 = this.b;
+        if (i2 != 0) {
+            textPaint.setColor(i2);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
+    }
+
+    public zcc(Typeface typeface) {
+        this.c = -1;
+        this.a = typeface;
+    }
+
+    public zcc(Typeface typeface, int i) {
+        this.c = -1;
+        this.a = typeface;
+        this.b = i;
     }
 }

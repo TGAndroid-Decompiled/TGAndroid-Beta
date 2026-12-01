@@ -1,69 +1,63 @@
 package defpackage;
 
-import android.view.View;
-public final class kt1 extends rn {
-    public final byte b;
-    public final jt1 c;
+import org.telegram.tgnet.TLRPC;
+public final class kt1 extends hh8 {
+    public final z77 a;
+    public final rr6 b;
+    public final ov1 c;
 
-    public kt1(jt1 jt1Var, byte b) {
-        super("p2", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = jt1Var;
-                super("progress", (byte) 0);
-                return;
-            case 2:
-                this.c = jt1Var;
-                super("alpha", (byte) 0);
-                return;
-            default:
-                this.c = jt1Var;
-                return;
+    public kt1(ov1 ov1Var, z77 z77Var, rr6 rr6Var) {
+        this.c = ov1Var;
+        this.a = z77Var;
+        this.b = rr6Var;
+    }
+
+    @Override
+    public final void L(int i, pjc pjcVar, boolean z, int i2, int i3, boolean z2) {
+        ov1 ov1Var = this.c;
+        if (ov1Var.H5 != this.a) {
+            return;
+        }
+        rr6 rr6Var = this.b;
+        if (!rr6Var.w && !rr6Var.v && !rr6Var.u && pjcVar == null) {
+            ov1Var.a0.w0();
+        } else {
+            ov1Var.G(rr6Var, pjcVar, z, i2, z2, 0L);
         }
     }
 
     @Override
-    public final void b(Object obj, float f) {
-        byte b = this.b;
-        jt1 jt1Var = this.c;
-        switch (b) {
-            case 0:
-                ((w67) obj).e = f;
-                View view = jt1Var.c.R.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                ((w67) obj).g = f;
-                View view2 = jt1Var.c.R.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    return;
-                }
-                return;
-            default:
-                ((w67) obj).f = f;
-                View view3 = jt1Var.c.R.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    return;
-                }
-                return;
-        }
+    public final oh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.b7(this.a, null, i, z, true);
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((w67) obj).e);
-            case 1:
-                return Float.valueOf(((w67) obj).g);
-            default:
-                return Float.valueOf(((w67) obj).f);
+    public final boolean P() {
+        ov1 ov1Var = this.c;
+        if (ov1Var.a0 != null && ov1Var.W7()) {
+            ov1Var.a0.V();
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final z77 V() {
+        z77 z77Var = this.c.H5;
+        z77 z77Var2 = this.a;
+        if (z77Var == z77Var2) {
+            return z77Var2;
+        }
+        return null;
+    }
+
+    @Override
+    public final void f(CharSequence charSequence) {
+        this.c.a0.Q1(charSequence, false);
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
     }
 }

@@ -1,43 +1,32 @@
 package defpackage;
-public final class wzc implements Runnable {
-    public final byte a = 0;
-    public final yzc b;
-    public final xzc c;
-    public final nzc d;
 
-    public wzc(yzc yzcVar, nzc nzcVar, xzc xzcVar) {
-        this.b = yzcVar;
-        this.d = nzcVar;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class wzc extends AnimatorListenerAdapter {
+    public final j22 a;
+    public final fxc b;
+    public final xzc c;
+
+    public wzc(xzc xzcVar, j22 j22Var, fxc fxcVar) {
         this.c = xzcVar;
+        this.a = j22Var;
+        this.b = fxcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        nzc nzcVar = this.d;
-        xzc xzcVar = this.c;
-        yzc yzcVar = this.b;
-        switch (b) {
-            case 0:
-                if (nzcVar != null) {
-                    yzcVar.a(xzcVar, nzcVar);
-                    return;
-                } else if (xzcVar.e != null) {
-                    yzcVar.c(xzcVar);
-                    return;
-                } else {
-                    yzcVar.e(xzcVar);
-                    return;
-                }
-            default:
-                yzcVar.a(xzcVar, nzcVar);
-                return;
-        }
+    public final void onAnimationCancel(Animator animator) {
+        this.c.b();
     }
 
-    public wzc(yzc yzcVar, xzc xzcVar, nzc nzcVar) {
-        this.b = yzcVar;
-        this.c = xzcVar;
-        this.d = nzcVar;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        this.c.b();
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            gl.u1(this.b);
+        }
     }
 }

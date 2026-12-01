@@ -1,111 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-public final class t7c extends zbc {
-    static {
-        zbc.h(new zbc());
-    }
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+public final class t7c extends Drawable {
+    public final o69 a;
+    public int b;
+    public final TextPaint c;
 
-    public static acc i(int i, String str, String str2, String str3, r7c r7cVar) {
-        return j(i, str, str2, str3, r7cVar, false, null, null);
-    }
-
-    public static acc j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
-        acc K = acc.K(t7c.class);
-        K.d = i;
-        K.m = str;
-        K.n = str2;
-        K.o = str3;
-        K.E = onClickListener;
-        K.e = z;
-        K.F = onClickListener2;
-        K.H = b0Var;
-        return K;
+    public t7c(TextPaint textPaint) {
+        in inVar = new in(this, (byte) 12);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        o69 o69Var = new o69(2131624001, (int) textSize, (int) (textSize * 1.25f));
+        this.a = o69Var;
+        o69Var.setCallback(inVar);
+        o69Var.F(1);
+        o69Var.H((int) ((((float) SystemClock.elapsedRealtime()) / 16.0f) % 60.0f));
+        o69Var.E(true);
+        o69Var.start();
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        View.OnClickListener onClickListener;
-        int i;
-        boolean z2;
-        int i2;
-        u7c u7cVar = (u7c) view;
-        CharSequence charSequence = accVar.m;
-        CharSequence charSequence2 = accVar.n;
-        CharSequence charSequence3 = accVar.o;
-        View.OnClickListener onClickListener2 = accVar.E;
-        boolean z3 = accVar.e;
-        View.OnClickListener onClickListener3 = accVar.F;
-        Object obj = accVar.H;
-        if (obj instanceof View.OnClickListener) {
-            onClickListener = (View.OnClickListener) obj;
-        } else {
-            onClickListener = null;
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        o69 o69Var = this.a;
+        if (color != i) {
+            o69Var.a0 = true;
+            o69Var.L(color, "Comp 1");
+            o69Var.j();
+            o69Var.E(true);
+            o69Var.Q(0L);
+            this.b = color;
         }
-        LinearLayout linearLayout = u7cVar.r;
-        LinearLayout linearLayout2 = u7cVar.h;
-        LinearLayout linearLayout3 = u7cVar.b;
-        u7cVar.c.setText(charSequence);
-        u7cVar.d.setText(charSequence2);
-        u7cVar.e.setText(charSequence3);
-        ImageView imageView = u7cVar.f;
-        int i3 = 8;
-        if (onClickListener2 != null) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        imageView.setVisibility(i);
-        linearLayout3.setOnClickListener(onClickListener2);
-        if (onClickListener2 != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        linearLayout3.setClickable(z2);
-        u7cVar.n.a(z3, false);
-        if (onClickListener3 != null) {
-            i2 = 0;
-        } else {
-            i2 = 8;
-        }
-        linearLayout2.setVisibility(i2);
-        linearLayout2.setOnClickListener(onClickListener3);
-        if (onClickListener != null) {
-            i3 = 0;
-        }
-        linearLayout.setVisibility(i3);
-        linearLayout.setOnClickListener(new anb(u7cVar, onClickListener, (byte) 5));
-        u7cVar.updateColors();
+        o69Var.draw(canvas);
     }
 
     @Override
-    public final boolean c(acc accVar, acc accVar2) {
-        if (TextUtils.equals(accVar.m, accVar2.m) && TextUtils.equals(accVar.n, accVar2.n) && TextUtils.equals(accVar.o, accVar2.o) && accVar.F == accVar2.F) {
-            return true;
-        }
-        return false;
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new u7c(context, trbVar);
+    public final void setAlpha(int i) {
     }
 
     @Override
-    public final boolean e(acc accVar, acc accVar2) {
-        if (accVar.d == accVar2.d) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

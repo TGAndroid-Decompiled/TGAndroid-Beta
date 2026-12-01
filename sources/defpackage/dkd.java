@@ -1,41 +1,32 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class dkd extends fid implements Set {
-    public transient ijd f;
+import android.content.Context;
+public final class dkd implements Runnable {
+    public final byte a;
+    public final zkd b;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public dkd(zkd zkdVar, byte b) {
+        this.a = b;
+        this.b = zkdVar;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public final void run() {
+        byte b = this.a;
+        zkd zkdVar = this.b;
+        switch (b) {
+            case 0:
+                thb thbVar = zkdVar.e;
+                oz6 oz6Var = (oz6) thbVar.c;
+                if (oz6Var == null) {
+                    oz6Var = oz6.d((Context) thbVar.b);
+                    thbVar.c = oz6Var;
+                }
+                oz6Var.h(zkdVar);
+                return;
+            default:
+                zkdVar.n();
+                return;
         }
-        return i2;
     }
 }

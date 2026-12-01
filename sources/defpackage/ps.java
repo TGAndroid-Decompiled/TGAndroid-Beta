@@ -1,116 +1,26 @@
 package defpackage;
+public abstract class ps {
+    public static final int a;
 
-import j$.util.Map;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class ps extends npa implements Map, j$.util.Map {
-    public ls d;
-    public ns e;
-    public js f;
-
-    @Override
-    public final Object compute(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$compute(this, obj, biFunction);
-    }
-
-    @Override
-    public final Object computeIfAbsent(Object obj, Function function) {
-        return Map.CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override
-    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override
-    public final Set entrySet() {
-        ls lsVar = this.d;
-        if (lsVar == null) {
-            ls lsVar2 = new ls(this, (byte) 0);
-            this.d = lsVar2;
-            return lsVar2;
+    static {
+        Object yi9Var;
+        int i;
+        try {
+            String property = System.getProperty("kotlinx.serialization.json.pool.size");
+            property.getClass();
+            yi9Var = kib.b(property);
+        } catch (Throwable th) {
+            yi9Var = new yi9(th);
         }
-        return lsVar;
-    }
-
-    @Override
-    public final void forEach(BiConsumer biConsumer) {
-        Map.CC.$default$forEach(this, biConsumer);
-    }
-
-    public final boolean j(Collection collection) {
-        for (Object obj : collection) {
-            if (!super.containsKey(obj)) {
-                return false;
-            }
+        if (yi9Var instanceof yi9) {
+            yi9Var = null;
         }
-        return true;
-    }
-
-    public final boolean k(Collection collection) {
-        int i = this.c;
-        for (Object obj : collection) {
-            super.remove(obj);
+        Integer num = (Integer) yi9Var;
+        if (num != null) {
+            i = num.intValue();
+        } else {
+            i = 2097152;
         }
-        if (i != this.c) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Set keySet() {
-        ns nsVar = this.e;
-        if (nsVar == null) {
-            ns nsVar2 = new ns(this);
-            this.e = nsVar2;
-            return nsVar2;
-        }
-        return nsVar;
-    }
-
-    @Override
-    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override
-    public final void putAll(java.util.Map map) {
-        int size = map.size() + this.c;
-        int i = this.c;
-        int[] iArr = this.a;
-        if (iArr.length < size) {
-            this.a = Arrays.copyOf(iArr, size);
-            this.b = Arrays.copyOf(this.b, size << 1);
-        }
-        if (this.c == i) {
-            for (Map.Entry entry : map.entrySet()) {
-                put(entry.getKey(), entry.getValue());
-            }
-            return;
-        }
-        bg.b();
-    }
-
-    @Override
-    public final void replaceAll(BiFunction biFunction) {
-        Map.CC.$default$replaceAll(this, biFunction);
-    }
-
-    @Override
-    public final Collection values() {
-        js jsVar = this.f;
-        if (jsVar == null) {
-            js jsVar2 = new js(this);
-            this.f = jsVar2;
-            return jsVar2;
-        }
-        return jsVar;
+        a = i;
     }
 }

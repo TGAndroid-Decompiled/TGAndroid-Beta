@@ -1,18 +1,41 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class xkc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = jlc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class xkc extends hx {
+    private final Path h;
+    public final zkc n;
+
+    public xkc(zkc zkcVar, Context context) {
+        super(context);
+        this.n = zkcVar;
+        this.h = new Path();
     }
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.h);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public static void c(View view) {
-        view.requestApplyInsets();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        RectF rectF;
+        super.onMeasure(i, i2);
+        this.h.reset();
+        zkc zkcVar = this.n;
+        if (zkcVar.d) {
+            rectF = gl.P;
+            rectF.set(0.0f, -zkcVar.N, getMeasuredWidth(), getMeasuredHeight());
+        } else {
+            rectF = gl.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + zkcVar.N));
+        }
+        float M = zkcVar.N - gl.M(3.0f);
+        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
     }
 }

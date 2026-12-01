@@ -1,34 +1,17 @@
 package defpackage;
-
-import org.telegram.ui.LaunchActivity;
-public final class r26 implements ngc {
+public final class r26 {
     public final byte a;
-    public final j8a b;
+    public double b;
+    public double c;
+    public double d;
+    public double e;
 
-    public r26(j8a j8aVar, byte b) {
-        this.a = b;
-        this.b = j8aVar;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        j8a j8aVar = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                String str2 = LaunchActivity.C1;
-                if (j8aVar != null && "paid".equals(str)) {
-                    j8aVar.run();
-                    return;
-                }
-                return;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return "RectD{left=" + this.b + ", top=" + this.c + ", right=" + this.d + ", bottom=" + this.e + '}';
             default:
-                if (j8aVar != null && "paid".equals(str)) {
-                    j8aVar.run();
-                    return;
-                }
-                return;
+                return super.toString();
         }
     }
 }

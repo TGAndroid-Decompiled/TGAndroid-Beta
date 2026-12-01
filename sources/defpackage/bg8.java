@@ -1,276 +1,317 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.OverScroller;
-import androidx.core.widget.NestedScrollView;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import org.telegram.ui.ActionBar.a;
-public abstract class bg8 extends NestedScrollView {
-    public final Paint W;
-    public final pta a0;
-    public boolean b0;
-    public float c0;
-    public float d0;
-    public float e0;
-    public final Method f0;
-    public final OverScroller g0;
-    public boolean h0;
-    public int i0;
-    public int j0;
-    public float k0;
-    public boolean l0;
-    public int m0;
-    public final eg8 n0;
-    public final FrameLayout o0;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class bg8 implements tx2 {
+    public final String a;
+    public final pjc b;
+    public final rr6 c;
+    public final boolean d;
+    public final int e;
+    public final int f;
+    public final boolean h;
+    public final PhotoViewer n;
 
-    public bg8(Context context, eg8 eg8Var, FrameLayout frameLayout) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.W = paint;
-        this.k0 = 1.0f;
-        this.m0 = -1;
-        this.n0 = eg8Var;
-        this.o0 = frameLayout;
-        setClipChildren(false);
-        setOverScrollMode(2);
-        paint.setColor(-16777216);
-        setFadingEdgeLength(hl.M(12.0f));
-        setVerticalFadingEdgeEnabled(true);
-        setWillNotDraw(false);
-        pta ptaVar = new pta((Object) eg8Var, (wl4) pta.p, 0.0f);
-        this.a0 = ptaVar;
-        ptaVar.m.b(100.0f);
-        ptaVar.f(1.0f);
-        ptaVar.b(new h10(this, (byte) 12));
-        ptaVar.a(new iw0(this, (byte) 7));
-        ptaVar.m.a(1.0f);
-        try {
-            Method declaredMethod = NestedScrollView.class.getDeclaredMethod("a", null);
-            this.f0 = declaredMethod;
-            declaredMethod.setAccessible(true);
-        } catch (Exception e) {
-            this.f0 = null;
-            ed4.g(e, true);
-        }
-        try {
-            Field declaredField = NestedScrollView.class.getDeclaredField("d");
-            declaredField.setAccessible(true);
-            this.g0 = (OverScroller) declaredField.get(this);
-        } catch (Exception e2) {
-            this.g0 = null;
-            ed4.g(e2, true);
-        }
+    public bg8(PhotoViewer photoViewer, String str, pjc pjcVar, rr6 rr6Var, boolean z, int i, int i2, boolean z2) {
+        this.n = photoViewer;
+        this.a = str;
+        this.b = pjcVar;
+        this.c = rr6Var;
+        this.d = z;
+        this.e = i;
+        this.f = i2;
+        this.h = z2;
     }
 
     @Override
-    public final boolean A(int i, int i2) {
-        if (i2 == 0) {
-            this.a0.d();
-            this.b0 = true;
-            this.c0 = this.n0.getTranslationY();
-            F();
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final boolean B(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final String D(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final void E(CharSequence charSequence, String str, gy1 gy1Var) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.C7 = true;
+        v();
+        photoViewer.o5.p(this.a, this.b, str, charSequence, false, 0L, null, null, photoViewer.t0(), this.c.c, gy1Var, null);
+    }
+
+    @Override
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final hx5 J(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean M() {
+        if (this.n.z7 != null) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean R(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final void S(String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.C7 = true;
+        v();
+        photoViewer.o5.p(this.a, this.b, str, null, true, 0L, null, null, photoViewer.t0(), this.c.c, null, null);
+    }
+
+    @Override
+    public final Boolean T(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean U() {
         return true;
     }
 
     @Override
-    public final void C(int i) {
-        OverScroller overScroller;
-        if (this.b0 && i == 0) {
-            this.b0 = false;
-            if (this.c0 != 0.0f && (overScroller = this.g0) != null && overScroller.isFinished()) {
-                float f = this.e0;
-                pta ptaVar = this.a0;
-                if (!ptaVar.f) {
-                    ptaVar.a = f;
-                    ptaVar.h();
-                }
-            }
-            E();
-        }
+    public final long a() {
+        return this.n.D5;
     }
 
-    public boolean D() {
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
         return true;
     }
 
-    public final void H(int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bg8.H(int, int):void");
+    @Override
+    public final boolean i() {
+        return false;
     }
 
     @Override
-    public final void computeScroll() {
-        OverScroller overScroller;
-        super.computeScroll();
-        if (!this.b0 && this.c0 != 0.0f && (overScroller = this.g0) != null && overScroller.isFinished()) {
-            pta ptaVar = this.a0;
-            if (!ptaVar.f) {
-                ptaVar.a = 0.0f;
-                ptaVar.h();
+    public final boolean j(int i) {
+        return false;
+    }
+
+    @Override
+    public final void l(String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.C7 = true;
+        v();
+        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, null, null, photoViewer.t0(), this.c.c, null, photoViewer.D7);
+    }
+
+    @Override
+    public final boolean n() {
+        return true;
+    }
+
+    @Override
+    public final void s(TLRPC.StickerSet stickerSet, String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.C7 = true;
+        v();
+        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, stickerSet, photoViewer.z7, photoViewer.t0(), this.c.c, null, null);
+    }
+
+    @Override
+    public final boolean t() {
+        nh8 nh8Var;
+        TLRPC.Chat chat;
+        PhotoViewer photoViewer = this.n;
+        ov1 ov1Var = photoViewer.k4;
+        if ((ov1Var == null || (chat = ov1Var.e) == null || ae2.t(chat)) && (nh8Var = photoViewer.d) != null) {
+            if (!nh8Var.Q() || photoViewer.k4 != null) {
+                return true;
             }
-        }
-        G();
-    }
-
-    @Override
-    public final boolean d(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        float f;
-        int i4;
-        iArr[1] = 0;
-        if (!this.b0 || (((this.c0) <= 0.0f || i2 <= 0) && (f >= 0.0f || i2 >= 0))) {
             return false;
         }
-        float f2 = i2;
-        float f3 = f - f2;
-        if (i4 > 0) {
-            if (f3 < 0.0f) {
-                this.c0 = 0.0f;
-                iArr[1] = (int) (f2 + f3 + 0.0f);
-            } else {
-                this.c0 = f3;
-                iArr[1] = i2;
+        return false;
+    }
+
+    public final void v() {
+        vx2 e = vx2.e();
+        ImageReceiver imageReceiver = e.A;
+        rr6 rr6Var = this.c;
+        if (rr6Var.c != null) {
+            try {
+                new File(rr6Var.c).delete();
+            } catch (Exception e2) {
+                zd4.g(e2, true);
             }
-        } else if (f3 > 0.0f) {
-            this.c0 = 0.0f;
-            iArr[1] = (int) (f2 + f3 + 0.0f);
-        } else {
-            this.c0 = f3;
-            iArr[1] = i2;
+            rr6Var.c = null;
         }
-        G();
-        this.n0.setTranslationY(this.c0);
-        return true;
+        Bitmap createBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        imageReceiver.setAlpha(1.0f);
+        imageReceiver.i0(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
+        imageReceiver.h(canvas, null);
+        if (e.C != null) {
+            canvas.save();
+            canvas.scale(createBitmap.getWidth() / e.C.getWidth(), createBitmap.getHeight() / e.C.getHeight());
+            e.C.setAlpha(1.0f);
+            Path path = new Path();
+            path.rewind();
+            RectF rectF = gl.P;
+            rectF.set(0.0f, 0.0f, e.C.getWidth(), e.C.getHeight());
+            path.addRoundRect(rectF, e.C.getWidth() / 8.0f, e.C.getHeight() / 8.0f, Path.Direction.CW);
+            canvas.clipPath(path);
+            e.C.draw(canvas);
+            canvas.restore();
+        }
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.n;
+        TLRPC.PhotoSize V = hq5.V(createBitmap, photoViewer.e0(), 512.0f, 512.0f, 83);
+        ud4.H(photoViewer.U);
+        rr6Var.c = ud4.L(V, null, true, true).toString();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int width = getWidth();
-        int height = getHeight();
-        int scrollY = getScrollY();
-        int save = canvas.save();
-        int i = height + scrollY;
-        canvas.clipRect(0, scrollY, width, i);
-        Paint paint = this.W;
-        paint.setAlpha((int) (this.k0 * 127.0f));
-        canvas.drawRect(0.0f, this.n0.getTranslationY() + this.o0.getTop(), width, i, paint);
-        super.draw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override
-    public final void g(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
-        int i6;
-        float f;
-        float f2;
-        float f3;
-        if (i4 != 0) {
-            if (D()) {
-                i6 = hl.m;
-            } else {
-                i6 = 0;
-            }
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i6;
-            int round = Math.round((1.0f - Math.abs((-this.c0) / (this.o0.getTop() - currentActionBarHeight))) * i4);
-            if (round != 0) {
-                boolean z = this.b0;
-                eg8 eg8Var = this.n0;
-                if (!z) {
-                    pta ptaVar = this.a0;
-                    if (!ptaVar.f) {
-                        OverScroller overScroller = this.g0;
-                        if (overScroller != null) {
-                            f = overScroller.getCurrVelocity();
-                        } else {
-                            f = Float.NaN;
-                        }
-                        if (!Float.isNaN(f)) {
-                            Point point = hl.q;
-                            if (point.x > point.y) {
-                                f3 = 3000.0f;
-                            } else {
-                                f3 = 5000.0f;
-                            }
-                            float min = Math.min(f3, f);
-                            round = (int) ((round * min) / f);
-                            f2 = min * (-this.d0);
-                        } else {
-                            f2 = 0.0f;
-                        }
-                        if (round != 0) {
-                            float f4 = this.c0 - round;
-                            this.c0 = f4;
-                            eg8Var.setTranslationY(f4);
-                        }
-                        if (!ptaVar.f) {
-                            ptaVar.a = f2;
-                            ptaVar.h();
-                        }
-                    }
-                } else {
-                    float f5 = this.c0 - round;
-                    this.c0 = f5;
-                    eg8Var.setTranslationY(f5);
+    public final void w(String str) {
+        PhotoViewer photoViewer = this.n;
+        nh8 nh8Var = photoViewer.d;
+        if (nh8Var != null) {
+            boolean Q = nh8Var.Q();
+            rr6 rr6Var = this.c;
+            if (Q) {
+                if (photoViewer.k4 == null) {
+                    return;
                 }
+                photoViewer.C7 = true;
+                v();
+                photoViewer.o5.p(this.a, this.b, str, null, false, photoViewer.k4.a(), null, null, photoViewer.t0(), rr6Var.c, null, null);
+                return;
             }
-            G();
+            photoViewer.C7 = true;
+            v();
+            rr6Var.h = this.a;
+            photoViewer.d.L(photoViewer.O4, this.b, this.d, this.e, this.f, this.h);
+            kr7.f(yfc.t0).m(kr7.t3, Boolean.TRUE);
         }
     }
 
     @Override
-    public float getBottomFadingEdgeStrength() {
-        return 1.0f;
+    public final z77 x() {
+        return null;
     }
 
-    public int getPendingMarginTopDiff() {
-        int i = this.m0;
-        if (i >= 0) {
-            return i - ((ViewGroup.MarginLayoutParams) this.o0.getLayoutParams()).topMargin;
+    @Override
+    public final boolean y() {
+        if (this.n.D7 != null) {
+            return true;
         }
-        return 0;
+        return false;
     }
 
     @Override
-    public float getTopFadingEdgeStrength() {
-        return 1.0f;
+    public final void N() {
     }
 
     @Override
-    public final void i(int i) {
-        super.i(i);
-        this.d0 = Math.signum(i);
-        this.e0 = 0.0f;
+    public final void P() {
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        H(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        super.onMeasure(i, i2);
+    public final void p() {
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            if (motionEvent.getY() < this.n0.getTranslationY() + (this.o0.getTop() - getScrollY())) {
-                return false;
-            }
-        }
-        return super.onTouchEvent(motionEvent);
+    public final void q() {
     }
 
-    public void E() {
+    @Override
+    public final void C(TLRPC.Document document) {
     }
 
-    public void F() {
+    @Override
+    public final void F(TLRPC.Document document) {
     }
 
-    public void G() {
+    @Override
+    public final void K(dca dcaVar) {
+    }
+
+    @Override
+    public final void m(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void o(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void z(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

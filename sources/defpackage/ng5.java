@@ -1,69 +1,34 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CancellationException;
-public final class ng5 extends ay2 implements he3 {
-    public final Handler c;
-    public final boolean d;
-    public final ng5 e;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ng5 extends pb9 {
+    public final Context c;
+    public final rg5 d;
 
-    public ng5(Handler handler, boolean z) {
-        ng5 ng5Var;
-        this.c = handler;
-        this.d = z;
-        if (z) {
-            ng5Var = this;
-        } else {
-            ng5Var = new ng5(handler, true);
-        }
-        this.e = ng5Var;
+    public ng5(rg5 rg5Var, Context context) {
+        this.d = rg5Var;
+        this.c = context;
     }
 
     @Override
-    public final rp3 a(long j, kwb kwbVar, xx2 xx2Var) {
-        if (j > 4611686018427387903L) {
-            j = 4611686018427387903L;
-        }
-        if (this.c.postDelayed(kwbVar, j)) {
-            return new mg5(this, kwbVar, (byte) 0);
-        }
-        f(xx2Var, kwbVar);
-        return tp7.a;
-    }
-
-    @Override
-    public final void b(long j, xa1 xa1Var) {
-        avd avdVar = new avd(xa1Var, this, (byte) 5);
-        if (j > 4611686018427387903L) {
-            j = 4611686018427387903L;
-        }
-        if (this.c.postDelayed(avdVar, j)) {
-            xa1Var.u(new x23(this, avdVar, (byte) 3));
-        } else {
-            f(xa1Var.e, avdVar);
+    public final void A(vc9 vc9Var) {
+        View view = vc9Var.a;
+        if (view instanceof rm6) {
+            ((rm6) view).a();
         }
     }
 
     @Override
-    public final void c(xx2 xx2Var, Runnable runnable) {
-        if (!this.c.post(runnable)) {
-            f(xx2Var, runnable);
-        }
-    }
-
-    @Override
-    public final boolean d(xx2 xx2Var) {
-        if (this.d && xt5.a(Looper.myLooper(), this.c.getLooper())) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ng5) {
-            ng5 ng5Var = (ng5) obj;
-            if (ng5Var.c == this.c && ng5Var.d == this.d) {
+    public final boolean D(vc9 vc9Var) {
+        View view = vc9Var.a;
+        if (!(view instanceof rm6) || !this.d.V1.contains(Long.valueOf(((rm6) view).getUserId()))) {
+            int i = vc9Var.f;
+            if (i == 0 || i == 1) {
                 return true;
             }
             return false;
@@ -71,54 +36,161 @@ public final class ng5 extends ay2 implements he3 {
         return false;
     }
 
-    public final void f(xx2 xx2Var, Runnable runnable) {
-        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
-        ix5 ix5Var = (ix5) xx2Var.get(sh5.c);
-        if (ix5Var != null) {
-            ix5Var.cancel(cancellationException);
-        }
-        cd3 cd3Var = op3.a;
-        cc3.c.c(xx2Var, runnable);
-    }
-
-    public final int hashCode() {
-        int i;
-        int identityHashCode = System.identityHashCode(this.c);
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return identityHashCode ^ i;
+    @Override
+    public final int b() {
+        return this.d.h2;
     }
 
     @Override
-    public final String toString() {
-        ng5 ng5Var;
-        String str;
-        cd3 cd3Var = op3.a;
-        ng5 ng5Var2 = il6.a;
-        if (this == ng5Var2) {
-            str = "Dispatchers.Main";
+    public final int d(int i) {
+        rg5 rg5Var = this.d;
+        if (i < rg5Var.a2 || i >= rg5Var.b2) {
+            if (i < rg5Var.d2 || i >= rg5Var.e2) {
+                if (i == rg5Var.Y1) {
+                    return 1;
+                }
+                if (i != rg5Var.f2 && i != rg5Var.c2) {
+                    if (i == 0) {
+                        return 3;
+                    }
+                    if (i == rg5Var.Z1) {
+                        return 4;
+                    }
+                    if (i == rg5Var.g2) {
+                        return 5;
+                    }
+                    return 0;
+                }
+                return 2;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(vc9 vc9Var, int i) {
+        TLObject tLObject;
+        int i2;
+        long j;
+        rg5 rg5Var = this.d;
+        ArrayList arrayList = rg5Var.N1;
+        int i3 = vc9Var.f;
+        View view = vc9Var.a;
+        boolean z = false;
+        if (i3 != 0) {
+            if (i3 != 1) {
+                if (i3 == 2) {
+                    m85 m85Var = (m85) view;
+                    if (i == rg5Var.f2) {
+                        m85Var.setText(ue6.M0(2131752298, null));
+                        return;
+                    } else if (i == rg5Var.c2) {
+                        if (rg5Var.X1) {
+                            m85Var.setText(ue6.M0(2131742375, null));
+                            return;
+                        } else {
+                            m85Var.setText(ue6.M0(2131749202, null));
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            }
+            om6 om6Var = (om6) view;
+            if (i == rg5Var.Y1) {
+                if ((!rg5Var.S1 || rg5Var.T1) && rg5Var.f2 == -1 && !arrayList.isEmpty()) {
+                    z = true;
+                }
+                om6Var.b(2131232211, 7, ue6.M0(2131743034, null), z);
+                return;
+            }
+            return;
+        }
+        rm6 rm6Var = (rm6) view;
+        rm6Var.setTag(Integer.valueOf(i));
+        int i4 = rg5Var.a2;
+        if (i >= i4 && i < rg5Var.b2) {
+            tLObject = (TLObject) arrayList.get(i - i4);
         } else {
-            try {
-                ng5Var = ng5Var2.e;
-            } catch (UnsupportedOperationException unused) {
-                ng5Var = null;
-            }
-            if (this == ng5Var) {
-                str = "Dispatchers.Main.immediate";
+            int i5 = rg5Var.d2;
+            if (i >= i5 && i < rg5Var.e2) {
+                tLObject = (TLObject) rg5Var.O1.get(i - i5);
             } else {
-                str = null;
+                tLObject = null;
             }
         }
-        if (str == null) {
-            String handler = this.c.toString();
-            if (this.d) {
-                return se4.p(handler, ".immediate");
-            }
-            return handler;
+        if (i < rg5Var.a2 || i >= (i2 = rg5Var.b2)) {
+            i2 = rg5Var.e2;
         }
-        return str;
+        if (tLObject instanceof TLRPC.TL_contact) {
+            j = ((TLRPC.TL_contact) tLObject).user_id;
+        } else if (tLObject instanceof TLRPC.User) {
+            j = ((TLRPC.User) tLObject).id;
+        } else if (tLObject instanceof TLRPC.ChannelParticipant) {
+            j = z77.B1(((TLRPC.ChannelParticipant) tLObject).peer);
+        } else {
+            j = ((TLRPC.ChatParticipant) tLObject).user_id;
+        }
+        TLRPC.User X1 = fg7.s1(rg5Var.a).X1(Long.valueOf(j));
+        if (X1 != null) {
+            rm6Var.setCustomImageVisible(rg5Var.V1.contains(Long.valueOf(X1.id)));
+            if (i != i2 - 1) {
+                z = true;
+            }
+            rm6Var.c(X1, null, null, z);
+        }
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        rm6 rm6Var;
+        if (i != 0) {
+            Context context = this.c;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 5) {
+                            rm6Var = new View(context);
+                        } else {
+                            ?? rm4Var = new rm4(context, null);
+                            rm4Var.setViewType(6);
+                            rm4Var.setIsSingleCell(true);
+                            rm4Var.e(zsb.Wg, zsb.Ih, zsb.ah);
+                            rm6Var = rm4Var;
+                        }
+                    } else {
+                        ?? view = new View(context);
+                        view.setLayoutParams(new hc9(-1, gl.M(56.0f)));
+                        rm6Var = view;
+                    }
+                } else {
+                    ?? m85Var = new m85(context, null);
+                    xtb.h(zsb.ah, null, m85Var);
+                    m85Var.setTextColor(zsb.Hh);
+                    rm6Var = m85Var;
+                }
+            } else {
+                ?? om6Var = new om6(context);
+                int i2 = zsb.gh;
+                om6Var.a(i2, i2);
+                om6Var.setDividerColor(zsb.Xg);
+                rm6Var = om6Var;
+            }
+        } else {
+            rm6 rm6Var2 = new rm6(this.c, 6, 2, false, null);
+            rm6Var2.setCustomRightImage(2131232200);
+            rm6Var2.setNameColor(zsb.w0(null, zsb.eh, false));
+            int w0 = zsb.w0(null, zsb.ch, false);
+            int w02 = zsb.w0(null, zsb.gh, false);
+            rm6Var2.P = true;
+            rm6Var2.I = w0;
+            rm6Var2.J = w02;
+            rm6Var2.setDividerColor(zsb.Xg);
+            rm6Var = rm6Var2;
+        }
+        return new vc9(rm6Var);
     }
 }

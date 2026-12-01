@@ -1,13 +1,33 @@
 package defpackage;
 
-import android.view.View;
-public final class eb5 extends tb5 {
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class eb5 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final hd b;
+    public final EditTextBoldCursor c;
+    public final Object d;
+
+    public eb5(Object obj, hd hdVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = hdVar;
+        this.c = editTextBoldCursor;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (hl.P1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hl.M(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        hd hdVar = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((kb5) obj).b.f1(null, hdVar, editTextBoldCursor, true);
+                return;
+            default:
+                ((fb5) obj).n1.b.f1(null, hdVar, editTextBoldCursor, true);
+                return;
         }
     }
 }

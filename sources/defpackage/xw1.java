@@ -1,62 +1,31 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.SharedPreferences;
 import android.view.View;
-import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.UndoView;
-public final class xw1 implements View.OnClickListener {
-    public final cv1 a;
-    public final Activity b;
-    public final ChatActivityEnterView c;
+public final class xw1 implements View.OnLongClickListener {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public xw1(ChatActivityEnterView chatActivityEnterView, cv1 cv1Var, Activity activity) {
-        this.c = chatActivityEnterView;
-        this.a = cv1Var;
-        this.b = activity;
+    public xw1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void onClick(View view) {
-        String str;
-        int i;
-        int i2;
-        ChatActivityEnterView chatActivityEnterView = this.c;
-        ImageView imageView = chatActivityEnterView.x2;
-        cv1 cv1Var = this.a;
-        if (cv1Var == null) {
-            return;
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.X7;
+                return chatActivityEnterView.k1(view);
+            default:
+                int i2 = ChatActivityEnterView.X7;
+                iy1 iy1Var = chatActivityEnterView.F0;
+                if (iy1Var != null && iy1Var.length() > 0) {
+                    return chatActivityEnterView.k1(view);
+                }
+                return false;
         }
-        chatActivityEnterView.V2 = !chatActivityEnterView.V2;
-        n43 n43Var = chatActivityEnterView.f0;
-        if (n43Var == null) {
-            n43Var = new n43(this.b, 2131231516, xrb.Nl);
-            chatActivityEnterView.f0 = n43Var;
-        }
-        n43Var.a(chatActivityEnterView.V2, true);
-        imageView.setImageDrawable(chatActivityEnterView.f0);
-        SharedPreferences.Editor edit = ef7.s1(chatActivityEnterView.R).X3.edit();
-        edit.putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
-        ls7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, cv1Var.c(), true);
-        cv1Var.h6();
-        UndoView undoView = cv1Var.N3;
-        if (undoView != null) {
-            if (!chatActivityEnterView.V2) {
-                i2 = 54;
-            } else {
-                i2 = 55;
-            }
-            undoView.j(i2, 0L, null);
-        }
-        if (chatActivityEnterView.V2) {
-            str = "AccDescrChanSilentOn";
-            i = 2131754902;
-        } else {
-            str = "AccDescrChanSilentOff";
-            i = 2131754903;
-        }
-        imageView.setContentDescription(xd6.M0(i, str));
-        chatActivityEnterView.y2(true);
     }
 }

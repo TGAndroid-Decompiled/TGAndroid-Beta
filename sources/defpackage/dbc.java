@@ -1,80 +1,108 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class dbc implements Runnable {
-    public final byte a;
-    public final nbc b;
+import java.nio.ByteBuffer;
+public final class dbc extends of0 {
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public byte[] m;
+    public int n;
+    public long o;
 
-    public dbc(nbc nbcVar, byte b) {
-        this.a = b;
-        this.b = nbcVar;
+    @Override
+    public final boolean a() {
+        if (super.a() && this.n == 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        nbc nbcVar = this.b;
-        switch (b) {
-            case 0:
-                break;
-            case 1:
-                EditTextBoldCursor editTextBoldCursor = nbcVar.n;
-                if (editTextBoldCursor != null) {
-                    if (editTextBoldCursor.length() != 0) {
-                        nbcVar.g0[2].K(49);
-                        nbcVar.g0[2].O(false, 0.0f);
-                        nbcVar.a.d();
-                        return;
-                    }
-                    nbcVar.J0(true);
-                    return;
-                }
-                return;
-            case 2:
-                EditTextBoldCursor editTextBoldCursor2 = nbcVar.n;
-                if (editTextBoldCursor2 != null && editTextBoldCursor2.getVisibility() == 0) {
-                    nbcVar.n.requestFocus();
-                    hl.F3(nbcVar.n);
-                    return;
-                }
-                return;
-            case 3:
-                lh6 lh6Var = nbcVar.x;
-                if (lh6Var != null && lh6Var.getVisibility() == 0) {
-                    nbcVar.x.f[0].requestFocus();
-                    return;
-                }
-                return;
-            case 4:
-                if (nbcVar.h0 != null) {
-                    nbcVar.J0(false);
-                    return;
-                }
-                return;
-            case 5:
-                nbcVar.u0();
-                return;
-            case 6:
-                hl.e3(new dbc(nbcVar, (byte) 7), 150L);
-                return;
-            default:
-                yk2[] yk2VarArr = nbcVar.x.f;
-                int length = yk2VarArr.length;
-                while (i < length) {
-                    yk2VarArr[i].A(0.0f);
-                    i++;
-                }
-                return;
+    public final ByteBuffer b() {
+        int i;
+        if (super.a() && (i = this.n) > 0) {
+            l(i).put(this.m, 0, this.n).flip();
+            this.n = 0;
         }
-        while (true) {
-            yk2[] yk2VarArr2 = nbcVar.x.f;
-            if (i < yk2VarArr2.length) {
-                yk2VarArr2[i].A(0.0f);
-                i++;
-            } else {
+        return super.b();
+    }
+
+    @Override
+    public final void d(ByteBuffer byteBuffer) {
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        int i = limit - position;
+        if (i != 0) {
+            int min = Math.min(i, this.l);
+            this.o += min / this.b.d;
+            this.l -= min;
+            byteBuffer.position(position + min);
+            if (this.l > 0) {
                 return;
             }
+            int i2 = i - min;
+            int length = (this.n + i2) - this.m.length;
+            ByteBuffer l = l(length);
+            int i3 = ghc.i(length, 0, this.n);
+            l.put(this.m, 0, i3);
+            int i4 = ghc.i(length - i3, 0, i2);
+            byteBuffer.limit(byteBuffer.position() + i4);
+            l.put(byteBuffer);
+            byteBuffer.limit(limit);
+            int i5 = i2 - i4;
+            int i6 = this.n - i3;
+            this.n = i6;
+            byte[] bArr = this.m;
+            System.arraycopy(bArr, i3, bArr, 0, i6);
+            byteBuffer.get(this.m, this.n, i5);
+            this.n += i5;
+            l.flip();
         }
+    }
+
+    @Override
+    public final long g(long j) {
+        return Math.max(0L, j - ghc.Z(this.b.a, this.j + this.i));
+    }
+
+    @Override
+    public final v20 h(v20 v20Var) {
+        if (ghc.N(v20Var.c)) {
+            this.k = true;
+            if (this.i == 0 && this.j == 0) {
+                return v20.e;
+            }
+            return v20Var;
+        }
+        throw new y20(v20Var);
+    }
+
+    @Override
+    public final void i() {
+        if (this.k) {
+            this.k = false;
+            int i = this.j;
+            int i2 = this.b.d;
+            this.m = new byte[i * i2];
+            this.l = this.i * i2;
+        }
+        this.n = 0;
+    }
+
+    @Override
+    public final void j() {
+        int i;
+        if (this.k) {
+            if (this.n > 0) {
+                this.o += i / this.b.d;
+            }
+            this.n = 0;
+        }
+    }
+
+    @Override
+    public final void k() {
+        this.m = ghc.b;
     }
 }

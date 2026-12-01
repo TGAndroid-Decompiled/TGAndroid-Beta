@@ -1,32 +1,33 @@
 package defpackage;
-public final class ha1 implements et3 {
-    public final byte a;
-    public final na1 b;
 
-    public ha1(na1 na1Var, byte b) {
-        this.a = b;
-        this.b = na1Var;
+import java.io.Serializable;
+public final class ha1 {
+    public Serializable a;
+    public ja1 b;
+    public ki9 c;
+    public boolean d;
+
+    public final void a() {
+        this.d = true;
+        ja1 ja1Var = this.b;
+        if (ja1Var != null && ja1Var.b.k(null)) {
+            this.a = null;
+            this.b = null;
+            this.c = null;
+        }
     }
 
-    @Override
-    public final void a(pta ptaVar, float f, float f2) {
-        float f3;
-        byte b = this.a;
-        na1 na1Var = this.b;
-        switch (b) {
-            case 0:
-                if (na1Var.P) {
-                    f3 = f / 500.0f;
-                } else {
-                    f3 = 1.0f - (f / 500.0f);
-                }
-                na1Var.d0 = f3;
-                na1Var.fragmentView.invalidate();
-                return;
-            default:
-                na1Var.G = f / 500.0f;
-                na1Var.fragmentView.invalidate();
-                return;
+    public final void finalize() {
+        ki9 ki9Var;
+        ja1 ja1Var = this.b;
+        if (ja1Var != null) {
+            ia1 ia1Var = ja1Var.b;
+            if (!ia1Var.isDone()) {
+                ia1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
+            }
+        }
+        if (!this.d && (ki9Var = this.c) != null) {
+            ki9Var.k(null);
         }
     }
 }

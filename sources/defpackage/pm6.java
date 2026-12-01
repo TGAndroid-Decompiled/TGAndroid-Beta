@@ -1,149 +1,36 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class pm6 extends LinkedHashMap {
-    public static final pm6 b;
-    public boolean a = true;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stories;
+public final class pm6 extends ne0 {
+    public final vsb H;
+    public final rm6 I;
 
-    static {
-        pm6 pm6Var = new pm6();
-        b = pm6Var;
-        pm6Var.a = false;
+    public pm6(rm6 rm6Var, Context context, vsb vsbVar) {
+        super(context);
+        this.I = rm6Var;
+        this.H = vsbVar;
     }
 
-    public final void b() {
-        if (this.a) {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int M;
+        rm6 rm6Var = this.I;
+        obb obbVar = rm6Var.O;
+        if (rm6Var.r != null) {
+            float M2 = gl.M(1.0f);
+            obbVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
+            obbVar.a = false;
+            obbVar.b = false;
+            obbVar.v = true;
+            obbVar.o = false;
+            obbVar.J = this.H;
+            TL_stories.StoryItem storyItem = rm6Var.r;
+            obbVar.d = storyItem;
+            rbb.h(storyItem.dialogId, canvas, this.a, obbVar);
             return;
         }
-        p4d.b();
-    }
-
-    public final pm6 c() {
-        if (isEmpty()) {
-            return new pm6();
-        }
-        ?? linkedHashMap = new LinkedHashMap(this);
-        linkedHashMap.a = true;
-        return linkedHashMap;
-    }
-
-    @Override
-    public final void clear() {
-        b();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            Object key = entry.getKey();
-            int i2 = 1;
-            if (key instanceof byte[]) {
-                byte[] bArr = (byte[]) key;
-                int length = bArr.length;
-                Charset charset = st5.a;
-                hashCode = length;
-                for (byte b2 : bArr) {
-                    hashCode = (hashCode * 31) + b2;
-                }
-                if (hashCode == 0) {
-                    hashCode = 1;
-                }
-            } else {
-                hashCode = key.hashCode();
-            }
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr2 = (byte[]) value;
-                int length2 = bArr2.length;
-                Charset charset2 = st5.a;
-                int i3 = length2;
-                for (byte b3 : bArr2) {
-                    i3 = (i3 * 31) + b3;
-                }
-                if (i3 != 0) {
-                    i2 = i3;
-                }
-            } else {
-                i2 = value.hashCode();
-            }
-            i += hashCode ^ i2;
-        }
-        return i;
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = st5.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = st5.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
+        super.onDraw(canvas);
     }
 }

@@ -1,18 +1,28 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ajd extends c4 {
-    public static final Parcelable.Creator<ajd> CREATOR = new rid((byte) 4);
-    public String a;
-    public Bundle b;
+import j$.util.Objects;
+public final class ajd extends zgd {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
+
+    public ajd(int i, int i2, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.b(parcel, 3, this.b);
-        u2f.s(parcel, r);
+    public final Object get(int i) {
+        yef.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.w;
     }
 }

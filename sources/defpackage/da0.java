@@ -1,84 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class da0 extends ng6 {
-    public final long a;
-    public final long b;
-    public final z70 c;
-    public final Integer d;
-    public final String e;
-    public final ArrayList f;
+import java.util.Arrays;
+public final class da0 extends l84 {
+    public final byte[] a;
+    public final byte[] b;
 
-    public da0(long j, long j2, z70 z70Var, Integer num, String str, ArrayList arrayList) {
-        d29 d29Var = d29.a;
-        this.a = j;
-        this.b = j2;
-        this.c = z70Var;
-        this.d = num;
-        this.e = str;
-        this.f = arrayList;
+    public da0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ng6) {
-                da0 da0Var = (da0) ((ng6) obj);
-                if (this.a == da0Var.a && this.b == da0Var.b && this.c.equals(da0Var.c)) {
-                    Integer num = da0Var.d;
-                    Integer num2 = this.d;
-                    if (num2 == null) {
-                        if (num != null) {
-                            return false;
-                        }
-                    } else if (!num2.equals(num)) {
-                        return false;
-                    }
-                    String str = da0Var.e;
-                    String str2 = this.e;
-                    if (str2 == null) {
-                        if (str != null) {
-                            return false;
-                        }
-                    } else if (!str2.equals(str)) {
-                        return false;
-                    }
-                    if (this.f.equals(da0Var.f)) {
-                        Object obj2 = d29.a;
-                        if (obj2.equals(obj2)) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof l84) {
+            l84 l84Var = (l84) obj;
+            boolean z = l84Var instanceof da0;
+            if (Arrays.equals(this.a, ((da0) l84Var).a)) {
+                if (Arrays.equals(this.b, ((da0) l84Var).b)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        int i = 0;
-        Integer num = this.d;
-        if (num == null) {
-            hashCode = 0;
-        } else {
-            hashCode = num.hashCode();
-        }
-        int i2 = (hashCode2 ^ hashCode) * 1000003;
-        String str = this.e;
-        if (str != null) {
-            i = str.hashCode();
-        }
-        return ((((i2 ^ i) * 1000003) ^ this.f.hashCode()) * 1000003) ^ d29.a.hashCode();
+        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + d29.a + "}";
+        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
     }
 }

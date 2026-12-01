@@ -1,19 +1,10 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.logging.Logger;
 public abstract class vwe {
-    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
-        if (parcelable == null) {
-            return null;
-        }
-        Parcel obtain = Parcel.obtain();
-        try {
-            parcelable.writeToParcel(obtain, 0);
-            obtain.setDataPosition(0);
-            return (Parcelable) creator.createFromParcel(obtain);
-        } finally {
-            obtain.recycle();
-        }
+    public static final int a = 0;
+
+    static {
+        Logger.getLogger(vwe.class.getName());
     }
 }

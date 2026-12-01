@@ -1,57 +1,24 @@
 package defpackage;
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class yv1 implements Runnable {
-    public final byte a;
-    public final ChatActivityEnterView b;
-    public final boolean c;
+import android.content.Context;
+import android.widget.LinearLayout;
+public final class yv1 extends LinearLayout {
+    public final zv1[] a;
 
-    public yv1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = z;
+    public yv1(Context context) {
+        super(context);
+        this.a = new zv1[2];
     }
 
-    @Override
-    public final void run() {
-        z87 z87Var;
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        boolean z = this.c;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.X7;
-                chatActivityEnterView.e2(z);
-                return;
-            case 1:
-                int i2 = ChatActivityEnterView.X7;
-                if (!z) {
-                    chatActivityEnterView.i2.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                int i3 = ChatActivityEnterView.X7;
-                if (!z) {
-                    chatActivityEnterView.j2.setVisibility(8);
-                    return;
-                }
-                return;
-            default:
-                int i4 = ChatActivityEnterView.X7;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                pv1 pv1Var = chatActivityEnterView2.p6;
-                chatActivityEnterView2.N0 = System.currentTimeMillis();
-                boolean F1 = chatActivityEnterView2.F1(false, 0, 0, 0L, true);
-                if (!z && (z87Var = chatActivityEnterView2.M0) != null) {
-                    z87Var.f(!F1);
-                    chatActivityEnterView2.M0 = null;
-                    return;
-                }
-                chatActivityEnterView2.o6 = !F1;
-                hl.r(pv1Var);
-                hl.e3(pv1Var, 500L);
-                return;
+    public final void a(cs1 cs1Var, LinearLayout.LayoutParams layoutParams) {
+        int childCount = getChildCount();
+        if (childCount < 2) {
+            this.a[childCount] = cs1Var;
+            addView(cs1Var, layoutParams);
         }
+    }
+
+    public zv1[] getButtons() {
+        return this.a;
     }
 }

@@ -1,4 +1,27 @@
 package defpackage;
-public interface mt4 extends lt4 {
-    Object a(Object obj, Object obj2, Object obj3);
+
+import android.os.Build;
+import java.util.UUID;
+public final class mt4 {
+    public static final boolean c;
+    public final UUID a;
+    public final byte[] b;
+
+    static {
+        boolean z;
+        if ("Amazon".equals(Build.MANUFACTURER)) {
+            String str = Build.MODEL;
+            if ("AFTM".equals(str) || "AFTB".equals(str)) {
+                z = true;
+                c = z;
+            }
+        }
+        z = false;
+        c = z;
+    }
+
+    public mt4(UUID uuid, byte[] bArr) {
+        this.a = uuid;
+        this.b = bArr;
+    }
 }

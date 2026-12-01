@@ -1,20 +1,27 @@
 package defpackage;
-public interface dh4 {
-    void a(float f);
+public final class dh4 implements Runnable {
+    public final byte a;
+    public final fh4 b;
 
-    boolean b();
+    public dh4(fh4 fh4Var, byte b) {
+        this.a = b;
+        this.b = fh4Var;
+    }
 
-    void e();
-
-    boolean f(gh4 gh4Var);
-
-    boolean i();
-
-    void j(int i);
-
-    void m(int i, int i2);
-
-    int p(int i);
-
-    void q(eh4 eh4Var, boolean z);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        fh4 fh4Var = this.b;
+        switch (b) {
+            case 0:
+                fh4Var.d();
+                return;
+            case 1:
+                fh4Var.a();
+                return;
+            default:
+                fh4Var.b(fh4Var.E);
+                return;
+        }
+    }
 }

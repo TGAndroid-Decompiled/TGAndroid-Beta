@@ -1,146 +1,159 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.TreeMap;
-public final class hz0 implements Runnable {
-    public final byte a;
-    public final yz0 b;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class hz0 implements mlc {
+    public int a;
+    public boolean b;
+    public Object c;
+    public Object d;
 
-    public hz0(yz0 yz0Var, byte b) {
-        this.a = b;
-        this.b = yz0Var;
+    public hz0(PhotoViewer photoViewer) {
+        this.d = photoViewer;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        yz0 yz0Var = this.b;
-        switch (b) {
-            case 0:
-                yz0Var.m = null;
-                if (yz0Var.c == 1) {
-                    yz0Var.y();
+    public final dda a(afa afaVar) {
+        dda ddaVar;
+        synchronized (this.c) {
+            int d = d();
+            ddaVar = new dda(d, afaVar);
+            if (this.b) {
+                ddaVar.o();
+            } else {
+                ((os) this.d).put(Integer.valueOf(d), ddaVar);
+            }
+        }
+        return ddaVar;
+    }
+
+    public final void b(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        Object obj = nlc.g0;
+        if (i == 2) {
+            Drawable[] drawableArr = PhotoViewer.e9;
+            photoViewer.m();
+            boolean z = true;
+            if (photoViewer.d2 == 1) {
+                photoViewer.k();
+                photoViewer.b8 = -1L;
+            }
+            wg8 wg8Var = photoViewer.g0;
+            if (wg8Var != null && wg8Var.y) {
+                z = wg8Var.H;
+            } else {
+                lkc lkcVar = photoViewer.G2;
+                if (lkcVar == null || !lkcVar.c0()) {
+                    z = false;
+                }
+            }
+            this.b = z;
+            if (z) {
+                photoViewer.H2 = false;
+                photoViewer.p1();
+                photoViewer.f0.invalidate();
+            }
+        }
+    }
+
+    public final void c(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        b58 b58Var = (b58) this.c;
+        if (b58Var != null) {
+            gl.r(b58Var);
+            ((b58) this.c).run();
+        }
+        Drawable[] drawableArr = PhotoViewer.e9;
+        photoViewer.m();
+        int i2 = photoViewer.d2;
+        if (i2 == 1 && photoViewer.A2 != null) {
+            Object obj = nlc.g0;
+            if (i == 2) {
+                photoViewer.k();
+                photoViewer.b8 = photoViewer.B8;
+                if (photoViewer.c8 == this.a) {
+                    photoViewer.n();
                     return;
                 }
                 return;
-            case 1:
-                yz0Var.O = null;
-                yz0Var.u();
-                return;
-            case 2:
-                yz0Var.O = null;
-                yz0Var.u();
-                return;
-            case 3:
-                yz0Var.O = null;
-                yz0Var.u();
-                return;
-            case 4:
-                yz0 yz0Var2 = this.b;
-                w54[] w54VarArr = yz0Var2.z;
-                yz0Var2.n = null;
-                byte b2 = yz0Var2.c;
-                if (b2 != 4) {
-                    TreeMap treeMap = yz0Var2.d;
-                    if (b2 == 2 && yz0Var2.t) {
-                        w54 w54Var = w54VarArr[yz0Var2.y ? 1 : 0];
-                        if (yz0Var2.o(w54Var)) {
-                            long h = yz0Var2.a.h();
-                            if (!yz0Var2.F) {
-                                ArrayList arrayList = new ArrayList();
-                                for (oz0 oz0Var : treeMap.values()) {
-                                    if (oz0Var.c != null && oz0Var.b > 1) {
-                                        arrayList.add(oz0Var);
-                                    }
-                                }
-                                int size = arrayList.size();
-                                while (i < size) {
-                                    Object obj = arrayList.get(i);
-                                    i++;
-                                    oz0 oz0Var2 = (oz0) obj;
-                                    int a = yz0Var2.a(w54Var, h, oz0Var2.f, oz0Var2.b, 1, oz0Var2.a);
-                                    if (a >= 0) {
-                                        oz0Var2.c.cancel();
-                                        oz0Var2.c = null;
-                                        yz0Var2.v--;
-                                        oz0Var2.b = a;
-                                        yz0Var2.p(oz0Var2);
-                                    }
-                                }
-                            } else {
-                                ArrayList arrayList2 = new ArrayList(treeMap.values());
-                                int size2 = arrayList2.size();
-                                int i2 = 0;
-                                while (i2 < size2) {
-                                    Object obj2 = arrayList2.get(i2);
-                                    i2++;
-                                    oz0 oz0Var3 = (oz0) obj2;
-                                    ArrayList arrayList3 = new ArrayList();
-                                    for (wz0 wz0Var : oz0Var3.k.values()) {
-                                        vz0 l = yz0Var2.l(wz0Var.a);
-                                        if (wz0Var.d != null && l != null && wz0Var.c > 0) {
-                                            arrayList3.add(wz0Var);
-                                        }
-                                    }
-                                    int size3 = arrayList3.size();
-                                    int i3 = i;
-                                    while (i3 < size3) {
-                                        int i4 = i3 + 1;
-                                        wz0 wz0Var2 = (wz0) arrayList3.get(i3);
-                                        vz0 l2 = yz0Var2.l(wz0Var2.a);
-                                        w54 w54Var2 = w54VarArr[yz0Var2.y ? 1 : 0];
-                                        long j = wz0Var2.g;
-                                        int i5 = size3;
-                                        int i6 = wz0Var2.c;
-                                        l2.getClass();
-                                        int a2 = yz0Var2.a(w54Var2, h, j, i6, 0, oz0Var3.a);
-                                        if (a2 >= 0) {
-                                            yz0Var2.g(wz0Var2);
-                                            wz0Var2.c = a2;
-                                            yz0Var2.r(oz0Var3, wz0Var2);
-                                        }
-                                        i3 = i4;
-                                        size3 = i5;
-                                        i = 0;
-                                    }
-                                }
-                            }
+            }
+        }
+        if (i2 != 1 && !this.b) {
+            return;
+        }
+        photoViewer.H2 = false;
+        photoViewer.r1();
+    }
+
+    public final int d() {
+        int i;
+        synchronized (this.c) {
+            i = this.a;
+            this.a = i + 1;
+        }
+        return i;
+    }
+
+    public final void e(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        lkc lkcVar = photoViewer.G2;
+        if (lkcVar == null) {
+            return;
+        }
+        if (lkcVar.c0()) {
+            photoViewer.H2 = false;
+            photoViewer.G2.f0();
+            photoViewer.f0.invalidate();
+        }
+        g(2);
+        f(f);
+        photoViewer.q3.h(false, 1.0f);
+        photoViewer.Y7.setProgress(f);
+        photoViewer.P2();
+    }
+
+    public final void f(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        this.a = (int) (photoViewer.o8 * f);
+        if (sja.o() == 2) {
+            photoViewer.C1(this.a);
+            if (photoViewer.d2 == 1) {
+                long j = this.a;
+                photoViewer.d8 = j;
+                if (photoViewer.c8 != j) {
+                    photoViewer.c8 = -1L;
+                }
+            }
+            this.c = null;
+        } else if (((b58) this.c) == null) {
+            b58 b58Var = new b58(this, (byte) 15);
+            this.c = b58Var;
+            gl.e3(b58Var, 100L);
+        }
+    }
+
+    public final void g(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        if (photoViewer.d2 == 1) {
+            if (i != 0) {
+                if (photoViewer.D1 != null) {
+                    if (photoViewer.Y7.getLeftProgress() > photoViewer.C8 || photoViewer.Y7.getRightProgress() < photoViewer.C8) {
+                        photoViewer.D1.setVideoThumbVisible(false);
+                        float f = photoViewer.o8 * 1000.0f;
+                        if (i == 1) {
+                            photoViewer.B8 = photoViewer.Y7.getLeftProgress() * f;
+                        } else {
+                            photoViewer.B8 = photoViewer.Y7.getRightProgress() * f;
                         }
-                    }
-                    yz0Var2.B();
-                    return;
-                }
-                return;
-            case 5:
-                yz0Var.l = null;
-                yz0Var.w();
-                return;
-            case 6:
-                if (yz0Var.c == 0) {
-                    yz0Var.a.c("start");
-                    yz0Var.y();
-                    return;
-                }
-                return;
-            default:
-                nz0 nz0Var = yz0Var.a;
-                if (yz0Var.c == 3) {
-                    long h2 = nz0Var.h() - yz0Var.o;
-                    nz0Var.c("rejoined after " + h2 + " ms");
-                    if (h2 > 30000) {
-                        yz0Var.e(false);
-                        yz0.d(yz0Var.l);
-                        yz0Var.l = null;
-                        yz0Var.y();
+                        photoViewer.b8 = -1L;
                         return;
                     }
-                    yz0Var.c = (byte) 2;
-                    yz0Var.e = yz0Var.b();
-                    yz0Var.w();
                     return;
                 }
                 return;
+            }
+            float progress = photoViewer.Y7.getProgress();
+            photoViewer.C8 = progress;
+            photoViewer.B8 = photoViewer.o8 * 1000.0f * progress;
         }
     }
 }

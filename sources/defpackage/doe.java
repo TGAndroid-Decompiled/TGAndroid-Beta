@@ -1,17 +1,18 @@
 package defpackage;
-public final class doe implements cu7 {
-    public static final doe a = new Object();
 
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+import android.os.Build;
+public abstract class doe {
+    public static boolean a(int i) {
+        if (i == 8 || i == 7) {
+            return true;
         }
-        throw new ClassCastException();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 31 && (i == 26 || i == 27)) {
+            return true;
+        }
+        if (i2 >= 33 && i == 30) {
+            return true;
+        }
+        return false;
     }
 }

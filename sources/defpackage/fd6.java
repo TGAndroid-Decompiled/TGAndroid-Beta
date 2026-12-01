@@ -1,32 +1,30 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class fd6 {
-    public final long a;
-    public final float b;
-    public final long c;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class fd6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final f96 d = new f96(this, (byte) 4);
+    public final gd6 e;
 
-    public fd6(ed6 ed6Var) {
-        this.a = ed6Var.a;
-        this.b = ed6Var.b;
-        this.c = ed6Var.c;
+    public fd6(gd6 gd6Var) {
+        this.e = gd6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            gl.d3(this.d);
         }
-        if (!(obj instanceof fd6)) {
-            return false;
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
         }
-        fd6 fd6Var = (fd6) obj;
-        if (this.a == fd6Var.a && this.b == fd6Var.b && this.c == fd6Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
     }
 }

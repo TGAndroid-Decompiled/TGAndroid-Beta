@@ -1,52 +1,86 @@
 package defpackage;
-public final class lk7 implements di7 {
-    public final float a;
-    public final float b;
 
-    public lk7(float f, float f2) {
-        boolean z;
-        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u0f.e("Invalid latitude or longitude", z);
-        this.a = f;
-        this.b = f2;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
+public class lk7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
+
+    public lk7(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
+    }
+
+    public final bb6 a(Callable callable) {
+        return (bb6) super.submit(callable);
     }
 
     @Override
-    public final np4 a() {
-        return null;
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
     @Override
-    public final byte[] c() {
-        return null;
+    public void close() {
+        a3.f(this);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && lk7.class == obj.getClass()) {
-            lk7 lk7Var = (lk7) obj;
-            if (this.a == lk7Var.a && this.b == lk7Var.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 
-    public final int hashCode() {
-        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
+    @Override
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new hbc(Executors.callable(runnable, obj));
+    }
+
+    @Override
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return (bb6) super.submit(runnable);
     }
 
     public final String toString() {
-        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
+        return super.toString() + "[" + this.a + "]";
     }
 
     @Override
-    public final void b(rv6 rv6Var) {
+    public final Future submit(Runnable runnable, Object obj) {
+        return (bb6) super.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return (bb6) super.submit(callable);
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new hbc(callable);
     }
 }

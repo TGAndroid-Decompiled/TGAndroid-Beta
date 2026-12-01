@@ -1,9 +1,17 @@
 package defpackage;
+public final class yxd implements dv7 {
+    public static final yxd a = new Object();
 
-import android.graphics.Canvas;
-public abstract class yxd {
-    public abstract void b(Canvas canvas, e15 e15Var);
+    static {
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
+    }
 
-    public void a() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

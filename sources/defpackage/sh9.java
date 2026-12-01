@@ -1,3 +1,12 @@
 package defpackage;
-public abstract class sh9 extends v15 {
+public final class sh9 extends vl {
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
 }

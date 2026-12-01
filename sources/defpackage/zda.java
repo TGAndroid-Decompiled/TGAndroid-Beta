@@ -1,67 +1,34 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.SystemClock;
-public final class zda {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public final int a;
-    public final Bundle b;
-    public final long c;
-    public final mda d;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
+public final class zda extends yx0 {
+    public TLRPC.TL_authorization h1;
+    public SessionsActivity i1;
+    public r69 j1;
 
-    static {
-        String str = egc.a;
-        e = "0";
-        f = "1";
-        g = "2";
-        h = "3";
+    @Override
+    public final void show() {
+        super.show();
+        this.j1.d();
     }
 
-    public zda(int i, Bundle bundle, long j, mda mdaVar) {
-        boolean z = true;
-        if (mdaVar != null && i >= 0 && i != 1) {
-            z = false;
-        }
-        u0f.f(z);
-        this.a = i;
-        this.b = new Bundle(bundle);
-        this.c = j;
-        if (mdaVar == null && i < 0) {
-            mdaVar = new mda(i);
-        }
-        this.d = mdaVar;
+    public final void y0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{ue6.M0(2131751724, null)}, new nh(this, str, (byte) 11));
+        alertDialog$Builder.o();
     }
 
-    public static zda a(Bundle bundle) {
-        mda mdaVar;
-        int i = bundle.getInt(e, -1);
-        Bundle o = egc.o(bundle.getBundle(f));
-        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
-        Bundle bundle2 = bundle.getBundle(h);
-        if (bundle2 != null) {
-            int i2 = bundle2.getInt(mda.d, 1000);
-            String string = bundle2.getString(mda.e, "");
-            Bundle o2 = egc.o(bundle2.getBundle(mda.f));
-            if (o2 == null) {
-                o2 = Bundle.EMPTY;
-            }
-            mdaVar = new mda(string, i2, o2);
-        } else if (i != 0) {
-            mdaVar = new mda(i);
-        } else {
-            mdaVar = null;
-        }
-        mda mdaVar2 = mdaVar;
-        if (o == null) {
-            o = Bundle.EMPTY;
-        }
-        return new zda(i, o, j, mdaVar2);
-    }
-
-    public zda(int i) {
-        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
+    public final void z0() {
+        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+        TLRPC.TL_authorization tL_authorization = this.h1;
+        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
+        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
+        changeauthorizationsettings.flags = 3;
+        changeauthorizationsettings.hash = tL_authorization.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new ag2((byte) 0));
     }
 }

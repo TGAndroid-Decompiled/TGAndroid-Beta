@@ -1,53 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class bu2 implements Runnable {
-    public final byte a;
-    public final mu2 b;
-    public final TLRPC.User c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class bu2 extends c4 {
+    public static final Parcelable.Creator<bu2> CREATOR = new wre((byte) 24);
+    public final rr9 a;
+    public final boolean b;
+    public final boolean c;
+    public final int[] d;
+    public final int e;
+    public final int[] f;
 
-    public bu2(mu2 mu2Var, TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = mu2Var;
-        this.c = user;
+    public bu2(rr9 rr9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
+        this.a = rr9Var;
+        this.b = z;
+        this.c = z2;
+        this.d = iArr;
+        this.e = i;
+        this.f = iArr2;
     }
 
     @Override
-    public final void run() {
-        String str;
-        byte b = this.a;
-        TLRPC.User user = this.c;
-        mu2 mu2Var = this.b;
-        switch (b) {
-            case 0:
-                if (user != null && mu2Var.N == null && mu2Var.O == null) {
-                    if (user.phone == null && (str = mu2Var.M) != null) {
-                        user.phone = ka8.h(str, false);
-                    }
-                    mu2Var.b.setText(user.first_name);
-                    mu3 mu3Var = mu2Var.b.d;
-                    mu3Var.setSelection(mu3Var.length());
-                    mu2Var.c.setText(user.last_name);
-                }
-                TLRPC.UserFull Y1 = mu2Var.getMessagesController().Y1(mu2Var.I);
-                if (Y1 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
-                    nu3 nu3Var = mu2Var.d;
-                    if (tL_textWithEntities != null) {
-                        nu3Var.setText(tL_textWithEntities);
-                    } else {
-                        nu3Var.setText("");
-                    }
-                }
-                if (mu2Var.K) {
-                    mu2Var.d.d.requestFocus();
-                    hl.F3(mu2Var.d.d);
-                    return;
-                }
-                return;
-            default:
-                mu2Var.c0(user);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.k(parcel, 1, this.a, i);
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        u3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        u3f.g(parcel, 4, this.d);
+        u3f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        u3f.g(parcel, 6, this.f);
+        u3f.s(parcel, r);
     }
 }

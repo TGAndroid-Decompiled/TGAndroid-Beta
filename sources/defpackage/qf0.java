@@ -1,149 +1,165 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class qf0 implements kx2, hy2, Serializable {
-    private final kx2 completion;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class qf0 implements Runnable {
+    public final byte a;
+    public int b;
+    public final Object c;
 
-    public qf0(kx2 kx2Var) {
-        this.completion = kx2Var;
-    }
-
-    public kx2 create(kx2 kx2Var) {
-        kx2Var.getClass();
-        throw new UnsupportedOperationException("create(Continuation) has not been overridden");
-    }
-
-    @Override
-    public hy2 getCallerFrame() {
-        kx2 kx2Var = this.completion;
-        if (kx2Var instanceof hy2) {
-            return (hy2) kx2Var;
-        }
-        return null;
-    }
-
-    public final kx2 getCompletion() {
-        return this.completion;
-    }
-
-    public StackTraceElement getStackTraceElement() {
-        int i;
-        String str;
-        Method method;
-        Object invoke;
-        Method method2;
-        Object invoke2;
-        Object obj;
-        Integer num;
-        int i2;
-        s93 s93Var = (s93) getClass().getAnnotation(s93.class);
-        String str2 = null;
-        if (s93Var == null) {
-            return null;
-        }
-        int v = s93Var.v();
-        if (v <= 1) {
-            int i3 = -1;
-            try {
-                Field declaredField = getClass().getDeclaredField("label");
-                declaredField.setAccessible(true);
-                Object obj2 = declaredField.get(this);
-                if (obj2 instanceof Integer) {
-                    num = (Integer) obj2;
-                } else {
-                    num = null;
-                }
-                if (num != null) {
-                    i2 = num.intValue();
-                } else {
-                    i2 = 0;
-                }
-                i = i2 - 1;
-            } catch (Exception unused) {
-                i = -1;
-            }
-            if (i >= 0) {
-                i3 = s93Var.l()[i];
-            }
-            jj7 jj7Var = ckd.b;
-            jj7 jj7Var2 = ckd.a;
-            if (jj7Var == null) {
-                try {
-                    jj7 jj7Var3 = new jj7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
-                    ckd.b = jj7Var3;
-                    jj7Var = jj7Var3;
-                } catch (Exception unused2) {
-                    ckd.b = jj7Var2;
-                    jj7Var = jj7Var2;
-                }
-            }
-            if (jj7Var != jj7Var2 && (method = jj7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = jj7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
-                Method method3 = jj7Var.c;
-                if (method3 != null) {
-                    obj = method3.invoke(invoke2, null);
-                } else {
-                    obj = null;
-                }
-                if (obj instanceof String) {
-                    str2 = obj;
-                }
-            }
-            if (str2 == null) {
-                str = s93Var.c();
-            } else {
-                str = str2 + '/' + s93Var.c();
-            }
-            return new StackTraceElement(str, s93Var.m(), s93Var.f(), i3);
-        }
-        throw new IllegalStateException(("Debug metadata version mismatch. Expected: 1, got " + v + ". Please update the Kotlin standard library.").toString());
-    }
-
-    public Object invokeSuspend(Object obj) {
-        e2f.b(obj);
-        return edc.a;
+    public qf0(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 1;
+        this.c = chatActivityEnterView;
+        this.b = -1;
     }
 
     @Override
-    public final void resumeWith(Object obj) {
-        while (true) {
-            qf0 qf0Var = this;
-            kx2 kx2Var = qf0Var.completion;
-            kx2Var.getClass();
-            try {
-                obj = qf0Var.invokeSuspend(obj);
-                if (obj == gy2.a) {
+    public final void run() {
+        int currentPage;
+        boolean z;
+        boolean z2;
+        int max;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                tf0 tf0Var = (tf0) obj;
+                if (tf0Var.a && tf0Var.getParent() != null && this.b == tf0Var.c) {
+                    tf0Var.a = false;
+                    if (tf0Var.q()) {
+                        try {
+                            tf0Var.performHapticFeedback(0);
+                        } catch (Exception unused) {
+                        }
+                        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                        tf0Var.onTouchEvent(obtain);
+                        obtain.recycle();
+                        return;
+                    }
                     return;
                 }
-            } catch (Throwable th) {
-                obj = new xh9(th);
-            }
-            qf0Var.releaseIntercepted();
-            if (kx2Var instanceof qf0) {
-                this = kx2Var;
-            } else {
-                kx2Var.resumeWith(obj);
                 return;
-            }
+            case 1:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                bz1 bz1Var = chatActivityEnterView.V0;
+                if (bz1Var != null && (currentPage = bz1Var.getCurrentPage()) != this.b) {
+                    this.b = currentPage;
+                    boolean z3 = chatActivityEnterView.m4;
+                    int i = 2;
+                    if (currentPage != 1 && currentPage != 2) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    chatActivityEnterView.m4 = z;
+                    boolean z4 = chatActivityEnterView.n4;
+                    if (currentPage == 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    chatActivityEnterView.n4 = z2;
+                    if (chatActivityEnterView.o4) {
+                        if (chatActivityEnterView.G2 != 0) {
+                            if (currentPage != 0) {
+                                i = 1;
+                            }
+                            chatActivityEnterView.Z1(i, true);
+                            chatActivityEnterView.R();
+                        } else if (!z) {
+                            chatActivityEnterView.a2(false, true, false, true);
+                        }
+                    }
+                    if (z3 != chatActivityEnterView.m4 || z4 != chatActivityEnterView.n4) {
+                        chatActivityEnterView.Q(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                int i2 = this.b;
+                rf2 rf2Var = (rf2) obj;
+                gc9 layoutManager = rf2Var.r1.getLayoutManager();
+                if (layoutManager != null) {
+                    if (i2 > rf2Var.F1) {
+                        max = Math.min(i2 + 1, rf2Var.m1.d.size() - 1);
+                    } else {
+                        max = Math.max(i2 - 1, 0);
+                    }
+                    mf2 mf2Var = rf2Var.w1;
+                    mf2Var.a = max;
+                    layoutManager.v0(mf2Var);
+                }
+                rf2Var.F1 = i2;
+                return;
+            case 3:
+                int i3 = this.b;
+                g38 g38Var = (g38) obj;
+                if (((qf0) g38Var.f) == this) {
+                    ArrayList arrayList = new ArrayList();
+                    TextView textView = (TextView) ((ArrayList) g38Var.b).get(i3);
+                    Property property = View.SCALE_X;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, property, 0.0f));
+                    Property property2 = View.SCALE_Y;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, property2, 0.0f));
+                    Property property3 = View.ALPHA;
+                    arrayList.add(ObjectAnimator.ofFloat(textView, property3, 0.0f));
+                    TextView textView2 = (TextView) ((ArrayList) g38Var.c).get(i3);
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, property, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, property2, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(textView2, property3, 1.0f));
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    g38Var.e = animatorSet;
+                    animatorSet.setDuration(150L);
+                    ((AnimatorSet) g38Var.e).playTogether(arrayList);
+                    ((AnimatorSet) g38Var.e).addListener(new fd5(this, (byte) 27));
+                    ((AnimatorSet) g38Var.e).start();
+                    return;
+                }
+                return;
+            case 4:
+                xja xjaVar = (xja) obj;
+                if (xjaVar.a && xjaVar.getParent() != null && this.b == xjaVar.c) {
+                    xjaVar.a = false;
+                    try {
+                        xjaVar.performHapticFeedback(0);
+                    } catch (Exception unused2) {
+                    }
+                    int i4 = xjaVar.h;
+                    if (i4 >= 0) {
+                        xjaVar.y.c(((CharSequence) xjaVar.F.get(i4)).toString(), true);
+                    }
+                    MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                    xjaVar.onTouchEvent(obtain2);
+                    obtain2.recycle();
+                    return;
+                }
+                return;
+            case 5:
+                ((acd) obj).b(this.b);
+                return;
+            default:
+                ((crf) obj).H.b(this.b);
+                return;
         }
     }
 
-    public String toString() {
-        StringBuilder sb = new StringBuilder("Continuation at ");
-        Object stackTraceElement = getStackTraceElement();
-        if (stackTraceElement == null) {
-            stackTraceElement = getClass().getName();
-        }
-        sb.append(stackTraceElement);
-        return sb.toString();
+    public qf0(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    public kx2 create(Object obj, kx2 kx2Var) {
-        kx2Var.getClass();
-        throw new UnsupportedOperationException("create(Any?;Continuation) has not been overridden");
-    }
-
-    public void releaseIntercepted() {
+    public qf0(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.c = viewGroup;
     }
 }

@@ -1,133 +1,136 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import android.widget.Toast;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class hm4 implements Runnable {
-    public final byte a;
-    public final mm4 b;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class hm4 implements u53 {
+    public final ArrayList a;
 
-    public hm4(mm4 mm4Var, byte b) {
-        this.a = b;
-        this.b = mm4Var;
+    public hm4(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new ArrayList();
+                return;
+            case 2:
+                this.a = new ArrayList();
+                return;
+            default:
+                this.a = new ArrayList();
+                return;
+        }
     }
 
     @Override
-    public final void run() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        byte b = this.a;
-        mm4 mm4Var = this.b;
-        switch (b) {
-            case 0:
-                e Q = LaunchActivity.Q();
-                ?? nx0Var = new nx0(Q.getParentActivity(), false);
-                if (Q.getFragmentView() instanceof rqa) {
-                    nx0Var.l1 = (rqa) Q.getFragmentView();
+    public final long a(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j < ((v53) arrayList.get(0)).b) {
+                return ((v53) arrayList.get(0)).b;
+            }
+            for (int i = 1; i < arrayList.size(); i++) {
+                long j2 = ((v53) arrayList.get(i)).b;
+                if (j < j2) {
+                    long j3 = ((v53) arrayList.get(i - 1)).d;
+                    if (j3 != -9223372036854775807L && j3 > j && j3 < j2) {
+                        return j3;
+                    }
+                    return j2;
                 }
-                Activity parentActivity = Q.getParentActivity();
-                LinearLayout l = se4.l(parentActivity, 1);
-                TextView textView = new TextView(parentActivity);
-                textView.setText("Saturation " + (yk0.m1 * 5.0f));
-                int i7 = xrb.n5;
-                vsb.X(textView, i7, null);
-                tn8.w(textView, 1, 16.0f, 1, 1);
-                textView.setSingleLine(true);
-                int i8 = 5;
-                if (xd6.a0) {
-                    i = 3;
-                } else {
-                    i = 5;
-                }
-                textView.setGravity(i | 48);
-                if (xd6.a0) {
-                    i2 = 3;
-                } else {
-                    i2 = 5;
-                }
-                l.addView(textView, rwe.d(-2, -1.0f, i2 | 48, 21.0f, 13.0f, 21.0f, 0.0f));
-                m2a m2aVar = new m2a(parentActivity);
-                m2aVar.setDelegate(new vz6((Object) nx0Var, textView, (byte) 8));
-                m2aVar.setReportChanges(true);
-                l.addView(m2aVar, rwe.d(-1, 38.0f, 0, 5.0f, 4.0f, 5.0f, 0.0f));
-                TextView textView2 = new TextView(parentActivity);
-                textView2.setText("Alpha " + yk0.o1);
-                vsb.X(textView2, i7, null);
-                tn8.w(textView2, 1, 16.0f, 1, 1);
-                textView2.setSingleLine(true);
-                if (xd6.a0) {
-                    i3 = 3;
-                } else {
-                    i3 = 5;
-                }
-                textView2.setGravity(i3 | 48);
-                if (xd6.a0) {
-                    i4 = 3;
-                } else {
-                    i4 = 5;
-                }
-                l.addView(textView2, rwe.d(-2, -1.0f, i4 | 48, 21.0f, 13.0f, 21.0f, 0.0f));
-                m2a m2aVar2 = new m2a(parentActivity);
-                m2aVar2.setDelegate(new uh2(nx0Var, textView2, false, (byte) 10));
-                m2aVar2.setReportChanges(true);
-                l.addView(m2aVar2, rwe.d(-1, 38.0f, 0, 5.0f, 4.0f, 5.0f, 0.0f));
-                TextView textView3 = new TextView(parentActivity);
-                textView3.setText("Blur Radius");
-                vsb.X(textView3, i7, null);
-                tn8.w(textView3, 1, 16.0f, 1, 1);
-                textView3.setSingleLine(true);
-                if (xd6.a0) {
-                    i5 = 3;
-                } else {
-                    i5 = 5;
-                }
-                textView3.setGravity(i5 | 48);
-                if (xd6.a0) {
-                    i8 = 3;
-                }
-                l.addView(textView3, rwe.d(-2, -1.0f, i8 | 48, 21.0f, 13.0f, 21.0f, 0.0f));
-                m2a m2aVar3 = new m2a(parentActivity);
-                m2aVar3.setDelegate(new al6(nx0Var, (byte) 9));
-                m2aVar3.setReportChanges(true);
-                l.addView(m2aVar3, rwe.d(-1, 38.0f, 0, 5.0f, 4.0f, 5.0f, 0.0f));
-                l.addOnLayoutChangeListener(new xk0(m2aVar, m2aVar3, m2aVar2));
-                ScrollView scrollView = new ScrollView(parentActivity);
-                scrollView.addView(l);
-                nx0Var.O = scrollView;
-                nx0Var.show();
-                mm4Var.c(false);
-                return;
-            case 1:
-                qia.J();
-                Context context = mm4Var.getContext();
-                if (qia.F0) {
-                    i6 = 2131751575;
-                } else {
-                    i6 = 2131751576;
-                }
-                Toast.makeText(context, xd6.M0(i6, null), 0).show();
-                return;
-            case 2:
-                ProfileActivity.l3((Activity) mm4Var.getContext(), false);
-                return;
-            default:
-                mm4Var.n = true;
-                try {
-                    mm4Var.performHapticFeedback(0);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
+            }
+            long j4 = ((v53) wve.b(arrayList)).d;
+            if (j4 != -9223372036854775807L && j < j4) {
+                return j4;
+            }
+            return Long.MIN_VALUE;
         }
+        return Long.MIN_VALUE;
+    }
+
+    @Override
+    public final boolean b(defpackage.v53 r10, long r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hm4.b(v53, long):boolean");
+    }
+
+    @Override
+    public final or5 c(long j) {
+        int f = f(j);
+        if (f == 0) {
+            mr5 mr5Var = or5.b;
+            return zd9.e;
+        }
+        v53 v53Var = (v53) this.a.get(f - 1);
+        long j2 = v53Var.d;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            mr5 mr5Var2 = or5.b;
+            return zd9.e;
+        }
+        return v53Var.a;
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty() || j < ((v53) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((v53) arrayList.get(i)).b;
+            int i2 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+            if (i2 == 0) {
+                return j2;
+            }
+            if (i2 < 0) {
+                v53 v53Var = (v53) arrayList.get(i - 1);
+                long j3 = v53Var.d;
+                if (j3 != -9223372036854775807L && j3 <= j) {
+                    return j3;
+                }
+                return v53Var.b;
+            }
+        }
+        v53 v53Var2 = (v53) wve.b(arrayList);
+        long j4 = v53Var2.d;
+        if (j4 != -9223372036854775807L && j >= j4) {
+            return j4;
+        }
+        return v53Var2.b;
+    }
+
+    @Override
+    public final void e(long j) {
+        int f = f(j);
+        if (f == 0) {
+            return;
+        }
+        ArrayList arrayList = this.a;
+        long j2 = ((v53) arrayList.get(f - 1)).d;
+        if (j2 == -9223372036854775807L || j2 >= j) {
+            f--;
+        }
+        arrayList.subList(0, f).clear();
+    }
+
+    public final int f(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i < arrayList.size()) {
+                if (j < ((v53) arrayList.get(i)).b) {
+                    return i;
+                }
+                i++;
+            } else {
+                return arrayList.size();
+            }
+        }
+    }
+
+    public final synchronized List g() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
     }
 }

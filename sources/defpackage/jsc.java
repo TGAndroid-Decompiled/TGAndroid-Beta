@@ -1,108 +1,74 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.animation.LinearInterpolator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class jsc {
-    public final ul a;
-    public ValueAnimator b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public final wqc k;
-    public final int l;
-    public int m = 0;
-    public float n = 0.0f;
-    public int o;
-    public int p;
-    public boolean q;
-    public ValueAnimator r;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.Inflater;
+public final class jsc implements rjb {
+    public static final v53 e;
+    public final j28 a = new j28();
+    public final j28 b = new j28();
+    public final isc c;
+    public Inflater d;
 
-    public jsc(TLRPC.User user, wqc wqcVar, int i) {
-        this.k = wqcVar;
-        this.l = i;
-        boolean e = oa6.e(512);
-        long o = jfc.o(user);
-        if (e && o != 0) {
-            ul ulVar = new ul(i, 13, wqcVar, false);
-            this.a = ulVar;
-            ulVar.j(o, false);
-            ulVar.k(-16777216);
-            ulVar.w = this.m;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.b = ofFloat;
-            ofFloat.addUpdateListener(new fqc(this, wqcVar, (byte) 3));
-            this.e = hl.M(12.0f) + this.c;
-            this.f = hl.M(12.0f) + this.d;
-            SecureRandom secureRandom = Utilities.b;
-            this.c = hl.M(12.0f) + secureRandom.nextInt(hl.M(16.0f));
-            this.d = hl.M(12.0f) + secureRandom.nextInt(hl.M(16.0f));
-            this.b.setInterpolator(new LinearInterpolator());
-            this.b.addListener(new isc(this));
-            this.b.setDuration(2000L);
-        }
+    static {
+        mr5 mr5Var = or5.b;
+        e = new v53(-9223372036854775807L, -9223372036854775807L, zd9.e);
     }
 
-    public final void a(Canvas canvas) {
-        ul ulVar = this.a;
-        if (ulVar == null) {
-            return;
-        }
-        canvas.save();
-        float f = this.n;
-        canvas.scale(f, f, this.o / 2.0f, hl.M(300.0f));
-        canvas.translate(this.i - this.p, this.j);
-        int i = this.g;
-        int i2 = this.h;
-        int i3 = this.l;
-        ulVar.setBounds(i, i2, i + i3, i3 + i2);
-        ulVar.w = this.m;
-        ulVar.draw(canvas);
-        canvas.restore();
-    }
-
-    public final void b(int i, int i2) {
-        int i3;
-        nl nlVar;
-        ul ulVar = this.a;
-        if (ulVar != null) {
-            this.i = i;
-            this.j = i2;
-            this.k.invalidate();
-            if (!this.q) {
-                Drawable drawable = ulVar.f[0];
-                if ((drawable instanceof wl) && ((nlVar = ((wl) drawable).k) == null || !nlVar.C())) {
-                    return;
+    public jsc(List list) {
+        String[] split;
+        int i;
+        isc iscVar = new isc();
+        this.c = iscVar;
+        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
+        String str = ghc.a;
+        for (String str2 : trim.split("\\r?\\n", -1)) {
+            if (str2.startsWith("palette: ")) {
+                String[] split2 = str2.substring(9).split(",", -1);
+                iscVar.f = new int[split2.length];
+                for (int i2 = 0; i2 < split2.length; i2++) {
+                    int[] iArr = iscVar.f;
+                    try {
+                        i = Integer.parseInt(split2[i2].trim(), 16);
+                    } catch (RuntimeException e2) {
+                        xkd.g("VobsubParser", "Parsing color failed", e2);
+                        i = 0;
+                    }
+                    iArr[i2] = i;
                 }
-                this.q = true;
-                if (this.i > this.o / 2) {
-                    i3 = hl.M(12.0f);
+            } else if (str2.startsWith("size: ")) {
+                String[] split3 = str2.substring(6).trim().split("x", -1);
+                if (split3.length != 2) {
+                    xkd.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
                 } else {
-                    i3 = -hl.M(12.0f);
+                    try {
+                        iscVar.g = Integer.parseInt(split3[0]);
+                        iscVar.h = Integer.parseInt(split3[1]);
+                        iscVar.d = true;
+                    } catch (RuntimeException e3) {
+                        xkd.g("VobsubParser", "Parsing IDX failed", e3);
+                    }
                 }
-                this.p = i3;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.setInterpolator(new v43(0.34d, 1.36d, 0.64d, 1.0d));
-                ofFloat.addUpdateListener(new hsc(this, (byte) 0));
-                ofFloat.setDuration(350L);
-                ofFloat.setStartDelay(180L);
-                ofFloat.start();
-                ValueAnimator ofInt = ValueAnimator.ofInt(0, 255, 255);
-                ofInt.setInterpolator(v43.f);
-                ofInt.addUpdateListener(new hsc(this, (byte) 1));
-                ofInt.setStartDelay(180L);
-                ofInt.setDuration(350L);
-                ofInt.start();
             }
         }
+    }
+
+    @Override
+    public final void B(byte[] r26, int r27, int r28, defpackage.qjb r29, defpackage.ru2 r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jsc.B(byte[], int, int, qjb, ru2):void");
+    }
+
+    @Override
+    public final int L() {
+        return 2;
+    }
+
+    @Override
+    public final hjb s(int i, int i2, byte[] bArr) {
+        return jm9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void reset() {
     }
 }

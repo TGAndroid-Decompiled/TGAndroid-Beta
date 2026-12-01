@@ -1,20 +1,19 @@
 package defpackage;
-public final class pe9 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final boolean e;
+public final class pe9 extends ey2 {
+    public in7 a;
+    public Object b;
+    public final qe9 c;
+    public int d;
 
-    public pe9(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+    public pe9(qe9 qe9Var, ey2 ey2Var) {
+        super(ey2Var);
+        this.c = qe9Var;
     }
 
-    public pe9(float f, float f2, float f3, float f4, int i) {
-        this(f, f2, f3, f4);
-        this.e = true;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.a(this);
     }
 }

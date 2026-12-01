@@ -1,12 +1,22 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class z76 extends tob {
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class z76 implements Parcelable {
+    public static final Parcelable.Creator<z76> CREATOR = new s31((byte) 24);
+    public int a;
+    public int b;
+    public boolean c;
+
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0, 0, getWidth(), getHeight());
-        super.onDraw(canvas);
-        canvas.restore();
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
     }
 }

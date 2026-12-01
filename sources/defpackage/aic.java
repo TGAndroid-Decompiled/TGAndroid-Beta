@@ -1,46 +1,43 @@
 package defpackage;
+public final class aic {
+    public float a;
+    public float b;
+    public float c;
 
-import android.graphics.Point;
-import android.view.View;
-public final class aic implements View.OnLayoutChangeListener {
-    public Boolean a;
-    public boolean b;
-    public final er9 c;
-
-    public aic(er9 er9Var, View view) {
-        this.c = er9Var;
-        pta ptaVar = new pta((Object) view, (wl4) pta.p, 0.0f);
-        er9Var.c = ptaVar;
-        ptaVar.m.a(1.0f);
-        ((pta) er9Var.c).m.b(350.0f);
+    public aic(float f) {
+        d(f);
     }
 
-    @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z;
-        Point point = hl.q;
-        if (point.x > point.y) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float A = nf4.A(this.c, f2, f, f2);
+        if (this.a != A) {
+            this.a = A;
+            return true;
         }
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
+        return false;
+    }
+
+    public final boolean b(float f) {
+        if (this.c != f) {
+            return true;
         }
-        if (i6 != 0 && i6 != i2 && !this.b) {
-            er9 er9Var = this.c;
-            ((pta) er9Var.c).d();
-            if (view.getVisibility() != 0) {
-                view.setTranslationY(0.0f);
-                return;
-            }
-            ((pta) er9Var.c).m.i = 0.0d;
-            view.setTranslationY((i6 - i2) + 0.0f);
-            ((pta) er9Var.c).h();
+        return false;
+    }
+
+    public final void c(boolean z) {
+        if (z) {
+            float f = this.c;
+            this.a = f;
+            this.b = f;
             return;
         }
-        this.b = false;
+        this.b = this.a;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

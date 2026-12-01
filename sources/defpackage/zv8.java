@@ -1,110 +1,40 @@
 package defpackage;
 
-import j$.time.LocalDate;
-import j$.time.Period;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class zv8 {
-    public final int a;
-    public boolean b;
-    public bw8 c;
-    public final boolean[] g;
-    public boolean i;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class zv8 implements View.OnClickListener {
+    public final byte a;
+    public final lw8 b;
 
-    public zv8(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
-        } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
-                }
-            }
-            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-            String[] strArr = cw8.s;
-            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
-            qu6.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new jp7(this, hashSet, arrayList, (byte) 5));
-        }
-        String str = cw8.s[Utilities.b.nextInt(3)];
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
-        qu6.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new c55(this, str, (byte) 23));
+    public zv8(lw8 lw8Var, byte b) {
+        this.a = b;
+        this.b = lw8Var;
     }
 
-    public static zv8 c(int i, TLRPC.UserFull userFull, zv8 zv8Var) {
-        int i2;
-        TL_account.TL_birthday tL_birthday;
-        if (oa6.e(2) && pj0.d(userFull)) {
-            if (userFull != null && (tL_birthday = userFull.birthday) != null && (tL_birthday.flags & 1) != 0) {
-                i2 = Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
-            } else {
-                i2 = 0;
-            }
-            if (zv8Var != null) {
-                if (zv8Var.a == i2) {
-                    return zv8Var;
-                }
-                zv8Var.b(false);
-            }
-            return new zv8(i, i2);
-        } else if (zv8Var != null) {
-            zv8Var.b(false);
-            return null;
-        } else {
-            return null;
-        }
-    }
-
-    public final void a() {
-        if (!this.b && this.f.size() >= this.e.size()) {
-            boolean[] zArr = this.g;
-            int i = 0;
-            if (zArr[0] && zArr[1]) {
-                this.b = true;
-                ArrayList arrayList = this.h;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((Runnable) obj).run();
-                }
-                arrayList.clear();
-            }
-        }
-    }
-
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
-            return;
-        }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                ((bw8) arrayList.get(i)).K();
-                i++;
-            } else {
-                arrayList.clear();
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        lw8 lw8Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = lw8Var.e;
+                profileActivity.getMessagesController().G3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
                 return;
-            }
+            default:
+                ProfileActivity profileActivity2 = lw8Var.e;
+                profileActivity2.S4 = !profileActivity2.S4;
+                if (!profileActivity2.R4) {
+                    profileActivity2.R4 = true;
+                }
+                profileActivity2.i3();
+                view.requestLayout();
+                profileActivity2.d.g(profileActivity2.P3);
+                int i = profileActivity2.r6;
+                if (i >= 0) {
+                    profileActivity2.c.g1(i, profileActivity2.s6 - profileActivity2.a.getPaddingTop());
+                    return;
+                }
+                return;
         }
     }
 }

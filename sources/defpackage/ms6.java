@@ -1,57 +1,15 @@
 package defpackage;
 public final class ms6 implements Runnable {
-    public final qu6 a;
-    public final long b;
-    public final boolean c;
-    public final int d;
-    public final byte e;
-    public final int f;
-    public final long h;
-    public final int n;
+    public final byte a;
+    public final nv6 b;
 
-    public ms6(qu6 qu6Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
-        this.a = qu6Var;
-        this.b = j;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = j2;
-        this.n = i4;
+    public ms6(nv6 nv6Var, byte b) {
+        this.a = b;
+        this.b = nv6Var;
     }
 
     @Override
     public final void run() {
-        boolean z;
-        int i;
-        long j = this.b;
-        boolean B = ig3.B(j);
-        boolean z2 = this.c;
-        int i2 = this.d;
-        byte b = this.e;
-        if (z2 && ((i2 == -1 || (i2 == 0 && b == 2)) && !B)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        qu6 qu6Var = this.a;
-        long j2 = this.h;
-        if (z || (this.f == 1 && !B)) {
-            qu6Var.f0(b, this.n, j, j2, false);
-        }
-        if (!z) {
-            if (!z2) {
-                qu6Var.L1(b, i2, j, j2);
-            }
-            lq7 notificationCenter = qu6Var.getNotificationCenter();
-            Long valueOf = Long.valueOf(j);
-            Long valueOf2 = Long.valueOf(j2);
-            if (z2 && i2 == -1) {
-                i = 0;
-            } else {
-                i = i2;
-            }
-            notificationCenter.k(lq7.W, valueOf, valueOf2, Integer.valueOf(i), Boolean.valueOf(z2), Integer.valueOf(b));
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ms6.run():void");
     }
 }

@@ -1,61 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class r2b extends FrameLayout {
-    public final in a;
-    public final ImageView b;
-    public int c;
-    public boolean d;
+import org.telegram.ui.ActionBar.e;
+public final class r2b implements Runnable {
+    public final byte a;
+    public final yx0[] b;
+    public final Context c;
 
-    public r2b(Context context) {
-        super(context);
-        in inVar = new in(context, false, false, false);
-        this.a = inVar;
-        inVar.getDrawable().r(true, true);
-        inVar.setTextSize(hl.M(15.0f));
-        addView(inVar, rwe.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131230874);
-        addView(imageView, rwe.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
+    public r2b(Context context, yx0[] yx0VarArr) {
+        this.a = (byte) 0;
+        this.c = context;
+        this.b = yx0VarArr;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c = Integer.MAX_VALUE;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.d) {
-            if (xd6.a0) {
-                M = 0.0f;
-            } else {
-                M = hl.M(22.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (xd6.a0) {
-                i = hl.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f, measuredHeight, measuredWidth - i, getMeasuredHeight(), xrb.j0);
+    public final void run() {
+        yx0 yx0Var;
+        e eVar;
+        byte b = this.a;
+        Context context = this.c;
+        yx0[] yx0VarArr = this.b;
+        switch (b) {
+            case 0:
+                rva rvaVar = new rva(context);
+                if (!gl.P1() && !gl.t1(yx0VarArr[0].f1) && (yx0Var = yx0VarArr[0]) != null && (eVar = yx0Var.f1) != null) {
+                    rvaVar.U(eVar);
+                }
+                rvaVar.show();
+                return;
+            case 1:
+                yx0VarArr[0].dismiss();
+                y01.u(context, ue6.M0(2131751992, null));
+                return;
+            case 2:
+                yx0VarArr[0].dismiss();
+                y01.w(context, ue6.M0(2131751987, null), false);
+                return;
+            default:
+                yx0VarArr[0].dismiss();
+                y01.u(context, ue6.M0(2131751984, null));
+                return;
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(48.0f), 1073741824));
+    public r2b(yx0[] yx0VarArr, Context context, byte b) {
+        this.a = b;
+        this.b = yx0VarArr;
+        this.c = context;
     }
 }

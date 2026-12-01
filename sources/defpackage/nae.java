@@ -1,3 +1,17 @@
 package defpackage;
-public final class nae extends qwe {
+public final class nae implements dv7 {
+    public static final nae a = new Object();
+
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,37 +1,56 @@
 package defpackage;
-public abstract class sbe {
-    public static final int[] a;
+public final class sbe extends txe {
+    private static final sbe zzj;
+    private static volatile i6f zzk;
+    private int zzc;
+    private float zzd;
+    private float zze;
+    private float zzf;
+    private float zzg;
+    private float zzh;
+    private float zzi;
 
     static {
-        int[] iArr = new int[7];
-        a = iArr;
-        try {
-            iArr[3] = 1;
-        } catch (NoSuchFieldError unused) {
+        ?? txeVar = new txe();
+        zzj = txeVar;
+        txe.g(sbe.class, txeVar);
+    }
+
+    @Override
+    public final Object d(int i) {
+        i6f i6fVar;
+        switch (rce.a[i - 1]) {
+            case 1:
+                return new txe();
+            case 2:
+                return new pxe(zzj);
+            case 3:
+                return new x6f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+            case 4:
+                return zzj;
+            case 5:
+                i6f i6fVar2 = zzk;
+                if (i6fVar2 == null) {
+                    synchronized (sbe.class) {
+                        i6f i6fVar3 = zzk;
+                        i6fVar = i6fVar3;
+                        if (i6fVar3 == null) {
+                            ?? obj = new Object();
+                            zzk = obj;
+                            i6fVar = obj;
+                        }
+                    }
+                    return i6fVar;
+                }
+                return i6fVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                p5d.b();
+                break;
         }
-        try {
-            a[4] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[2] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[5] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[6] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[1] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+        return null;
     }
 }

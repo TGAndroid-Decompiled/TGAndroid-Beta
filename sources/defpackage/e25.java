@@ -1,195 +1,152 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Handler;
-import android.os.Looper;
-import com.google.android.gms.common.api.GoogleApiActivity;
-import com.google.android.gms.common.api.Status;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class e25 implements Handler.Callback {
-    public static final Status F = new Status(4, "Sign-out occurred while this API call was in progress.", null, null);
-    public static final Status G = new Status(4, "The user must be signed in to make this API call.", null, null);
-    public static final Object H = new Object();
-    public static e25 I;
-    public volatile boolean E;
-    public int a;
-    public boolean b;
-    public fob c;
-    public sb4 d;
-    public final Context e;
-    public final z15 f;
-    public final ylc h;
-    public final AtomicInteger n;
-    public final AtomicInteger r;
-    public final ConcurrentHashMap s;
-    public final rs w;
-    public final rs x;
-    public final qc9 y;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import java.util.Iterator;
+public final class e25 implements b25, vl0, k15 {
+    public final b25 a;
+    public final b25 b;
+    public final hd9 c = new hd9(0, false);
+    public float d;
 
-    public e25(Context context, Looper looper) {
-        z15 z15Var = z15.e;
-        this.a = 10000;
-        this.b = false;
-        boolean z = true;
-        this.n = new AtomicInteger(1);
-        this.r = new AtomicInteger(0);
-        this.s = new ConcurrentHashMap(5, 0.75f, 1);
-        this.w = new rs(0);
-        this.x = new rs(0);
-        this.E = true;
-        this.e = context;
-        qc9 qc9Var = new qc9(looper, this);
-        this.y = qc9Var;
-        this.f = z15Var;
-        this.h = new ylc(z15Var);
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = xme.d;
-        if (bool == null) {
-            bool = Boolean.valueOf((m0f.a() && packageManager.hasSystemFeature("android.hardware.type.automotive")) ? z : false);
-            xme.d = bool;
-        }
-        if (bool.booleanValue()) {
-            this.E = false;
-        }
-        qc9Var.sendMessage(qc9Var.obtainMessage(6));
+    public e25(b25 b25Var, b25 b25Var2) {
+        this.a = b25Var;
+        this.b = b25Var2;
     }
 
-    public static void a() {
-        synchronized (H) {
-            e25 e25Var = I;
-            if (e25Var != null) {
-                e25Var.r.incrementAndGet();
-                qc9 qc9Var = e25Var.y;
-                qc9Var.sendMessageAtFrontOfQueue(qc9Var.obtainMessage(10));
+    public static k15 i(b25 b25Var) {
+        if (b25Var instanceof k15) {
+            k15 k15Var = (k15) b25Var;
+            if (k15Var.h()) {
+                return k15Var;
             }
         }
+        return null;
     }
 
-    public static Status d(ho hoVar, gt2 gt2Var) {
-        String str = hoVar.b.c;
-        String valueOf = String.valueOf(gt2Var);
-        StringBuilder sb = new StringBuilder(str.length() + 63 + valueOf.length());
-        sb.append("API: ");
-        sb.append(str);
-        sb.append(" is not available on this device. Connection failed with: ");
-        sb.append(valueOf);
-        return new Status(17, sb.toString(), gt2Var.c, gt2Var);
+    @Override
+    public final int a() {
+        return j().a();
     }
 
-    public static e25 e(Context context) {
-        e25 e25Var;
-        synchronized (H) {
-            e25Var = I;
-            if (e25Var == null) {
-                Looper looper = pif.a().getLooper();
-                Context applicationContext = context.getApplicationContext();
-                Object obj = z15.d;
-                e25 e25Var2 = new e25(applicationContext, looper);
-                I = e25Var2;
-                e25Var = e25Var2;
+    @Override
+    public final ul0 b() {
+        ul0 ul0Var = new ul0(this, this, this);
+        c(ul0Var);
+        return ul0Var;
+    }
+
+    @Override
+    public final void c(ul0 ul0Var) {
+        this.c.add(ul0Var);
+    }
+
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        float f3;
+        float f4;
+        int i2;
+        Canvas canvas2;
+        RectF rectF2;
+        if (this.d < 1.0f) {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+            i(this.a).d(f3, f4, i2, canvas2, rectF2);
+        } else {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+        }
+        float f5 = this.d;
+        if (f5 > 0.0f) {
+            if (f5 < 1.0f) {
+                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
             }
-        }
-        return e25Var;
-    }
-
-    public final abd b(y15 y15Var) {
-        ho hoVar = y15Var.f;
-        ConcurrentHashMap concurrentHashMap = this.s;
-        abd abdVar = (abd) concurrentHashMap.get(hoVar);
-        if (abdVar == null) {
-            abdVar = new abd(this, y15Var);
-            concurrentHashMap.put(hoVar, abdVar);
-        }
-        if (abdVar.b.w()) {
-            this.x.add(hoVar);
-        }
-        abdVar.o();
-        return abdVar;
-    }
-
-    public final void c(com.google.android.gms.tasks.TaskCompletionSource r9, int r10, defpackage.y15 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e25.c(com.google.android.gms.tasks.TaskCompletionSource, int, y15):void");
-    }
-
-    public final boolean f() {
-        if (!this.b) {
-            sq9 sq9Var = (sq9) rq9.E0().b;
-            if (sq9Var == null || sq9Var.b) {
-                int g = this.h.g(203400000);
-                if (g != -1 && g != 0) {
-                    return false;
-                }
-                return true;
+            RectF rectF3 = rectF2;
+            Canvas canvas3 = canvas2;
+            int i3 = i2;
+            i(this.b).d(f3, f4, i3, canvas3, rectF3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
             }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean g(gt2 gt2Var, int i) {
-        PendingIntent pendingIntent;
-        int intValue;
-        z15 z15Var = this.f;
-        z15Var.getClass();
-        Context context = this.e;
-        if (!ss5.f(context)) {
-            boolean b = gt2Var.b();
-            int i2 = gt2Var.b;
-            if (b) {
-                pendingIntent = gt2Var.c;
-            } else {
-                pendingIntent = null;
-                Intent a = z15Var.a(i2, context, null);
-                if (a != null) {
-                    pendingIntent = PendingIntent.getActivity(context, 0, a, 201326592);
-                }
-            }
-            if (pendingIntent != null) {
-                int i3 = GoogleApiActivity.b;
-                Intent intent = new Intent(context, GoogleApiActivity.class);
-                intent.putExtra("pending_intent", pendingIntent);
-                intent.putExtra("failing_client_id", i);
-                intent.putExtra("notify_manager", true);
-                z15Var.g(context, i2, PendingIntent.getActivity(context, 0, intent, hcd.a | 134217728));
-                Integer num = gt2Var.e;
-                if (num == null) {
-                    intValue = -1;
-                } else {
-                    intValue = num.intValue();
-                }
-                int i4 = intValue;
-                tad tadVar = new tad(i4, gt2Var.b, System.currentTimeMillis(), context.getPackageName(), false);
-                sb4 sb4Var = z15Var.c;
-                sb4 sb4Var2 = sb4Var;
-                if (sb4Var == null) {
-                    ?? y15Var = new y15(context, sb4.n, wn.g, x15.c);
-                    z15Var.c = y15Var;
-                    sb4Var2 = y15Var;
-                }
-                tnb b2 = unb.b();
-                b2.c = new l94[]{gnd.b};
-                b2.b = false;
-                b2.a = new du8(tadVar, (byte) 26);
-                sb4Var2.e(2, b2.a());
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void h(gt2 gt2Var, int i) {
-        if (!g(gt2Var, i)) {
-            qc9 qc9Var = this.y;
-            qc9Var.sendMessage(qc9Var.obtainMessage(5, i, 0, gt2Var));
         }
     }
 
     @Override
-    public final boolean handleMessage(android.os.Message r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e25.handleMessage(android.os.Message):boolean");
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        Canvas canvas2;
+        if (this.d < 1.0f) {
+            this.a.e(f, f2, f3, f4, canvas);
+            f5 = f;
+            canvas2 = canvas;
+            f8 = f4;
+            f7 = f3;
+            f6 = f2;
+        } else {
+            f5 = f;
+            f6 = f2;
+            f7 = f3;
+            f8 = f4;
+            canvas2 = canvas;
+        }
+        float f9 = this.d;
+        if (f9 > 0.0f) {
+            if (f9 < 1.0f) {
+                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
+            }
+            Canvas canvas3 = canvas2;
+            this.b.e(f5, f6, f7, f8, canvas3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
+            }
+        }
+    }
+
+    @Override
+    public final int f() {
+        return j().f();
+    }
+
+    @Override
+    public final int g() {
+        return j().g();
+    }
+
+    @Override
+    public final boolean h() {
+        if (i(this.a) != null && i(this.b) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final k15 j() {
+        k15 i = i(this.a);
+        k15 i2 = i(this.b);
+        if (i.f() <= i2.f()) {
+            return i;
+        }
+        return i2;
+    }
+
+    public final void k(float f) {
+        if (this.d != f) {
+            this.d = f;
+            Iterator it = this.c.iterator();
+            while (it.hasNext()) {
+                ul0 ul0Var = (ul0) it.next();
+                ul0Var.updateColors();
+                ul0Var.invalidateSelf();
+            }
+        }
     }
 }

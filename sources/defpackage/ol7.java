@@ -1,127 +1,81 @@
 package defpackage;
+public final class ol7 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public byte e;
+    public int f;
+    public int g;
 
-import java.io.File;
-import java.io.Serializable;
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
-public final class ol7 extends f16 implements ws4 {
-    public final byte b;
-    public final Serializable c;
-    public final Object d;
-
-    public ol7(Serializable serializable, Object obj, byte b) {
-        super(1);
-        this.b = b;
-        this.c = serializable;
-        this.d = obj;
-    }
-
-    @Override
-    public final Object invoke(Object obj) {
-        Object pj1Var;
-        sj1 sj1Var;
-        rsc rscVar;
-        edc edcVar;
-        Throwable th;
-        byte b = this.b;
-        Object obj2 = this.d;
-        Serializable serializable = this.c;
-        edc edcVar2 = edc.a;
-        switch (b) {
-            case 0:
-                if (xt5.a((String) obj, ((File) serializable).getName())) {
-                    hs8 hs8Var = (hs8) obj2;
-                    Object d = hs8Var.d(edcVar2);
-                    if (!(d instanceof qj1)) {
-                        edc edcVar3 = (edc) d;
-                    } else {
-                        Object obj3 = ((rj1) bzd.a(new ki1(hs8Var, null, (byte) 2))).a;
-                    }
-                }
-                return edcVar2;
-            default:
-                Throwable th2 = (Throwable) obj;
-                ((x83) serializable).invoke(th2);
-                a11 a11Var = (a11) ((a3d) obj2).d;
-                a11Var.c(th2, false);
-                do {
-                    a11Var.getClass();
-                    Unsafe unsafe = ex.a;
-                    long longVolatile = unsafe.getLongVolatile(a11Var, a11.y);
-                    long longVolatile2 = unsafe.getLongVolatile(a11Var, a11.F);
-                    if (a11Var.r(longVolatile2, true)) {
-                        pj1Var = new pj1(a11Var.k());
-                    } else {
-                        int i = (longVolatile > (longVolatile2 & 1152921504606846975L) ? 1 : (longVolatile == (longVolatile2 & 1152921504606846975L) ? 0 : -1));
-                        qj1 qj1Var = rj1.b;
-                        if (i < 0) {
-                            sy5 sy5Var = c11.k;
-                            sj1 sj1Var2 = (sj1) unsafe.getObjectVolatile(a11Var, a11.x);
-                            while (true) {
-                                if (a11Var.s()) {
-                                    pj1Var = new pj1(a11Var.k());
-                                } else {
-                                    long andIncrement = a11.c.getAndIncrement(a11Var);
-                                    long j = c11.b;
-                                    long j2 = andIncrement / j;
-                                    int i2 = (int) (andIncrement % j);
-                                    if (sj1Var2.d != j2) {
-                                        sj1 h = a11Var.h(j2, sj1Var2);
-                                        if (h != null) {
-                                            sj1Var = h;
-                                        } else {
-                                            continue;
-                                        }
-                                    } else {
-                                        sj1Var = sj1Var2;
-                                    }
-                                    pj1Var = a11Var.C(sj1Var, i2, andIncrement, sy5Var);
-                                    sj1Var2 = sj1Var;
-                                    if (pj1Var == c11.m) {
-                                        if (sy5Var instanceof rsc) {
-                                            rscVar = (rsc) sy5Var;
-                                        } else {
-                                            rscVar = null;
-                                        }
-                                        if (rscVar != null) {
-                                            rscVar.a(sj1Var2, i2);
-                                        }
-                                        a11Var.F(andIncrement);
-                                        sj1Var2.i();
-                                    } else if (pj1Var == c11.o) {
-                                        if (andIncrement < a11Var.o()) {
-                                            sj1Var2.b();
-                                        }
-                                    } else if (pj1Var != c11.n) {
-                                        sj1Var2.b();
-                                    } else {
-                                        llb.g("unexpected");
-                                        pj1Var = null;
-                                    }
-                                }
-                            }
-                        }
-                        pj1Var = qj1Var;
-                    }
-                    if (pj1Var instanceof qj1) {
-                        pj1Var = null;
-                    }
-                    if (pj1Var != null) {
-                        fq2 fq2Var = ((q57) pj1Var).b;
-                        if (th2 == null) {
-                            th = new CancellationException("DataStore scope was cancelled before updateData could complete");
-                        } else {
-                            th = th2;
-                        }
-                        fq2Var.P(th);
-                        edcVar = edcVar2;
-                        continue;
-                    } else {
-                        edcVar = null;
-                        continue;
-                    }
-                } while (edcVar != null);
-                return edcVar2;
+    public final boolean a(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+            return false;
         }
+        this.a = i2;
+        this.b = eld.a[3 - i3];
+        int i8 = eld.b[i5];
+        this.d = i8;
+        byte b = 2;
+        if (i2 == 2) {
+            i8 /= 2;
+            this.d = i8;
+        } else if (i2 == 0) {
+            i8 /= 4;
+            this.d = i8;
+        }
+        int i9 = (i >>> 9) & 1;
+        int i10 = 1152;
+        if (i3 != 1) {
+            if (i3 != 2) {
+                if (i3 == 3) {
+                    i10 = 384;
+                } else {
+                    we8.d();
+                    return false;
+                }
+            }
+        } else if (i2 != 3) {
+            i10 = 576;
+        }
+        this.g = i10;
+        if (i3 == 3) {
+            if (i2 == 3) {
+                i7 = eld.c[i4 - 1];
+            } else {
+                i7 = eld.d[i4 - 1];
+            }
+            this.f = i7;
+            this.c = rw6.z(i7, 12, i8, i9) << 2;
+        } else {
+            int i11 = 144;
+            if (i2 == 3) {
+                if (i3 == 2) {
+                    i6 = eld.e[i4 - 1];
+                } else {
+                    i6 = eld.f[i4 - 1];
+                }
+                this.f = i6;
+                this.c = rw6.z(i6, 144, i8, i9);
+            } else {
+                int i12 = eld.g[i4 - 1];
+                this.f = i12;
+                if (i3 == 1) {
+                    i11 = 72;
+                }
+                this.c = rw6.z(i11, i12, i8, i9);
+            }
+        }
+        if (((i >> 6) & 3) == 3) {
+            b = 1;
+        }
+        this.e = b;
+        return true;
     }
 }

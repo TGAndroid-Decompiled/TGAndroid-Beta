@@ -1,196 +1,141 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ThemeActivity;
-public abstract class jl9 {
-    public static String A(int i) {
-        switch (i) {
-            case 1:
-                return "IDLE";
-            case 2:
-                return "STARTING";
-            case 3:
-                return "RECORDING";
-            case 4:
-                return "PAUSING";
-            case 5:
-                return "PREVIEWING";
-            case 6:
-                return "RESUMING";
-            case 7:
-                return "FINISHING";
-            case 8:
-                return "COMPLETED";
-            case 9:
-                return "ERROR";
-            case 10:
-                return "RELEASED";
-            default:
-                return "null";
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class jl9 extends ImageView implements ssb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final vsb h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+
+    public jl9(int i, vsb vsbVar, Context context) {
+        super(context);
+        this.e = (byte) 20;
+        this.f = zsb.d6;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = vsbVar;
+        if (i != 0) {
+            setImageResource(i);
         }
+        setScaleType(ImageView.ScaleType.CENTER);
+        c4f.a(this);
+        updateColors();
     }
 
-    public static byte[] a(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeCallback) {
-            return ((TL_keyboard.TL_inlineButtonTypeCallback) type).data;
-        }
-        return null;
+    public final void a() {
+        e(this.a);
     }
 
-    public static String b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-            return ((TL_keyboard.TL_inlineButtonTypeUrl) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrlAuth) {
-            return ((TL_keyboard.TL_inlineButtonTypeUrlAuth) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeWebView) {
-            return ((TL_keyboard.TL_inlineButtonTypeWebView) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_buttonTypeSimpleWebView) {
-            return ((TL_keyboard.TL_buttonTypeSimpleWebView) type).url;
-        }
-        return null;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(zsb.Fi));
+        hashSet.add(Integer.valueOf(zsb.G6));
+        hashSet.add(Integer.valueOf(zsb.i6));
+        hashSet.add(Integer.valueOf(this.f));
     }
 
-    public static b53 c(pib pibVar, byte[] bArr, int i) {
-        pq5 p = sq5.p();
-        pibVar.l(bArr, 0, i, oib.c, new bna(p, (byte) 22));
-        return new b53(p.f());
+    public final void b() {
+        if (!this.s) {
+            return;
+        }
+        this.s = false;
+        updateColors();
     }
 
-    public static void d(RecyclerView recyclerView) {
-        recyclerView.F0();
-        fb9 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof e76) {
-            ((e76) layoutManager).g1(0, 0);
+    public final void c(int i) {
+        if (this.f == i) {
+            return;
+        }
+        this.f = i;
+        updateColors();
+    }
+
+    public final void d() {
+        this.c = true;
+        ll9 ll9Var = new ll9(getContext(), this.b);
+        ll9Var.d = this.f;
+        ll9Var.a(this.d);
+        setImageDrawable(ll9Var);
+    }
+
+    public final void e(int i) {
+        if (this.b == i) {
+            return;
+        }
+        this.b = i;
+        if (this.c) {
+            ll9 ll9Var = new ll9(getContext(), i);
+            ll9Var.d = this.f;
+            ll9Var.a(this.d);
+            gl.N3(this, ll9Var);
+            return;
+        }
+        gl.M3(this, i);
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        float f;
+        if (this.n == z) {
+            return;
+        }
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        if (z) {
+            f = 1.0f;
         } else {
-            recyclerView.y0(0);
+            f = 0.5f;
+        }
+        animate.alpha(f).setDuration(320L).setInterpolator(q53.h).start();
+    }
+
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof ll9) {
+            ((ll9) getDrawable()).a(z);
         }
     }
 
-    public static float e(float f, float f2, float f3, float f4) {
-        return (f3 - (f / f2)) * f4;
-    }
-
-    public static int f(float f, int i, int i2) {
-        return i2 - (i - hl.M(f));
-    }
-
-    public static int g(int i, int i2, int i3, int i4) {
-        return Math.max(i4, Math.min(Math.max(i, i2), i3));
-    }
-
-    public static nx0 h(int i, trb trbVar, Context context, boolean z) {
-        nx0 nx0Var = new nx0(i, trbVar, context, z);
-        nx0Var.J();
-        return nx0Var;
-    }
-
-    public static LinearLayout i(Context context, int i) {
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(i);
-        return linearLayout;
-    }
-
-    public static String j(int i, String str) {
-        return str + i;
-    }
-
-    public static String k(StringBuilder sb, int i, String str) {
-        sb.append(i);
-        sb.append(str);
-        return sb.toString();
-    }
-
-    public static StringBuilder l(int i, String str, String str2) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        return sb;
-    }
-
-    public static void m(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.translate(f4, f3 - (f / f2));
-    }
-
-    public static void n(int i, e eVar) {
-        eVar.presentFragment(new ThemeActivity(i));
-    }
-
-    public static void o(TextPaint textPaint, float f) {
-        textPaint.setTextSize(f);
-        textPaint.setTypeface(hl.o());
-    }
-
-    public static void p(TextView textView, int i, String str, int i2) {
-        textView.setGravity(i);
-        textView.setText(xd6.M0(i2, str));
-    }
-
-    public static void q(String str, String str2, int i, Object[] objArr, TextView textView) {
-        textView.setText(hl.T2(xd6.a0(str, str2, i, objArr)));
-    }
-
-    public static void r(String str, StringBuilder sb) {
-        sb.append(str);
-        ed4.b(sb.toString());
-    }
-
-    public static boolean s(String str, String str2, String str3) {
-        return str3.contains(str + str2);
-    }
-
-    public static boolean t(TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument) {
-        if (tL_inputMediaUploadedDocument != null) {
-            return true;
+    @Override
+    public void setSelected(boolean z) {
+        if (this.r == z) {
+            return;
         }
-        return false;
+        this.r = z;
+        updateColors();
     }
 
-    public static float u(float f, float f2, float f3, float f4) {
-        return ((f + f2) * f3) + f4;
-    }
-
-    public static int v(float f, int i, int i2) {
-        return hl.M(f) + i + i2;
-    }
-
-    public static int w(int i, int i2, int i3, int i4) {
-        return Math.max(i4, Math.min(Math.min(i, i2), i3));
-    }
-
-    public static float x(float f, float f2, float f3, float f4) {
-        return f4 - ((f / f2) * f3);
-    }
-
-    public static int y(float f, int i, int i2) {
-        return (hl.M(f) * i) + i2;
-    }
-
-    public static String z(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        return "null";
-                    }
-                    return "ERROR";
-                }
-                return "CANCELLED";
+    @Override
+    public final void updateColors() {
+        int i;
+        boolean z = this.r;
+        vsb vsbVar = this.h;
+        if (z) {
+            if (this.s) {
+                i = zsb.Fi;
+            } else {
+                i = zsb.G6;
             }
-            return "AUDIO_REMOVED";
+            int w0 = zsb.w0(null, i, false);
+            setBackground(zsb.Z(zsb.v(zsb.v0(this.f, vsbVar), zsb.p1(0.1f, w0)), zsb.p1(0.1f, w0), gl.M(this.e), gl.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            return;
         }
-        return "TRIMMED";
+        setBackground(zsb.Z(zsb.v0(this.f, vsbVar), zsb.v0(zsb.i6, vsbVar), gl.M(this.e), gl.M(this.e)));
+        setColorFilter(new PorterDuffColorFilter(zsb.v0(zsb.G6, vsbVar), PorterDuff.Mode.SRC_IN));
     }
 }

@@ -1,78 +1,67 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class nc5 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final View b;
-    public final ViewGroup c;
-    public final FrameLayout d;
-    public final Object e;
-    public final Object f;
+public final class nc5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final View f;
 
-    public nc5(hpb hpbVar, r12 r12Var, fc2 fc2Var, pr1 pr1Var, cv1 cv1Var) {
-        this.f = hpbVar;
-        this.b = r12Var;
-        this.c = fc2Var;
-        this.d = pr1Var;
-        this.e = cv1Var;
+    public nc5(View view, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj2 = this.f;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
         switch (b) {
             case 0:
-                zc zcVar = (zc) viewGroup;
-                WindowManager windowManager = (WindowManager) obj;
-                rc5 rc5Var = (rc5) view;
-                if (rc5Var.getParent() != null) {
-                    rc5Var.setVisibility(8);
-                    zcVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(rc5Var);
-                    windowManager.removeView(zcVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((a81) obj2);
+                oc5 oc5Var = (oc5) view;
+                oc5Var.M = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                oc5Var.N = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                oc5Var.G.setColorFilter(new PorterDuffColorFilter(oc5Var.M, PorterDuff.Mode.MULTIPLY));
+                oc5Var.F.setColor(oc5Var.M);
+                oc5Var.r.setColor(oc5Var.N);
+                oc5Var.K.d(yn2.o(oc5Var.N, 38));
+                oc5Var.invalidate();
+                return;
+            case 1:
+                kd5 kd5Var = (kd5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kd5Var.B0 = yn2.f(floatValue, i4, i3);
+                int f = yn2.f(floatValue, i2, i);
+                kd5Var.D0 = f;
+                kd5Var.T.setColor(f);
+                if (kd5Var.S > 0.0f) {
+                    kd5Var.invalidate();
                     return;
                 }
                 return;
             default:
-                hpb hpbVar = (hpb) obj2;
-                hpbVar.E.e();
-                r12 r12Var = (r12) view;
-                ((ArrayList) r12Var.c).remove(hpbVar);
-                r12Var.a();
-                ((ViewGroup) r12Var.d).invalidate();
-                fc2 fc2Var = (fc2) viewGroup;
-                fc2Var.setEnterTransitionInProgress(false);
-                fc2Var.getTransitionParams().E0.set(fc2Var.getBackgroundDrawableLeft(), fc2Var.getBackgroundDrawableTop(), fc2Var.getBackgroundDrawableRight(), fc2Var.getBackgroundDrawableBottom());
-                pr1 pr1Var = (pr1) frameLayout;
-                pr1Var.setTextTransitionIsRunning(false);
-                pr1Var.getEditField().setAlpha(1.0f);
-                cv1 cv1Var = (cv1) obj;
-                ((pd2[]) cv1Var.c0.b)[0].c.setAlpha(1.0f);
-                ((pd2[]) cv1Var.c0.b)[0].d.setAlpha(1.0f);
-                hm.release((View) null, hpbVar.I);
+                w4b w4bVar = (w4b) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                w4bVar.r = yn2.f(floatValue2, i4, i3);
+                w4bVar.s = yn2.f(floatValue2, i2, i);
+                w4bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{w4bVar.r, w4bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                w4bVar.invalidate();
                 return;
         }
-    }
-
-    public nc5(rc5 rc5Var, zc zcVar, FrameLayout frameLayout, WindowManager windowManager, a81 a81Var) {
-        this.b = rc5Var;
-        this.c = zcVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = a81Var;
     }
 }

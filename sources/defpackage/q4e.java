@@ -1,17 +1,12 @@
 package defpackage;
-public final class q4e implements cu7 {
-    public static final q4e a = new Object();
 
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class q4e {
+    public static we6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new we6(new ze6(vh0.j(configuration)));
         }
-        throw new ClassCastException();
+        return we6.a(configuration.locale);
     }
 }

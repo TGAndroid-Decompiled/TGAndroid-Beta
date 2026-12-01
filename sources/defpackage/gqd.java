@@ -1,18 +1,26 @@
 package defpackage;
+public final class gqd extends vmd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class gqd {
-    public static final int a = 0;
-
-    static {
-        gqd.class.getClassLoader();
+    public gqd(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final Object get(int i) {
+        wef.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

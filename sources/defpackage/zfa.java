@@ -1,59 +1,60 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public abstract class zfa extends LinearLayout {
-    public TextView a;
-    public v86 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public abstract class zfa extends AbstractSet {
+    public final byte a;
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                if (collection instanceof yr5) {
+                    fe9 fe9Var = (fe9) ((yr5) collection);
+                    xr5 xr5Var = fe9Var.h;
+                    if (xr5Var == null) {
+                        xr5Var = new xr5(fe9Var, (byte) 1);
+                        fe9Var.h = xr5Var;
+                    }
+                    collection = xr5Var;
+                }
+                boolean z = false;
+                if ((collection instanceof Set) && collection.size() > size()) {
+                    Iterator<E> it = iterator();
+                    while (it.hasNext()) {
+                        if (collection.contains(it.next())) {
+                            it.remove();
+                            z = true;
+                        }
+                    }
+                } else {
+                    for (Object obj : collection) {
+                        z |= remove(obj);
+                    }
+                }
+                return z;
+            case 1:
+                return yaf.a(this, collection);
+            default:
+                return dbf.a(this, collection);
+        }
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        v86 v86Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i == 0) {
-            textView2.setText(xd6.a0(null, null, 2131752113, irb.l(new StringBuilder("+"), ef7.s1(i2).X1(Long.valueOf(wec.h(i2).n)).phone, ka8.f())));
-            String M0 = xd6.M0(2131752112, null);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-            int indexOf = M0.indexOf("**");
-            int lastIndexOf = M0.lastIndexOf("**");
-            if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-                spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-                spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-                try {
-                    spannableStringBuilder.setSpan(new ecc(xd6.M0(2131752111, null), (pqb) null), indexOf, lastIndexOf - 2, 33);
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                }
-            }
-            v86Var.setText(spannableStringBuilder);
-            textView.setText(xd6.M0(2131752109, null));
-            textView3.setVisibility(0);
-            textView3.setText(xd6.M0(2131752110, null));
-        } else if (i == 1) {
-            textView2.setText(xd6.M0(2131742353, null));
-            v86Var.setText(xd6.M0(2131742352, null));
-            textView.setText(xd6.M0(2131742350, null));
-            textView3.setVisibility(0);
-            textView3.setText(xd6.M0(2131742351, null));
-        } else if (i == 2) {
-            textView2.setText(xd6.M0(2131749289, null));
-            v86Var.setText(xd6.M0(2131749290, null));
-            textView.setText(xd6.M0(2131749291, null));
-            textView3.setVisibility(8);
+    @Override
+    public boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                return super.retainAll(collection);
+            case 1:
+                collection.getClass();
+                return super.retainAll(collection);
+            default:
+                collection.getClass();
+                return super.retainAll(collection);
         }
     }
 }

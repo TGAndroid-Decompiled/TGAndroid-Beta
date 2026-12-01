@@ -1,17 +1,20 @@
 package defpackage;
-public final class ppe implements cu7 {
-    public static final ppe a = new Object();
 
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)), 5)));
+import android.os.Build;
+import android.widget.EdgeEffect;
+public abstract class ppe {
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return nu3.b(edgeEffect);
+        }
+        return 0.0f;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return nu3.c(edgeEffect, f, f2);
         }
-        throw new ClassCastException();
+        mu3.a(edgeEffect, f, f2);
+        return f;
     }
 }

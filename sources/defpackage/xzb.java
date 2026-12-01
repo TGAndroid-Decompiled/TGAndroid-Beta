@@ -1,40 +1,33 @@
 package defpackage;
-public enum xzb extends p0c {
+public enum xzb extends s1c {
     public xzb() {
-        super("AfterDoctypePublicKeyword", 54);
+        super("ScriptDataDoubleEscaped", 28);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    kyb kybVar = p0c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            zxbVar.m(this);
-                            zxbVar.c = p0c.D0;
-                            return;
-                        }
-                        zxbVar.l(this);
-                        zxbVar.j();
-                        zxbVar.c = kybVar;
+    public final void c(czb czbVar, wk1 wk1Var) {
+        char i = wk1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        czbVar.h(wk1Var.g('-', '<', 0));
                         return;
                     }
-                    zxbVar.m(this);
-                    zxbVar.j();
-                    zxbVar.c = kybVar;
+                    czbVar.l(this);
+                    czbVar.c = s1c.a;
                     return;
                 }
-                zxbVar.m(this);
-                zxbVar.c = p0c.v0;
+                czbVar.f(i);
+                czbVar.a(s1c.V);
                 return;
             }
-            zxbVar.m(this);
-            zxbVar.c = p0c.u0;
+            czbVar.f(i);
+            czbVar.a(s1c.T);
             return;
         }
-        zxbVar.c = p0c.t0;
+        czbVar.m(this);
+        wk1Var.a();
+        czbVar.f((char) 65533);
     }
 }

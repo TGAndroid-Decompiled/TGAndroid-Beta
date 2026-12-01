@@ -1,58 +1,37 @@
 package defpackage;
-public final class lae extends uwe {
-    private static final lae zzl;
-    private static volatile j5f zzm;
-    private int zzc;
-    private boolean zze;
-    private int zzf;
-    private long zzg;
-    private long zzh;
-    private long zzi;
-    private boolean zzk;
-    private String zzd = "";
-    private String zzj = "";
+
+import java.io.PrintStream;
+public abstract class lae {
+    public static final dcf a;
 
     static {
-        lae laeVar = new lae();
-        zzl = laeVar;
-        uwe.g(lae.class, laeVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        j5f j5fVar;
-        switch (sbe.a[i - 1]) {
-            case 1:
-                return new lae();
-            case 2:
-                return new qwe(zzl);
-            case 3:
-                return new y5f(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", ice.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
-            case 4:
-                return zzl;
-            case 5:
-                j5f j5fVar2 = zzm;
-                if (j5fVar2 == null) {
-                    synchronized (lae.class) {
-                        j5f j5fVar3 = zzm;
-                        j5fVar = j5fVar3;
-                        if (j5fVar3 == null) {
-                            ?? obj = new Object();
-                            zzm = obj;
-                            j5fVar = obj;
-                        }
-                    }
-                    return j5fVar;
-                }
-                return j5fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                p4d.b();
-                break;
+        dcf faeVar;
+        Integer num = null;
+        try {
+            try {
+                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+            } catch (Exception e) {
+                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
+                e.printStackTrace(System.err);
+            }
+            if (num != null && num.intValue() >= 19) {
+                faeVar = new fae((byte) 1);
+            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
+                faeVar = new bbe();
+            } else {
+                faeVar = new fae((byte) 0);
+            }
+        } catch (Throwable th) {
+            PrintStream printStream = System.err;
+            String name = fae.class.getName();
+            StringBuilder sb = new StringBuilder(name.length() + 133);
+            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
+            sb.append(name);
+            sb.append("will be used. The error is: ");
+            printStream.println(sb.toString());
+            th.printStackTrace(System.err);
+            faeVar = new fae((byte) 0);
         }
-        return null;
+        a = faeVar;
     }
 }

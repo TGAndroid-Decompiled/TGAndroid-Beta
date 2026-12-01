@@ -1,88 +1,86 @@
 package defpackage;
-public final class lp3 extends np3 implements hy2, kx2 {
-    public static final long n = ex.a.objectFieldOffset(lp3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
-    private volatile Object _reusableCancellableContinuation$volatile;
-    public final ay2 d;
-    public final lx2 e;
-    public Object f;
-    public final Object h;
 
-    public lp3(ay2 ay2Var, lx2 lx2Var) {
-        super(-1);
-        this.d = ay2Var;
-        this.e = lx2Var;
-        this.f = pbc.a;
-        this.h = smd.b(lx2Var.getContext());
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+public final class lp3 extends ReplacementSpan {
+    public final long a;
+    public final int b;
+    public int c;
+
+    public lp3(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
     @Override
-    public final hy2 getCallerFrame() {
-        return this.e;
-    }
-
-    @Override
-    public final xx2 getContext() {
-        return this.e.getContext();
-    }
-
-    @Override
-    public final Object i() {
-        Object obj = this.f;
-        this.f = pbc.a;
-        return obj;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        Object iq2Var;
-        Throwable a = yh9.a(obj);
-        if (a == null) {
-            iq2Var = obj;
-        } else {
-            iq2Var = new iq2(a, false);
-        }
-        lx2 lx2Var = this.e;
-        xx2 context = lx2Var.getContext();
-        ay2 ay2Var = this.d;
-        if (ay2Var.d(context)) {
-            this.f = iq2Var;
-            this.c = 0;
-            ay2Var.c(lx2Var.getContext(), this);
-            return;
-        }
-        k54 a2 = avb.a();
-        if (a2.c >= 4294967296L) {
-            this.f = iq2Var;
-            this.c = 0;
-            ks ksVar = a2.e;
-            if (ksVar == null) {
-                ksVar = new ks();
-                a2.e = ksVar;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        float f3;
+        lp3 lp3Var = this;
+        CharSequence charSequence2 = charSequence;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int color = paint.getColor();
+        float f4 = i4;
+        float textSize = f4 - (paint.getTextSize() * 0.35f);
+        paint.setColor(lp3Var.b);
+        int i7 = i;
+        while (i7 < i2) {
+            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
+            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
+                charCount++;
             }
-            ksVar.addLast(this);
-            return;
-        }
-        a2.g(true);
-        try {
-            xx2 context2 = lx2Var.getContext();
-            Object c = smd.c(context2, this.h);
-            lx2Var.resumeWith(obj);
-            smd.a(context2, c);
-            do {
-            } while (a2.i());
-        } finally {
-            try {
-            } finally {
+            float f5 = f4;
+            float x = rw6.x((float) ((uptimeMillis - lp3Var.a) - ((i7 - i) * 22)), 320.0f, 1.0f, 0.0f);
+            if (x > 0.0f) {
+                float measureText = paint.measureText(charSequence2, i, i7) + f;
+                float measureText2 = paint.measureText(charSequence2, i7, charCount);
+                float f6 = x - 1.0f;
+                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
+                float min = 1.0f - Math.min(1.0f, x * 1.6f);
+                float alpha = (1.0f - ((min * min) * min)) * Color.alpha(i6);
+                if (!(charSequence2 instanceof Spanned)) {
+                    f2 = alpha;
+                    f3 = 1.0f;
+                } else {
+                    f2 = alpha;
+                    jp3[] jp3VarArr = (jp3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, jp3.class);
+                    int length = jp3VarArr.length;
+                    int i8 = 0;
+                    float f8 = 1.0f;
+                    while (i8 < length) {
+                        jp3[] jp3VarArr2 = jp3VarArr;
+                        f8 *= jp3VarArr2[i8].a(uptimeMillis);
+                        i8++;
+                        jp3VarArr = jp3VarArr2;
+                    }
+                    f3 = f8;
+                }
+                paint.setAlpha((int) (f2 * f3));
+                canvas.save();
+                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
+                f4 = f5;
+                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
+                canvas.restore();
+            } else {
+                f4 = f5;
             }
+            lp3Var = this;
+            charSequence2 = charSequence;
+            i7 = charCount;
         }
-    }
-
-    public final String toString() {
-        return "DispatchedContinuation[" + this.d + ", " + x93.d(this.e) + ']';
+        paint.setColor(color);
     }
 
     @Override
-    public final kx2 d() {
-        return this;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return Math.round(paint.measureText(charSequence, i, i2));
     }
 }

@@ -1,6 +1,3 @@
 package defpackage;
-
-import android.widget.LinearLayout;
-public abstract class bu4 extends LinearLayout {
-    public static final float a = 1.0f;
+public interface bu4 extends hu4 {
 }

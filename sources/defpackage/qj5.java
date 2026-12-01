@@ -1,6 +1,37 @@
 package defpackage;
-public interface qj5 {
-    m18 a(mj5 mj5Var, ij5 ij5Var);
 
-    m18 c();
+import android.os.SystemClock;
+import java.util.List;
+public final class qj5 extends gh0 {
+    public int h;
+
+    @Override
+    public final void b(long j, long j2, long j3, List list, lp6[] lp6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!a(this.h, elapsedRealtime)) {
+            return;
+        }
+        for (int i = this.b - 1; i >= 0; i--) {
+            if (!a(i, elapsedRealtime)) {
+                this.h = i;
+                return;
+            }
+        }
+        nmb.c();
+    }
+
+    @Override
+    public final int d() {
+        return this.h;
+    }
+
+    @Override
+    public final int o() {
+        return 0;
+    }
+
+    @Override
+    public final Object r() {
+        return null;
+    }
 }

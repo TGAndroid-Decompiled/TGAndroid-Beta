@@ -1,60 +1,55 @@
 package defpackage;
-public final class x70 {
-    public final int a;
-    public final long b;
 
-    public x70(int i, long j) {
-        if (i != 0) {
-            this.a = i;
-            this.b = j;
+import android.app.Activity;
+import android.app.Fragment;
+import android.app.FragmentTransaction;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+public abstract class x70 {
+    public static final long a = SystemClock.elapsedRealtime();
+    public static final int b = 0;
+
+    public static void a(Task task, Activity activity) {
+        ?? obj = new Object();
+        int incrementAndGet = krd.f.incrementAndGet();
+        obj.a = incrementAndGet;
+        krd.e.put(incrementAndGet, obj);
+        krd.d.postDelayed(obj, 600000L);
+        task.addOnCompleteListener(obj);
+        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
+        int i = obj.a;
+        Bundle bundle = new Bundle();
+        bundle.putInt("resolveCallId", i);
+        bundle.putInt("requestCode", 991);
+        bundle.putLong("initializationElapsedRealtime", a);
+        Fragment fragment = new Fragment();
+        fragment.setArguments(bundle);
+        int i2 = obj.a;
+        StringBuilder sb = new StringBuilder(58);
+        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
+        sb.append(i2);
+        beginTransaction.add(fragment, sb.toString()).commit();
+    }
+
+    public static void b(Activity activity, int i, int i2, Intent intent) {
+        PendingIntent createPendingResult = activity.createPendingResult(i, intent, 1073741824);
+        if (createPendingResult == null) {
+            if (Log.isLoggable("AutoResolveHelper", 5)) {
+                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
+                return;
+            }
             return;
         }
-        p4d.j("Null status");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof x70) {
-                x70 x70Var = (x70) obj;
-                if (tn8.c(this.a, x70Var.a) && this.b == x70Var.b) {
-                    return true;
-                }
-                return false;
+        try {
+            createPendingResult.send(i2);
+        } catch (PendingIntent.CanceledException e) {
+            if (Log.isLoggable("AutoResolveHelper", 6)) {
+                Log.e("AutoResolveHelper", "Exception sending pending result", e);
             }
-            return false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return ((tn8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        str = "null";
-                    } else {
-                        str = "INVALID_PAYLOAD";
-                    }
-                } else {
-                    str = "FATAL_ERROR";
-                }
-            } else {
-                str = "TRANSIENT_ERROR";
-            }
-        } else {
-            str = "OK";
-        }
-        sb.append(str);
-        sb.append(", nextRequestWaitMillis=");
-        return uv6.q(sb, this.b, "}");
     }
 }

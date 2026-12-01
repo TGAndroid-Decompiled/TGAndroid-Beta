@@ -1,40 +1,32 @@
 package defpackage;
 
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-public final class add implements Runnable {
-    public static final mh0 c = new mh0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final y5b b;
+import java.util.ArrayList;
+public final class add extends c4 implements aj9 {
+    public static final Parcelable.Creator<add> CREATOR = new hbd((byte) 10);
+    public final ArrayList a;
+    public final String b;
 
-    public add(String str) {
-        r0f.f(str);
-        this.a = str;
-        this.b = new y5b(null, (byte) 0);
+    public add(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = str;
     }
 
     @Override
-    public final void run() {
-        mh0 mh0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(mh0Var.b, mh0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            mh0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(mh0Var.b, mh0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(mh0Var.b, mh0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+    public final Status a() {
+        if (this.b != null) {
+            return Status.e;
         }
-        this.b.a(status);
+        return Status.r;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.n(parcel, 1, this.a);
+        u3f.l(parcel, 2, this.b);
+        u3f.s(parcel, r);
     }
 }

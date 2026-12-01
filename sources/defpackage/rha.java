@@ -1,152 +1,139 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class rha extends FrameLayout {
-    public final View a;
-    public final xpa b;
-    public final xpa c;
-    public final eu8 d;
-    public boolean e;
-    public AnimatorSet f;
-    public final Paint h;
-    public final RectF n;
-    public final dia r;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class rha {
+    public static final aq3 m = new aq3("ShapeDetector", true);
+    public static final double n = 176.7766952966369d;
+    public int a;
+    public ArrayList b;
+    public ArrayList c;
+    public boolean d;
+    public dl3 e;
+    public Context f;
+    public SharedPreferences g;
+    public boolean h;
+    public ArrayList i;
+    public AtomicBoolean j;
+    public AtomicBoolean k;
+    public oha l;
 
-    public rha(dia diaVar, Context context) {
-        super(context);
-        this.r = diaVar;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        View view = new View(context);
-        this.a = view;
-        int M = hl.M(18.0f);
-        int i = xrb.O5;
-        int i2 = dia.T2;
-        Drawable b0 = xrb.b0(M, xrb.v0(i, diaVar.J0));
-        rsb M2 = vsb.M(i);
-        trb trbVar = diaVar.J0;
-        view.setBackground(b0);
-        vsb.j(view, b0, M2, null, trbVar);
-        addView(view, rwe.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        eu8 eu8Var = new eu8((byte) 7, context, this);
-        this.d = eu8Var;
-        addView(eu8Var, rwe.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        xpa xpaVar = new xpa(context);
-        this.c = xpaVar;
-        int i3 = xrb.eh;
-        vsb.W(xpaVar, i3, diaVar.J0);
-        xpaVar.setTextSize(13);
-        xpaVar.setLeftDrawable(2131232404);
-        xpaVar.l(xd6.M0(2131743019, null), false);
-        xpaVar.setGravity(17);
-        addView(xpaVar, rwe.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
-        xpaVar.setOnClickListener(new View.OnClickListener(this) {
-            public final rha b;
-
-            {
-                this.b = this;
+    public static r26 a(ArrayList arrayList) {
+        if (arrayList.size() <= 0) {
+            return null;
+        }
+        double d = ((pha) arrayList.get(0)).a;
+        double d2 = ((pha) arrayList.get(0)).b;
+        r26 r26Var = new r26((byte) 1);
+        r26Var.b = d;
+        r26Var.c = d2;
+        r26Var.d = d;
+        r26Var.e = d2;
+        for (int i = 1; i < arrayList.size(); i++) {
+            pha phaVar = (pha) arrayList.get(i);
+            double d3 = phaVar.a;
+            double d4 = phaVar.b;
+            if (r26Var.b >= d3) {
+                r26Var.b = d3;
             }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                rha rhaVar = this.b;
-                switch (b) {
-                    case 0:
-                        rhaVar.a(0);
-                        return;
-                    default:
-                        rhaVar.a(1);
-                        return;
-                }
+            if (r26Var.c >= d4) {
+                r26Var.c = d4;
             }
-        });
-        xpa xpaVar2 = new xpa(context);
-        this.b = xpaVar2;
-        vsb.W(xpaVar2, i3, diaVar.J0);
-        xpaVar2.setTextSize(13);
-        xpaVar2.setLeftDrawable(2131232405);
-        xpaVar2.l(xd6.M0(2131743018, null), false);
-        xpaVar2.setGravity(17);
-        addView(xpaVar2, rwe.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
-        xpaVar2.setOnClickListener(new View.OnClickListener(this) {
-            public final rha b;
-
-            {
-                this.b = this;
+            if (r26Var.d <= d3) {
+                r26Var.d = d3;
             }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                rha rhaVar = this.b;
-                switch (b) {
-                    case 0:
-                        rhaVar.a(0);
-                        return;
-                    default:
-                        rhaVar.a(1);
-                        return;
-                }
+            if (r26Var.e <= d4) {
+                r26Var.e = d4;
             }
-        });
+        }
+        return r26Var;
     }
 
-    public final void a(int i) {
-        float measuredWidth;
-        if (this.e == i) {
-            return;
+    public static pha b(ArrayList arrayList) {
+        pha phaVar = new pha(0.0d, 0.0d);
+        for (int i = 0; i < arrayList.size(); i++) {
+            pha phaVar2 = (pha) arrayList.get(i);
+            phaVar.a += phaVar2.a;
+            phaVar.b += phaVar2.b;
         }
-        this.e = i;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.f = animatorSet2;
-        boolean z = this.e;
-        eu8 eu8Var = this.d;
-        if (!z) {
-            measuredWidth = 0.0f;
-        } else {
-            measuredWidth = eu8Var.getMeasuredWidth();
-        }
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(eu8Var, View.TRANSLATION_X, measuredWidth));
-        this.f.setDuration(180L);
-        this.f.setInterpolator(v43.g);
-        this.f.addListener(new gs9(this, (byte) 11));
-        this.f.start();
-        this.r.W0();
+        phaVar.a /= arrayList.size();
+        phaVar.b /= arrayList.size();
+        return phaVar;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int size = (View.MeasureSpec.getSize(i) - hl.M(28.0f)) / 2;
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).width = size;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
-        layoutParams.width = size;
-        layoutParams.leftMargin = hl.M(14.0f) + size;
-        eu8 eu8Var = this.d;
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) eu8Var.getLayoutParams();
-        layoutParams2.width = size;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
+    public static double d(ArrayList arrayList, pha phaVar, ArrayList arrayList2, double d) {
+        pha phaVar2 = phaVar;
+        double cos = Math.cos(d);
+        double sin = Math.sin(d);
+        int min = Math.min(arrayList.size(), arrayList2.size());
+        double d2 = 0.0d;
+        int i = 0;
+        while (i < min) {
+            pha phaVar3 = (pha) arrayList.get(i);
+            double d3 = phaVar3.a;
+            double d4 = cos;
+            double d5 = phaVar2.a;
+            double d6 = d3 - d5;
+            double d7 = phaVar3.b;
+            double d8 = phaVar2.b;
+            double d9 = d7 - d8;
+            d2 += ((pha) arrayList2.get(i)).a(((d6 * d4) - (d9 * sin)) + d5, (d9 * d4) + (d6 * sin) + d8);
+            i++;
+            phaVar2 = phaVar;
+            cos = d4;
         }
-        if (!this.e) {
-            f = 0.0f;
-        } else {
-            f = layoutParams2.width;
+        return d2 / arrayList.size();
+    }
+
+    public static int e(int i, ArrayList arrayList) {
+        int max = Math.max(1, arrayList.size() / 4);
+        while (max < arrayList.size() - 1) {
+            pha phaVar = (pha) arrayList.get(max - 1);
+            pha phaVar2 = (pha) arrayList.get(max);
+            int i2 = max + 1;
+            pha phaVar3 = (pha) arrayList.get(i2);
+            phaVar.getClass();
+            double a = phaVar.a(phaVar2.a, phaVar2.b);
+            double a2 = phaVar.a(phaVar3.a, phaVar3.b);
+            double a3 = phaVar2.a(phaVar3.a, phaVar3.b);
+            if ((Math.acos((((a2 * a2) + (a * a)) - (a3 * a3)) / ((a * 2.0d) * a2)) / 3.141592653589793d) * 180.0d > 18.0d) {
+                if (i > 0) {
+                    i--;
+                } else {
+                    return max;
+                }
+            }
+            max = i2;
         }
-        eu8Var.setTranslationX(f);
-        super.onMeasure(i, i2);
+        return -1;
+    }
+
+    public static ArrayList f(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            pha phaVar = (pha) arrayList.get(i);
+            arrayList2.add(new pha(phaVar.a, phaVar.b));
+        }
+        return arrayList2;
+    }
+
+    public final void c() {
+        ArrayList arrayList;
+        synchronized (this) {
+            this.b.clear();
+        }
+        m.cancelRunnable(this.l);
+        this.k.set(false);
+        this.d = false;
+        if (this.h && (arrayList = this.i) != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.f);
+            alertDialog$Builder.a.S = "Shape?";
+            alertDialog$Builder.e(new String[]{"Log all", "Circle", "Rectangle", "Star", "Bubble", "Arrow", "None"}, new nh((Object) this, arrayList, (byte) 12));
+            alertDialog$Builder.o();
+            this.i = null;
+        }
     }
 }

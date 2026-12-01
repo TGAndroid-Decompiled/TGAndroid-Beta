@@ -1,14 +1,20 @@
 package defpackage;
+public final class lna implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import android.content.SharedPreferences;
-import java.util.LinkedHashSet;
-public final class lna {
-    public final SharedPreferences a;
-    public final LinkedHashSet b;
+    public lna(ay3 ay3Var, int i) {
+        this.a = (byte) 23;
+        this.b = ay3Var;
+    }
 
-    public lna(SharedPreferences sharedPreferences, LinkedHashSet linkedHashSet) {
-        sharedPreferences.getClass();
-        this.a = sharedPreferences;
-        this.b = linkedHashSet;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lna.run():void");
+    }
+
+    public lna(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class kxd implements cu7 {
-    public static final kxd a = new Object();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class kxd {
+    public static final int a = 0;
 
     static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
+        kxd.class.getClassLoader();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

@@ -1,71 +1,130 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-public final class eh0 extends c4 {
-    public static final Parcelable.Creator<eh0> CREATOR = new had((byte) 19);
-    public final boolean a;
-    public final String b;
-    public final String c;
-    public final boolean d;
-    public final String e;
-    public final ArrayList f;
-    public final boolean h;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public abstract class eh0 extends ir4 {
+    public int P = -1;
 
-    public eh0(boolean z, String str, String str2, boolean z2, String str3, ArrayList arrayList, boolean z3) {
-        boolean z4 = true;
-        if (z2 && z3) {
-            z4 = false;
+    public final boolean w(int i, String[] strArr, int[] iArr) {
+        boolean z;
+        String M0;
+        if (iArr == null) {
+            iArr = new int[0];
         }
-        r0f.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
-        this.a = z;
-        if (z) {
-            r0f.i(str, "serverClientId must be provided if Google ID tokens are requested");
+        if (strArr == null) {
+            strArr = new String[0];
         }
-        this.b = str;
-        this.c = str2;
-        this.d = z2;
-        ArrayList arrayList2 = null;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            arrayList2 = new ArrayList(arrayList);
-            Collections.sort(arrayList2);
+        if (iArr.length > 0 && iArr[0] == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.f = arrayList2;
-        this.e = str3;
-        this.h = z3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof eh0) {
-            eh0 eh0Var = (eh0) obj;
-            if (this.a == eh0Var.a && nze.a(this.b, eh0Var.b) && nze.a(this.c, eh0Var.c) && this.d == eh0Var.d && nze.a(this.e, eh0Var.e) && nze.a(this.f, eh0Var.f) && this.h == eh0Var.h) {
+        if (i == 104) {
+            if (z) {
+                jc5 jc5Var = jc5.o5;
+                if (jc5Var != null) {
+                    jc5Var.n1.callOnClick();
+                    return true;
+                }
+            } else {
+                y(2131624119, ue6.M0(2131742929, null));
                 return true;
             }
-            return false;
+        } else if (i != 4 && i != 151) {
+            if (i == 5) {
+                if (!z) {
+                    y(2131624120, ue6.M0(2131747025, null));
+                    return false;
+                }
+                pw2.r(this.P).l();
+                return true;
+            } else if (i != 3 && i != 150) {
+                if (i != 18 && i != 19 && i != 20 && i != 22) {
+                    int i2 = kr7.z4;
+                    int i3 = kr7.y4;
+                    if (i == 2) {
+                        kr7 e = kr7.e();
+                        if (z) {
+                            i2 = i3;
+                        }
+                        e.k(i2, new Object[0]);
+                        return true;
+                    } else if (i == 211) {
+                        kr7 e2 = kr7.e();
+                        if (z) {
+                            i2 = i3;
+                        }
+                        e2.k(i2, 1);
+                        return true;
+                    }
+                } else if (!z) {
+                    y(2131624119, ue6.M0(2131747027, null));
+                }
+            } else {
+                int min = Math.min(strArr.length, iArr.length);
+                boolean z2 = true;
+                boolean z3 = true;
+                for (int i4 = 0; i4 < min; i4++) {
+                    if ("android.permission.RECORD_AUDIO".equals(strArr[i4])) {
+                        if (iArr[i4] == 0) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                    } else if ("android.permission.CAMERA".equals(strArr[i4])) {
+                        if (iArr[i4] == 0) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                    }
+                }
+                if (i == 150 && (!z2 || !z3)) {
+                    y(2131624119, ue6.M0(2131747028, null));
+                    return true;
+                } else if (!z2) {
+                    y(2131624123, ue6.M0(2131747030, null));
+                    return true;
+                } else if (!z3) {
+                    y(2131624119, ue6.M0(2131747027, null));
+                    return true;
+                } else {
+                    if (sja.v0) {
+                        CameraController.getInstance().initCamera(null);
+                    }
+                    return false;
+                }
+            }
+        } else if (!z) {
+            if (i == 151) {
+                M0 = ue6.M0(2131747020, null);
+            } else {
+                M0 = ue6.M0(2131747018, null);
+            }
+            y(2131624121, M0);
+            return true;
+        } else {
+            hq5.z().e(null);
+            return true;
         }
-        return false;
+        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, this.c, Boolean.valueOf(this.d), this.e, this.f, Boolean.valueOf(this.h)});
+    public final hd x(int i, String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
+        int i2 = zsb.L5;
+        alertDialog$Builder.l(i, 72, zsb.w0(null, i2, false), null);
+        alertDialog$Builder.m(i2, null);
+        SpannableStringBuilder T2 = gl.T2(str);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.U = T2;
+        alertDialog$Builder.j(ue6.M0(2131747019, null), new ng0(this, (byte) 1));
+        alertDialog$Builder.g(ue6.M0(2131751729, null), null);
+        return hdVar;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u2f.l(parcel, 2, this.b);
-        u2f.l(parcel, 3, this.c);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        u2f.l(parcel, 5, this.e);
-        u2f.n(parcel, 6, this.f);
-        u2f.q(parcel, 7, 4);
-        parcel.writeInt(this.h ? 1 : 0);
-        u2f.s(parcel, r);
+    public final void y(int i, String str) {
+        x(i, str).show();
     }
 }

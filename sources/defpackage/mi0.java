@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.List;
 public interface mi0 {
-    long c(long j);
+    void b(ri0 ri0Var, List list);
 }

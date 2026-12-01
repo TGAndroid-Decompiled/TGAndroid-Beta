@@ -1,47 +1,39 @@
 package defpackage;
+public final class w9d implements aad {
+    public static final Object c = new Object();
+    public volatile x9d a;
+    public volatile Object b;
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
-public final class w9d {
-    public final String a;
-
-    public w9d(String str) {
-        int myUid = Process.myUid();
-        int myPid = Process.myPid();
-        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
+    public static w9d b(x9d x9dVar) {
+        if (x9dVar instanceof w9d) {
+            return (w9d) x9dVar;
+        }
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = x9dVar;
+        return obj;
     }
 
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
-            try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = se4.r(str2, " [", TextUtils.join(", ", objArr), "]");
+    @Override
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.a();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
+                }
             }
+            return obj;
         }
-        return uv6.o(str, " : ", str2);
-    }
-
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
-        }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
-        }
-    }
-
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
+        return obj2;
     }
 }

@@ -1,64 +1,68 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.view.View;
 import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import org.telegram.ui.p;
-public final class g58 implements OnCompleteListener, fd, uy2 {
-    public final byte a;
-    public final p b;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class g58 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public boolean d;
 
-    public g58(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        this.b.setText("");
+        this.d = z;
+        setWillNotDraw(!z);
     }
 
     @Override
-    public final void onComplete(Task task) {
-        if (task.isSuccessful()) {
-            FrameLayout frameLayout = this.b.P;
-            if (frameLayout != null) {
-                frameLayout.setVisibility(0);
-                return;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (ue6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(20.0f);
             }
-            return;
-        }
-        ed4.e("isReadyToPay failed", task.getException());
-    }
-
-    @Override
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 1:
-                pVar.N0(pVar.S0[0]);
-                return;
-            case 2:
-            default:
-                pVar.I0(true);
-                pVar.D0();
-                return;
-            case 3:
-                pVar.F0(true);
-                return;
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ue6.a0) {
+                i = gl.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, zsb.j0);
         }
     }
 
     @Override
-    public final void v(ry2 ry2Var) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 2:
-                pVar.B0 = ry2Var;
-                pVar.f[4].setText(ry2Var.a);
-                return;
-            default:
-                pVar.B0 = ry2Var;
-                pVar.f[4].setText(ry2Var.a);
-                pVar.C0 = ry2Var.d;
-                return;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(64.0f) + (this.d ? 1 : 0), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        int i;
+        ImageView imageView = this.c;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
         }
+        imageView.setVisibility(i);
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.d = z;
+        setWillNotDraw(!z);
+        invalidate();
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

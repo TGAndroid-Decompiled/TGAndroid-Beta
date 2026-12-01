@@ -1,67 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xe4 implements RequestDelegate {
-    public final byte a;
-    public final mf4 b;
+import java.io.File;
+public final class xe4 extends c26 implements qt4 {
+    public final byte b;
+    public final Object c;
 
-    public xe4(mf4 mf4Var, byte b) {
-        this.a = b;
-        this.b = mf4Var;
+    public xe4(Object obj, byte b) {
+        super(0);
+        this.b = b;
+        this.c = obj;
     }
 
     @Override
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final mf4 mf4Var = this.b;
-        switch (b) {
+    public final Object invoke() {
+        switch (this.b) {
             case 0:
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        mf4 mf4Var2 = mf4Var;
-                        switch (b2) {
-                            case 0:
-                                mf4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    ls2.u(null, 2131750699, e31.b0(mf4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                mf4Var2.f0(tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
+                Object obj = ye4.e;
+                File file = (File) this.c;
+                synchronized (obj) {
+                    ye4.d.remove(file.getAbsolutePath());
+                }
+                return gec.a;
+            case 1:
+                ((jh5) this.c).dispose();
+                return gec.a;
+            case 2:
+                File file2 = (File) ((lo8) this.c).invoke();
+                String name = file2.getName();
+                name.getClass();
+                String str = "";
+                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
+                if (lastIndexOf != -1) {
+                    str = name.substring(lastIndexOf + 1, name.length());
+                }
+                if (str.equals("preferences_pb")) {
+                    File absoluteFile = file2.getAbsoluteFile();
+                    absoluteFile.getClass();
+                    return absoluteFile;
+                }
+                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
             default:
-                mf4Var.getClass();
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        mf4 mf4Var2 = mf4Var;
-                        switch (b2) {
-                            case 0:
-                                mf4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    ls2.u(null, 2131750699, e31.b0(mf4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                mf4Var2.f0(tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
+                return bnd.c((smc) this.c);
         }
     }
 }

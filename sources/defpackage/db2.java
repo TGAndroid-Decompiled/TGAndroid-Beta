@@ -1,85 +1,72 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-public final class db2 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final View b;
-    public final ub9 c;
-    public final jb2 d;
+import android.content.DialogInterface;
+public final class db2 implements Runnable {
+    public final byte a;
+    public final pb2 b;
+    public final hd[] c;
+    public final int d;
 
-    public db2(jb2 jb2Var, ub9 ub9Var, View view) {
-        this.d = jb2Var;
-        this.c = ub9Var;
-        this.b = view;
+    public db2(pb2 pb2Var, hd[] hdVarArr, int i, byte b) {
+        this.a = b;
+        this.b = pb2Var;
+        this.c = hdVarArr;
+        this.d = i;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(1.0f);
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        ub9 ub9Var = this.c;
-        jb2 jb2Var = this.d;
-        View view = this.b;
+        final int i = this.d;
+        hd[] hdVarArr = this.c;
+        final pb2 pb2Var = this.b;
         switch (b) {
             case 0:
-                animator.removeAllListeners();
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setTranslationY(0.0f);
-                view.setTranslationY(0.0f);
-                if (jb2Var.y.remove(ub9Var)) {
-                    jb2Var.u(ub9Var);
-                    jb2Var.G();
+                hd hdVar = hdVarArr[0];
+                if (hdVar != null) {
+                    hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            pb2 pb2Var2 = pb2Var;
+                            switch (b2) {
+                                case 0:
+                                    pb2Var2.b0(i2);
+                                    return;
+                                default:
+                                    pb2Var2.Z(i2);
+                                    return;
+                            }
+                        }
+                    });
+                    pb2Var.showDialog(hdVarArr[0]);
                     return;
                 }
                 return;
             default:
-                animator.removeAllListeners();
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                if (jb2Var.A.remove(ub9Var)) {
-                    jb2Var.d(ub9Var);
-                    jb2Var.G();
+                hd hdVar2 = hdVarArr[0];
+                if (hdVar2 != null) {
+                    hdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            pb2 pb2Var2 = pb2Var;
+                            switch (b2) {
+                                case 0:
+                                    pb2Var2.b0(i2);
+                                    return;
+                                default:
+                                    pb2Var2.Z(i2);
+                                    return;
+                            }
+                        }
+                    });
+                    pb2Var.showDialog(hdVarArr[0]);
                     return;
                 }
                 return;
         }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
-    }
-
-    public db2(jb2 jb2Var, View view, ub9 ub9Var) {
-        this.d = jb2Var;
-        this.b = view;
-        this.c = ub9Var;
-    }
-
-    private final void a(Animator animator) {
     }
 }

@@ -1,17 +1,15 @@
 package defpackage;
-public final class g4e implements cu7 {
+public final class g4e implements dv7 {
     public static final g4e a = new Object();
-
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
-    }
+    public static final pc4 b = new pc4("identifyLanguageConfidenceThreshold", m00.n(ksb.p(qid.class, new jhd(1))));
+    public static final pc4 c = new pc4("identifyAllLanguagesConfidenceThreshold", m00.n(ksb.p(qid.class, new jhd(2))));
+    public static final pc4 d = new pc4("confidenceThreshold", m00.n(ksb.p(qid.class, new jhd(3))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.a(b, null);
+        ev7Var.a(c, null);
+        ev7Var.a(d, ((rqe) obj).a);
     }
 }

@@ -1,24 +1,40 @@
 package defpackage;
-public final class co4 implements pn4 {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
-    public final vjb d;
 
-    public co4(pn4 pn4Var, xx2 xx2Var) {
-        this.b = xx2Var;
-        this.c = smd.b(xx2Var);
-        this.d = new ki1(pn4Var, null, (byte) 8);
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+public final class co4 extends ArrayAdapter {
+    public final io4 a;
+
+    public co4(io4 io4Var, Context context) {
+        super(context, 0);
+        this.a = io4Var;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r12, defpackage.kx2 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.co4.c(java.lang.Object, kx2):java.lang.Object");
-    }
-
-    public co4(bc9 bc9Var, pn4 pn4Var, i83 i83Var) {
-        this.b = bc9Var;
-        this.c = pn4Var;
-        this.d = i83Var;
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        io4 io4Var = this.a;
+        ho4 ho4Var = io4Var.q;
+        MenuItem menuItem = (MenuItem) getItem(i);
+        int width = io4Var.I.getWidth();
+        boolean z = false;
+        if (view != null) {
+            int i2 = ho4Var.b;
+            if (ho4Var.e.Q.j != null) {
+                z = true;
+            }
+            ko4.e(view, menuItem, z);
+        } else {
+            ko4 ko4Var = ho4Var.e.Q;
+            Context context = ho4Var.d;
+            xn4 xn4Var = ko4.p;
+            view = ko4Var.b(context, menuItem, true, false, false);
+            int i3 = ho4Var.c;
+            view.setPadding(i3, 0, i3, 0);
+        }
+        view.setMinimumWidth(width);
+        return view;
     }
 }

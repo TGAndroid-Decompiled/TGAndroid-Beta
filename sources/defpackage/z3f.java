@@ -1,14 +1,17 @@
 package defpackage;
-public final class z3f implements cu7 {
+public final class z3f implements dv7 {
     public static final z3f a = new Object();
-    public static final ub4 b = new ub4("errorCode", b00.n(irb.q(mrd.class, new hpd(1))));
-    public static final ub4 c = new ub4("subjectSegmenterOptions", b00.n(irb.q(mrd.class, new hpd(2))));
+
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        dkf dkfVar = (dkf) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, dkfVar.a);
-        du7Var.a(c, dkfVar.b);
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

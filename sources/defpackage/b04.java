@@ -1,20 +1,18 @@
 package defpackage;
-
-import android.view.View;
-public final class b04 implements View.OnFocusChangeListener {
-    public final a34 a;
-
-    public b04(a34 a34Var) {
-        this.a = a34Var;
+public final class b04 extends pp8 {
+    @Override
+    public final void invalidate() {
+        if (rl5.b(this)) {
+            return;
+        }
+        super.invalidate();
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        if (z) {
-            String[] G0 = hl.G0();
-            a34 a34Var = this.a;
-            a34Var.X0 = G0;
-            qu6.d0(a34Var.d1).O(a34Var.X0, false);
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (rl5.b(this)) {
+            return;
         }
+        super.invalidate(i, i2, i3, i4);
     }
 }

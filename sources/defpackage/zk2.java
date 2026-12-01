@@ -1,71 +1,78 @@
 package defpackage;
 
-import android.media.MediaFormat;
-import j$.util.DesugarCollections;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-public final class zk2 {
-    public static final zk2 b = new zk2(new HashMap());
-    public final Map a;
-
-    public zk2(HashMap hashMap) {
-        this.a = DesugarCollections.unmodifiableMap(hashMap);
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+public final class zk2 implements b9d {
+    static {
+        Pattern.compile("[0-9]+");
     }
 
-    public static nd9 a(MediaFormat mediaFormat, Set set) {
-        nd9 nd9Var = new nd9((byte) 1);
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (mediaFormat.containsKey(str)) {
-                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
-                HashMap hashMap = nd9Var.a;
-                if (valueTypeForKey != 1) {
-                    if (valueTypeForKey != 2) {
-                        if (valueTypeForKey != 3) {
-                            if (valueTypeForKey != 4) {
-                                if (valueTypeForKey == 5) {
-                                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
-                                    if (byteBuffer == null) {
-                                        hashMap.put(str, null);
-                                    } else {
-                                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
-                                        allocate.put(byteBuffer.duplicate());
-                                        allocate.flip();
-                                        hashMap.put(str, allocate);
-                                    }
-                                }
-                            } else {
-                                hashMap.put(str, mediaFormat.getString(str));
-                            }
-                        } else {
-                            hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
-                        }
-                    } else {
-                        hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
-                    }
-                } else {
-                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
+    public static int a(int i, CharSequence charSequence) {
+        char charAt;
+        int length = charSequence.length();
+        if (i < length) {
+            char charAt2 = charSequence.charAt(i);
+            if (charAt2 == 241) {
+                return 4;
+            }
+            if (charAt2 >= '0' && charAt2 <= '9') {
+                int i2 = i + 1;
+                if (i2 < length && (charAt = charSequence.charAt(i2)) >= '0' && charAt <= '9') {
+                    return 3;
                 }
+                return 2;
             }
         }
-        return nd9Var;
+        return 1;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static boolean[] b(int i, ArrayList arrayList) {
+        int[] iArr;
+        int i2 = i % 103;
+        if (i2 >= 0) {
+            int[][] iArr2 = x73.a;
+            arrayList.add(iArr2[i2]);
+            arrayList.add(iArr2[106]);
+            int size = arrayList.size();
+            int i3 = 0;
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                for (int i5 : (int[]) obj) {
+                    i3 += i5;
+                }
+            }
+            boolean[] zArr = new boolean[i3];
+            int size2 = arrayList.size();
+            int i6 = 0;
+            int i7 = 0;
+            while (i7 < size2) {
+                Object obj2 = arrayList.get(i7);
+                i7++;
+                boolean z = true;
+                int i8 = 0;
+                int i9 = i6;
+                for (int i10 : (int[]) obj2) {
+                    int i11 = 0;
+                    while (i11 < i10) {
+                        zArr[i9] = z;
+                        i11++;
+                        i9++;
+                    }
+                    i8 += i10;
+                    z = !z;
+                }
+                i6 += i8;
+            }
+            return zArr;
         }
-        if (!(obj instanceof zk2)) {
-            return false;
-        }
-        return this.a.equals(((zk2) obj).a);
+        te6.j("Unable to compute a valid input checksum");
+        return null;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final defpackage.ck0 p(java.lang.String r28, defpackage.lf0 r29, java.util.EnumMap r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zk2.p(java.lang.String, lf0, java.util.EnumMap):ck0");
     }
 }

@@ -1,34 +1,54 @@
 package defpackage;
 
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ied extends c4 {
-    public static final Parcelable.Creator<ied> CREATOR = new rid((byte) 16);
-    public final String a;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
+public final class ied extends j9d implements IInterface {
+    public final byte b;
+    public final led c;
 
-    public ied(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ied)) {
-            return false;
-        }
-        return sd1.d(this.a, ((ied) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public ied(led ledVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = ledVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.s(parcel, r);
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        led ledVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) ced.a(parcel, GoogleSignInAccount.CREATOR);
+                Status status = (Status) ced.a(parcel, Status.CREATOR);
+                ced.b(parcel);
+                p5d.b();
+                return false;
+            case 102:
+                Status status2 = (Status) ced.a(parcel, Status.CREATOR);
+                ced.b(parcel);
+                switch (b) {
+                    case 0:
+                        ledVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case 103:
+                Status status3 = (Status) ced.a(parcel, Status.CREATOR);
+                ced.b(parcel);
+                switch (b) {
+                    case 1:
+                        ledVar.a(status3);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

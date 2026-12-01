@@ -1,20 +1,22 @@
 package defpackage;
-public enum d54 {
-    L(1),
-    M(0),
-    Q(3),
-    H(2);
-    
-    public static final d54[] e;
-    public final byte a;
 
-    static {
-        d54 d54Var;
-        d54 d54Var2 = L;
-        e = new d54[]{M, d54Var2, H, d54Var};
+import android.text.InputFilter;
+import android.text.Spanned;
+public final class d54 extends InputFilter.LengthFilter {
+    public final f54 a;
+
+    public d54(f54 f54Var) {
+        super(128);
+        this.a = f54Var;
     }
 
-    d54(int i) {
-        this.a = i;
+    @Override
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
+        if (filter != null && filter.length() == 0) {
+            gl.A3(this.a.a);
+            jx0.APP_ERROR.a();
+        }
+        return filter;
     }
 }

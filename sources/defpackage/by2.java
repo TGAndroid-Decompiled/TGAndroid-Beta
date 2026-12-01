@@ -1,19 +1,17 @@
 package defpackage;
+public final class by2 implements yy2 {
+    public final qy2 a;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class by2 {
-    public static final Collection a;
+    public by2(qy2 qy2Var) {
+        this.a = qy2Var;
+    }
 
-    static {
-        try {
-            Iterator it = Arrays.asList(new ek()).iterator();
-            it.getClass();
-            a = dca.a(new ut2(new eca(it, (byte) 1)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    @Override
+    public final qy2 c() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "CoroutineScope(coroutineContext=" + this.a + ')';
     }
 }

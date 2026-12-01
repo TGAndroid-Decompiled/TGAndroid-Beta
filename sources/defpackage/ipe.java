@@ -1,97 +1,110 @@
 package defpackage;
-public abstract class ipe {
-    public static final int a = 0;
 
-    static {
-        if (toe.e && toe.d) {
-            int i = k1e.a;
-        }
-    }
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class ipe extends xpe {
+    public final int a;
+    public final utd b;
 
-    public static int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
-                        i3 = i7 << 16;
-                        i5 ^= i6 << 8;
-                    } else {
-                        return -1;
-                    }
-                } else {
-                    d85.g();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i5 <= -12 && i8 <= -65) {
-                    i3 = i8 << 8;
-                } else {
-                    return -1;
-                }
-            }
-            return i5 ^ i3;
-        } else if (i5 <= -12) {
-            return i5;
-        } else {
-            return -1;
-        }
-    }
-
-    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ipe.b(java.lang.String, byte[], int, int):int");
-    }
-
-    public static int c(String str) {
-        int length = str.length();
+    public ipe(utd utdVar) {
+        utdVar.getClass();
+        this.b = utdVar;
+        vec u = utdVar.entrySet().u();
         int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new dpe(i, length2);
-                            }
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            int a = ((xpe) entry.getKey()).a();
+            i = i < a ? a : i;
+            int a2 = ((xpe) entry.getValue()).a();
+            if (i < a2) {
+                i = a2;
             }
         }
-        if (i2 >= length) {
-            return i2;
+        int i2 = i + 1;
+        this.a = i2;
+        if (i2 <= 8) {
+            return;
         }
-        p4d.i(i2 + 4294967296L);
-        return 0;
+        throw new IOException("Exceeded cutoff limit for max depth of cbor value");
     }
 
-    public static boolean d(int r6, int r7, byte[] r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ipe.d(int, int, byte[]):boolean");
+    @Override
+    public final int a() {
+        return this.a;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        int compareTo;
+        xpe xpeVar = (xpe) obj;
+        int zza = xpeVar.zza();
+        int c = xpe.c((byte) -96);
+        if (c != zza) {
+            return c - xpeVar.zza();
+        }
+        utd utdVar = ((ipe) xpeVar).b;
+        utd utdVar2 = this.b;
+        if (utdVar2.d.size() != utdVar.d.size()) {
+            return utdVar2.d.size() - utdVar.d.size();
+        }
+        vec u = utdVar2.entrySet().u();
+        vec u2 = utdVar.entrySet().u();
+        do {
+            if (!u.hasNext() && !u2.hasNext()) {
+                return 0;
+            }
+            Map.Entry entry = (Map.Entry) u.next();
+            Map.Entry entry2 = (Map.Entry) u2.next();
+            int compareTo2 = ((xpe) entry.getKey()).compareTo((xpe) entry2.getKey());
+            if (compareTo2 != 0) {
+                return compareTo2;
+            }
+            compareTo = ((xpe) entry.getValue()).compareTo((xpe) entry2.getValue());
+        } while (compareTo == 0);
+        return compareTo;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ipe.class != obj.getClass()) {
+            return false;
+        }
+        return this.b.equals(((ipe) obj).b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(xpe.c((byte) -96)), this.b});
+    }
+
+    public final String toString() {
+        utd utdVar = this.b;
+        if (utdVar.isEmpty()) {
+            return "{}";
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        vec u = utdVar.entrySet().u();
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            linkedHashMap.put(((xpe) entry.getKey()).toString().replace("\n", "\n  "), ((xpe) entry.getValue()).toString().replace("\n", "\n  "));
+        }
+        ?? obj = new Object();
+        StringBuilder sb = new StringBuilder("{\n  ");
+        try {
+            maf.a(sb, linkedHashMap.entrySet().iterator(), obj);
+            sb.append("\n}");
+            return sb.toString();
+        } catch (IOException e) {
+            h27.c(e);
+            return null;
+        }
+    }
+
+    @Override
+    public final int zza() {
+        return xpe.c((byte) -96);
     }
 }

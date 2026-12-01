@@ -1,66 +1,69 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class q3b extends AnimatorListenerAdapter {
-    public final i89 a;
-    public final View b;
-    public final qb6[] c;
-    public final boolean[] d;
-    public final RectF e;
-    public final a1b f;
-    public final y3b h;
+import android.graphics.drawable.Drawable;
+public final class q3b extends ne0 {
+    public hua H;
+    private Path I;
+    public final RectF J;
+    public final Drawable K;
 
-    public q3b(y3b y3bVar, i89 i89Var, View view, qb6[] qb6VarArr, boolean[] zArr, RectF rectF, a1b a1bVar) {
-        this.h = y3bVar;
-        this.a = i89Var;
-        this.b = view;
-        this.c = qb6VarArr;
-        this.d = zArr;
-        this.e = rectF;
-        this.f = a1bVar;
+    public q3b(Context context, Context context2) {
+        super(context);
+        this.I = new Path();
+        this.J = new RectF();
+        this.K = m00.e(context2, 2131231617);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        d46 d46Var;
-        y3b y3bVar = this.h;
-        t94 t94Var = y3bVar.E1;
-        t94Var.setVisibility(4);
-        t94Var.setPaused(true);
-        i89 i89Var = this.a;
-        if (i89Var != null) {
-            i89Var.k = true;
+    public final void dispatchDraw(Canvas canvas) {
+        q3b q3bVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        hua huaVar = this.H;
+        if (huaVar == null) {
+            huaVar = hua.e(this);
+            this.H = huaVar;
         }
-        View view = this.b;
-        if (view != null) {
-            view.invalidate();
+        if (huaVar != null) {
+            RectF rectF = this.J;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.I.rewind();
+            this.I.addRoundRect(rectF, gl.M(24.0f), gl.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.I);
+            q3bVar = this;
+            canvas2 = canvas;
+            this.H.c(canvas2, q3bVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
+        } else {
+            q3bVar = this;
+            canvas2 = canvas;
         }
-        qb6 qb6Var = this.c[0];
-        if (qb6Var != null) {
-            qb6Var.setDrawStar(true);
+        int width = q3bVar.getWidth();
+        Drawable drawable = q3bVar.K;
+        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (q3bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + q3bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + q3bVar.getHeight()) / 2);
+        drawable.draw(canvas2);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        hua huaVar = this.H;
+        if (huaVar != null) {
+            huaVar.a(this);
         }
-        super/*nx0*/.H();
-        boolean[] zArr = this.d;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            RectF rectF = this.e;
-            LaunchActivity.a0(rectF.centerX(), rectF.centerY(), 1.5f);
-            try {
-                y3bVar.c.performHapticFeedback(0, 1);
-            } catch (Exception unused) {
-            }
-            a1b a1bVar = this.f;
-            if (a1bVar != null) {
-                a1bVar.run();
-            }
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        hua huaVar = this.H;
+        if (huaVar != null) {
+            huaVar.b(this);
         }
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity != null && (d46Var = launchActivity.w0) != null) {
-            d46Var.c(true);
-        }
+        super.onDetachedFromWindow();
     }
 }

@@ -1,30 +1,8 @@
 package defpackage;
-
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class mpc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final TLRPC.GroupCallParticipant c;
-
-    public mpc(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = groupCallParticipant;
-    }
-
+public final class mpc extends nrc {
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCall$29(groupCallParticipant);
-                return;
-            default:
-                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
-                return;
-        }
+    public final void dispatchSetPressed(boolean z) {
+        super.dispatchSetPressed(z);
+        setPressedBtn(z);
     }
 }

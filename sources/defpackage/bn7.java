@@ -1,124 +1,149 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class bn7 {
-    public static volatile boolean a = false;
-    public static final StringBuilder b = new StringBuilder();
-    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
+import android.os.Looper;
+import java.util.Map;
+public class bn7 {
+    public static final Object k = new Object();
+    public final Object a = new Object();
+    public final ex9 b = new ex9();
+    public int c = 0;
+    public boolean d;
+    public volatile Object e;
+    public volatile Object f;
+    public int g;
+    public boolean h;
+    public boolean i;
+    public final lv3 j;
 
-    public static String a() {
-        String str = "mips";
-        String str2 = "armeabi";
-        try {
-            String str3 = Build.CPU_ABI;
-            if (str3.equalsIgnoreCase("x86_64")) {
-                str = "x86_64";
-            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
-                str = "arm64-v8a";
-            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
-                str = "armeabi-v7a";
-            } else {
-                if (!str3.equalsIgnoreCase("armeabi")) {
-                    if (str3.equalsIgnoreCase("x86")) {
-                        str = "x86";
-                    } else if (!str3.equalsIgnoreCase("mips")) {
-                        if (g11.a) {
-                            ed4.d("Unsupported arch: ".concat(str3));
-                        }
-                    }
-                }
-                str = "armeabi";
-            }
-            str2 = str;
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-        String property = System.getProperty("os.arch");
-        if (property != null && property.contains("686")) {
-            return "x86";
-        }
-        return str2;
+    public bn7() {
+        Object obj = k;
+        this.f = obj;
+        this.j = new lv3(this, (byte) 23);
+        this.e = obj;
+        this.g = -1;
     }
 
-    public static void b(int i, i18 i18Var) {
-        i18Var.K(7);
-        byte[] bArr = i18Var.a;
-        bArr[0] = -84;
-        bArr[1] = 64;
-        bArr[2] = -1;
-        bArr[3] = -1;
-        bArr[4] = (byte) ((i >> 16) & 255);
-        bArr[5] = (byte) ((i >> 8) & 255);
-        bArr[6] = (byte) (i & 255);
-    }
-
-    public static synchronized void c(android.content.Context r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn7.c(android.content.Context):void");
-    }
-
-    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
-    }
-
-    public static defpackage.j4 e(defpackage.ae1 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn7.e(ae1):j4");
-    }
-
-    public static void f(ae1 ae1Var, i4 i4Var) {
-        int f = ae1Var.f(5);
-        ae1Var.n(2);
-        if (ae1Var.e()) {
-            ae1Var.n(5);
-        }
-        if (f >= 7 && f <= 10) {
-            ae1Var.m();
-        }
-        if (ae1Var.e()) {
-            int f2 = ae1Var.f(3);
-            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
-                i4Var.b = f;
-            }
-            if (ae1Var.e()) {
-                h(ae1Var);
-            }
-        }
-    }
-
-    public static void g(ae1 ae1Var, i4 i4Var) {
-        ae1Var.n(2);
-        boolean e = ae1Var.e();
-        int f = ae1Var.f(8);
-        for (int i = 0; i < f; i++) {
-            ae1Var.n(2);
-            if (ae1Var.e()) {
-                ae1Var.n(5);
-            }
-            if (e) {
-                ae1Var.n(24);
-            } else {
-                if (ae1Var.e()) {
-                    if (!ae1Var.e()) {
-                        ae1Var.n(4);
-                    }
-                    i4Var.c = ae1Var.f(6) + 1;
-                }
-                ae1Var.n(4);
-            }
-        }
-        if (ae1Var.e()) {
-            ae1Var.n(3);
-            if (ae1Var.e()) {
-                h(ae1Var);
-            }
-        }
-    }
-
-    public static void h(ae1 ae1Var) {
-        int f = ae1Var.f(6);
-        if (f >= 2 && f <= 42) {
-            ae1Var.n(f << 3);
+    public static void a(String str) {
+        wr.a().getClass();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
             return;
         }
-        throw l18.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
+        nmb.g(rw6.o("Cannot invoke ", str, " on a background thread"));
+    }
+
+    public final void b(xc6 xc6Var) {
+        if (xc6Var.b) {
+            if (!xc6Var.e()) {
+                xc6Var.a(false);
+                return;
+            }
+            int i = xc6Var.c;
+            int i2 = this.g;
+            if (i >= i2) {
+                return;
+            }
+            xc6Var.c = i2;
+            xc6Var.a.C0(this.e);
+        }
+    }
+
+    public final void c(xc6 xc6Var) {
+        if (this.h) {
+            this.i = true;
+            return;
+        }
+        this.h = true;
+        do {
+            this.i = false;
+            if (xc6Var != null) {
+                b(xc6Var);
+                xc6Var = null;
+            } else {
+                ex9 ex9Var = this.b;
+                cx9 cx9Var = new cx9(ex9Var);
+                ex9Var.c.put(cx9Var, Boolean.FALSE);
+                while (cx9Var.hasNext()) {
+                    b((xc6) ((Map.Entry) cx9Var.next()).getValue());
+                    if (this.i) {
+                        break;
+                    }
+                }
+            }
+        } while (this.i);
+        this.h = false;
+    }
+
+    public final void d(k66 k66Var, gv7 gv7Var) {
+        Object obj;
+        a("observe");
+        if (k66Var.m().b != b66.a) {
+            wc6 wc6Var = new wc6(this, k66Var, gv7Var);
+            ex9 ex9Var = this.b;
+            bx9 h = ex9Var.h(gv7Var);
+            if (h != null) {
+                obj = h.b;
+            } else {
+                bx9 bx9Var = new bx9(gv7Var, wc6Var);
+                ex9Var.d++;
+                bx9 bx9Var2 = ex9Var.b;
+                if (bx9Var2 == null) {
+                    ex9Var.a = bx9Var;
+                    ex9Var.b = bx9Var;
+                } else {
+                    bx9Var2.c = bx9Var;
+                    bx9Var.d = bx9Var2;
+                    ex9Var.b = bx9Var;
+                }
+                obj = null;
+            }
+            xc6 xc6Var = (xc6) obj;
+            if (xc6Var != null) {
+                if (xc6Var.d(k66Var)) {
+                    return;
+                }
+                te6.j("Cannot add the same observer with different lifecycles");
+                return;
+            }
+            k66Var.m().a(wc6Var);
+        }
+    }
+
+    public final void g(Object obj) {
+        boolean z;
+        synchronized (this.a) {
+            if (this.f == k) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.f = obj;
+        }
+        if (!z) {
+            return;
+        }
+        wr.a().b(this.j);
+    }
+
+    public void h(gv7 gv7Var) {
+        a("removeObserver");
+        xc6 xc6Var = (xc6) this.b.i(gv7Var);
+        if (xc6Var == null) {
+            return;
+        }
+        xc6Var.c();
+        xc6Var.a(false);
+    }
+
+    public final void i(Object obj) {
+        a("setValue");
+        this.g++;
+        this.e = obj;
+        c(null);
+    }
+
+    public void e() {
+    }
+
+    public void f() {
     }
 }

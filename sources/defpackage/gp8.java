@@ -1,150 +1,90 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-public final class gp8 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public ls8 f;
-    public ks8 g;
-    public int h;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
+public final class gp8 extends enc {
+    public final kp8 A0;
+    public long x0;
+    public boolean y0;
+    public final fp8 z0;
 
-    public gp8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public gp8(kp8 kp8Var, Context context) {
+        super(context);
+        this.A0 = kp8Var;
+        try {
+            Field declaredField = enc.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            fp8 fp8Var = new fp8(this, getContext());
+            this.z0 = fp8Var;
+            declaredField.set(this, fp8Var);
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 
-    public final void a() {
-        ls8 ls8Var = this.f;
-        if (ls8Var != null && this.g == null) {
-            ArrayList arrayList = ls8Var.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ks8 ks8Var = (ks8) obj;
-                String str = ((js8) ks8Var.b.a.get(0)).d;
-                int i2 = this.a.months;
-                if (i2 == 12) {
-                    if (str.equals("P1Y")) {
-                        this.g = ks8Var;
-                        return;
+    public final boolean A(MotionEvent motionEvent) {
+        fp8 fp8Var;
+        if (motionEvent.getAction() == 0) {
+            this.x0 = System.currentTimeMillis();
+            return true;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.x0 <= ViewConfiguration.getTapTimeout() && (fp8Var = this.z0) != null && fp8Var.isFinished()) {
+                this.y0 = true;
+                int i = (motionEvent.getX() > (getWidth() * 0.45f) ? 1 : (motionEvent.getX() == (getWidth() * 0.45f) ? 0 : -1));
+                kp8 kp8Var = this.A0;
+                int i2 = kp8Var.w1;
+                if (i > 0) {
+                    if (i2 + 1 < kp8Var.j1.size()) {
+                        x(kp8Var.w1 + 1, true);
                     }
                 } else {
-                    Locale locale = Locale.ROOT;
-                    if (str.equals("P" + i2 + "M")) {
-                        this.g = ks8Var;
-                        return;
+                    int i3 = i2 - 1;
+                    if (i3 >= 0) {
+                        x(i3, true);
                     }
                 }
+                this.y0 = false;
+                return false;
             }
+        } else if (motionEvent.getAction() == 3) {
+            this.x0 = -1L;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
+            return false;
         }
     }
 
-    public final String b() {
-        boolean b = g11.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                ks8 ks8Var = this.g;
-                if (ks8Var == null) {
-                    return "";
-                }
-                return ((js8) ks8Var.b.a.get(0)).c;
-            }
-            return "";
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M = gl.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
         }
-        return tL_premiumSubscriptionOption.currency;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.A0.B1, 1073741824));
     }
 
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.A0.r1) {
+            boolean A = A(motionEvent);
+            if (!super.onTouchEvent(motionEvent) && !A) {
+                return false;
             }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
+            return true;
         }
-        return this.b;
-    }
-
-    public final String d() {
-        if (!g11.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            di0.h();
-            return di0.f(b(), 6, g(), false);
-        }
-        return di0.h().e(g(), b());
-    }
-
-    public final String e() {
-        if (!g11.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            di0.h();
-            return di0.f(b(), 6, h(), false);
-        }
-        return di0.h().e(h(), b());
-    }
-
-    public final String f() {
-        if (!g11.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            di0.h();
-            return di0.f(b(), 6, i(), false);
-        }
-        return di0.h().e(i(), b());
-    }
-
-    public final long g() {
-        boolean b = g11.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                ks8 ks8Var = this.g;
-                if (ks8Var == null) {
-                    return 0L;
-                }
-                return ((js8) ks8Var.b.a.get(0)).b;
-            }
-            return 0L;
-        }
-        return tL_premiumSubscriptionOption.amount;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
+        return false;
     }
 }

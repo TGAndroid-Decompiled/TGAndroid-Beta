@@ -1,36 +1,21 @@
 package defpackage;
+public final class v6d {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final float[][] g;
+    public w6d h;
 
-import android.view.View;
-import android.view.WindowInsets;
-public class v6d extends u6d {
-    public static final a7d r;
-
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = a7d.h(null, windowInsets);
-    }
-
-    public v6d(a7d a7dVar, WindowInsets windowInsets) {
-        super(a7dVar, windowInsets);
-    }
-
-    @Override
-    public os5 f(int i) {
-        return os5.c(this.c.getInsets(y6d.a(i)));
-    }
-
-    @Override
-    public os5 g(int i) {
-        return os5.c(this.c.getInsetsIgnoringVisibility(y6d.a(i)));
-    }
-
-    @Override
-    public boolean p(int i) {
-        return this.c.isVisible(y6d.a(i));
-    }
-
-    @Override
-    public final void d(View view) {
+    public v6d(String str, int i, int i2, int i3, int[] iArr, int[] iArr2, float[][] fArr) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = fArr;
     }
 }

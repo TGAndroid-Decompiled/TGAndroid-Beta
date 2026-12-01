@@ -1,3 +1,12 @@
 package defpackage;
-public abstract class shf {
+public final class shf {
+    public final String a;
+    public long b;
+    public int c;
+    public long d;
+    public long e;
+
+    public shf(String str) {
+        this.a = str;
+    }
 }

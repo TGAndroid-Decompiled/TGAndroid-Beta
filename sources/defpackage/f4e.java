@@ -1,143 +1,63 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
-public class f4e implements Iterable, Serializable {
-    public static final f4e c = new f4e(oce.b);
-    public int a = 0;
-    public final byte[] b;
+import java.util.AbstractList;
+import java.util.ArrayList;
+public final class f4e extends lkd {
+    public static final f4e c;
+    public final ArrayList b;
 
     static {
-        int i = k1e.a;
+        f4e f4eVar = new f4e(new ArrayList(10));
+        c = f4eVar;
+        f4eVar.a = false;
     }
 
-    public f4e(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static int k(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) < 0) {
-            if (i >= 0) {
-                if (i2 < i) {
-                    js3.g(b00.h(i, i2, "Beginning index larger than ending index: ", ", "));
-                    return 0;
-                }
-                js3.g(b00.h(i2, i3, "End index: ", " >= "));
-                return 0;
-            }
-            js3.g(se4.o(i, "Beginning index: ", " < 0"));
-            return 0;
-        }
-        return i4;
-    }
-
-    public static f4e l(int i, int i2, byte[] bArr) {
-        k(i, i + i2, bArr.length);
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return new f4e(bArr2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof f4e) && j() == ((f4e) obj).j()) {
-                if (j() != 0) {
-                    if (obj instanceof f4e) {
-                        f4e f4eVar = (f4e) obj;
-                        int i = this.a;
-                        int i2 = f4eVar.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int j = j();
-                            if (j <= f4eVar.j()) {
-                                if (j <= f4eVar.j()) {
-                                    byte[] bArr = f4eVar.b;
-                                    int i3 = 0;
-                                    int i4 = 0;
-                                    while (i3 < j) {
-                                        if (this.b[i3] == bArr[i4]) {
-                                            i3++;
-                                            i4++;
-                                        }
-                                    }
-                                    return true;
-                                }
-                                wd6.i(b00.h(j, f4eVar.j(), "Ran off end of other: 0, ", ", "));
-                                return false;
-                            }
-                            p4d.c(j, j());
-                            return false;
-                        }
-                    } else {
-                        return obj.equals(this);
-                    }
-                } else {
-                    return true;
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public byte h(int i) {
-        return this.b[i];
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int j = j();
-            int i2 = j;
-            for (int i3 = 0; i3 < j; i3++) {
-                i2 = (i2 * 31) + this.b[i3];
-            }
-            if (i2 == 0) {
-                i2 = 1;
-            }
-            this.a = i2;
-            return i2;
-        }
-        return i;
-    }
-
-    public byte i(int i) {
-        return this.b[i];
+    public f4e(ArrayList arrayList) {
+        this.b = arrayList;
     }
 
     @Override
-    public final Iterator iterator() {
-        return new l51(this);
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, obj);
+        ((AbstractList) this).modCount++;
     }
 
-    public int j() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        f4e k3eVar;
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int j = j();
-        if (j() <= 50) {
-            concat = qbf.a(this);
-        } else {
-            int k = k(0, 47, j());
-            if (k == 0) {
-                k3eVar = c;
-            } else {
-                k3eVar = new k3e(k, this.b);
-            }
-            concat = qbf.a(k3eVar).concat("...");
+    @Override
+    public final tud f(int i) {
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            ArrayList arrayList2 = new ArrayList(i);
+            arrayList2.addAll(arrayList);
+            return new f4e(arrayList2);
         }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(j);
-        sb.append(" contents=\"");
-        return b00.k(sb, concat, "\">");
+        we8.d();
+        return null;
+    }
+
+    @Override
+    public final Object get(int i) {
+        return this.b.get(i);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        return remove;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, obj);
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 }

@@ -1,19 +1,21 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class g9f extends c4 {
-    public static final Parcelable.Creator<g9f> CREATOR = new i9f((byte) 4);
-    public final byte[] a;
-
-    public g9f(byte[] bArr) {
-        this.a = bArr;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.c(parcel, 1, this.a);
-        u2f.s(parcel, r);
+import android.os.Bundle;
+import java.util.ArrayList;
+public abstract class g9f {
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            fad fadVar = (fad) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", fadVar.a);
+            bundle.putLong("event_timestamp", fadVar.b);
+            arrayList2.add(bundle);
+        }
+        return arrayList2;
     }
 }

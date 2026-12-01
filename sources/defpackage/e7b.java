@@ -1,70 +1,35 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
+import java.util.HashMap;
 public final class e7b {
-    public String a;
-    public String b;
-    public String c;
-    public CharSequence d;
-    public TLRPC.TL_inputStickerSetItem e;
-    public TLRPC.TL_messageMediaDocument f;
-    public TLRPC.InputFile g;
-    public boolean h;
-    public long i;
-    public TLRPC.StickerSet j;
-    public TLRPC.Document k;
-    public String l;
-    public c m;
-    public ux1 n;
-    public boolean o;
-    public ArrayList p;
-    public ArrayList q;
-    public a77 r;
-    public nic s;
-    public float t;
-    public float u;
+    public final String a;
+    public final sr5 b;
+    public final sr5 c;
+    public final sr5 d;
 
-    public final void a() {
-        ArrayList arrayList = this.q;
-        ArrayList arrayList2 = this.p;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            try {
-                ((File) obj).delete();
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-        }
-        arrayList2.clear();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            try {
-                ((File) obj2).delete();
-            } catch (Exception e2) {
-                ed4.g(e2, true);
-            }
-        }
-        arrayList.clear();
+    public e7b(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        this.a = str;
+        this.b = sr5.b(hashMap);
+        this.c = sr5.b(hashMap2);
+        this.d = sr5.b(hashMap3);
     }
 
-    public final float b() {
-        float f;
-        if (this.m == null) {
-            f = 0.9f;
-        } else {
-            f = 1.0f;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof e7b) {
+                e7b e7bVar = (e7b) obj;
+                if (Objects.equals(this.a, e7bVar.a) && this.b.equals(e7bVar.b) && this.c.equals(e7bVar.c) && this.d.equals(e7bVar.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        if (this.s == null) {
-            return f * this.u;
-        }
-        return irb.A(this.u, 0.5f, this.t * 0.5f, f);
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

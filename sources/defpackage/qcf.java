@@ -1,9 +1,9 @@
 package defpackage;
 public abstract class qcf {
-    public static String a(yre yreVar) {
-        StringBuilder sb = new StringBuilder(yreVar.i());
-        for (int i = 0; i < yreVar.i(); i++) {
-            byte h = yreVar.h(i);
+    public static String a(f5e f5eVar) {
+        StringBuilder sb = new StringBuilder(f5eVar.j());
+        for (int i = 0; i < f5eVar.j(); i++) {
+            byte h = f5eVar.h(i);
             if (h != 34) {
                 if (h != 39) {
                     if (h != 92) {

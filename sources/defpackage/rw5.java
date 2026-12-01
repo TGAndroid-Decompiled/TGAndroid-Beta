@@ -1,16 +1,16 @@
 package defpackage;
-
-import java.util.Iterator;
-public final class rw5 extends v6c {
-    public final gt4 b;
-
-    public rw5(Iterator it, gt4 gt4Var) {
-        super(it);
-        this.b = gt4Var;
+public abstract class rw5 extends jh0 {
+    static {
+        nh6.a(rw5.class);
     }
 
-    @Override
-    public final Object a(Object obj) {
-        return this.b.apply(obj);
+    public static byte[] d(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
+        }
+        return bArr;
     }
 }

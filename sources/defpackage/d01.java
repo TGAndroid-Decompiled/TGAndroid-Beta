@@ -1,40 +1,16 @@
 package defpackage;
+public final class d01 {
+    public long a;
+    public long b;
+    public int c;
+    public int d;
+    public Object e;
 
-import java.util.Iterator;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoSource;
-public final class d01 implements VideoSink {
-    public final byte a;
-    public final Object b;
-
-    public d01(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                e01 e01Var = (e01) obj;
-                VideoSink incomingVideoSink = e01Var.v.a.getIncomingVideoSink(e01Var.a);
-                if (incomingVideoSink != null) {
-                    incomingVideoSink.onFrame(videoFrame);
-                    return;
-                }
-                return;
-            case 1:
-                Iterator it = ((kv9) obj).a.iterator();
-                while (it.hasNext()) {
-                    ((VideoSink) it.next()).onFrame(videoFrame);
-                }
-                return;
-            default:
-                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
-                return;
-        }
+    public d01(f01 f01Var, long j, int i) {
+        this.a = f01Var.a;
+        this.b = j;
+        this.c = i;
+        this.d = f01Var.e;
+        this.e = f01Var;
     }
 }

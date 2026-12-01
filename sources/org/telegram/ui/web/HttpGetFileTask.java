@@ -3,16 +3,16 @@ package org.telegram.ui.web;
 import android.os.AsyncTask;
 import java.io.File;
 public class HttpGetFileTask extends AsyncTask<String, Void, File> {
-    private ngc doneCallback;
+    private phc doneCallback;
     private Exception exception;
     private File file;
     private long max_size = -1;
     private String overrideExt;
-    private ngc progressCallback;
+    private phc progressCallback;
 
-    public HttpGetFileTask(ngc ngcVar, ngc ngcVar2) {
-        this.doneCallback = ngcVar;
-        this.progressCallback = ngcVar2;
+    public HttpGetFileTask(phc phcVar, phc phcVar2) {
+        this.doneCallback = phcVar;
+        this.progressCallback = phcVar2;
     }
 
     public void lambda$doInBackground$0(float f) {
@@ -30,12 +30,12 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
 
     @Override
     public void onPostExecute(File file) {
-        ngc ngcVar = this.doneCallback;
-        if (ngcVar != null) {
+        phc phcVar = this.doneCallback;
+        if (phcVar != null) {
             if (this.exception == null) {
-                ngcVar.a(file);
+                phcVar.a(file);
             } else {
-                ngcVar.a(null);
+                phcVar.a(null);
             }
         }
     }

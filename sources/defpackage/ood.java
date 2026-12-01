@@ -1,17 +1,13 @@
 package defpackage;
-public final class ood {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public abstract class ood {
+    public static final ga4 a;
+    public static final ga4[] b;
 
-    public ood(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
-    }
-
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(uv6.p(String.valueOf(obj), "=", String.valueOf(this.c), irb.m("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    static {
+        ga4 ga4Var = new ga4("sms_code_autofill", 2L);
+        ga4 ga4Var2 = new ga4("sms_code_browser", 2L);
+        ga4 ga4Var3 = new ga4("sms_retrieve", 1L);
+        a = ga4Var3;
+        b = new ga4[]{ga4Var, ga4Var2, ga4Var3, new ga4("user_consent", 3L)};
     }
 }

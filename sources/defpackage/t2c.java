@@ -1,54 +1,27 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class t2c extends e76 {
-    public boolean I;
-    public final r3c J;
+import org.telegram.ui.ActionBar.e;
+public final class t2c implements Runnable {
+    public final byte a;
+    public final y2c b;
 
-    public t2c(r3c r3cVar) {
-        this.J = r3cVar;
+    public t2c(y2c y2cVar, byte b) {
+        this.a = b;
+        this.b = y2cVar;
     }
 
     @Override
-    public final void a0(xh2 xh2Var, rb9 rb9Var) {
-        boolean z = g11.a;
-        try {
-            super.a0(xh2Var, rb9Var);
-        } catch (IndexOutOfBoundsException e) {
-            ed4.g(e, true);
-            hl.d3(new y1c(this, (byte) 1));
+    public final void run() {
+        byte b = this.a;
+        y2c y2cVar = this.b;
+        switch (b) {
+            case 0:
+                new kp8((e) y2cVar, 11, false).show();
+                return;
+            default:
+                y2cVar.e.requestFocus();
+                gl.F3(y2cVar.e);
+                return;
         }
-    }
-
-    @Override
-    public final void a1(View view, View view2, int i, int i2) {
-        this.I = true;
-        super.a1(view, view2, i, i2);
-        this.I = false;
-    }
-
-    @Override
-    public final void g1(int i, int i2) {
-        if (this.I) {
-            i2 -= this.J.O.getPaddingTop();
-        }
-        super.g1(i, i2);
-    }
-
-    @Override
-    public final int n0(int r17, defpackage.xh2 r18, defpackage.rb9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t2c.n0(int, xh2, rb9):int");
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, rb9 rb9Var, int i) {
-        if (this.J.y > 0 && i == 1) {
-            super.u0(recyclerView, rb9Var, i);
-            return;
-        }
-        g76 g76Var = new g76(recyclerView.getContext(), 0);
-        g76Var.a = i;
-        v0(g76Var);
     }
 }

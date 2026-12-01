@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class v8 implements rjb {
+public final class v8 implements tkb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class v8 implements rjb {
     public int p;
 
     @Override
-    public final rjb a(q47 q47Var) {
+    public final tkb a(o57 o57Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final q47 b() {
+    public final o57 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class v8 implements rjb {
     }
 
     @Override
-    public final rjb setContentDescription(CharSequence charSequence) {
+    public final tkb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class v8 implements rjb {
     }
 
     @Override
-    public final rjb setTooltipText(CharSequence charSequence) {
+    public final tkb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

@@ -1,122 +1,36 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public final class oh1 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    private final Path e;
-    private final Path f;
-    public boolean h;
-    public boolean n;
-    public final w41 r;
-    public boolean s;
-    public final mm w;
-    public final ph1 x;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class oh1 implements phc {
+    public final byte a;
+    public final ki1 b;
 
-    public oh1(ph1 ph1Var, Activity activity) {
-        super(activity);
-        this.x = ph1Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Path();
-        this.f = new Path();
-        this.r = new w41(this);
-        this.w = new mm(this, 0L, 320L, v43.h);
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public final void a(ue7 ue7Var) {
-        boolean o;
-        boolean z;
-        trb trbVar = this.x.a;
-        if (trbVar != null) {
-            o = trbVar.a();
-        } else {
-            o = xrb.I.o();
-        }
-        boolean z2 = false;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        if (o && ue7Var.g() != ue7Var.f() && ue7Var.i() == ue7Var.f()) {
-            paint2.setColor(ue7Var.e(1, trbVar));
-            paint.setColor(ue7Var.e(0, trbVar));
-        } else {
-            paint2.setColor(ue7Var.e(0, trbVar));
-            paint.setColor(ue7Var.e(1, trbVar));
-        }
-        this.d.setColor(ue7Var.e(2, trbVar));
-        if (ue7Var.g() != ue7Var.f()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h = z;
-        if (ue7Var.i() != ue7Var.f()) {
-            z2 = true;
-        }
-        this.n = z2;
+    public oh1(ki1 ki1Var, byte b) {
+        this.a = b;
+        this.b = ki1Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        float a = this.r.a(0.05f);
-        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        canvas.save();
-        canvas.clipPath(this.e);
-        canvas.drawPaint(this.b);
-        if (this.h) {
-            canvas.drawPath(this.f, this.c);
+    public final void a(Object obj) {
+        byte b = this.a;
+        ki1 ki1Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj;
+                ki1Var.F = wallPaper;
+                ki1Var.G = wallPaper;
+                ki1Var.H = wallPaper;
+                ki1Var.d1(false);
+                ki1Var.g1(false);
+                gl.e3(new ph1(ki1Var, (byte) 0), 350L);
+                return;
+            case 1:
+                ki1Var.W0((kh1) obj);
+                return;
+            default:
+                ki1Var.c1((TL_stories.TL_premium_boostsStatus) obj);
+                return;
         }
-        canvas.restore();
-        if (this.n) {
-            canvas.save();
-            RectF rectF = hl.P;
-            rectF.set((getMeasuredWidth() - hl.M(12.4f)) / 2.0f, (getMeasuredHeight() - hl.M(12.4f)) / 2.0f, (hl.M(12.4f) + getMeasuredWidth()) / 2.0f, (hl.M(12.4f) + getMeasuredHeight()) / 2.0f);
-            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-            canvas.drawRoundRect(rectF, hl.M(2.33f), hl.M(2.33f), this.d);
-            canvas.restore();
-        }
-        float d = this.w.d(this.s);
-        if (d > 0.0f) {
-            float O = hl.O(2.0f);
-            Paint paint = this.a;
-            paint.setStrokeWidth(O);
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, hl.S1((paint.getStrokeWidth() * 0.5f) + hl.M(20.0f), hl.M(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(hl.M(56.0f), hl.M(56.0f));
-        this.e.rewind();
-        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, hl.M(20.0f), Path.Direction.CW);
-        this.f.rewind();
-        this.f.moveTo(getMeasuredWidth(), 0.0f);
-        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
-        this.f.lineTo(0.0f, getMeasuredHeight());
-        this.f.close();
-    }
-
-    @Override
-    public final void setBackgroundColor(int i) {
-        this.a.setColor(i);
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        super.setPressed(z);
-        this.r.c(z);
     }
 }

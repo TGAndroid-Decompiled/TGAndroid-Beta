@@ -1,96 +1,44 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class u7d implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public r7d e;
-    public boolean f;
-
-    public u7d(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new nt7("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
-    }
-
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
-        }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
-            }
-            r7d r7dVar = this.e;
-            if (r7dVar != null && r7dVar.isBinderAlive()) {
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-                }
-                this.e.a((t7d) this.d.poll());
-            } else {
-                c();
-                return;
-            }
-        }
-    }
-
-    public final synchronized Task b(Intent intent) {
-        t7d t7dVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
-        }
-        t7dVar = new t7d(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        t7dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new dxb(scheduledThreadPoolExecutor.schedule(new s7d(t7dVar, (byte) 0), 20L, TimeUnit.SECONDS), (byte) 26));
-        this.d.add(t7dVar);
-        a();
-        return t7dVar.b.getTask();
-    }
-
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u7d.c():void");
+import android.view.DisplayCutout;
+import android.view.WindowInsets;
+import j$.util.Objects;
+public class u7d extends t7d {
+    public u7d(b8d b8dVar, WindowInsets windowInsets) {
+        super(b8dVar, windowInsets);
     }
 
     @Override
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
-        }
-        this.f = false;
-        if (!(iBinder instanceof r7d)) {
-            Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-            ArrayDeque arrayDeque = this.d;
-            while (!arrayDeque.isEmpty()) {
-                ((t7d) arrayDeque.poll()).b.trySetResult(null);
-            }
-            return;
-        }
-        this.e = (r7d) iBinder;
-        a();
+    public b8d a() {
+        return b8d.h(null, this.c.consumeDisplayCutout());
     }
 
     @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
+    public iq3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
-        a();
+        return new iq3(displayCutout);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof u7d)) {
+            return false;
+        }
+        u7d u7dVar = (u7d) obj;
+        if (Objects.equals(this.c, u7dVar.c) && Objects.equals(this.g, u7dVar.g) && s7d.B(this.h, u7dVar.h)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

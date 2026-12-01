@@ -1,59 +1,17 @@
 package defpackage;
+public final class tvd implements dv7 {
+    public static final tvd a = new Object();
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-public final class tvd implements ewd {
-    public static final o46 b = new o46(tvd.class, (byte) 3);
-    public final Object a;
-
-    public tvd(Object obj) {
-        this.a = obj;
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
     }
 
     @Override
-    public final void c(Runnable runnable, Executor executor) {
-        if (executor != null) {
-            try {
-                executor.execute(runnable);
-                return;
-            } catch (Exception e) {
-                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", se4.r("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
-                return;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        p4d.j("Executor was null.");
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        return false;
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        String obj2 = this.a.toString();
-        return obj + "[status=SUCCESS, result=[" + obj2 + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+        throw new ClassCastException();
     }
 }

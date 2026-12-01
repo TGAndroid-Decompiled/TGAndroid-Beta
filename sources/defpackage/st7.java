@@ -1,145 +1,253 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
-public final class st7 implements ngc {
-    public final byte a = 1;
-    public final Context b;
-    public final int c;
-    public final trb d;
-    public final Object e;
-    public final TLObject f;
-    public final Object g;
-    public final Object h;
+import android.animation.ValueAnimator;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class st7 extends lc9 {
+    public final byte a;
+    public final Object b;
 
-    public st7(Context context, int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx, s45 s45Var, trb trbVar, e31 e31Var) {
-        this.b = context;
-        this.c = i;
-        this.e = tL_messageActionStarGiftOnchainOffer;
-        this.f = tL_payments_starGiftOnchainOfferTx;
-        this.g = s45Var;
-        this.d = trbVar;
-        this.h = e31Var;
+    public st7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b;
-        String a0;
-        String M0;
-        byte b2 = this.a;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
-        TLObject tLObject = this.f;
-        Object obj4 = this.e;
-        switch (b2) {
+    public final void a(RecyclerView recyclerView, int i) {
+        ab9 ab9Var;
+        a aVar;
+        View view;
+        byte b = this.a;
+        qq8 qq8Var = null;
+        boolean z = false;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                String str = (String) obj;
-                id idVar = new id(3, null, this.b);
-                idVar.q(200L);
-                TLRPC.TL_messages_checkUrlAuthMatchCode tL_messages_checkUrlAuthMatchCode = new TLRPC.TL_messages_checkUrlAuthMatchCode();
-                ((String[]) obj4)[0] = str;
-                tL_messages_checkUrlAuthMatchCode.match_code = str;
-                tL_messages_checkUrlAuthMatchCode.url = ((TLRPC.TL_messages_requestUrlAuth) tLObject).url;
-                ConnectionsManager.getInstance(this.c).sendRequestTyped(tL_messages_checkUrlAuthMatchCode, new ic((byte) 0), new nu0(idVar, (x55) obj3, (String) obj2, this.d, (byte) 14));
+                if (i == 1) {
+                    gl.u1(((NotificationsCustomSettingsActivity) obj).getParentActivity().getCurrentFocus());
+                    return;
+                }
                 return;
-            default:
-                final TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj4;
-                TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx = (TL_stars.TL_payments_starGiftOnchainOfferTx) tLObject;
-                final s45 s45Var = (s45) obj3;
-                final e31 e31Var = (e31) obj2;
-                final long longValue = ((Long) obj).longValue();
-                long j = tL_payments_starGiftOnchainOfferTx.fine;
-                if (j <= 0) {
-                    j = 0;
+            case 1:
+                if (i == 1) {
+                    gl.u1(((qd8) obj).getParentActivity().getCurrentFocus());
+                    return;
                 }
-                long max = Math.max(0L, tL_messageActionStarGiftOnchainOffer.amount - j);
-                int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                if (i > 0) {
-                    b = 0;
-                    a0 = xd6.a0(null, null, 2131749503, lw7.l(j), lw7.l(max));
-                } else {
-                    b = 0;
-                    a0 = xd6.a0(null, null, 2131749501, lw7.l(max));
-                }
-                SpannableStringBuilder T2 = hl.T2(a0);
-                if (i > 0) {
-                    String l = lw7.l(j);
-                    Object[] objArr = new Object[1];
-                    objArr[b] = l;
-                    M0 = xd6.a0(null, null, 2131749502, objArr);
-                } else {
-                    M0 = xd6.M0(2131749505, null);
-                }
-                TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = new TL_wallet.walletOnchainGiftActionOfferCancel();
-                walletonchaingiftactionoffercancel.offer_address = tL_messageActionStarGiftOnchainOffer.offer_address;
-                int i2 = walletonchaingiftactionoffercancel.flags;
-                walletonchaingiftactionoffercancel.flags = i2 | 2;
-                walletonchaingiftactionoffercancel.price = tL_messageActionStarGiftOnchainOffer.amount;
-                walletonchaingiftactionoffercancel.refund_amount = max;
-                long j2 = tL_payments_starGiftOnchainOfferTx.fine;
-                if (j2 > 0) {
-                    walletonchaingiftactionoffercancel.flags = i2 | 6;
-                    walletonchaingiftactionoffercancel.fine = j2;
-                }
-                TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
-                s45Var.h = walletonchaingiftactionoffercancel;
-                s45Var.i = starGift;
-                final long j3 = tL_messageActionStarGiftOnchainOffer.offer_id;
-                final boolean[] zArr = new boolean[1];
-                yv7.j(j3, Long.MAX_VALUE);
-                final trb trbVar = this.d;
-                final Context context = this.b;
-                byte b3 = b;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b3, trbVar, context);
-                sv7 sv7Var = new sv7(zArr, j3, b3);
-                id idVar2 = alertDialog$Builder.a;
-                idVar2.setOnDismissListener(sv7Var);
-                idVar2.S = xd6.M0(2131749499, null);
-                idVar2.U = T2;
-                alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-                final int i3 = this.c;
-                alertDialog$Builder.j(M0, new fd() {
-                    @Override
-                    public final void u(id idVar3, int i4) {
-                        s45 s45Var2 = s45Var;
-                        Context context2 = context;
-                        int i5 = i3;
-                        trb trbVar2 = trbVar;
-                        if (!pv7.Z0(context2, i5, trbVar2, s45Var2.b + longValue, 2131749568)) {
+                return;
+            case 2:
+                return;
+            case 3:
+                in8 in8Var = (in8) obj;
+                cn8 cn8Var = in8Var.h1;
+                if (i == 0) {
+                    int M = gl.M(13.0f);
+                    int i2 = in8Var.u1;
+                    int i3 = in8Var.r0;
+                    if (((i2 - i3) - M) + i3 < a.getCurrentActionBarHeight() && cn8Var.canScrollVertically(1) && (ab9Var = (ab9) cn8Var.L(0)) != null) {
+                        View view2 = ab9Var.a;
+                        if (view2.getTop() > gl.M(7.0f)) {
+                            cn8Var.A0(0, view2.getTop() - gl.M(7.0f), null);
                             return;
                         }
-                        m01 g = idVar3.g(i4, true, true);
-                        g.d();
-                        qf7 qf7Var = new qf7(new boolean[1], g, idVar3, (byte) 20);
-                        zArr[0] = true;
-                        HashSet hashSet = yv7.b;
-                        long j4 = j3;
-                        hashSet.add(Long.valueOf(j4));
-                        yv7.j(j4, 300000L);
-                        c.D(i5).s0(s45Var2, new fg1(j4, qf7Var, context2, i5, trbVar2, e31Var), new n8c(qf7Var, j4, tL_messageActionStarGiftOnchainOffer, (byte) 5), new jt(j4, qf7Var, (byte) 22));
+                        return;
                     }
-                });
-                alertDialog$Builder.o();
+                    return;
+                }
+                return;
+            case 4:
+                PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) obj;
+                if (i == 0) {
+                    aVar = ((e) premiumPreviewFragment).actionBar;
+                    int M2 = gl.M(16.0f) + aVar.getBottom();
+                    int i4 = (premiumPreviewFragment.g0 > 0.5f ? 1 : (premiumPreviewFragment.g0 == 0.5f ? 0 : -1));
+                    qb9 qb9Var = premiumPreviewFragment.a;
+                    if (i4 > 0) {
+                        qb9Var.A0(0, premiumPreviewFragment.d0 - M2, null);
+                        return;
+                    }
+                    if (qb9Var.getLayoutManager() != null) {
+                        view = premiumPreviewFragment.a.getLayoutManager().m(0);
+                    } else {
+                        view = null;
+                    }
+                    if (view != null && view.getTop() < 0) {
+                        premiumPreviewFragment.a.A0(0, view.getTop(), null);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 5:
+                ep8 ep8Var = (ep8) obj;
+                if (i == 1) {
+                    ep8Var.l3 = true;
+                }
+                if (i == 0) {
+                    for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
+                        qq8 qq8Var2 = (qq8) ep8Var.getChildAt(i5);
+                        if (qq8Var == null || qq8Var2.a > qq8Var.a) {
+                            qq8Var = qq8Var2;
+                        }
+                    }
+                    if (qq8Var != null) {
+                        ep8Var.F1(qq8Var, true);
+                        ep8Var.l3 = false;
+                        ep8Var.A0(0, qq8Var.getTop() - ((ep8Var.getMeasuredHeight() - qq8Var.getMeasuredHeight()) / 2), gl.H);
+                    }
+                    ep8Var.G1();
+                    return;
+                }
+                gl.r(ep8Var.m3);
+                return;
+            case 6:
+            case 7:
+            case 9:
+            case 11:
+            case 12:
+            case 13:
+            case 15:
+            case 18:
+            case 19:
+            default:
+                return;
+            case 8:
+                if (i == 0) {
+                    ((e49) obj).w = false;
+                    return;
+                }
+                return;
+            case 10:
+                qb9 qb9Var2 = (qb9) obj;
+                boolean z2 = qb9Var2.u2;
+                if (i == 0) {
+                    if (z2) {
+                        qb9Var2.u2 = false;
+                        kr7.e().k(100, 512);
+                    }
+                } else if (!z2 && qb9Var2.w1) {
+                    qb9Var2.u2 = true;
+                    kr7.e().k(99, 512);
+                }
+                if (i != 0 && qb9Var2.M1 != null) {
+                    av4 av4Var = qb9Var2.d1;
+                    if (av4Var != null) {
+                        gl.r(av4Var);
+                        qb9Var2.d1 = null;
+                    }
+                    MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                    try {
+                        qb9Var2.L1.W(obtain);
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                    }
+                    qb9Var2.M1.onTouchEvent(obtain);
+                    obtain.recycle();
+                    View view3 = qb9Var2.M1;
+                    qb9Var2.q1(view3, 0.0f, 0.0f, false);
+                    qb9Var2.M1 = null;
+                    qb9Var2.t1(view3, null);
+                    qb9Var2.O1 = false;
+                }
+                lc9 lc9Var = qb9Var2.Z0;
+                if (lc9Var != null) {
+                    lc9Var.a(recyclerView, i);
+                }
+                z = (i == 1 || i == 2) ? true : true;
+                qb9Var2.J1 = z;
+                if (z) {
+                    qb9Var2.K1 = true;
+                    return;
+                }
+                return;
+            case 14:
+                if (i == 1) {
+                    gl.u1(((wi9) obj).getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 16:
+                r0a r0aVar = (r0a) obj;
+                if (i == 1) {
+                    gl.u1(r0aVar.G.getCurrentFocus());
+                }
+                r0aVar.a();
+                return;
+            case 17:
+                if (i == 0) {
+                    i6a i6aVar = (i6a) obj;
+                    if (i6aVar.Z1) {
+                        i6aVar.Z1 = false;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 20:
+                if (i == 1) {
+                    gl.u1(((l7a) obj).P1.getEditText());
+                    return;
+                }
+                return;
+            case 21:
+                r8a r8aVar = (r8a) obj;
+                if (i == 0) {
+                    r8aVar.W = true;
+                    r8aVar.invalidate();
+                }
+                if (i == 1) {
+                    r8aVar.W = false;
+                    jp jpVar = r8aVar.d;
+                    ValueAnimator valueAnimator = (ValueAnimator) jpVar.c;
+                    if (valueAnimator != null) {
+                        valueAnimator.removeAllListeners();
+                        ((ValueAnimator) jpVar.c).cancel();
+                        jpVar.c = null;
+                    }
+                    gl.u1(r8aVar);
+                    return;
+                }
+                return;
+            case 22:
+                if (i == 0) {
+                    nga ngaVar = (nga) obj;
+                    if (ngaVar.F != null) {
+                        oqa oqaVar = ngaVar.d;
+                        if (oqaVar == null || !oqaVar.x()) {
+                            float f = ngaVar.Y;
+                            if (f > 0.0f && f < 1.0f) {
+                                int i6 = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
+                                qec qecVar = ngaVar.c;
+                                if (i6 >= 0) {
+                                    qecVar.A0(0, (int) (-(ngaVar.a0 - ngaVar.Z)), q53.h);
+                                    return;
+                                } else {
+                                    qecVar.A0(0, (int) Math.ceil(ngaVar.Z - ngaVar.b0), q53.h);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
     }
 
-    public st7(Context context, String[] strArr, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, int i, x55 x55Var, String str, trb trbVar) {
-        this.b = context;
-        this.e = strArr;
-        this.f = tL_messages_requestUrlAuth;
-        this.c = i;
-        this.g = x55Var;
-        this.h = str;
-        this.d = trbVar;
+    @Override
+    public final void b(androidx.recyclerview.widget.RecyclerView r11, int r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.st7.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
+    }
+
+    private final void c(RecyclerView recyclerView, int i) {
+    }
+
+    private final void d(RecyclerView recyclerView, int i, int i2) {
     }
 }

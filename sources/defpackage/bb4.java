@@ -1,40 +1,115 @@
 package defpackage;
-public final class bb4 implements Runnable {
-    public final byte a;
-    public final int[] b;
-    public final int c;
 
-    public bb4(int[] iArr, int i) {
-        this.a = (byte) 0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class bb4 extends ViewGroup implements gr7 {
+    public static final int e = 0;
+    public final vsb a;
+    public final TextView b;
+    public final int c;
+    public ArrayList d;
+
+    public bb4(int i, vsb vsbVar, Context context) {
+        super(context);
+        this.a = vsbVar;
         this.c = i;
-        this.b = iArr;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setText(ue6.M0(2131747981, null));
+        textView.setTextSize(13.0f);
+        textView.setTypeface(gl.o());
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(1);
+        xtb.X(textView, zsb.G6, vsbVar);
+        addView(textView);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int[] iArr = this.b;
-        switch (b) {
-            case 0:
-                gb4.j.d(i, iArr[0], 0, false);
-                return;
-            case 1:
-                hl.d3(new bb4((byte) 2, i, iArr));
-                return;
-            default:
-                int i2 = iArr[0];
-                if (i2 != 0) {
-                    gb4.a(gb4.j.d(i, i2, 0, false));
-                    return;
-                }
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        for (int i3 = 1; i3 < getChildCount(); i3++) {
+            getChildAt(i3).invalidate();
         }
     }
 
-    public bb4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = iArr;
-        this.c = i;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        kr7.e().b(this, kr7.l4);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        kr7.e().n(this, kr7.l4);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(gl.M(14.0f), getHeight() - 1, getWidth() - gl.M(14.0f), getHeight() - 1, zsb.j0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        this.b.layout(gl.M(14.0f), gl.M(11.0f), getWidth() - gl.M(14.0f), gl.M(31.0f));
+        int width = getWidth() - gl.M(28.0f);
+        int childCount = getChildCount();
+        int M = gl.M(36.0f);
+        for (int i7 = 1; i7 < childCount; i7 = i5) {
+            int i8 = 0;
+            i5 = i7;
+            while (i5 < childCount) {
+                int measuredWidth = getChildAt(i5).getMeasuredWidth();
+                if (i8 != 0) {
+                    measuredWidth = jm9.v(5.0f, i8, measuredWidth);
+                }
+                if (i8 > 0 && measuredWidth > width) {
+                    break;
+                }
+                i5++;
+                i8 = measuredWidth;
+            }
+            int width2 = (getWidth() - i8) / 2;
+            for (int i9 = i7; i9 < i5; i9++) {
+                if (ue6.a0) {
+                    i6 = ((i7 + i5) - 1) - i9;
+                } else {
+                    i6 = i9;
+                }
+                View childAt = getChildAt(i6);
+                childAt.layout(width2, M, childAt.getMeasuredWidth() + width2, gl.M(28.0f) + M);
+                width2 = jm9.v(5.0f, childAt.getMeasuredWidth(), width2);
+            }
+            M += gl.M(34.0f);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - gl.M(28.0f);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), 1073741824));
+        int M2 = gl.M(36.0f);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 1; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            childAt.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(28.0f), 1073741824));
+            if (i4 > 0 && childAt.getMeasuredWidth() + i4 > M) {
+                M2 = gl.M(34.0f) + M2;
+                i4 = 0;
+            }
+            i4 = jm9.v(5.0f, childAt.getMeasuredWidth(), i4);
+        }
+        if (getChildCount() > 1) {
+            i3 = gl.M(28.0f);
+        }
+        setMeasuredDimension(size, gl.M(13.0f) + M2 + i3);
     }
 }

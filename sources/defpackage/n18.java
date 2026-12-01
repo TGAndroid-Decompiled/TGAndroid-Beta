@@ -1,55 +1,76 @@
 package defpackage;
 
-import android.net.Uri;
-import java.io.IOException;
-public final class n18 implements wc6 {
-    public final long a;
-    public final z73 b;
-    public final byte c;
-    public final v5b d;
-    public final m18 e;
-    public volatile Object f;
+import android.animation.ValueAnimator;
+public final class n18 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final s18 b;
 
-    public n18(a3d a3dVar) {
-        this.d = new v5b((t73) a3dVar.b);
-        this.b = (z73) a3dVar.c;
-        this.c = (byte) 4;
-        this.e = (m18) a3dVar.d;
-        this.a = rc6.h.getAndIncrement();
+    public n18(s18 s18Var, byte b) {
+        this.a = b;
+        this.b = s18Var;
     }
 
     @Override
-    public final void a() {
-        this.d.b = 0L;
-        x73 x73Var = new x73(this.d, this.b);
-        try {
-            x73Var.a.open(x73Var.b);
-            x73Var.d = true;
-            Uri uri = this.d.a.getUri();
-            uri.getClass();
-            this.f = this.e.w(uri, x73Var);
-            try {
-                x73Var.close();
-            } catch (IOException unused) {
-            }
-        } finally {
-            String str = egc.a;
-            try {
-                x73Var.close();
-            } catch (IOException unused2) {
-            }
+    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
+        byte b = this.a;
+        final s18 s18Var = this.b;
+        switch (b) {
+            case 0:
+                s18Var.f.f(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        s18 s18Var2 = s18Var;
+                        switch (b2) {
+                            case 0:
+                                s18Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                fc9 fc9Var = s18Var2.a;
+                                if (fc9Var != null) {
+                                    fc9Var.f0();
+                                    return;
+                                }
+                                return;
+                            default:
+                                s18Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                fc9 fc9Var2 = s18Var2.a;
+                                if (fc9Var2 != null) {
+                                    fc9Var2.f0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                s18Var.f.f(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        s18 s18Var2 = s18Var;
+                        switch (b2) {
+                            case 0:
+                                s18Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                fc9 fc9Var = s18Var2.a;
+                                if (fc9Var != null) {
+                                    fc9Var.f0();
+                                    return;
+                                }
+                                return;
+                            default:
+                                s18Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                fc9 fc9Var2 = s18Var2.a;
+                                if (fc9Var2 != null) {
+                                    fc9Var2.f0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    public n18(t73 t73Var, z73 z73Var, int i, m18 m18Var) {
-        this.d = new v5b(t73Var);
-        this.b = z73Var;
-        this.c = i;
-        this.e = m18Var;
-        this.a = rc6.h.getAndIncrement();
     }
 }

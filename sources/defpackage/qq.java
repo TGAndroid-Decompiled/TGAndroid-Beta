@@ -1,6 +1,19 @@
 package defpackage;
-public interface qq {
-    void e(int i);
+public final class qq extends xl6 {
+    public final rq f;
 
-    void f(int i);
+    public qq(rq rqVar) {
+        super(rqVar, (byte) 5);
+        this.f = rqVar;
+    }
+
+    @Override
+    public final void Z(int i) {
+        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    }
+
+    @Override
+    public final void p0(int i) {
+        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
+    }
 }

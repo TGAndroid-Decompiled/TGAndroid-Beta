@@ -1,34 +1,17 @@
 package defpackage;
-public enum izb extends p0c {
+public enum izb extends s1c {
     public izb() {
-        super("AfterAttributeValue_quoted", 40);
+        super("RawtextEndTagOpen", 14);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        azb azbVar = p0c.X;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                kyb kybVar = p0c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        zxbVar.m(this);
-                        kk1Var.q();
-                        zxbVar.c = azbVar;
-                        return;
-                    }
-                    zxbVar.l(this);
-                    zxbVar.c = kybVar;
-                    return;
-                }
-                zxbVar.k();
-                zxbVar.c = kybVar;
-                return;
-            }
-            zxbVar.c = p0c.f0;
+    public final void c(czb czbVar, wk1 wk1Var) {
+        if (wk1Var.o()) {
+            czbVar.d(false);
+            czbVar.c = s1c.F;
             return;
         }
-        zxbVar.c = azbVar;
+        czbVar.h("</");
+        czbVar.c = s1c.e;
     }
 }

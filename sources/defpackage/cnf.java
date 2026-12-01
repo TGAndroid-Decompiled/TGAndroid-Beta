@@ -1,125 +1,39 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.nio.charset.Charset;
-import java.util.Iterator;
-import java.util.Locale;
-public class cnf implements Iterable, Serializable {
-    public static final cnf c = new cnf(jof.b);
-    public int a = 0;
-    public final byte[] b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+public final class cnf extends c4 {
+    public static final Parcelable.Creator<cnf> CREATOR = new haf((byte) 25);
+    public final ArrayList a;
 
-    static {
-        int i = smf.a;
-    }
-
-    public cnf(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static void k(int i) {
-        if ((47 | (i - 47)) >= 0) {
-            return;
-        }
-        js3.g(jl9.j(i, "End index: 47 >= "));
+    public cnf(ArrayList arrayList) {
+        t1f.h(arrayList);
+        this.a = arrayList;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof cnf) && j() == ((cnf) obj).j()) {
-                if (j() != 0) {
-                    if (obj instanceof cnf) {
-                        cnf cnfVar = (cnf) obj;
-                        int i = this.a;
-                        int i2 = cnfVar.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int j = j();
-                            if (j <= cnfVar.j()) {
-                                if (j <= cnfVar.j()) {
-                                    byte[] bArr = cnfVar.b;
-                                    int i3 = 0;
-                                    int i4 = 0;
-                                    while (i3 < j) {
-                                        if (this.b[i3] == bArr[i4]) {
-                                            i3++;
-                                            i4++;
-                                        }
-                                    }
-                                    return true;
-                                }
-                                wd6.i(b00.h(j, cnfVar.j(), "Ran off end of other: 0, ", ", "));
-                                return false;
-                            }
-                            p4d.c(j, j());
-                            return false;
-                        }
-                    } else {
-                        return obj.equals(this);
-                    }
-                } else {
-                    return true;
-                }
+        if (obj instanceof cnf) {
+            ArrayList arrayList = ((cnf) obj).a;
+            ArrayList arrayList2 = this.a;
+            if (arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                return true;
             }
             return false;
         }
-        return true;
-    }
-
-    public byte h(int i) {
-        return this.b[i];
+        return false;
     }
 
     public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int j = j();
-            Charset charset = jof.a;
-            int i2 = j;
-            for (int i3 = 0; i3 < j; i3++) {
-                i2 = (i2 * 31) + this.b[i3];
-            }
-            if (i2 == 0) {
-                i2 = 1;
-            }
-            this.a = i2;
-            return i2;
-        }
-        return i;
-    }
-
-    public byte i(int i) {
-        return this.b[i];
+        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
     }
 
     @Override
-    public final Iterator iterator() {
-        return new l51(this);
-    }
-
-    public int j() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int j = j();
-        if (j() <= 50) {
-            concat = aff.a(this);
-        } else {
-            k(j());
-            byte[] bArr = this.b;
-            cnf cnfVar = new cnf(bArr);
-            k(bArr.length);
-            concat = aff.a(cnfVar).concat("...");
-        }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(j);
-        sb.append(" contents=\"");
-        return b00.k(sb, concat, "\">");
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.p(parcel, 1, this.a);
+        u3f.s(parcel, r);
     }
 }

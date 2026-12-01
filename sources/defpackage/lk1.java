@@ -1,67 +1,46 @@
 package defpackage;
-
-import java.nio.charset.Charset;
-import java.util.HashMap;
-public enum lk1 {
-    Cp437(new int[]{0, 2}, new String[0]),
-    ISO8859_1(new int[]{1, 3}, "ISO-8859-1"),
-    ISO8859_2(4, "ISO-8859-2"),
-    ISO8859_3(5, "ISO-8859-3"),
-    ISO8859_4(6, "ISO-8859-4"),
-    ISO8859_5(7, "ISO-8859-5"),
-    ISO8859_6(8, "ISO-8859-6"),
-    ISO8859_7(9, "ISO-8859-7"),
-    ISO8859_8(10, "ISO-8859-8"),
-    ISO8859_9(11, "ISO-8859-9"),
-    ISO8859_10(12, "ISO-8859-10"),
-    ISO8859_11(13, "ISO-8859-11"),
-    ISO8859_13(15, "ISO-8859-13"),
-    ISO8859_14(16, "ISO-8859-14"),
-    ISO8859_15(17, "ISO-8859-15"),
-    ISO8859_16(18, "ISO-8859-16"),
-    SJIS(20, "Shift_JIS"),
-    Cp1250(21, "windows-1250"),
-    Cp1251(22, "windows-1251"),
-    Cp1252(23, "windows-1252"),
-    Cp1256(24, "windows-1256"),
-    UnicodeBigUnmarked(25, "UTF-16BE", "UnicodeBig"),
-    UTF8(26, "UTF-8"),
-    ASCII(new int[]{27, 170}, "US-ASCII"),
-    Big5(new int[]{28}, new String[0]),
-    GB18030(29, "GB2312", "EUC_CN", "GBK"),
-    EUC_KR(30, "EUC-KR");
-    
-    public static final HashMap c = new HashMap();
-    public static final HashMap d = new HashMap();
-    public final int[] a;
-    public final String[] b;
+public final class lk1 {
+    public static final char[] a = new char[117];
+    public static final byte[] b = new byte[126];
 
     static {
-        lk1[] values;
-        for (lk1 lk1Var : values()) {
-            if (Charset.isSupported(lk1Var.name())) {
-                for (int i : lk1Var.a) {
-                    c.put(Integer.valueOf(i), lk1Var);
-                }
-                d.put(lk1Var.name(), lk1Var);
-                for (String str : lk1Var.b) {
-                    d.put(str, lk1Var);
-                }
+        int i = 0;
+        for (int i2 = 0; i2 < 32; i2++) {
+        }
+        a('b', 8);
+        a('t', 9);
+        a('n', 10);
+        a('f', 12);
+        a('r', 13);
+        a('/', 47);
+        a('\"', 34);
+        a('\\', 92);
+        while (true) {
+            byte[] bArr = b;
+            if (i < 33) {
+                bArr[i] = Byte.MAX_VALUE;
+                i++;
+            } else {
+                bArr[9] = 3;
+                bArr[10] = 3;
+                bArr[13] = 3;
+                bArr[32] = 3;
+                bArr[44] = 4;
+                bArr[58] = 5;
+                bArr[123] = 6;
+                bArr[125] = 7;
+                bArr[91] = 8;
+                bArr[93] = 9;
+                bArr[34] = 1;
+                bArr[92] = 2;
+                return;
             }
         }
     }
 
-    lk1(int i, String... strArr) {
-        this.a = new int[]{i};
-        this.b = strArr;
-    }
-
-    public static lk1 a(Charset charset) {
-        return (lk1) d.get(charset.name());
-    }
-
-    lk1(int[] iArr, String... strArr) {
-        this.a = iArr;
-        this.b = strArr;
+    public static void a(char c, int i) {
+        if (c != 'u') {
+            a[c] = (char) i;
+        }
     }
 }

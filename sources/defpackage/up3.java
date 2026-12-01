@@ -1,40 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class up3 extends View {
-    public boolean a;
-    public final Paint b;
-    public final trb c;
+import java.util.concurrent.Executor;
+public final class up3 implements Executor {
+    public static final up3 a;
+    public static final up3[] b;
 
-    public up3(Context context, trb trbVar) {
-        super(context);
-        this.b = new Paint();
-        this.c = trbVar;
-        setPadding(0, hl.M(8.0f), 0, hl.M(8.0f));
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new up3[]{r0};
+    }
+
+    public static up3 valueOf(String str) {
+        return (up3) Enum.valueOf(up3.class, str);
+    }
+
+    public static up3[] values() {
+        return (up3[]) b.clone();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.a;
-        trb trbVar = this.c;
-        Paint paint = this.b;
-        if (z) {
-            paint.setColor(fn2.f(0.2f, -16777216, xrb.v0(xrb.lh, trbVar)));
-        } else {
-            paint.setColor(xrb.v0(xrb.d7, trbVar));
-        }
-        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
+    public final void execute(Runnable runnable) {
+        runnable.run();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
-    }
-
-    public void setForceDarkTheme(boolean z) {
-        this.a = z;
+    public final String toString() {
+        return "DirectExecutor";
     }
 }

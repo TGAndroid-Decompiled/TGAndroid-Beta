@@ -1,21 +1,37 @@
 package defpackage;
 
-import android.view.ScrollFeedbackProvider;
-import androidx.core.widget.NestedScrollView;
-public final class fy9 implements gy9 {
-    public final ScrollFeedbackProvider a;
+import java.io.Closeable;
+public final class fy9 implements h66, Closeable {
+    public final String a;
+    public final ey9 b;
+    public boolean c;
 
-    public fy9(NestedScrollView nestedScrollView) {
-        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    public fy9(String str, ey9 ey9Var) {
+        this.a = str;
+        this.b = ey9Var;
+    }
+
+    public final void a(no noVar, c66 c66Var) {
+        noVar.getClass();
+        c66Var.getClass();
+        if (!this.c) {
+            this.c = true;
+            c66Var.a(this);
+            noVar.f(this.a, this.b.e);
+            return;
+        }
+        nmb.g("Already attached to lifecycleOwner");
     }
 
     @Override
-    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
-        this.a.onScrollLimit(i, i2, i3, z);
+    public final void b(k66 k66Var, a66 a66Var) {
+        if (a66Var == a66.ON_DESTROY) {
+            this.c = false;
+            k66Var.m().b(this);
+        }
     }
 
     @Override
-    public final void onScrollProgress(int i, int i2, int i3, int i4) {
-        this.a.onScrollProgress(i, i2, i3, i4);
+    public final void close() {
     }
 }

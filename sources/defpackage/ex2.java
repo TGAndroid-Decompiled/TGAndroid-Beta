@@ -1,15 +1,13 @@
 package defpackage;
-public final class ex2 implements Runnable {
-    public final boolean a;
-    public final gx2 b;
 
-    public ex2(gx2 gx2Var, boolean z) {
-        this.b = gx2Var;
-        this.a = z;
-    }
+import android.content.ClipData;
+import android.view.ContentInfo;
+public interface ex2 {
+    int a();
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ex2.run():void");
-    }
+    ClipData b();
+
+    ContentInfo e();
+
+    int f();
 }

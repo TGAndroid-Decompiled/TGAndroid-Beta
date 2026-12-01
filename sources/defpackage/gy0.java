@@ -1,144 +1,54 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.a;
 public final class gy0 {
-    public final RectF a = new RectF();
-    public final hy0 b;
-    public final yx0 c;
-    public final wx0 d;
-    public final Paint e;
-    public final Matrix f;
-    public final float[] g;
-    public final float[] h;
-    public float i;
-    public ValueAnimator j;
-    public final w41 k;
-    public final Paint l;
-    public final RectF m;
-    private final Path n;
-    public final Paint o;
-    public final RadialGradient p;
-    public final Matrix q;
-    public final Paint r;
+    public final ky0 a;
+    public final RectF b = new RectF();
+    public final float[] c = new float[8];
+    private final Path d = new Path();
+    public final Paint e = new Paint(1);
 
-    public gy0(hy0 hy0Var, yx0 yx0Var, wx0 wx0Var) {
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.f = new Matrix();
-        this.g = new float[8];
-        this.h = new float[8];
-        this.i = 0.0f;
-        this.l = new Paint(1);
-        this.m = new RectF();
-        this.n = new Path();
-        this.o = new Paint(3);
-        this.p = new RadialGradient(0.0f, 0.0f, 255.0f, new int[]{0, 805306368}, new float[]{0.5f, 1.0f}, Shader.TileMode.CLAMP);
-        this.q = new Matrix();
-        this.r = new Paint(1);
-        this.b = hy0Var;
-        this.c = yx0Var;
-        this.d = wx0Var;
-        this.k = new w41(hy0Var);
-        paint.setColor(yx0Var.r);
+    public gy0(ky0 ky0Var) {
+        this.a = ky0Var;
     }
 
-    public final void a(float f) {
-        ValueAnimator valueAnimator = this.j;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.i, f);
-        this.j = ofFloat;
-        ofFloat.addUpdateListener(new g0(this, (byte) 21));
-        this.j.addListener(new t7(this, f, (byte) 2));
-        int i = (Math.abs(f) > 0.1f ? 1 : (Math.abs(f) == 0.1f ? 0 : -1));
-        ValueAnimator valueAnimator2 = this.j;
-        if (i < 0) {
-            hl.n(valueAnimator2, 285.0d, 20.0d);
+    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
+        int i2;
+        ky0 ky0Var = this.a;
+        if (z2) {
+            i2 = 0;
         } else {
-            valueAnimator2.setInterpolator(v43.h);
+            i2 = (int) ky0Var.H;
         }
-        this.j.start();
-    }
-
-    public final void b(Canvas canvas, RectF rectF, boolean z, float f, float f2, float f3) {
-        float i = Utilities.i(1.0f - ((Math.abs(this.i) - 0.3f) / 0.7f), 1.0f, 0.0f) * f;
-        if (i <= 0.0f) {
+        int i3 = (int) (i2 * f);
+        int M = gl.M(10.0f) * Math.min(1, i3 / gl.M(60.0f));
+        if (i3 <= 0) {
             return;
         }
-        float f4 = f2 * 1.0f;
-        float S1 = hl.S1(1.0f, 1.3f, f4);
-        float currentActionBarHeight = ((a.getCurrentActionBarHeight() + hl.m) - hl.M(50.0f)) * 0.0f;
-        canvas.save();
-        canvas.rotate(this.i * 20.0f, (hl.M(50.0f) * this.i) + rectF.centerX(), rectF.bottom + hl.M(350.0f));
-        float a = this.k.a(0.01f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        float V1 = hl.V1(f2, hl.M(18.0f), hl.M(18.0f));
+        float[] fArr = this.c;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float f2 = M;
+        fArr[7] = f2;
+        fArr[6] = f2;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        this.d.rewind();
+        float y = (ky0Var.getY() + ky0Var.getHeight()) - i3;
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, i, y);
+        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
         Paint paint = this.e;
-        Paint paint2 = this.l;
+        paint.setAlpha(0);
         if (z) {
-            paint2.setColor(0);
-            paint2.setShadowLayer(hl.M(30.0f), 0.0f, hl.M(10.0f), xrb.p1(f2 * i * 1.0f, 536870912));
-            canvas.drawRoundRect(rectF, V1, V1, paint2);
-            paint.setAlpha((int) (i * 255.0f));
-            canvas.drawRoundRect(rectF, V1, V1, paint);
-            canvas.restore();
-            return;
+            paint.setShadowLayer(gl.M(2.0f), 0.0f, gl.M(1.0f), 268435456);
+            canvas.drawPath(this.d, paint);
         }
-        this.n.rewind();
-        this.n.addRoundRect(rectF, V1, V1, Path.Direction.CW);
-        canvas.save();
-        paint2.setColor(0);
-        paint2.setShadowLayer(hl.M(30.0f), 0.0f, hl.M(10.0f), xrb.p1(i * f2 * 1.0f, 536870912));
-        canvas.drawPath(this.n, paint2);
-        canvas.clipPath(this.n);
-        float f5 = i * 255.0f * f2;
-        int i2 = (int) f5;
-        paint.setAlpha(i2);
-        canvas.drawRoundRect(rectF, V1, V1, paint);
-        canvas.save();
-        canvas.translate(rectF.left, ls2.i(hl.M(50.0f), S1, rectF.top, currentActionBarHeight));
-        canvas.scale(1.0f, hl.S1(1.0f, 1.25f, f4));
-        yx0 yx0Var = this.c;
-        if (yx0Var != null && yx0Var.m != null) {
-            float width = rectF.width() / yx0Var.m.getWidth();
-            canvas.scale(width, width);
-            Paint paint3 = this.o;
-            paint3.setAlpha(i2);
-            canvas.drawBitmap(yx0Var.m, 0.0f, 0.0f, paint3);
-        }
-        canvas.restore();
-        canvas.save();
-        Paint paint4 = this.r;
-        paint4.setAlpha((int) (f5 * 1.0f));
-        Matrix matrix = this.q;
-        matrix.reset();
-        float height = rectF.height() / 255.0f;
-        matrix.postScale(height, height);
-        matrix.postTranslate(rectF.centerX(), rectF.top);
-        RadialGradient radialGradient = this.p;
-        radialGradient.setLocalMatrix(matrix);
-        paint4.setShader(radialGradient);
-        canvas.drawRect(rectF, paint4);
-        canvas.restore();
-        RectF rectF2 = this.m;
-        rectF2.set(rectF);
-        rectF2.bottom = Math.min(rectF.height(), hl.M(50.0f)) + rectF2.top;
-        rectF2.offset(0.0f, currentActionBarHeight);
-        wx0 wx0Var = this.d;
-        wx0Var.w = f2;
-        canvas.scale(1.0f, S1, rectF2.centerX(), rectF2.top);
-        wx0Var.a(V1, i * i, f3, canvas, rectF2);
-        canvas.restore();
-        canvas.restore();
+        canvas.clipPath(this.d);
     }
 }

@@ -1,128 +1,229 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import java.nio.FloatBuffer;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import java.util.ArrayList;
-import org.telegram.messenger.video.MediaCodecPlayer;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class mic extends TLObject {
-    public static final int C = 0;
-    public MediaCodecPlayer B;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e = 1.0f;
-    public long f = 0;
-    public boolean i = true;
-    public float j;
-    public float k;
-    public int l;
-    public int m;
-    public long o;
-    public jl2 r;
-    public FloatBuffer s;
-    public FloatBuffer t;
-    public lm u;
-    public float v;
-    public SurfaceTexture z;
+public final class mic extends nic {
+    public final Matrix a;
+    public final ArrayList b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public final Matrix j;
+    public String k;
 
-    public static ArrayList a(zbb zbbVar) {
-        if (zbbVar != null && zbbVar.T != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i = 0; i < zbbVar.T.size(); i++) {
-                zbb zbbVar2 = (zbb) zbbVar.T.get(i);
-                ?? tLObject = new TLObject();
-                tLObject.e = 1.0f;
-                tLObject.f = 0L;
-                tLObject.i = true;
-                tLObject.b = zbbVar2.K;
-                tLObject.c = zbbVar2.Y;
-                tLObject.d = zbbVar2.L.getAbsolutePath();
-                tLObject.e = zbbVar2.P;
-                tLObject.i = zbbVar2.U;
-                tLObject.f = zbbVar2.X;
-                tLObject.j = zbbVar2.V;
-                tLObject.k = zbbVar2.W;
-                tLObject.l = zbbVar2.k0;
-                tLObject.m = zbbVar2.l0;
-                tLObject.o = zbbVar2.h0;
-                tLObject.r = (jl2) zbbVar.S.e.get(i);
-                arrayList.add(tLObject);
+    public mic(mic micVar, os osVar) {
+        oic oicVar;
+        this.a = new Matrix();
+        this.b = new ArrayList();
+        this.c = 0.0f;
+        this.d = 0.0f;
+        this.e = 0.0f;
+        this.f = 1.0f;
+        this.g = 1.0f;
+        this.h = 0.0f;
+        this.i = 0.0f;
+        Matrix matrix = new Matrix();
+        this.j = matrix;
+        this.k = null;
+        this.c = micVar.c;
+        this.d = micVar.d;
+        this.e = micVar.e;
+        this.f = micVar.f;
+        this.g = micVar.g;
+        this.h = micVar.h;
+        this.i = micVar.i;
+        String str = micVar.k;
+        this.k = str;
+        if (str != null) {
+            osVar.put(str, this);
+        }
+        matrix.set(micVar.j);
+        ArrayList arrayList = micVar.b;
+        for (int i = 0; i < arrayList.size(); i++) {
+            Object obj = arrayList.get(i);
+            if (obj instanceof mic) {
+                this.b.add(new mic((mic) obj, osVar));
+            } else {
+                if (obj instanceof lic) {
+                    lic licVar = (lic) obj;
+                    ?? oicVar2 = new oic(licVar);
+                    oicVar2.e = 0.0f;
+                    oicVar2.g = 1.0f;
+                    oicVar2.h = 1.0f;
+                    oicVar2.i = 0.0f;
+                    oicVar2.j = 1.0f;
+                    oicVar2.k = 0.0f;
+                    oicVar2.l = Paint.Cap.BUTT;
+                    oicVar2.m = Paint.Join.MITER;
+                    oicVar2.n = 4.0f;
+                    oicVar2.d = licVar.d;
+                    oicVar2.e = licVar.e;
+                    oicVar2.g = licVar.g;
+                    oicVar2.f = licVar.f;
+                    oicVar2.c = licVar.c;
+                    oicVar2.h = licVar.h;
+                    oicVar2.i = licVar.i;
+                    oicVar2.j = licVar.j;
+                    oicVar2.k = licVar.k;
+                    oicVar2.l = licVar.l;
+                    oicVar2.m = licVar.m;
+                    oicVar2.n = licVar.n;
+                    oicVar = oicVar2;
+                } else if (obj instanceof kic) {
+                    oicVar = new oic((kic) obj);
+                } else {
+                    nmb.g("Unknown object in the tree!");
+                    throw null;
+                }
+                this.b.add(oicVar);
+                Object obj2 = oicVar.b;
+                if (obj2 != null) {
+                    osVar.put(obj2, oicVar);
+                }
             }
-            return arrayList;
         }
-        return null;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2;
-        boolean z3;
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        boolean z4 = false;
-        if ((readInt32 & 1) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final boolean a() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return false;
+            }
+            if (((nic) arrayList.get(i)).a()) {
+                return true;
+            }
+            i++;
         }
-        this.b = z2;
-        if ((readInt32 & 2) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.i = z3;
-        if ((readInt32 & 4) != 0) {
-            z4 = true;
-        }
-        this.c = z4;
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readFloat(z);
-        this.f = inputSerializedData.readInt64(z);
-        this.j = inputSerializedData.readFloat(z);
-        this.k = inputSerializedData.readFloat(z);
-        this.l = inputSerializedData.readInt32(z);
-        this.m = inputSerializedData.readInt32(z);
-        this.o = inputSerializedData.readInt64(z);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        int i2;
-        int i3;
-        boolean z = this.b;
-        int i4 = this.a;
-        if (z) {
-            i = i4 | 1;
-        } else {
-            i = i4 & (-2);
+    public final boolean b(int[] iArr) {
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                z |= ((nic) arrayList.get(i)).b(iArr);
+                i++;
+            } else {
+                return z;
+            }
         }
-        this.a = i;
-        if (this.i) {
-            i2 = i | 2;
-        } else {
-            i2 = i & (-3);
+    }
+
+    public final void c() {
+        Matrix matrix = this.j;
+        matrix.reset();
+        matrix.postTranslate(-this.d, -this.e);
+        matrix.postScale(this.f, this.g);
+        matrix.postRotate(this.c, 0.0f, 0.0f);
+        matrix.postTranslate(this.h + this.d, this.i + this.e);
+    }
+
+    public String getGroupName() {
+        return this.k;
+    }
+
+    public Matrix getLocalMatrix() {
+        return this.j;
+    }
+
+    public float getPivotX() {
+        return this.d;
+    }
+
+    public float getPivotY() {
+        return this.e;
+    }
+
+    public float getRotation() {
+        return this.c;
+    }
+
+    public float getScaleX() {
+        return this.f;
+    }
+
+    public float getScaleY() {
+        return this.g;
+    }
+
+    public float getTranslateX() {
+        return this.h;
+    }
+
+    public float getTranslateY() {
+        return this.i;
+    }
+
+    public void setPivotX(float f) {
+        if (f != this.d) {
+            this.d = f;
+            c();
         }
-        this.a = i2;
-        if (this.c) {
-            i3 = i2 | 4;
-        } else {
-            i3 = i2 & (-5);
+    }
+
+    public void setPivotY(float f) {
+        if (f != this.e) {
+            this.e = f;
+            c();
         }
-        this.a = i3;
-        outputSerializedData.writeInt32(i3);
-        outputSerializedData.writeString(this.d);
-        outputSerializedData.writeFloat(this.e);
-        outputSerializedData.writeInt64(this.f);
-        outputSerializedData.writeFloat(this.j);
-        outputSerializedData.writeFloat(this.k);
-        outputSerializedData.writeInt32(this.l);
-        outputSerializedData.writeInt32(this.m);
-        outputSerializedData.writeInt64(this.o);
+    }
+
+    public void setRotation(float f) {
+        if (f != this.c) {
+            this.c = f;
+            c();
+        }
+    }
+
+    public void setScaleX(float f) {
+        if (f != this.f) {
+            this.f = f;
+            c();
+        }
+    }
+
+    public void setScaleY(float f) {
+        if (f != this.g) {
+            this.g = f;
+            c();
+        }
+    }
+
+    public void setTranslateX(float f) {
+        if (f != this.h) {
+            this.h = f;
+            c();
+        }
+    }
+
+    public void setTranslateY(float f) {
+        if (f != this.i) {
+            this.i = f;
+            c();
+        }
+    }
+
+    public mic() {
+        this.a = new Matrix();
+        this.b = new ArrayList();
+        this.c = 0.0f;
+        this.d = 0.0f;
+        this.e = 0.0f;
+        this.f = 1.0f;
+        this.g = 1.0f;
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = new Matrix();
+        this.k = null;
     }
 }

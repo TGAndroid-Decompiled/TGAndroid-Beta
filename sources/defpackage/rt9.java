@@ -1,19 +1,12 @@
 package defpackage;
+public final class rt9 {
+    public final st9 a;
+    public final int b;
+    public final float c;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.VideoFrame;
-public final class rt9 extends VoIPService.ProxyVideoSink {
-    public final ut9 a;
-
-    public rt9(ut9 ut9Var) {
-        this.a = ut9Var;
-    }
-
-    @Override
-    public final synchronized void onFrame(VideoFrame videoFrame) {
-        super.onFrame(videoFrame);
-        if (this.a.r) {
-            hl.d3(new j99(this, (byte) 19));
-        }
+    public rt9(st9 st9Var, st9 st9Var2, int i, float f) {
+        this.a = st9Var;
+        this.b = i;
+        this.c = f;
     }
 }

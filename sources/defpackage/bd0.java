@@ -1,135 +1,80 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import java.io.Serializable;
-public final class bd0 implements lgc, fd {
-    public final byte a;
-    public final dd0 b;
+import android.opengl.GLES20;
+public class bd0 {
+    public int a;
+    public int b;
+    public int c;
 
-    public bd0(dd0 dd0Var, byte b) {
-        this.a = b;
-        this.b = dd0Var;
+    public bd0(String str, String str2) {
+        int l = zs9.l(35633, str);
+        this.b = l;
+        int l2 = zs9.l(35632, str2);
+        this.c = l2;
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, l);
+        GLES20.glAttachShader(glCreateProgram, l2);
+        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
+        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
+        GLES20.glLinkProgram(glCreateProgram);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 0) {
+            this.a = glCreateProgram;
+            int glGetUniformLocation = GLES20.glGetUniformLocation(glCreateProgram, "sTexture");
+            GLES20.glUseProgram(glCreateProgram);
+            GLES20.glUniform1i(glGetUniformLocation, 0);
+            return;
+        }
+        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+        GLES20.glDeleteProgram(glCreateProgram);
+        nmb.g(m00.i("Unable to link program: ", glGetProgramInfoLog));
+        throw null;
     }
 
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        acc accVar = (acc) obj;
-        final View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        final dd0 dd0Var = this.b;
-        if (!dd0Var.c.h(accVar)) {
-            int i = accVar.d;
-            if (i != 2 && accVar.a != 17) {
-                if (i == 1) {
-                    dd0Var.r = !dd0Var.r;
-                    dd0Var.b.g3.O(true);
-                    dd0Var.Y(true);
-                    return;
-                } else if (i == 6) {
-                    v41 v41Var = dd0Var.c;
-                    dd0Var.s = true;
-                    v41Var.h = true;
-                    dd0Var.b.g3.O(true);
-                    dd0Var.Y(true);
-                    return;
-                } else if (i == 7) {
-                    v41 v41Var2 = dd0Var.c;
-                    dd0Var.s = false;
-                    v41Var2.h = false;
-                    dd0Var.b.g3.O(true);
-                    dd0Var.Y(true);
-                    return;
-                } else if (i == 3) {
-                    dd0Var.x = (byte) 0;
-                    dd0Var.b.g3.O(true);
-                    dd0Var.Y(true);
-                    return;
-                } else if (i == 4) {
-                    dd0Var.x = (byte) 1;
-                    dd0Var.b.g3.O(true);
-                    dd0Var.Y(true);
-                    return;
-                } else if (i == 5) {
-                    dd0Var.x = (byte) 2;
-                    dd0Var.b.g3.O(true);
-                    dd0Var.Y(true);
-                    return;
-                } else if (i == 8) {
-                    jj.x(dd0Var.getParentActivity(), xd6.M0(2131752796, null), xd6.M0(2131752798, null), dd0Var.F, new hj() {
-                        @Override
-                        public final void y(int i2, int i3, boolean z) {
-                            byte b = r3;
-                            View view2 = view;
-                            dd0 dd0Var2 = dd0Var;
-                            switch (b) {
-                                case 0:
-                                    dd0Var2.F = i2;
-                                    ((pob) view2).w(xd6.Q(i2), true);
-                                    dd0Var2.Y(true);
-                                    return;
-                                default:
-                                    dd0Var2.G = i2;
-                                    ((pob) view2).w(xd6.Q(i2), true);
-                                    dd0Var2.Y(true);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                } else if (i == 9) {
-                    jj.x(dd0Var.getParentActivity(), xd6.M0(2131752799, null), xd6.M0(2131752798, null), dd0Var.G, new hj() {
-                        @Override
-                        public final void y(int i2, int i3, boolean z) {
-                            byte b = r3;
-                            View view2 = view;
-                            dd0 dd0Var2 = dd0Var;
-                            switch (b) {
-                                case 0:
-                                    dd0Var2.F = i2;
-                                    ((pob) view2).w(xd6.Q(i2), true);
-                                    dd0Var2.Y(true);
-                                    return;
-                                default:
-                                    dd0Var2.G = i2;
-                                    ((pob) view2).w(xd6.Q(i2), true);
-                                    dd0Var2.Y(true);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                } else if (i == 10) {
-                    boolean z = !dd0Var.w;
-                    dd0Var.w = z;
-                    ((tob) view).setChecked(z);
-                    dd0Var.Y(true);
-                    return;
-                } else {
-                    return;
+    public static bd0 a(int i, byte[] bArr) {
+        ?? obj = new Object();
+        obj.a = bArr;
+        obj.b = Math.min(i, bArr.length);
+        if (obj.b() == -1590787827) {
+            obj.c();
+            obj.b();
+            int b = obj.b();
+            if (!obj.d && b > 0) {
+                int b2 = obj.b();
+                obj.c();
+                int b3 = obj.b();
+                obj.b();
+                if (!obj.d && b2 >= 0) {
+                    long j = obj.c + b2;
+                    if (j <= i) {
+                        int i2 = (int) j;
+                        return new bd0(b3, i2, i - i2);
+                    }
+                    return null;
                 }
+                return null;
             }
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", dd0Var.getUserConfig().e());
-            bundle.putInt("chatMode", 5);
-            bundle.putString("quick_reply", "away");
-            dd0Var.presentFragment(new cv1(bundle));
+            return null;
         }
+        return null;
     }
 
-    @Override
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        dd0 dd0Var = this.b;
-        switch (b) {
-            case 1:
-                dd0Var.b0();
-                return;
-            default:
-                dd0Var.finishFragment();
-                return;
-        }
+    public final void b() {
+        GLES20.glDeleteProgram(this.a);
+        GLES20.glDeleteShader(this.b);
+        GLES20.glDeleteShader(this.c);
+    }
+
+    public bd0(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
+
+    public bd0() {
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
     }
 }

@@ -1,44 +1,83 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class bi0 implements Runnable {
-    public final byte a;
-    public final AtomicInteger b;
-    public final AtomicInteger c;
-    public final ju6 d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class bi0 extends View {
+    public Bitmap a;
+    public Bitmap b;
+    public Paint c;
+    public byte d;
+    public int e;
+    public ai0 f;
 
-    public bi0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, ju6 ju6Var, byte b) {
-        this.a = b;
-        this.b = atomicInteger;
-        this.c = atomicInteger2;
-        this.d = ju6Var;
+    public int getRating() {
+        return this.e;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ju6 ju6Var = this.d;
-        AtomicInteger atomicInteger = this.c;
-        AtomicInteger atomicInteger2 = this.b;
-        switch (b) {
-            case 0:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && ju6Var != null) {
-                    ju6Var.run();
-                    return;
-                }
-                return;
-            case 1:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && ju6Var != null) {
-                    ju6Var.run();
-                    return;
-                }
-                return;
-            default:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && ju6Var != null) {
-                    ju6Var.run();
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        int i;
+        Bitmap bitmap;
+        Paint paint = this.c;
+        for (int i2 = 0; i2 < this.d; i2++) {
+            if (i2 < this.e) {
+                i = zsb.m5;
+            } else {
+                i = zsb.t5;
+            }
+            paint.setColor(zsb.w0(null, i, false));
+            if (i2 < this.e) {
+                bitmap = this.a;
+            } else {
+                bitmap = this.b;
+            }
+            canvas.drawBitmap(bitmap, gl.M(48.0f) * i2, 0.0f, paint);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.d;
+        setMeasuredDimension(jm9.y(16.0f, b - 1, gl.M(32.0f) * b), gl.M(32.0f));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i;
+        int i2;
+        float M = gl.M(-8.0f);
+        boolean z = false;
+        for (int i3 = 0; i3 < this.d; i3++) {
+            if (motionEvent.getX() > M && motionEvent.getX() < gl.M(48.0f) + M && this.e != (i = i3 + 1)) {
+                this.e = i;
+                ai0 ai0Var = this.f;
+                if (ai0Var != null) {
+                    View view = ((pm0) ai0Var).a;
+                    if (i > 0) {
+                        z = true;
+                    }
+                    view.setEnabled(z);
+                    TextView textView = (TextView) view;
+                    if (i < 4) {
+                        i2 = 2131747973;
+                    } else {
+                        i2 = 2131745360;
+                    }
+                    textView.setText(ue6.M0(i2, null).toUpperCase());
+                }
+                invalidate();
+                return true;
+            }
+            M += gl.M(48.0f);
+        }
+        return true;
+    }
+
+    public void setOnRatingChangeListener(ai0 ai0Var) {
+        this.f = ai0Var;
     }
 }

@@ -1,32 +1,28 @@
 package defpackage;
+public final class ja5 implements cnc {
+    public final jc5 a;
 
-import android.view.ViewTreeObserver;
-public final class ja5 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final lb5 b;
-
-    public ja5(lb5 lb5Var, byte b) {
-        this.a = b;
-        this.b = lb5Var;
+    public ja5(jc5 jc5Var) {
+        this.a = jc5Var;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        lb5 lb5Var = this.b;
-        switch (b) {
-            case 0:
-                lb5Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
-                lb5Var.T3.h(null);
-                hl.W3(lb5Var.e4);
-                lb5Var.b.requestLayout();
-                return false;
-            default:
-                lb5Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
-                lb5Var.T3.h(null);
-                hl.W3(lb5Var.e4);
-                lb5Var.b.requestLayout();
-                return false;
-        }
+    public final void a(int i) {
+        jc5 jc5Var = this.a;
+        jc5Var.h1.E0.k(i);
+        fa5 fa5Var = jc5Var.p4;
+        fa5Var.K = fa5Var.M;
+        fa5Var.L = fa5Var.N;
+        fa5Var.O = 0.0f;
+        fa5Var.P = 1;
+        fa5Var.invalidate();
+    }
+
+    @Override
+    public final void c(int i) {
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
     }
 }

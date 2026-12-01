@@ -1,15 +1,28 @@
 package defpackage;
-public abstract class avb {
-    public static final ThreadLocal a = new ThreadLocal();
+public final class avb implements hvb {
+    public boolean a;
+    public final ov1 b;
 
-    public static k54 a() {
-        ThreadLocal threadLocal = a;
-        k54 k54Var = (k54) threadLocal.get();
-        if (k54Var == null) {
-            qk0 qk0Var = new qk0(Thread.currentThread());
-            threadLocal.set(qk0Var);
-            return qk0Var;
-        }
-        return k54Var;
+    public avb(ov1 ov1Var, boolean z) {
+        this.b = ov1Var;
+        this.a = z;
+    }
+
+    @Override
+    public final boolean A() {
+        return true;
+    }
+
+    @Override
+    public final void K(boolean z) {
+        boolean z2 = !this.a;
+        this.a = z2;
+        mv1 mv1Var = this.b.Da;
+        mv1Var.q(mv1Var.f, mv1Var.g, z, Boolean.valueOf(z2), false);
+    }
+
+    @Override
+    public final boolean b() {
+        return this.a;
     }
 }

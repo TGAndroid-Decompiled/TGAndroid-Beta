@@ -1,42 +1,12 @@
 package defpackage;
 
-import android.accounts.AbstractAccountAuthenticator;
-import android.accounts.Account;
-import android.accounts.AccountAuthenticatorResponse;
-import android.os.Bundle;
-public final class f50 extends AbstractAccountAuthenticator {
-    @Override
-    public final Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String str, String str2, String[] strArr, Bundle bundle) {
-        return null;
-    }
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+public final class f50 {
+    public BiometricPrompt$AuthenticationCallback a;
+    public oed b;
+    public final vj0 c;
 
-    @Override
-    public final Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) {
-        return null;
-    }
-
-    @Override
-    public final Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String str) {
-        return null;
-    }
-
-    @Override
-    public final Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
-    }
-
-    @Override
-    public final String getAuthTokenLabel(String str) {
-        return null;
-    }
-
-    @Override
-    public final Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strArr) {
-        return null;
-    }
-
-    @Override
-    public final Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
+    public f50(vj0 vj0Var) {
+        this.c = vj0Var;
     }
 }

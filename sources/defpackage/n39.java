@@ -1,58 +1,40 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
-public final class n39 implements ngc {
-    public final byte a;
-    public final v39 b;
-    public final String c;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class n39 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final e49 c;
 
-    public n39(v39 v39Var, String str, byte b) {
-        this.a = b;
-        this.b = v39Var;
-        this.c = str;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        String str = this.c;
-        v39 v39Var = this.b;
-        f29 f29Var = (f29) obj;
-        switch (b) {
-            case 0:
-                if (TextUtils.equals(v39Var.d, str)) {
-                    if (v39Var.u0 == null) {
-                        z = true;
-                    }
-                    v39Var.u0 = f29Var;
-                    if (!v39Var.w0) {
-                        if (z) {
-                            v39Var.t0.a(f29Var);
-                            v39Var.invalidate();
-                            return;
-                        }
-                        v39Var.i1(f29Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (TextUtils.equals(v39Var.e, str)) {
-                    v39Var.v0 = f29Var;
-                    if (v39Var.w0 && v39Var.x0 && v39Var.B0) {
-                        v39Var.B0 = false;
-                        v39Var.A0 = System.currentTimeMillis() + 60000;
-                        v39Var.C2 = -1;
-                    }
-                    if (v39Var.w0) {
-                        v39Var.i1(f29Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public n39(e49 e49Var, Context context) {
+        super(context);
+        this.c = e49Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(e49Var.y);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(gl.o());
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(16);
+        addView(textView, rxe.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTypeface(gl.o());
+        textView2.setGravity(17);
+        textView2.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
+        textView2.setText(ue6.M0(2131743523, null));
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(620756991);
+        gradientDrawable.setCornerRadius(gl.M(13.0f));
+        textView2.setBackground(gradientDrawable);
+        textView2.setOnClickListener(new ds8(this, (byte) 5));
+        addView(textView2, rxe.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

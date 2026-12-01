@@ -1,17 +1,18 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class lu9 extends ViewOutlineProvider {
-    public final vu9 a;
+import org.telegram.messenger.voip.NativeInstance;
+public final class lu9 implements Runnable {
+    public final byte a;
+    public final NativeInstance b;
 
-    public lu9(vu9 vu9Var) {
-        this.a = vu9Var;
+    public lu9(NativeInstance nativeInstance, byte b) {
+        this.a = b;
+        this.b = nativeInstance;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * hl.M(12.0f));
+    public final void run() {
+        byte b = this.a;
+        this.b.stopGroup();
     }
 }

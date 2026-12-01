@@ -1,48 +1,59 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 public final class bi5 {
-    public final TextPaint a;
-    public final float b;
-    public final HashMap c;
-    public final RectF d;
-    public final RectF e;
-    public final Paint f;
-    public final ArrayList g;
-    public final float h;
+    public final int c;
+    public n79 e;
+    public boolean f;
+    public int g;
+    public int h;
+    public TLRPC.Peer i;
+    public String k;
+    public int l;
+    public int m;
+    public boolean n;
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public int d = -1;
+    public int j = Integer.MAX_VALUE;
 
-    public bi5() {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = 1.0f;
-        this.c = new HashMap();
-        this.d = new RectF();
-        this.e = new RectF();
-        Paint paint = new Paint();
-        this.f = paint;
-        this.g = new ArrayList();
-        this.h = 1000.0f / hl.r;
-        textPaint.setTypeface(hl.o());
-        textPaint.setColor(-1);
-        int o = qia.o();
-        if (o != 0) {
-            if (o != 1) {
-                f = 0.75f;
-                this.b = 0.75f;
-            } else {
-                f = 0.5f;
-                this.b = 0.5f;
-            }
-        } else {
-            f = 0.25f;
-            this.b = 0.25f;
+    public bi5(int i) {
+        this.c = i;
+    }
+
+    public final void a() {
+        if (this.d >= 0) {
+            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
+            this.d = -1;
         }
-        textPaint.setTextSize(hl.M(f * 24.0f));
-        paint.setColor(-1);
+        n79 n79Var = this.e;
+        if (n79Var != null) {
+            n79Var.run();
+            this.e = null;
+        }
+        this.a.clear();
+        this.b.clear();
+        this.g = 0;
+        this.h = 0;
+        this.i = null;
+        this.j = 2147483637;
+        this.k = null;
+        this.l = 0;
+        this.m = 0;
+        this.n = false;
+    }
+
+    public final int b() {
+        int i = 1;
+        if (this.l >= this.a.size() - 1) {
+            i = 0;
+        }
+        if (this.l > 0) {
+            return i | 2;
+        }
+        return i;
     }
 }

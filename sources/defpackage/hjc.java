@@ -1,22 +1,37 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-public interface hjc {
-    void onError(jjc jjcVar, Exception exc);
+import org.telegram.messenger.voip.VideoCapturerDevice;
+public final class hjc implements Runnable {
+    public final byte a = 0;
+    public final VideoCapturerDevice b;
+    public final long c;
+    public final int d;
 
-    void onRenderedFirstFrame();
+    public hjc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
+        this.b = videoCapturerDevice;
+        this.d = i;
+        this.c = j;
+    }
 
-    void onRenderedFirstFrame(uj ujVar);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                VideoCapturerDevice.j(videoCapturerDevice, i, j);
+                return;
+            default:
+                VideoCapturerDevice.i(videoCapturerDevice, i, j);
+                return;
+        }
+    }
 
-    void onSeekFinished(uj ujVar);
-
-    void onSeekStarted(uj ujVar);
-
-    void onStateChanged(boolean z, int i);
-
-    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
-
-    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
-
-    void onVideoSizeChanged(int i, int i2, int i3, float f);
+    public hjc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
+        this.b = videoCapturerDevice;
+        this.c = j;
+        this.d = i;
+    }
 }

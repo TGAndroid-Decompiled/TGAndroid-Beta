@@ -1,21 +1,26 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum rof {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(cnf.class, cnf.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+import android.content.Context;
+import java.util.ArrayList;
+public final class rof implements qof {
+    public final ArrayList a;
 
-    rof(Class cls, Serializable serializable) {
-        this.a = cls;
+    public rof(Context context, kof kofVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        kofVar.getClass();
+        arrayList.add(new bpf(context, kofVar));
+    }
+
+    @Override
+    public final void a(px pxVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((qof) obj).a(pxVar);
+        }
     }
 }

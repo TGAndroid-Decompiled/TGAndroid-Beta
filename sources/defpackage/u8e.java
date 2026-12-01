@@ -1,17 +1,4 @@
 package defpackage;
-public final class u8e implements cu7 {
-    public static final u8e a = new Object();
-
-    static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class u8e extends j9d implements ege {
+    public static final int b = 0;
 }

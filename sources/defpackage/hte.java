@@ -1,21 +1,28 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.opengl.EGL14;
+import android.opengl.EGLDisplay;
 public abstract class hte {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
+    public static void a(String str, boolean z) {
+        if (z) {
             return;
         }
-        parcel.writeInt(0);
+        mr5 mr5Var = or5.b;
+        throw new u05(str, zd9.e);
+    }
+
+    public static boolean b(String str) {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        a("No EGL display.", !eglGetDisplay.equals(EGL14.EGL_NO_DISPLAY));
+        a("Error in eglInitialize.", EGL14.eglInitialize(eglGetDisplay, new int[1], 0, new int[1], 0));
+        int eglGetError = EGL14.eglGetError();
+        if (eglGetError == 12288) {
+            String eglQueryString = EGL14.eglQueryString(eglGetDisplay, 12373);
+            if (eglQueryString == null || !eglQueryString.contains(str)) {
+                return false;
+            }
+            return true;
+        }
+        throw new u05("Error in getDefaultEglDisplay, error code: 0x" + Integer.toHexString(eglGetError), or5.u(Integer.valueOf(eglGetError)));
     }
 }

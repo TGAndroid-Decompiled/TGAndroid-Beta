@@ -2,12 +2,12 @@ package org.telegram.ui.web;
 
 import android.webkit.JavascriptInterface;
 public class BotWebViewContainer$WebViewProxy {
-    public rv0 a;
-    public final nv0 b;
+    public cw0 a;
+    public final yv0 b;
 
-    public BotWebViewContainer$WebViewProxy(nv0 nv0Var, rv0 rv0Var) {
-        this.b = nv0Var;
-        this.a = rv0Var;
+    public BotWebViewContainer$WebViewProxy(yv0 yv0Var, cw0 cw0Var) {
+        this.b = yv0Var;
+        this.a = cw0Var;
     }
 
     @JavascriptInterface
@@ -15,11 +15,11 @@ public class BotWebViewContainer$WebViewProxy {
         if (this.a == null) {
             return;
         }
-        hl.d3(new tu0(this, str, str2, (byte) 1));
+        gl.d3(new fv0(this, str, str2, (byte) 1));
     }
 
     @JavascriptInterface
     public void resolveShare(String str, byte[] bArr, String str2, String str3) {
-        hl.d3(new vc7(this, str, bArr, str2, str3, (byte) 10));
+        gl.d3(new wd7(this, str, bArr, str2, str3, (byte) 10));
     }
 }

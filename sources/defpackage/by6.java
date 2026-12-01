@@ -1,42 +1,117 @@
 package defpackage;
 
-import android.widget.SeekBar;
-public final class by6 implements SeekBar.OnSeekBarChangeListener {
-    public final cy6 a;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
+public final class by6 implements IBinder.DeathRecipient {
+    public final zr6 a = new zr6(this);
+    public xb3 b;
+    public as6 c;
+    public final byte d;
+    public final cp e;
 
-    public by6(cy6 cy6Var) {
-        this.a = cy6Var;
+    public by6(cp cpVar, byte b) {
+        this.d = b;
+        this.e = cpVar;
     }
 
-    @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        boolean z2;
-        if (z) {
-            oy6 oy6Var = (oy6) seekBar.getTag();
-            ux6 ux6Var = (ux6) this.a.M.get(oy6Var.c);
-            if (ux6Var != null) {
-                if (i == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        MediaDescriptionCompat mediaDescriptionCompat = null;
+        cp cpVar = this.e;
+        switch (b) {
+            case 0:
+                ey6 ey6Var = (ey6) cpVar;
+                if (mediaMetadataCompat != null) {
+                    mediaDescriptionCompat = mediaMetadataCompat.a();
                 }
-                ux6Var.u(z2);
+                ey6Var.m0 = mediaDescriptionCompat;
+                ey6Var.r();
+                ey6Var.q(false);
+                return;
+            default:
+                zy6 zy6Var = (zy6) cpVar;
+                if (mediaMetadataCompat != null) {
+                    mediaDescriptionCompat = mediaMetadataCompat.a();
+                }
+                zy6Var.c0 = mediaDescriptionCompat;
+                zy6Var.f();
+                zy6Var.k();
+                return;
+        }
+    }
+
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                ey6 ey6Var = (ey6) this.e;
+                ey6Var.l0 = playbackStateCompat;
+                ey6Var.q(false);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        cp cpVar = this.e;
+        switch (b) {
+            case 0:
+                ey6 ey6Var = (ey6) cpVar;
+                zo4 zo4Var = ey6Var.j0;
+                if (zo4Var != null) {
+                    zo4Var.g0(ey6Var.k0);
+                    ey6Var.j0 = null;
+                    return;
+                }
+                return;
+            default:
+                zy6 zy6Var = (zy6) cpVar;
+                zo4 zo4Var2 = zy6Var.a0;
+                if (zo4Var2 != null) {
+                    zo4Var2.g0(zy6Var.b0);
+                    zy6Var.a0 = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        xb3 xb3Var = this.b;
+        if (xb3Var != null) {
+            Message obtainMessage = xb3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler == null) {
+            xb3 xb3Var = this.b;
+            if (xb3Var != null) {
+                xb3Var.b = false;
+                xb3Var.removeCallbacksAndMessages(null);
+                this.b = null;
+                return;
             }
-            oy6Var.j(i);
+            return;
         }
+        xb3 xb3Var2 = new xb3(this, handler.getLooper());
+        this.b = xb3Var2;
+        xb3Var2.b = true;
     }
 
-    @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        cy6 cy6Var = this.a;
-        if (cy6Var.N != null) {
-            cy6Var.I.removeMessages(2);
-        }
-        cy6Var.N = (oy6) seekBar.getTag();
-    }
-
-    @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.a.I.sendEmptyMessageDelayed(2, 500L);
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

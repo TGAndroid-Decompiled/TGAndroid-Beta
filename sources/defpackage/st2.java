@@ -1,73 +1,43 @@
 package defpackage;
-public class st2 implements r2a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final long f;
-    public final boolean g;
-    public final boolean h;
+public final class st2 extends l11 {
+    public final j11 G;
 
-    public st2(long j, long j2, int i, int i2, boolean z, boolean z2) {
-        this.a = j;
-        this.b = j2;
-        this.c = i2 == -1 ? 1 : i2;
-        this.e = i;
-        this.g = z;
-        this.h = z2;
-        if (j == -1) {
-            this.d = -1L;
-            this.f = -9223372036854775807L;
-            return;
-        }
-        long j3 = j - j2;
-        this.d = j3;
-        this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.d == -1 && !this.g) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return this.h;
-    }
-
-    @Override
-    public q2a e(long j) {
-        long j2 = this.d;
-        int i = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-        long j3 = this.b;
-        if (i == 0 && !this.g) {
-            t2a t2aVar = new t2a(0L, j3);
-            return new q2a(t2aVar, t2aVar);
-        }
-        int i2 = this.e;
-        long j4 = this.c;
-        long j5 = (((i2 * j) / 8000000) / j4) * j4;
-        if (i != 0) {
-            j5 = Math.min(j5, j2 - j4);
-        }
-        long max = Math.max(j5, 0L) + j3;
-        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i2;
-        t2a t2aVar2 = new t2a(max2, max);
-        if (i != 0 && max2 < j) {
-            long j6 = max + j4;
-            if (j6 < this.a) {
-                return new q2a(t2aVar2, new t2a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
+    public st2(int i, j11 j11Var) {
+        super(i);
+        this.G = j11Var;
+        if (j11Var != j11.a) {
+            if (i >= 1) {
+                return;
             }
+            ska.i(nf4.o(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            throw null;
         }
-        return new q2a(t2aVar2, t2aVar2);
+        String b = id9.a(l11.class).b();
+        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
+    }
+
+    public final java.lang.Object G(java.lang.Object r16, boolean r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.st2.G(java.lang.Object, boolean):java.lang.Object");
     }
 
     @Override
-    public long h() {
-        return this.f;
+    public final Object a(dy2 dy2Var, Object obj) {
+        if (!(G(obj, true) instanceof bk1)) {
+            return gec.a;
+        }
+        throw n();
+    }
+
+    @Override
+    public final Object d(Object obj) {
+        return G(obj, false);
+    }
+
+    @Override
+    public final boolean u() {
+        if (this.G == j11.b) {
+            return true;
+        }
+        return false;
     }
 }

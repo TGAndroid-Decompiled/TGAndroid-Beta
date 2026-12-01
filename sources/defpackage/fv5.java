@@ -1,30 +1,138 @@
 package defpackage;
-public final class fv5 implements Runnable {
-    public final byte a;
-    public final l7 b;
 
-    public fv5(l7 l7Var, byte b) {
-        this.a = b;
-        this.b = l7Var;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Timer;
+public final class fv5 extends pb9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public Timer f;
+    public boolean h;
+    public final iv5 n;
+
+    public fv5(iv5 iv5Var, Context context) {
+        this.n = iv5Var;
+        this.c = context;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        l7 l7Var = this.b;
-        switch (b) {
-            case 0:
-                hl.F3(l7Var);
-                return;
-            case 1:
-                hl.F3(l7Var);
-                return;
-            case 2:
-                hl.F3(l7Var);
-                return;
-            default:
-                hl.F3(l7Var);
-                return;
+    public final void A(vc9 vc9Var) {
+        View view = vc9Var.a;
+        if (view instanceof nw5) {
+            ((nw5) view).a.getImageReceiver().c();
         }
+    }
+
+    @Override
+    public final boolean D(vc9 vc9Var) {
+        if (vc9Var.f != 2) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void E(String str) {
+        try {
+            Timer timer = this.f;
+            if (timer != null) {
+                timer.cancel();
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+        if (str == null) {
+            this.d.clear();
+            this.e.clear();
+            f();
+            return;
+        }
+        Timer timer2 = new Timer();
+        this.f = timer2;
+        timer2.schedule(new mz2(this, str, (byte) 1), 200L, 300L);
+    }
+
+    @Override
+    public final int b() {
+        if (this.h) {
+            return this.d.size();
+        }
+        return this.n.w.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (!this.h) {
+            if (i == 0) {
+                return 1;
+            }
+            if (i == 1) {
+                return 2;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void f() {
+        int i;
+        super.f();
+        iv5 iv5Var = this.n;
+        fv5 fv5Var = iv5Var.s;
+        if (fv5Var != null && !iv5Var.y) {
+            int b = fv5Var.b();
+            w7b w7bVar = iv5Var.r;
+            if (b == 2) {
+                i = 0;
+            } else {
+                i = 4;
+            }
+            w7bVar.setVisibility(i);
+        }
+    }
+
+    @Override
+    public final void t(vc9 vc9Var, int i) {
+        mw2 mw2Var;
+        CharSequence charSequence;
+        if (vc9Var.f == 0) {
+            nw5 nw5Var = (nw5) vc9Var.a;
+            boolean z = this.h;
+            iv5 iv5Var = this.n;
+            if (z) {
+                mw2Var = (mw2) this.d.get(i);
+                charSequence = (CharSequence) this.e.get(i);
+            } else {
+                mw2Var = (mw2) iv5Var.w.get(i - 2);
+                charSequence = null;
+            }
+            nw5Var.a(mw2Var, charSequence);
+            boolean containsKey = iv5Var.E.containsKey(mw2Var.b);
+            qh2 qh2Var = nw5Var.e;
+            if (qh2Var != null) {
+                qh2Var.a(containsKey, false);
+            }
+        }
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        spb spbVar;
+        Context context = this.c;
+        if (i == 1) {
+            spb spbVar2 = new spb(context);
+            int i2 = zsb.G6;
+            spbVar2.g(i2, i2);
+            spbVar2.u(ue6.M0(2131745147, null), "", false, 2131232373, false);
+            spbVar = spbVar2;
+        } else if (i == 2) {
+            spbVar = new lha(context, (jm9) null);
+        } else {
+            spbVar = new nw5(context, true);
+        }
+        return new vc9(spbVar);
     }
 }

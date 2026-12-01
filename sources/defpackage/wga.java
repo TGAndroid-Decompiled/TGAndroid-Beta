@@ -1,32 +1,27 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public final class wga implements et3 {
-    public final byte a;
-    public final int[] b;
-    public final hq7 c;
-    public final View d;
+public final class wga extends bdc {
+    public static final int b = 0;
 
-    public wga(hq7 hq7Var, View view, int[] iArr, byte b) {
-        this.a = b;
-        this.c = hq7Var;
-        this.d = view;
-        this.b = iArr;
+    static {
+        bdc.h(new bdc());
     }
 
     @Override
-    public final void a(pta ptaVar, float f, float f2) {
-        byte b = this.a;
-        int[] iArr = this.b;
-        View view = this.d;
-        hq7 hq7Var = this.c;
-        switch (b) {
-            case 0:
-                ((dia) hq7Var).L0((gia) view, iArr, f / 1000.0f);
-                return;
-            default:
-                ((lha) hq7Var).d.L0(view, iArr, f / 1000.0f);
-                return;
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        Object obj = cdcVar.H;
+        if (obj instanceof tw8) {
+            tw8 tw8Var = (tw8) obj;
+            ((yga) view).b(cdcVar.m, tw8Var.d, tw8Var.e, z);
+        } else if (obj instanceof sf7) {
+            ((yga) view).a(cdcVar.m, ((sf7) obj).b, true, z);
         }
+    }
+
+    @Override
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        return new yga(context);
     }
 }

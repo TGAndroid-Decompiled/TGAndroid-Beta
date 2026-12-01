@@ -1,38 +1,45 @@
 package defpackage;
 
-import android.view.View;
-public final class uwa implements View.OnClickListener {
-    public final byte a;
-    public final sya b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class uwa implements RequestDelegate {
+    public final byte a = 1;
+    public final tza b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final Object f;
 
-    public uwa(sya syaVar, byte b) {
-        this.a = b;
-        this.b = syaVar;
+    public uwa(tza tzaVar, long j, long j2, phc phcVar, long j3) {
+        this.b = tzaVar;
+        this.c = j;
+        this.d = j2;
+        this.f = phcVar;
+        this.e = j3;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        sya syaVar = this.b;
+        Object obj = this.f;
         switch (b) {
             case 0:
-                syaVar.e2();
-                return;
-            case 1:
-                syaVar.onBackPressed();
-                return;
-            case 2:
-                syaVar.U1(false);
-                return;
-            case 3:
-                syaVar.g2();
-                return;
-            case 4:
-                syaVar.onBackPressed();
+                tza tzaVar = this.b;
+                tzaVar.getClass();
+                gl.d3(new axa(tzaVar, (hd) obj, tLObject, this.c, this.d, this.e, tL_error));
                 return;
             default:
-                syaVar.Y1();
+                gl.d3(new axa(this.b, tLObject, this.c, this.d, (phc) obj, tL_error, this.e));
                 return;
         }
+    }
+
+    public uwa(tza tzaVar, hd hdVar, long j, long j2, long j3) {
+        this.b = tzaVar;
+        this.f = hdVar;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

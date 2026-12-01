@@ -1,3 +1,5 @@
 package defpackage;
-public interface wl5 {
+
+import android.os.IInterface;
+public interface wl5 extends IInterface {
 }

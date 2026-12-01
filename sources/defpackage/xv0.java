@@ -1,34 +1,15 @@
 package defpackage;
-public final class xv0 implements m22, fw4, fd {
-    public final xw0 a;
 
-    public xv0(xw0 xw0Var) {
-        this.a = xw0Var;
+import android.webkit.DownloadListener;
+public final class xv0 implements DownloadListener {
+    public final yv0 a;
+
+    public xv0(yv0 yv0Var) {
+        this.a = yv0Var;
     }
 
     @Override
-    public final void d(boolean z) {
-        xw0 xw0Var = this.a;
-        if (xw0Var.f0 && z) {
-            return;
-        }
-        xw0Var.m(true);
-    }
-
-    @Override
-    public final Object k(Object obj) {
-        boolean z;
-        Void r1 = (Void) obj;
-        if (this.a.f.getKeyboardHeight() >= hl.M(20.0f)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void u(id idVar, int i) {
-        this.a.m(false);
+    public final void onDownloadStart(java.lang.String r12, java.lang.String r13, java.lang.String r14, java.lang.String r15, long r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xv0.onDownloadStart(java.lang.String, java.lang.String, java.lang.String, java.lang.String, long):void");
     }
 }

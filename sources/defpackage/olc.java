@@ -1,64 +1,67 @@
 package defpackage;
 
-import android.app.Application;
-import java.lang.reflect.InvocationTargetException;
-public final class olc extends sh5 {
-    public static olc H;
-    public static final ak2 I = new ak2((byte) 29);
-    public final Application G;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
+public final class olc extends AsyncTask {
+    public int a = 0;
+    public final rlc b;
 
-    public olc(Application application) {
-        super((byte) 29);
-        this.G = application;
+    public olc(rlc rlcVar) {
+        this.b = rlcVar;
     }
 
     @Override
-    public final mlc f(Class cls, o23 o23Var) {
-        o23Var.getClass();
-        if (this.G != null) {
-            return g(cls);
-        }
-        Application application = (Application) o23Var.b(I);
-        if (application != null) {
-            return l(cls, application);
-        }
-        if (!il.class.isAssignableFrom(cls)) {
-            return jve.a(cls);
-        }
-        wd6.i("CreationExtras must have an application by `APPLICATION_KEY`");
-        return null;
-    }
-
-    @Override
-    public final mlc g(Class cls) {
-        Application application = this.G;
-        if (application != null) {
-            return l(cls, application);
-        }
-        fhc.f("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
-        return null;
-    }
-
-    public final mlc l(Class cls, Application application) {
-        if (il.class.isAssignableFrom(cls)) {
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        rlc rlcVar = this.b;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
             try {
-                mlc mlcVar = (mlc) cls.getConstructor(Application.class).newInstance(application);
-                mlcVar.getClass();
-                return mlcVar;
-            } catch (IllegalAccessException e) {
-                bv9.g("Cannot create an instance of ", cls, e);
-                return null;
-            } catch (InstantiationException e2) {
-                bv9.g("Cannot create an instance of ", cls, e2);
-                return null;
-            } catch (NoSuchMethodException e3) {
-                bv9.g("Cannot create an instance of ", cls, e3);
-                return null;
-            } catch (InvocationTargetException e4) {
-                bv9.g("Cannot create an instance of ", cls, e4);
-                return null;
+                frameAtTime = rlcVar.r.getFrameAtTime(rlcVar.y * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime != null) {
+                        Bitmap createBitmap = Bitmap.createBitmap(rlcVar.E, rlcVar.F, frameAtTime.getConfig());
+                        Canvas canvas = new Canvas(createBitmap);
+                        float max = Math.max(rlcVar.E / frameAtTime.getWidth(), rlcVar.F / frameAtTime.getHeight());
+                        int width = (int) (frameAtTime.getWidth() * max);
+                        int height = (int) (frameAtTime.getHeight() * max);
+                        canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((rlcVar.E - width) / 2, (rlcVar.F - height) / 2, width, height), (Paint) null);
+                        frameAtTime.recycle();
+                        return createBitmap;
+                    }
+                    return frameAtTime;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                zd4.g(e, true);
+                return bitmap;
             }
         }
-        return jve.a(cls);
+        return null;
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (!isCancelled()) {
+            rlc rlcVar = this.b;
+            rlcVar.w.add(bitmap);
+            rlcVar.invalidate();
+            int i = this.a;
+            if (i < rlcVar.G) {
+                rlcVar.b(i + 1);
+            } else {
+                rlcVar.P = true;
+            }
+        }
     }
 }

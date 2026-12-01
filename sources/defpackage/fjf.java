@@ -1,19 +1,23 @@
 package defpackage;
-public final class fjf extends aof {
+public final class fjf extends zof {
     private static final fjf zzb;
     private int zzd;
-    private long zze;
-    private long zzf;
-    private iof zzg = wpf.d;
+    private boolean zze;
+    private boolean zzf;
+    private int zzg;
+    private int zzi;
+    private int zzj;
+    private String zzh = "";
+    private String zzk = "";
 
     static {
         fjf fjfVar = new fjf();
         zzb = fjfVar;
-        aof.e(fjf.class, fjfVar);
+        zof.e(fjf.class, fjfVar);
     }
 
     @Override
-    public final Object h(int i, aof aofVar) {
+    public final Object h(int i, zof zofVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +28,11 @@ public final class fjf extends aof {
                         }
                         return zzb;
                     }
-                    return new znf(zzb);
+                    return new yof(zzb);
                 }
                 return new fjf();
             }
-            return new xpf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဂ\u0000\u0002ဂ\u0001\u0003\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", ijf.class});
+            return new wqf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003င\u0002\u0004ဈ\u0003\u0005င\u0004\u0006င\u0005\u0007ဈ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", "zzj", "zzk"});
         }
         return (byte) 1;
     }

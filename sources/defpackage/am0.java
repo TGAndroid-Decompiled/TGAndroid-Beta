@@ -1,77 +1,63 @@
 package defpackage;
-
-import android.os.Bundle;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PrivacyControlActivity;
-public final class am0 implements Runnable {
+public final class am0 implements yl0 {
     public final byte a;
-    public final int b;
-    public final long c;
+    public final vsb b;
 
-    public am0(int i, long j, byte b) {
+    public am0(vsb vsbVar, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = j;
+        this.b = vsbVar;
     }
 
     @Override
-    public final void run() {
+    public final int l(vsb vsbVar, boolean z) {
+        float f;
+        float f2;
+        int i;
+        float f3;
+        int i2;
         byte b = this.a;
-        long j = this.c;
-        int i = this.b;
+        vsb vsbVar2 = this.b;
         switch (b) {
             case 0:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(cv1.ea(i, j));
-                    return;
+                if (!ezd.d(yfc.t0, vsbVar2)) {
+                    return yn2.o(zsb.v0(zsb.Je, vsbVar), 255);
                 }
-                return;
+                if (mb6.e(262144)) {
+                    f = 0.85f;
+                } else {
+                    f = 0.76f;
+                }
+                return zsb.p1(f, zsb.v0(zsb.Je, vsbVar));
             case 1:
-                kba.B(i).q0(iba.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
-                return;
-            case 2:
-                try {
-                    SQLitePreparedStatement executeFast = uh7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
-                    executeFast.requery();
-                    executeFast.bindLong(1, j);
-                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
+                if (!ezd.d(yfc.t0, vsbVar2)) {
+                    if (z) {
+                        i = zsb.s8;
+                    } else {
+                        i = zsb.Te;
+                    }
+                    return yn2.o(zsb.v0(i, vsbVar), 255);
                 }
+                if (mb6.e(262144)) {
+                    f2 = 0.85f;
+                } else {
+                    f2 = 0.76f;
+                }
+                return zsb.p1(f2, zsb.v0(zsb.Te, vsbVar));
             default:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    if (j >= 0) {
-                        S2.presentFragment(new PrivacyControlActivity(10, false));
-                        return;
+                if (!ezd.d(yfc.t0, vsbVar2)) {
+                    if (z) {
+                        i2 = zsb.s8;
+                    } else {
+                        i2 = zsb.Te;
                     }
-                    long j2 = -j;
-                    if (gd2.V(ef7.s1(i).M0(Long.valueOf(j2)))) {
-                        S2.presentFragment(new tm8(j2));
-                        return;
-                    }
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", j2);
-                    bundle.putInt("type", 3);
-                    lg2 lg2Var = new lg2(bundle);
-                    lg2Var.A0(ef7.s1(i).N0(j2));
-                    S2.presentFragment(lg2Var);
-                    return;
+                    return yn2.o(zsb.v0(i2, vsbVar), 255);
                 }
-                return;
+                if (mb6.e(262144)) {
+                    f3 = 0.85f;
+                } else {
+                    f3 = 0.76f;
+                }
+                return zsb.p1(f3, zsb.v0(zsb.Te, vsbVar));
         }
-    }
-
-    public am0(long j, int i, byte b) {
-        this.a = b;
-        this.c = j;
-        this.b = i;
     }
 }

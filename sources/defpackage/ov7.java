@@ -1,9 +1,72 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public final class ov7 extends kz4 {
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+import java.io.EOFException;
+public final class ov7 {
+    public short a;
+    public long b;
+    public short c;
+    public int d;
+    public int e;
+    public final int[] f = new int[255];
+    public final j28 g = new j28(255);
+
+    public final boolean a(ic3 ic3Var, boolean z) {
+        boolean z2;
+        boolean z3;
+        this.a = (short) 0;
+        this.b = 0L;
+        this.c = (short) 0;
+        this.d = 0;
+        this.e = 0;
+        j28 j28Var = this.g;
+        j28Var.K(27);
+        try {
+            z2 = ic3Var.d(j28Var.a, 0, 27, z);
+        } catch (EOFException e) {
+            if (z) {
+                z2 = false;
+            } else {
+                throw e;
+            }
+        }
+        if (z2 && j28Var.C() == 1332176723) {
+            if (j28Var.A() != 0) {
+                if (!z) {
+                    throw m28.d("unsupported bit stream revision");
+                }
+            } else {
+                this.a = j28Var.A();
+                this.b = j28Var.p();
+                j28Var.r();
+                j28Var.r();
+                j28Var.r();
+                ?? A = j28Var.A();
+                this.c = A;
+                this.d = A + 27;
+                j28Var.K(A);
+                try {
+                    z3 = ic3Var.d(j28Var.a, 0, this.c, z);
+                } catch (EOFException e2) {
+                    if (z) {
+                        z3 = false;
+                    } else {
+                        throw e2;
+                    }
+                }
+                if (z3) {
+                    for (int i = 0; i < this.c; i++) {
+                        int A2 = j28Var.A();
+                        this.f[i] = A2;
+                        this.e += A2;
+                    }
+                    return true;
+                }
+            }
+        }
         return false;
+    }
+
+    public final boolean b(defpackage.ic3 r9, long r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ov7.b(ic3, long):boolean");
     }
 }

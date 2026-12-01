@@ -1,22 +1,26 @@
 package defpackage;
-public final class tx5 extends wt4 implements mt4 {
-    public static final tx5 a = new wt4(3, wx5.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public abstract class tx5 {
+    public static final Integer a;
 
-    @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        wx5 wx5Var = (wx5) obj;
-        if (obj2 == null) {
-            int i = wx5.c;
-            do {
-                v = wx5Var.v();
-                if (!(v instanceof kr5)) {
-                    throw null;
-                }
-            } while (wx5Var.K(v) < 0);
-            yue.c(wx5Var, true, new qx5(wx5Var));
-            throw null;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
         }
-        throw new ClassCastException();
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

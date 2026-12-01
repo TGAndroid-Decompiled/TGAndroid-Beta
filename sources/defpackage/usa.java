@@ -1,39 +1,91 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class usa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final vsa g;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import javax.net.SocketFactory;
+public final class usa extends Thread {
+    public final oda a;
+    public final SocketFactory b;
+    public final InetSocketAddress c;
+    public final short d;
+    public final dd e;
+    public final dd f;
 
-    public usa(vsa vsaVar) {
-        this.g = vsaVar;
+    public usa(oda odaVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, dd ddVar, dd ddVar2) {
+        this.a = odaVar;
+        this.b = socketFactory;
+        this.c = inetSocketAddress;
+        this.d = i;
+        this.e = ddVar;
+        this.f = ddVar2;
     }
 
-    public final void a(long j, boolean z) {
-        RectF rectF;
-        vsa vsaVar = this.g;
-        RectF rectF2 = vsaVar.a;
-        e8d e8dVar = Utilities.c;
-        this.e = j + 2000 + e8dVar.nextInt(1000);
-        if (z) {
-            rectF = vsaVar.b;
-        } else {
-            rectF = rectF2;
+    public final void a(Exception exc) {
+        boolean z;
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                return;
+            }
+            this.a.G(exc);
+            ((CountDownLatch) this.f.c).countDown();
         }
-        float abs = Math.abs(((int) e8dVar.nextLong()) % rectF.width()) + rectF.left;
-        float f = rectF.top;
-        this.a = abs;
-        this.b = Math.abs(((int) e8dVar.nextLong()) % rectF.height()) + f;
-        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        e8dVar.nextInt(50);
-        this.f = 0.0f;
+    }
+
+    public final void b(Socket socket) {
+        boolean z;
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                return;
+            }
+            this.a.I(this, socket);
+            ((CountDownLatch) this.f.c).countDown();
+        }
+    }
+
+    @Override
+    public final void run() {
+        boolean z;
+        Socket socket = null;
+        try {
+            dd ddVar = this.e;
+            if (ddVar != null) {
+                ((CountDownLatch) ddVar.c).await(ddVar.b, TimeUnit.MILLISECONDS);
+            }
+            oda odaVar = this.a;
+            synchronized (odaVar) {
+                if (((Socket) odaVar.c) != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            if (!z) {
+                socket = this.b.createSocket();
+                int i = qw9.a;
+                socket.connect(this.c, this.d);
+                b(socket);
+            }
+        } catch (Exception e) {
+            a(e);
+            if (socket != null) {
+                try {
+                    socket.close();
+                } catch (IOException unused) {
+                }
+            }
+        }
     }
 }

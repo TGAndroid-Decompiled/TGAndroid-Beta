@@ -1,28 +1,13 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class nl5 implements pl5, IInterface {
-    public final IBinder a;
+import java.util.Map;
+public final class nl5 extends ll5 {
+    public final int c;
+    public final Map d;
 
-    public nl5(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public nl5(int i, q83 q83Var, Map map) {
+        super(jm9.j(i, "Response code: "), q83Var, 2004);
+        this.c = i;
+        this.d = map;
     }
 }

@@ -1,46 +1,17 @@
 package defpackage;
-public final class vce extends bde {
-    public final transient int r;
-    public final transient int s;
-    public final bde w;
+public final class vce implements dv7 {
+    public static final vce a = new Object();
 
-    public vce(bde bdeVar, int i, int i2) {
-        super((byte) 5);
-        this.w = bdeVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)));
     }
 
     @Override
-    public final Object get(int i) {
-        yaf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override
-    public final bde subList(int i, int i2) {
-        yaf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,154 +1,174 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ProfileActivity;
-public final class r20 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Object b;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+public final class r20 extends pb9 {
+    public final Activity c;
+    public ArrayList d = new ArrayList();
+    public String e;
+    public p20 f;
+    public boolean h;
+    public final s20 n;
 
-    public r20(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public r20(s20 s20Var, Activity activity) {
+        this.n = s20Var;
+        this.c = activity;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        e30 e30Var;
-        String str;
-        byte b = this.a;
-        int i2 = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bt9 bt9Var = (bt9) obj;
-                bt9Var.getClass();
-                w44 w44Var = gmd.c;
-                if (i == 0) {
-                    e30Var = e30.a;
-                } else {
-                    e30Var = e30.b;
-                }
-                w44Var.b(e30Var);
-                ((s20) bt9Var.c).g(2);
-                return;
-            case 1:
-                gk3 gk3Var = (gk3) obj;
-                if (i == 0) {
-                    uh7 messagesStorage = gk3Var.getMessagesStorage();
-                    messagesStorage.a.c(new lf7(messagesStorage, 1, (byte) 2));
-                    return;
-                } else if (i != 1 || gk3Var.f0 == null) {
-                    return;
-                } else {
-                    while (true) {
-                        fk3[] fk3VarArr = gk3Var.f0;
-                        if (i2 < fk3VarArr.length) {
-                            fk3 fk3Var = fk3VarArr[i2];
-                            if (fk3Var.s == 0 && fk3Var.getVisibility() == 0) {
-                                ag3 m3 = gk3.m3(gk3Var.f0[i2]);
-                                ck3 ck3Var = gk3Var.f0[i2].a;
-                                int i3 = ck3.C3;
-                                ck3Var.F1(true, m3);
-                            }
-                            i2++;
-                        } else {
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 2:
-                zj6 zj6Var = (zj6) obj;
-                if (i == 0) {
-                    g11.a = !g11.a;
-                    a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", g11.a).commit();
-                    e31 b0 = e31.b0(zj6Var.h0);
-                    if (g11.a) {
-                        str = "Logs enabled.";
-                    } else {
-                        str = "Logs disabled.";
-                    }
-                    b0.Q(2131623982, 36, str).j();
-                    if (g11.a) {
-                        tn8.q(a.s, new StringBuilder("app start time = "));
-                        try {
-                            ed4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
-                            return;
-                        } catch (Exception e) {
-                            ed4.g(e, true);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                ProfileActivity.l3(zj6Var.h0.getParentActivity(), false);
-                return;
-            case 3:
-                g48 g48Var = (g48) obj;
-                if (i == 0) {
-                    g48Var.x = "male";
-                    g48Var.Z[4].setText(xd6.M0(2131747227, null));
-                    return;
-                } else if (i == 1) {
-                    g48Var.x = "female";
-                    g48Var.Z[4].setText(xd6.M0(2131747288, null));
-                    return;
-                } else {
-                    return;
-                }
-            case 4:
-                ((VoIPService) obj).lambda$toggleSpeakerphoneOrShowRouteSheet$90(dialogInterface, i);
-                return;
-            default:
-                km2 km2Var = (km2) obj;
-                d0d d0dVar = (d0d) km2Var.e;
-                Activity activity = (Activity) km2Var.c;
-                try {
-                    if (i == 0) {
-                        try {
-                            Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
-                            File r0 = hl.r0(null, false);
-                            if (r0 != null) {
-                                if (Build.VERSION.SDK_INT >= 24) {
-                                    a.d();
-                                    intent.putExtra("output", FileProvider.c(activity, "org.telegram.messenger.beta.provider", r0));
-                                    intent.addFlags(2);
-                                    intent.addFlags(1);
-                                } else {
-                                    intent.putExtra("output", Uri.fromFile(r0));
-                                }
-                                km2Var.b = r0.getAbsolutePath();
-                            }
-                            activity.startActivityForResult(intent, 10);
-                            return;
-                        } catch (Exception e2) {
-                            ed4.g(e2, true);
-                            return;
-                        }
-                    } else if (i == 1) {
-                        km2Var.C();
-                        return;
-                    } else if (i == 2) {
-                        d0dVar.a();
-                        return;
-                    } else if (i == 3) {
-                        d0dVar.b(null, null, false);
-                        return;
-                    } else {
-                        return;
-                    }
-                } catch (Exception e3) {
-                    ed4.g(e3, true);
-                    return;
-                }
+    public final boolean D(vc9 vc9Var) {
+        if (this.n.k2 && vc9Var.b() == 0) {
+            return false;
         }
+        return true;
+    }
+
+    public final void E(String str) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        if (str == null) {
+            this.e = null;
+            this.d.clear();
+            f();
+            return;
+        }
+        zp3 zp3Var = Utilities.g;
+        p20 p20Var = new p20(this, str, (byte) 0);
+        this.f = p20Var;
+        zp3Var.d(p20Var, 300L);
+    }
+
+    @Override
+    public final int b() {
+        int size;
+        s20 s20Var = this.n;
+        boolean z = s20Var.k2;
+        if (s20Var.l1) {
+            size = this.d.size();
+        } else if (s20Var.m2.size() > 1) {
+            size = s20Var.m2.size();
+        } else {
+            return 0;
+        }
+        return size + (z ? 1 : 0);
+    }
+
+    @Override
+    public final int d(int i) {
+        if (this.n.k2 && i == 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        boolean z2;
+        super.f();
+        s20 s20Var = this.n;
+        View view = s20Var.k1;
+        a20 a20Var = s20Var.n1;
+        int i = 0;
+        if (s20Var.m2.size() > 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.h) {
+            if (s20Var.m2.size() > 1) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            this.h = z2;
+            if (z2) {
+                a20Var.setVisibility(0);
+                a20Var.setTranslationY(gl.q.y);
+                a20Var.animate().translationY(0.0f).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                    public final r20 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        byte b = r2;
+                        r20 r20Var = this.b;
+                        switch (b) {
+                            case 0:
+                                r20Var.n.b.invalidate();
+                                return;
+                            default:
+                                r20Var.n.b.invalidate();
+                                return;
+                        }
+                    }
+                }).setDuration(420L).setInterpolator(q53.h).start();
+            } else {
+                a20Var.animate().translationY(gl.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                    public final r20 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        byte b = r2;
+                        r20 r20Var = this.b;
+                        switch (b) {
+                            case 0:
+                                r20Var.n.b.invalidate();
+                                return;
+                            default:
+                                r20Var.n.b.invalidate();
+                                return;
+                        }
+                    }
+                }).setDuration(420L).setInterpolator(q53.h).withEndAction(new rz(this, (byte) 4)).start();
+            }
+        }
+        int size = s20Var.m2.size();
+        v10 v10Var = s20Var.t1;
+        if (size > 1) {
+            xtb.h(zsb.Ij, s20Var.H0, v10Var);
+            view.setVisibility(0);
+            a20Var.setPadding(0, a20Var.getPaddingTop(), 0, gl.M(231.0f));
+        } else {
+            xtb.h(zsb.Ij, s20Var.H0, v10Var);
+            view.setVisibility(0);
+            a20Var.setPadding(0, a20Var.getPaddingTop(), 0, 0);
+        }
+        s20Var.q1.setVisibility((s20Var.m1 && s20Var.p1.b() == 0) ? 8 : 8);
+        s20Var.O0();
+    }
+
+    @Override
+    public final void t(defpackage.vc9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r20.t(vc9, int):void");
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        Activity activity = this.c;
+        int i2 = 1;
+        if (i == 1) {
+            u72 u72Var = new u72(activity, (byte) 3);
+            u72Var.setTag(-33024);
+            return new vc9(u72Var);
+        }
+        if (MediaController.z().D0 == null) {
+            i2 = 0;
+        }
+        return new vc9(new t20(i2, this.n.H0, activity));
     }
 }

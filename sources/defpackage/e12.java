@@ -1,128 +1,192 @@
 package defpackage;
-public final class e12 extends hb {
-    public final f12 x;
 
-    public e12(f12 f12Var, f12 f12Var2) {
-        super(f12Var2);
-        this.x = f12Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.util.SparseIntArray;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class e12 extends qb9 {
+    public final qm0 f3;
+    public final qm0 g3;
+    public final Paint h3;
+    public final Paint i3;
+    public boolean j3;
+    public boolean k3;
+    public final j22 l3;
+
+    public e12(j22 j22Var, Context context) {
+        super(context, null);
+        this.l3 = j22Var;
+        q53 q53Var = q53.h;
+        this.f3 = new qm0(320L, this, q53Var);
+        this.g3 = new qm0(320L, this, q53Var);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, gl.M(8.0f), 0.0f, new int[]{0, -16777216}, (float[]) null, tileMode);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, gl.M(8.0f), 0.0f, new int[]{-16777216, 0}, (float[]) null, tileMode);
+        Paint paint = new Paint(1);
+        this.h3 = paint;
+        Paint paint2 = new Paint(1);
+        this.i3 = paint2;
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
     }
 
     @Override
-    public final boolean b() {
-        a34 a34Var;
-        s12 s12Var = this.x.r0;
-        if ((!s12Var.J || s12Var.r2) && s12Var.p3) {
-            k12 k12Var = s12Var.v2;
-            if (k12Var == s12Var.g2 || k12Var == s12Var.h2 || s12Var.V0().m()) {
-                k12 k12Var2 = s12Var.v2;
-                h72 h72Var = s12Var.g2;
-                if (k12Var2 != h72Var || ((a34Var = h72Var.F) != null && a34Var.getVisibility() == 0)) {
-                    k12 k12Var3 = s12Var.v2;
-                    h72 h72Var2 = s12Var.h2;
-                    if (k12Var3 == h72Var2) {
-                        a34 a34Var2 = h72Var2.F;
-                        if (a34Var2 != null && a34Var2.getVisibility() == 0) {
-                            return false;
-                        }
-                        return true;
-                    }
-                } else {
-                    return true;
-                }
-            } else {
-                return true;
-            }
-        }
-        return false;
+    public final void dispatchDraw(Canvas canvas) {
+        this.k3 = false;
+        this.j3 = false;
+        super.dispatchDraw(canvas);
+        this.f3.a(this.j3, true);
+        this.g3.a(this.k3, true);
     }
 
     @Override
-    public final void e(float f, float f2, boolean z) {
-        float f3;
-        f12 f12Var = this.x;
-        s12 s12Var = f12Var.r0;
-        s12Var.i4 = f;
-        float f4 = s12Var.a4;
-        float f5 = 0.0f;
-        if (f4 > 0.0f) {
-            if (s12Var.v2 == s12Var.q2 && !z) {
-                f3 = f2;
-            } else {
-                f3 = 1.0f - f2;
-            }
-            f = se4.A(f4, s12Var.b4, f3, f);
-            s12Var.i4 = f;
-        }
-        s12Var.U2.setTranslationY(f);
-        s12Var.X2.setTranslationY(s12Var.i4);
-        r7 r7Var = s12Var.b3;
-        if (r7Var != null) {
-            r7Var.setTranslationY(s12Var.i4);
-        }
-        r7 r7Var2 = s12Var.Z2;
-        if (r7Var2 != null) {
-            r7Var2.setTranslationY(s12Var.X2.getTranslationY());
-        }
-        ni5 ni5Var = s12Var.a3;
-        if (ni5Var != null) {
-            ni5Var.setTranslationY(s12Var.X2.getTranslationY());
-        }
-        s12Var.c3.setTranslationY(s12Var.i4);
-        s12Var.L1(0);
-        if (s12Var.v2 != s12Var.q2) {
-            f5 = s12Var.i4;
-        }
-        s12Var.F0 = f5;
-        s12Var.c.invalidate();
-        f12Var.invalidate();
-        s12Var.A2.invalidate();
-        s12Var.F1();
-        k12 k12Var = s12Var.v2;
-        if (k12Var != null) {
-            k12Var.n(s12Var.i4, f2);
-        }
-    }
-
-    @Override
-    public final void f() {
-        int i;
-        s12 s12Var = this.x.r0;
-        s12Var.I1(s12Var.v2, 0);
-        s12Var.Z3 = s12Var.Y3[0];
-        s12Var.v2.y();
-        if ((s12Var.v2 instanceof o22) && !s12Var.A3) {
-            if (s12Var.d) {
-                i = hl.M(84.0f);
-            } else {
-                i = 0;
-            }
-            for (int i2 = 0; i2 < s12Var.u2.size(); i2++) {
-                ((o22) s12Var.u2.valueAt(i2)).setMeasureOffsetY(i);
-            }
-        }
-    }
-
-    @Override
-    public final void g(int i, boolean z) {
-        int i2;
-        f12 f12Var = this.x;
-        s12 s12Var = f12Var.r0;
-        int i3 = s12Var.Z3;
-        if (i3 > 0 && i3 != (i2 = s12Var.Y3[0]) && (z || s12Var.v2 == s12Var.q2)) {
-            s12Var.a4 = i3;
-            s12Var.b4 = i2;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z;
+        boolean z2;
+        float x = view.getX();
+        float width = view.getWidth() + x;
+        boolean z3 = true;
+        if (x < gl.M(10.0f)) {
+            z = true;
         } else {
-            s12Var.a4 = -1.0f;
+            z = false;
         }
-        f12Var.invalidate();
-        if ((s12Var.v2 instanceof o22) && !s12Var.A3) {
-            p02 p02Var = s12Var.u3;
-            if (z) {
-                p02Var.setVisibility(8);
+        if (width > getMeasuredWidth() - gl.M(10.0f)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z && !z2) {
+            z3 = false;
+        }
+        this.j3 |= z;
+        this.k3 |= z2;
+        canvas.save();
+        if (z3) {
+            canvas.clipRect(gl.M(19.0f), 0, getMeasuredWidth() - gl.M(19.0f), getMeasuredHeight());
+        }
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        if (z) {
+            float M = gl.M(11.0f);
+            canvas.saveLayer(M, getPaddingTop(), gl.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
+            super.drawChild(canvas, view, j);
+            canvas.save();
+            canvas.translate(rw6.B(1.0f, this.f3.e, gl.M(8.0f), M), 0.0f);
+            canvas.drawPaint(this.h3);
+            canvas.restore();
+            canvas.restore();
+        }
+        if (z2) {
+            float measuredWidth = getMeasuredWidth() - gl.M(19.0f);
+            canvas.saveLayer(measuredWidth, getPaddingTop(), getMeasuredWidth() - gl.M(11.0f), getMeasuredHeight() - getPaddingBottom(), null);
+            super.drawChild(canvas, view, j);
+            canvas.save();
+            canvas.translate(nf4.A(1.0f, this.g3.e, gl.M(8.0f), measuredWidth), 0.0f);
+            canvas.drawPaint(this.i3);
+            canvas.restore();
+            canvas.restore();
+        }
+        return drawChild;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        c22 c22Var = this.l3.E2;
+        if (c22Var != null) {
+            int b = c22Var.b();
+            int i3 = 0;
+            for (int i4 = 0; i4 < b; i4++) {
+                j22 j22Var = c22Var.Q;
+                int i5 = j22Var.N2;
+                SparseIntArray sparseIntArray = c22Var.L;
+                int i6 = sparseIntArray.get(i4, -1);
+                if (i6 < 0) {
+                    z12 z12Var = c22Var.M;
+                    if (z12Var == null) {
+                        z12Var = new z12(j22Var, c22Var.c);
+                        c22Var.M = z12Var;
+                    }
+                    j25 j25Var = z12Var.a;
+                    String str = "";
+                    TLRPC.User user = null;
+                    if (c22Var.d(i4) == 1) {
+                        int i7 = c22Var.e;
+                        if (i4 >= i7 && i4 < c22Var.f) {
+                            str = ((TLRPC.TL_attachMenuBot) c22Var.h.get(i4 - i7)).short_name;
+                        } else {
+                            int i8 = i4 - c22Var.K;
+                            ArrayList arrayList = nv6.d0(i5).k1;
+                            if (i8 >= 0 && i8 < arrayList.size()) {
+                                user = fg7.s1(i5).X1(Long.valueOf(((TLRPC.TL_topPeer) arrayList.get(i8)).peer.user_id));
+                            }
+                            if (user != null) {
+                                str = pw2.m(0, user.first_name, user.last_name);
+                            }
+                        }
+                    } else if (i4 == c22Var.d) {
+                        str = ue6.M0(2131752195, null);
+                    } else if (i4 == c22Var.r) {
+                        str = ue6.M0(2131742837, null);
+                    } else if (i4 == c22Var.n) {
+                        str = ue6.M0(2131752197, null);
+                    } else if (i4 == c22Var.F) {
+                        str = ue6.M0(2131752177, null);
+                    } else if (i4 == c22Var.s) {
+                        str = ue6.M0(2131753937, null);
+                    } else if (i4 == c22Var.w) {
+                        str = ue6.M0(2131746904, null);
+                    } else if (i4 == c22Var.y) {
+                        str = ue6.M0(2131753964, null);
+                    } else if (i4 == c22Var.E) {
+                        str = ue6.M0(2131753927, null);
+                    } else if (i4 == c22Var.x) {
+                        str = ue6.M0(2131743754, null);
+                    } else if (i4 == c22Var.G) {
+                        str = ue6.M0(2131752166, null);
+                    } else if (i4 == c22Var.I) {
+                        str = ue6.M0(2131752183, null);
+                    } else if (i4 == c22Var.H) {
+                        str = ue6.M0(2131752196, null);
+                    } else if (i4 == c22Var.J) {
+                        str = ue6.M0(2131753968, null);
+                    }
+                    j25Var.setText(str);
+                    i6 = (int) c22Var.M.a.d();
+                    sparseIntArray.put(i4, i6);
+                }
+                i3 += i6;
+            }
+            c22Var.P = b;
+            if (b > 0 && i3 < size) {
+                int i9 = size - i3;
+                int i10 = i9 / b;
+                c22Var.N = i10;
+                c22Var.O = i9 - (i10 * b);
             } else {
-                p02Var.setVisibility(0);
+                c22Var.N = 0;
+                c22Var.O = 0;
+            }
+            int childCount = getChildCount();
+            for (int i11 = 0; i11 < childCount; i11++) {
+                View childAt = getChildAt(i11);
+                if (childAt instanceof a22) {
+                    ((a22) childAt).a.setAdditionalWidth(c22Var.E(RecyclerView.S(childAt)));
+                }
             }
         }
-        s12Var.v2.z(i, z);
+        super.onMeasure(i, i2);
     }
 }

@@ -1,73 +1,164 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class cn implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.content.DialogInterface;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.r;
+import org.telegram.ui.LaunchActivity;
+public final class cn extends AnimatorListenerAdapter {
     public final byte a;
     public final int b;
-    public final int c;
-    public final Object d;
+    public final Object c;
 
-    public cn(Object obj, int i, int i2, byte b) {
+    public cn(Object obj, int i, byte b) {
         this.a = b;
-        this.d = obj;
+        this.c = obj;
         this.b = i;
-        this.c = i2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                hn hnVar = (hn) obj;
-                hnVar.getClass();
-                hnVar.u(fn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                hnVar.invalidateSelf();
-                return;
-            case 1:
-                int S0 = hl.S0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
-                s59 s59Var = ((be5) obj).f;
-                s59Var.setColorFilter(new PorterDuffColorFilter(S0, PorterDuff.Mode.SRC_IN));
-                xrb.F1(s59Var.getDrawable(), S0 & 620756991, true);
-                return;
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
             case 2:
-                b16 b16Var = (b16) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b16Var.A1.a = fn2.f(floatValue, i2, i);
-                b16Var.S0.invalidate();
-                return;
-            case 3:
-                h08 h08Var = (h08) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h08Var.q1.a = fn2.f(floatValue2, i2, i);
-                h08Var.J0.invalidate();
-                return;
-            case 4:
-                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
-                int i3 = ScrollSlidingTextTabStrip.p0;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                scrollSlidingTextTabStrip.a0 = i2 * floatValue3;
-                scrollSlidingTextTabStrip.b0 = i * floatValue3;
-                scrollSlidingTextTabStrip.a.invalidate();
-                scrollSlidingTextTabStrip.invalidate();
-                return;
-            default:
-                float animatedFraction = valueAnimator.getAnimatedFraction();
-                p8b p8bVar = (p8b) ((tf8) obj).b;
-                p8bVar.m1.setAlpha(animatedFraction);
-                p8bVar.q1.setAlpha(animatedFraction);
-                if (i2 != 0) {
-                    int i4 = (int) ((1.0f - animatedFraction) * i2);
-                    p8bVar.R0(i + i4);
-                    p8bVar.m1.setTranslationY(i4);
+                yx0 yx0Var = (yx0) this.c;
+                AnimatorSet animatorSet = yx0Var.y0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    yx0Var.y0 = null;
+                    yx0Var.z0 = (byte) 0;
                     return;
                 }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = true;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((gn) obj).u(i);
+                return;
+            case 1:
+                ix0 ix0Var = (ix0) obj;
+                Paint paint = ix0Var.R;
+                paint.setColor(i);
+                ix0Var.F();
+                ix0Var.f.invalidate();
+                bw bwVar = ix0Var.Z0;
+                if (bwVar != null) {
+                    if (gl.B(paint.getColor()) > 0.721f) {
+                        z = false;
+                    }
+                    bwVar.b(z, false);
+                    ix0Var.Z0.setBackgroundColor(paint.getColor());
+                }
+                ix0Var.K();
+                return;
+            case 2:
+                yx0 yx0Var = (yx0) obj;
+                AnimatorSet animatorSet = yx0Var.y0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    yx0Var.y0 = null;
+                    yx0Var.z0 = (byte) 0;
+                    DialogInterface.OnClickListener onClickListener = yx0Var.K;
+                    if (onClickListener != null) {
+                        onClickListener.onClick(yx0Var, i);
+                    }
+                    gl.d3(new gs0(this, (byte) 6));
+                }
+                kr7.e().k(100, 512);
+                return;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                sra sraVar = chatActivityEnterView.b2;
+                chatActivityEnterView.p4 = false;
+                chatActivityEnterView.q4 = null;
+                bz1 bz1Var = chatActivityEnterView.V0;
+                if (bz1Var != null) {
+                    if (chatActivityEnterView.I7 == null) {
+                        bz1Var.getLayoutParams().height = i;
+                    }
+                    chatActivityEnterView.V0.setLayerType(0, null);
+                }
+                if (sraVar != null) {
+                    sraVar.requestLayout();
+                    sraVar.setForeground(null);
+                    sraVar.setWillNotDraw(false);
+                }
+                if (chatActivityEnterView.o3 && chatActivityEnterView.U0()) {
+                    chatActivityEnterView.i2(0, chatActivityEnterView.U2, true, true);
+                }
+                bw1 bw1Var = chatActivityEnterView.s0;
+                if (bw1Var != null) {
+                    bw1Var.run();
+                    chatActivityEnterView.s0 = null;
+                }
+                chatActivityEnterView.z4.e();
+                return;
+            case 4:
+                r rVar = (r) obj;
+                if (i == rVar.v0) {
+                    rVar.y.setRotationY(0.0f);
+                    rVar.t0 = true;
+                    rVar.e0 = null;
+                    zd4.b("RoundVideo camera flip visual animation completed: elapsedMs=" + r.b(rVar));
+                    rVar.q();
+                    return;
+                }
+                return;
+            case 5:
+                ((LaunchActivity) obj).D0(i);
+                return;
+            case 6:
+                us8 us8Var = (us8) obj;
+                us8Var.y = -1;
+                us8Var.w = i;
+                us8Var.s = 0.0f;
+                us8Var.V = null;
+                us8Var.e();
+                return;
+            case 7:
+                ox8 ox8Var = (ox8) obj;
+                ox8Var.I = null;
+                ox8Var.Q.e1.delete(i);
+                return;
+            case 8:
+                ua9 ua9Var = (ua9) ((m42) obj).d;
+                ua9Var.b.remove(i);
+                ua9Var.d = true;
+                ua9Var.a.invalidate();
+                return;
+            case 9:
+                bo9 bo9Var = (bo9) obj;
+                bo9Var.a0 = i;
+                bo9Var.b0 = 0.0f;
+                bo9Var.requestLayout();
+                bo9Var.invalidate();
+                return;
+            case 10:
+                jp9 jp9Var = (jp9) obj;
+                jp9Var.d0 = i;
+                jp9Var.e0 = 0.0f;
+                View view = jp9Var.Y;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            default:
+                dma dmaVar = (dma) obj;
+                dmaVar.e.S1.remove(i);
+                dmaVar.a.invalidate();
                 return;
         }
     }

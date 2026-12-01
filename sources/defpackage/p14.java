@@ -1,62 +1,59 @@
 package defpackage;
+public final class p14 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public boolean e;
+    public final byte g;
+    public final gr7 h;
+    public boolean d = false;
+    public long f = -1;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class p14 extends FrameLayout implements qrb {
-    public int a;
-    public boolean b;
-    public final FrameLayout c;
-    public final a34 d;
-
-    public p14(a34 a34Var, Context context) {
-        super(context);
-        this.d = a34Var;
-        usb usbVar = vsb.a;
-        in inVar = new in(getContext(), false, false, false);
-        inVar.b(0.3f, 250L, v43.h);
-        inVar.setTextSize(hl.M(14.0f));
-        inVar.setTypeface(hl.o());
-        int i = xrb.Ji;
-        trb trbVar = a34Var.a2;
-        vsb.U(inVar, i, trbVar);
-        inVar.setGravity(17);
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.c = frameLayout;
-        frameLayout.setBackground(prb.e(a34Var.x(xrb.Fi), 8.0f));
-        frameLayout.addView(inVar, rwe.e(-1, -2, 17));
-        addView(frameLayout, rwe.c(-1.0f, -1));
-        zn8 zn8Var = new zn8(trbVar, getContext(), false);
-        zn8Var.setIcon(2131624312);
-        addView(zn8Var, rwe.c(-1.0f, -1));
+    public p14(gr7 gr7Var, int i, long j, long j2, byte b) {
+        this.g = b;
+        this.h = gr7Var;
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setPadding(hl.M(6.0f), hl.M(11.0f), hl.M(6.0f), hl.M(11.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + hl.M(44.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int x = this.d.x(xrb.Fi);
-            FrameLayout frameLayout = this.c;
-            if (frameLayout != null && (x != this.a || this.b != xrb.I.o())) {
-                this.b = xrb.I.o();
-                this.a = x;
-                xrb.F1(frameLayout.getBackground(), x, false);
-                xrb.F1(frameLayout.getBackground(), prb.b(x), true);
-                frameLayout.invalidate();
+    public final void a() {
+        boolean z;
+        byte b = this.g;
+        gr7 gr7Var = this.h;
+        switch (b) {
+            case 0:
+                w34 w34Var = (w34) gr7Var;
+                if (w34Var.u1 != null && w34Var.getVisibility() == 0 && w34Var.L0) {
+                    z = true;
+                    break;
+                } else {
+                    z = false;
+                    break;
+                }
+                break;
+            default:
+                z = ((v47) gr7Var).N();
+                break;
+        }
+        this.d = z;
+        if (!z) {
+            if (this.e) {
+                fg7.s1(this.a).P4(2, 0, this.b, this.c, null);
             }
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
+            this.f = -1L;
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void b() {
+        if (this.d) {
+            if (this.f == -1) {
+                this.f = System.currentTimeMillis();
+            } else if (System.currentTimeMillis() - this.f > 2000) {
+                this.e = true;
+                this.f = System.currentTimeMillis();
+                fg7.s1(this.a).P4(10, 0, this.b, this.c, null);
+            }
+        }
     }
 }

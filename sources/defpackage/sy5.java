@@ -1,61 +1,14 @@
 package defpackage;
+public final class sy5 extends su4 implements iu4 {
+    public static final sy5 a = new su4(3, uy5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
 
-import j$.util.Objects;
-import java.io.IOException;
-import java.util.Iterator;
-import java.util.List;
-public final class sy5 {
-    public final byte a;
-    public final String b;
-
-    public sy5(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = str;
-                return;
-            default:
-                str.getClass();
-                this.b = str;
-                return;
+    @Override
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        int i = uy5.c;
+        ((uy5) obj).getClass();
+        if (!(obj3 instanceof br2)) {
+            return obj3;
         }
-    }
-
-    public static CharSequence c(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
-        }
-        return obj.toString();
-    }
-
-    public final void a(StringBuilder sb, Iterator it) {
-        try {
-            if (it.hasNext()) {
-                sb.append(c(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) this.b);
-                    sb.append(c(it.next()));
-                }
-            }
-        } catch (IOException e) {
-            j17.c(e);
-        }
-    }
-
-    public final String b(List list) {
-        Iterator it = list.iterator();
-        StringBuilder sb = new StringBuilder();
-        a(sb, it);
-        return sb.toString();
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return "<" + this.b + '>';
-            default:
-                return super.toString();
-        }
+        throw ((br2) obj3).a;
     }
 }

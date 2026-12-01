@@ -1,19 +1,17 @@
 package defpackage;
+public final class ise implements dv7 {
+    public static final ise a = new Object();
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public abstract class ise {
-    public abstract void b();
-
-    public abstract void c(Canvas canvas);
-
-    public boolean d() {
-        return false;
+    static {
+        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public abstract void e(float f);
-
-    public void a(Rect rect, RectF rectF) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

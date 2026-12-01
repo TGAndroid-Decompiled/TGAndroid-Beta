@@ -1,81 +1,67 @@
 package defpackage;
+public final class pq3 extends y1 {
+    public final byte a;
+    public final sk0 b;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-import org.telegram.tgnet.TLRPC;
-public final class pq3 implements hq7 {
-    public final int a;
-    public final File b;
-    public a77 c;
-    public final nq3 d;
-    public final oq3 e;
-    public final mq3 f;
-
-    public pq3(int i, zbb zbbVar, File file, nq3 nq3Var, oq3 oq3Var, mq3 mq3Var) {
-        this.a = i;
-        this.b = file;
-        this.d = nq3Var;
-        this.e = oq3Var;
-        this.f = mq3Var;
-        if (this.c != null) {
-            return;
+    public pq3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new em6();
+                return;
+            default:
+                this.b = new em6();
+                return;
         }
-        lq7.f(i).a(this, lq7.a2);
-        lq7.f(i).a(this, lq7.b2);
-        lq7.f(i).a(this, lq7.c2);
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = 1;
-        tL_message.attachPath = file.getAbsolutePath();
-        this.c = new a77(i, tL_message, null, false, false);
-        zbbVar.s(new lk3(this, (byte) 4));
-    }
-
-    public final void a(boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        int i = this.a;
-        lq7.f(i).n(this, lq7.a2);
-        lq7.f(i).n(this, lq7.b2);
-        lq7.f(i).n(this, lq7.c2);
-        if (z) {
-            MediaController.z().d(this.c);
-        }
-        this.c = null;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.a2) {
-            a77 a77Var = (a77) objArr[0];
-        } else if (i == lq7.b2) {
-            if (((a77) objArr[0]) == this.c) {
-                String str = (String) objArr[1];
-                ((Long) objArr[2]).getClass();
-                long longValue = ((Long) objArr[3]).longValue();
-                Float f = (Float) objArr[4];
-                f.getClass();
-                this.e.a(f);
-                if (longValue > 0) {
-                    this.d.run();
-                    VideoEncodingService videoEncodingService = VideoEncodingService.e;
-                    if (videoEncodingService != null) {
-                        videoEncodingService.stopSelf();
-                    }
-                    a(false);
-                }
-            }
-        } else if (i == lq7.c2 && ((a77) objArr[0]) == this.c) {
-            a(false);
-            try {
-                File file = this.b;
-                if (file != null) {
-                    file.delete();
-                }
-            } catch (Exception unused) {
-            }
-            this.f.run();
+    public final void a(CharSequence charSequence) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final boolean b(sk0 sk0Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.b(sk0Var);
         }
+    }
+
+    @Override
+    public final sk0 e() {
+        byte b = this.a;
+        sk0 sk0Var = this.b;
+        switch (b) {
+            case 0:
+                return (oq3) sk0Var;
+            default:
+                return (isb) sk0Var;
+        }
+    }
+
+    @Override
+    public final boolean f() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.f();
+        }
+    }
+
+    @Override
+    public final tl2 h(tq3 tq3Var) {
+        switch (this.a) {
+            case 0:
+                return tl2.a(tq3Var.b);
+            default:
+                return null;
+        }
+    }
+
+    private final void i(CharSequence charSequence) {
     }
 }

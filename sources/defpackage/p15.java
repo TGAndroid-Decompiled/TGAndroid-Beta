@@ -1,182 +1,208 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-public final class p15 extends Handler {
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final s15 c;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.Build;
+public final class p15 extends y05 {
+    public q15 E;
+    public q15 F;
+    public q15 G;
+    public d25 H;
+    public int I;
+    public short J;
+    public int K;
+    public short L;
+    public final RectF M;
+    public final b25 f;
+    public final k15 h;
+    public final mte n;
+    public final mte r;
+    public mte s;
+    public boolean w = true;
+    public boolean x = true;
+    public int y = 1;
 
-    public p15(s15 s15Var) {
-        this.c = s15Var;
-    }
-
-    public static void a(ky6 ky6Var, int i, Object obj, int i2) {
-        oy6 oy6Var;
-        oy6 oy6Var2;
+    public p15(b25 b25Var) {
+        k15 k15Var;
         boolean z;
-        qy6 qy6Var = ky6Var.a;
-        jy6 jy6Var = ky6Var.b;
-        int i3 = 65280 & i;
-        if (i3 != 256) {
-            if (i3 != 512) {
-                if (i3 == 768 && i == 769) {
-                    jy6Var.l((sy6) obj);
-                    return;
-                }
-                return;
-            }
-            ny6 ny6Var = (ny6) obj;
-            switch (i) {
-                case 513:
-                    jy6Var.a();
-                    return;
-                case 514:
-                    jy6Var.c();
-                    return;
-                case 515:
-                    jy6Var.b();
-                    return;
-                default:
-                    return;
-            }
-        }
-        if (i != 264 && i != 262) {
-            oy6Var = (oy6) obj;
+        mte l15Var;
+        q15 q15Var = q15.b;
+        this.E = q15Var;
+        this.F = q15Var;
+        this.G = q15Var;
+        this.J = (short) 255;
+        this.L = (short) 255;
+        this.M = new RectF();
+        this.f = b25Var;
+        if (b25Var instanceof k15) {
+            k15Var = (k15) b25Var;
         } else {
-            oy6Var = (oy6) ((w08) obj).b;
+            k15Var = null;
         }
-        if (i != 264 && i != 262) {
-            oy6Var2 = null;
+        this.h = k15Var;
+        if (b25Var instanceof f25) {
+            z = true;
         } else {
-            oy6Var2 = (oy6) ((w08) obj).a;
+            z = true;
         }
-        if (oy6Var != null) {
-            boolean z2 = true;
-            if ((ky6Var.d & 2) == 0 && !oy6Var.h(ky6Var.c)) {
-                sy6 sy6Var = qy6.c().u;
-                if (sy6Var == null) {
-                    z = false;
-                } else {
-                    z = sy6Var.d;
-                }
-                z2 = (z && oy6Var.d() && i == 262 && i2 == 3 && oy6Var2 != null) ? true ^ oy6Var2.d() : false;
+        int i = Build.VERSION.SDK_INT;
+        if (z) {
+            if (i >= 29) {
+                l15Var = new m15(this);
+            } else {
+                l15Var = new l15(this, false);
             }
-            if (z2) {
-                switch (i) {
-                    case 257:
-                        jy6Var.d(oy6Var);
-                        return;
-                    case 258:
-                        jy6Var.f(oy6Var);
-                        return;
-                    case 259:
-                        jy6Var.e(oy6Var);
-                        return;
-                    case 260:
-                        jy6Var.k(oy6Var);
-                        return;
-                    case 261:
-                        jy6Var.getClass();
-                        return;
-                    case 262:
-                        jy6Var.h(qy6Var, oy6Var, i2);
-                        return;
-                    case 263:
-                        jy6Var.j(qy6Var, oy6Var, i2);
-                        return;
-                    case 264:
-                        jy6Var.h(qy6Var, oy6Var, i2);
-                        return;
-                    default:
-                        return;
-                }
-            }
+            this.n = l15Var;
+            this.r = l15Var;
+        } else if (i >= 33) {
+            this.n = new o15(this);
+            this.r = new m15(this);
+        } else if (i >= 31) {
+            this.n = new n15(this);
+            this.r = new m15(this);
+        } else {
+            this.n = new l15(this, true);
+            this.r = new l15(this, false);
         }
+        g(this.b);
     }
 
-    public final void b(int i, Object obj) {
-        obtainMessage(i, obj).sendToTarget();
+    public static float k(float f, int i, int i2) {
+        float f2;
+        float f3;
+        return (((float) Math.floor((f - f2) / f3)) * i2) + i;
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        int q;
-        ArrayList arrayList = this.a;
-        s15 s15Var = this.c;
-        ArrayList arrayList2 = s15Var.i;
-        ui8 ui8Var = s15Var.s;
-        int i = message.what;
-        Object obj = message.obj;
-        int i2 = message.arg1;
-        if (i == 259 && s15Var.e().c.equals(((oy6) obj).c)) {
-            s15Var.o(true);
+    public final void a() {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
+            this.s.b();
+            return;
         }
-        int i3 = 0;
-        ArrayList arrayList3 = this.b;
-        if (i != 262) {
-            if (i != 264) {
-                switch (i) {
-                    case 257:
-                        ui8Var.v((oy6) obj);
-                        break;
-                    case 258:
-                        ui8Var.w((oy6) obj);
-                        break;
-                    case 259:
-                        oy6 oy6Var = (oy6) obj;
-                        ui8Var.getClass();
-                        if (oy6Var.c() != ui8Var && (q = ui8Var.q(oy6Var)) >= 0) {
-                            ui8Var.C((ti8) ui8Var.I.get(q));
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                oy6 oy6Var2 = (oy6) ((w08) obj).b;
-                arrayList3.add(oy6Var2);
-                ui8Var.v(oy6Var2);
-                ui8Var.x(oy6Var2);
-            }
+        RectF rectF = this.M;
+        rectF.set(bounds);
+        rectF.offset(this.d, this.e);
+        this.s.a(bounds, rectF);
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p15.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean e() {
+        return this.s.d();
+    }
+
+    @Override
+    public final void f(int i) {
+        this.s.e(i / 255.0f);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void g(a25 a25Var) {
+        mte mteVar;
+        boolean z = a25Var.a;
+        mte mteVar2 = this.r;
+        if (z) {
+            mteVar = this.n;
         } else {
-            oy6 oy6Var3 = (oy6) ((w08) obj).b;
-            ui8Var.x(oy6Var3);
-            if (s15Var.v != null && oy6Var3.d()) {
-                int size = arrayList3.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    Object obj2 = arrayList3.get(i4);
-                    i4++;
-                    ui8Var.w((oy6) obj2);
-                }
-                arrayList3.clear();
-            }
+            mteVar = mteVar2;
         }
-        try {
-            int size2 = arrayList2.size();
-            while (true) {
-                size2--;
-                if (size2 >= 0) {
-                    qy6 qy6Var = (qy6) ((WeakReference) arrayList2.get(size2)).get();
-                    if (qy6Var == null) {
-                        arrayList2.remove(size2);
-                    } else {
-                        arrayList.addAll(qy6Var.b);
-                    }
-                } else {
-                    int size3 = arrayList.size();
-                    while (i3 < size3) {
-                        Object obj3 = arrayList.get(i3);
-                        i3++;
-                        a((ky6) obj3, i, obj, i2);
-                    }
-                    return;
-                }
+        mte mteVar3 = this.s;
+        if (mteVar3 != mteVar) {
+            if (mteVar3 != null) {
+                mteVar3.b();
             }
-        } finally {
-            arrayList.clear();
+            this.s = mteVar;
+            mteVar.e(this.c / 255.0f);
+            if (this.s == mteVar2) {
+                this.x = true;
+            } else {
+                this.w = true;
+            }
+            invalidateSelf();
         }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final boolean j() {
+        mte mteVar = this.s;
+        mteVar.getClass();
+        return !(mteVar instanceof l15);
+    }
+
+    public final LinearGradient l(q15 q15Var, float f, float f2, int i, int i2) {
+        int i3;
+        boolean z;
+        if (q15Var == null) {
+            i3 = -1;
+        } else {
+            i3 = q15Var.a;
+        }
+        float f3 = 0.0f;
+        float f4 = f - 0.0f;
+        float max = Math.max(0.0f, f4 - f2);
+        if (i3 != -1) {
+            max = Math.min(i3, max);
+        }
+        float f5 = 1.0f;
+        float f6 = 1.0f / i2;
+        int i4 = this.y;
+        if (i4 != 1 && i4 != 2) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            f3 = -0.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        float f7 = (f4 + f3) * f6;
+        if (z) {
+            f5 = -1.0f;
+        }
+        float max2 = (Math.max(max * f6, 0.001f) * f5) + f7;
+        int[] iArr = new int[8];
+        c45.a(c45.i, i, iArr);
+        int i5 = this.y;
+        if (i5 != 1 && i5 != 4) {
+            return new LinearGradient(max2, 0.0f, f7, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        }
+        return new LinearGradient(0.0f, max2, 0.0f, f7, iArr, (float[]) null, Shader.TileMode.CLAMP);
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.w = true;
+        this.x = true;
+    }
+
+    @Override
+    public final void updateColors() {
+        d25 d25Var = this.H;
+        if (d25Var != null) {
+            this.I = zsb.p1(this.J / 255.0f, d25Var.b);
+            this.K = zsb.p1(this.L / 255.0f, this.H.b);
+        }
+        this.w = true;
+        this.x = true;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,79 +1,64 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class nr extends LinearLayout implements qrb {
-    public static final int h = 0;
-    public Paint a;
-    public Paint b;
-    public mr c;
-    public TextView d;
-    public float e;
-    public boolean f;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class nr extends qb9 implements gr7 {
+    public ArrayList f3;
+    public a86 g3;
+    public int h3;
 
-    public final void a(float f) {
-        this.e = f;
-        this.f = true;
-        TextView textView = this.d;
-        int w0 = xrb.w0(null, xrb.G6, false);
-        int i = xrb.I6;
-        textView.setTextColor(fn2.f(f, w0, xrb.w0(null, i, false)));
-        Paint paint = this.a;
-        paint.setColor(fn2.f(f, fn2.o(xrb.w0(null, xrb.M6, false), 63), xrb.w0(null, i, false)));
-        paint.setStrokeWidth(Math.max(2, hl.M(hl.S1(0.5f, 2.0f, f))));
-        invalidate();
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = this.e;
-        if (f == f2 && z2) {
-            return;
-        }
-        if (z2) {
-            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-            duration.setInterpolator(rt3.e);
-            duration.addUpdateListener(new g0(this, (byte) 6));
-            duration.start();
-            return;
-        }
-        a(f);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Paint paint = this.a;
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = hl.P;
-        mr mrVar = this.c;
-        rectF.set(mrVar.getLeft() + strokeWidth, mrVar.getTop() + strokeWidth, mrVar.getRight() - strokeWidth, mrVar.getBottom() - strokeWidth);
-        canvas.drawRoundRect(rectF, hl.M(18.0f), hl.M(18.0f), this.b);
-        super.draw(canvas);
-        canvas.drawRoundRect(rectF, hl.M(18.0f), hl.M(18.0f), paint);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            if (this.f && this.d != null) {
-                a(this.e);
+    public final void F1() {
+        ArrayList arrayList = this.f3;
+        arrayList.clear();
+        arrayList.addAll(Arrays.asList(i56.values()));
+        if (fg7.s1(this.h3).M3()) {
+            int i = 0;
+            while (i < arrayList.size()) {
+                if (((i56) arrayList.get(i)).e) {
+                    arrayList.remove(i);
+                    i--;
+                }
+                i++;
             }
-        } catch (Exception e) {
-            ed4.g(e, true);
+        }
+        getAdapter().f();
+        c0();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (qxe.a((i56) arrayList.get(i2))) {
+                this.g3.g1(i2, gl.M(16.0f));
+                return;
+            }
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == kr7.k5) {
+            F1();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        kr7.e().b(this, kr7.k5);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        kr7.e().n(this, kr7.k5);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        c0();
     }
 }

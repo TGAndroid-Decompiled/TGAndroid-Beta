@@ -1,48 +1,37 @@
 package defpackage;
-public final class gze extends jbe {
-    private static final gze zzb;
-    private int zzd;
-    private lse zze;
-    private long zzf;
 
-    static {
-        ?? jbeVar = new jbe();
-        zzb = jbeVar;
-        jbe.k(gze.class, jbeVar);
-    }
-
-    public static void n(gze gzeVar, lse lseVar) {
-        gzeVar.zze = lseVar;
-        gzeVar.zzd |= 1;
-    }
-
-    public static void o(gze gzeVar, long j) {
-        gzeVar.zzd |= 2;
-        gzeVar.zzf = j;
-    }
-
-    public static vye p() {
-        return (vye) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new l9e(zzb);
-                }
-                return new jbe();
-            }
-            return new bke(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+import android.content.Context;
+import android.content.res.Resources;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+public abstract class gze {
+    public static int a(Context context) {
+        boolean z;
+        int i;
+        float fraction;
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
+            z = true;
+        } else {
+            z = false;
         }
-        return (byte) 1;
+        TypedValue typedValue = new TypedValue();
+        Resources resources = context.getResources();
+        if (z) {
+            i = 2131165335;
+        } else {
+            i = 2131165334;
+        }
+        resources.getValue(i, typedValue, true);
+        int i2 = typedValue.type;
+        if (i2 == 5) {
+            fraction = typedValue.getDimension(displayMetrics);
+        } else if (i2 == 6) {
+            int i3 = displayMetrics.widthPixels;
+            fraction = typedValue.getFraction(i3, i3);
+        } else {
+            return -2;
+        }
+        return (int) fraction;
     }
 }

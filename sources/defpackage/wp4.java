@@ -1,43 +1,47 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-public final class wp4 implements Runnable {
+import android.content.Context;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
+public final class wp4 implements Callable {
     public final byte a;
-    public final xp4 b;
+    public final String b;
+    public final Context c;
+    public final int d;
+    public final Object e;
 
-    public wp4(xp4 xp4Var, byte b) {
+    public wp4(String str, Context context, Object obj, int i, byte b) {
         this.a = b;
-        this.b = xp4Var;
+        this.b = str;
+        this.c = context;
+        this.e = obj;
+        this.d = i;
     }
 
     @Override
-    public final void run() {
+    public final Object call() {
         byte b = this.a;
-        xp4 xp4Var = this.b;
+        int i = this.d;
+        Object obj = this.e;
+        Context context = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                ViewParent parent = xp4Var.d.getParent();
-                if (parent != null) {
-                    parent.requestDisallowInterceptTouchEvent(true);
-                    return;
-                }
-                return;
+                Object[] objArr = {(tp4) obj};
+                ArrayList arrayList = new ArrayList(1);
+                Object obj2 = objArr[0];
+                Objects.requireNonNull(obj2);
+                arrayList.add(obj2);
+                return zp4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
             default:
-                xp4Var.a();
-                View view = xp4Var.d;
-                if (view.isEnabled() && !view.isLongClickable() && xp4Var.c()) {
-                    view.getParent().requestDisallowInterceptTouchEvent(true);
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                    view.onTouchEvent(obtain);
-                    obtain.recycle();
-                    xp4Var.h = true;
-                    return;
+                try {
+                    return zp4.b(str, context, (List) obj, i);
+                } catch (Throwable unused) {
+                    return new yp4(-3);
                 }
-                return;
         }
     }
 }

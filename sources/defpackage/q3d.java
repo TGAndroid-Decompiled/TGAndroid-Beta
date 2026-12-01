@@ -1,88 +1,291 @@
 package defpackage;
-public abstract class q3d {
-    public static final co a;
-    public static final co b;
-    public static final co c;
-    public static final co d;
-    public static final co e;
 
-    static {
-        new co("VISUAL_STATE_CALLBACK", "VISUAL_STATE_CALLBACK", (byte) 0);
-        new co("OFF_SCREEN_PRERASTER", "OFF_SCREEN_PRERASTER", (byte) 0);
-        new co("SAFE_BROWSING_ENABLE", "SAFE_BROWSING_ENABLE", (byte) 3);
-        new co("DISABLED_ACTION_MODE_MENU_ITEMS", "DISABLED_ACTION_MODE_MENU_ITEMS", (byte) 1);
-        new co("START_SAFE_BROWSING", "START_SAFE_BROWSING", (byte) 4);
-        new co("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new co("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new co("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new co("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new co("SAFE_BROWSING_PRIVACY_POLICY_URL", "SAFE_BROWSING_PRIVACY_POLICY_URL", (byte) 4);
-        new co("SERVICE_WORKER_BASIC_USAGE", "SERVICE_WORKER_BASIC_USAGE", (byte) 1);
-        new co("SERVICE_WORKER_CACHE_MODE", "SERVICE_WORKER_CACHE_MODE", (byte) 1);
-        new co("SERVICE_WORKER_CONTENT_ACCESS", "SERVICE_WORKER_CONTENT_ACCESS", (byte) 1);
-        new co("SERVICE_WORKER_FILE_ACCESS", "SERVICE_WORKER_FILE_ACCESS", (byte) 1);
-        new co("SERVICE_WORKER_BLOCK_NETWORK_LOADS", "SERVICE_WORKER_BLOCK_NETWORK_LOADS", (byte) 1);
-        new co("SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", "SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", (byte) 1);
-        new co("RECEIVE_WEB_RESOURCE_ERROR", "RECEIVE_WEB_RESOURCE_ERROR", (byte) 0);
-        new co("RECEIVE_HTTP_ERROR", "RECEIVE_HTTP_ERROR", (byte) 0);
-        new co("SHOULD_OVERRIDE_WITH_REDIRECTS", "SHOULD_OVERRIDE_WITH_REDIRECTS", (byte) 1);
-        new co("SAFE_BROWSING_HIT", "SAFE_BROWSING_HIT", (byte) 4);
-        new co("WEB_RESOURCE_REQUEST_IS_REDIRECT", "WEB_RESOURCE_REQUEST_IS_REDIRECT", (byte) 1);
-        new co("WEB_RESOURCE_ERROR_GET_DESCRIPTION", "WEB_RESOURCE_ERROR_GET_DESCRIPTION", (byte) 0);
-        new co("WEB_RESOURCE_ERROR_GET_CODE", "WEB_RESOURCE_ERROR_GET_CODE", (byte) 0);
-        new co("SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", "SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", (byte) 4);
-        new co("SAFE_BROWSING_RESPONSE_PROCEED", "SAFE_BROWSING_RESPONSE_PROCEED", (byte) 4);
-        new co("SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", "SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", (byte) 4);
-        new co("WEB_MESSAGE_PORT_POST_MESSAGE", "WEB_MESSAGE_PORT_POST_MESSAGE", (byte) 0);
-        new co("WEB_MESSAGE_PORT_CLOSE", "WEB_MESSAGE_PORT_CLOSE", (byte) 0);
-        a = new co("WEB_MESSAGE_ARRAY_BUFFER", "WEB_MESSAGE_ARRAY_BUFFER", (byte) 2);
-        new co("WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", "WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", (byte) 0);
-        new co("CREATE_WEB_MESSAGE_CHANNEL", "CREATE_WEB_MESSAGE_CHANNEL", (byte) 0);
-        new co("POST_WEB_MESSAGE", "POST_WEB_MESSAGE", (byte) 0);
-        new co("WEB_MESSAGE_CALLBACK_ON_MESSAGE", "WEB_MESSAGE_CALLBACK_ON_MESSAGE", (byte) 0);
-        new co("GET_WEB_VIEW_CLIENT", "GET_WEB_VIEW_CLIENT", (byte) 3);
-        new co("GET_WEB_CHROME_CLIENT", "GET_WEB_CHROME_CLIENT", (byte) 3);
-        new co("GET_WEB_VIEW_RENDERER", "GET_WEB_VIEW_RENDERER", (byte) 6);
-        new co("WEB_VIEW_RENDERER_TERMINATE", "WEB_VIEW_RENDERER_TERMINATE", (byte) 6);
-        new co("TRACING_CONTROLLER_BASIC_USAGE", "TRACING_CONTROLLER_BASIC_USAGE", (byte) 5);
-        new a4b();
-        new a4b();
-        new a4b();
-        new co("WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", "WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", (byte) 6);
-        new o3d();
-        new co("PROXY_OVERRIDE", "PROXY_OVERRIDE:3", (byte) 2);
-        b = new co("MULTI_PROCESS", "MULTI_PROCESS_QUERY", (byte) 2);
-        new co("FORCE_DARK", "FORCE_DARK", (byte) 6);
-        new co("FORCE_DARK_STRATEGY", "FORCE_DARK_BEHAVIOR", (byte) 2);
-        c = new co("WEB_MESSAGE_LISTENER", "WEB_MESSAGE_LISTENER", (byte) 2);
-        d = new co("DOCUMENT_START_SCRIPT", "DOCUMENT_START_SCRIPT:1", (byte) 2);
-        new co("PROXY_OVERRIDE_REVERSE_BYPASS", "PROXY_OVERRIDE_REVERSE_BYPASS", (byte) 2);
-        new co("GET_VARIATIONS_HEADER", "GET_VARIATIONS_HEADER", (byte) 2);
-        new co("ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", "ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", (byte) 2);
-        new co("GET_COOKIE_INFO", "GET_COOKIE_INFO", (byte) 2);
-        new co("REQUESTED_WITH_HEADER_ALLOW_LIST", "REQUESTED_WITH_HEADER_ALLOW_LIST", (byte) 2);
-        new co("USER_AGENT_METADATA", "USER_AGENT_METADATA", (byte) 2);
-        new p3d("MULTI_PROFILE", "MULTI_PROFILE", (byte) 0);
-        new co("ATTRIBUTION_REGISTRATION_BEHAVIOR", "ATTRIBUTION_BEHAVIOR", (byte) 2);
-        new co("WEBVIEW_MEDIA_INTEGRITY_API_STATUS", "WEBVIEW_INTEGRITY_API_STATUS", (byte) 2);
-        new co("MUTE_AUDIO", "MUTE_AUDIO", (byte) 2);
-        new co("WEB_AUTHENTICATION", "WEB_AUTHENTICATION", (byte) 2);
-        new co("SPECULATIVE_LOADING_STATUS", "SPECULATIVE_LOADING", (byte) 2);
-        new co("BACK_FORWARD_CACHE", "BACK_FORWARD_CACHE", (byte) 2);
-        new co("DELETE_BROWSING_DATA", "WEB_STORAGE_DELETE_BROWSING_DATA", (byte) 2);
-        new p3d("PREFETCH_URL_V4", "PREFETCH_URL_V4", (byte) 1);
-        new co("IMPLEMENTATION_ONLY_FEATURE", "ASYNC_WEBVIEW_STARTUP", (byte) 2);
-        new co("DEFAULT_TRAFFICSTATS_TAGGING", "DEFAULT_TRAFFICSTATS_TAGGING", (byte) 2);
-        new co("PRERENDER_URL_V2", "PRERENDER_URL_V2", (byte) 2);
-        new co("SPECULATIVE_LOADING_CONFIG_V2", "SPECULATIVE_LOADING_CONFIG_V2", (byte) 2);
-        new co("SAVE_STATE", "SAVE_STATE", (byte) 2);
-        new co("WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", "WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", (byte) 2);
-        e = new co("CACHE_PROVIDER", "PROVIDER_WEAKLY_REF_WEBVIEW", (byte) 2);
-        new co("PAYMENT_REQUEST", "PAYMENT_REQUEST", (byte) 2);
-        new co("WEBVIEW_BUILDER", "WEBVIEW_BUILDER", (byte) 2);
+import android.os.AsyncTask;
+import java.net.URLEncoder;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class q3d extends AsyncTask {
+    public final byte a;
+    public String b;
+    public final String[] c;
+    public final w3d d;
+
+    public q3d(w3d w3dVar, String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = w3dVar;
+                this.c = new String[4];
+                this.b = str;
+                return;
+            case 2:
+                this.d = w3dVar;
+                this.c = new String[2];
+                this.b = str;
+                return;
+            case 3:
+                this.d = w3dVar;
+                this.c = new String[2];
+                this.b = str;
+                return;
+            case 4:
+                this.d = w3dVar;
+                this.c = new String[2];
+                this.b = str;
+                return;
+            default:
+                this.d = w3dVar;
+                this.c = new String[2];
+                this.b = str;
+                return;
+        }
     }
 
-    public static boolean a(java.lang.String r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q3d.a(java.lang.String):boolean");
+    @Override
+    public final Object doInBackground(Object[] objArr) {
+        byte b = this.a;
+        w3d w3dVar = this.d;
+        String[] strArr = this.c;
+        switch (b) {
+            case 0:
+                Void[] voidArr = (Void[]) objArr;
+                Locale locale = Locale.US;
+                w3dVar.getClass();
+                String c = w3d.c(this, "http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/" + this.b, null, true);
+                if (isCancelled()) {
+                    return null;
+                }
+                try {
+                    Matcher matcher = w3d.s0.matcher(c);
+                    if (matcher.find()) {
+                        JSONArray jSONArray = new JSONArray(matcher.group(1));
+                        for (int i = 0; i < jSONArray.length(); i++) {
+                            JSONArray jSONArray2 = jSONArray.getJSONArray(i);
+                            if (jSONArray2.length() != 0) {
+                                JSONObject jSONObject = jSONArray2.getJSONObject(0);
+                                if (jSONObject.has("file")) {
+                                    strArr[0] = jSONObject.getString("file");
+                                    strArr[1] = "other";
+                                }
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                }
+                if (isCancelled()) {
+                    return null;
+                }
+                return strArr[0];
+            case 1:
+                Void[] voidArr2 = (Void[]) objArr;
+                Locale locale2 = Locale.US;
+                w3dVar.getClass();
+                String c2 = w3d.c(this, "https://coub.com/api/v2/coubs/" + this.b + ".json", null, true);
+                if (isCancelled()) {
+                    return null;
+                }
+                try {
+                    JSONObject jSONObject2 = new JSONObject(c2).getJSONObject("file_versions").getJSONObject("mobile");
+                    String string = jSONObject2.getString("video");
+                    String string2 = jSONObject2.getJSONArray("audio").getString(0);
+                    if (string != null && string2 != null) {
+                        strArr[0] = string;
+                        strArr[1] = "other";
+                        strArr[2] = string2;
+                        strArr[3] = "other";
+                    }
+                } catch (Exception e2) {
+                    zd4.g(e2, true);
+                }
+                if (isCancelled()) {
+                    return null;
+                }
+                return strArr[0];
+            case 2:
+                Void[] voidArr3 = (Void[]) objArr;
+                String str = this.b;
+                w3dVar.getClass();
+                String c3 = w3d.c(this, str, null, false);
+                if (isCancelled()) {
+                    return null;
+                }
+                try {
+                    Matcher matcher2 = w3d.t0.matcher(c3);
+                    if (matcher2.find()) {
+                        strArr[0] = new JSONObject(matcher2.group(1)).getJSONArray("quality_options").getJSONObject(0).getString("source");
+                        strArr[1] = "other";
+                    }
+                } catch (Exception e3) {
+                    zd4.g(e3, true);
+                }
+                if (isCancelled()) {
+                    return null;
+                }
+                return strArr[0];
+            case 3:
+                Void[] voidArr4 = (Void[]) objArr;
+                HashMap hashMap = new HashMap();
+                hashMap.put("Client-ID", "jzkbprff40iqj646a697cyrvl0zt2m6");
+                int indexOf = this.b.indexOf(38);
+                if (indexOf > 0) {
+                    this.b = this.b.substring(0, indexOf);
+                }
+                Locale locale3 = Locale.US;
+                w3dVar.getClass();
+                String c4 = w3d.c(this, "https://api.twitch.tv/kraken/streams/" + this.b + "?stream_type=all", hashMap, false);
+                if (isCancelled()) {
+                    return null;
+                }
+                try {
+                    new JSONObject(c4).getJSONObject("stream");
+                    JSONObject jSONObject3 = new JSONObject(w3d.c(this, "https://api.twitch.tv/api/channels/" + this.b + "/access_token", hashMap, false));
+                    String encode = URLEncoder.encode(jSONObject3.getString("sig"), "UTF-8");
+                    String encode2 = URLEncoder.encode(jSONObject3.getString("token"), "UTF-8");
+                    URLEncoder.encode("https://youtube.googleapis.com/v/" + this.b, "UTF-8");
+                    String str2 = this.b;
+                    strArr[0] = "https://usher.ttvnw.net/api/channel/hls/" + str2 + ".m3u8?" + ("allow_source=true&allow_audio_only=true&allow_spectre=true&player=twitchweb&segment_preference=4&p=" + ((int) (Math.random() * 1.0E7d)) + "&sig=" + encode + "&token=" + encode2);
+                    strArr[1] = "hls";
+                } catch (Exception e4) {
+                    zd4.g(e4, true);
+                }
+                if (isCancelled()) {
+                    return null;
+                }
+                return strArr[0];
+            default:
+                Void[] voidArr5 = (Void[]) objArr;
+                Locale locale4 = Locale.US;
+                w3dVar.getClass();
+                String c5 = w3d.c(this, "https://player.vimeo.com/video/" + this.b + "/config", null, true);
+                if (isCancelled()) {
+                    return null;
+                }
+                try {
+                    JSONObject jSONObject4 = new JSONObject(c5).getJSONObject("request").getJSONObject("files");
+                    if (jSONObject4.has("hls")) {
+                        JSONObject jSONObject5 = jSONObject4.getJSONObject("hls");
+                        try {
+                            strArr[0] = jSONObject5.getString("url");
+                        } catch (Exception unused) {
+                            strArr[0] = jSONObject5.getJSONObject("cdns").getJSONObject(jSONObject5.getString("default_cdn")).getString("url");
+                        }
+                        strArr[1] = "hls";
+                    } else if (jSONObject4.has("progressive")) {
+                        strArr[1] = "other";
+                        strArr[0] = jSONObject4.getJSONArray("progressive").getJSONObject(0).getString("url");
+                    }
+                } catch (Exception e5) {
+                    zd4.g(e5, true);
+                }
+                if (isCancelled()) {
+                    return null;
+                }
+                return strArr[0];
+        }
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        String[] strArr = this.c;
+        w3d w3dVar = this.d;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                if (str != null) {
+                    w3dVar.x = true;
+                    w3dVar.y = str;
+                    w3dVar.E = strArr[1];
+                    if (w3dVar.s) {
+                        w3dVar.i();
+                    }
+                    w3dVar.j(false, true);
+                    w3dVar.g0.d(true, true);
+                    return;
+                } else if (!isCancelled()) {
+                    w3dVar.h();
+                    return;
+                } else {
+                    return;
+                }
+            case 1:
+                String str2 = (String) obj;
+                if (str2 != null) {
+                    w3dVar.x = true;
+                    w3dVar.y = str2;
+                    w3dVar.E = strArr[1];
+                    w3dVar.F = strArr[2];
+                    w3dVar.G = strArr[3];
+                    if (w3dVar.s) {
+                        w3dVar.i();
+                    }
+                    w3dVar.j(false, true);
+                    w3dVar.g0.d(true, true);
+                    return;
+                } else if (!isCancelled()) {
+                    w3dVar.h();
+                    return;
+                } else {
+                    return;
+                }
+            case 2:
+                String str3 = (String) obj;
+                if (str3 != null) {
+                    w3dVar.x = true;
+                    w3dVar.y = str3;
+                    w3dVar.E = strArr[1];
+                    if (w3dVar.s) {
+                        w3dVar.i();
+                    }
+                    w3dVar.j(false, true);
+                    w3dVar.g0.d(true, true);
+                    return;
+                } else if (!isCancelled()) {
+                    w3dVar.h();
+                    return;
+                } else {
+                    return;
+                }
+            case 3:
+                String str4 = (String) obj;
+                if (str4 != null) {
+                    w3dVar.x = true;
+                    w3dVar.y = str4;
+                    w3dVar.E = strArr[1];
+                    if (w3dVar.s) {
+                        w3dVar.i();
+                    }
+                    w3dVar.j(false, true);
+                    w3dVar.g0.d(true, true);
+                    return;
+                } else if (!isCancelled()) {
+                    w3dVar.h();
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                String str5 = (String) obj;
+                if (str5 != null) {
+                    w3dVar.x = true;
+                    w3dVar.y = str5;
+                    w3dVar.E = strArr[1];
+                    if (w3dVar.s) {
+                        w3dVar.i();
+                    }
+                    w3dVar.j(false, true);
+                    w3dVar.g0.d(true, true);
+                    return;
+                } else if (!isCancelled()) {
+                    w3dVar.h();
+                    return;
+                } else {
+                    return;
+                }
+        }
     }
 }

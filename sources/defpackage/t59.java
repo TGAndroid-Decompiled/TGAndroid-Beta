@@ -1,22 +1,29 @@
 package defpackage;
-public enum t59 implements kj {
-    RS256(-257),
-    RS384(-258),
-    RS512(-259),
-    LEGACY_RS1(-262),
-    PS256(-37),
-    PS384(-38),
-    PS512(-39),
-    RS1(-65535);
-    
-    public final int a;
 
-    t59(int i) {
-        this.a = i;
+import android.view.animation.Interpolator;
+public final class t59 implements Interpolator {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final Interpolator d;
+
+    public t59(boolean z, float f, float f2, Interpolator interpolator) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = interpolator;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final float getInterpolation(float f) {
+        boolean z = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        Interpolator interpolator = this.d;
+        float f4 = (f - f2) / (f3 - f2);
+        if (z) {
+            return 1.0f - interpolator.getInterpolation(1.0f - xye.a(f4, 0.0f, 1.0f));
+        }
+        return interpolator.getInterpolation(xye.a(f4, 0.0f, 1.0f));
     }
 }

@@ -1,15 +1,15 @@
 package defpackage;
-public final class itd implements cu7 {
+public final class itd implements dv7 {
     public static final itd a = new Object();
 
     static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)));
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            du7 du7Var = (du7) obj2;
+            ev7 ev7Var = (ev7) obj2;
             throw null;
         }
         throw new ClassCastException();

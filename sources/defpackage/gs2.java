@@ -1,34 +1,37 @@
 package defpackage;
-public final class gs2 extends fs2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
 
-    public final hs2 u(ts2 ts2Var) {
-        boolean z;
-        double d = this.d;
-        if (d >= this.e && d <= this.f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        r(z, Double.valueOf(d));
-        hs2 hs2Var = new hs2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(ts2Var, hs2Var);
-        return hs2Var;
+import java.util.List;
+public final class gs2 implements cda {
+    public final cda a;
+    public final or5 b;
+
+    public gs2(cda cdaVar, List list) {
+        this.a = cdaVar;
+        this.b = or5.q(list);
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-            return;
-        }
-        throw new IllegalArgumentException("precision " + d);
+    @Override
+    public final long e() {
+        return this.a.e();
     }
 
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
+    @Override
+    public final boolean f() {
+        return this.a.f();
+    }
+
+    @Override
+    public final boolean r(ce6 ce6Var) {
+        return this.a.r(ce6Var);
+    }
+
+    @Override
+    public final long s() {
+        return this.a.s();
+    }
+
+    @Override
+    public final void t(long j) {
+        this.a.t(j);
     }
 }

@@ -1,85 +1,105 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yg6 implements RequestDelegate {
-    public final byte a;
-    public final ak6 b;
-    public final TLRPC.auth_SentCode c;
-    public final Bundle d;
-    public final boolean e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class yg6 extends n54 {
+    public final Paint n;
+    private Path r;
 
-    public yg6(byte b, ak6 ak6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, boolean z) {
-        this.a = b;
-        this.b = ak6Var;
-        this.c = auth_sentcode;
-        this.d = bundle;
-        this.e = z;
+    public yg6(zg6 zg6Var, Context context) {
+        super(zg6Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
-                final ak6 ak6Var = this.b;
-                final TLRPC.auth_SentCode auth_sentcode = this.c;
-                final Bundle bundle = this.d;
-                if (z) {
-                    ak6Var.x1(false, true);
-                    ak6Var.r0 = false;
-                    auth_sentcode.type.verifiedFirebase = true;
-                    final boolean z2 = this.e;
-                    hl.d3(new Runnable() {
-                        @Override
-                        public final void run() {
-                            switch (r1) {
-                                case 0:
-                                    ak6Var.p1(bundle, auth_sentcode, z2);
-                                    return;
-                                default:
-                                    ak6Var.p1(bundle, auth_sentcode, z2);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                ak6Var.getClass();
-                ed4.b("{SAFETYNET_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
-                ak6Var.G1(bundle, auth_sentcode, "SAFETYNET_REQUESTFIREBASESMS_FALSE");
-                return;
-            default:
-                boolean z3 = tLObject instanceof TLRPC.TL_boolTrue;
-                final ak6 ak6Var2 = this.b;
-                final TLRPC.auth_SentCode auth_sentcode2 = this.c;
-                final Bundle bundle2 = this.d;
-                if (z3) {
-                    ak6Var2.x1(false, true);
-                    ak6Var2.r0 = false;
-                    auth_sentcode2.type.verifiedFirebase = true;
-                    final boolean z4 = this.e;
-                    hl.d3(new Runnable() {
-                        @Override
-                        public final void run() {
-                            switch (r1) {
-                                case 0:
-                                    ak6Var2.p1(bundle2, auth_sentcode2, z4);
-                                    return;
-                                default:
-                                    ak6Var2.p1(bundle2, auth_sentcode2, z4);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                ak6Var2.getClass();
-                ed4.b("{PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
-                ak6Var2.G1(bundle2, auth_sentcode2, "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE");
-                return;
+    public final int a(float f, float f2) {
+        float M = gl.M(19.5f);
+        float M2 = gl.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float z = pp1.z(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > z - M && f < M2 + M && f2 < z + M) {
+            return 1;
         }
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > z - M && f < f4 + M && f2 < z + M) {
+            return 2;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float O = gl.O(5.66f);
+        float M = gl.M(2.0f) + O + gl.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = gl.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = gl.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (gl.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + gl.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

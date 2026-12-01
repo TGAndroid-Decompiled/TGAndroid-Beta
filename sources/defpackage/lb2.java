@@ -1,36 +1,45 @@
 package defpackage;
 
-import android.text.Spanned;
-import java.util.Comparator;
-public final class lb2 implements Comparator {
-    public final byte a;
-    public final Spanned b;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class lb2 extends pz5 {
+    public final TLRPC.Chat x;
+    public final mb2 y;
 
-    public lb2(Spanned spanned, byte b) {
-        this.a = b;
-        this.b = spanned;
+    public lb2(mb2 mb2Var, Context context, TLRPC.Chat chat, TLRPC.Chat chat2) {
+        super(context, chat);
+        this.y = mb2Var;
+        this.x = chat2;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int spanStart;
-        int spanStart2;
-        byte b = this.a;
-        Spanned spanned = this.b;
-        switch (b) {
-            case 0:
-                spanStart = spanned.getSpanStart((tk2) obj2);
-                spanStart2 = spanned.getSpanStart((tk2) obj);
-                break;
-            case 1:
-                spanStart = spanned.getSpanStart((dqb) obj2);
-                spanStart2 = spanned.getSpanStart((dqb) obj);
-                break;
-            default:
-                spanStart = spanned.getSpanStart((vn9) obj2);
-                spanStart2 = spanned.getSpanStart((vn9) obj);
-                break;
+    public final boolean a(boolean z, nz5 nz5Var) {
+        pb2 pb2Var = this.y.d;
+        if (pb2Var.Q) {
+            return false;
         }
-        return spanStart - spanStart2;
+        pb2Var.Q = true;
+        e(new kb2(this, nz5Var, (byte) 2), new kg(this, this.x, z, (Runnable) nz5Var, (byte) 11));
+        return true;
+    }
+
+    @Override
+    public final boolean b(boolean z, oz5 oz5Var) {
+        pb2 pb2Var = this.y.d;
+        if (pb2Var.P) {
+            return false;
+        }
+        pb2Var.P = true;
+        e(new kb2(this, oz5Var, (byte) 2), new kg(this, this.x, z, (Runnable) oz5Var, (byte) 10));
+        return true;
+    }
+
+    public final void e(kb2 kb2Var, Runnable runnable) {
+        pb2 pb2Var = this.y.d;
+        if (!ae2.T(pb2Var.f)) {
+            pb2Var.getMessagesController().R(pb2Var.getParentActivity(), this.x.id, pb2Var, new r82(this, runnable, (byte) 4), kb2Var);
+        } else {
+            runnable.run();
+        }
     }
 }

@@ -1,35 +1,52 @@
 package defpackage;
-public final class t2a {
-    public static final t2a c = new t2a(0, 0);
-    public final long a;
-    public final long b;
 
-    public t2a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.SecretMediaViewer;
+public final class t2a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final SecretMediaViewer b;
+
+    public t2a(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                AnimatorSet animatorSet = secretMediaViewer.H;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.G.setVisibility(8);
+                    secretMediaViewer.H = null;
+                    secretMediaViewer.Z.scrollTo(0, 0);
+                    return;
+                }
+                return;
+            case 2:
+                Runnable runnable2 = secretMediaViewer.n0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.n0 = null;
+                    return;
+                }
+                return;
+            default:
+                secretMediaViewer.J0 = null;
+                secretMediaViewer.e.invalidate();
+                return;
         }
-        if (obj != null && t2a.class == obj.getClass()) {
-            t2a t2aVar = (t2a) obj;
-            if (this.a == t2aVar.a && this.b == t2aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return uv6.q(sb, this.b, "]");
     }
 }

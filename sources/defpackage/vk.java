@@ -1,28 +1,66 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-public final class vk extends AnimatorListenerAdapter {
+public final class vk extends ClickableSpan {
     public final byte a;
-    public final View b;
+    public final Runnable b;
 
-    public vk(View view, byte b) {
+    public vk(Runnable runnable, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = runnable;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
             case 0:
-                this.b.setTranslationX(0.0f);
+                runnable.run();
                 return;
             case 1:
-                hl.C2(this.b);
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            case 3:
+                runnable.run();
+                return;
+            case 4:
+                runnable.run();
                 return;
             default:
-                hl.C2(this.b);
+                runnable.run();
+                return;
+        }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(textPaint.linkColor);
+                return;
+            case 1:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 3:
+                textPaint.setUnderlineText(false);
+                return;
+            case 4:
+                textPaint.setUnderlineText(false);
+                return;
+            default:
+                textPaint.setUnderlineText(false);
                 return;
         }
     }

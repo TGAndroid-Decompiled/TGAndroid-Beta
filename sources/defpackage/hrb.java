@@ -1,50 +1,54 @@
 package defpackage;
-public final class hrb implements ngc {
-    public final byte a;
-    public final boolean b;
-    public final String c;
 
-    public hrb(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class hrb extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
+
+    private hrb() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        vrb vrbVar = null;
-        srb srbVar = null;
-        String str = this.c;
-        boolean z = this.b;
-        nzc nzcVar = (nzc) obj;
-        switch (b) {
-            case 0:
-                if (nzcVar != null && z && xrb.Dm.add(str)) {
-                    wrb wrbVar = xrb.I;
-                    if (wrbVar != null) {
-                        vrbVar = wrbVar.i(false);
-                    }
-                    if (vrbVar != null && str.equals(vrbVar.o)) {
-                        xrb.s1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (nzcVar != null && z && xrb.Dm.add(str)) {
-                    wrb wrbVar2 = xrb.I;
-                    if (wrbVar2 != null) {
-                        srbVar = wrbVar2.j0;
-                    }
-                    if (srbVar != null && str.equals(srbVar.c)) {
-                        xrb.s1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        RectF rectF;
+        ArrayList arrayList = d;
+        if (arrayList != null && arrayList.size() > 0) {
+            rectF = (RectF) d.remove(0);
+        } else {
+            rectF = new RectF();
         }
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
+    }
+
+    @Override
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
+        }
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
+    }
+
+    public hrb(int i) {
+        this();
     }
 }

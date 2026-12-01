@@ -1,38 +1,23 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class bz2 extends zbc {
-    public static final int b = 0;
+public final class bz2 {
+    public static final bz2 a;
+    public static final bz2 b;
+    public static final bz2[] c;
 
     static {
-        zbc.h(new zbc());
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        Enum r1 = new Enum("LAZY", 1);
+        ?? r3 = new Enum("ATOMIC", 2);
+        b = r3;
+        c = new bz2[]{r0, r1, r3, new Enum("UNDISPATCHED", 3)};
     }
 
-    @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        n6a n6aVar = (n6a) view;
-        n6aVar.w = (TLRPC.TL_help_country) accVar.H;
-        n6aVar.f();
-        n6aVar.setDivider(z);
-        n6aVar.c(accVar.e, false);
+    public static bz2 valueOf(String str) {
+        return (bz2) Enum.valueOf(bz2.class, str);
     }
 
-    @Override
-    public final boolean c(acc accVar, acc accVar2) {
-        return accVar.I(accVar2);
-    }
-
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        n6a n6aVar = new n6a(context, trbVar);
-        n6aVar.setBackground(null);
-        return n6aVar;
-    }
-
-    @Override
-    public final boolean e(acc accVar, acc accVar2) {
-        return accVar.J(accVar2);
+    public static bz2[] values() {
+        return (bz2[]) c.clone();
     }
 }

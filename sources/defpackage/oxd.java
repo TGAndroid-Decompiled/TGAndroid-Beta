@@ -1,48 +1,39 @@
 package defpackage;
 
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-public final class oxd extends ConnectivityManager.NetworkCallback {
-    public final vxd a;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class oxd implements Parcelable {
+    public static final Parcelable.Creator<oxd> CREATOR = new rjd((byte) 17);
+    public final Messenger a;
 
-    public oxd(vxd vxdVar) {
-        this.a = vxdVar;
+    public oxd(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
     }
 
     @Override
-    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
-        this.a.a(network, linkProperties);
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override
-    public final void onLost(Network network) {
-        vxd vxdVar = this.a;
-        synchronized (vxdVar.h) {
-            if (vxdVar.d != null && vxdVar.e != null) {
-                vxd.j.b("the network is lost", new Object[0]);
-                if (vxdVar.e.remove(network)) {
-                    vxdVar.d.remove(network);
-                }
-                vxdVar.b();
+    public final boolean equals(Object obj) {
+        if (obj != null) {
+            try {
+                return this.a.getBinder().equals(((oxd) obj).a.getBinder());
+            } catch (ClassCastException unused) {
+                return false;
             }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
     }
 
     @Override
-    public final void onUnavailable() {
-        vxd vxdVar = this.a;
-        synchronized (vxdVar.h) {
-            if (vxdVar.d != null && vxdVar.e != null) {
-                vxd.j.b("all networks are unavailable.", new Object[0]);
-                vxdVar.d.clear();
-                vxdVar.e.clear();
-                vxdVar.b();
-            }
-        }
-    }
-
-    @Override
-    public final void onAvailable(Network network) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

@@ -1,22 +1,31 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
 import org.telegram.ui.PhotoViewer;
-public final class ne8 extends d6 {
-    public final trb a;
+public final class ne8 implements ihc {
+    public final byte a;
     public final PhotoViewer b;
 
-    public ne8(PhotoViewer photoViewer, trb trbVar) {
+    public ne8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
         this.b = photoViewer;
-        this.a = trbVar;
     }
 
     @Override
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne8.a():boolean");
-    }
-
-    @Override
-    public final void b(int r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne8.b(int):void");
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.b1((ClickableSpan) obj, (TextView) obj2);
+                return;
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                photoViewer.x(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
+                return;
+        }
     }
 }

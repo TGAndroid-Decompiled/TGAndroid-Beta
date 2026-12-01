@@ -1,50 +1,58 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class qla implements Runnable {
-    public final byte a;
-    public final rla b;
-    public final String c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class qla extends rm4 {
+    public final dla V;
+    public final coa W;
 
-    public qla(rla rlaVar, String str, byte b) {
-        this.a = b;
-        this.b = rlaVar;
-        this.c = str;
+    public qla(coa coaVar, Context context, dla dlaVar) {
+        super(context, null);
+        this.W = coaVar;
+        this.V = dlaVar;
     }
 
     @Override
-    public final void run() {
-        long j;
-        switch (this.a) {
-            case 0:
-                rla rlaVar = this.b;
-                String str = this.c;
-                rlaVar.getClass();
-                hl.d3(new qla(rlaVar, str, (byte) 1));
-                return;
-            default:
-                rla rlaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                rlaVar2.f = null;
-                if (!gd2.T(rlaVar2.n) && rlaVar2.s.g1 != null) {
-                    arrayList = new ArrayList(rlaVar2.s.g1.participants.participants);
-                }
-                rlaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.c(new oq9(rlaVar2, str2, arrayList, (byte) 22));
-                } else {
-                    rlaVar2.r = 1;
-                }
-                jz9 jz9Var = rlaVar2.e;
-                if (gd2.T(rlaVar2.n)) {
-                    j = rlaVar2.n.id;
-                } else {
-                    j = 0;
-                }
-                jz9Var.g(str2, false, false, true, false, j, false, 2, 1);
-                return;
+    public final int getColumnsCount() {
+        return this.W.p1[coa.j0(this.V.F) ? 1 : 0];
+    }
+
+    @Override
+    public final int getViewType() {
+        setIsSingleCell(false);
+        int i = this.V.F;
+        if (i == 0 || i == 5) {
+            return 2;
         }
+        if (i == 1) {
+            return 3;
+        }
+        if (i != 2 && i != 4) {
+            if (i == 3) {
+                return 5;
+            }
+            if (i != 7) {
+                if (i == 6) {
+                    if (this.W.L0.getTabsCount() == 1) {
+                        setIsSingleCell(true);
+                        return 1;
+                    }
+                } else if (coa.j0(i)) {
+                    return 27;
+                }
+                return 1;
+            }
+        }
+        return 6;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        coa coaVar = this.W;
+        Paint paint = coaVar.W0;
+        paint.setColor(coaVar.c0(zsb.d6));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

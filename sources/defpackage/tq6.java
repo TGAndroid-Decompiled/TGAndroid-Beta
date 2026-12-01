@@ -1,37 +1,102 @@
 package defpackage;
 
-import java.util.ArrayList;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 public final class tq6 implements Runnable {
-    public final byte a;
-    public final uq6 b;
+    public final MediaController a;
+    public final boolean b;
+    public final boolean c;
+    public final wr6 d;
+    public final File e;
+    public final float f;
+    public final long h;
+    public final boolean n;
+    public final long r;
 
-    public tq6(uq6 uq6Var, byte b) {
-        this.a = b;
-        this.b = uq6Var;
+    public tq6(MediaController mediaController, boolean z, boolean z2, wr6 wr6Var, File file, float f, long j, boolean z3, long j2) {
+        this.a = mediaController;
+        this.b = z;
+        this.c = z2;
+        this.d = wr6Var;
+        this.e = file;
+        this.f = f;
+        this.h = j;
+        this.n = z3;
+        this.r = j2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        uq6 uq6Var = this.b;
-        switch (b) {
-            case 0:
-                uq6Var.d();
-                hl.d3(new tq6(uq6Var, (byte) 1));
-                return;
-            default:
-                uq6Var.X = false;
-                uq6Var.Y = false;
-                uq6Var.Z = null;
-                ArrayList arrayList = uq6Var.a0;
-                uq6Var.a0 = null;
-                if (arrayList != null) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((Runnable) arrayList.get(i)).run();
-                    }
-                    return;
+        boolean z;
+        VideoEncodingService videoEncodingService;
+        char c;
+        long j;
+        MediaController mediaController = this.a;
+        boolean z2 = this.b;
+        boolean z3 = this.c;
+        wr6 wr6Var = this.d;
+        File file = this.e;
+        float f = this.f;
+        long j2 = this.h;
+        boolean z4 = this.n;
+        long j3 = this.r;
+        ConcurrentHashMap concurrentHashMap = MediaController.W1;
+        if (z2 || z3) {
+            boolean z5 = wr6Var.b.V;
+            synchronized (mediaController.b) {
+                wr6Var.b.V = false;
+            }
+            mediaController.c0.remove(wr6Var);
+            mediaController.a0.remove(wr6Var);
+            if (!z5 && !z2) {
+                z = false;
+            } else {
+                z = true;
+            }
+            mediaController.f(z);
+            if (wr6Var.d && (videoEncodingService = VideoEncodingService.e) != null && videoEncodingService.b == wr6Var) {
+                wr6 wr6Var2 = MediaController.z().b0;
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                if (wr6Var2 != null) {
+                    videoEncodingService2.a(wr6Var2);
+                } else {
+                    videoEncodingService2.stopSelf();
                 }
-                return;
+            }
+            mediaController.C0();
         }
+        if (z2) {
+            kr7.f(wr6Var.c).k(kr7.c2, wr6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j2));
+            return;
+        }
+        if (z4) {
+            c = 1;
+            kr7.f(wr6Var.c).k(kr7.a2, wr6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j2));
+        } else {
+            c = 1;
+        }
+        kr7 f2 = kr7.f(wr6Var.c);
+        int i = kr7.b2;
+        z77 z77Var = wr6Var.a;
+        String file2 = file.toString();
+        Long valueOf = Long.valueOf(j3);
+        if (z3) {
+            j = file.length();
+        } else {
+            j = 0;
+        }
+        Long valueOf2 = Long.valueOf(j);
+        Float valueOf3 = Float.valueOf(f);
+        Long valueOf4 = Long.valueOf(j2);
+        Object[] objArr = new Object[6];
+        objArr[0] = z77Var;
+        objArr[c] = file2;
+        objArr[2] = valueOf;
+        objArr[3] = valueOf2;
+        objArr[4] = valueOf3;
+        objArr[5] = valueOf4;
+        f2.k(i, objArr);
     }
 }

@@ -64,7 +64,7 @@ public interface CameraVideoCapturer extends VideoCapturer {
                 surfaceTextureHelper.getHandler().postDelayed(runnable, 2000L);
                 return;
             }
-            wd6.i("SurfaceTextureHelper is null");
+            te6.j("SurfaceTextureHelper is null");
             throw null;
         }
 
@@ -72,7 +72,7 @@ public interface CameraVideoCapturer extends VideoCapturer {
             if (Thread.currentThread() == this.surfaceTextureHelper.getHandler().getLooper().getThread()) {
                 return;
             }
-            llb.g("Wrong thread");
+            nmb.g("Wrong thread");
         }
 
         public void addFrame() {

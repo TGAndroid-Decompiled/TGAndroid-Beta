@@ -1,74 +1,57 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class a96 implements lz5 {
-    public final lz5 a;
-    public final z86 b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PasskeysActivity;
+public final class a96 implements ihc {
+    public final byte a;
+    public final i96 b;
+    public final String c;
 
-    public a96(lz5 lz5Var) {
-        ygb ygbVar = ygb.a;
-        this.a = lz5Var;
-        this.b = new z86(ygb.b, lz5Var.d());
+    public a96(i96 i96Var, String str, byte b) {
+        this.a = b;
+        this.b = i96Var;
+        this.c = str;
     }
 
     @Override
-    public final void b(c30 c30Var, Object obj) {
-        Map map = (Map) obj;
-        map.getClass();
-        map.size();
-        z86 z86Var = this.b;
-        c30 a = c30Var.a(z86Var);
-        Map map2 = (Map) obj;
-        map2.getClass();
-        int i = 0;
-        for (Map.Entry entry : map2.entrySet()) {
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            int i2 = i + 1;
-            a.i(z86Var, i, ygb.a, key);
-            i += 2;
-            a.i(z86Var, i2, this.a, value);
-        }
-        a.l(z86Var);
-    }
-
-    @Override
-    public final Object c(npf npfVar) {
-        Object k;
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = linkedHashMap.size() << 1;
-        npf a = npfVar.a(d());
-        while (true) {
-            int b = a.b(d());
-            if (b != -1) {
-                int i = b + size;
-                LinkedHashMap linkedHashMap2 = linkedHashMap;
-                ygb ygbVar = ygb.a;
-                z86 z86Var = this.b;
-                Object k2 = a.k(z86Var, i, ygbVar, null);
-                int b2 = a.b(z86Var);
-                if (b2 == i + 1) {
-                    boolean containsKey = linkedHashMap2.containsKey(k2);
-                    lz5 lz5Var = this.a;
-                    if (containsKey && !(lz5Var.d().e() instanceof aq8)) {
-                        k = a.k(z86Var, b2, lz5Var, dn6.a(linkedHashMap2, k2));
-                    } else {
-                        k = a.k(z86Var, b2, lz5Var, null);
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = this.c;
+        i96 i96Var = this.b;
+        switch (b) {
+            case 0:
+                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                i96Var.c();
+                if (passkeys != null) {
+                    i96Var.u(new PasskeysActivity(passkeys.passkeys), false);
+                    if ("create".equalsIgnoreCase(str)) {
+                        i96Var.x("addPasskeyRow");
+                        return;
                     }
-                    linkedHashMap2.put(k2, k);
-                } else {
-                    qja.h(b00.h(i, b2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
+                    return;
                 }
-            } else {
-                a.o(d());
-                return linkedHashMap;
-            }
+                return;
+            default:
+                s75 s75Var = (s75) obj;
+                String str2 = (String) obj2;
+                i96Var.c();
+                if (s75Var == null) {
+                    if (str2 == null) {
+                        str2 = ue6.M0(2131742555, null);
+                    }
+                    p31.c0(str2);
+                    return;
+                }
+                e S = LaunchActivity.S();
+                if (S != null && S.getContext() != null) {
+                    x75.D(S.getContext(), i96Var.b, s75Var, null, S.getResourceProvider(), null, new z86(i96Var, str, (byte) 1));
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final hca d() {
-        return this.b;
     }
 }

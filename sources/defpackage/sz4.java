@@ -1,18 +1,39 @@
 package defpackage;
+public final class sz4 implements Runnable {
+    public final byte a;
+    public final m05 b;
+    public final phc c;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class sz4 extends FrameLayout {
-    public View a;
-    public TextView b;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(80.0f), 1073741824));
+    public sz4(m05 m05Var, phc phcVar, byte b) {
+        this.a = b;
+        this.b = m05Var;
+        this.c = phcVar;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        phc phcVar = this.c;
+        m05 m05Var = this.b;
+        switch (b) {
+            case 0:
+                if (phcVar != null) {
+                    phcVar.a(Boolean.FALSE);
+                }
+                m05Var.dismiss();
+                return;
+            case 1:
+                if (phcVar != null) {
+                    phcVar.a(Boolean.FALSE);
+                }
+                m05Var.dismiss();
+                return;
+            default:
+                if (phcVar != null) {
+                    phcVar.a(Boolean.FALSE);
+                }
+                m05Var.dismiss();
+                return;
+        }
     }
 }

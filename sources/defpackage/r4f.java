@@ -1,27 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
+import java.nio.ByteBuffer;
 public abstract class r4f {
-    public static v86 a(Context context, float f, int i, boolean z, trb trbVar) {
-        int i2 = xrb.Xc;
-        v86 v86Var = new v86(context, null);
-        v86Var.setTextSize(1, f);
-        vsb.X(v86Var, i, trbVar);
-        vsb.G(v86Var, i2, trbVar);
-        if (z) {
-            v86Var.setTypeface(hl.o());
+    public final fj7 a(hj7 hj7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = hj7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        return v86Var;
+        u1f.f(z);
+        return b(hj7Var, byteBuffer);
     }
 
-    public static TextView b(Context context, float f, int i, boolean z, trb trbVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        vsb.X(textView, i, trbVar);
-        if (z) {
-            textView.setTypeface(hl.o());
-        }
-        return textView;
-    }
+    public abstract fj7 b(hj7 hj7Var, ByteBuffer byteBuffer);
 }

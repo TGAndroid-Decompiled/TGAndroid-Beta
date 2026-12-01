@@ -1,69 +1,34 @@
 package defpackage;
+public final class dwe extends ice {
+    private static final dwe zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.io.UnsupportedEncodingException;
-import java.util.Arrays;
-public abstract class dwe extends j8d implements IInterface {
-    public final int b;
-
-    public dwe(byte[] bArr) {
-        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
-        boolean z;
-        if (bArr.length == 25) {
-            z = true;
-        } else {
-            z = false;
-        }
-        r0f.b(z);
-        this.b = Arrays.hashCode(bArr);
+    static {
+        ?? iceVar = new ice();
+        zzb = iceVar;
+        ice.k(dwe.class, iceVar);
     }
-
-    public static byte[] U(String str) {
-        try {
-            return str.getBytes("ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            j17.c(e);
-            return null;
-        }
-    }
-
-    public abstract byte[] T();
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            parcel2.writeNoException();
-            parcel2.writeInt(this.b);
-            return true;
-        }
-        eu7 eu7Var = new eu7(T());
-        parcel2.writeNoException();
-        spd.b(parcel2, eu7Var);
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof dwe) {
-            try {
-                dwe dweVar = (dwe) obj;
-                if (dweVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) eu7.U(new eu7(dweVar.T())));
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new kae(zzb);
                 }
-            } catch (RemoteException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-                return false;
+                return new ice();
             }
+            return new ale(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
+        return (byte) 1;
     }
 }

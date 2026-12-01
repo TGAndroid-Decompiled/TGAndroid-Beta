@@ -1,34 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class vm7 implements Iterable {
-    public final HashMap a = new HashMap();
-    public final ArrayList b = new ArrayList();
+import android.content.Context;
+import android.view.View;
+public final class vm7 extends bdc {
+    public static final int b = 0;
 
-    public vm7(HashMap hashMap) {
-        String str = (String) hashMap.get("cookie");
-        if (str != null) {
-            for (String str2 : str.split(";")) {
-                String[] split = str2.trim().split("=");
-                if (split.length == 2) {
-                    this.a.put(split[0], split[1]);
-                }
-            }
-        }
-    }
-
-    public final void h() {
-        Iterator it = this.b.iterator();
-        if (!it.hasNext()) {
-            return;
-        }
-        throw uv6.l(it);
+    static {
+        bdc.h(new bdc());
     }
 
     @Override
-    public final Iterator iterator() {
-        return this.a.keySet().iterator();
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        wm7 wm7Var = (wm7) view;
+        wm7Var.a(cdcVar.d, cdcVar.A, (zcb) cdcVar.H);
+        wm7Var.b(cdcVar.e, false);
+        boolean z2 = cdcVar.f;
+        if (wm7Var.h != z2) {
+            wm7Var.h = z2;
+            wm7Var.G.a(z2);
+            wm7Var.invalidate();
+        }
+        wm7Var.setOnCheckboxClick(cdcVar.E);
+    }
+
+    @Override
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        return new wm7(context, vsbVar);
     }
 }

@@ -1,17 +1,22 @@
 package defpackage;
-public final class dvd implements cu7 {
-    public static final dvd a = new Object();
 
-    static {
-        irb.z(irb.o(ogd.class, new lfd(1)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class dvd extends gxe {
+    public final TaskCompletionSource b;
+    public final kwd c;
+
+    public dvd(TaskCompletionSource taskCompletionSource, kwd kwdVar) {
+        this.b = taskCompletionSource;
+        this.c = kwdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(cge cgeVar) {
+        n5f.a(cgeVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

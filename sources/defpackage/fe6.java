@@ -1,35 +1,45 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class fe6 {
-    public final Uri a;
-    public final String b;
+import android.content.Context;
+import android.os.Bundle;
+public final class fe6 implements uga {
+    public final Bundle a;
 
-    public fe6(Uri uri) {
-        this(uri, uri.toString());
+    public fe6(Context context) {
+        context.getClass();
+        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+        this.a = bundle == null ? Bundle.EMPTY : bundle;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fe6)) {
-            return false;
-        }
-        fe6 fe6Var = (fe6) obj;
-        if (Objects.equals(this.a, fe6Var.a) && Objects.equals(this.b, fe6Var.b)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final Object a(dy2 dy2Var) {
+        return gec.a;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
+    @Override
+    public final Boolean b() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_enabled")) {
+            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
+        }
+        return null;
     }
 
-    public fe6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
+    @Override
+    public final jt3 c() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
+            return new jt3(jpe.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), nt3.SECONDS));
+        }
+        return null;
+    }
+
+    @Override
+    public final Double d() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
+            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+        }
+        return null;
     }
 }

@@ -1,23 +1,22 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class gxe {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        x0e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(que.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+import android.os.Parcel;
+public abstract class gxe extends j9d implements m2f {
+    public gxe() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
-    public static AbstractList b(List list, gt4 gt4Var) {
-        if (list instanceof RandomAccess) {
-            return new ma6(list, gt4Var);
+    @Override
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        return new na6(list, gt4Var);
+        xqd.b(parcel);
+        t((cge) xqd.a(parcel, cge.CREATOR));
+        return true;
     }
 }

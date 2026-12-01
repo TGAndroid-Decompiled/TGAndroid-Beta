@@ -1,16 +1,21 @@
 package defpackage;
+
+import java.util.Iterator;
+import java.util.Map;
 public abstract class maf {
-    public static int a(srd srdVar) {
-        int i;
-        int i2 = 0;
-        for (Object obj : srdVar) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
+    public static final void a(StringBuilder sb, Iterator it, pmd pmdVar) {
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            sb.append(pmd.a(entry.getKey()));
+            sb.append(" : ");
+            sb.append(pmd.a(entry.getValue()));
+            while (it.hasNext()) {
+                sb.append(",\n  ");
+                Map.Entry entry2 = (Map.Entry) it.next();
+                sb.append(pmd.a(entry2.getKey()));
+                sb.append(" : ");
+                sb.append(pmd.a(entry2.getValue()));
             }
-            i2 += i;
         }
-        return i2;
     }
 }

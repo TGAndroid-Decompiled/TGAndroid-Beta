@@ -1,19 +1,44 @@
 package defpackage;
-public final class kfd extends ngd {
-    public final transient Object[] e;
 
-    public kfd(Object[] objArr) {
-        super((byte) 6);
-        this.e = objArr;
+import java.util.Iterator;
+import java.util.Map;
+public final class kfd extends nrf {
+    public final transient nhd h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public kfd(nhd nhdVar, Object[] objArr) {
+        super((byte) 3);
+        this.h = nhdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kfd.get(java.lang.Object):java.lang.Object");
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return l().h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return l().listIterator(0);
     }
 
     @Override
     public final int size() {
-        return 1;
+        return this.r ? 1 : 0;
     }
 }

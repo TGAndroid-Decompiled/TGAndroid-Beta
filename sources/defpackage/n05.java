@@ -1,163 +1,182 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-public final class n05 {
-    public static d15 F;
-    public static int G;
-    public int A;
-    public j05 a;
-    public boolean f;
-    public long g;
-    public long h;
-    public long i;
-    public int j;
-    public int k;
-    public int l;
-    public View m;
-    public long p;
-    public long q;
-    public long r;
-    public long s;
-    public long t;
-    public int u;
-    public boolean y;
-    public int z;
-    public final e05 b = new e05(this);
-    public final ArrayList c = new ArrayList();
-    public y05 d = y05.b;
-    public final RectF e = new RectF();
-    public final gc9 n = new gc9(0, false);
-    public final ArrayList o = new ArrayList();
-    public final RectF v = new RectF();
-    public final Rect w = new Rect();
-    public final Rect x = new Rect();
-    public final x05 B = new x05();
-    public final x05 C = new x05();
-    public final x05 D = new x05();
-    public final ArrayList E = new ArrayList();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Date;
+import org.telegram.tgnet.tl.TL_stories;
+public final class n05 extends vfc {
+    public final TextView c0;
+    public final FrameLayout d0;
+    public Drawable e0;
+    public Drawable f0;
+    public TL_stories.Boost g0;
+    public final gz2 h0;
 
-    public static d15 f() {
-        boolean e = oa6.e(256);
-        boolean e2 = oa6.e(262144);
-        d15 d15Var = F;
-        if (d15Var != null && d15Var.a == e && d15Var.b == e2) {
-            return d15Var;
+    public n05(Context context) {
+        super(context, 0, 0, false);
+        int i;
+        int i2;
+        this.h0 = new gz2(getContext());
+        this.d0 = new FrameLayout(getContext());
+        TextView textView = new TextView(getContext());
+        this.c0 = textView;
+        textView.setTextColor(zsb.v0(zsb.G6, this.E));
+        this.c0.setTypeface(gl.o());
+        this.c0.setTextSize(12.0f);
+        this.c0.setGravity(17);
+        this.d0.addView(this.c0, rxe.c(22.0f, -2));
+        this.d0.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
+        FrameLayout frameLayout = this.d0;
+        boolean z = ue6.a0;
+        if (z) {
+            i = 3;
+        } else {
+            i = 5;
         }
-        d15 d15Var2 = new d15(e, e2);
-        F = d15Var2;
-        G++;
-        return d15Var2;
+        int i3 = i | 48;
+        if (z) {
+            i2 = 9;
+        } else {
+            i2 = 0;
+        }
+        addView(frameLayout, rxe.d(-2, -2.0f, i3, i2, 9.0f, z ? 0 : 9, 0.0f));
     }
 
-    public final void a(gr3 gr3Var) {
-        this.o.add(gr3Var);
+    private void setAvatarColorByMonths(int i) {
+        bc0 bc0Var = this.F;
+        if (i == 12) {
+            bc0Var.h(-31392, -2796986);
+        } else if (i == 6) {
+            bc0Var.h(-10703110, -12481584);
+        } else {
+            bc0Var.h(-6631068, -11945404);
+        }
     }
 
-    public final void b(ra9 ra9Var) {
-        if (ra9Var == null) {
+    public TL_stories.Boost getBoost() {
+        return this.g0;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.T) {
+            if (ue6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(70.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ue6.a0) {
+                i = gl.M(70.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, zsb.j0);
+        }
+    }
+
+    public void setStatus(TL_stories.Boost boost) {
+        int i;
+        this.g0 = boost;
+        boolean z = boost.gift;
+        FrameLayout frameLayout = this.d0;
+        TextView textView = this.c0;
+        int i2 = 0;
+        ara araVar = this.b;
+        if (!z && !boost.giveaway) {
+            frameLayout.setVisibility(8);
+        } else {
+            frameLayout.setVisibility(0);
+            int i3 = ((boost.expires - boost.date) / 30) / 86400;
+            long j = boost.stars;
+            int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            wb0 wb0Var = this.a;
+            bc0 bc0Var = this.F;
+            if (i4 > 0) {
+                araVar.l(ue6.G((int) j, "BoostingBoostStars", new Object[0]), false);
+                bc0Var.f(26);
+                wb0Var.g(null, bc0Var);
+                araVar.i(null);
+            } else if (boost.unclaimed) {
+                araVar.l(ue6.M0(2131753162, null), false);
+                bc0Var.f(18);
+                setAvatarColorByMonths(i3);
+                wb0Var.g(null, bc0Var);
+                araVar.i(null);
+            } else if (boost.user_id == -1) {
+                araVar.l(ue6.M0(2131753163, null), false);
+                bc0Var.f(19);
+                setAvatarColorByMonths(i3);
+                wb0Var.g(null, bc0Var);
+                araVar.i(null);
+            }
+            String format = ue6.D0().n0().format(new Date(boost.expires * 1000));
+            int i5 = (boost.stars > 0L ? 1 : (boost.stars == 0L ? 0 : -1));
+            ara araVar2 = this.c;
+            if (i5 > 0) {
+                araVar2.l(ue6.a0(null, null, 2131753229, format), false);
+            } else {
+                araVar2.l(ue6.a0(null, null, 2131753509, format), false);
+            }
+            if (boost.gift) {
+                if (this.f0 == null) {
+                    Drawable drawable = getResources().getDrawable(2131231954);
+                    this.f0 = drawable;
+                    drawable.setColorFilter(new PorterDuffColorFilter(-3240417, PorterDuff.Mode.MULTIPLY));
+                }
+                textView.setTextColor(-3240417);
+                textView.setCompoundDrawablesWithIntrinsicBounds(this.f0, (Drawable) null, (Drawable) null, (Drawable) null);
+                textView.setCompoundDrawablePadding(gl.M(4.0f));
+                textView.setText(ue6.M0(2131753486, null));
+                frameLayout.setBackground(zsb.c0(gl.M(12.0f), gl.M(12.0f), zsb.p1(0.2f, -3240417)));
+            }
+            if (boost.giveaway) {
+                if (this.e0 == null) {
+                    Drawable drawable2 = getResources().getDrawable(2131231960);
+                    this.e0 = drawable2;
+                    drawable2.setColorFilter(new PorterDuffColorFilter(-13397548, PorterDuff.Mode.MULTIPLY));
+                }
+                textView.setTextColor(-13397548);
+                textView.setCompoundDrawablesWithIntrinsicBounds(this.e0, (Drawable) null, (Drawable) null, (Drawable) null);
+                textView.setCompoundDrawablePadding(gl.M(4.0f));
+                textView.setText(ue6.M0(2131753477, null));
+                frameLayout.setBackground(zsb.c0(gl.M(12.0f), gl.M(12.0f), zsb.p1(0.2f, -13397548)));
+            }
+        }
+        int i6 = boost.multiplier;
+        if (i6 > 0) {
+            String valueOf = String.valueOf(i6);
+            gz2 gz2Var = this.h0;
+            gz2Var.c = valueOf;
+            gz2Var.e = gz2Var.b.measureText(valueOf);
+            gz2Var.invalidateSelf();
+            araVar.i(gz2Var);
+        } else {
+            araVar.i(null);
+        }
+        if (frameLayout.getVisibility() == 0) {
+            int M = gl.M(22.0f) + ((int) textView.getPaint().measureText(textView.getText().toString()));
+            if (ue6.a0) {
+                i = M;
+            } else {
+                i = 0;
+            }
+            int paddingTop = araVar.getPaddingTop();
+            if (!ue6.a0) {
+                i2 = M;
+            }
+            araVar.setPadding(i, paddingTop, i2, araVar.getPaddingBottom());
             return;
         }
-        this.n.add(ra9Var);
-        ra9Var.E2.b.add(new ut3(this, (byte) 1));
-        g05 g05Var = new g05(this);
-        ArrayList arrayList = ra9Var.Q;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            ra9Var.Q = arrayList;
-        }
-        arrayList.add(g05Var);
-        ra9Var.j(new dp2(this, (byte) 14));
-    }
-
-    public final void c(umc umcVar) {
-        if (umcVar != null) {
-            d05 d05Var = new d05(this);
-            ArrayList arrayList = umcVar.S;
-            if (!arrayList.contains(d05Var)) {
-                arrayList.add(d05Var);
-            }
-        }
-    }
-
-    public final g15 d(k05 k05Var) {
-        g15 g15Var = new g15();
-        this.E.add(new l05(g15Var, k05Var));
-        g15Var.a(k05Var.g());
-        return g15Var;
-    }
-
-    public final x05 e() {
-        x05 x05Var = this.D;
-        x05 x05Var2 = this.C;
-        if (x05Var == x05Var2) {
-            x05Var.getClass();
-            return x05Var;
-        }
-        x05Var.b = 0;
-        int i = x05Var2.b;
-        for (int i2 = 0; i2 < i; i2++) {
-            RectF rectF = (RectF) x05Var2.a.get(i2);
-            x05Var.a(rectF.left, rectF.top, rectF.right, rectF.bottom);
-        }
-        return x05Var;
-    }
-
-    public final void g() {
-        this.i++;
-    }
-
-    public final void h(int i, int i2) {
-        if (i == 0 && i2 == 0) {
-            return;
-        }
-        this.g++;
-        this.k += i;
-        this.l += i2;
-    }
-
-    public final void i(View view) {
-        slc a;
-        ulc ulcVar;
-        View view2 = this.m;
-        if (view2 != view) {
-            e05 e05Var = this.b;
-            if (view2 != null && (ulcVar = (ulc) view2.getTag(2131296699)) != null) {
-                ArrayList arrayList = ulcVar.a;
-                if (arrayList.remove(e05Var)) {
-                    slc slcVar = ulcVar.b;
-                    if (slcVar != null) {
-                        ((gc9) slcVar.a.b).remove(e05Var);
-                    }
-                    if (arrayList.isEmpty()) {
-                        ulcVar.b = null;
-                        view2.removeOnAttachStateChangeListener(ulcVar.c);
-                        view2.setTag(2131296699, null);
-                    }
-                }
-            }
-            if (view != null) {
-                if (view.isAttachedToWindow() && view == view.getRootView()) {
-                    wd6.i("Cannot add OnPostDrawListener to root view");
-                    return;
-                }
-                ulc ulcVar2 = (ulc) view.getTag(2131296699);
-                if (ulcVar2 == null) {
-                    ulcVar2 = new ulc();
-                    view.setTag(2131296699, ulcVar2);
-                    view.addOnAttachStateChangeListener(ulcVar2.c);
-                }
-                ArrayList arrayList2 = ulcVar2.a;
-                if (!arrayList2.contains(e05Var)) {
-                    arrayList2.add(e05Var);
-                    if (view.isAttachedToWindow() && (a = g7f.a(view, ulcVar2)) != null) {
-                        ((gc9) a.a.b).add(e05Var);
-                    }
-                }
-            }
-            this.m = view;
-        }
+        araVar.setPadding(0, araVar.getPaddingTop(), 0, araVar.getPaddingBottom());
     }
 }

@@ -1,42 +1,23 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-public final class k01 implements DialogInterface.OnCancelListener {
+import j$.util.function.BiFunction$CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class k01 implements BiFunction {
     public final byte a;
-    public final int b;
 
-    public k01(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public final BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$CC.$default$andThen(this, function);
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                ConnectionsManager.getInstance(wec.t0).cancelRequest(i, true);
-                return;
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
             default:
-                xd6 D0 = xd6.D0();
-                if (i != 0) {
-                    Iterator it = D0.T.entrySet().iterator();
-                    while (it.hasNext()) {
-                        td6 td6Var = (td6) ((Map.Entry) it.next()).getValue();
-                        if (td6Var.c == i) {
-                            ConnectionsManager.getInstance(td6Var.d).cancelRequest(i, true);
-                            it.remove();
-                            td6Var.a();
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
         }
     }
 }

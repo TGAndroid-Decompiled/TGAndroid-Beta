@@ -1,42 +1,25 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.view.View;
-public final class eg3 extends vre {
-    public final byte a = 0;
-    public final jq4 b;
+import java.util.TreeMap;
+public final class eg3 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public long d = 0;
+    public int e;
+    public final int f;
+    public final int g;
+    public int[] h;
+    public final TreeMap i;
 
-    public eg3(fg3 fg3Var, eg3 eg3Var) {
-        this.b = fg3Var;
-    }
-
-    @Override
-    public final View b(int i) {
-        byte b = this.a;
-        jq4 jq4Var = this.b;
-        switch (b) {
-            case 0:
-                Dialog dialog = ((fg3) jq4Var).w0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
-            default:
-                throw new IllegalStateException("Fragment " + jq4Var + " does not have a view");
-        }
-    }
-
-    @Override
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((fg3) this.b).A0;
-            default:
-                return false;
-        }
-    }
-
-    public eg3(jq4 jq4Var) {
-        this.b = jq4Var;
+    public eg3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.e = i;
+        this.f = i2;
+        this.g = i3;
+        this.h = iArr;
+        this.i = treeMap;
     }
 }

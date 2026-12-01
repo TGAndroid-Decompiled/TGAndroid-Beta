@@ -1,36 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ouc extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final gs1 d;
-    public final zuc e;
+import android.text.TextUtils;
+public final class ouc implements phc {
+    public final byte a;
+    public final o51 b;
+    public final yx0 c;
+    public final vsb d;
 
-    public ouc(zuc zucVar, Context context) {
-        super(context);
-        this.e = zucVar;
-        this.d = new gs1(this, (byte) 8);
+    public ouc(o51 o51Var, yx0 yx0Var, vsb vsbVar, byte b) {
+        this.a = b;
+        this.b = o51Var;
+        this.c = yx0Var;
+        this.d = vsbVar;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.a1();
+    public final void a(Object obj) {
+        byte b = this.a;
+        vsb vsbVar = this.d;
+        yx0 yx0Var = this.c;
+        o51 o51Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                o51Var.setLoading(false);
+                if (!TextUtils.isEmpty(str)) {
+                    new p31(yx0Var.E, vsbVar).f0(str, false);
+                    return;
+                } else {
+                    yx0Var.dismiss();
+                    return;
+                }
+            default:
+                o51Var.setLoading(false);
+                if (str != null) {
+                    new p31(yx0Var.E, vsbVar).f0(str, false);
+                    return;
+                } else {
+                    yx0Var.dismiss();
+                    return;
+                }
+        }
     }
 }

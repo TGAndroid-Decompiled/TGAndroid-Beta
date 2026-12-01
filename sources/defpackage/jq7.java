@@ -1,72 +1,45 @@
 package defpackage;
+public final class jq7 implements Runnable {
+    public final byte a;
+    public final mq7 b;
+    public final cz9 c;
+    public final String d;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-public final class jq7 extends ArrayList {
-    public HashSet a;
+    public jq7(mq7 mq7Var, cz9 cz9Var, String str, byte b) {
+        this.a = b;
+        this.b = mq7Var;
+        this.c = cz9Var;
+        this.d = str;
+    }
 
     @Override
-    public final boolean add(Object obj) {
-        if (this.a.add(obj)) {
-            return super.add(obj);
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        cz9 cz9Var = this.c;
+        mq7 mq7Var = this.b;
+        switch (b) {
+            case 0:
+                cz9Var.dismiss();
+                gl.g(str);
+                p31.b0(mq7Var.a).i(ue6.M0(2131742844, null)).j();
+                return;
+            case 1:
+                mq7Var.getClass();
+                cz9Var.dismiss();
+                gl.g("@".concat(str));
+                p31.b0(mq7Var.a).i(ue6.M0(2131743312, null)).j();
+                return;
+            case 2:
+                cz9Var.dismiss();
+                gl.g(str);
+                p31.b0(mq7Var.a).i(ue6.M0(2131752526, null)).j();
+                return;
+            default:
+                cz9Var.dismiss();
+                gl.g(str);
+                p31.b0(mq7Var.a).i(ue6.M0(2131746054, null)).j();
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        boolean z = false;
-        for (Object obj : collection) {
-            if (add(obj)) {
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override
-    public final void clear() {
-        this.a.clear();
-        super.clear();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.a.contains(obj);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        if (this.a.remove(obj)) {
-            return super.remove(obj);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        if (this.a.add(obj)) {
-            super.add(i, obj);
-        }
-    }
-
-    @Override
-    public final Object remove(int i) {
-        Object remove = super.remove(i);
-        if (remove != null) {
-            this.a.remove(remove);
-        }
-        return remove;
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
     }
 }

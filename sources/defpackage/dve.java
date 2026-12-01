@@ -1,17 +1,20 @@
 package defpackage;
-public final class dve implements cu7 {
-    public static final dve a = new Object();
+public final class dve {
+    public final Long a;
+    public final uue b;
+    public final tte c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public dve(as2 as2Var) {
+        this.a = (Long) as2Var.a;
+        this.b = (uue) as2Var.b;
+        this.c = (tte) as2Var.c;
+        this.d = (Integer) as2Var.d;
+        this.e = (Integer) as2Var.e;
+        this.f = (Integer) as2Var.f;
+        this.g = (Integer) as2Var.h;
     }
 }

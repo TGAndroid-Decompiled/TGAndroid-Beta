@@ -1,51 +1,27 @@
 package defpackage;
+public final class sea {
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final ik4 a;
+    public final rk4 b;
+    public final vfa c;
+    public final e64 d;
+    public final qy2 e;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public final class sea implements Application.ActivityLifecycleCallbacks {
-    public final rna a;
-
-    public sea(rna rnaVar) {
-        rnaVar.getClass();
-        this.a = rnaVar;
+    public sea(ik4 ik4Var, rk4 rk4Var, vfa vfaVar, e64 e64Var, qy2 qy2Var) {
+        ik4Var.getClass();
+        rk4Var.getClass();
+        vfaVar.getClass();
+        e64Var.getClass();
+        qy2Var.getClass();
+        this.a = ik4Var;
+        this.b = rk4Var;
+        this.c = vfaVar;
+        this.d = e64Var;
+        this.e = qy2Var;
     }
 
-    @Override
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityPaused(Activity activity) {
-        activity.getClass();
-        this.a.a();
-    }
-
-    @Override
-    public final void onActivityResumed(Activity activity) {
-        activity.getClass();
-        this.a.b();
-    }
-
-    @Override
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override
-    public final void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public final java.lang.Object a(defpackage.ey2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sea.a(ey2):java.lang.Object");
     }
 }

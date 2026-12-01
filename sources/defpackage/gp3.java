@@ -1,100 +1,51 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Process;
 import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-public final class gp3 extends Thread {
-    public volatile Handler a;
-    public final Object b = new Object();
-    public ArrayList c = new ArrayList();
-    public final CountDownLatch d = new CountDownLatch(1);
-    public final int e = -1000;
+import org.telegram.ui.Dictation.DictationLid;
+public final class gp3 implements Runnable {
+    public final byte a;
+    public final ip3 b;
 
-    public gp3(String str) {
-        setName(str);
-        start();
-    }
-
-    public final void a(Runnable runnable) {
-        Handler handler = this.a;
-        if (handler != null) {
-            handler.removeCallbacks(runnable);
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    if (((fp3) this.c.get(size)).b == runnable) {
-                        this.c.remove(size);
-                    }
-                }
-                return;
-            }
-            this.a.removeCallbacks(runnable);
-        }
-    }
-
-    public final Handler b() {
-        try {
-            this.d.await();
-        } catch (Exception e) {
-            ed4.g(e, false);
-        }
-        return this.a;
-    }
-
-    public final void c(Runnable runnable) {
-        SystemClock.elapsedRealtime();
-        d(runnable, 0L);
-    }
-
-    public final boolean d(Runnable runnable, long j) {
-        Handler handler = this.a;
-        if (handler != null) {
-            if (j <= 0) {
-                return handler.post(runnable);
-            }
-            return handler.postDelayed(runnable, j);
-        }
-        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList != null) {
-                arrayList.add(new fp3(0, max, runnable));
-                return true;
-            }
-            return this.a.postAtTime(runnable, max);
-        }
+    public gp3(ip3 ip3Var, byte b) {
+        this.a = b;
+        this.b = ip3Var;
     }
 
     @Override
     public final void run() {
-        Looper.prepare();
-        Handler handler = new Handler(Looper.myLooper(), new Object());
-        synchronized (this.b) {
-            for (int i = 0; i < this.c.size(); i++) {
-                fp3 fp3Var = (fp3) this.c.get(i);
-                boolean z = fp3Var.a;
-                if (!z) {
-                    handler.postAtTime(fp3Var.b, fp3Var.c);
-                } else if (z) {
-                    handler.postAtFrontOfQueue(fp3Var.b);
-                } else {
-                    handler.sendMessageAtTime(null, fp3Var.c);
+        switch (this.a) {
+            case 0:
+                ip3 ip3Var = this.b;
+                if (!ip3Var.h && !ip3Var.g) {
+                    ip3Var.e.postDelayed(this, 700L);
+                    if (!ip3Var.r && DictationLid.c != 0) {
+                        int c = ip3Var.k.c();
+                        if (c - ip3Var.u >= 16000) {
+                            ip3Var.u = c;
+                            ip3Var.r = true;
+                            byte[] b = ip3Var.k.b(0, c);
+                            DictationLid.a.execute(new bi3(b, new gy1(this, b, (byte) 14), (byte) 19));
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-            }
-            this.c = null;
-            this.a = handler;
+                return;
+            default:
+                ip3 ip3Var2 = this.b;
+                if (!ip3Var2.h) {
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    double d = elapsedRealtime - ip3Var2.D;
+                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
+                    if (elapsedRealtime < ip3Var2.B) {
+                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
+                    }
+                    ip3Var2.c.e(Math.max(0.0f, Math.min(1.0f, sin)));
+                    ip3Var2.e.postDelayed(this, 50L);
+                    return;
+                }
+                return;
         }
-        this.d.countDown();
-        int i2 = this.e;
-        if (i2 != -1000) {
-            Process.setThreadPriority(i2);
-        }
-        Looper.loop();
     }
 }

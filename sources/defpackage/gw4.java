@@ -1,48 +1,86 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public final class gw4 extends zn5 {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class gw4 extends yx0 {
+    public final fw4 h1;
+    public ValueAnimator i1;
+    public qua j1;
+    public Boolean k1;
+    public phc l1;
 
-    public gw4(String str, byte[] bArr, String str2, String str3) {
-        super("GEOB");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = bArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && gw4.class == obj.getClass()) {
-                gw4 gw4Var = (gw4) obj;
-                if (Objects.equals(this.b, gw4Var.b) && this.c.equals(gw4Var.c) && this.d.equals(gw4Var.d) && Arrays.equals(this.e, gw4Var.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return Arrays.hashCode(this.e) + ls2.j(ls2.j((527 + i) * 31, 31, this.c), 31, this.d);
+    public gw4(Context context, vsb vsbVar, String str, float f) {
+        super(1, vsbVar, context, false);
+        H(-14737633);
+        fw4 fw4Var = new fw4(yfc.t0, context, new d73(), f, str);
+        this.h1 = fw4Var;
+        fw4Var.H.setVisibility(8);
+        fw4Var.setMultipleOnClick(false);
+        fw4Var.setOnBackClickListener(new dw4(this, (byte) 0));
+        fw4Var.setOnSelectListener(new ew4(this, (byte) 0));
+        sra sraVar = new sra(context, null);
+        this.b = sraVar;
+        int i = this.s0;
+        sraVar.setPadding(i, 0, i, 0);
+        this.b.addView(fw4Var);
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    public final boolean A() {
+        return !this.h1.x;
+    }
+
+    @Override
+    public final void dismiss() {
+        y0(false, new dw4(this, (byte) 1));
+        super.dismiss();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h1.h()) {
+            dismiss();
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        y0(true, null);
+    }
+
+    public final void y0(boolean z, dw4 dw4Var) {
+        float height;
+        fw4 fw4Var = this.h1;
+        float translationY = fw4Var.getTranslationY();
+        if (z) {
+            height = 0.0f;
+        } else {
+            height = (this.b.getHeight() - fw4Var.h()) + (gl.n * 2.5f);
+        }
+        this.k1 = Boolean.valueOf(z);
+        if (z) {
+            qua quaVar = new qua(fw4Var, qua.p, height);
+            this.j1 = quaVar;
+            quaVar.m.a(0.75f);
+            this.j1.m.b(350.0f);
+            this.j1.a(new jk(this, height, dw4Var));
+            this.j1.h();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
+        this.i1 = ofFloat;
+        ofFloat.addUpdateListener(new ch4(this, (byte) 7));
+        this.i1.addListener(new v5(this, dw4Var, (byte) 25));
+        this.i1.setDuration(450L);
+        this.i1.setInterpolator(q53.h);
+        this.i1.start();
+    }
+
+    public final void z0() {
+        super.dismiss();
     }
 }

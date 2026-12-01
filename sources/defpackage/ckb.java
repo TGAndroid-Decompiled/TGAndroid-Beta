@@ -1,15 +1,10 @@
 package defpackage;
-
-import java.util.HashMap;
 public final class ckb {
-    public final HashMap a = new HashMap();
+    public final ppb a;
+    public final ppb b;
 
-    public ckb(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
-        }
+    public ckb(ppb ppbVar, ppb ppbVar2) {
+        this.a = ppbVar;
+        this.b = ppbVar2;
     }
 }

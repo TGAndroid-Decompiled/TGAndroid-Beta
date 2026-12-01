@@ -1,31 +1,29 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class uka implements ValueAnimator.AnimatorUpdateListener {
+public final class uka implements phc {
     public final byte a;
-    public final tla b;
-    public final yma c;
+    public final coa b;
 
-    public uka(yma ymaVar, tla tlaVar, byte b) {
+    public uka(coa coaVar, byte b) {
         this.a = b;
-        this.c = ymaVar;
-        this.b = tlaVar;
+        this.b = coaVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void a(Object obj) {
+        yba ybaVar;
         byte b = this.a;
-        tla tlaVar = this.b;
-        yma ymaVar = this.c;
+        coa coaVar = this.b;
+        uab uabVar = (uab) obj;
         switch (b) {
             case 0:
-                ymaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tlaVar.h.invalidate();
-                return;
+                coaVar.getClass();
+                ybaVar = new yba(coaVar, uabVar, (byte) 9);
+                break;
             default:
-                ymaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tlaVar.h.invalidate();
-                return;
+                int[] iArr = coa.t2;
+                ybaVar = new yba(coaVar, uabVar, (byte) 9);
+                break;
         }
+        gl.e3(ybaVar, 100L);
     }
 }

@@ -1,240 +1,123 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-public final class f09 implements du7 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final ub4 f = new ub4("key", b00.n(b00.m(c09.class, new vx(1))));
-    public static final ub4 g = new ub4("value", b00.n(b00.m(c09.class, new vx(2))));
-    public static final wy5 h = new wy5((byte) 1);
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final h09 d = new h09(this, (byte) 0);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class f09 extends FrameLayout {
+    public final h09 a;
 
-    public f09(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int k(ub4 ub4Var) {
-        c09 c09Var = (c09) ub4Var.b(c09.class);
-        if (c09Var != null) {
-            return c09Var.tag();
-        }
-        throw new RuntimeException("Field has no @Protobuf config");
+    public f09(h09 h09Var, Context context) {
+        super(context);
+        this.a = h09Var;
     }
 
     @Override
-    public final du7 a(ub4 ub4Var, Object obj) {
-        i(ub4Var, obj, true);
-        return this;
-    }
-
-    public final void b(ub4 ub4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
-        }
-        l((k(ub4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(ub4 ub4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            c09 c09Var = (c09) ub4Var.b(c09.class);
-            if (c09Var != null) {
-                int ordinal = c09Var.intEncoding().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((c09Var.tag() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
-                    }
-                    l(c09Var.tag() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        h09 h09Var = this.a;
+        un3 un3Var = h09Var.M;
+        RectF rectF = h09Var.N;
+        RectF rectF2 = h09Var.O;
+        lwc lwcVar = h09Var.r;
+        if (view == lwcVar && h09Var.K > 0.0f) {
+            rectF2.set(0.0f, 0.0f, lwcVar.getWidth(), lwcVar.getHeight());
+            lwcVar.getMatrix().mapRect(rectF2);
+            rectF2.offset(lwcVar.getLeft(), lwcVar.getTop());
+            rectF2.inset(-gl.M(4.0f), -gl.M(4.0f));
+            float M = gl.M(28.0f);
+            if (rectF2.top < h09Var.K + M && rectF2.intersect(0.0f, 0.0f, getWidth(), getHeight())) {
+                int saveLayer = canvas.saveLayer(rectF2, null);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                rectF.set(rectF2.left, rectF2.top, rectF2.right, Math.min(rectF2.bottom, h09Var.K));
+                if (rectF.height() > 0.0f) {
+                    canvas.drawRect(rectF, un3Var.x(1.0f, 1));
                 }
-                l(c09Var.tag() << 3);
-                l(i);
-                return;
+                float f = rectF2.left;
+                float f2 = h09Var.K;
+                rectF.set(f, f2, rectF2.right, M + f2);
+                un3Var.s(canvas, rectF, 1, 1.0f);
+                canvas.restoreToCount(saveLayer);
+                return drawChild;
             }
-            throw new RuntimeException("Field has no @Protobuf config");
         }
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final du7 d(ub4 ub4Var, boolean z) {
-        c(ub4Var, z ? 1 : 0, true);
-        return this;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        h09 h09Var = this.a;
+        TextView textView = h09Var.x;
+        xv8 xv8Var = h09Var.w;
+        lwc lwcVar = h09Var.r;
+        getLocationOnScreen(h09Var.W);
+        int i7 = h09Var.I.a;
+        int width = getWidth();
+        kt5 kt5Var = h09Var.I;
+        int g = vo8.g(width - kt5Var.a, kt5Var.c, 2, i7);
+        int height = (getHeight() - h09Var.I.d) - gl.M(16.0f);
+        if (h09Var.c()) {
+            i5 = xv8Var.getMeasuredHeight();
+        } else {
+            i5 = 0;
+        }
+        int i8 = height - i5;
+        xv8Var.layout(g - (xv8Var.getMeasuredWidth() / 2), i8, ((xv8Var.getMeasuredWidth() + 1) / 2) + g, xv8Var.getMeasuredHeight() + i8);
+        int M = gl.M(36.0f) + Math.max(h09Var.I.b, gl.m);
+        textView.layout(g - (textView.getMeasuredWidth() / 2), M, ((textView.getMeasuredWidth() + 1) / 2) + g, textView.getMeasuredHeight() + M);
+        h09Var.d();
+        int M2 = gl.M(24.0f) + Math.max(h09Var.I.b, gl.m);
+        if (textView.getVisibility() == 0) {
+            i6 = textView.getMeasuredHeight() + gl.M(12.0f);
+        } else {
+            i6 = 0;
+        }
+        int i9 = i6 + M2;
+        int max = Math.max(i9, Math.min(Math.max(i9, (i8 - gl.M(24.0f)) - lwcVar.getMeasuredHeight()), (getHeight() - lwcVar.getMeasuredHeight()) / 2));
+        int measuredWidth = g - (lwcVar.getMeasuredWidth() / 2);
+        lwcVar.layout(measuredWidth, max, lwcVar.getMeasuredWidth() + measuredWidth, lwcVar.getMeasuredHeight() + max);
+        h09Var.s.layout(0, 0, getWidth(), getHeight());
+        h09Var.n.layout(0, 0, getWidth(), getHeight());
+        fl0.d(h09Var.F, this);
+        h09Var.e();
     }
 
     @Override
-    public final du7 e(ub4 ub4Var, int i) {
-        c(ub4Var, i, true);
-        return this;
-    }
-
-    @Override
-    public final du7 f(ub4 ub4Var, double d) {
-        b(ub4Var, d, true);
-        return this;
-    }
-
-    @Override
-    public final du7 g(ub4 ub4Var, long j) {
-        h(ub4Var, j, true);
-        return this;
-    }
-
-    public final void h(ub4 ub4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            c09 c09Var = (c09) ub4Var.b(c09.class);
-            if (c09Var != null) {
-                int ordinal = c09Var.intEncoding().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((c09Var.tag() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
-                    }
-                    l(c09Var.tag() << 3);
-                    m((j << 1) ^ (j >> 63));
-                    return;
-                }
-                l(c09Var.tag() << 3);
-                m(j);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        h09 h09Var = this.a;
+        lwc lwcVar = h09Var.r;
+        kt5 kt5Var = h09Var.I;
+        int max = Math.max(1, (size - kt5Var.a) - kt5Var.c);
+        h09Var.w.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - gl.M(24.0f)), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(60.0f), 1073741824));
+        TextView textView = h09Var.x;
+        float f = 48.0f;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - gl.M(48.0f)), Integer.MIN_VALUE), 0);
+        int min = Math.min(gl.M(420.0f), Math.max(1, max - gl.M(24.0f)));
+        int max2 = (size2 - Math.max(h09Var.I.b, gl.m)) - h09Var.I.d;
+        if (h09Var.c()) {
+            f = 120.0f;
         }
-    }
-
-    public final void i(ub4 ub4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((k(ub4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
-                }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    i(ub4Var, obj2, false);
-                }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    j(h, ub4Var, entry, false);
-                }
-            } else if (obj instanceof Double) {
-                b(ub4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((k(ub4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                h(ub4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                c(ub4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((k(ub4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-            } else {
-                cu7 cu7Var = (cu7) this.b.get(obj.getClass());
-                if (cu7Var != null) {
-                    j(cu7Var, ub4Var, obj, z);
-                    return;
-                }
-                wgc wgcVar = (wgc) this.c.get(obj.getClass());
-                if (wgcVar != null) {
-                    h09 h09Var = this.d;
-                    h09Var.b = false;
-                    h09Var.d = ub4Var;
-                    h09Var.c = z;
-                    wgcVar.a(obj, h09Var);
-                } else if (obj instanceof a09) {
-                    c(ub4Var, ((a09) obj).a(), true);
-                } else if (obj instanceof Enum) {
-                    c(ub4Var, ((Enum) obj).ordinal(), true);
-                } else {
-                    j(uld.a, ub4Var, obj, z);
-                }
-            }
+        int M = max2 - gl.M(f);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + gl.M(12.0f);
+        } else {
+            i3 = 0;
         }
-    }
-
-    public final void j(cu7 cu7Var, ub4 ub4Var, Object obj, boolean z) {
-        w46 w46Var = new w46((byte) 0);
-        w46Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = w46Var;
-            cu7Var.a(obj, this);
-            this.a = outputStream;
-            long j = w46Var.b;
-            w46Var.close();
-            if (z && j == 0) {
-                return;
-            }
-            l((k(ub4Var) << 3) | 2);
-            m(j);
-            cu7Var.a(obj, this);
-        } catch (Throwable th) {
-            try {
-                w46Var.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
+        int max3 = Math.max(1, M - i3);
+        lwcVar.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), 0);
+        if (lwcVar.getMeasuredHeight() > max3) {
+            int paddingRight = lwcVar.getPaddingRight() + lwcVar.getPaddingLeft();
+            int paddingBottom = lwcVar.getPaddingBottom() + lwcVar.getPaddingTop();
+            lwcVar.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round((Math.max(0, max3 - paddingBottom) * (min - paddingRight)) / Math.max(1, lwcVar.getMeasuredHeight() - paddingBottom)) + paddingRight), 1073741824), 0);
         }
-    }
-
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write((i & 127) | 128);
-                i >>>= 7;
-            } else {
-                outputStream.write(i & 127);
-                return;
-            }
-        }
-    }
-
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write((((int) j) & 127) | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(((int) j) & 127);
-                return;
-            }
-        }
+        h09Var.s.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        h09Var.n.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
     }
 }

@@ -1,69 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.text.Editable;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class d22 implements Runnable {
-    public final byte a;
-    public final o22 b;
+public interface d22 {
+    boolean B0();
 
-    public d22(o22 o22Var, byte b) {
-        this.a = b;
-        this.b = o22Var;
-    }
+    void L();
 
-    @Override
-    public final void run() {
-        TLRPC.ChatFull N0;
-        TLRPC.Peer peer;
-        byte b = this.a;
-        o22 o22Var = this.b;
-        switch (b) {
-            case 0:
-                o22Var.n.O();
-                return;
-            case 1:
-                o22Var.P();
-                return;
-            case 2:
-                if (!o22Var.U) {
-                    TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
-                    tL_messages_prolongWebView.bot = ef7.s1(o22Var.G).o1(o22Var.w);
-                    tL_messages_prolongWebView.peer = ef7.s1(o22Var.G).j1(o22Var.x);
-                    tL_messages_prolongWebView.query_id = o22Var.y;
-                    tL_messages_prolongWebView.silent = false;
-                    if (o22Var.E != 0) {
-                        kba.B(o22Var.G);
-                        int i = o22Var.E;
-                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
-                        tL_inputReplyToMessage.reply_to_msg_id = i;
-                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
-                        if (o22Var.F != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = ef7.s1(o22Var.G).j1(o22Var.F);
-                            tL_messages_prolongWebView.reply_to.flags |= 32;
-                        }
-                        tL_messages_prolongWebView.flags |= 1;
-                    } else if (o22Var.F != 0) {
-                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
-                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = ef7.s1(o22Var.G).j1(o22Var.F);
-                        tL_messages_prolongWebView.flags |= 1;
-                    }
-                    if (o22Var.x < 0 && (N0 = ef7.s1(o22Var.G).N0(-o22Var.x)) != null && (peer = N0.default_send_as) != null) {
-                        tL_messages_prolongWebView.send_as = ef7.s1(o22Var.G).m1(peer);
-                        tL_messages_prolongWebView.flags |= 8192;
-                    }
-                    ConnectionsManager.getInstance(o22Var.G).sendRequest(tL_messages_prolongWebView, new ye(o22Var, (byte) 11));
-                    return;
-                }
-                return;
-            case 3:
-                o22Var.b.I1(o22Var, 0);
-                o22Var.n.l(false, false);
-                System.currentTimeMillis();
-                return;
-            default:
-                o22Var.n.l(true, false);
-                return;
-        }
-    }
+    void b0();
+
+    void f0(Object obj);
+
+    void n0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
+
+    void p(p1 p1Var);
+
+    void q0(TLRPC.User user);
+
+    boolean x();
+
+    void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
 }

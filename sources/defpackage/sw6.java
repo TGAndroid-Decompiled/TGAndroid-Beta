@@ -1,165 +1,222 @@
 package defpackage;
 
-import android.widget.SeekBar;
-import j$.util.DesugarCollections;
-public final class sw6 extends jy6 {
-    public final byte a;
-    public final dp b;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.media.Rating;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Arrays;
+import java.util.MissingFormatArgumentException;
+import org.json.JSONArray;
+import org.json.JSONException;
+public final class sw6 {
+    public final Bundle a;
 
-    public sw6(dp dpVar, byte b) {
-        this.a = b;
-        this.b = dpVar;
+    public sw6(Bundle bundle) {
+        this.a = new Bundle(bundle);
     }
 
-    @Override
-    public final void d(oy6 oy6Var) {
-        byte b = this.a;
-        dp dpVar = this.b;
-        switch (b) {
-            case 0:
-                ((vw6) dpVar).f();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((rx6) dpVar).e();
-                return;
-            case 3:
-                ((cy6) dpVar).n();
-                return;
+    public static boolean f(Bundle bundle) {
+        if (!"1".equals(bundle.getString("gcm.n.e")) && !"1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")))) {
+            return false;
+        }
+        return true;
+    }
+
+    public static String m(String str) {
+        if (str.startsWith("gcm.n.")) {
+            return str.substring(6);
+        }
+        return str;
+    }
+
+    public final boolean a(String str) {
+        String e = e(str);
+        if (!"1".equals(e) && !Boolean.parseBoolean(e)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Integer b(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return Integer.valueOf(Integer.parseInt(e));
+            } catch (NumberFormatException unused) {
+                Log.w("NotificationParams", "Couldn't parse value of " + m(str) + "(" + e + ") into an int");
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final JSONArray c(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return new JSONArray(e);
+            } catch (JSONException unused) {
+                Log.w("NotificationParams", "Malformed JSON for key " + m(str) + ": " + e + ", falling back to default");
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final String d(Resources resources, String str, String str2) {
+        String[] strArr;
+        String e = e(str2);
+        if (!TextUtils.isEmpty(e)) {
+            return e;
+        }
+        String e2 = e(str2.concat("_loc_key"));
+        if (TextUtils.isEmpty(e2)) {
+            return null;
+        }
+        int identifier = resources.getIdentifier(e2, "string", str);
+        if (identifier == 0) {
+            Log.w("NotificationParams", m(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
+            return null;
+        }
+        JSONArray c = c(str2.concat("_loc_args"));
+        if (c == null) {
+            strArr = null;
+        } else {
+            int length = c.length();
+            strArr = new String[length];
+            for (int i = 0; i < length; i++) {
+                strArr[i] = c.optString(i);
+            }
+        }
+        if (strArr == null) {
+            return resources.getString(identifier);
+        }
+        try {
+            return resources.getString(identifier, strArr);
+        } catch (MissingFormatArgumentException e3) {
+            Log.w("NotificationParams", "Missing format argument for " + m(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
+            return null;
         }
     }
 
-    @Override
-    public final void e(oy6 oy6Var) {
-        zh4 b;
-        ey6 ey6Var;
-        byte b2 = this.a;
-        dp dpVar = this.b;
-        switch (b2) {
-            case 0:
-                ((vw6) dpVar).f();
-                return;
-            case 1:
-                ((hx6) dpVar).q(true);
-                return;
-            case 2:
-                ((rx6) dpVar).e();
-                return;
-            default:
-                cy6 cy6Var = (cy6) dpVar;
-                if (oy6Var == cy6Var.r && oy6.a() != null) {
-                    ny6 ny6Var = oy6Var.a;
-                    qy6.b();
-                    for (oy6 oy6Var2 : DesugarCollections.unmodifiableList(ny6Var.b)) {
-                        if (!DesugarCollections.unmodifiableList(cy6Var.r.v).contains(oy6Var2) && (b = cy6Var.r.b(oy6Var2)) != null && (ey6Var = (ey6) b.b) != null && ey6Var.d && !cy6Var.w.contains(oy6Var2)) {
-                            cy6Var.o();
-                            cy6Var.l();
-                            return;
+    public final String e(String str) {
+        String replace;
+        Bundle bundle = this.a;
+        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
+            if (!str.startsWith("gcm.n.")) {
+                replace = str;
+            } else {
+                replace = str.replace("gcm.n.", "gcm.notification.");
+            }
+            if (bundle.containsKey(replace)) {
+                str = replace;
+            }
+        }
+        return bundle.getString(str);
+    }
+
+    public final Bundle g() {
+        Bundle bundle = this.a;
+        Bundle bundle2 = new Bundle(bundle);
+        for (String str : bundle.keySet()) {
+            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
+                bundle2.remove(str);
+            }
+        }
+        return bundle2;
+    }
+
+    public final void h(String str, Bitmap bitmap) {
+        Integer num = (Integer) tw6.c.get(str);
+        if (num != null && num.intValue() != 2) {
+            te6.j(rw6.o("The ", str, " key cannot be used to put a Bitmap"));
+        } else {
+            this.a.putParcelable(str, bitmap);
+        }
+    }
+
+    public final void i(long j, String str) {
+        Integer num = (Integer) tw6.c.get(str);
+        if (num != null && num.intValue() != 0) {
+            te6.j(rw6.o("The ", str, " key cannot be used to put a long"));
+        } else {
+            this.a.putLong(str, j);
+        }
+    }
+
+    public final void j(String str, h79 h79Var) {
+        Rating rating;
+        float f = h79Var.b;
+        Integer num = (Integer) tw6.c.get(str);
+        if (num != null && num.intValue() != 3) {
+            te6.j(rw6.o("The ", str, " key cannot be used to put a Rating"));
+            return;
+        }
+        Rating rating2 = h79Var.c;
+        if (rating2 == null) {
+            boolean b = h79Var.b();
+            int i = h79Var.a;
+            if (b) {
+                boolean z = true;
+                switch (i) {
+                    case 1:
+                        if (i != 1 || f != 1.0f) {
+                            z = false;
                         }
-                    }
+                        rating2 = Rating.newHeartRating(z);
+                        h79Var.c = rating2;
+                        break;
+                    case 2:
+                        if (i != 2 || f != 1.0f) {
+                            z = false;
+                        }
+                        rating2 = Rating.newThumbRating(z);
+                        h79Var.c = rating2;
+                        break;
+                    case 3:
+                    case 4:
+                    case 5:
+                        rating2 = Rating.newStarRating(i, h79Var.a());
+                        h79Var.c = rating2;
+                        break;
+                    case 6:
+                        rating2 = Rating.newPercentageRating((i == 6 && h79Var.b()) ? -1.0f : -1.0f);
+                        h79Var.c = rating2;
+                        break;
+                    default:
+                        rating = null;
+                        break;
                 }
-                cy6Var.n();
-                return;
+                this.a.putParcelable(str, rating);
+            }
+            rating2 = Rating.newUnratedRating(i);
+            h79Var.c = rating2;
+        }
+        rating = rating2;
+        this.a.putParcelable(str, rating);
+    }
+
+    public final void k(String str, String str2) {
+        Integer num = (Integer) tw6.c.get(str);
+        if (num != null && num.intValue() != 1) {
+            te6.j(rw6.o("The ", str, " key cannot be used to put a String"));
+        } else {
+            this.a.putCharSequence(str, str2);
         }
     }
 
-    @Override
-    public final void f(oy6 oy6Var) {
-        byte b = this.a;
-        dp dpVar = this.b;
-        switch (b) {
-            case 0:
-                ((vw6) dpVar).f();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((rx6) dpVar).e();
-                return;
-            case 3:
-                ((cy6) dpVar).n();
-                return;
+    public final void l(CharSequence charSequence, String str) {
+        Integer num = (Integer) tw6.c.get(str);
+        if (num != null && num.intValue() != 1) {
+            te6.j(rw6.o("The ", str, " key cannot be used to put a CharSequence"));
+        } else {
+            this.a.putCharSequence(str, charSequence);
         }
     }
 
-    @Override
-    public final void g(oy6 oy6Var) {
-        byte b = this.a;
-        dp dpVar = this.b;
-        switch (b) {
-            case 0:
-                ((vw6) dpVar).dismiss();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((rx6) dpVar).dismiss();
-                return;
-            case 3:
-                cy6 cy6Var = (cy6) dpVar;
-                cy6Var.r = oy6Var;
-                cy6Var.o();
-                cy6Var.l();
-                return;
-        }
-    }
-
-    @Override
-    public final void i() {
-        byte b = this.a;
-        dp dpVar = this.b;
-        switch (b) {
-            case 1:
-                ((hx6) dpVar).q(false);
-                return;
-            case 2:
-            default:
-                return;
-            case 3:
-                ((cy6) dpVar).n();
-                return;
-        }
-    }
-
-    @Override
-    public final void k(oy6 oy6Var) {
-        ux6 ux6Var;
-        boolean z;
-        byte b = this.a;
-        dp dpVar = this.b;
-        switch (b) {
-            case 1:
-                hx6 hx6Var = (hx6) dpVar;
-                SeekBar seekBar = (SeekBar) hx6Var.i0.get(oy6Var);
-                int i = oy6Var.p;
-                short s = hx6.G0;
-                if (seekBar != null && hx6Var.d0 != oy6Var) {
-                    seekBar.setProgress(i);
-                    return;
-                }
-                return;
-            case 2:
-            default:
-                return;
-            case 3:
-                int i2 = cy6.k0;
-                cy6 cy6Var = (cy6) dpVar;
-                if (cy6Var.N != oy6Var && (ux6Var = (ux6) cy6Var.M.get(oy6Var.c)) != null) {
-                    int i3 = ux6Var.v.p;
-                    if (i3 == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    ux6Var.u(z);
-                    ux6Var.x.setProgress(i3);
-                    return;
-                }
-                return;
-        }
+    public sw6() {
+        this.a = new Bundle();
     }
 }

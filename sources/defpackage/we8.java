@@ -1,196 +1,130 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
+import android.view.View;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.z;
-public final class we8 extends wb1 {
-    private final Path t1;
-    public final PhotoViewer u1;
+import org.telegram.ui.ProfileActivity;
+public final class we8 implements ed, jhc, ura, OnCompleteListener, xe3, ohc, bx4, Vector.TLDeserializer, NativeInstance.AudioLevelsCallback {
+    public final byte a;
 
-    public we8(PhotoViewer photoViewer, Context context, z zVar, rqa rqaVar, FrameLayout frameLayout, trb trbVar, tl0 tl0Var, fd8 fd8Var) {
-        super(context, zVar, rqaVar, frameLayout, trbVar, tl0Var, fd8Var);
-        this.u1 = photoViewer;
-        this.t1 = new Path();
+    public we8(byte b) {
+        this.a = b;
+    }
+
+    public static void d() {
+        throw new IllegalArgumentException();
+    }
+
+    public static void h(Object obj, Object obj2, String str) {
+        throw new RuntimeException(str + obj + obj2);
     }
 
     @Override
-    public final void A() {
-        Drawable[] drawableArr = PhotoViewer.e9;
-        this.u1.v2();
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_iv.RichText.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void B() {
-        z();
-        xe8 xe8Var = this.u1.W1;
-        if (xe8Var != null) {
-            xe8Var.z();
-        }
+    public final Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.FALSE;
     }
 
     @Override
-    public final boolean G() {
-        mg8 mg8Var = this.u1.d;
-        if (mg8Var != null && mg8Var.l()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void I() {
-        boolean z;
-        PhotoViewer photoViewer = this.u1;
-        mg8 mg8Var = photoViewer.d;
-        if (mg8Var != null && mg8Var.l() && (photoViewer.V1.M.c() || (!photoViewer.s1 && !TextUtils.isEmpty(photoViewer.d0().getText())))) {
-            z = true;
-        } else {
-            z = false;
-        }
-        D(z, true);
+    public final void f(k19 k19Var) {
+        k19Var.get().getClass();
+        throw new ClassCastException();
     }
 
     @Override
-    public final boolean e() {
-        PhotoViewer photoViewer = this.u1;
-        w21 w21Var = photoViewer.t7;
-        if (w21Var != null && w21.x == w21Var) {
-            return false;
+    public final Object g(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        if (num.intValue() == 0) {
+            return i4b.a1(false, ue6.H(',', "Stars", num2.intValue()), 0.66f, null);
         }
-        return photoViewer.c2(photoViewer.f0);
+        return ue6.E(num2.intValue(), ',');
     }
 
     @Override
-    public final void h(xl0 xl0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
-        int i;
-        int i2;
-        canvas.save();
-        this.t1.rewind();
-        this.t1.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.t1);
-        PhotoViewer photoViewer = this.u1;
-        if (z2) {
-            canvas.translate(((-getX()) - photoViewer.Y1.getX()) + f2, ((-getY()) - photoViewer.Y1.getY()) + f3);
-        } else {
-            canvas.translate(f2, f3);
-        }
-        if (z) {
-            i = -8882056;
-        } else {
-            i = -14277082;
-        }
-        int p1 = xrb.p1(1.0f, i);
-        boolean z3 = false;
-        if (z2) {
-            if (z) {
-                i2 = 0;
-            } else {
-                i2 = 855638016;
+    public final Object i(Object obj) {
+        Integer num = (Integer) obj;
+        int i = ei9.b2;
+        return 0;
+    }
+
+    @Override
+    public final void j(int i) {
+        sja.X0 = i;
+        sja.x();
+    }
+
+    @Override
+    public final void onComplete(Task task) {
+        sja.i = SystemClock.elapsedRealtime();
+        if (!task.isSuccessful()) {
+            if (r11.a) {
+                zd4.b("Failed to get regid");
             }
-        } else {
-            i2 = 1140850688;
-        }
-        int p12 = xrb.p1(1.0f, i2);
-        boolean z4 = !z;
-        if (!z && z2) {
-            z3 = true;
-        }
-        photoViewer.P(canvas, xl0Var, p1, p12, false, z4, z3);
-        canvas.restore();
-    }
-
-    @Override
-    public final void invalidate() {
-        byte b;
-        if (qia.Z && ((b = this.u1.m4) == 1 || b == 2 || b == 3)) {
+            sja.g = "__FIREBASE_FAILED__";
+            PushListenerController.sendRegistrationToServer(2, null);
             return;
         }
-        super.invalidate();
+        String str = (String) task.getResult();
+        if (!TextUtils.isEmpty(str)) {
+            PushListenerController.sendRegistrationToServer(2, str);
+        }
     }
 
     @Override
-    public final boolean l(float f, float f2) {
-        if (!this.p0 && this.u1.t4 != 0) {
-            return true;
+    public final void r(hd hdVar, int i) {
+        switch (this.a) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return;
+            case 1:
+                hdVar.dismiss();
+                return;
+            case 2:
+                hdVar.dismiss();
+                return;
+            case 3:
+            case 4:
+            case 7:
+            default:
+                hdVar.dismiss();
+                return;
+            case 5:
+                RectF rectF = ProfileActivity.Z6;
+                hdVar.dismiss();
+                return;
+            case 6:
+                hdVar.dismiss();
+                return;
+            case 8:
+                hdVar.dismiss();
+                return;
         }
-        return false;
+    }
+
+    public we8(Object obj, byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void setText(CharSequence charSequence) {
-        super.setText(charSequence);
-        I();
+    public final void m() {
     }
 
     @Override
-    public final void u(float f) {
-        int i;
-        int i2;
-        super.u(f);
-        PhotoViewer photoViewer = this.u1;
-        c7 c7Var = photoViewer.f1;
-        float f2 = 1.0f - f;
-        int i3 = 0;
-        if (c7Var.getTag() != null) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        c7Var.setAlpha(i * f2);
-        bc6 bc6Var = photoViewer.g1;
-        if (bc6Var.getTag() != null) {
-            i2 = 1;
-        } else {
-            i2 = 0;
-        }
-        bc6Var.setAlpha(i2 * f2);
-        FrameLayout frameLayout = photoViewer.X7;
-        if (frameLayout.getTag() != null) {
-            i3 = 1;
-        }
-        frameLayout.setAlpha(f2 * i3);
-    }
-
-    @Override
-    public final void w() {
-        this.N.getAdapter().c = false;
-        this.N.getAdapter().d = false;
-        this.N.getAdapter().e = false;
-        PhotoViewer photoViewer = this.u1;
-        cv1 cv1Var = photoViewer.k4;
-        ob1 ob1Var = this.N;
-        boolean z = true;
-        if (cv1Var != null) {
-            ob1Var.getAdapter().n0 = false;
-            this.N.getAdapter().V(photoViewer.k4.s8);
-            x37 adapter = this.N.getAdapter();
-            if (photoViewer.k4.e == null) {
-                z = false;
-            }
-            adapter.f0 = z;
-        } else {
-            ob1Var.getAdapter().n0 = true;
-            this.N.getAdapter().V(null);
-            this.N.getAdapter().f0 = false;
-        }
-        this.N.getAdapter().g0 = false;
-    }
-
-    @Override
-    public final void x(int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.we8.x(int):void");
-    }
-
-    @Override
-    public final void y() {
-        ob1 ob1Var = this.N;
-        if (ob1Var != null) {
-            ob1Var.setTranslationY(((-getEditTextHeight()) - hl.M(14.0f)) - this.M.l);
-        }
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
     }
 }

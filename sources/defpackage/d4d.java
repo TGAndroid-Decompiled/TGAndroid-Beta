@@ -1,15 +1,15 @@
 package defpackage;
-public final class d4d implements Comparable {
+
+import java.net.Socket;
+public final class d4d {
     public final int a;
-    public final z3d b;
+    public final Socket b;
+    public long c = 4194304;
+    public long d = 4194304;
+    public boolean e;
 
-    public d4d(int i, z3d z3dVar) {
+    public d4d(int i, Socket socket) {
         this.a = i;
-        this.b = z3dVar;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.a, ((d4d) obj).a);
+        this.b = socket;
     }
 }

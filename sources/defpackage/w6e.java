@@ -1,17 +1,23 @@
 package defpackage;
-public final class w6e implements cu7 {
-    public static final w6e a = new Object();
 
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)), 5)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class w6e extends c4 {
+    public static final Parcelable.Creator<w6e> CREATOR = new wzd((byte) 27);
+    public final int a;
+    public final fje b;
+
+    public w6e(int i, fje fjeVar) {
+        this.a = i;
+        this.b = fjeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u3f.k(parcel, 3, this.b, i);
+        u3f.s(parcel, r);
     }
 }

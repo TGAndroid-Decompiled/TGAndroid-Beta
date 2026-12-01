@@ -1,48 +1,39 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class p91 implements VideoSink {
-    public final byte a;
-    public final ViewGroup b;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class p91 extends fja {
+    public final yx0 Q2;
 
-    public p91(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
+    public p91(Context context, String str, String str2, vsb vsbVar, yx0 yx0Var) {
+        super(context, null, str, false, str2, false, vsbVar);
+        this.Q2 = yx0Var;
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                if (SystemClock.elapsedRealtime() - ((q91) this.b).r > 1000) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                ((q91) this.b).r = SystemClock.elapsedRealtime();
-                ((q91) this.b).s = videoFrame.getRotatedWidth();
-                ((q91) this.b).w = videoFrame.getRotatedHeight();
-                ((q91) this.b).b.d.onFrame(videoFrame);
-                if (z && !((q91) this.b).x) {
-                    ((q91) this.b).x = true;
-                    hl.d3(((q91) this.b).y);
-                    return;
-                }
-                return;
-            default:
-                ((dd5) this.b).s = SystemClock.elapsedRealtime();
-                ((dd5) this.b).w = videoFrame.getRotatedWidth();
-                ((dd5) this.b).x = videoFrame.getRotatedHeight();
-                kqc kqcVar = ((dd5) this.b).c;
-                if (kqcVar != null) {
-                    kqcVar.d.onFrame(videoFrame);
-                    return;
-                }
-                return;
+    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        int m;
+        String a0;
+        if (!z) {
+            return;
         }
+        if (fl6Var != null && fl6Var.m() == 1) {
+            long j = ((TLRPC.Dialog) fl6Var.n(0)).id;
+            if (j != 0 && j != yfc.h(this.a).e()) {
+                a0 = ue6.a0(null, null, 2131748930, fg7.s1(this.a).A1(j, true));
+            } else {
+                a0 = ue6.M0(2131748931, null);
+            }
+        } else {
+            if (fl6Var == null) {
+                m = 1;
+            } else {
+                m = fl6Var.m();
+            }
+            a0 = ue6.a0(null, null, 2131748933, ue6.G(m, "Chats", new Object[0]));
+        }
+        h31 Q = new p31(this.Q2.E, this.H0).Q(2131624029, 36, gl.T2(a0));
+        Q.s = false;
+        Q.j();
     }
 }

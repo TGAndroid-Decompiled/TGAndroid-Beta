@@ -1,17 +1,12 @@
 package defpackage;
-public final class nne implements cu7 {
-    public static final nne a = new Object();
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+import java.util.Date;
+public abstract class nne {
+    public static long a(Date date) {
+        return (date.getTime() / 1000) + 2082844800;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static Date b(long j) {
+        return new Date((j - 2082844800) * 1000);
     }
 }

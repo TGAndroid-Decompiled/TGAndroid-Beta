@@ -1,35 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class cr0 extends ul4 {
-    public final Paint V;
-    public final gr0 W;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+public final class cr0 implements LocationListener {
+    public final LocationManager a;
+    public final LocationListener[] b;
+    public final phc c;
+    public final er0 d;
 
-    public cr0(gr0 gr0Var, Context context) {
-        super(context, null);
-        this.W = gr0Var;
-        this.V = new Paint();
+    public cr0(er0 er0Var, LocationManager locationManager, LocationListener[] locationListenerArr, phc phcVar) {
+        this.d = er0Var;
+        this.a = locationManager;
+        this.b = locationListenerArr;
+        this.c = phcVar;
     }
 
     @Override
-    public final int getColumnsCount() {
-        return this.W.d;
-    }
-
-    @Override
-    public final int getViewType() {
-        setIsSingleCell(false);
-        return 27;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int v0 = xrb.v0(xrb.d6, this.W.a0.c);
-        Paint paint = this.V;
-        paint.setColor(v0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    public final void onLocationChanged(Location location) {
+        this.a.removeUpdates(this.b[0]);
+        this.d.getClass();
+        this.c.a(er0.g(location));
     }
 }

@@ -1,60 +1,37 @@
 package defpackage;
-
-import java.util.logging.Level;
-import java.util.logging.Logger;
 public abstract class zdf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
+    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+        if (!d(b2)) {
+            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
+                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
+                cArr[i] = (char) ((i2 >>> 10) + 55232);
+                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
+                return;
             }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = tn8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
-            i2++;
         }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+        throw lze.c();
+    }
+
+    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
+        if (!d(b2) && ((b != -32 || b2 >= -96) && ((b != -19 || b2 < -96) && !d(b3)))) {
+            cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
+            return;
         }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
+        throw lze.c();
+    }
+
+    public static void c(byte b, byte b2, char[] cArr, int i) {
+        if (b >= -62 && !d(b2)) {
+            cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
+            return;
         }
-        return sb2.toString();
+        throw lze.c();
+    }
+
+    public static boolean d(byte b) {
+        if (b > -65) {
+            return true;
+        }
+        return false;
     }
 }

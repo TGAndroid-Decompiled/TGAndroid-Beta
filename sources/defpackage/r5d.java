@@ -1,193 +1,53 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import java.util.Locale;
-import org.json.JSONObject;
-public abstract class r5d {
-    public static final int[] a = {xrb.ra, xrb.Vc, xrb.ee, xrb.Xc, xrb.Nd};
-    public static final int[] b = {xrb.rb, xrb.Wc, xrb.jc, xrb.Yc, xrb.Tb};
-    public static final int[] c = {xrb.ub, xrb.vb, xrb.wb};
+import android.graphics.Canvas;
+import android.graphics.Picture;
+public final class r5d extends s5d {
+    public final Picture e;
+    public boolean f;
 
-    public static String a(trb trbVar, boolean z) {
-        boolean o;
-        int[] iArr;
-        int i;
-        Object obj;
-        String str = "light";
-        if (trbVar != null) {
-            o = trbVar.a();
-        } else {
-            o = xrb.I.o();
+    public r5d(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
+    }
+
+    @Override
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+    }
+
+    @Override
+    public final void b() {
+        if (this.f) {
+            d();
         }
-        if (z) {
-            iArr = b;
-        } else {
-            iArr = a;
-        }
-        try {
-            int b2 = b(trbVar, z);
-            if (o) {
-                i = -16777216;
+    }
+
+    @Override
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (!this.f && f > 0.0f) {
+            int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+            int i2 = this.b;
+            int i3 = this.a;
+            if (i < 0) {
+                canvas2 = canvas;
+                save = canvas2.saveLayerAlpha(i3, i2, this.c, this.d, Math.round(f * 255.0f));
             } else {
-                i = -1;
+                canvas2 = canvas;
+                save = canvas2.save();
             }
-            int v = xrb.v(i, b2);
-            int v0 = xrb.v0(iArr[1], trbVar);
-            int v02 = xrb.v0(iArr[2], trbVar);
-            int v03 = xrb.v0(iArr[3], trbVar);
-            int v04 = xrb.v0(iArr[4], trbVar);
-            int v05 = xrb.v0(xrb.Fi, trbVar);
-            int v06 = xrb.v0(xrb.Ji, trbVar);
-            int v2 = xrb.v(v, xrb.p1(0.1f, v04));
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("bg_color", c(v, v));
-            jSONObject.put("text_color", c(v0, v));
-            jSONObject.put("hint_color", c(v02, v));
-            jSONObject.put("link_color", c(v03, v));
-            jSONObject.put("button_color", c(v05, v));
-            jSONObject.put("button_text_color", c(v06, v05));
-            jSONObject.put("secondary_bg_color", c(v2, v));
-            jSONObject.put("accent_text_color", c(v04, v));
-            jSONObject.put("subtitle_text_color", c(v02, v));
-            jSONObject.put("destructive_text_color", c(xrb.v0(xrb.p7, trbVar), v));
-            jSONObject.put("section_bg_color", c(v, v));
-            jSONObject.put("section_header_text_color", c(v04, v));
-            jSONObject.put("section_separator_color", c(xrb.p1(0.12f, v0), v));
-            jSONObject.put("header_bg_color", c(v2, v));
-            jSONObject.put("bottom_bar_bg_color", c(v2, v));
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("text", c(v04, v));
-            JSONObject jSONObject3 = new JSONObject();
-            if (!o) {
-                obj = "light";
-            } else {
-                obj = "dark";
-            }
-            jSONObject3.put("colorScheme", obj);
-            jSONObject3.put("params", jSONObject);
-            jSONObject3.put("button", jSONObject2);
-            jSONObject3.put("text", f());
-            return jSONObject3.toString();
-        } catch (Exception e) {
-            ed4.g(e, true);
-            StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
-            if (o) {
-                str = "dark";
-            }
-            return b00.k(sb, str, "\"}");
+            canvas2.translate(i3, i2);
+            canvas2.drawPicture(this.e);
+            canvas2.restoreToCount(save);
         }
     }
 
-    public static int b(trb trbVar, boolean z) {
-        int i;
-        int i2;
-        int i3;
-        if (z) {
-            i = b[0];
-        } else {
-            i = a[0];
-        }
-        int v0 = xrb.v0(i, trbVar);
-        if (z) {
-            int[] iArr = c;
-            int i4 = iArr[0];
-            if (trbVar != null) {
-                i2 = trbVar.j(i4);
-            } else {
-                i2 = xrb.lm.get(i4);
-            }
-            if (i2 != 0) {
-                int red = Color.red(v0);
-                int green = Color.green(v0);
-                int blue = Color.blue(v0);
-                int i5 = 1;
-                for (int i6 : iArr) {
-                    if (trbVar != null) {
-                        i3 = trbVar.j(i6);
-                    } else {
-                        i3 = xrb.lm.get(i6);
-                    }
-                    if (i3 != 0) {
-                        int red2 = Color.red(i3) + red;
-                        int green2 = Color.green(i3) + green;
-                        i5++;
-                        blue = Color.blue(i3) + blue;
-                        green = green2;
-                        red = red2;
-                    }
-                }
-                return Color.argb(Color.alpha(v0), red / i5, green / i5, blue / i5);
-            }
-        }
-        return v0;
-    }
-
-    public static String c(int i, int i2) {
-        int v = xrb.v(i2, i);
-        return String.format(Locale.US, "#%02x%02x%02x", Integer.valueOf(Color.red(v)), Integer.valueOf(Color.green(v)), Integer.valueOf(Color.blue(v)));
-    }
-
-    public static String d(boolean z) {
-        String str;
-        StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
-        if (z) {
-            str = "dark";
-        } else {
-            str = "light";
-        }
-        return b00.k(sb, str, "\"}");
-    }
-
-    public static int e(trb trbVar, boolean z) {
-        int i;
-        int[] iArr;
-        int[] iArr2;
-        int i2;
-        int i3 = 0;
-        if (trbVar == null ? xrb.I.o() : trbVar.a()) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        if (z) {
-            iArr = b;
-        } else {
-            iArr = a;
-        }
-        for (int i4 : iArr) {
-            i = (i * 31) + xrb.v0(i4, trbVar);
-        }
-        if (z) {
-            for (int i5 : c) {
-                int i6 = i * 31;
-                if (trbVar != null) {
-                    i2 = trbVar.j(i5);
-                } else {
-                    i2 = xrb.lm.get(i5);
-                }
-                i = i6 + i2;
-            }
-        }
-        int v0 = (((xrb.v0(xrb.p7, trbVar) + ((xrb.v0(xrb.Ji, trbVar) + ((xrb.v0(xrb.Fi, trbVar) + (i * 31)) * 31)) * 31)) * 31) + qia.S0) * 31;
-        TextPaint textPaint = xrb.o2;
-        if (textPaint != null) {
-            i3 = Float.floatToIntBits(textPaint.getTextSize());
-        }
-        return dq9.k0() + ((v0 + i3) * 31);
-    }
-
-    public static JSONObject f() {
-        JSONObject jSONObject = new JSONObject();
-        jSONObject.put("fontSize", qia.S0);
-        TextPaint textPaint = xrb.o2;
-        if (textPaint != null && textPaint.getTextSize() > 0.0f) {
-            Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-            jSONObject.put("lineHeight", Math.round(Math.max(1.0f, Math.min(3.0f, ((fontMetrics.descent - fontMetrics.ascent) + fontMetrics.leading) / textPaint.getTextSize())) * 100.0f) / 100.0d);
-        }
-        int round = Math.round(dq9.k0() / hl.p);
-        jSONObject.put("padding", "8px " + round + "px");
-        return jSONObject;
+    @Override
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

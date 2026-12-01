@@ -1,29 +1,22 @@
 package defpackage;
-public final class bs5 implements Runnable {
-    public final byte a;
-    public final es5 b;
 
-    public bs5(es5 es5Var, byte b) {
-        this.a = b;
-        this.b = es5Var;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class bs5 extends c4 {
+    public static final Parcelable.Creator<bs5> CREATOR = new s31((byte) 22);
+    public final Bundle a;
+
+    public bs5(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        es5 es5Var = this.b;
-        switch (b) {
-            case 0:
-                w01 w01Var = es5Var.A;
-                if (w01Var != null) {
-                    es5Var.a.g(w01Var);
-                    es5Var.A = null;
-                    return;
-                }
-                return;
-            default:
-                es5Var.a(null, true, null);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u3f.r(parcel, 20293);
+        u3f.b(parcel, 1, this.a);
+        u3f.s(parcel, r);
     }
 }

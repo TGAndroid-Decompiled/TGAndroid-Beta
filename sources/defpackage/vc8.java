@@ -1,92 +1,121 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class vc8 extends FrameLayout {
-    public de0 a;
-    public FrameLayout b;
-    public yg2 c;
-    public TextView d;
-    public uc8 e;
-    public int f;
+public final class vc8 extends View {
+    public Paint a;
+    public Paint b;
+    public int c;
+    public int d;
+    public float e;
+    public boolean f;
     public int h;
+    public byte n;
+    public uc8 r;
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.b(xrb.W9, xrb.X9, xrb.V9);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f + this.h, 1073741824), View.MeasureSpec.makeMeasureSpec(this.f, 1073741824));
-    }
-
-    public void setImage(uq6 uq6Var) {
-        uc8 uc8Var = this.e;
-        de0 de0Var = this.a;
-        Drawable drawable = getResources().getDrawable(2131232469);
-        String str = uq6Var.c;
-        int i = uq6Var.C;
-        if (str != null) {
-            de0Var.p(str, null, drawable);
-        } else if (uq6Var.I != null) {
-            de0Var.s(uq6Var.J, uq6Var.K, true);
-            if (uq6Var.d()) {
-                uc8Var.setVisibility(4);
-                setContentDescription(xd6.M0(2131753947, null));
-                StringBuilder l = jl9.l(i, "thumb://", ":");
-                l.append(uq6Var.I);
-                de0Var.p(l.toString(), null, drawable);
-            } else if (uq6Var.b) {
-                uc8Var.setVisibility(0);
-                this.d.setText(hl.h0(uq6Var.E, false, false));
-                setContentDescription(xd6.M0(2131753918, null) + ", " + xd6.z(uq6Var.E));
-                de0Var.p("vthumb://" + i + ":" + uq6Var.I, null, drawable);
-            } else {
-                uc8Var.setVisibility(4);
-                setContentDescription(xd6.M0(2131753933, null));
-                StringBuilder l2 = jl9.l(i, "thumb://", ":");
-                l2.append(uq6Var.I);
-                de0Var.p(l2.toString(), null, drawable);
+    public final void a(int i, boolean z) {
+        uc8 uc8Var;
+        int i2 = this.h;
+        if (i < i2) {
+            i = i2;
+        } else {
+            byte b = this.n;
+            if (i > b) {
+                i = b;
             }
-        } else {
-            de0Var.setImageDrawable(drawable);
+        }
+        this.e = (i - i2) / (this.n - i2);
+        invalidate();
+        if (z && (uc8Var = this.r) != null) {
+            uc8Var.j(((Integer) getTag()).intValue(), getProgress());
         }
     }
 
-    public void setNum(int i) {
-        this.c.setNum(i);
+    public int getProgress() {
+        int i = this.h;
+        return (int) ((this.e * (this.n - i)) + i);
     }
 
-    public void setImage(yq6 yq6Var) {
-        de0 de0Var = this.a;
-        Drawable drawable = getResources().getDrawable(2131232469);
-        TLRPC.PhotoSize photoSize = yq6Var.M;
-        if (photoSize != null) {
-            de0Var.n(mp5.i(photoSize, yq6Var.K), null, drawable, yq6Var);
-            return;
-        }
-        TLRPC.PhotoSize photoSize2 = yq6Var.L;
-        if (photoSize2 != null) {
-            de0Var.n(mp5.i(photoSize2, yq6Var.K), "80_80", drawable, yq6Var);
-            return;
-        }
-        String str = yq6Var.c;
-        if (str != null) {
-            de0Var.p(str, null, drawable);
-            return;
-        }
-        String str2 = yq6Var.D;
-        if (str2 != null && str2.length() > 0) {
-            de0Var.p(yq6Var.D, null, drawable);
-        } else if (a77.W2(yq6Var.J)) {
-            de0Var.n(mp5.c(zc4.x(yq6Var.J.thumbs, 320, false, null, false), yq6Var.J), null, drawable, yq6Var);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        Paint paint = this.b;
+        int measuredHeight = getMeasuredHeight();
+        int i2 = this.c;
+        int i3 = (measuredHeight - i2) / 2;
+        int measuredWidth = (int) ((getMeasuredWidth() - i2) * this.e);
+        float f2 = i2 / 2;
+        canvas.drawRect(f2, (getMeasuredHeight() / 2) - gl.M(1.0f), getMeasuredWidth() - i, gl.M(1.0f) + (getMeasuredHeight() / 2), this.a);
+        if (this.h == 0) {
+            canvas.drawRect(f2, (getMeasuredHeight() / 2) - gl.M(1.0f), measuredWidth, gl.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            f = f2;
         } else {
-            de0Var.setImageDrawable(drawable);
+            f = f2;
+            if (this.e > 0.5f) {
+                canvas.drawRect((getMeasuredWidth() / 2) - gl.M(1.0f), (getMeasuredHeight() - i2) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i2) / 2, paint);
+                paint = paint;
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - gl.M(1.0f), measuredWidth, gl.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            } else {
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i2) / 2, gl.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i2) / 2, paint);
+                paint = paint;
+                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - gl.M(1.0f), getMeasuredWidth() / 2, gl.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            }
         }
+        canvas.drawCircle(measuredWidth + i, i + i3, f, paint);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = this.c;
+        if (motionEvent != null) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+            float f = 0.0f;
+            if (motionEvent.getAction() == 0) {
+                float measuredHeight = (getMeasuredHeight() - i) / 2;
+                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
+                    this.f = true;
+                    this.d = (int) (x - measuredWidth);
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+                if (motionEvent.getAction() == 2 && this.f) {
+                    float f2 = (int) (x - this.d);
+                    if (f2 >= 0.0f) {
+                        if (f2 > getMeasuredWidth() - i) {
+                            f = getMeasuredWidth() - i;
+                        } else {
+                            f = f2;
+                        }
+                    }
+                    this.e = f / (getMeasuredWidth() - i);
+                    uc8 uc8Var = this.r;
+                    if (uc8Var != null) {
+                        uc8Var.j(((Integer) getTag()).intValue(), getProgress());
+                    }
+                    invalidate();
+                    return true;
+                }
+            } else if (this.f) {
+                this.f = false;
+                invalidate();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void setDelegate(uc8 uc8Var) {
+        this.r = uc8Var;
+    }
+
+    public void setProgress(int i) {
+        a(i, true);
     }
 }

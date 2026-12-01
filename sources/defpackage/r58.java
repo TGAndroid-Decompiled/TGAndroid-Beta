@@ -1,11 +1,9 @@
 package defpackage;
-
-import android.view.MotionEvent;
-import android.webkit.WebView;
-public final class r58 extends WebView {
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onTouchEvent(motionEvent);
-    }
+public final class r58 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
 }

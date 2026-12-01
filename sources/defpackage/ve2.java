@@ -1,40 +1,92 @@
 package defpackage;
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-public final class ve2 implements ResultCallback {
-    public final kf2 a;
-    public final ye2 b;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public abstract class ve2 extends LinearLayout {
+    public w89 a;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public FrameLayout c;
+    public int d;
+    public float e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-    public ve2(ye2 ye2Var, kf2 kf2Var) {
-        this.b = ye2Var;
-        this.a = kf2Var;
-    }
-
-    @Override
-    public final void onComplete(Object obj) {
-        int i;
-        Void r6 = (Void) obj;
-        kf2 kf2Var = this.a;
-        if (kf2Var.f.c) {
-            i = 2;
-        } else {
-            i = 0;
+    public final void a() {
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY(this.h + this.n + this.r);
         }
-        ArrayList d = kf2Var.d(i | 5);
-        ye2 ye2Var = this.b;
-        lq7.f(ye2Var.a).d(new ma2(this, d, (byte) 10));
-        ye2Var.U1 = false;
+    }
+
+    public final void b() {
+        float f = (1.0f - this.f) * this.e;
+        this.b.setTranslationX(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationX(f);
+        }
     }
 
     @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
     }
 
     @Override
-    public final void onError(Throwable th) {
+    public final void onMeasure(int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ve2.onMeasure(int, int):void");
+    }
+
+    public void setExpandSize(float f) {
+        this.b.setTranslationY(f);
+        this.n = f;
+        a();
+    }
+
+    public void setMaxHeight(int i) {
+        this.d = i;
+    }
+
+    public void setPopupAlpha(float f) {
+        this.b.setAlpha(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+        }
+    }
+
+    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new r82(this, actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+            tn8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
+            swipeBack.y.add(new ue2(this, (byte) 0));
+        }
+    }
+
+    public void setReactionsLayout(w89 w89Var) {
+        this.a = w89Var;
+        if (w89Var != null) {
+            w89Var.setChatScrimView(this);
+        }
+    }
+
+    public void setReactionsTransitionProgress(float f) {
+        this.b.setReactionsTransitionProgress(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+            float f2 = (f * 0.5f) + 0.5f;
+            FrameLayout frameLayout2 = this.c;
+            frameLayout2.setPivotX(frameLayout2.getMeasuredWidth());
+            this.c.setPivotY(0.0f);
+            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
+            a();
+            this.c.setScaleX(f2);
+            this.c.setScaleY(f2);
+        }
     }
 }

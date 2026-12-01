@@ -1,40 +1,22 @@
 package defpackage;
+public final class kya {
+    public final int a;
+    public final float b;
+    public final float c;
+    public final byte d;
+    public final int e;
+    public final float f;
+    public final qya g;
+    public final n79 h;
 
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class kya implements View.OnClickListener {
-    public final byte a;
-    public final oya b;
-
-    public kya(oya oyaVar, byte b) {
-        this.a = b;
-        this.b = oyaVar;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        View.OnClickListener onClickListener;
-        byte b = this.a;
-        oya oyaVar = this.b;
-        switch (b) {
-            case 0:
-                CharSequence text = oyaVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (oyaVar.P.getVisibility() == 0 && (onClickListener = oyaVar.a0) != null) {
-                    onClickListener.onClick(view);
-                    return;
-                }
-                return;
-        }
+    public kya(int i, float f, float f2, int i2, int i3, float f3, qya qyaVar, n79 n79Var) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
+        this.d = i2;
+        this.e = i3;
+        this.f = f3;
+        this.g = qyaVar;
+        this.h = n79Var;
     }
 }

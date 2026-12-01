@@ -1,43 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-public final class cxa extends LinearLayout {
+import org.telegram.tgnet.RequestDelegate;
+public final class cxa implements RequestDelegate {
     public final byte a;
-    public final sya b;
+    public final Object b;
+    public final Object c;
 
-    public cxa(sya syaVar, Context context, byte b) {
-        super(context);
+    public cxa(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = syaVar;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        sya syaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!syaVar.W2.c(0)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 1:
-                if (!syaVar.W2.c(1)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 2:
-                if (!syaVar.W2.c(2)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                if (!syaVar.W2.c(3)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    public final void run(org.telegram.tgnet.TLObject r14, org.telegram.tgnet.TLRPC.TL_error r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cxa.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

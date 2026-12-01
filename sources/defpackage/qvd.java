@@ -1,15 +1,15 @@
 package defpackage;
-public final class qvd implements cu7 {
+public final class qvd implements dv7 {
     public static final qvd a = new Object();
 
     static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)));
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            du7 du7Var = (du7) obj2;
+            ev7 ev7Var = (ev7) obj2;
             throw null;
         }
         throw new ClassCastException();

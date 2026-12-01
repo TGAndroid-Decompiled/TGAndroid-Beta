@@ -1,28 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public final class h6a implements View.OnClickListener {
-    public final byte a;
-    public final l6a b;
+import android.os.Build;
+public final class h6a implements g15, f15 {
+    public final i6a a;
 
-    public h6a(l6a l6aVar, byte b) {
-        this.a = b;
-        this.b = l6aVar;
+    public h6a(i6a i6aVar) {
+        this.a = i6aVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        l6a l6aVar = this.b;
-        switch (b) {
-            case 0:
-                l6aVar.Z1.clear();
-                l6aVar.T1.d.b(true);
-                l6aVar.j1(true, false);
-                return;
-            default:
-                l6aVar.e1(false);
-                return;
+    public final int g() {
+        return zsb.v0(zsb.d6, this.a.H0);
+    }
+
+    @Override
+    public final void o(int i) {
+        i6a i6aVar = this.a;
+        as3 as3Var = i6aVar.c2;
+        if (Build.VERSION.SDK_INT >= 31 && as3Var != null) {
+            if (xyd.a(i, 4)) {
+                as3Var.h(i6aVar.V0.e());
+            }
+            as3Var.e(i6aVar.e2, i6aVar.b.getWidth(), i6aVar.b.getHeight());
         }
     }
 }

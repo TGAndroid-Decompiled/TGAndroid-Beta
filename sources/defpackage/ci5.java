@@ -1,167 +1,317 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.List;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class ci5 {
-    public final List a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final float l;
-    public final int m;
-    public final String n;
-    public final a3d o;
+    public static volatile ci5[] g = new ci5[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public final bi5 b;
+    public final bi5 c;
+    public final bi5 d;
+    public final SharedPreferences e;
+    public final ArrayList f;
 
-    public ci5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, a3d a3dVar) {
-        this.a = list;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = i10;
-        this.l = f;
-        this.m = i11;
-        this.n = str;
-        this.o = a3dVar;
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
+        }
     }
 
-    public static ci5 a(i18 i18Var, boolean z, a3d a3dVar) {
-        String str;
-        boolean z2;
-        List singletonList;
-        g30 h;
-        int i;
-        int i2 = 4;
-        try {
-            if (z) {
-                i18Var.O(4);
+    public ci5(int i) {
+        ArrayList arrayList = new ArrayList();
+        this.f = arrayList;
+        this.a = i;
+        this.b = new bi5(i);
+        this.c = new bi5(i);
+        this.d = new bi5(i);
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("hashtag_search_history" + i, 0);
+        this.e = sharedPreferences;
+        int i2 = sharedPreferences.getInt("count", 0);
+        arrayList.clear();
+        arrayList.ensureCapacity(i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            String string = sharedPreferences.getString("e_" + i3, "");
+            if (!string.startsWith("#") && !string.startsWith("$")) {
+                string = "#".concat(string);
+            }
+            arrayList.add(string);
+        }
+    }
+
+    public static ci5 a(int i) {
+        ci5 ci5Var;
+        ci5 ci5Var2 = g[i];
+        if (ci5Var2 == null) {
+            synchronized (h[i]) {
+                ci5Var = g[i];
+                if (ci5Var == null) {
+                    ci5[] ci5VarArr = g;
+                    ci5 ci5Var3 = new ci5(i);
+                    ci5VarArr[i] = ci5Var3;
+                    ci5Var = ci5Var3;
+                }
+            }
+            return ci5Var;
+        }
+        return ci5Var2;
+    }
+
+    public final bi5 b(int i) {
+        if (i == 1) {
+            return this.b;
+        }
+        if (i == 2) {
+            return this.c;
+        }
+        if (i == 3) {
+            return this.d;
+        }
+        kk4.j("Unknown search type");
+        return null;
+    }
+
+    public final void c(String str) {
+        if (str.startsWith("#") || str.startsWith("$")) {
+            ArrayList arrayList = this.f;
+            int indexOf = arrayList.indexOf(str);
+            if (indexOf != -1) {
+                if (indexOf == 0) {
+                    return;
+                }
+                arrayList.remove(indexOf);
+            }
+            arrayList.add(0, str);
+            if (arrayList.size() >= 100) {
+                arrayList.subList(99, arrayList.size()).clear();
+            }
+            d();
+        }
+    }
+
+    public final void d() {
+        SharedPreferences.Editor edit = this.e.edit();
+        edit.clear();
+        ArrayList arrayList = this.f;
+        edit.putInt("count", arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            edit.putString(jm9.j(i, "e_"), (String) arrayList.get(i));
+        }
+        edit.apply();
+    }
+
+    public final void e(final int i, final int i2, final int i3, String str) {
+        final String str2;
+        String str3;
+        final String str4;
+        final ci5 ci5Var;
+        TLRPC.TL_channels_searchPosts tL_channels_searchPosts;
+        final bi5 b = b(i2);
+        String str5 = b.k;
+        if (str5 != null || str != null) {
+            if (str != null) {
+                if (!str.isEmpty()) {
+                    if (!TextUtils.equals(str, b.k)) {
+                        b.a();
+                    } else if (b.f) {
+                        return;
+                    }
+                    str2 = str;
+                } else {
+                    return;
+                }
             } else {
-                i18Var.O(21);
+                str2 = str5;
             }
-            int A = i18Var.A() & 3;
-            int A2 = i18Var.A();
-            int i3 = i18Var.b;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            while (true) {
-                z2 = true;
-                if (i5 >= A2) {
-                    break;
-                }
-                i18Var.O(1);
-                int H = i18Var.H();
-                for (int i7 = 0; i7 < H; i7++) {
-                    int H2 = i18Var.H();
-                    i6 += H2 + 4;
-                    i18Var.O(H2);
-                }
-                i5++;
+            b.k = str2;
+            int indexOf = str2.indexOf(64);
+            TLObject tLObject = null;
+            if (indexOf >= 0) {
+                String substring = str2.substring(indexOf + 1);
+                str3 = str2.substring(0, indexOf);
+                str4 = substring;
+            } else {
+                str3 = str2;
+                str4 = null;
             }
-            i18Var.N(i3);
-            byte[] bArr = new byte[i6];
-            a3d a3dVar2 = a3dVar;
-            int i8 = -1;
-            int i9 = -1;
-            int i10 = -1;
-            int i11 = -1;
-            int i12 = -1;
-            int i13 = -1;
-            int i14 = -1;
-            int i15 = -1;
-            int i16 = -1;
-            int i17 = -1;
-            float f = 1.0f;
-            String str2 = null;
-            int i18 = 0;
-            int i19 = 0;
-            while (i18 < A2) {
-                int A3 = i18Var.A() & 63;
-                int H3 = i18Var.H();
-                int i20 = i4;
-                a3d a3dVar3 = a3dVar2;
-                while (i20 < H3) {
-                    boolean z3 = z2;
-                    int H4 = i18Var.H();
-                    int i21 = A;
-                    System.arraycopy(hkd.a, i4, bArr, i19, i2);
-                    int i22 = i19 + 4;
-                    System.arraycopy(i18Var.a, i18Var.b, bArr, i22, H4);
-                    if (A3 == 32 && i20 == 0) {
-                        a3dVar3 = hkd.j(i22, i22 + H4, bArr);
-                    } else {
-                        if (A3 == 33 && i20 == 0) {
-                            pm7 i23 = hkd.i(bArr, i22, i22 + H4, a3dVar3);
-                            i8 = i23.a + 1;
-                            i9 = i23.g;
-                            int i24 = i23.h;
-                            i11 = i23.c + 8;
-                            i12 = i23.d + 8;
-                            int i25 = i23.k;
-                            i10 = i24;
-                            int i26 = i23.l;
-                            int i27 = i23.m;
-                            float f2 = i23.i;
-                            int i28 = i23.j;
-                            mm7 mm7Var = i23.b;
-                            if (mm7Var != null) {
-                                i = i28;
-                                str2 = bl2.a(mm7Var.a, mm7Var.c, mm7Var.d, mm7Var.f, mm7Var.b, mm7Var.e);
-                            } else {
-                                i = i28;
-                            }
-                            i17 = i;
-                            f = f2;
-                            i15 = i27;
-                            i14 = i26;
-                            i13 = i25;
-                        } else if (A3 == 39 && i20 == 0 && (h = hkd.h(i22, i22 + H4, bArr)) != null && a3dVar3 != null) {
-                            i4 = 0;
-                            if (h.a == ((lm7) ((sq5) a3dVar3.b).get(0)).b) {
-                                i16 = 4;
-                            } else {
-                                i16 = 5;
+            b.f = true;
+            boolean isEmpty = TextUtils.isEmpty(str4);
+            int i4 = this.a;
+            if (!isEmpty) {
+                TLObject c2 = fg7.s1(i4).c2(str4);
+                if (c2 == null) {
+                    n79 a = fg7.s1(i4).a2().a(str4, null, new phc() {
+                        @Override
+                        public final void a(Object obj) {
+                            Long l = (Long) obj;
+                            ci5 ci5Var2 = ci5.this;
+                            int i5 = ci5Var2.a;
+                            bi5 bi5Var = b;
+                            String str6 = bi5Var.k;
+                            String str7 = str2;
+                            if (TextUtils.equals(str6, str7)) {
+                                TLObject c22 = fg7.s1(i5).c2(str4);
+                                int i6 = i;
+                                if (c22 == null) {
+                                    if (r5[0] == bi5Var.e) {
+                                        bi5Var.e = null;
+                                        bi5Var.f = false;
+                                        bi5Var.n = true;
+                                        bi5Var.m = 0;
+                                        kr7.f(i5).k(kr7.I0, Integer.valueOf(i6), Integer.valueOf(bi5Var.m), Boolean.valueOf(bi5Var.n), Integer.valueOf(bi5Var.b()), Integer.valueOf(bi5Var.l), 0);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                ci5Var2.e(i6, i2, i3, str7);
                             }
                         }
-                        i4 = 0;
-                    }
-                    i19 = i22 + H4;
-                    i18Var.O(H4);
-                    i20++;
-                    z2 = z3;
-                    A = i21;
-                    i2 = 4;
+                    });
+                    b.e = a;
+                    final Runnable[] runnableArr = {a};
+                    return;
                 }
-                i18++;
-                a3dVar2 = a3dVar3;
-                i2 = 4;
-            }
-            int i29 = A;
-            if (i6 == 0) {
-                singletonList = Collections.EMPTY_LIST;
+                ci5Var = this;
+                tLObject = c2;
             } else {
-                singletonList = Collections.singletonList(bArr);
+                ci5Var = this;
             }
-            return new ci5(singletonList, i29 + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str2, a3dVar2);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            if (z) {
-                str = "L-HEVC config";
+            if (i2 == 1) {
+                TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
+                tL_messages_searchGlobal.limit = 21;
+                tL_messages_searchGlobal.q = str2;
+                tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+                tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
+                tL_channels_searchPosts = tL_messages_searchGlobal;
+                if (b.i != null) {
+                    tL_messages_searchGlobal.offset_rate = b.g;
+                    tL_messages_searchGlobal.offset_id = b.h;
+                    tL_messages_searchGlobal.offset_peer = fg7.s1(i4).m1(b.i);
+                    tL_channels_searchPosts = tL_messages_searchGlobal;
+                }
+            } else if (tLObject != null) {
+                TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+                tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+                tL_messages_search.peer = fg7.k1(tLObject);
+                tL_messages_search.q = str3;
+                tL_messages_search.limit = 21;
+                int i5 = b.h;
+                tL_channels_searchPosts = tL_messages_search;
+                if (i5 != 0) {
+                    tL_messages_search.offset_id = i5;
+                    tL_channels_searchPosts = tL_messages_search;
+                }
             } else {
-                str = "HEVC config";
+                TLRPC.TL_channels_searchPosts tL_channels_searchPosts2 = new TLRPC.TL_channels_searchPosts();
+                tL_channels_searchPosts2.flags |= 1;
+                tL_channels_searchPosts2.hashtag = str2;
+                tL_channels_searchPosts2.limit = 21;
+                tL_channels_searchPosts2.offset_peer = new TLRPC.TL_inputPeerEmpty();
+                tL_channels_searchPosts = tL_channels_searchPosts2;
+                if (b.i != null) {
+                    tL_channels_searchPosts2.offset_rate = b.g;
+                    tL_channels_searchPosts2.offset_id = b.h;
+                    tL_channels_searchPosts2.offset_peer = fg7.s1(i4).m1(b.i);
+                    tL_channels_searchPosts = tL_channels_searchPosts2;
+                }
             }
-            throw l18.a("Error parsing".concat(str), e);
+            int sendRequest = ConnectionsManager.getInstance(i4).sendRequest(tL_channels_searchPosts, new RequestDelegate() {
+                @Override
+                public final void run(TLObject tLObject2, TLRPC.TL_error tL_error) {
+                    if (tLObject2 instanceof TLRPC.messages_Messages) {
+                        final TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
+                        final ArrayList arrayList = new ArrayList();
+                        ArrayList<TLRPC.Message> arrayList2 = messages_messages.messages;
+                        int size = arrayList2.size();
+                        int i6 = 0;
+                        while (true) {
+                            final ci5 ci5Var2 = ci5.this;
+                            if (i6 < size) {
+                                TLRPC.Message message = arrayList2.get(i6);
+                                i6++;
+                                z77 z77Var = new z77(ci5Var2.a, message, null, null, null, null, null, true, true, 0L, false, false, false, i2);
+                                if (z77Var.z2()) {
+                                    z77Var.S2 = true;
+                                }
+                                z77Var.J5(str2, false);
+                                arrayList.add(z77Var);
+                            } else {
+                                final int[] iArr = r4;
+                                final bi5 bi5Var = b;
+                                final int i7 = i;
+                                final int i8 = i3;
+                                gl.d3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        boolean z;
+                                        int i9 = ci5.this.a;
+                                        int i10 = iArr[0];
+                                        bi5 bi5Var2 = bi5Var;
+                                        int i11 = bi5Var2.d;
+                                        HashMap hashMap = bi5Var2.b;
+                                        if (i10 == i11) {
+                                            bi5Var2.d = -1;
+                                            bi5Var2.f = false;
+                                            TLRPC.messages_Messages messages_messages2 = messages_messages;
+                                            bi5Var2.g = messages_messages2.next_rate;
+                                            ArrayList arrayList3 = arrayList;
+                                            int size2 = arrayList3.size();
+                                            int i12 = 0;
+                                            while (i12 < size2) {
+                                                Object obj = arrayList3.get(i12);
+                                                i12++;
+                                                z77 z77Var2 = (z77) obj;
+                                                ai5 ai5Var = new ai5(z77Var2.k);
+                                                Integer num = (Integer) hashMap.get(ai5Var);
+                                                if (num == null) {
+                                                    int i13 = bi5Var2.j;
+                                                    bi5Var2.j = i13 - 1;
+                                                    num = Integer.valueOf(i13);
+                                                    hashMap.put(ai5Var, num);
+                                                    bi5Var2.a.add(z77Var2);
+                                                }
+                                                TLRPC.Message message2 = z77Var2.k;
+                                                message2.realId = message2.id;
+                                                message2.id = num.intValue();
+                                            }
+                                            if (!messages_messages2.messages.isEmpty()) {
+                                                TLRPC.Message message3 = (TLRPC.Message) m00.g(1, messages_messages2.messages);
+                                                bi5Var2.h = message3.realId;
+                                                bi5Var2.i = message3.peer_id;
+                                            }
+                                            ui7.a0(i9).n1(messages_messages2.users, messages_messages2.chats, true, true);
+                                            fg7.s1(i9).j4(messages_messages2.users, false);
+                                            fg7.s1(i9).c4(messages_messages2.chats, false);
+                                            if (messages_messages2.messages.size() < 21) {
+                                                z = true;
+                                            } else {
+                                                z = false;
+                                            }
+                                            bi5Var2.n = z;
+                                            bi5Var2.m = Math.max(messages_messages2.count, messages_messages2.messages.size());
+                                            kr7 f = kr7.f(i9);
+                                            Integer valueOf = Integer.valueOf(arrayList3.size());
+                                            int i14 = i7;
+                                            f.k(kr7.C, 0L, valueOf, arrayList3, Boolean.FALSE, 0, 0, 0, 0, 2, Boolean.TRUE, Integer.valueOf(i14), Integer.valueOf(i8), 0, 0, 7);
+                                            kr7.f(i9).k(kr7.I0, Integer.valueOf(i14), Integer.valueOf(bi5Var2.m), Boolean.valueOf(bi5Var2.n), Integer.valueOf(bi5Var2.b()), Integer.valueOf(bi5Var2.l), 0);
+                                        }
+                                    }
+                                });
+                                return;
+                            }
+                        }
+                    }
+                }
+            });
+            b.d = sendRequest;
+            final int[] iArr = {sendRequest};
         }
     }
 }

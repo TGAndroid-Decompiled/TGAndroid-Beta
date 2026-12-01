@@ -1,40 +1,30 @@
 package defpackage;
 
-import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-public final class qka extends oia {
-    public final yma m0;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class qka implements si7, ed {
+    public final coa a;
+    public final TL_stories.StoryItem b;
 
-    public qka(yma ymaVar, Context context) {
-        super(context);
-        this.m0 = ymaVar;
+    public qka(coa coaVar, TL_stories.StoryItem storyItem) {
+        this.a = coaVar;
+        this.b = storyItem;
     }
 
     @Override
-    public final boolean d(a77 a77Var) {
-        ArrayList arrayList;
-        long playlistTopicId;
-        yma ymaVar = this.m0;
-        nma[] nmaVarArr = ymaVar.w1;
-        if (!a77.Q4(a77Var.k) && !a77Var.g4()) {
-            if (!a77Var.I3()) {
-                return false;
-            }
-            MediaController z = MediaController.z();
-            ArrayList arrayList2 = nmaVarArr[4].a;
-            long j = ymaVar.f1;
-            playlistTopicId = ymaVar.getPlaylistTopicId();
-            return z.q0(arrayList2, a77Var, j, true, null, playlistTopicId);
-        }
-        boolean V = MediaController.z().V(a77Var);
-        MediaController z2 = MediaController.z();
-        if (V) {
-            arrayList = nmaVarArr[4].a;
-        } else {
-            arrayList = null;
-        }
-        z2.u0(arrayList, false);
-        return V;
+    public final void a(String str) {
+        this.a.y0(this.b, str);
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        coa coaVar = this.a;
+        e eVar = coaVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, coaVar.m1);
+        p31.b0(eVar).Q(2131624052, 36, ue6.G(1, "StoriesDeleted", new Object[0])).j();
+        coaVar.E(false);
     }
 }

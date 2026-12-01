@@ -1,26 +1,17 @@
 package defpackage;
+public final class cje implements dv7 {
+    public static final cje a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cje extends c4 {
-    public static final Parcelable.Creator<cje> CREATOR = new w7e((byte) 15);
-    public final String a;
-    public final String b;
-    public final long c;
-
-    public cje(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        u2f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

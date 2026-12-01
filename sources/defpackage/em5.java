@@ -1,4 +1,3 @@
 package defpackage;
-public interface em5 {
-    void c(int i);
+public final class em5 extends Exception {
 }

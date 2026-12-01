@@ -1,39 +1,44 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.messenger.a;
-public final class htc implements fd, lgc, mgc {
-    public final zuc a;
+import android.animation.ValueAnimator;
+public final class htc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final jtc b;
 
-    public htc(zuc zucVar) {
-        this.a = zucVar;
+    public htc(jtc jtcVar, byte b) {
+        this.a = b;
+        this.b = jtcVar;
     }
 
     @Override
-    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.b0(accVar, view));
-    }
-
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.a0((acc) obj, (View) obj2);
-    }
-
-    @Override
-    public final void u(id idVar, int i) {
-        zuc zucVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            zucVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        jtc jtcVar = this.b;
+        switch (b) {
+            case 0:
+                jtcVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jtcVar.k.invalidate();
+                if (jtcVar.n > 1.0f && jtcVar.r == null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(gl.M(12.0f), 0);
+                    jtcVar.r = ofInt;
+                    ofInt.addUpdateListener(new htc(jtcVar, (byte) 2));
+                    jtcVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
+                    jtcVar.r.start();
+                    return;
+                }
+                return;
+            case 1:
+                jtcVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                jtcVar.k.invalidate();
+                return;
+            default:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                if (jtcVar.i <= jtcVar.o / 2) {
+                    intValue = -intValue;
+                }
+                jtcVar.p = intValue;
+                jtcVar.k.invalidate();
+                return;
         }
     }
 }

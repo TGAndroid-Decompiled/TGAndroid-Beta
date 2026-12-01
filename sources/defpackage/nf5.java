@@ -1,186 +1,133 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class nf5 extends qa9 {
-    public final Context c;
-    public final pf5 d;
+public final class nf5 implements Runnable {
+    public final byte a;
+    public final pf5 b;
+    public final String c;
 
-    public nf5(pf5 pf5Var, Context context) {
-        this.d = pf5Var;
-        this.c = context;
+    public nf5(pf5 pf5Var, String str, byte b) {
+        this.a = b;
+        this.b = pf5Var;
+        this.c = str;
     }
 
     @Override
-    public final boolean D(ub9 ub9Var) {
-        if (ub9Var.f == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.H;
-    }
-
-    @Override
-    public final int d(int i) {
-        pf5 pf5Var = this.d;
-        if ((i < pf5Var.F || i >= pf5Var.G) && i != pf5Var.K) {
-            if (i != pf5Var.E && i != pf5Var.I) {
-                if (i != pf5Var.y && i != pf5Var.L) {
-                    if (i == pf5Var.J) {
-                        return 5;
-                    }
-                    return 0;
-                }
-                return 1;
-            }
-            return 4;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(ub9 ub9Var, int i) {
-        int i2;
+    public final void run() {
         boolean z;
-        long j;
-        int i3;
-        int i4;
-        pf5 pf5Var = this.d;
-        boolean z2 = pf5Var.O;
-        int i5 = ub9Var.f;
-        View view = ub9Var.a;
-        boolean z3 = true;
-        if (i5 != 0) {
-            if (i5 != 1) {
-                if (i5 != 4) {
-                    if (i5 == 5) {
-                        mf5 mf5Var = (mf5) view;
-                        if (pf5Var.K <= 0) {
-                            z3 = false;
-                        }
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = pf5Var.r;
-                        mf5Var.b = z3;
-                        lu3 lu3Var = mf5Var.a;
-                        lf5 lf5Var = mf5Var.f;
-                        lu3Var.removeTextChangedListener(lf5Var);
-                        if (tL_messages_stickerSet == null) {
-                            lu3Var.setText("");
-                        } else {
-                            String str = tL_messages_stickerSet.set.short_name;
-                            lu3Var.setText(str);
-                            lu3Var.setSelection(str.length());
-                        }
-                        lu3Var.addTextChangedListener(lf5Var);
-                        return;
-                    }
-                    return;
-                } else if (i == pf5Var.I) {
-                    ((oh5) view).setText(xd6.M0(2131754427, null));
-                    return;
+        int i;
+        String K;
+        String str;
+        char c;
+        ?? r3 = 0;
+        switch (this.a) {
+            case 0:
+                pf5 pf5Var = this.b;
+                String str2 = this.c;
+                pf5Var.getClass();
+                gl.d3(new nf5(pf5Var, str2, (byte) 1));
+                return;
+            case 1:
+                pf5 pf5Var2 = this.b;
+                String str3 = this.c;
+                i0a i0aVar = pf5Var2.f;
+                rf5 rf5Var = pf5Var2.J;
+                if (!rf5Var.P && !rf5Var.Q) {
+                    z = false;
                 } else {
-                    oh5 oh5Var = (oh5) view;
+                    z = true;
+                }
+                i0aVar.g(str3, true, z, true, false, 0L, false, 0, 0);
+                zp3 zp3Var = Utilities.g;
+                nf5 nf5Var = new nf5(pf5Var2, str3, (byte) 2);
+                pf5Var2.h = nf5Var;
+                zp3Var.c(nf5Var);
+                return;
+            default:
+                pf5 pf5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = pf5Var3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.isEmpty()) {
+                    gl.d3(new tg4(pf5Var3, new ArrayList(), new ArrayList(), (byte) 23));
+                    return;
+                }
+                String S0 = ue6.D0().S0(lowerCase, true, false);
+                S0 = (lowerCase.equals(S0) || S0.isEmpty()) ? null : null;
+                if (S0 != null) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                int i2 = i + 1;
+                String[] strArr = new String[i2];
+                strArr[0] = lowerCase;
+                if (S0 != null) {
+                    strArr[1] = S0;
+                }
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                int i3 = 0;
+                while (i3 < arrayList.size()) {
+                    TLObject tLObject = (TLObject) arrayList.get(i3);
+                    boolean z2 = tLObject instanceof TLRPC.User;
                     if (z2) {
-                        i4 = 2131752087;
+                        TLRPC.User user = (TLRPC.User) tLObject;
+                        str = pw2.m(r3, user.first_name, user.last_name).toLowerCase();
+                        K = lgc.p(user);
+                    } else if (tLObject instanceof TLRPC.Chat) {
+                        TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                        String str5 = chat.title;
+                        K = ae2.K(chat, r3);
+                        str = str5;
                     } else {
-                        i4 = 2131752072;
+                        i3++;
+                        r3 = 0;
                     }
-                    oh5Var.setText(xd6.M0(i4, null));
-                    return;
-                }
-            } else if (i == pf5Var.y) {
-                if (z2) {
-                    i3 = 2131752086;
-                } else {
-                    i3 = 2131752071;
-                }
-                String M0 = xd6.M0(i3, null);
-                int indexOf = M0.indexOf("@stickers");
-                if (indexOf != -1) {
-                    try {
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-                        spannableStringBuilder.setSpan(new vi(this, (byte) 1), indexOf, indexOf + 9, 18);
-                        ((fpb) view).setText(spannableStringBuilder);
-                        return;
-                    } catch (Exception e) {
-                        ed4.g(e, true);
-                        ((fpb) view).setText(M0);
-                        return;
+                    String S02 = ue6.D0().S0(str, true, r3);
+                    if (str.equals(S02)) {
+                        S02 = null;
                     }
+                    char c2 = r3;
+                    int i4 = r3;
+                    while (true) {
+                        if (i4 < i2) {
+                            String str6 = strArr[i4];
+                            if (!str.startsWith(str6) && !jm9.s(" ", str6, str) && (S02 == null || (!S02.startsWith(str6) && !jm9.s(" ", str6, S02)))) {
+                                if (K != null && K.startsWith(str6)) {
+                                    c = 2;
+                                } else {
+                                    c = c2;
+                                }
+                            } else {
+                                c = 1;
+                            }
+                            if (c != 0) {
+                                if (c == 1) {
+                                    if (z2) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(gl.s0(user2.first_name, user2.last_name, str6));
+                                    } else if (tLObject instanceof TLRPC.Chat) {
+                                        arrayList3.add(gl.s0(((TLRPC.Chat) tLObject).title, null, str6));
+                                    }
+                                } else {
+                                    arrayList3.add(gl.s0(m00.i("@", K), null, "@" + str6));
+                                }
+                                arrayList2.add(tLObject);
+                            } else {
+                                c2 = c;
+                                i4++;
+                            }
+                        }
+                    }
+                    i3++;
+                    r3 = 0;
                 }
-                ((fpb) view).setText(M0);
+                gl.d3(new tg4(pf5Var3, arrayList2, arrayList3, (byte) 23));
                 return;
-            } else if (i == pf5Var.L) {
-                ((fpb) view).setText(xd6.M0(2131754422, null));
-                return;
-            } else {
-                return;
-            }
         }
-        l7b l7bVar = (l7b) view;
-        if (i != pf5Var.K) {
-            i2 = ((e) pf5Var).currentAccount;
-            ArrayList t0 = qu6.d0(i2).t0(pf5Var.d0());
-            int i6 = i - pf5Var.F;
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t0.get(i6);
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) t0.get(i6);
-            if (i6 != t0.size() - 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            l7bVar.d(tL_messages_stickerSet3, z, false);
-            l7bVar.setDeleteAction(null);
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = pf5Var.r;
-            if (tL_messages_stickerSet4 != null) {
-                j = tL_messages_stickerSet4.set.id;
-            } else if (pf5Var.c0(pf5Var.w) != null) {
-                j = pf5Var.c0(pf5Var.w).id;
-            } else {
-                j = 0;
-            }
-            if (tL_messages_stickerSet2.set.id != j) {
-                z3 = false;
-            }
-            l7bVar.b(z3, false);
-            return;
-        }
-        l7bVar.b(false, false);
-        l7bVar.d(pf5Var.r, false, false);
-        l7bVar.setDeleteAction(new uc5(this, (byte) 6));
-    }
-
-    @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        View l7bVar;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 5) {
-                    l7bVar = new oh5(context);
-                    vsb.h(xrb.d6, null, l7bVar);
-                } else {
-                    pf5 pf5Var = this.d;
-                    mf5 mf5Var = new mf5(pf5Var, context);
-                    pf5Var.P = mf5Var;
-                    l7bVar = mf5Var;
-                }
-            } else {
-                l7bVar = new fpb(context);
-            }
-        } else {
-            l7bVar = new l7b(context, 3);
-            vsb.h(xrb.d6, null, l7bVar);
-        }
-        l7bVar.setLayoutParams(new gb9(-1, -2));
-        return new ub9(l7bVar);
     }
 }

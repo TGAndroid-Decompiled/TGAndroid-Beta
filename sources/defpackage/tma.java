@@ -1,72 +1,50 @@
 package defpackage;
 
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class tma extends gnc {
-    public final vma h;
+import org.telegram.messenger.Utilities;
+public final class tma implements Runnable {
+    public final byte a;
+    public final uma b;
+    public final String c;
 
-    public tma(vma vmaVar, z9b z9bVar, long j, int i) {
-        super(i, j, z9bVar);
-        this.h = vmaVar;
+    public tma(uma umaVar, String str, byte b) {
+        this.a = b;
+        this.b = umaVar;
+        this.c = str;
     }
 
     @Override
-    public final void a(ArrayList arrayList) {
-        dka dkaVar;
-        a77 messageObject;
-        vma vmaVar = this.h;
-        yma ymaVar = vmaVar.G;
-        int i = 0;
-        while (true) {
-            tla[] tlaVarArr = ymaVar.n0;
-            if (i < tlaVarArr.length) {
-                dka dkaVar2 = tlaVarArr[i].h;
-                if (dkaVar2 != null && dkaVar2.getAdapter() == vmaVar) {
-                    dkaVar = ymaVar.n0[i].h;
-                    break;
+    public final void run() {
+        long j;
+        switch (this.a) {
+            case 0:
+                uma umaVar = this.b;
+                String str = this.c;
+                umaVar.getClass();
+                gl.d3(new tma(umaVar, str, (byte) 1));
+                return;
+            default:
+                uma umaVar2 = this.b;
+                String str2 = this.c;
+                ArrayList arrayList = null;
+                umaVar2.f = null;
+                if (!ae2.T(umaVar2.n) && umaVar2.s.g1 != null) {
+                    arrayList = new ArrayList(umaVar2.s.g1.participants.participants);
                 }
-                i++;
-            } else {
-                dkaVar = null;
-                break;
-            }
+                umaVar2.r = 2;
+                if (arrayList != null) {
+                    Utilities.g.c(new ls9(umaVar2, str2, arrayList, (byte) 21));
+                } else {
+                    umaVar2.r = 1;
+                }
+                i0a i0aVar = umaVar2.e;
+                if (ae2.T(umaVar2.n)) {
+                    j = umaVar2.n.id;
+                } else {
+                    j = 0;
+                }
+                i0aVar.g(str2, false, false, true, false, j, false, 2, 1);
+                return;
         }
-        if (dkaVar != null) {
-            for (int i2 = 0; i2 < dkaVar.getChildCount(); i2++) {
-                View childAt = dkaVar.getChildAt(i2);
-                if ((childAt instanceof cna) && (messageObject = ((cna) childAt).getMessageObject()) != null && messageObject.w4()) {
-                    arrayList.add(Integer.valueOf(messageObject.l.id));
-                }
-            }
-        }
-    }
-
-    @Override
-    public final boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        TL_stories.StoryItem storyItem;
-        s9b s9bVar = this.h.s;
-        ArrayList<TL_stories.StoryViews> arrayList2 = tL_stories_storyViews.views;
-        s9bVar.getClass();
-        if (arrayList != null && arrayList2 != null) {
-            boolean z = false;
-            for (int i = 0; i < arrayList.size(); i++) {
-                Integer num = (Integer) arrayList.get(i);
-                num.getClass();
-                if (i >= arrayList2.size()) {
-                    break;
-                }
-                TL_stories.StoryViews storyViews = arrayList2.get(i);
-                a77 a77Var = (a77) s9bVar.j.get(num);
-                if (a77Var != null && (storyItem = a77Var.l) != null) {
-                    storyItem.views = storyViews;
-                    z = true;
-                }
-            }
-            if (z) {
-                s9bVar.x();
-            }
-        }
-        return true;
     }
 }

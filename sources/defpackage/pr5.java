@@ -1,59 +1,75 @@
 package defpackage;
-public final class pr5 implements w2a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final or5 d;
 
-    public pr5(long j, long j2, long j3) {
-        this.d = new or5(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = xye.a(j3 - j2, j);
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public class pr5 extends tg0 implements Serializable {
+    public final transient ee9 e;
+    public final transient int f;
+
+    public pr5(ee9 ee9Var, int i) {
+        this.e = ee9Var;
+        this.f = i;
     }
 
     @Override
-    public final long a() {
-        return this.b;
-    }
-
-    @Override
-    public final long b() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean c() {
-        return this.d.c();
-    }
-
-    @Override
-    public final boolean d() {
+    public final boolean c(Object obj) {
+        if (obj != null && super.c(obj)) {
+            return true;
+        }
         return false;
     }
 
     @Override
-    public final q2a e(long j) {
-        return this.d.e(j);
+    public final Collection e() {
+        return new ur5(this);
     }
 
     @Override
-    public final long f(long j) {
-        or5 or5Var = this.d;
-        ed edVar = or5Var.b;
-        if (edVar.b == 0) {
-            return -9223372036854775807L;
+    public final Collection g() {
+        return (ir5) super.g();
+    }
+
+    @Override
+    public final Iterator h() {
+        return new tr5(this);
+    }
+
+    @Override
+    public final Collection i(Object obj) {
+        or5 or5Var = (or5) this.e.get(obj);
+        if (or5Var == null) {
+            mr5 mr5Var = or5.b;
+            return zd9.e;
         }
-        return edVar.h0(egc.c(or5Var.a, j));
+        return or5Var;
     }
 
     @Override
-    public final int g() {
-        return this.c;
+    public final Set j() {
+        ee9 ee9Var = this.e;
+        as5 as5Var = ee9Var.b;
+        if (as5Var == null) {
+            ce9 d = ee9Var.d();
+            ee9Var.b = d;
+            return d;
+        }
+        return as5Var;
     }
 
     @Override
-    public final long h() {
-        return this.d.c;
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int l() {
+        return this.f;
+    }
+
+    @Override
+    public sr5 a() {
+        return this.e;
     }
 }

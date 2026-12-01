@@ -1,107 +1,112 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.Rect;
-public final class aw3 extends xv3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public wv3 c;
-    public boolean d;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class aw3 extends FrameLayout {
+    public he0 a;
+    public he0 b;
+    public Drawable c;
+    public Drawable d;
+    public final Drawable e;
+    public Paint f;
+    public RectF h;
+    public final ViewGroup[] n;
+    public final bw3 r;
+
+    public aw3(bw3 bw3Var, Context context) {
+        super(context);
+        this.r = bw3Var;
+        this.f = new Paint(1);
+        this.h = new RectF();
+        this.n = new ViewGroup[2];
+        int i = 0;
+        setWillNotDraw(false);
+        setPadding(0, gl.M(24.0f), 0, gl.M(24.0f));
+        LinearLayout i2 = jm9.i(context, 1);
+        addView(i2, rxe.e(-2, -2, 17));
+        rl1 rl1Var = new rl1(context);
+        rl1Var.setCustomText(ue6.M0(2131742419, null));
+        i2.addView(rl1Var, rxe.t(-2, -2, 17, 0, 0, 0, 4));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setBackgroundResource(2131232887);
+        i2.addView(linearLayout, rxe.t(-2, -2, 17, 10, 0, 10, 0));
+        bw3Var.d = new ImageView(context);
+        int i3 = bw3Var.x;
+        if (i3 == 0) {
+            while (i < 2) {
+                this.n[i] = (ViewGroup) bw3Var.getParentActivity().getLayoutInflater().inflate(2131492957, (ViewGroup) null);
+                linearLayout.addView(this.n[i], rxe.o(-1, -2));
+                i++;
+            }
+            linearLayout.addView(bw3Var.d, rxe.r(218, 160, 17));
+            bw3Var.d.setImageResource(2131231008);
+        } else if (i3 == 1) {
+            while (i < 2) {
+                this.n[i] = (ViewGroup) bw3Var.getParentActivity().getLayoutInflater().inflate(2131492900, (ViewGroup) null);
+                linearLayout.addView(this.n[i], rxe.o(160, -2));
+                i++;
+            }
+            linearLayout.addView(bw3Var.d, rxe.r(160, 160, 17));
+            bw3Var.d.setImageResource(2131231036);
+        }
+        a();
+        this.e = zsb.W0(context, 2131231236, zsb.b7);
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aw3.a():void");
+    }
 
     @Override
-    public final boolean a() {
-        Bitmap[][] bitmapArr = bw3.f;
-        wv3 wv3Var = this.c;
-        if (bitmapArr[wv3Var.a][wv3Var.b] != null) {
-            return true;
-        }
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
     @Override
-    public final void b() {
-        if (!a()) {
-            wv3 wv3Var = this.c;
-            bw3.i(wv3Var.a, wv3Var.b);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        he0 he0Var = this.a;
+        if (he0Var != null) {
+            he0Var.dispose();
+            this.a = null;
+        }
+        he0 he0Var2 = this.b;
+        if (he0Var2 != null) {
+            he0Var2.dispose();
+            this.b = null;
         }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        boolean z = this.d;
-        wv3 wv3Var = this.c;
-        if (!a()) {
-            bw3.i(wv3Var.a, wv3Var.b);
-            Paint paint = bw3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            if (z2) {
-                i = bw3.c;
-            } else {
-                i = bw3.b;
-            }
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            if (z2) {
-                i2 = bw3.c;
-            } else {
-                i2 = bw3.b;
-            }
-            bounds.right = (i2 / 2) + centerX;
-            if (z2) {
-                i3 = bw3.c;
-            } else {
-                i3 = bw3.b;
-            }
-            bounds.top = centerY - (i3 / 2);
-            if (z2) {
-                i4 = bw3.c;
-            } else {
-                i4 = bw3.b;
-            }
-            bounds.bottom = (i4 / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        if (!canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            if (z) {
-                canvas.save();
-                canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
-            }
-            canvas.drawBitmap(bw3.f[wv3Var.a][wv3Var.b], (Rect) null, bounds, e);
-            if (z) {
-                canvas.restore();
-            }
-        }
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aw3.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(264.0f), 1073741824));
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void dispatchSetPressed(boolean z) {
     }
 }

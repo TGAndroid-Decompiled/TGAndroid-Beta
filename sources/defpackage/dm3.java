@@ -1,6 +1,8 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface dm3 {
-    void a(ik6 ik6Var, ArrayList arrayList);
+public final class dm3 {
+    public vc9 a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 }

@@ -1,16 +1,24 @@
 package defpackage;
+public final class tp5 implements Runnable {
+    public final byte a;
+    public final up5 b;
 
-import android.graphics.drawable.Drawable;
-public final class tp5 {
-    public mp5 a;
-    public String b;
-    public mp5 c;
-    public String d;
-    public mp5 e;
-    public String f;
-    public Drawable g;
-    public long h;
-    public int i;
-    public Object j;
-    public String k;
+    public tp5(up5 up5Var, byte b) {
+        this.a = b;
+        this.b = up5Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        up5 up5Var = this.b;
+        switch (b) {
+            case 0:
+                up5Var.e.P(true);
+                return;
+            default:
+                up5Var.e.P(true);
+                return;
+        }
+    }
 }

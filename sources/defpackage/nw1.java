@@ -1,54 +1,132 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class nw1 implements kgc {
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.WallpapersListActivity;
+public final class nw1 implements Runnable {
     public final byte a;
-    public final ChatActivityEnterView b;
-    public final long c;
+    public final e b;
 
-    public nw1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
+    public nw1(e eVar, byte b) {
         this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = j;
+        this.b = eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    public final void run() {
         byte b = this.a;
-        long j = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                Boolean bool = (Boolean) obj4;
                 int i = ChatActivityEnterView.X7;
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                chatActivityEnterView.C1((TL_iv.RichMessage) obj);
-                if (chatActivityEnterView.c() && num.intValue() == 0) {
-                    jj.J(chatActivityEnterView.D3, j, new kx1(chatActivityEnterView), chatActivityEnterView.K4);
+                if (eVar != 0) {
+                    new kp8(eVar, 11, false).show();
+                    return;
+                } else if (eVar.getContext() instanceof LaunchActivity) {
+                    ((LaunchActivity) eVar.getContext()).t0(new PremiumPreviewFragment(0, null));
                     return;
                 } else {
-                    chatActivityEnterView.F1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
                     return;
                 }
+            case 1:
+                eVar.presentFragment(new StickersActivity(0, null));
+                return;
+            case 2:
+                eVar.presentFragment(new zvc());
+                return;
+            case 3:
+                ?? obj = new Object();
+                obj.a = true;
+                eVar.showAsSheet(new PremiumPreviewFragment(0, "effect"), obj);
+                return;
+            case 4:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.V0 = true;
+                eVar.presentFragment(themeActivity);
+                return;
+            case 5:
+                if (eVar instanceof PremiumPreviewFragment) {
+                    PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
+                    premiumPreviewFragment.q0 = true;
+                    premiumPreviewFragment.getMediaDataController().U0(false);
+                    premiumPreviewFragment.a.C0(0);
+                } else {
+                    PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
+                    premiumPreviewFragment2.q0 = true;
+                    if (eVar != 0) {
+                        eVar.presentFragment(premiumPreviewFragment2);
+                    } else {
+                        e S = LaunchActivity.S();
+                        if (S != null) {
+                            S.presentFragment(premiumPreviewFragment2);
+                        }
+                    }
+                }
+                if (eVar != 0 && (eVar.getParentActivity() instanceof LaunchActivity)) {
+                    try {
+                        eVar.getFragmentView().performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    ((LaunchActivity) eVar.getParentActivity()).w0.c(false);
+                    return;
+                }
+                return;
+            case 6:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 7:
+            case 8:
+            case 13:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 22:
+            case 24:
+            case 25:
+            case 26:
+            case 28:
             default:
-                Integer num3 = (Integer) obj2;
-                Integer num4 = (Integer) obj3;
-                Boolean bool2 = (Boolean) obj4;
-                int i2 = ChatActivityEnterView.X7;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                chatActivityEnterView2.F0.setText((CharSequence) obj);
-                if (chatActivityEnterView2.O2 != null) {
-                    chatActivityEnterView2.w0();
-                    return;
-                } else if (chatActivityEnterView2.c() && num3.intValue() == 0) {
-                    jj.J(chatActivityEnterView2.D3, j, new hx1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
-                    return;
-                } else {
-                    chatActivityEnterView2.F1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
-                    return;
-                }
+                jm9.n(0, eVar);
+                return;
+            case 9:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                return;
+            case 10:
+                eVar.presentFragment(new WallpapersListActivity(1));
+                return;
+            case 11:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList(), null, true));
+                return;
+            case 12:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                return;
+            case 14:
+            case 15:
+                jm9.n(3, eVar);
+                return;
+            case 16:
+                kp8 kp8Var = new kp8(eVar, 5, false);
+                kp8Var.A0();
+                eVar.showDialog(kp8Var);
+                return;
+            case 21:
+                jm9.n(1, eVar);
+                return;
+            case 23:
+                eVar.presentFragment(new NotificationsSettingsActivity());
+                return;
+            case 27:
+                eVar.presentFragment(new NotificationsSettingsActivity());
+                return;
         }
     }
 }

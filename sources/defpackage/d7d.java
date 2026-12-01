@@ -1,58 +1,48 @@
 package defpackage;
 
 import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-public class d7d extends u7f {
-    public final WindowInsetsController a;
-    public final Window b;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import java.util.WeakHashMap;
+public final class d7d extends doc {
+    public final byte a;
+    public final f7d b;
 
-    public d7d(Window window, es8 es8Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public d7d(f7d f7dVar, byte b) {
+        this.a = b;
+        this.b = f7dVar;
     }
 
     @Override
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override
-    public final void b() {
-        g(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override
-    public final void c(boolean z) {
-        if (z) {
-            f(8192);
-            this.a.setSystemBarsAppearance(8, 8);
-            return;
+    public final void c() {
+        View view;
+        byte b = this.a;
+        f7d f7dVar = this.b;
+        switch (b) {
+            case 0:
+                if (f7dVar.o && (view = f7dVar.g) != null) {
+                    view.setTranslationY(0.0f);
+                    f7dVar.d.setTranslationY(0.0f);
+                }
+                f7dVar.d.setVisibility(8);
+                f7dVar.d.setTransitioning(false);
+                f7dVar.s = null;
+                ni2 ni2Var = f7dVar.k;
+                if (ni2Var != null) {
+                    ni2Var.A(f7dVar.j);
+                    f7dVar.j = null;
+                    f7dVar.k = null;
+                }
+                ActionBarOverlayLayout actionBarOverlayLayout = f7dVar.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = imc.a;
+                    ylc.c(actionBarOverlayLayout);
+                    return;
+                }
+                return;
+            default:
+                f7dVar.s = null;
+                f7dVar.d.requestLayout();
+                return;
         }
-        g(8192);
-        this.a.setSystemBarsAppearance(0, 8);
-    }
-
-    @Override
-    public void d() {
-        this.b.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(4096);
-    }
-
-    @Override
-    public final void e() {
-        this.a.show(519);
-    }
-
-    public final void f(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void g(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

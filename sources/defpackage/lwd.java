@@ -1,16 +1,17 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class lwd {
-    public static final int a;
+public final class lwd implements dv7 {
+    public static final lwd a = new Object();
 
     static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        a = i;
+        throw new ClassCastException();
     }
 }

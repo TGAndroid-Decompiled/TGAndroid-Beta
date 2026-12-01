@@ -1,90 +1,31 @@
 package defpackage;
+public final class v44 {
+    public final String a;
 
-import java.io.Serializable;
-public final class v44 extends z2 implements u44, Serializable {
-    public final Enum[] a;
-
-    public v44(Enum[] enumArr) {
-        enumArr.getClass();
-        this.a = enumArr;
+    public v44(String str) {
+        if (str != null) {
+            this.a = str;
+        } else {
+            p5d.j("name is null");
+            throw null;
+        }
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        Enum r2;
-        if (obj instanceof Enum) {
-            Enum r3 = (Enum) obj;
-            int ordinal = r3.ordinal();
-            Enum[] enumArr = this.a;
-            enumArr.getClass();
-            if (ordinal >= 0 && ordinal < enumArr.length) {
-                r2 = enumArr[ordinal];
-            } else {
-                r2 = null;
-            }
-            if (r2 == r3) {
-                return true;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof v44)) {
             return false;
         }
-        return false;
+        return this.a.equals(((v44) obj).a);
     }
 
-    @Override
-    public final Object get(int i) {
-        Enum[] enumArr = this.a;
-        int length = enumArr.length;
-        if (i >= 0 && i < length) {
-            return enumArr[i];
-        }
-        js3.g(b00.h(i, length, "index: ", ", size: "));
-        return null;
+    public final int hashCode() {
+        return this.a.hashCode() ^ 1000003;
     }
 
-    @Override
-    public final int h() {
-        return this.a.length;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
+    public final String toString() {
+        return m00.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
     }
 }

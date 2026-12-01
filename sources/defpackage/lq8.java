@@ -1,36 +1,36 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class lq8 extends zn5 {
-    public final String b;
-    public final byte[] c;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+public final class lq8 extends View implements ssb {
+    public TextPaint a;
+    public int b;
 
-    public lq8(String str, byte[] bArr) {
-        super("PRIV");
-        this.b = str;
-        this.c = bArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && lq8.class == obj.getClass()) {
-                lq8 lq8Var = (lq8) obj;
-                if (this.b.equals(lq8Var.b) && Arrays.equals(this.c, lq8Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.c) + ls2.j(527, 31, this.b);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        TextPaint textPaint = this.a;
+        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
+        op8.d().f(-gl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - gl.M(1.5f), op8.d().e());
+        float descent = textPaint.descent();
+        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + descent) / 2.0f)), textPaint);
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": owner=" + this.b;
+    public final void updateColors() {
+        try {
+            this.a.setColor(zsb.w0(null, zsb.a7, false));
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

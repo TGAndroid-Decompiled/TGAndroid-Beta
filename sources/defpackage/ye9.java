@@ -1,33 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-public final class ye9 implements af9 {
-    public final Runnable a;
-    public final e31 b;
-    public final Context c;
-    public final trb d;
-    public final Runnable e;
+import org.webrtc.RenderSynchronizer;
+public final class ye9 implements Runnable {
+    public final byte a;
+    public final RenderSynchronizer b;
 
-    public ye9(Runnable runnable, e31 e31Var, Context context, trb trbVar, Runnable runnable2) {
-        this.a = runnable;
-        this.b = e31Var;
-        this.c = context;
-        this.d = trbVar;
-        this.e = runnable2;
+    public ye9(RenderSynchronizer renderSynchronizer, byte b) {
+        this.a = b;
+        this.b = renderSynchronizer;
     }
 
     @Override
-    public final void d() {
-        hl.e3(new we9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
-    }
-
-    @Override
-    public final void f() {
-        hl.e3(new c39(this.a, this.b, (byte) 17), 200L);
-    }
-
-    @Override
-    public final void i() {
-        this.e.run();
+    public final void run() {
+        byte b = this.a;
+        RenderSynchronizer renderSynchronizer = this.b;
+        switch (b) {
+            case 0:
+                RenderSynchronizer.a(renderSynchronizer);
+                return;
+            default:
+                RenderSynchronizer.c(renderSynchronizer);
+                return;
+        }
     }
 }

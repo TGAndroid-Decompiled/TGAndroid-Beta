@@ -1,19 +1,44 @@
 package defpackage;
-public final class nv2 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
 
-    public nv2(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ContactsActivity;
+public final class nv2 extends lc9 {
+    public boolean a;
+    public boolean b;
+    public final ContactsActivity c;
+
+    public nv2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nv2.run():void");
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            ContactsActivity contactsActivity = this.c;
+            if (contactsActivity.E && contactsActivity.y) {
+                gl.u1(contactsActivity.getParentActivity().getCurrentFocus());
+            }
+            this.b = true;
+            return;
+        }
+        this.b = false;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s != null && !contactsActivity.E) {
+            if (i2 > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (i2 != 0 && this.a && (z || this.b)) {
+                contactsActivity.w = !z;
+                contactsActivity.e0();
+            }
+            this.a = true;
+        }
     }
 }

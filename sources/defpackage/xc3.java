@@ -1,58 +1,26 @@
 package defpackage;
-public final class xc3 implements ou7 {
-    public final nu7 a;
-    public final long b;
-    public final long c;
-    public final sgb d;
-    public byte e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public long s;
-    public long w;
-    public long x;
 
-    public xc3(sgb sgbVar, long j, long j2, long j3, long j4, boolean z) {
-        boolean z2;
-        if (j >= 0 && j2 > j) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        u0f.f(z2);
-        this.d = sgbVar;
-        this.b = j;
-        this.c = j2;
-        if (j3 != j2 - j && !z) {
-            this.e = (byte) 0;
-        } else {
-            this.f = j4;
-            this.e = (byte) 4;
-        }
-        this.a = new nu7();
+import android.animation.ValueAnimator;
+public final class xc3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final fd3 b;
+
+    public xc3(fd3 fd3Var, vc9 vc9Var, byte b) {
+        this.a = b;
+        this.b = fd3Var;
     }
 
     @Override
-    public final r2a D() {
-        if (this.f != 0) {
-            return new wc3(this);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        fd3 fd3Var = this.b;
+        switch (b) {
+            case 0:
+                fd3Var.Q();
+                return;
+            default:
+                fd3Var.M();
+                return;
         }
-        return null;
-    }
-
-    @Override
-    public final long p(defpackage.ob3 r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xc3.p(ob3):long");
-    }
-
-    @Override
-    public final void p0(long j) {
-        this.n = egc.j(j, 0L, this.f - 1);
-        this.e = (byte) 2;
-        this.r = this.b;
-        this.s = this.c;
-        this.w = 0L;
-        this.x = this.f;
     }
 }

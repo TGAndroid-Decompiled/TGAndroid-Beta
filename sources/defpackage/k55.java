@@ -1,10 +1,11 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
+import java.util.ArrayList;
 public final class k55 {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public long d;
-    public Object e = new LinkedHashMap();
+    public String a;
+    public long b;
+    public byte[] c;
+    public int d;
+    public boolean e;
+    public ArrayList f;
 }

@@ -1,29 +1,73 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class e9d {
-    public static final int a = 0;
+import java.util.Random;
+public final class e9d extends Random {
+    public long a;
+    public long b;
 
-    static {
-        e9d.class.getClassLoader();
+    @Override
+    public final int next(int i) {
+        return ((int) nextLong()) >>> (32 - i);
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final boolean nextBoolean() {
+        if (nextLong() >= 0) {
+            return true;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        return false;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
+    @Override
+    public final void nextBytes(byte[] bArr) {
+        int length = bArr.length;
+        int i = 0;
+        while (i < length) {
+            long nextLong = (int) nextLong();
+            int min = Math.min(length - i, 8);
+            while (true) {
+                int i2 = min - 1;
+                if (min > 0) {
+                    bArr[i] = (byte) nextLong;
+                    nextLong >>>= 8;
+                    i++;
+                    min = i2;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final double nextDouble() {
+        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
+    }
+
+    @Override
+    public final float nextFloat() {
+        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
+    }
+
+    @Override
+    public final int nextInt() {
+        return (int) nextLong();
+    }
+
+    @Override
+    public final long nextLong() {
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = j + j2;
+        long j4 = j2 ^ j;
+        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
+        this.b = Long.rotateLeft(j4, 36);
+        return j3;
+    }
+
+    @Override
+    public final void setSeed(long j) {
+        if (this.a == 0 && this.b == 0) {
             return;
         }
-        throw new BadParcelableException(jl9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        kk4.j("No seed set");
     }
 }

@@ -1,13 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class u35 {
-    public final c a;
-    public final TL_wallet.walletTransaction b;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
+public final class u35 implements aj9 {
+    public final Status a;
+    public final GoogleSignInAccount b;
 
-    public u35(c cVar, TL_wallet.walletTransaction wallettransaction) {
-        this.a = cVar;
-        this.b = wallettransaction;
+    public u35(GoogleSignInAccount googleSignInAccount, Status status) {
+        this.b = googleSignInAccount;
+        this.a = status;
+    }
+
+    @Override
+    public final Status a() {
+        return this.a;
     }
 }

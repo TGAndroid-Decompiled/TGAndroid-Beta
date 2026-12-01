@@ -1,19 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class p69 {
-    public final TLObject a;
-    public final long b;
-    public int c;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class p69 extends ImageReceiver {
+    public final r69 K1;
 
-    public p69(int i, TLObject tLObject) {
-        this.a = tLObject;
-        this.c = i;
-        if (tLObject instanceof TLRPC.User) {
-            this.b = ((TLRPC.User) tLObject).id;
-        } else if (tLObject instanceof TLRPC.Chat) {
-            this.b = -((TLRPC.Chat) tLObject).id;
+    public p69(r69 r69Var) {
+        super(null);
+        this.K1 = r69Var;
+    }
+
+    @Override
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        if (drawable != null) {
+            this.K1.c();
         }
+        return super.h0(drawable, str, i, z, i2);
     }
 }

@@ -1,27 +1,8 @@
 package defpackage;
-
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
-public abstract class vic implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
-
-    public vic(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
-    }
-
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override
-    public final void onDisplayAdded(int i) {
-    }
-
-    @Override
-    public final void onDisplayRemoved(int i) {
-    }
+public final class vic {
+    public final float[] a = new float[20];
+    public final long[] b = new long[20];
+    public float c = 0.0f;
+    public int d = 0;
+    public int e = 0;
 }

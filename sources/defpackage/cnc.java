@@ -1,10 +1,8 @@
 package defpackage;
-public abstract class cnc implements bnc {
-    @Override
-    public void a() {
-    }
+public interface cnc {
+    void a(int i);
 
-    @Override
-    public void b() {
-    }
+    void b(float f, int i, int i2);
+
+    void c(int i);
 }

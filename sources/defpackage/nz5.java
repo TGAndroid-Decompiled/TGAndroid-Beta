@@ -1,13 +1,27 @@
 package defpackage;
-public final class nz5 {
-    public static final nz5[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
-    nz5 EF5;
+public final class nz5 implements Runnable {
+    public final byte a;
+    public final pz5 b;
+    public final boolean c;
 
-    public static nz5 valueOf(String str) {
-        return (nz5) Enum.valueOf(nz5.class, str);
+    public nz5(pz5 pz5Var, boolean z, byte b) {
+        this.a = b;
+        this.b = pz5Var;
+        this.c = z;
     }
 
-    public static nz5[] values() {
-        return (nz5[]) a.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        pz5 pz5Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new nz5(pz5Var, z, (byte) 1));
+                return;
+            default:
+                pz5Var.setJoinRequest(z);
+                return;
+        }
     }
 }

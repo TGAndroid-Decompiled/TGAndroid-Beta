@@ -1,113 +1,38 @@
 package defpackage;
+public final class pif extends zof {
+    private static final pif zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private boolean zzg;
+    private boolean zzh;
+    private int zzi;
+    private int zzj;
 
-import android.content.Context;
-import android.content.ServiceConnection;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.Looper;
-import java.util.HashMap;
-public final class pif {
-    public static final Object g = new Object();
-    public static pif h;
-    public static HandlerThread i;
-    public final HashMap a = new HashMap();
-    public final Context b;
-    public volatile qc9 c;
-    public final o15 d;
-    public final short e;
-    public final int f;
-
-    public pif(Context context, Looper looper) {
-        lef lefVar = new lef(this, (byte) 1);
-        this.b = context.getApplicationContext();
-        ?? handler = new Handler(looper, lefVar);
-        Looper.getMainLooper();
-        this.c = handler;
-        this.d = o15.F();
-        this.e = (short) 5000;
-        this.f = 300000;
+    static {
+        ?? zofVar = new zof();
+        zzb = zofVar;
+        zof.e(pif.class, zofVar);
     }
 
-    public static HandlerThread a() {
-        synchronized (g) {
-            HandlerThread handlerThread = i;
-            if (handlerThread != null) {
-                return handlerThread;
-            }
-            HandlerThread handlerThread2 = new HandlerThread("GoogleApiHandler", 9);
-            i = handlerThread2;
-            handlerThread2.start();
-            return i;
-        }
-    }
-
-    public final gt2 b(dcf dcfVar, t2e t2eVar, String str) {
-        gt2 gt2Var;
-        HashMap hashMap = this.a;
-        synchronized (hashMap) {
-            nef nefVar = (nef) hashMap.get(dcfVar);
-            if (nefVar == null) {
-                nefVar = new nef(this, dcfVar);
-                nefVar.a.put(t2eVar, t2eVar);
-                gt2Var = nefVar.a(str);
-                hashMap.put(dcfVar, nefVar);
-            } else {
-                this.c.removeMessages(0, dcfVar);
-                if (!nefVar.a.containsKey(t2eVar)) {
-                    nefVar.a.put(t2eVar, t2eVar);
-                    byte b = nefVar.b;
-                    if (b != 1) {
-                        if (b == 2) {
-                            gt2Var = nefVar.a(str);
+    @Override
+    public final Object h(int i, zof zofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                    } else {
-                        t2eVar.onServiceConnected(nefVar.f, nefVar.d);
+                        return zzb;
                     }
-                    gt2Var = null;
-                } else {
-                    String dcfVar2 = dcfVar.toString();
-                    StringBuilder sb = new StringBuilder(dcfVar2.length() + 81);
-                    sb.append("Trying to bind a GmsServiceConnection that was already connected before.  config=");
-                    sb.append(dcfVar2);
-                    throw new IllegalStateException(sb.toString());
+                    return new yof(zzb);
                 }
+                return new zof();
             }
-            if (nefVar.c) {
-                return gt2.f;
-            }
-            if (gt2Var == null) {
-                gt2Var = new gt2(-1, null, null);
-            }
-            return gt2Var;
+            return new wqf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006ဆ\u0005", new Object[]{"zzd", "zze", "zzf", jge.r, "zzg", "zzh", "zzi", tff.r, "zzj"});
         }
-    }
-
-    public final void c(String str, String str2, ServiceConnection serviceConnection, boolean z) {
-        dcf dcfVar = new dcf(str, str2, z);
-        r0f.i(serviceConnection, "ServiceConnection must not be null");
-        HashMap hashMap = this.a;
-        synchronized (hashMap) {
-            nef nefVar = (nef) hashMap.get(dcfVar);
-            if (nefVar != null) {
-                if (nefVar.a.containsKey(serviceConnection)) {
-                    nefVar.a.remove(serviceConnection);
-                    if (nefVar.a.isEmpty()) {
-                        this.c.sendMessageDelayed(this.c.obtainMessage(0, dcfVar), this.e);
-                    }
-                } else {
-                    String dcfVar2 = dcfVar.toString();
-                    StringBuilder sb = new StringBuilder(dcfVar2.length() + 76);
-                    sb.append("Trying to unbind a GmsServiceConnection  that was not bound before.  config=");
-                    sb.append(dcfVar2);
-                    throw new IllegalStateException(sb.toString());
-                }
-            } else {
-                String dcfVar3 = dcfVar.toString();
-                StringBuilder sb2 = new StringBuilder(dcfVar3.length() + 50);
-                sb2.append("Nonexistent connection status for service config: ");
-                sb2.append(dcfVar3);
-                throw new IllegalStateException(sb2.toString());
-            }
-        }
+        return (byte) 1;
     }
 }

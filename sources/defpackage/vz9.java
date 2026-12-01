@@ -1,48 +1,29 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class vz9 extends FrameLayout implements qrb {
-    private final Path a;
-    public jl0 b;
+import j$.util.Objects;
+public final class vz9 {
+    public static final vz9 b;
+    public final as5 a;
 
-    public vz9(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    static {
+        nu8 nu8Var = new nu8((byte) 10);
+        nu8Var.b = as5.p(2, 1, 5);
+        b = new vz9(nu8Var);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public vz9(nu8 nu8Var) {
+        this.a = (as5) nu8Var.b;
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.rewind();
-        this.a.addRoundRect(hl.M(9.0f), hl.M(9.0f), i - hl.M(9.0f), i2 - hl.M(9.0f), hl.M(16.0f), hl.M(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(jl0 jl0Var) {
-        this.b = jl0Var;
-        setBackground(jl0Var);
-    }
-
-    @Override
-    public final void updateColors() {
-        jl0 jl0Var = this.b;
-        if (jl0Var != null) {
-            jl0Var.updateColors();
+    public final boolean equals(Object obj) {
+        if ((obj instanceof vz9) && this.a.equals(((vz9) obj).a)) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

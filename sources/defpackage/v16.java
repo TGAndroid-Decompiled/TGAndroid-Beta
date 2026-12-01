@@ -1,52 +1,47 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import org.telegram.messenger.a;
-import ru.noties.jlatexmath.JLatexMathAndroid;
-import ru.noties.jlatexmath.JLatexMathDrawable;
-public final class v16 {
-    public static volatile boolean e = false;
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class v16 extends FrameLayout {
+    Path a;
+    public final w16 b;
 
-    public v16(Bitmap bitmap, int i, int i2, int i3) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public v16(w16 w16Var, Context context) {
+        super(context);
+        this.b = w16Var;
+        this.a = new Path();
     }
 
-    public static v16 a(String str, float f, boolean z) {
-        if (str != null && !str.isEmpty()) {
-            try {
-                if (!e) {
-                    synchronized (v16.class) {
-                        if (!e) {
-                            JLatexMathAndroid.init(a.b);
-                            e = true;
-                        }
-                    }
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        w16 w16Var = this.b;
+        if (w16Var.h != null) {
+            if (w16Var.f) {
+                if (view == w16Var.d) {
+                    f = w16Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
                 }
-                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
-                int intrinsicWidth = build.getIntrinsicWidth();
-                int intrinsicHeight = build.getIntrinsicHeight();
-                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
-                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
-                    int i = 0;
-                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-                    build.draw(new Canvas(createBitmap));
-                    if (z) {
-                        i = build.icon().getIconDepth();
-                    }
-                    return new v16(createBitmap, intrinsicWidth, intrinsicHeight, i);
-                }
-            } catch (Throwable th) {
-                ed4.g(th, true);
+            } else if (view == w16Var.c) {
+                f = 1.0f - w16Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
             }
         }
-        return null;
+        return super.drawChild(canvas, view, j);
     }
 }

@@ -1,61 +1,135 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class jh implements View.OnClickListener {
-    public final byte a = 0;
-    public final int b;
-    public final long c;
-    public final FrameLayout d;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+public final class jh implements ed, w29, mi0 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
     public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public jh(int i, d51 d51Var, nx0 nx0Var, long j) {
-        this.b = i;
-        this.d = d51Var;
-        this.e = nx0Var;
-        this.c = j;
+    public jh(ni0 ni0Var, Activity activity, k5 k5Var, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, pi0 pi0Var) {
+        this.a = (byte) 1;
+        this.c = ni0Var;
+        this.d = activity;
+        this.b = k5Var;
+        this.e = inputStorePaymentPurpose;
+        this.f = list;
+        this.h = pi0Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void a(defpackage.ri0 r14, java.util.List r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jh.a(ri0, java.util.List):void");
+    }
+
+    @Override
+    public final void b(ri0 ri0Var, List list) {
         byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.b;
+        Object obj6 = this.c;
         switch (b) {
-            case 0:
-                TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-                createconferencecall.random_id = Utilities.b.nextInt();
-                int i = this.b;
-                ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new gg(i, (d51) frameLayout, (nx0) obj, this.c));
+            case 2:
+                TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode = (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj6;
+                it8 a = ((lt8) list.get(0)).a();
+                tL_inputStorePaymentPremiumGiftCode.currency = a.c;
+                tL_inputStorePaymentPremiumGiftCode.amount = (long) (Math.pow(10.0d, ni0.h().g(((TLRPC.TL_premiumGiftCodeOption) obj5).currency)) * (a.b / 1000000.0d));
+                TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLRPC.TL_payments_canPurchaseStore();
+                tL_payments_canPurchaseStore.purpose = tL_inputStorePaymentPremiumGiftCode;
+                ((ConnectionsManager) obj4).sendRequest(tL_payments_canPurchaseStore, new xn0((phc) obj3, list, ri0Var, (phc) obj2, (e) obj, tL_inputStorePaymentPremiumGiftCode, (byte) 1));
                 return;
             default:
-                kj1 kj1Var = (kj1) frameLayout;
-                Activity activity = (Activity) obj;
-                if (view.isEnabled()) {
-                    d51 d51Var = kj1Var.J0;
-                    if (!d51Var.R) {
-                        d51Var.setLoading(true);
-                        TLRPC.TL_payments_getStarsRevenueAdsAccountUrl tL_payments_getStarsRevenueAdsAccountUrl = new TLRPC.TL_payments_getStarsRevenueAdsAccountUrl();
-                        int i2 = this.b;
-                        tL_payments_getStarsRevenueAdsAccountUrl.peer = ef7.s1(i2).j1(this.c);
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new ql(kj1Var, activity, (byte) 12));
-                        return;
-                    }
-                    return;
-                }
+                TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway = (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj6;
+                it8 a2 = ((lt8) list.get(0)).a();
+                tL_inputStorePaymentPremiumGiveaway.currency = a2.c;
+                tL_inputStorePaymentPremiumGiveaway.amount = (long) (Math.pow(10.0d, ni0.h().g(((TLRPC.TL_premiumGiftCodeOption) obj5).currency)) * (a2.b / 1000000.0d));
+                TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore2 = new TLRPC.TL_payments_canPurchaseStore();
+                tL_payments_canPurchaseStore2.purpose = tL_inputStorePaymentPremiumGiveaway;
+                ((ConnectionsManager) obj4).sendRequest(tL_payments_canPurchaseStore2, new xn0((eo0) obj3, list, ri0Var, (eo0) obj2, (e) obj, tL_inputStorePaymentPremiumGiveaway, (byte) 0));
                 return;
         }
     }
 
-    public jh(kj1 kj1Var, int i, long j, Activity activity) {
-        this.d = kj1Var;
-        this.b = i;
-        this.c = j;
-        this.e = activity;
+    @Override
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.b;
+        Object obj6 = this.c;
+        switch (b) {
+            case 0:
+                TLRPC.User user = (TLRPC.User) obj6;
+                k5 k5Var = (k5) obj5;
+                ov1 ov1Var = (ov1) obj4;
+                TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                z77 z77Var = (z77) obj2;
+                vh2[] vh2VarArr = (vh2[]) obj;
+                if (user != null) {
+                    ui7 a0 = ui7.a0(k5Var.a);
+                    a0.a.c(new jh7(a0, ov1Var.a(), user.id, (byte) 3));
+                } else {
+                    ui7 a02 = ui7.a0(k5Var.a);
+                    a02.a.c(new jh7(a02, ov1Var.a(), -chat.id, (byte) 3));
+                }
+                TLRPC.TL_contacts_blockFromReplies tL_contacts_blockFromReplies = new TLRPC.TL_contacts_blockFromReplies();
+                tL_contacts_blockFromReplies.msg_id = z77Var.e1();
+                tL_contacts_blockFromReplies.delete_message = true;
+                tL_contacts_blockFromReplies.delete_history = true;
+                if (vh2VarArr[0].b()) {
+                    tL_contacts_blockFromReplies.report_spam = true;
+                    if (ov1Var.getParentActivity() != null) {
+                        ov1Var.h6();
+                        UndoView undoView = ov1Var.N3;
+                        if (undoView != null) {
+                            undoView.j(74, 0L, null);
+                        }
+                    }
+                }
+                ConnectionsManager.getInstance(k5Var.a).sendRequest(tL_contacts_blockFromReplies, new xe(k5Var, (byte) 0));
+                return;
+            default:
+                r48 r48Var = (r48) obj6;
+                h58 h58Var = r48Var.a;
+                h58Var.Z[0].setText((String) obj5);
+                h58Var.Z[1].setText((String) obj4);
+                h58Var.Z[2].setText((String) obj3);
+                h58Var.P1(true, true);
+                r48Var.c((ja7) obj2, (zo4) obj);
+                return;
+        }
+    }
+
+    public jh(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.h = obj6;
+    }
+
+    public jh(TLRPC.User user, k5 k5Var, ov1 ov1Var, TLRPC.Chat chat, z77 z77Var, vh2[] vh2VarArr, vsb vsbVar) {
+        this.a = (byte) 0;
+        this.c = user;
+        this.b = k5Var;
+        this.d = ov1Var;
+        this.e = chat;
+        this.f = z77Var;
+        this.h = vh2VarArr;
     }
 }

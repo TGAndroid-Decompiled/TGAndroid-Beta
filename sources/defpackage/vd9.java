@@ -1,110 +1,222 @@
 package defpackage;
 
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.util.SparseArray;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class vd9 {
-    public final RenderNode a;
-    public final o31 b;
-    public final oib c = new Object();
-    public long d = 0;
-    public int e;
-    public int f;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
+public final class vd9 extends ez6 implements ServiceConnection {
+    public static final int H = 0;
+    public pd9 E;
+    public boolean F;
+    public a38 G;
+    public final ComponentName r;
+    public final rd9 s;
+    public final ArrayList w;
+    public boolean x;
+    public boolean y;
 
-    public vd9(RenderNode renderNode, o31 o31Var) {
-        this.a = renderNode;
-        this.b = o31Var;
+    static {
+        Log.isLoggable("MediaRouteProviderProxy", 3);
     }
 
-    public final void a() {
-        long j;
-        boolean z;
-        RecordingCanvas recordingCanvas;
-        j15 z2;
-        j15 z3;
-        int width = this.a.getWidth();
-        int height = this.a.getHeight();
-        oib oibVar = this.c;
-        oibVar.a = 0L;
-        int i = 0;
-        oibVar.b = false;
-        o31 o31Var = this.b;
-        boolean z4 = o31Var.b;
-        ol6 ol6Var = (ol6) o31Var.c;
-        int themedColor = ol6Var.getThemedColor(xrb.d6);
-        RectF rectF = ol6Var.Z;
-        oibVar.a(themedColor);
-        oibVar.b(qia.f());
-        SparseArray sparseArray = ol6Var.a;
-        int size = sparseArray.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            e eVar = ((fmc) sparseArray.valueAt(i2)).a;
-            View view = eVar.fragmentView;
-            if (view != null && xmc.c(view, ol6Var.b, rectF) && rectF.right > 0.0f && rectF.left < ol6Var.fragmentView.getMeasuredWidth()) {
-                nl6 nl6Var = (nl6) eVar;
-                if (z4) {
-                    z3 = nl6Var.j();
+    public vd9(Context context, ComponentName componentName) {
+        super(context, new li4(componentName, (byte) 17));
+        this.w = new ArrayList();
+        this.r = componentName;
+        this.s = new Handler();
+    }
+
+    @Override
+    public final cz6 c(String str) {
+        if (str != null) {
+            eq4 eq4Var = (eq4) this.n;
+            if (eq4Var != null) {
+                List list = eq4Var.b;
+                int size = list.size();
+                for (int i = 0; i < size; i++) {
+                    if (((hy6) list.get(i)).d().equals(str)) {
+                        td9 td9Var = new td9(this, str);
+                        this.w.add(td9Var);
+                        if (this.F) {
+                            td9Var.b(this.E);
+                        }
+                        r();
+                        return td9Var;
+                    }
+                }
+            }
+            return null;
+        }
+        te6.j("initialMemberRouteId cannot be null.");
+        return null;
+    }
+
+    @Override
+    public final dz6 d(String str) {
+        if (str != null) {
+            return o(str, null);
+        }
+        te6.j("routeId cannot be null");
+        return null;
+    }
+
+    @Override
+    public final dz6 e(String str, String str2) {
+        if (str != null) {
+            if (str2 != null) {
+                return o(str, str2);
+            }
+            te6.j("routeGroupId cannot be null");
+            return null;
+        }
+        te6.j("routeId cannot be null");
+        return null;
+    }
+
+    @Override
+    public final void f(jy6 jy6Var) {
+        Bundle bundle;
+        if (this.F) {
+            pd9 pd9Var = this.E;
+            int i = pd9Var.d;
+            pd9Var.d = i + 1;
+            if (jy6Var != null) {
+                bundle = jy6Var.a;
+            } else {
+                bundle = null;
+            }
+            pd9Var.b(10, i, 0, bundle, null);
+        }
+        r();
+    }
+
+    public final void n() {
+        int i;
+        if (!this.y) {
+            Intent intent = new Intent("android.media.MediaRouteProviderService");
+            intent.setComponent(this.r);
+            try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    i = 4097;
                 } else {
-                    z3 = nl6Var.z();
+                    i = 1;
                 }
-                if (z3 != null) {
-                    oibVar.c(rectF.left);
-                    oibVar.c(rectF.top);
-                    oibVar.a(eVar.getClassGuid());
-                }
+                this.y = this.a.bindService(intent, this, i);
+            } catch (SecurityException unused) {
             }
         }
-        if (oibVar.b) {
-            j = -1;
-        } else {
-            j = oibVar.a;
-        }
-        if (this.a.hasDisplayList() && width == this.e && height == this.f && j == this.d && j != -1) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.e = width;
-        this.f = height;
-        this.d = j;
-        if (z) {
-            RecordingCanvas beginRecording = this.a.beginRecording();
-            View view2 = ol6Var.fragmentView;
-            SparseArray sparseArray2 = ol6Var.a;
-            RectF rectF2 = ol6Var.Z;
-            int measuredWidth = view2.getMeasuredWidth();
-            int measuredHeight = ol6Var.fragmentView.getMeasuredHeight();
-            beginRecording.drawColor(ol6Var.getThemedColor(xrb.d6));
-            int size2 = sparseArray2.size();
-            while (i < size2) {
-                e eVar2 = ((fmc) sparseArray2.valueAt(i)).a;
-                View view3 = eVar2.fragmentView;
-                if (view3 != null && xmc.c(view3, ol6Var.b, rectF2) && rectF2.right > 0.0f && rectF2.left < ol6Var.fragmentView.getMeasuredWidth()) {
-                    nl6 nl6Var2 = (nl6) eVar2;
-                    if (z4) {
-                        z2 = nl6Var2.j();
-                    } else {
-                        z2 = nl6Var2.z();
+    }
+
+    public final ud9 o(String str, String str2) {
+        eq4 eq4Var = (eq4) this.n;
+        if (eq4Var != null) {
+            List list = eq4Var.b;
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                if (((hy6) list.get(i)).d().equals(str)) {
+                    ud9 ud9Var = new ud9(this, str, str2);
+                    this.w.add(ud9Var);
+                    if (this.F) {
+                        ud9Var.b(this.E);
                     }
-                    j15 j15Var = z2;
-                    if (j15Var != null) {
-                        beginRecording.save();
-                        beginRecording.translate(rectF2.left, rectF2.top);
-                        recordingCanvas = beginRecording;
-                        j15Var.e(0.0f, 0.0f, measuredWidth, measuredHeight, recordingCanvas);
-                        recordingCanvas.restore();
-                        i++;
-                        beginRecording = recordingCanvas;
-                    }
+                    r();
+                    return ud9Var;
                 }
-                recordingCanvas = beginRecording;
-                i++;
-                beginRecording = recordingCanvas;
             }
-            this.a.endRecording();
+            return null;
         }
+        return null;
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        Messenger messenger;
+        if (this.y) {
+            p();
+            if (iBinder != null) {
+                messenger = new Messenger(iBinder);
+            } else {
+                messenger = null;
+            }
+            if (messenger != null) {
+                try {
+                    if (messenger.getBinder() != null) {
+                        pd9 pd9Var = new pd9(this, messenger);
+                        int i = pd9Var.d;
+                        pd9Var.d = i + 1;
+                        pd9Var.h = i;
+                        if (pd9Var.b(1, i, 4, null, null)) {
+                            try {
+                                pd9Var.a.getBinder().linkToDeath(pd9Var, 0);
+                                this.E = pd9Var;
+                                return;
+                            } catch (RemoteException unused) {
+                                pd9Var.binderDied();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                } catch (NullPointerException unused2) {
+                }
+            }
+            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
+        }
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        p();
+    }
+
+    public final void p() {
+        if (this.E != null) {
+            g(null);
+            this.F = false;
+            ArrayList arrayList = this.w;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((qd9) arrayList.get(i)).c();
+            }
+            pd9 pd9Var = this.E;
+            pd9Var.b(2, 0, 0, null, null);
+            pd9Var.b.b.clear();
+            pd9Var.a.getBinder().unlinkToDeath(pd9Var, 0);
+            pd9Var.r.s.post(new od9(pd9Var, (byte) 0));
+            this.E = null;
+        }
+    }
+
+    public final void q() {
+        if (this.y) {
+            this.y = false;
+            p();
+            try {
+                this.a.unbindService(this);
+            } catch (IllegalArgumentException e) {
+                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
+            }
+        }
+    }
+
+    public final void r() {
+        if (this.x && (((jy6) this.h) != null || !this.w.isEmpty())) {
+            n();
+        } else {
+            q();
+        }
+    }
+
+    public final String toString() {
+        return "Service connection " + this.r.flattenToShortString();
     }
 }

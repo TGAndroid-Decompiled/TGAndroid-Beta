@@ -1,40 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class vxa {
-    public final pj a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final oj c;
+import android.view.View;
+public final class vxa implements View.OnClickListener {
+    public final byte a;
+    public final tza b;
 
-    public vxa(pj pjVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = pjVar;
-        this.b = tL_payments_paymentFormStarGift;
-        e1b[][] e1bVarArr = e1b.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        pj pjVar2 = pj.a;
-        if (pjVar == pjVar2) {
-            this.c = oj.h(j, pjVar2);
-            return;
-        }
-        pj pjVar3 = pj.b;
-        if (pjVar == pjVar3) {
-            this.c = oj.j(j, pjVar3);
-        } else {
-            this.c = oj.j(0L, pjVar2);
+    public vxa(tza tzaVar, byte b) {
+        this.a = b;
+        this.b = tzaVar;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        tza tzaVar = this.b;
+        switch (b) {
+            case 0:
+                tzaVar.Y1();
+                return;
+            case 1:
+                tzaVar.onBackPressed();
+                return;
+            case 2:
+                tzaVar.O1(false);
+                return;
+            case 3:
+                tzaVar.a2();
+                return;
+            case 4:
+                tzaVar.onBackPressed();
+                return;
+            default:
+                tzaVar.S1();
+                return;
         }
     }
 }

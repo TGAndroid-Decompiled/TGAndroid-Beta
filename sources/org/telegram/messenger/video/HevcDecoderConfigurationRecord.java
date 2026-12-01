@@ -95,14 +95,14 @@ public class HevcDecoderConfigurationRecord {
         public int nuhTemporalIdPlusOne;
     }
 
-    private static hnc createSampleEntry(ArrayList<ByteBuffer> arrayList, ArrayList<ByteBuffer> arrayList2, ArrayList<ByteBuffer> arrayList3, SequenceParameterSetRbsp sequenceParameterSetRbsp) {
-        hnc hncVar = new hnc("hvc1");
-        hncVar.n = "HEVC Coding";
+    private static ioc createSampleEntry(ArrayList<ByteBuffer> arrayList, ArrayList<ByteBuffer> arrayList2, ArrayList<ByteBuffer> arrayList3, SequenceParameterSetRbsp sequenceParameterSetRbsp) {
+        ioc iocVar = new ioc("hvc1");
+        iocVar.n = "HEVC Coding";
         HevcConfigurationBox hevcConfigurationBox = new HevcConfigurationBox();
         hevcConfigurationBox.getHevcDecoderConfigurationRecord().setConfigurationVersion(1);
         if (sequenceParameterSetRbsp != null) {
-            hncVar.f = sequenceParameterSetRbsp.pic_width_in_luma_samples;
-            hncVar.h = sequenceParameterSetRbsp.pic_height_in_luma_samples;
+            iocVar.f = sequenceParameterSetRbsp.pic_width_in_luma_samples;
+            iocVar.h = sequenceParameterSetRbsp.pic_height_in_luma_samples;
             HevcDecoderConfigurationRecord hevcDecoderConfigurationRecord = hevcConfigurationBox.getHevcDecoderConfigurationRecord();
             hevcDecoderConfigurationRecord.setChromaFormat(sequenceParameterSetRbsp.chroma_format_idc);
             hevcDecoderConfigurationRecord.setGeneral_profile_idc(sequenceParameterSetRbsp.general_profile_idc);
@@ -150,13 +150,13 @@ public class HevcDecoderConfigurationRecord {
             array3.nalUnits.add(byteBuffer3.array());
         }
         hevcConfigurationBox.getArrays().addAll(Arrays.asList(array, array2, array3));
-        hncVar.a(hevcConfigurationBox);
-        return hncVar;
+        iocVar.a(hevcConfigurationBox);
+        return iocVar;
     }
 
     private static H265NalUnitHeader getNalUnitHeader(ByteBuffer byteBuffer) {
         byteBuffer.position(0);
-        int f = tue.f(byteBuffer);
+        int f = tve.f(byteBuffer);
         H265NalUnitHeader h265NalUnitHeader = new H265NalUnitHeader();
         h265NalUnitHeader.forbiddenZeroFlag = (32768 & f) >> 15;
         h265NalUnitHeader.nalUnitType = (f & 32256) >> 9;
@@ -173,7 +173,7 @@ public class HevcDecoderConfigurationRecord {
         return false;
     }
 
-    public static hnc parseFromCsd(List<ByteBuffer> list) {
+    public static ioc parseFromCsd(List<ByteBuffer> list) {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
@@ -191,7 +191,7 @@ public class HevcDecoderConfigurationRecord {
                     ByteBuffer slice = byteBuffer.slice();
                     ?? obj = new Object();
                     obj.a = slice;
-                    sequenceParameterSetRbsp = new SequenceParameterSetRbsp(new xi2(Channels.newInputStream((ReadableByteChannel) obj)));
+                    sequenceParameterSetRbsp = new SequenceParameterSetRbsp(new qj2(Channels.newInputStream((ReadableByteChannel) obj)));
                     break;
                 case 34:
                     arrayList2.add(byteBuffer.duplicate());
@@ -342,8 +342,8 @@ public class HevcDecoderConfigurationRecord {
         boolean z6;
         boolean z7;
         boolean z8;
-        this.configurationVersion = tue.i(byteBuffer);
-        int a = tue.a(byteBuffer.get());
+        this.configurationVersion = tve.i(byteBuffer);
+        int a = tve.a(byteBuffer.get());
         this.general_profile_space = (a & 192) >> 6;
         if ((a & 32) > 0) {
             z = true;
@@ -352,10 +352,10 @@ public class HevcDecoderConfigurationRecord {
         }
         this.general_tier_flag = z;
         this.general_profile_idc = a & 31;
-        this.general_profile_compatibility_flags = tue.g(byteBuffer);
-        long f = tue.f(byteBuffer) << 32;
+        this.general_profile_compatibility_flags = tve.g(byteBuffer);
+        long f = tve.f(byteBuffer) << 32;
         if (f >= 0) {
-            long g = tue.g(byteBuffer) + f;
+            long g = tve.g(byteBuffer) + f;
             this.general_constraint_indicator_flags = g;
             if (((g >> 44) & 8) > 0) {
                 z2 = true;
@@ -382,24 +382,24 @@ public class HevcDecoderConfigurationRecord {
             }
             this.progressive_source_flag = z5;
             this.general_constraint_indicator_flags = g & 140737488355327L;
-            this.general_level_idc = tue.a(byteBuffer.get());
-            int f2 = tue.f(byteBuffer);
+            this.general_level_idc = tve.a(byteBuffer.get());
+            int f2 = tve.f(byteBuffer);
             this.reserved1 = (61440 & f2) >> 12;
             this.min_spatial_segmentation_idc = f2 & 4095;
-            int a2 = tue.a(byteBuffer.get());
+            int a2 = tve.a(byteBuffer.get());
             this.reserved2 = (a2 & 252) >> 2;
             this.parallelismType = a2 & 3;
-            int a3 = tue.a(byteBuffer.get());
+            int a3 = tve.a(byteBuffer.get());
             this.reserved3 = (a3 & 252) >> 2;
             this.chromaFormat = a3 & 3;
-            int a4 = tue.a(byteBuffer.get());
+            int a4 = tve.a(byteBuffer.get());
             this.reserved4 = (a4 & 248) >> 3;
             this.bitDepthLumaMinus8 = a4 & 7;
-            int a5 = tue.a(byteBuffer.get());
+            int a5 = tve.a(byteBuffer.get());
             this.reserved5 = (a5 & 248) >> 3;
             this.bitDepthChromaMinus8 = a5 & 7;
-            this.avgFrameRate = tue.f(byteBuffer);
-            int a6 = tue.a(byteBuffer.get());
+            this.avgFrameRate = tve.f(byteBuffer);
+            int a6 = tve.a(byteBuffer.get());
             this.constantFrameRate = (a6 & 192) >> 6;
             this.numTemporalLayers = (a6 & 56) >> 3;
             if ((a6 & 4) > 0) {
@@ -409,11 +409,11 @@ public class HevcDecoderConfigurationRecord {
             }
             this.temporalIdNested = z6;
             this.lengthSizeMinusOne = a6 & 3;
-            int a7 = tue.a(byteBuffer.get());
+            int a7 = tve.a(byteBuffer.get());
             this.arrays = new ArrayList();
             for (int i = 0; i < a7; i++) {
                 Array array = new Array();
-                int a8 = tue.a(byteBuffer.get());
+                int a8 = tve.a(byteBuffer.get());
                 if ((a8 & 128) > 0) {
                     z7 = true;
                 } else {
@@ -427,10 +427,10 @@ public class HevcDecoderConfigurationRecord {
                 }
                 array.reserved = z8;
                 array.nal_unit_type = a8 & 63;
-                int f3 = tue.f(byteBuffer);
+                int f3 = tve.f(byteBuffer);
                 array.nalUnits = new ArrayList();
                 for (int i2 = 0; i2 < f3; i2++) {
-                    byte[] bArr = new byte[tue.f(byteBuffer)];
+                    byte[] bArr = new byte[tve.f(byteBuffer)];
                     byteBuffer.get(bArr);
                     array.nalUnits.add(bArr);
                 }
@@ -438,7 +438,7 @@ public class HevcDecoderConfigurationRecord {
             }
             return;
         }
-        oj4.i("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
+        kk4.j("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
     }
 
     public void setArrays(List<Array> list) {
@@ -608,7 +608,7 @@ public class HevcDecoderConfigurationRecord {
         int i2;
         int i3;
         int i4;
-        uue.f(this.configurationVersion, byteBuffer);
+        vve.f(this.configurationVersion, byteBuffer);
         int i5 = this.general_profile_space << 6;
         if (this.general_tier_flag) {
             i = 32;
@@ -630,15 +630,15 @@ public class HevcDecoderConfigurationRecord {
         if (this.progressive_source_flag) {
             j |= 17592186044416L;
         }
-        uue.d((int) ((281474976710655L & j) >> 32), byteBuffer);
+        vve.d((int) ((281474976710655L & j) >> 32), byteBuffer);
         byteBuffer.putInt((int) (j & 4294967295L));
         byteBuffer.put((byte) (this.general_level_idc & 255));
-        uue.d((this.reserved1 << 12) + this.min_spatial_segmentation_idc, byteBuffer);
+        vve.d((this.reserved1 << 12) + this.min_spatial_segmentation_idc, byteBuffer);
         byteBuffer.put((byte) (((this.reserved2 << 2) + this.parallelismType) & 255));
         byteBuffer.put((byte) (((this.reserved3 << 2) + this.chromaFormat) & 255));
         byteBuffer.put((byte) (((this.reserved4 << 3) + this.bitDepthLumaMinus8) & 255));
         byteBuffer.put((byte) (((this.reserved5 << 3) + this.bitDepthChromaMinus8) & 255));
-        uue.d(this.avgFrameRate, byteBuffer);
+        vve.d(this.avgFrameRate, byteBuffer);
         int i6 = (this.constantFrameRate << 6) + (this.numTemporalLayers << 3);
         if (this.temporalIdNested) {
             i2 = 4;
@@ -659,9 +659,9 @@ public class HevcDecoderConfigurationRecord {
                 i4 = 0;
             }
             byteBuffer.put((byte) ((i3 + i4 + array.nal_unit_type) & 255));
-            uue.d(array.nalUnits.size(), byteBuffer);
+            vve.d(array.nalUnits.size(), byteBuffer);
             for (byte[] bArr : array.nalUnits) {
-                uue.d(bArr.length, byteBuffer);
+                vve.d(bArr.length, byteBuffer);
                 byteBuffer.put(bArr);
             }
         }

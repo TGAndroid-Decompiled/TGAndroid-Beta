@@ -1,48 +1,83 @@
 package defpackage;
 
-import java.util.Map;
-import java.util.Set;
-public abstract class pgd implements xnd {
-    public transient led a;
-    public transient e3 b;
+import java.util.ListIterator;
+public final class pgd extends vec implements ListIterator {
+    public final int b;
+    public int c;
+    public final ihd d;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            rgd rgdVar = (rgd) this;
-            e3 e3Var2 = new e3(rgdVar, rgdVar.c, (byte) 2);
-            this.b = e3Var2;
-            return e3Var2;
+    public pgd(ihd ihdVar, int i) {
+        super((byte) 5);
+        int size = ihdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = ihdVar;
+            return;
         }
-        return e3Var;
+        dt3.g(nef.c(i, size, "index"));
+        throw null;
     }
 
-    public final Set b() {
-        led ledVar = this.a;
-        if (ledVar == null) {
-            rgd rgdVar = (rgd) this;
-            led ledVar2 = new led(rgdVar, rgdVar.c);
-            this.a = ledVar2;
-            return ledVar2;
-        }
-        return ledVar;
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
             return true;
         }
-        if (!(obj instanceof xnd)) {
-            return false;
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
         }
-        return a().equals(((pgd) ((xnd) obj)).a());
+        return false;
     }
 
-    public final int hashCode() {
-        return ((vp2) ((e3) a()).d).hashCode();
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        a95.m();
+        return null;
     }
 
-    public final String toString() {
-        return ((vp2) ((e3) a()).d).toString();
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

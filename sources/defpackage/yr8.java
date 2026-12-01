@@ -1,87 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Process;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class yr8 {
-    public final Context a;
-    public final qkb b;
-    public final int c;
-    public final qkb d;
-    public final qkb e;
-    public boolean f;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
+public final class yr8 implements phc {
+    public final byte a;
+    public final as8 b;
 
-    public yr8(Context context, tgc tgcVar) {
-        context.getClass();
-        tgcVar.getClass();
-        this.a = context;
-        this.b = new qkb(new us4(this) {
-            public final yr8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                byte b = r2;
-                yr8 yr8Var = this.b;
-                switch (b) {
-                    case 0:
-                        return ((as8) yr8Var.e.getValue()).a;
-                    default:
-                        return t4.f(yr8Var.a);
-                }
-            }
-        });
-        this.c = Process.myPid();
-        this.d = new qkb(new qq2(tgcVar, (byte) 2));
-        this.e = new qkb(new us4(this) {
-            public final yr8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                byte b = r2;
-                yr8 yr8Var = this.b;
-                switch (b) {
-                    case 0:
-                        return ((as8) yr8Var.e.getValue()).a;
-                    default:
-                        return t4.f(yr8Var.a);
-                }
-            }
-        });
+    public yr8(as8 as8Var, byte b) {
+        this.a = b;
+        this.b = as8Var;
     }
 
-    public final String a() {
-        return (String) this.b.getValue();
-    }
-
-    public final Map b(Map map) {
-        qkb qkbVar = this.d;
-        if (map != null) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap(map);
-            linkedHashMap.put(a(), new wr8(Process.myPid(), (String) qkbVar.getValue()));
-            int size = linkedHashMap.size();
-            if (size != 0) {
-                if (size != 1) {
-                    return new LinkedHashMap(linkedHashMap);
+    @Override
+    public final void a(Object obj) {
+        TL_account.TL_birthday tL_birthday;
+        int i;
+        int i2;
+        byte b = this.a;
+        as8 as8Var = this.b;
+        switch (b) {
+            case 0:
+                PrivacyControlActivity privacyControlActivity = as8Var.d;
+                privacyControlActivity.N = ((Integer) obj).intValue();
+                gl.V3(privacyControlActivity.l0, privacyControlActivity.c);
+                privacyControlActivity.N0();
+                return;
+            default:
+                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
+                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
+                updatebirthday.flags |= 1;
+                updatebirthday.birthday = tL_birthday2;
+                PrivacyControlActivity privacyControlActivity2 = as8Var.d;
+                TLRPC.UserFull Y1 = privacyControlActivity2.getMessagesController().Y1(privacyControlActivity2.getUserConfig().e());
+                if (Y1 != null) {
+                    tL_birthday = Y1.birthday;
+                    Y1.flags2 |= 32;
+                    Y1.birthday = tL_birthday2;
+                    privacyControlActivity2.getMessagesStorage().l2(Y1, false);
+                } else {
+                    tL_birthday = null;
                 }
-                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-                Map singletonMap = Collections.singletonMap(entry.getKey(), entry.getValue());
-                singletonMap.getClass();
-                return singletonMap;
-            }
-            return k34.a;
+                privacyControlActivity2.getMessagesController().j2();
+                privacyControlActivity2.getConnectionsManager().sendRequest(updatebirthday, new zr8(as8Var, Y1, tL_birthday, (byte) 0), 1024);
+                i = ((e) privacyControlActivity2).currentAccount;
+                fg7.s1(i).v4(0L, "BIRTHDAY_SETUP");
+                i2 = ((e) privacyControlActivity2).currentAccount;
+                kr7.f(i2).k(313, new Object[0]);
+                privacyControlActivity2.P0(true);
+                return;
         }
-        Map singletonMap2 = Collections.singletonMap(a(), new wr8(Process.myPid(), (String) qkbVar.getValue()));
-        singletonMap2.getClass();
-        return singletonMap2;
     }
 }

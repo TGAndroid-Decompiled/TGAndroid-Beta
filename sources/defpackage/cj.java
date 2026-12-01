@@ -1,7 +1,9 @@
 package defpackage;
-public final class cj extends kt7 {
+
+import android.widget.TextView;
+public final class cj extends t96 {
     @Override
-    public final CharSequence d(int i) {
-        return xd6.G(i, "Minutes", new Object[0]);
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

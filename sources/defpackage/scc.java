@@ -1,81 +1,41 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.tl.TL_update;
-public final class scc extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final tcc i;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class scc {
+    public static final l7f a;
+    public static final pl6 b;
 
-    public scc(tcc tccVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = tccVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-        } else if (readInt32 == 2058772877) {
-            this.c = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
+    static {
+        a7f.a("TypefaceCompat static init");
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29) {
+            a = new l7f();
+        } else if (i >= 28) {
+            a = new vcc();
+        } else if (i >= 26) {
+            a = new vcc();
         } else {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+            if (i >= 24) {
+                if (ucc.c == null) {
+                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+                } else {
+                    a = new l7f();
+                }
+            }
+            a = new l7f();
         }
+        b = new pl6(16);
+        Trace.endSection();
     }
 
-    public final long a() {
-        tcc tccVar = this.i;
-        return (ef7.s1(tccVar.a).l4.r3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(tccVar.a).getCurrentTime()) - this.d;
+    public static android.graphics.Typeface a(android.content.Context r12, defpackage.aq4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.hq r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.scc.a(android.content.Context, aq4, android.content.res.Resources, int, java.lang.String, int, int, hq):android.graphics.Typeface");
     }
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
-        if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
-            return;
-        }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
-    }
-
-    public scc(tcc tccVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        this.i = tccVar;
-        this.b = tL_updateNewAuthorization.hash;
-        this.d = tL_updateNewAuthorization.date;
-        this.e = tL_updateNewAuthorization.device;
-        this.f = tL_updateNewAuthorization.location;
-    }
-
-    public scc(tcc tccVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        this.i = tccVar;
-        this.a = true;
-        long j = tL_updateNewBotConnection.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = tL_updateNewBotConnection.date;
-        this.e = tL_updateNewBotConnection.device;
-        this.f = tL_updateNewBotConnection.location;
+    public static String b(Resources resources, int i, String str, int i2, int i3) {
+        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

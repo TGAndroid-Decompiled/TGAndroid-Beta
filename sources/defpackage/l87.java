@@ -1,45 +1,30 @@
 package defpackage;
 
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.EditText;
+import android.content.Context;
 public final class l87 implements Runnable {
     public final byte a;
-    public final z87 b;
-    public final EditText c;
+    public final v87 b;
+    public final Context c;
 
-    public l87(z87 z87Var, EditText editText, byte b) {
+    public l87(v87 v87Var, Context context, byte b) {
         this.a = b;
-        this.b = z87Var;
-        this.c = editText;
+        this.b = v87Var;
+        this.c = context;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        EditText editText = this.c;
-        z87 z87Var = this.b;
+        Context context = this.c;
+        v87 v87Var = this.b;
         switch (b) {
             case 0:
-                if (!z87Var.t0) {
-                    try {
-                        Window window = z87Var.getWindow();
-                        WindowManager.LayoutParams attributes = window.getAttributes();
-                        attributes.flags &= -131073;
-                        window.setAttributes(attributes);
-                        z87Var.t0 = true;
-                    } catch (Exception e) {
-                        ed4.g(e, true);
-                    }
-                }
-                hl.e3(new l87(z87Var, editText, (byte) 1), 100L);
+                v87Var.d0.a(false);
+                gl.d3(new l87(v87Var, context, (byte) 1));
                 return;
             default:
-                hl.F3(editText);
-                if (z87Var.W != null) {
-                    z87Var.b(z87Var.r0);
-                    z87Var.X.setScaleX(z87Var.W.getScaleX());
-                    z87Var.X.setScaleY(z87Var.W.getScaleY());
+                if (gl.D1(context)) {
+                    new kp8(43, v87Var.d0.G, context).show();
                     return;
                 }
                 return;

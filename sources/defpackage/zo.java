@@ -1,40 +1,22 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import androidx.appcompat.widget.ContentFrameLayout;
-public final class zo extends ContentFrameLayout {
-    public final bp r;
-
-    public zo(bp bpVar, jx2 jx2Var) {
-        super(jx2Var);
-        this.r = bpVar;
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (!this.r.i(keyEvent) && !super.dispatchKeyEvent(keyEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
-                bp bpVar = this.r;
-                bpVar.h(bpVar.o(0), true);
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(svd.a(getContext(), i));
-    }
+import android.os.Bundle;
+import android.view.View;
+public final class zo {
+    public int a;
+    public int b;
+    public byte c;
+    public int d;
+    public yo e;
+    public View f;
+    public View g;
+    public j57 h;
+    public qa6 i;
+    public cy2 j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public Bundle p;
 }

@@ -1,18 +1,21 @@
 package defpackage;
-public final class gp4 {
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final int e;
-    public final int f;
+public final class gp4 implements phc {
+    public final byte a = 1;
+    public final gy1 b;
+    public final wn5 c;
 
-    public gp4(String str, int i, boolean z, String str2, int i2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = z;
-        this.d = str2;
-        this.e = i2;
-        this.f = i3;
+    public gp4(gy1 gy1Var, wn5 wn5Var) {
+        this.b = gy1Var;
+        this.c = wn5Var;
+    }
+
+    @Override
+    public final void a(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gp4.a(java.lang.Object):void");
+    }
+
+    public gp4(wn5 wn5Var, gy1 gy1Var) {
+        this.c = wn5Var;
+        this.b = gy1Var;
     }
 }

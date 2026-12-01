@@ -1,29 +1,17 @@
 package defpackage;
+public final class goe implements dv7 {
+    public static final goe a = new Object();
 
-import java.util.concurrent.TimeUnit;
-public abstract class goe {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = ps3.d;
-        int i2 = rs3.a;
-        return j2;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
     }
 
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = ps3.d;
-        int i2 = rs3.a;
-        return j2;
-    }
-
-    public static final long c(int i, ts3 ts3Var) {
-        if (ts3Var.compareTo(ts3.SECONDS) <= 0) {
-            return b(TimeUnit.NANOSECONDS.convert(i, ts3Var.a));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        return d(i, ts3Var);
-    }
-
-    public static final long d(long r5, defpackage.ts3 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.goe.d(long, ts3):long");
+        throw new ClassCastException();
     }
 }

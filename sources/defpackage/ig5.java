@@ -1,32 +1,42 @@
 package defpackage;
-public final class ig5 {
-    public final v5c a;
-    public long b;
-    public boolean c;
-    public int d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public long k;
-    public long l;
-    public boolean m;
 
-    public ig5(v5c v5cVar) {
-        this.a = v5cVar;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class ig5 implements TextWatcher {
+    public final jg5 a;
+
+    public ig5(jg5 jg5Var) {
+        this.a = jg5Var;
     }
 
-    public final void a(int i) {
-        long j = this.l;
-        if (j != -9223372036854775807L) {
-            long j2 = this.b;
-            long j3 = this.k;
-            if (j2 != j3) {
-                boolean z = this.m;
-                this.a.a(j, z ? 1 : 0, (int) (j2 - j3), i, null);
-            }
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        String trim = editable.toString().trim();
+        jg5 jg5Var = this.a;
+        mg5 mg5Var = jg5Var.h;
+        if (jg5Var.c != 0) {
+            mg5Var.getConnectionsManager().cancelRequest(jg5Var.c, true);
+            jg5Var.c = 0;
         }
+        nh4 nh4Var = jg5Var.d;
+        if (nh4Var != null) {
+            gl.r(nh4Var);
+        }
+        jg5Var.e = null;
+        if (trim.isEmpty()) {
+            mg5Var.h0(null);
+            return;
+        }
+        nh4 nh4Var2 = new nh4(this, trim, (byte) 27);
+        jg5Var.d = nh4Var2;
+        gl.e3(nh4Var2, 300L);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

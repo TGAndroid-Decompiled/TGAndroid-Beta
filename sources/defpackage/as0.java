@@ -1,79 +1,157 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.animation.AnimatorSet;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.utils.twidget.z;
 public final class as0 implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final long c;
-    public final int d;
+    public final byte a;
+    public final long b;
+    public final Object c;
+    public final Object d;
     public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
 
-    public as0(int i, TLRPC.TL_error tL_error, qs0 qs0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, vy vyVar, e eVar, long j) {
-        this.d = i;
-        this.b = tL_error;
-        this.e = qs0Var;
-        this.f = tL_inputCheckPasswordSRP;
-        this.h = twoStepVerificationActivity;
-        this.n = vyVar;
-        this.r = eVar;
-        this.c = j;
+    public as0(FirebaseMessaging firebaseMessaging, long j) {
+        this.a = (byte) 1;
+        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new ou7("firebase-iid-executor"));
+        this.d = firebaseMessaging;
+        this.b = j;
+        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
+        this.c = newWakeLock;
+        newWakeLock.setReferenceCounted(false);
+    }
+
+    public final boolean a() {
+        NetworkInfo networkInfo;
+        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
+        if (connectivityManager != null) {
+            networkInfo = connectivityManager.getActiveNetworkInfo();
+        } else {
+            networkInfo = null;
+        }
+        if (networkInfo != null && networkInfo.isConnected()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b() {
+        try {
+            if (((FirebaseMessaging) this.d).a() == null) {
+                Log.e("FirebaseMessaging", "Token retrieval failed: null");
+                return false;
+            } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "Token successfully retrieved");
+                return true;
+            } else {
+                return true;
+            }
+        } catch (IOException e) {
+            String message = e.getMessage();
+            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
+                if (e.getMessage() == null) {
+                    Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
+                    return false;
+                }
+                throw e;
+            }
+            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
+            return false;
+        } catch (SecurityException unused) {
+            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
+            return false;
+        }
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.as0.run():void");
+        String str;
+        switch (this.a) {
+            case 0:
+                cs0 cs0Var = (cs0) this.e;
+                if (cs0Var.y == ((AnimatorSet) this.c)) {
+                    ds0 ds0Var = cs0Var.d;
+                    g6d g6dVar = ds0Var.w;
+                    if (g6dVar != null && !g6dVar.e()) {
+                        z zVar = ds0Var.w.e;
+                        if (zVar == null) {
+                            str = null;
+                        } else {
+                            str = zVar.U;
+                        }
+                        if (str == null && System.currentTimeMillis() - this.b < 250) {
+                            gl.e3(this, 16L);
+                            return;
+                        }
+                    }
+                    ((gv6) this.d).run();
+                    return;
+                }
+                return;
+            default:
+                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
+                oda t = oda.t();
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
+                if (t.v(firebaseMessaging.b)) {
+                    wakeLock.acquire();
+                }
+                try {
+                    try {
+                        synchronized (firebaseMessaging) {
+                            firebaseMessaging.k = true;
+                        }
+                        if (!firebaseMessaging.i.e()) {
+                            firebaseMessaging.f(false);
+                            if (!oda.t().v(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else if (oda.t().u(firebaseMessaging.b) && !a()) {
+                            plb plbVar = new plb();
+                            plbVar.c = this;
+                            plbVar.a();
+                            if (!oda.t().v(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else {
+                            if (b()) {
+                                firebaseMessaging.f(false);
+                            } else {
+                                firebaseMessaging.i(this.b);
+                            }
+                            if (!oda.t().v(firebaseMessaging.b)) {
+                                return;
+                            }
+                        }
+                    } catch (IOException e) {
+                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
+                        firebaseMessaging.f(false);
+                        if (!oda.t().v(firebaseMessaging.b)) {
+                            return;
+                        }
+                    }
+                    wakeLock.release();
+                    return;
+                } catch (Throwable th) {
+                    if (oda.t().v(firebaseMessaging.b)) {
+                        wakeLock.release();
+                    }
+                    throw th;
+                }
+        }
     }
 
-    public as0(vo5 vo5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
-        this.b = vo5Var;
-        this.d = i;
-        this.e = str;
-        this.f = inputFile;
-        this.h = inputEncryptedFile;
-        this.n = bArr;
-        this.r = bArr2;
-        this.c = j;
-    }
-
-    public as0(TLObject tLObject, int i, id idVar, Context context, long j, trb trbVar, bu0 bu0Var, p pVar) {
-        this.b = tLObject;
-        this.d = i;
-        this.e = idVar;
-        this.f = context;
-        this.c = j;
-        this.h = trbVar;
-        this.n = bu0Var;
-        this.r = pVar;
-    }
-
-    public as0(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, qs0 qs0Var, vy vyVar, int i) {
-        this.e = tL_error;
-        this.b = tLObject;
-        this.f = twoStepVerificationActivity;
-        this.h = eVar;
-        this.c = j;
-        this.n = qs0Var;
-        this.r = vyVar;
-        this.d = i;
-    }
-
-    public as0(LaunchActivity launchActivity, TLObject tLObject, int i, String str, String str2, TLRPC.User user, String str3, long j) {
-        this.e = launchActivity;
-        this.b = tLObject;
-        this.d = i;
-        this.f = str;
-        this.h = str2;
-        this.n = user;
-        this.r = str3;
-        this.c = j;
+    public as0(cs0 cs0Var, AnimatorSet animatorSet, long j, gv6 gv6Var) {
+        this.a = (byte) 0;
+        this.e = cs0Var;
+        this.c = animatorSet;
+        this.b = j;
+        this.d = gv6Var;
     }
 }

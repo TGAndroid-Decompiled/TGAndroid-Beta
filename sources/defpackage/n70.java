@@ -1,55 +1,18 @@
 package defpackage;
+public final class n70 implements dv7 {
+    public static final n70 a = new Object();
+    public static final pc4 b = new pc4("window", m00.n(m00.m(c19.class, new ux(1))));
+    public static final pc4 c = new pc4("logSourceMetrics", m00.n(m00.m(c19.class, new ux(2))));
+    public static final pc4 d = new pc4("globalMetrics", m00.n(m00.m(c19.class, new ux(3))));
+    public static final pc4 e = new pc4("appNamespace", m00.n(m00.m(c19.class, new ux(4))));
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.app.FragmentTransaction;
-import android.app.PendingIntent;
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-public abstract class n70 {
-    public static final long a = SystemClock.elapsedRealtime();
-    public static final int b = 0;
-
-    public static void a(Task task, Activity activity) {
-        ?? obj = new Object();
-        int incrementAndGet = kqd.f.incrementAndGet();
-        obj.a = incrementAndGet;
-        kqd.e.put(incrementAndGet, obj);
-        kqd.d.postDelayed(obj, 600000L);
-        task.addOnCompleteListener(obj);
-        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
-        int i = obj.a;
-        Bundle bundle = new Bundle();
-        bundle.putInt("resolveCallId", i);
-        bundle.putInt("requestCode", 991);
-        bundle.putLong("initializationElapsedRealtime", a);
-        Fragment fragment = new Fragment();
-        fragment.setArguments(bundle);
-        int i2 = obj.a;
-        StringBuilder sb = new StringBuilder(58);
-        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
-        sb.append(i2);
-        beginTransaction.add(fragment, sb.toString()).commit();
-    }
-
-    public static void b(Activity activity, int i, int i2, Intent intent) {
-        PendingIntent createPendingResult = activity.createPendingResult(i, intent, 1073741824);
-        if (createPendingResult == null) {
-            if (Log.isLoggable("AutoResolveHelper", 5)) {
-                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
-                return;
-            }
-            return;
-        }
-        try {
-            createPendingResult.send(i2);
-        } catch (PendingIntent.CanceledException e) {
-            if (Log.isLoggable("AutoResolveHelper", 6)) {
-                Log.e("AutoResolveHelper", "Exception sending pending result", e);
-            }
-        }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        kk2 kk2Var = (kk2) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.a(b, kk2Var.a);
+        ev7Var.a(c, kk2Var.b);
+        ev7Var.a(d, kk2Var.c);
+        ev7Var.a(e, kk2Var.d);
     }
 }

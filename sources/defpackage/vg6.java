@@ -1,42 +1,28 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
-public final class vg6 implements OnSuccessListener {
-    public final byte a = 0;
-    public final ak6 b;
-    public final String c;
-    public final TLRPC.auth_SentCode d;
-    public final Bundle e;
-    public final boolean f;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class vg6 extends c4 implements aj9 {
+    public static final Parcelable.Creator<vg6> CREATOR = new bfd((byte) 3);
+    public final Status a;
+    public final wg6 b;
 
-    public vg6(ak6 ak6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = ak6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public vg6(Status status, wg6 wg6Var) {
+        this.a = status;
+        this.b = wg6Var;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
-            case 0:
-                this.b.s1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
-                return;
-            default:
-                this.b.t1(this.c, this.d, this.e, this.f, (kw9) obj);
-                return;
-        }
+    public final Status a() {
+        return this.a;
     }
 
-    public vg6(ak6 ak6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = ak6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.k(parcel, 1, this.a, i);
+        u3f.k(parcel, 2, this.b, i);
+        u3f.s(parcel, r);
     }
 }

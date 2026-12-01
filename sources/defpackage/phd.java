@@ -1,30 +1,48 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class phd extends zfd {
-    public final thd r;
+import java.util.Map;
+import java.util.Set;
+public abstract class phd implements yod {
+    public transient lfd a;
+    public transient e3 b;
 
-    public phd(thd thdVar) {
-        super((byte) 2);
-        this.r = thdVar;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var == null) {
+            rhd rhdVar = (rhd) this;
+            e3 e3Var2 = new e3(rhdVar, rhdVar.c, (byte) 2);
+            this.b = e3Var2;
+            return e3Var2;
+        }
+        return e3Var;
     }
 
-    @Override
-    public final Object get(int i) {
-        thd thdVar = this.r;
-        xdf.a(i, thdVar.w);
-        Object[] objArr = thdVar.s;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final Set b() {
+        lfd lfdVar = this.a;
+        if (lfdVar == null) {
+            rhd rhdVar = (rhd) this;
+            lfd lfdVar2 = new lfd(rhdVar, rhdVar.c);
+            this.a = lfdVar2;
+            return lfdVar2;
+        }
+        return lfdVar;
     }
 
-    @Override
-    public final int size() {
-        return this.r.w;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof yod)) {
+            return false;
+        }
+        return a().equals(((phd) ((yod) obj)).a());
+    }
+
+    public final int hashCode() {
+        return ((oq2) ((e3) a()).d).hashCode();
+    }
+
+    public final String toString() {
+        return ((oq2) ((e3) a()).d).toString();
     }
 }

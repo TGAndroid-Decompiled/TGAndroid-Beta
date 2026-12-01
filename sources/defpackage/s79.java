@@ -1,32 +1,29 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class s79 extends ImageReceiver {
-    public final byte K1;
+import org.telegram.tgnet.TLObject;
+public final class s79 implements Runnable {
+    public final byte a;
+    public final c89 b;
+    public final TLObject c;
 
-    public s79(View view, byte b) {
-        super(view);
-        this.K1 = b;
+    public s79(c89 c89Var, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = c89Var;
+        this.c = tLObject;
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        switch (this.K1) {
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.c;
+        c89 c89Var = this.b;
+        switch (b) {
             case 0:
-                if (drawable instanceof p59) {
-                    ((p59) drawable).I(0, false, true);
-                }
-                return super.h0(drawable, str, i, z, i2);
+                kr7.f(c89Var.b).d(new s79(c89Var, tLObject, (byte) 1));
+                return;
             default:
-                boolean h0 = super.h0(drawable, str, i, z, i2);
-                if (h0 && (drawable instanceof p59)) {
-                    p59 p59Var = (p59) drawable;
-                    p59Var.I(0, false, true);
-                    p59Var.stop();
-                }
-                return h0;
+                c89Var.b(tLObject);
+                return;
         }
     }
 }

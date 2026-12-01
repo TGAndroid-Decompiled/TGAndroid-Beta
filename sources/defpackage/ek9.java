@@ -2,83 +2,131 @@ package defpackage;
 
 import android.text.Editable;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class ek9 implements q12 {
-    public final s12 a;
-    public final nk9 b;
+import org.telegram.tgnet.tl.TL_iv;
+public final class ek9 implements sk9 {
+    public final hk9 a;
 
-    public ek9(nk9 nk9Var, s12 s12Var) {
-        this.b = nk9Var;
-        this.a = s12Var;
+    public ek9(hk9 hk9Var) {
+        this.a = hk9Var;
     }
 
     @Override
-    public final void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        s12 s12Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
-        nk9 nk9Var = this.b;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            em9 em9Var = nk9Var.Q;
-            mk0 mk0Var = em9Var.j4;
-            em9Var.j4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof uq6) {
-                    em9 em9Var2 = nk9Var.Q;
-                    if (mk0Var != null) {
-                        em9Var2.S1(mk0Var, (uq6) obj);
-                    } else {
-                        em9Var2.d2((uq6) obj);
-                    }
-                } else {
-                    i4++;
-                }
+    public final boolean H(tk9 tk9Var) {
+        hk9 hk9Var = this.a;
+        if (hk9Var.h != null && hk9Var.f != null && tk9Var.length() == 0) {
+            hk9Var.h.a(hk9Var.f);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void I() {
+        xk0 xk0Var;
+        hk9 hk9Var = this.a;
+        nm9 nm9Var = hk9Var.h;
+        if (nm9Var != null && (xk0Var = hk9Var.f) != null) {
+            nm9Var.a(xk0Var);
+        }
+    }
+
+    @Override
+    public final void P(CharSequence charSequence) {
+        nm9 nm9Var = this.a.h;
+        if (nm9Var != null && charSequence != null && charSequence.length() > 0) {
+            nm9Var.a.A4(charSequence.toString());
+        }
+    }
+
+    @Override
+    public final void T(Editable editable) {
+        hk9 hk9Var = this.a;
+        xk0 xk0Var = hk9Var.f;
+        if (xk0Var != null) {
+            xk0Var.s = true;
+            xk0Var.r = hk9Var.d.r2;
+        }
+        if (xk0Var != null) {
+            TL_iv.PageBlock pageBlock = xk0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                ((TL_iv.pageBlockDetails) pageBlock).title = cr9.f(editable);
             }
         }
-        nk9Var.Q.j4 = null;
-        s12Var.a(true);
+        nm9 nm9Var = hk9Var.h;
+        if (nm9Var != null && hk9Var.f != null) {
+            en9 en9Var = nm9Var.a;
+            rl9 rl9Var = en9Var.R3;
+            if (rl9Var != null) {
+                rl9Var.g();
+            }
+            en9Var.p3.onContentChanged();
+        }
     }
 
     @Override
-    public final boolean J() {
+    public final void W(tk9 tk9Var) {
+        xk0 xk0Var;
+        en9 en9Var;
+        ArrayList arrayList;
+        int indexOf;
+        hk9 hk9Var = this.a;
+        nm9 nm9Var = hk9Var.h;
+        if (nm9Var != null && (xk0Var = hk9Var.f) != null && (indexOf = (arrayList = (en9Var = nm9Var.a).t3).indexOf(xk0Var)) >= 0) {
+            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) xk0Var.b;
+            if (!pageblockdetails.open) {
+                pageblockdetails.open = true;
+                en9Var.g3.O(true);
+            }
+            int i = indexOf + 1;
+            if (i < arrayList.size() && !((xk0) arrayList.get(i)).i && !en9.z3((xk0) arrayList.get(i))) {
+                en9Var.post(new yl9(en9Var, (xk0) arrayList.get(i), (byte) 25));
+            }
+        }
+    }
+
+    @Override
+    public final boolean Y(boolean z) {
         return false;
     }
 
     @Override
-    public final boolean O0() {
+    public final void e(tk9 tk9Var) {
+        nm9 nm9Var = this.a.h;
+        if (nm9Var != null) {
+            en9 en9Var = nm9Var.a;
+            en9Var.o4(tk9Var);
+            en9Var.p3.g(tk9Var, true);
+        }
+    }
+
+    @Override
+    public final boolean h() {
+        hk9 hk9Var = this.a;
+        nm9 nm9Var = hk9Var.h;
+        if (nm9Var != null && hk9Var.f != null) {
+            return nm9Var.a.b5();
+        }
         return false;
     }
 
     @Override
-    public final void b1(vq0 vq0Var) {
-        lq7.f(this.b.getCurrentAccount()).d(vq0Var);
+    public final void u(tk9 tk9Var, int i, int i2) {
+        nm9 nm9Var;
+        brb textSelectionHelper;
+        hk9 hk9Var = this.a;
+        if (!hk9Var.n && i != i2 && (nm9Var = hk9Var.h) != null && (textSelectionHelper = nm9Var.a.getTextSelectionHelper()) != null) {
+            if (!textSelectionHelper.w() || textSelectionHelper.W != hk9Var) {
+                hk9Var.post(new tz0(this, tk9Var, i2, textSelectionHelper, i, (byte) 3));
+            }
+        }
     }
 
     @Override
-    public final void f0() {
+    public final boolean z(tk9 tk9Var) {
+        return false;
     }
 
     @Override
-    public final void m0() {
-    }
-
-    @Override
-    public final void E0(TLRPC.User user) {
-    }
-
-    @Override
-    public final void v0(Object obj) {
-    }
-
-    @Override
-    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public final void m(int i, int i2) {
     }
 }

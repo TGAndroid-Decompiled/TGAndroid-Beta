@@ -1,26 +1,90 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.messenger.camera.CameraController;
-public final class zb1 extends hs9 {
-    public final bc1 G;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class zb1 extends f57 {
+    public final byte W;
+    public final KeyEvent.Callback a0;
 
-    public zb1(bc1 bc1Var, Context context) {
-        super(context);
-        this.G = bc1Var;
+    public zb1(KeyEvent.Callback callback, Context context, long j, e eVar, vsb vsbVar, byte b) {
+        super(context, j, 0L, eVar, vsbVar);
+        this.W = b;
+        this.a0 = callback;
     }
 
     @Override
-    public final void c() {
-        hl.r(this.h);
-        if (this.c <= 0) {
-            a(true);
-        } else {
-            CameraController.getInstance().stopVideoRecording(this.a.getCameraSessionRecording(), false, false);
+    public final void f(Canvas canvas, Rect rect, float f) {
+        switch (this.W) {
+            case 0:
+                dc1 dc1Var = (dc1) this.a0;
+                Paint paint = dc1Var.e;
+                RectF rectF = dc1Var.z0;
+                rectF.set(rect);
+                boolean g = dc1Var.g();
+                im0 im0Var = dc1Var.U;
+                if (g) {
+                    dc1Var.h(im0Var, canvas, dc1Var.z0, f, false, -dc1Var.N.getX(), -dc1Var.N.getY(), false);
+                    return;
+                }
+                Paint c = im0Var.c(1.0f);
+                if (c == null) {
+                    paint.setAlpha(128);
+                    canvas.drawRoundRect(rectF, f, f, paint);
+                    return;
+                }
+                canvas.drawRoundRect(rectF, f, f, c);
+                paint.setAlpha(80);
+                canvas.drawRoundRect(rectF, f, f, paint);
+                return;
+            default:
+                super.f(canvas, rect, f);
+                return;
         }
-        bc1 bc1Var = this.G;
-        if (bc1Var.O1) {
-            bc1Var.z(true, false);
+    }
+
+    @Override
+    public final boolean h() {
+        switch (this.W) {
+            case 0:
+                return true;
+            default:
+                return super.h();
+        }
+    }
+
+    @Override
+    public final void i() {
+        switch (this.W) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((j22) this.a0).p1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.k0();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void n(boolean z) {
+        switch (this.W) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((j22) this.a0).p1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.k0();
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 }

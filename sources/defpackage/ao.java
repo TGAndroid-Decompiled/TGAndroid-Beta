@@ -1,24 +1,7 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public class ao extends Exception {
-    @Deprecated
-    protected final Status mStatus;
-
-    public ao(com.google.android.gms.common.api.Status r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ao.<init>(com.google.android.gms.common.api.Status):void");
-    }
-
-    public Status getStatus() {
-        return this.mStatus;
-    }
-
-    public int getStatusCode() {
-        return this.mStatus.a;
-    }
-
-    @Deprecated
-    public String getStatusMessage() {
-        return this.mStatus.b;
-    }
+import java.util.Arrays;
+import java.util.HashSet;
+public abstract class ao {
+    public static final HashSet a = new HashSet(Arrays.asList(r4d.a.R0()));
 }

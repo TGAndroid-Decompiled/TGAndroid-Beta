@@ -1,50 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-public final class ff0 extends xpa {
-    public final byte N0;
-
-    public ff0(Context context, byte b) {
-        super(context);
-        this.N0 = b;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ff0 extends c4 {
+    public static final Parcelable.Creator<ff0> CREATOR = new wre((byte) 21);
+    public int a;
+    public String b;
 
     @Override
-    public final boolean k(CharSequence charSequence) {
-        switch (this.N0) {
-            case 0:
-                return l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 4:
-                return l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            default:
-                return super.k(charSequence);
-        }
-    }
-
-    @Override
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.N0) {
-            case 1:
-                return super.l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 2:
-                return super.l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.N0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        int i2 = this.a;
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        u3f.l(parcel, 3, this.b);
+        u3f.s(parcel, r);
     }
 }

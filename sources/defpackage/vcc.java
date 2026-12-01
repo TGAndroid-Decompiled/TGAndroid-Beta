@@ -1,138 +1,249 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class vcc extends FrameLayout implements qrb {
-    public final LinearLayout a;
-    public final TextView b;
-    public final TextView c;
-    public final ucc d;
-    public final ucc e;
-    public int f;
-    public int h;
+import android.content.Context;
+import android.content.res.AssetManager;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.graphics.fonts.FontVariationAxis;
+import android.net.Uri;
+import android.os.ParcelFileDescriptor;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Map;
+public class vcc extends tcc {
+    public final Class f;
+    public final Constructor g;
+    public final Method h;
+    public final Method i;
+    public final Method j;
+    public final Method k;
+    public final Method l;
 
-    public vcc(Activity activity) {
-        super(activity);
-        setClickable(true);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setGravity(17);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(hl.o());
-        textView.setText(xd6.M0(2131743538, null));
-        linearLayout.addView(textView, rwe.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
-        TextView textView2 = new TextView(activity);
-        this.c = textView2;
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setLineSpacing(hl.O(2.0f), 1.0f);
-        linearLayout.addView(textView2, rwe.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
-        LinearLayout linearLayout2 = new LinearLayout(activity);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(17);
-        linearLayout2.addView(new Space(activity), rwe.p(-2, 1, 17.0f, 1));
-        ucc uccVar = new ucc(activity);
-        this.d = uccVar;
-        uccVar.setPadding(hl.M(10.0f), hl.M(5.0f), hl.M(10.0f), hl.M(7.0f));
-        uccVar.setTypeface(hl.o());
-        uccVar.setTextSize(1, 14.22f);
-        uccVar.setText(xd6.M0(2131743557, null));
-        linearLayout2.addView(uccVar, rwe.o(-2, 30));
-        linearLayout2.addView(new Space(activity), rwe.p(-2, 1, 17.0f, 1));
-        ucc uccVar2 = new ucc(activity);
-        this.e = uccVar2;
-        uccVar2.setPadding(hl.M(10.0f), hl.M(5.0f), hl.M(10.0f), hl.M(7.0f));
-        uccVar2.setTypeface(hl.o());
-        uccVar2.setTextSize(1, 14.22f);
-        uccVar2.setText(xd6.M0(2131743547, null));
-        linearLayout2.addView(uccVar2, rwe.o(-2, 30));
-        linearLayout2.addView(new Space(activity), rwe.p(-2, 1, 17.0f, 1));
-        linearLayout.addView(linearLayout2, rwe.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
-        addView(linearLayout, rwe.e(-1, -1, 119));
-        updateColors();
+    public vcc() {
+        Method method;
+        Constructor<?> constructor;
+        Method method2;
+        Method method3;
+        Method method4;
+        Method method5;
+        Class<?> cls = null;
+        try {
+            Class<?> cls2 = Class.forName("android.graphics.FontFamily");
+            constructor = cls2.getConstructor(null);
+            method2 = k(cls2);
+            Class<?> cls3 = Integer.TYPE;
+            method3 = cls2.getMethod("addFontFromBuffer", ByteBuffer.class, cls3, FontVariationAxis[].class, cls3, cls3);
+            method4 = cls2.getMethod("freeze", null);
+            method5 = cls2.getMethod("abortCreation", null);
+            method = l(cls2);
+            cls = cls2;
+        } catch (ClassNotFoundException | NoSuchMethodException e) {
+            Log.e("TypefaceCompatApi26Impl", "Unable to collect necessary methods for class ".concat(e.getClass().getName()), e);
+            method = null;
+            constructor = null;
+            method2 = null;
+            method3 = null;
+            method4 = null;
+            method5 = null;
+        }
+        this.f = cls;
+        this.g = constructor;
+        this.h = method2;
+        this.i = method3;
+        this.j = method4;
+        this.k = method5;
+        this.l = method;
     }
 
-    public static String a(scc sccVar) {
-        if (sccVar == null) {
-            return "";
-        }
-        String str = sccVar.f;
-        String valueOf = String.valueOf(sccVar.e);
-        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
-            valueOf = valueOf.concat(", ");
-        }
-        return b00.i(valueOf, str);
+    public static Method k(Class cls) {
+        Class<?> cls2 = Integer.TYPE;
+        return cls.getMethod("addFontFromAssetManager", AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (size <= 0) {
-            size = hl.q.x;
+    public final Typeface a(Context context, bq4 bq4Var, Resources resources, int i) {
+        Object obj;
+        if (this.h == null) {
+            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
+            return super.a(context, bq4Var, resources, i);
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), 1073741824);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(hl.q.y, Integer.MIN_VALUE);
-        LinearLayout linearLayout = this.a;
-        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        TextView textView;
-        ucc uccVar;
-        ucc uccVar2;
-        float f;
-        TextView textView2 = this.b;
-        if (textView2 != null && (textView = this.c) != null && (uccVar = this.d) != null && (uccVar2 = this.e) != null) {
-            textView2.setTextColor(xrb.w0(null, xrb.G6, false));
-            textView.setTextColor(xrb.w0(null, xrb.y6, false));
-            int i = xrb.I6;
-            uccVar.setTextColor(xrb.w0(null, i, false));
-            int w0 = xrb.w0(null, i, false);
-            float f2 = 0.15f;
-            if (xrb.I.o()) {
-                f = 0.3f;
-            } else {
-                f = 0.15f;
+        try {
+            obj = this.g.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            cq4[] cq4VarArr = bq4Var.a;
+            int length = cq4VarArr.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 < length) {
+                    cq4 cq4Var = cq4VarArr[i2];
+                    String str = cq4Var.a;
+                    int i3 = cq4Var.e;
+                    int i4 = cq4Var.b;
+                    boolean z = cq4Var.c;
+                    FontVariationAxis[] fromFontVariationSettings = FontVariationAxis.fromFontVariationSettings(cq4Var.d);
+                    vcc vccVar = this;
+                    Context context2 = context;
+                    if (!vccVar.h(context2, obj, str, i3, i4, z ? 1 : 0, fromFontVariationSettings)) {
+                        try {
+                            vccVar.k.invoke(obj, null);
+                            break;
+                        } catch (IllegalAccessException | InvocationTargetException unused2) {
+                        }
+                    } else {
+                        i2++;
+                        this = vccVar;
+                        context = context2;
+                    }
+                } else {
+                    vcc vccVar2 = this;
+                    if (vccVar2.j(obj)) {
+                        return vccVar2.i(obj);
+                    }
+                }
             }
-            int p1 = xrb.p1(f, w0);
-            if (uccVar.getBackground() != null) {
-                if (p1 != this.f) {
-                    xrb.F1(uccVar.getBackground(), p1, true);
+        }
+        return null;
+    }
+
+    @Override
+    public final Typeface b(Context context, fq4[] fq4VarArr, int i) {
+        Object obj;
+        Typeface i2;
+        boolean z;
+        if (fq4VarArr.length >= 1) {
+            if (this.h == null) {
+                Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
+                fq4 e = l7f.e(fq4VarArr, i);
+                try {
+                    ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(e.a, "r", null);
+                    if (openFileDescriptor == null) {
+                        if (openFileDescriptor != null) {
+                            openFileDescriptor.close();
+                            return null;
+                        }
+                    } else {
+                        Typeface build = new Typeface.Builder(openFileDescriptor.getFileDescriptor()).setWeight(e.c).setItalic(e.d).build();
+                        openFileDescriptor.close();
+                        return build;
+                    }
+                } catch (IOException | IllegalAccessException | InvocationTargetException unused) {
                 }
             } else {
-                uccVar.setBackground(xrb.f0(p1, 7, hl.M(8.0f)));
-            }
-            int i2 = xrb.q7;
-            uccVar2.setTextColor(xrb.w0(null, i2, false));
-            int w02 = xrb.w0(null, i2, false);
-            if (xrb.I.o()) {
-                f2 = 0.3f;
-            }
-            int p12 = xrb.p1(f2, w02);
-            if (uccVar2.getBackground() != null) {
-                if (p12 != this.h) {
-                    xrb.F1(uccVar2.getBackground(), p12, true);
+                HashMap hashMap = new HashMap();
+                for (fq4 fq4Var : fq4VarArr) {
+                    if (fq4Var.e == 0) {
+                        Uri uri = fq4Var.a;
+                        if (!hashMap.containsKey(uri)) {
+                            hashMap.put(uri, o7f.d(context, uri));
+                        }
+                    }
                 }
-            } else {
-                uccVar2.setBackground(xrb.f0(p12, 7, hl.M(8.0f)));
+                Map unmodifiableMap = DesugarCollections.unmodifiableMap(hashMap);
+                try {
+                    obj = this.g.newInstance(null);
+                } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused2) {
+                    obj = null;
+                }
+                if (obj != null) {
+                    int length = fq4VarArr.length;
+                    int i3 = 0;
+                    boolean z2 = false;
+                    while (true) {
+                        Method method = this.k;
+                        if (i3 < length) {
+                            fq4 fq4Var2 = fq4VarArr[i3];
+                            ByteBuffer byteBuffer = (ByteBuffer) unmodifiableMap.get(fq4Var2.a);
+                            if (byteBuffer != null) {
+                                try {
+                                    z = ((Boolean) this.i.invoke(obj, byteBuffer, Integer.valueOf(fq4Var2.b), null, Integer.valueOf(fq4Var2.c), Integer.valueOf(fq4Var2.d ? 1 : 0))).booleanValue();
+                                } catch (IllegalAccessException | InvocationTargetException unused3) {
+                                    z = false;
+                                }
+                                if (!z) {
+                                    method.invoke(obj, null);
+                                    break;
+                                }
+                                z2 = true;
+                            }
+                            i3++;
+                            z2 = z2;
+                        } else if (!z2) {
+                            method.invoke(obj, null);
+                        } else if (j(obj) && (i2 = i(obj)) != null) {
+                            return Typeface.create(i2, i);
+                        }
+                    }
+                }
             }
-            this.f = p1;
-            this.h = p12;
         }
+        return null;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        Object obj;
+        if (this.h == null) {
+            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
+            return super.d(context, resources, i, str, i2);
+        }
+        try {
+            obj = this.g.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            if (!h(context, obj, str, 0, -1, -1, null)) {
+                try {
+                    this.k.invoke(obj, null);
+                } catch (IllegalAccessException | InvocationTargetException unused2) {
+                }
+            } else if (j(obj)) {
+                return i(obj);
+            }
+        }
+        return null;
+    }
+
+    public final boolean h(Context context, Object obj, String str, int i, int i2, int i3, FontVariationAxis[] fontVariationAxisArr) {
+        try {
+            return ((Boolean) this.h.invoke(obj, context.getAssets(), str, 0, Boolean.FALSE, Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), fontVariationAxisArr)).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return false;
+        }
+    }
+
+    public Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance(this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return null;
+        }
+    }
+
+    public final boolean j(Object obj) {
+        try {
+            return ((Boolean) this.j.invoke(obj, null)).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return false;
+        }
+    }
+
+    public Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

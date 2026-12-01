@@ -1,104 +1,160 @@
 package defpackage;
 
-import java.io.Serializable;
+import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class n37 implements RequestDelegate {
-    public final byte a = 1;
-    public final boolean b;
-    public final hq7 c;
-    public final Serializable d;
-    public final Object e;
-    public final Serializable f;
-    public final Object g;
-    public final Object h;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.TreeSet;
+public final class n37 {
+    public final Context a;
+    public final String b;
 
-    public n37(x37 x37Var, String str, boolean z, TLRPC.User user, String str2, uh7 uh7Var, String str3) {
-        this.c = x37Var;
-        this.d = str;
-        this.b = z;
-        this.g = user;
-        this.e = str2;
-        this.h = uh7Var;
-        this.f = str3;
+    public n37(Context context) {
+        String str;
+        if (Build.VERSION.SDK_INT > 28) {
+            str = "date_modified";
+        } else {
+            str = "datetaken";
+        }
+        this.b = str;
+        this.a = context;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        boolean z;
-        boolean[] zArr;
-        Object obj;
-        byte b = this.a;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
-        Serializable serializable = this.f;
-        Object obj4 = this.e;
-        Serializable serializable2 = this.d;
-        hq7 hq7Var = this.c;
-        switch (b) {
-            case 0:
-                hl.d3(new us6((x37) hq7Var, (String) serializable2, this.b, tLObject, (TLRPC.User) obj3, (String) obj4, (uh7) obj2, (String) serializable, (byte) 4));
-                return;
-            default:
-                kba kbaVar = (kba) hq7Var;
-                ArrayList arrayList = (ArrayList) serializable2;
-                TLObject tLObject2 = (TLObject) obj4;
-                ArrayList arrayList2 = (ArrayList) serializable;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                vaa vaaVar = (vaa) obj2;
-                boolean z2 = this.b;
-                if (tL_error != null && zd4.r(tL_error.text)) {
-                    int c = zd4.c(tL_error.text);
-                    if (arrayList != null) {
-                        ArrayList arrayList4 = new ArrayList(arrayList);
-                        if (c >= 0) {
-                            for (int i = 0; i < arrayList4.size(); i++) {
-                                if (c == i) {
-                                    obj = arrayList4.get(i);
-                                } else {
-                                    obj = null;
-                                }
-                                arrayList4.set(i, obj);
-                            }
-                        }
-                        kbaVar.getFileRefController().u(new Object[]{tLObject2, arrayList2, arrayList3, arrayList4, vaaVar, Boolean.valueOf(z2)}, arrayList4);
-                        return;
-                    } else if (vaaVar != null) {
-                        if (c >= 0 && (zArr = vaaVar.s) != null && c < zArr.length) {
-                            z = zArr[c];
-                        } else {
-                            z = vaaVar.r;
-                        }
-                        if (!z) {
-                            if (c < 0) {
-                                vaaVar.r = true;
-                            } else {
-                                boolean[] zArr2 = vaaVar.s;
-                                if (zArr2 == null) {
-                                    zArr2 = new boolean[vaaVar.x.size()];
-                                    vaaVar.s = zArr2;
-                                }
-                                zArr2[c] = true;
-                            }
-                            hl.d3(new i45(kbaVar, tLObject2, c, vaaVar, arrayList2, z2, (byte) 4));
-                            return;
-                        }
+    public final long[] a(Uri uri, boolean z) {
+        long j;
+        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
+        try {
+            if (query != null) {
+                int count = query.getCount();
+                long[] jArr = new long[count];
+                int i = 0;
+                while (query.moveToNext() && i < count) {
+                    int i2 = i + 1;
+                    int i3 = query.getInt(0);
+                    if (z) {
+                        j = 4294967296L;
+                    } else {
+                        j = 0;
                     }
+                    jArr[i] = j | (i3 & 4294967295L);
+                    i = i2;
                 }
-                hl.d3(new v9a(kbaVar, tL_error, tLObject, z2, arrayList2, arrayList3, tLObject2));
-                return;
+                if (i != count) {
+                    jArr = Arrays.copyOf(jArr, i);
+                }
+                query.close();
+                return jArr;
+            }
+            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+        } catch (Throwable th) {
+            if (query != null) {
+                try {
+                    query.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
         }
     }
 
-    public n37(kba kbaVar, ArrayList arrayList, TLObject tLObject, ArrayList arrayList2, ArrayList arrayList3, vaa vaaVar, boolean z) {
-        this.c = kbaVar;
-        this.d = arrayList;
-        this.e = tLObject;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.h = vaaVar;
-        this.b = z;
+    public final un3 b(String str, String[] strArr) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        HashMap hashMap = new HashMap();
+        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
+        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
+        return new un3((kv4[]) arrayList.toArray(new kv4[0]), (kv4[]) arrayList2.toArray(new kv4[0]), hashMap, (byte) 5);
+    }
+
+    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        String str2 = this.b;
+        int i5 = 8;
+        int i6 = 7;
+        int i7 = 6;
+        int i8 = 4;
+        int i9 = 2;
+        int i10 = 5;
+        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
+        try {
+            if (query != null) {
+                arrayList.ensureCapacity(arrayList.size() + query.getCount());
+                while (query.moveToNext()) {
+                    String string = query.getString(3);
+                    if (!TextUtils.isEmpty(string)) {
+                        int i11 = query.getInt(1);
+                        if (!hashMap.containsKey(Integer.valueOf(i11))) {
+                            i = i9;
+                            hashMap.put(Integer.valueOf(i11), query.getString(i));
+                        } else {
+                            i = i9;
+                        }
+                        int i12 = query.getInt(0);
+                        int i13 = i8;
+                        long j = query.getLong(i13);
+                        if (z) {
+                            i3 = 0;
+                            i2 = i10;
+                        } else {
+                            i2 = i10;
+                            i3 = query.getInt(i2);
+                        }
+                        if (z) {
+                            i4 = (int) (query.getLong(i2) / 1000);
+                        } else {
+                            i4 = 0;
+                        }
+                        int i14 = i7;
+                        int i15 = i6;
+                        int i16 = i5;
+                        arrayList.add(new kv4(i12, i11, i3, i4, query.getInt(i14), query.getInt(i15), j, query.getLong(i16), string, z));
+                        i8 = i13;
+                        i9 = i;
+                        i10 = i2;
+                        i7 = i14;
+                        i6 = i15;
+                        i5 = i16;
+                    }
+                }
+                query.close();
+                return;
+            }
+            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+        } catch (Throwable th) {
+            if (query != null) {
+                try {
+                    query.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
+        }
+    }
+
+    public final jc4 d() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            Context context = this.a;
+            TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
+            if (treeSet.size() != 1) {
+                return null;
+            }
+            String str = (String) treeSet.iterator().next();
+            long generation = MediaStore.getGeneration(context, str);
+            ?? obj = new Object();
+            obj.a = str + ":" + MediaStore.getVersion(context, str);
+            obj.b = generation;
+            return obj;
+        }
+        return null;
     }
 }

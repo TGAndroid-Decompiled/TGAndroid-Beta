@@ -1,61 +1,63 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
-import android.view.View;
-public final class dt1 extends m01 {
-    public final byte d = 0;
-    public final View e;
-    public final Object f;
+import java.util.ArrayList;
+public final class dt1 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
 
-    public dt1(gt1 gt1Var, fl1 fl1Var) {
-        this.f = gt1Var;
-        this.e = fl1Var;
+    public dt1(nv6 nv6Var, int i, boolean z, phc phcVar) {
+        this.a = (byte) 8;
+        this.d = nv6Var;
+        this.c = i;
+        this.b = z;
+        this.e = phcVar;
     }
 
     @Override
-    public final void c(boolean z) {
-        byte b = this.d;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    hl.e3(new lj1(this, (fl1) view, (byte) 21), 250L);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    hl.e3(new qg7((v86) view, (byte) 10), 240L);
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dt1.run():void");
     }
 
-    @Override
-    public final void d() {
-        byte b = this.d;
-        Object obj = this.f;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                lt1 lt1Var = ((gt1) obj).a;
-                fl1 fl1Var = (fl1) view;
-                lt1Var.R.pc = fl1Var.getMessageObject().e1();
-                cv1 cv1Var = lt1Var.R;
-                cv1Var.qc = 4;
-                cv1Var.rc = null;
-                fl1Var.getMessageObject().r = true;
-                fl1Var.invalidate();
-                return;
-            default:
-                ((v86) view).setLoading((CharacterStyle) obj);
-                return;
-        }
+    public dt1(et1 et1Var, boolean z, ArrayList arrayList, int i) {
+        this.a = (byte) 0;
+        this.d = et1Var;
+        this.b = z;
+        this.e = arrayList;
+        this.c = i;
     }
 
-    public dt1(v86 v86Var, CharacterStyle characterStyle) {
-        this.e = v86Var;
-        this.f = characterStyle;
+    public dt1(hsa hsaVar, boolean z, int i, yc2 yc2Var) {
+        this.a = (byte) 10;
+        this.d = hsaVar;
+        this.b = z;
+        this.c = i;
+        this.e = yc2Var;
+    }
+
+    public dt1(Object obj, int i, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.e = obj2;
+        this.b = z;
+    }
+
+    public dt1(Object obj, Object obj2, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = i;
+        this.b = z;
+    }
+
+    public dt1(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
     }
 }

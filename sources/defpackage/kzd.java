@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class kzd {
-    public static final ezd a;
-    public static final ezd b;
+public final class kzd implements dv7 {
+    public static final kzd a = new Object();
 
     static {
-        ezd ezdVar = null;
-        try {
-            ezdVar = (ezd) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        a = ezdVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

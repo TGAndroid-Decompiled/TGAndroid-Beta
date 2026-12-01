@@ -1,14 +1,15 @@
 package defpackage;
-public final class s50 implements cu7 {
+public final class s50 implements dv7 {
     public static final s50 a = new Object();
-    public static final ub4 b = ub4.c("key");
-    public static final ub4 c = ub4.c("value");
+    public static final pc4 b = pc4.c("clientType");
+    public static final pc4 c = pc4.c("androidClientInfo");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        nz2 nz2Var = (nz2) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, ((h80) nz2Var).a);
-        du7Var.a(c, ((h80) nz2Var).b);
+        jk2 jk2Var = (jk2) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ((j80) jk2Var).getClass();
+        ev7Var.a(b, ik2.a);
+        ev7Var.a(c, ((j80) jk2Var).a);
     }
 }

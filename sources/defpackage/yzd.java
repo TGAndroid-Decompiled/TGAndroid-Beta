@@ -1,12 +1,17 @@
 package defpackage;
+public final class yzd implements dv7 {
+    public static final yzd a = new Object();
 
-import java.util.List;
-public abstract class yzd {
-    public static String a(String str) {
-        if (str != null) {
-            return gbb.u(new gbb(str, (List) null));
+    static {
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        wd6.i("applicationId cannot be null");
-        return null;
+        throw new ClassCastException();
     }
 }

@@ -1,19 +1,10 @@
 package defpackage;
-public final class ybb {
-    public int a;
-    public int b;
 
-    public final int a() {
-        if (this.a == 6) {
-            int i = this.b;
-            if (i == 7) {
-                return 1;
-            }
-            if (i == 6) {
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class ybb extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.66f));
     }
 }

@@ -1,4 +1,7 @@
 package defpackage;
-public abstract class zkb {
-    public static final int a = Runtime.getRuntime().availableProcessors();
+public final class zkb {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
 }

@@ -1,7 +1,11 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public interface dgb {
-    void h(float f, Canvas canvas, RectF rectF, boolean z);
+import android.content.Context;
+public final class dgb extends w43 {
+    public final rgb G;
+
+    public dgb(rgb rgbVar, Context context, ggb ggbVar) {
+        super(context, ggbVar);
+        this.G = rgbVar;
+    }
 }

@@ -1,22 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class u22 extends f76 {
-    public final v22 r;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class u22 implements Runnable {
+    public final byte a;
+    public final e32 b;
 
-    public u22(v22 v22Var, Context context) {
-        super(context);
-        this.r = v22Var;
+    public u22(e32 e32Var, byte b) {
+        this.a = b;
+        this.b = e32Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        return jl9.f(8.0f, ((g32) this.r.V).s.getPaddingTop() - hl.m, super.k(i, view));
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final void run() {
+        TLRPC.ChatFull N0;
+        TLRPC.Peer peer;
+        byte b = this.a;
+        e32 e32Var = this.b;
+        switch (b) {
+            case 0:
+                e32Var.J.O();
+                return;
+            case 1:
+                e32Var.d0();
+                return;
+            case 2:
+                if (!e32Var.g0) {
+                    TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
+                    tL_messages_prolongWebView.bot = fg7.s1(e32Var.Q).o1(e32Var.L);
+                    tL_messages_prolongWebView.peer = fg7.s1(e32Var.Q).j1(e32Var.M);
+                    tL_messages_prolongWebView.query_id = e32Var.N;
+                    tL_messages_prolongWebView.silent = false;
+                    if (e32Var.O != 0) {
+                        kca.B(e32Var.Q);
+                        int i = e32Var.O;
+                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
+                        tL_inputReplyToMessage.reply_to_msg_id = i;
+                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
+                        if (e32Var.P != 0) {
+                            tL_inputReplyToMessage.monoforum_peer_id = fg7.s1(e32Var.Q).j1(e32Var.P);
+                            tL_messages_prolongWebView.reply_to.flags |= 32;
+                        }
+                        tL_messages_prolongWebView.flags |= 1;
+                    } else if (e32Var.P != 0) {
+                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
+                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
+                        tL_inputReplyToMonoForum.monoforum_peer_id = fg7.s1(e32Var.Q).j1(e32Var.P);
+                        tL_messages_prolongWebView.flags |= 1;
+                    }
+                    if (e32Var.M < 0 && (N0 = fg7.s1(e32Var.Q).N0(-e32Var.M)) != null && (peer = N0.default_send_as) != null) {
+                        tL_messages_prolongWebView.send_as = fg7.s1(e32Var.Q).m1(peer);
+                        tL_messages_prolongWebView.flags |= 8192;
+                    }
+                    ConnectionsManager.getInstance(e32Var.Q).sendRequest(tL_messages_prolongWebView, new xe(e32Var, (byte) 11));
+                    return;
+                }
+                return;
+            case 3:
+                e32Var.d.q1(e32Var, 0);
+                e32Var.J.l(false, false);
+                System.currentTimeMillis();
+                return;
+            default:
+                e32Var.J.l(true, false);
+                return;
+        }
     }
 }

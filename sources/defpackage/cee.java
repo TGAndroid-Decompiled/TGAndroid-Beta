@@ -1,28 +1,17 @@
 package defpackage;
-public final class cee extends tdc {
-    public boolean b;
-    public final Object c;
+public final class cee implements dv7 {
+    public static final cee a = new Object();
 
-    public cee(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        d85.m();
-        return null;
+        throw new ClassCastException();
     }
 }

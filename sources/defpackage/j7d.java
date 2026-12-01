@@ -1,39 +1,71 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import java.util.WeakHashMap;
-public final class j7d implements Runnable {
-    public final byte a;
-    public final k7d b;
+import android.os.Build;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+public final class j7d extends WindowInsetsAnimation$Callback {
+    public final z6d a;
+    public List b;
+    public ArrayList c;
+    public final HashMap d;
 
-    public j7d(k7d k7dVar, byte b) {
-        this.a = b;
-        this.b = k7dVar;
+    public j7d(z6d z6dVar) {
+        super(0);
+        this.d = new HashMap();
+        this.a = z6dVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        k7d k7dVar = this.b;
-        switch (b) {
-            case 0:
-                if (k7dVar.w != 0) {
-                    k7dVar.i(false);
-                    return;
-                }
-                return;
-            default:
-                int i = k7dVar.H - 1;
-                k7dVar.H = i;
-                if (i == 0) {
-                    View view = k7dVar.F;
-                    RectF rectF = y5d.e;
-                    WeakHashMap weakHashMap = hlc.a;
-                    k7dVar.k(y5d.a(alc.a(view), view, view.getRootView()), false);
-                    return;
-                }
-                return;
+    public final m7d a(WindowInsetsAnimation windowInsetsAnimation) {
+        HashMap hashMap = this.d;
+        m7d m7dVar = (m7d) hashMap.get(windowInsetsAnimation);
+        if (m7dVar == null) {
+            m7dVar = new m7d(0, null, 0L);
+            if (Build.VERSION.SDK_INT >= 30) {
+                m7dVar.a = new k7d(windowInsetsAnimation);
+            }
+            hashMap.put(windowInsetsAnimation, m7dVar);
         }
+        return m7dVar;
+    }
+
+    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.b(a(windowInsetsAnimation));
+        this.d.remove(windowInsetsAnimation);
+    }
+
+    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.c(a(windowInsetsAnimation));
+    }
+
+    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            ArrayList arrayList2 = new ArrayList(list.size());
+            this.c = arrayList2;
+            this.b = DesugarCollections.unmodifiableList(arrayList2);
+        } else {
+            arrayList.clear();
+        }
+        for (int size = list.size() - 1; size >= 0; size--) {
+            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
+            m7d a = a(windowInsetsAnimation);
+            a.a.d(windowInsetsAnimation.getFraction());
+            this.c.add(a);
+        }
+        b8d h = b8d.h(null, windowInsets);
+        this.a.d(h, this.b);
+        return h.g();
+    }
+
+    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
+        thb e = this.a.e(a(windowInsetsAnimation), new thb(bounds));
+        e.getClass();
+        ae3.d();
+        return ae3.a(((kt5) e.b).d(), ((kt5) e.c).d());
     }
 }

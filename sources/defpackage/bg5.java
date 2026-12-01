@@ -1,92 +1,136 @@
 package defpackage;
-public final class bg5 implements mv3 {
-    public static final double[] r = {23.976023976023978d, 24.0d, 25.0d, 29.97002997002997d, 30.0d, 50.0d, 59.94005994005994d, 60.0d};
-    public String a;
-    public v5c b;
-    public final g3a c;
-    public final String d;
-    public final i18 e;
-    public final km7 f;
-    public final boolean[] g = new boolean[4];
-    public final ag5 h;
-    public long i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public boolean p;
-    public boolean q;
 
-    public bg5(g3a g3aVar, String str) {
-        this.c = g3aVar;
-        this.d = str;
-        ?? obj = new Object();
-        obj.a = new byte[128];
-        this.h = obj;
-        if (g3aVar != null) {
-            this.f = new km7(178);
-            this.e = new i18();
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class bg5 extends pb9 {
+    public final Context c;
+    public final cg5 d;
+
+    public bg5(cg5 cg5Var, Context context) {
+        this.d = cg5Var;
+        this.c = context;
+    }
+
+    @Override
+    public final boolean D(vc9 vc9Var) {
+        int b = vc9Var.b();
+        cg5 cg5Var = this.d;
+        if (b != cg5Var.r && b != cg5Var.n && b != cg5Var.s && b != 0) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        cg5 cg5Var = this.d;
+        if (cg5Var.e) {
+            return 0;
+        }
+        return cg5Var.x;
+    }
+
+    @Override
+    public final int d(int i) {
+        cg5 cg5Var = this.d;
+        if (i != cg5Var.n && i != cg5Var.s && i != cg5Var.r) {
+            if (i != cg5Var.w && i != cg5Var.h) {
+                if (i == 0) {
+                    return 2;
+                }
+                return 0;
+            }
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(vc9 vc9Var, int i) {
+        String str;
+        int i2 = vc9Var.f;
+        View view = vc9Var.a;
+        cg5 cg5Var = this.d;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    rpb rpbVar = (rpb) view;
+                    TLRPC.TL_chatInviteExported tL_chatInviteExported = cg5Var.f;
+                    if (tL_chatInviteExported != null) {
+                        str = tL_chatInviteExported.link;
+                    } else {
+                        str = "error";
+                    }
+                    rpbVar.a.setText(str);
+                    rpbVar.setWillNotDraw(true);
+                    return;
+                }
+                return;
+            }
+            iqb iqbVar = (iqb) view;
+            if (i == cg5Var.w) {
+                iqbVar.setText("");
+                return;
+            } else if (i == cg5Var.h) {
+                TLRPC.Chat M0 = cg5Var.getMessagesController().M0(Long.valueOf(cg5Var.d));
+                if (ae2.T(M0) && !M0.megagroup) {
+                    iqbVar.setText(ue6.M0(2131752350, null));
+                    return;
+                } else {
+                    iqbVar.setText(ue6.M0(2131748657, null));
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        qrb qrbVar = (qrb) view;
+        if (i == cg5Var.n) {
+            qrbVar.b(ue6.M0(2131751719, null), true);
+        } else if (i == cg5Var.s) {
+            qrbVar.b(ue6.M0(2131745178, null), false);
+        } else if (i == cg5Var.r) {
+            qrbVar.b(ue6.M0(2131745742, null), true);
+        }
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        int i2;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                ?? frameLayout2 = new FrameLayout(context);
+                TextView textView = new TextView(context);
+                frameLayout2.a = textView;
+                xtb.X(textView, zsb.G6, null);
+                textView.setTextSize(1, 16.0f);
+                int i3 = 3;
+                if (ue6.a0) {
+                    i2 = 5;
+                } else {
+                    i2 = 3;
+                }
+                textView.setGravity(i2 | 16);
+                if (ue6.a0) {
+                    i3 = 5;
+                }
+                frameLayout2.addView(textView, rxe.d(-1, -2.0f, i3 | 48, 23.0f, 10.0f, 23.0f, 10.0f));
+                xtb.h(zsb.d6, null, frameLayout2);
+                frameLayout = frameLayout2;
+            } else {
+                frameLayout = new iqb(context);
+            }
         } else {
-            this.f = null;
-            this.e = null;
+            FrameLayout qrbVar = new qrb(context);
+            xtb.h(zsb.d6, null, qrbVar);
+            frameLayout = qrbVar;
         }
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
-    }
-
-    @Override
-    public final void b(defpackage.i18 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bg5.b(i18):void");
-    }
-
-    @Override
-    public final void d() {
-        hkd.a(this.g);
-        ag5 ag5Var = this.h;
-        ag5Var.d = false;
-        ag5Var.b = 0;
-        ag5Var.c = 0;
-        km7 km7Var = this.f;
-        if (km7Var != null) {
-            km7Var.c();
-        }
-        this.i = 0L;
-        this.j = false;
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
-    }
-
-    @Override
-    public final void f() {
-        this.b.getClass();
-        long j = this.o;
-        if (j != -9223372036854775807L) {
-            boolean z = this.p;
-            this.b.a(j, z ? 1 : 0, (int) (this.i - this.n), 0, null);
-        }
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        this.m = j;
-    }
-
-    @Override
-    public final void h(r84 r84Var, iac iacVar) {
-        iacVar.a();
-        iacVar.b();
-        this.a = iacVar.e;
-        iacVar.b();
-        this.b = r84Var.e0(iacVar.d, 2);
-        g3a g3aVar = this.c;
-        if (g3aVar != null) {
-            g3aVar.b(r84Var, iacVar);
-        }
-    }
-
-    @Override
-    public final void e() {
+        return new vc9(frameLayout);
     }
 }

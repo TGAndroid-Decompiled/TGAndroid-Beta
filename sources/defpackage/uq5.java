@@ -1,62 +1,134 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class uq5 implements Serializable {
-    public static final uq5 c = new uq5(0, new long[0]);
-    public final long[] a;
-    public final int b;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class uq5 implements d22 {
+    public final yq5 a;
 
-    public uq5(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
+    public uq5(yq5 yq5Var) {
+        this.a = yq5Var;
     }
 
-    public final long a(int i) {
-        u0f.j(i, this.b);
-        return this.a[i];
+    @Override
+    public final boolean B0() {
+        return false;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof uq5) {
-                uq5 uq5Var = (uq5) obj;
-                int i = uq5Var.b;
-                int i2 = this.b;
-                if (i2 == i) {
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (a(i3) == uq5Var.a(i3)) {
-                        }
+    @Override
+    public final void L() {
+        this.a.q();
+    }
+
+    @Override
+    public final void b0() {
+        gl.u1(this.a.a.getFragmentView().findFocus());
+    }
+
+    @Override
+    public final void p(p1 p1Var) {
+        p1Var.run();
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
+    }
+
+    @Override
+    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        j22 j22Var;
+        yq5 yq5Var = this.a;
+        e eVar = yq5Var.a;
+        if (eVar != null && eVar.getParentActivity() != null && (j22Var = yq5Var.c) != null) {
+            if (i != 8 && i != 7) {
+                j22Var.Y(i);
+                if (i == 0) {
+                    yq5Var.l();
+                    return;
+                }
+                return;
+            }
+            HashMap<Object, Object> selectedPhotos = j22Var.p1.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = yq5Var.c.p1.getSelectedPhotosOrder();
+            ArrayList arrayList = new ArrayList();
+            boolean z5 = false;
+            for (int i4 = 0; i4 < selectedPhotosOrder.size(); i4++) {
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                ?? obj2 = new Object();
+                arrayList.add(obj2);
+                String str = null;
+                if (obj instanceof rr6) {
+                    rr6 rr6Var = (rr6) obj;
+                    String str2 = rr6Var.h;
+                    if (str2 != null) {
+                        obj2.c = str2;
+                    } else {
+                        obj2.c = rr6Var.I;
                     }
-                    return true;
+                    obj2.e = rr6Var.c;
+                    obj2.f = rr6Var.g;
+                    obj2.k = rr6Var.s;
+                    obj2.p = rr6Var.d();
+                    obj2.o = rr6Var.b;
+                    obj2.z = rr6Var.m;
+                    obj2.q = true;
+                    CharSequence charSequence = rr6Var.a;
+                    if (charSequence != null) {
+                        str = charSequence.toString();
+                    }
+                    obj2.d = str;
+                    obj2.i = rr6Var.n;
+                    obj2.j = rr6Var.r;
+                    obj2.h = rr6Var.x;
+                    TLRPC.VideoSize videoSize = rr6Var.S;
+                    obj2.v = videoSize;
+                    z5 = videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup;
+                } else if (obj instanceof vr6) {
+                    vr6 vr6Var = (vr6) obj;
+                    String str3 = vr6Var.h;
+                    if (str3 != null) {
+                        obj2.c = str3;
+                    } else {
+                        obj2.l = vr6Var;
+                    }
+                    obj2.e = vr6Var.c;
+                    obj2.f = vr6Var.g;
+                    obj2.k = vr6Var.s;
+                    CharSequence charSequence2 = vr6Var.I;
+                    if (charSequence2 != null) {
+                        str = charSequence2.toString();
+                    }
+                    obj2.d = str;
+                    obj2.i = vr6Var.n;
+                    obj2.j = vr6Var.r;
+                    obj2.h = vr6Var.x;
+                    TLRPC.BotInlineResult botInlineResult = vr6Var.N;
+                    if (botInlineResult != null && vr6Var.H) {
+                        obj2.m = botInlineResult;
+                        obj2.n = vr6Var.O;
+                    }
+                    System.currentTimeMillis();
                 }
             }
-            return false;
+            yq5Var.e(arrayList, z5);
+            if (i != 8) {
+                yq5Var.c.W(true);
+            }
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + pxe.b(this.a[i2]);
-        }
-        return i;
+    @Override
+    public final void f0(Object obj) {
     }
 
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override
+    public final void q0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void n0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

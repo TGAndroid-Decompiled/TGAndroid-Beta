@@ -1,84 +1,86 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-public final class cra {
-    public static final ara g = new ara((byte) 0);
-    public static final ara h = new ara((byte) 1);
-    public int d;
-    public int e;
-    public int f;
-    public final bra[] b = new bra[5];
-    public final ArrayList a = new ArrayList();
-    public int c = -1;
+import android.net.Uri;
+public final class cra extends zwb {
+    public static final Object r = new Object();
+    public final long e;
+    public final long f;
+    public final long g = -9223372036854775807L;
+    public final long h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final ncf o;
+    public final iw6 p;
+    public final cw6 q;
 
-    public final void a(float f, int i) {
-        bra braVar;
-        int i2 = this.c;
-        ArrayList arrayList = this.a;
-        if (i2 != 1) {
-            Collections.sort(arrayList, g);
-            this.c = 1;
-        }
-        int i3 = this.f;
-        bra[] braVarArr = this.b;
-        if (i3 > 0) {
-            int i4 = i3 - 1;
-            this.f = i4;
-            braVar = braVarArr[i4];
-        } else {
-            braVar = new Object();
-        }
-        int i5 = this.d;
-        this.d = i5 + 1;
-        braVar.a = i5;
-        braVar.b = i;
-        braVar.c = f;
-        arrayList.add(braVar);
-        this.e += i;
-        while (true) {
-            int i6 = this.e;
-            if (i6 > 2000) {
-                int i7 = i6 - 2000;
-                bra braVar2 = (bra) arrayList.get(0);
-                int i8 = braVar2.b;
-                if (i8 <= i7) {
-                    this.e -= i8;
-                    arrayList.remove(0);
-                    int i9 = this.f;
-                    if (i9 < 5) {
-                        this.f = i9 + 1;
-                        braVarArr[i9] = braVar2;
-                    }
-                } else {
-                    braVar2.b = i8 - i7;
-                    this.e -= i7;
-                }
-            } else {
-                return;
-            }
-        }
+    static {
+        vv6 vv6Var = new vv6();
+        vv6Var.a = "SinglePeriodTimeline";
+        vv6Var.b = Uri.EMPTY;
+        vv6Var.a();
     }
 
-    public final float b() {
-        int i = this.c;
-        ArrayList arrayList = this.a;
-        if (i != 0) {
-            Collections.sort(arrayList, h);
-            this.c = 0;
+    public cra(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, ncf ncfVar, iw6 iw6Var, cw6 cw6Var) {
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = z;
+        this.m = z2;
+        this.n = z3;
+        this.o = ncfVar;
+        iw6Var.getClass();
+        this.p = iw6Var;
+        this.q = cw6Var;
+    }
+
+    @Override
+    public final int b(Object obj) {
+        if (r != obj) {
+            return -1;
         }
-        float f = 0.5f * this.e;
-        int i2 = 0;
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            bra braVar = (bra) arrayList.get(i3);
-            i2 += braVar.b;
-            if (i2 >= f) {
-                return braVar.c;
-            }
+        return 0;
+    }
+
+    @Override
+    public final wwb f(int i, wwb wwbVar, boolean z) {
+        Object obj;
+        u1f.j(i, 1);
+        if (z) {
+            obj = r;
+        } else {
+            obj = null;
         }
-        if (arrayList.isEmpty()) {
-            return Float.NaN;
-        }
-        return ((bra) b00.g(1, arrayList)).c;
+        Object obj2 = obj;
+        da daVar = da.c;
+        wwbVar.h(null, obj2, 0, this.h, -this.j, false);
+        return wwbVar;
+    }
+
+    @Override
+    public final int h() {
+        return 1;
+    }
+
+    @Override
+    public final Object l(int i) {
+        u1f.j(i, 1);
+        return r;
+    }
+
+    @Override
+    public final defpackage.ywb m(int r25, defpackage.ywb r26, long r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cra.m(int, ywb, long):ywb");
+    }
+
+    @Override
+    public final int o() {
+        return 1;
     }
 }

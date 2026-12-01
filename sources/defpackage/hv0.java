@@ -1,38 +1,9 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.webkit.JsResult;
-public final class hv0 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final boolean[] b;
-    public final JsResult c;
-
-    public hv0(boolean[] zArr, JsResult jsResult, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
-    }
-
+import android.webkit.ValueCallback;
+public final class hv0 implements ValueCallback {
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
-        }
+    public final void onReceiveValue(Object obj) {
+        String str = (String) obj;
     }
 }

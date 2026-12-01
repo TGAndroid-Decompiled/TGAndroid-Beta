@@ -1,40 +1,51 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public interface yra {
-    void a(int i, ByteBuffer byteBuffer);
+import android.os.Bundle;
+import android.widget.LinearLayout;
+public abstract class yra extends LinearLayout {
+    public boolean a() {
+        return this instanceof ki6;
+    }
 
-    void b(int i, ByteBuffer byteBuffer);
+    public boolean b() {
+        return this instanceof ki6;
+    }
 
-    void c(int i, int i2);
+    public boolean c(boolean z) {
+        return true;
+    }
 
-    void d(int i, int i2);
+    public String getHeaderName() {
+        return "";
+    }
 
-    int e(int i, int i2, int i3);
+    public void e() {
+    }
 
-    void f();
+    public void f() {
+    }
 
-    void flush();
+    public void g() {
+    }
 
-    Object g();
+    public void i() {
+    }
 
-    Object h();
+    public void j() {
+    }
 
-    void i(int i);
+    public void updateColors() {
+    }
 
-    boolean j();
+    public void h(String str) {
+    }
 
-    void k(long j, int i, long j2);
+    public void k(Bundle bundle) {
+    }
 
-    Object l();
+    public void l(Bundle bundle) {
+    }
 
-    void m(int i, int i2, int i3, int i4, int i5);
-
-    void n(int i);
-
-    int o();
-
-    void p(int i);
-
-    int q(int i, int i2);
+    public void m(Bundle bundle, boolean z) {
+    }
 }

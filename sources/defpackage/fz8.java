@@ -2,122 +2,161 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-public final class fz8 extends FrameLayout {
-    public final hz8 a;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class fz8 extends LinearLayout implements ssb {
+    public final vsb a;
+    public final ae6 b;
+    public final ImageReceiver c;
+    public final TextView d;
+    public boolean e;
 
-    public fz8(hz8 hz8Var, Context context) {
+    public fz8(Context context, vsb vsbVar) {
         super(context);
-        this.a = hz8Var;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        this.a = vsbVar;
+        setOrientation(1);
+        ae6 ae6Var = new ae6();
+        this.b = ae6Var;
+        int i6 = zsb.G6;
+        int v0 = zsb.v0(i6, vsbVar);
+        ae6Var.g(zsb.p1(0.05f, v0), zsb.p1(0.15f, v0), zsb.p1(0.1f, v0), zsb.p1(0.3f, v0));
+        ae6Var.j(4.0f);
+        ae6Var.x.setStrokeWidth(gl.M(1.0f));
+        imageReceiver.q0(gl.M(4.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        if (ue6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i);
+        xtb.X(textView, i6, vsbVar);
+        textView.setTextSize(1, 16.0f);
+        boolean z = ue6.a0;
+        if (z) {
+            i2 = 70;
+        } else {
+            i2 = 18;
+        }
+        if (z) {
+            i3 = 18;
+        } else {
+            i3 = 70;
+        }
+        addView(textView, rxe.t(-1, -2, 55, i2, 10, i3, 4));
+        TextView textView2 = new TextView(context);
+        textView2.setGravity(ue6.a0 ? 5 : 3);
+        vo8.x(textView2, zsb.z6, vsbVar, null, 2131752662);
+        textView2.setTextSize(1, 13.0f);
+        boolean z2 = ue6.a0;
+        if (z2) {
+            i4 = 70;
+        } else {
+            i4 = 18;
+        }
+        if (z2) {
+            i5 = 18;
+        } else {
+            i5 = 70;
+        }
+        addView(textView2, rxe.t(-1, -2, 55, i4, 0, i5, 8));
+        setWillNotDraw(false);
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        hz8 hz8Var = this.a;
-        cn3 cn3Var = hz8Var.M;
-        RectF rectF = hz8Var.N;
-        RectF rectF2 = hz8Var.O;
-        lvc lvcVar = hz8Var.r;
-        if (view == lvcVar && hz8Var.K > 0.0f) {
-            rectF2.set(0.0f, 0.0f, lvcVar.getWidth(), lvcVar.getHeight());
-            lvcVar.getMatrix().mapRect(rectF2);
-            rectF2.offset(lvcVar.getLeft(), lvcVar.getTop());
-            rectF2.inset(-hl.M(4.0f), -hl.M(4.0f));
-            float M = hl.M(28.0f);
-            if (rectF2.top < hz8Var.K + M && rectF2.intersect(0.0f, 0.0f, getWidth(), getHeight())) {
-                int saveLayer = canvas.saveLayer(rectF2, null);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                rectF.set(rectF2.left, rectF2.top, rectF2.right, Math.min(rectF2.bottom, hz8Var.K));
-                if (rectF.height() > 0.0f) {
-                    canvas.drawRect(rectF, cn3Var.w(1.0f, 1));
-                }
-                float f = rectF2.left;
-                float f2 = hz8Var.K;
-                rectF.set(f, f2, rectF2.right, M + f2);
-                cn3Var.r(canvas, rectF, 1, 1.0f);
-                canvas.restoreToCount(saveLayer);
-                return drawChild;
+    public final void a(TLRPC.TL_businessLocation tL_businessLocation, boolean z) {
+        if (tL_businessLocation != null) {
+            this.d.setText(tL_businessLocation.address);
+            TLRPC.GeoPoint geoPoint = tL_businessLocation.geo_point;
+            ImageReceiver imageReceiver = this.c;
+            if (geoPoint != null) {
+                imageReceiver.c0(iq5.p(y2d.b(tL_businessLocation.geo_point, gl.M(44.0f), gl.M(44.0f), 15, Math.min(2, (int) Math.ceil(gl.p)))), "44_44", this.b, 0L, null, null, 0);
+            } else {
+                imageReceiver.g0(null);
             }
         }
-        return super.drawChild(canvas, view, j);
+        this.e = z;
+        setPadding(0, 0, 0, z ? 1 : 0);
+        invalidate();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        hz8 hz8Var = this.a;
-        TextView textView = hz8Var.x;
-        xu8 xu8Var = hz8Var.w;
-        lvc lvcVar = hz8Var.r;
-        getLocationOnScreen(hz8Var.W);
-        int i7 = hz8Var.I.a;
-        int width = getWidth();
-        os5 os5Var = hz8Var.I;
-        int g = tn8.g(width - os5Var.a, os5Var.c, 2, i7);
-        int height = (getHeight() - hz8Var.I.d) - hl.M(16.0f);
-        if (hz8Var.c()) {
-            i5 = xu8Var.getMeasuredHeight();
+    public final void onDraw(Canvas canvas) {
+        int width;
+        float f;
+        if (ue6.a0) {
+            width = gl.M(16.0f);
         } else {
-            i5 = 0;
+            width = getWidth() - gl.M(60.0f);
         }
-        int i8 = height - i5;
-        xu8Var.layout(g - (xu8Var.getMeasuredWidth() / 2), i8, ((xu8Var.getMeasuredWidth() + 1) / 2) + g, xu8Var.getMeasuredHeight() + i8);
-        int M = hl.M(36.0f) + Math.max(hz8Var.I.b, hl.m);
-        textView.layout(g - (textView.getMeasuredWidth() / 2), M, ((textView.getMeasuredWidth() + 1) / 2) + g, textView.getMeasuredHeight() + M);
-        hz8Var.d();
-        int M2 = hl.M(24.0f) + Math.max(hz8Var.I.b, hl.m);
-        if (textView.getVisibility() == 0) {
-            i6 = textView.getMeasuredHeight() + hl.M(12.0f);
-        } else {
-            i6 = 0;
+        float f2 = width;
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.i0(f2, gl.M(8.0f), gl.M(44.0f), gl.M(44.0f));
+        imageReceiver.h(canvas, null);
+        super.onDraw(canvas);
+        if (this.e) {
+            Paint U0 = zsb.U0("paintDivider", this.a);
+            if (U0 == null) {
+                U0 = zsb.j0;
+            }
+            Paint paint = U0;
+            float f3 = 21.33f;
+            if (ue6.a0) {
+                f = 0.0f;
+            } else {
+                f = 21.33f;
+            }
+            float M = gl.M(f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            int width2 = getWidth();
+            if (!ue6.a0) {
+                f3 = 0.0f;
+            }
+            canvas.drawRect(M, measuredHeight, width2 - gl.M(f3), getMeasuredHeight(), paint);
         }
-        int i9 = i6 + M2;
-        int max = Math.max(i9, Math.min(Math.max(i9, (i8 - hl.M(24.0f)) - lvcVar.getMeasuredHeight()), (getHeight() - lvcVar.getMeasuredHeight()) / 2));
-        int measuredWidth = g - (lvcVar.getMeasuredWidth() / 2);
-        lvcVar.layout(measuredWidth, max, lvcVar.getMeasuredWidth() + measuredWidth, lvcVar.getMeasuredHeight() + max);
-        hz8Var.s.layout(0, 0, getWidth(), getHeight());
-        hz8Var.n.layout(0, 0, getWidth(), getHeight());
-        uk0.c(hz8Var.F, this);
-        hz8Var.e();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        hz8 hz8Var = this.a;
-        lvc lvcVar = hz8Var.r;
-        os5 os5Var = hz8Var.I;
-        int max = Math.max(1, (size - os5Var.a) - os5Var.c);
-        hz8Var.w.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - hl.M(24.0f)), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(hl.M(60.0f), 1073741824));
-        TextView textView = hz8Var.x;
-        float f = 48.0f;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - hl.M(48.0f)), Integer.MIN_VALUE), 0);
-        int min = Math.min(hl.M(420.0f), Math.max(1, max - hl.M(24.0f)));
-        int max2 = (size2 - Math.max(hz8Var.I.b, hl.m)) - hz8Var.I.d;
-        if (hz8Var.c()) {
-            f = 120.0f;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    @Override
+    public final void updateColors() {
+        ae6 ae6Var = this.b;
+        if (ae6Var != null) {
+            try {
+                int v0 = zsb.v0(zsb.G6, this.a);
+                ae6Var.g(zsb.p1(0.05f, v0), zsb.p1(0.15f, v0), zsb.p1(0.1f, v0), zsb.p1(0.3f, v0));
+                invalidate();
+            } catch (Exception e) {
+                zd4.g(e, true);
+            }
         }
-        int M = max2 - hl.M(f);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + hl.M(12.0f);
-        } else {
-            i3 = 0;
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.b && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        int max3 = Math.max(1, M - i3);
-        lvcVar.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), 0);
-        if (lvcVar.getMeasuredHeight() > max3) {
-            int paddingRight = lvcVar.getPaddingRight() + lvcVar.getPaddingLeft();
-            int paddingBottom = lvcVar.getPaddingBottom() + lvcVar.getPaddingTop();
-            lvcVar.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round((Math.max(0, max3 - paddingBottom) * (min - paddingRight)) / Math.max(1, lvcVar.getMeasuredHeight() - paddingBottom)) + paddingRight), 1073741824), 0);
-        }
-        hz8Var.s.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-        hz8Var.n.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

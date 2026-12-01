@@ -1,48 +1,37 @@
 package defpackage;
-public final class nod extends vld {
-    public static final nod r = new nod(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public nod(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
+import java.util.Iterator;
+public final class nod extends dld {
+    public final transient tod h;
+    public final transient qod n;
+
+    public nod(tod todVar, qod qodVar) {
+        super((byte) 0);
+        this.h = todVar;
+        this.n = qodVar;
     }
 
     @Override
-    public final Object get(int i) {
-        udf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
     }
 
     @Override
     public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+        return this.n.h(objArr);
     }
 
     @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.n;
+        this.h.getClass();
+        return 1;
     }
 }

@@ -1,89 +1,12 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class uy1 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final byte b;
-    public final FrameLayout c;
-
-    public uy1(FrameLayout frameLayout, int i, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = i;
+public final class uy1 extends z77 {
+    @Override
+    public final boolean O3() {
+        return true;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        byte b = this.a;
-        int i3 = 0;
-        byte b2 = this.b;
-        FrameLayout frameLayout = this.c;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
-                if (b2 == 0) {
-                    chatActivityEnterView.p3 = 0;
-                }
-                chatActivityEnterView.W0 = null;
-                chatActivityEnterView.w2.setTranslationY(0.0f);
-                chatActivityEnterView.w2.setVisibility(8);
-                chatActivityEnterView.z4.e();
-                az1 az1Var = chatActivityEnterView.O3;
-                if (az1Var != null) {
-                    az1Var.o(0.0f);
-                }
-                chatActivityEnterView.requestLayout();
-                return;
-            case 1:
-                s14 s14Var = (s14) frameLayout;
-                zn8 zn8Var = s14Var.r;
-                if (b2 == 1) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                zn8Var.setVisibility(i);
-                TextView textView = s14Var.h;
-                if (b2 == 2) {
-                    i2 = 0;
-                } else {
-                    i2 = 8;
-                }
-                textView.setVisibility(i2);
-                TextView textView2 = s14Var.n;
-                if (b2 != 3) {
-                    i3 = 8;
-                }
-                textView2.setVisibility(i3);
-                return;
-            default:
-                be5 be5Var = (be5) frameLayout;
-                if (!be5Var.c()) {
-                    be5Var.b(b2);
-                }
-                be5Var.e0 = null;
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 1:
-                s14 s14Var = (s14) this.c;
-                s14Var.r.setVisibility(0);
-                s14Var.h.setVisibility(0);
-                s14Var.n.setVisibility(0);
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
+    public final boolean n5() {
+        return false;
     }
 }

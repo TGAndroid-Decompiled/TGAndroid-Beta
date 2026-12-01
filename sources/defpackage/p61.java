@@ -1,127 +1,107 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.os.Bundle;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public class p61 extends FrameLayout implements qrb {
-    public final zc a;
-    public final hn b;
-    public final hn c;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public class p61 extends e {
+    public n61 a;
+    public qb9 b;
+    public final ArrayList c;
+    public ArrayList d;
+    public int e;
 
-    public p61(Context context) {
-        super(context);
-        zc zcVar = new zc((byte) 6, context, this);
-        this.a = zcVar;
-        int i = xrb.Fi;
-        zcVar.setBackground(prb.f(i, 24.0f));
-        zcVar.setImportantForAccessibility(1);
-        c3f.b(zcVar, 0.02f, 1.2f);
-        if (xd6.a0) {
-            TextView textView = new TextView(context);
-            textView.setText(xd6.M0(2131752055, null));
-            textView.setGravity(17);
-            ls2.s(textView, 1, 14.0f);
-            vsb.X(textView, xrb.Ji, null);
-            zcVar.addView(textView, rwe.e(-2, -1, 17));
-        }
-        hn hnVar = new hn(true, true, true);
-        this.b = hnVar;
-        v43 v43Var = v43.h;
-        hnVar.n(0.25f, 300L, v43Var);
-        hnVar.setCallback(zcVar);
-        hnVar.w(hl.M(14.0f));
-        hnVar.t(xd6.M0(2131752055, null), true, true);
-        hnVar.b = 5;
-        hnVar.x(hl.o());
-        int i2 = xrb.Ji;
-        hnVar.u(xrb.w0(null, i2, false));
-        hn hnVar2 = new hn(true, true, true);
-        this.c = hnVar2;
-        hnVar2.n(0.25f, 300L, v43Var);
-        hnVar2.setCallback(zcVar);
-        hnVar2.w(hl.M(14.0f));
-        hnVar2.x(hl.o());
-        hnVar2.u(xrb.v(xrb.w0(null, i, false), xrb.p1(0.7f, xrb.w0(null, i2, false))));
-        hnVar2.t("", true, true);
-        zcVar.setContentDescription(TextUtils.concat(hnVar.i, "\t", hnVar2.i));
-        addView(zcVar, rwe.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
+    public p61(Bundle bundle) {
+        super(bundle);
+        this.c = new ArrayList();
+        this.d = new ArrayList();
     }
 
-    public final void a(long j, boolean z) {
-        String M0;
-        String j0;
-        boolean z2;
-        if (z) {
-            M0 = xd6.M0(2131752055, null);
+    public final void Y() {
+        ArrayList arrayList;
+        boolean z = this.isPaused;
+        ArrayList arrayList2 = this.c;
+        if (!z && this.a != null) {
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
         } else {
-            M0 = xd6.M0(2131752007, null);
+            arrayList = null;
         }
-        hn hnVar = this.b;
-        hnVar.t(M0, true, true);
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        if (i <= 0) {
-            j0 = "";
-        } else {
-            j0 = hl.j0(j, false, false);
-        }
-        hn hnVar2 = this.c;
-        hnVar2.t(j0, true, true);
-        if (i <= 0) {
+        arrayList2.clear();
+        arrayList2.add(new o61(1, null));
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        boolean z2 = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList3.get(i);
+            i++;
+            arrayList2.add(new o61(2, (g61) obj));
             z2 = true;
-        } else {
-            z2 = false;
         }
-        setDisabled(z2);
-        zc zcVar = this.a;
-        zcVar.invalidate();
-        zcVar.setContentDescription(TextUtils.concat(hnVar.i, "\t", hnVar2.i));
+        if (z2) {
+            arrayList2.add(new o61(3, null));
+            arrayList2.add(new o61(4, null));
+        }
+        arrayList2.add(new o61(3, null));
+        n61 n61Var = this.a;
+        if (n61Var != null) {
+            if (arrayList != null) {
+                n61Var.E(arrayList, arrayList2);
+            } else {
+                n61Var.f();
+            }
+        }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.Fi));
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new qd0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 13));
+        this.simpleActionBar.setTitle(ue6.M0(2131747631, null));
+        qb9 qb9Var = new qb9(context, null);
+        this.b = qb9Var;
+        qb9Var.x1();
+        this.b.setSectionsDrawBackground(true);
+        fd3 fd3Var = new fd3();
+        fd3Var.C = false;
+        fd3Var.m = false;
+        this.b.setItemAnimator(fd3Var);
+        this.b.setLayoutManager(new a86());
+        qb9 qb9Var2 = this.b;
+        n61 n61Var = new n61(this);
+        this.a = n61Var;
+        qb9Var2.setAdapter(n61Var);
+        this.b.setOnItemClickListener(new ng0(this, (byte) 20));
+        frameLayout.addView(this.b);
+        Y();
+        return this.fragmentView;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setDisabled(boolean z) {
-        float f;
-        zc zcVar = this.a;
-        zcVar.animate().cancel();
-        ViewPropertyAnimator animate = zcVar.animate();
-        if (z) {
-            f = 0.65f;
-        } else {
-            f = 1.0f;
-        }
-        animate.alpha(f).start();
-        zcVar.setClickable(!z);
+    public final qb9 getListViewForSimpleGlass() {
+        return this.b;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            hn hnVar = this.b;
-            if (hnVar != null) {
-                hnVar.u(xrb.w0(null, xrb.Ji, false));
-            }
-            hn hnVar2 = this.c;
-            if (hnVar2 != null) {
-                hnVar2.u(xrb.v(xrb.w0(null, xrb.Fi, false), xrb.p1(0.7f, xrb.w0(null, xrb.Ji, false))));
-            }
-            zc zcVar = this.a;
-            if (zcVar != null) {
-                zcVar.invalidate();
-            }
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.e = getArguments().getInt("type");
+        Y();
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

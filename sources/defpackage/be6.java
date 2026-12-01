@@ -1,12 +1,6 @@
 package defpackage;
-
-import java.util.Locale;
-public interface be6 {
-    String a();
-
-    Object b();
-
-    Locale get(int i);
-
-    int size();
+public final class be6 {
+    public long a = -9223372036854775807L;
+    public float b = -3.4028235E38f;
+    public long c = -9223372036854775807L;
 }

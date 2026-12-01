@@ -1,42 +1,31 @@
 package defpackage;
-public final class e98 implements Runnable {
-    public final byte a;
-    public final o98 b;
 
-    public e98(o98 o98Var, byte b) {
+import android.animation.ValueAnimator;
+public final class e98 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ua8 b;
+
+    public e98(ua8 ua8Var, byte b) {
         this.a = b;
-        this.b = o98Var;
+        this.b = ua8Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        o98 o98Var = this.b;
+        ua8 ua8Var = this.b;
         switch (b) {
             case 0:
-                t98 t98Var = o98Var.x;
-                p98 p98Var = t98Var.G1;
-                if (p98Var != null) {
-                    jgb jgbVar = ((agb) p98Var).d;
-                    jgbVar.Z0 = false;
-                    jgbVar.U();
-                }
-                t98Var.c1(false);
-                t98Var.X2 = true;
-                t98Var.A0.E(true);
+                ua8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ua8Var.invalidate();
                 return;
             case 1:
-                t98 t98Var2 = o98Var.x;
-                t98Var2.J3 = true;
-                t98Var2.setActive(false);
-                return;
-            case 2:
-                t98 t98Var3 = o98Var.x;
-                t98Var3.J3 = true;
-                t98Var3.setActive(false);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ua8Var.j3 = floatValue;
+                ua8Var.h3.setTransitionProgress(floatValue);
                 return;
             default:
-                ((agb) o98Var.x.G1).g(false);
+                ua8Var.D0(valueAnimator);
                 return;
         }
     }

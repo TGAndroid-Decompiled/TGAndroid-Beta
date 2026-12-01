@@ -1,74 +1,67 @@
 package defpackage;
-public final class xc9 extends iq5 {
-    public static final xc9 r = new xc9();
-    public final transient Object d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
-    public final transient xc9 n;
 
-    public xc9(int i, Object[] objArr) {
-        int i2;
-        this.e = objArr;
-        this.h = i;
-        this.f = false;
-        if (i >= 2) {
-            i2 = er5.o(i);
-        } else {
-            i2 = 0;
-        }
-        Object h = dd9.h(objArr, i, i2, 0);
-        if (!(h instanceof Object[])) {
-            this.d = h;
-            Object h2 = dd9.h(objArr, i, i2, 1);
-            if (!(h2 instanceof Object[])) {
-                this.n = new xc9(h2, objArr, i, this);
-                return;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public final class xc9 extends r4 {
+    public final RecyclerView d;
+    public final wc9 e = new wc9(this);
+
+    public xc9(RecyclerView recyclerView) {
+        this.d = recyclerView;
+    }
+
+    @Override
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        if ((view instanceof RecyclerView) && !e()) {
+            RecyclerView recyclerView = (RecyclerView) view;
+            if (recyclerView.getLayoutManager() != null) {
+                a86 a86Var = (a86) recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = a86Var.b;
+                qi2 qi2Var = recyclerView2.b;
+                if (accessibilityEvent != null) {
+                    boolean z = true;
+                    if (!recyclerView2.canScrollVertically(1) && !a86Var.b.canScrollVertically(-1) && !a86Var.b.canScrollHorizontally(-1) && !a86Var.b.canScrollHorizontally(1)) {
+                        z = false;
+                    }
+                    accessibilityEvent.setScrollable(z);
+                    yb9 yb9Var = a86Var.b.x;
+                    if (yb9Var != null) {
+                        accessibilityEvent.setItemCount(yb9Var.b());
+                    }
+                }
+                if (a86Var.r() > 0) {
+                    accessibilityEvent.setFromIndex(a86Var.K0());
+                    accessibilityEvent.setToIndex(a86Var.M0());
+                }
             }
-            throw ((vq5) ((Object[]) h2)[2]).a();
         }
-        throw ((vq5) ((Object[]) h)[2]).a();
     }
 
     @Override
-    public final ad9 c() {
-        boolean z = this.f;
-        return new ad9(this, this.e, z ? 1 : 0, this.h);
-    }
-
-    @Override
-    public final bd9 d() {
-        boolean z = this.f;
-        return new bd9(this, new cd9(z ? 1 : 0, this.h, this.e));
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        Object i = dd9.i(this.d, this.e, this.h, this.f ? 1 : 0, obj);
-        if (i == null) {
-            return null;
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+        if (!e()) {
+            RecyclerView recyclerView = this.d;
+            if (recyclerView.getLayoutManager() != null) {
+                gc9 layoutManager = recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = layoutManager.b;
+                layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
+            }
         }
-        return i;
     }
 
     @Override
-    public final int size() {
-        return this.h;
+    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xc9.d(android.view.View, int, android.os.Bundle):boolean");
     }
 
-    public xc9() {
-        this.d = null;
-        this.e = new Object[0];
-        this.f = false;
-        this.h = 0;
-        this.n = this;
-    }
-
-    public xc9(Object obj, Object[] objArr, int i, xc9 xc9Var) {
-        this.d = obj;
-        this.e = objArr;
-        this.f = true;
-        this.h = i;
-        this.n = xc9Var;
+    public final boolean e() {
+        RecyclerView recyclerView = this.d;
+        if (!recyclerView.b0() && !recyclerView.v0.g) {
+            return false;
+        }
+        return true;
     }
 }

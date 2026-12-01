@@ -1,106 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.os.Build;
-public final class ra3 {
-    public final Context a;
-    public Boolean b;
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+public abstract class ra3 {
+    public static final Object[] a = new Object[0];
 
-    public ra3(Context context) {
-        Context applicationContext;
-        if (context == null) {
-            applicationContext = null;
-        } else {
-            applicationContext = context.getApplicationContext();
-        }
-        this.a = applicationContext;
+    public static final String a(Object obj) {
+        return Integer.toHexString(System.identityHashCode(obj));
     }
 
-    public final k00 a(nz nzVar, np4 np4Var) {
-        Boolean bool;
-        boolean booleanValue;
-        boolean z;
-        np4Var.getClass();
-        int i = np4Var.P;
-        nzVar.getClass();
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 29 && i != -1) {
-            Boolean bool2 = this.b;
-            boolean z2 = false;
-            if (bool2 != null) {
-                booleanValue = bool2.booleanValue();
-            } else {
-                Context context = this.a;
-                if (context != null) {
-                    String parameters = i00.e(context).getParameters("offloadVariableRateSupported");
-                    if (parameters != null && parameters.equals("offloadVariableRateSupported=1")) {
-                        z = true;
-                    } else {
-                        z = false;
+    public static final Object[] b(Collection collection) {
+        int size = collection.size();
+        if (size != 0) {
+            Iterator it = collection.iterator();
+            if (it.hasNext()) {
+                Object[] objArr = new Object[size];
+                int i = 0;
+                while (true) {
+                    int i2 = i + 1;
+                    objArr[i] = it.next();
+                    if (i2 >= objArr.length) {
+                        if (!it.hasNext()) {
+                            return objArr;
+                        }
+                        int i3 = ((i2 * 3) + 1) >>> 1;
+                        if (i3 <= i2) {
+                            i3 = 2147483645;
+                            if (i2 >= 2147483645) {
+                                throw new OutOfMemoryError();
+                            }
+                        }
+                        objArr = Arrays.copyOf(objArr, i3);
+                    } else if (!it.hasNext()) {
+                        return Arrays.copyOf(objArr, i2);
                     }
-                    bool = Boolean.valueOf(z);
-                    this.b = bool;
-                } else {
-                    bool = Boolean.FALSE;
-                    this.b = bool;
-                }
-                booleanValue = bool.booleanValue();
-            }
-            String str = np4Var.t;
-            str.getClass();
-            int c = oi7.c(str, np4Var.l);
-            if (c != 0 && i2 >= egc.s(c)) {
-                int i3 = np4Var.O;
-                if (i3 == -1) {
-                    i3 = egc.t(np4Var.N);
-                }
-                if (i3 == 0) {
-                    return k00.d;
-                }
-                try {
-                    AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
-                    if (i2 >= 33) {
-                        int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, nzVar.b());
-                        if ((directPlaybackSupport & 1) == 0) {
-                            return k00.d;
-                        }
-                        if ((directPlaybackSupport & 3) == 3) {
-                            z2 = true;
-                        }
-                        ?? obj = new Object();
-                        obj.a = true;
-                        obj.b = z2;
-                        obj.c = booleanValue;
-                        return obj.a();
-                    } else if (i2 >= 31) {
-                        int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, nzVar.b());
-                        if (playbackOffloadSupport == 0) {
-                            return k00.d;
-                        }
-                        ?? obj2 = new Object();
-                        if (i2 > 32 && playbackOffloadSupport == 2) {
-                            z2 = true;
-                        }
-                        obj2.a = true;
-                        obj2.b = z2;
-                        obj2.c = booleanValue;
-                        return obj2.a();
-                    } else if (!AudioManager.isOffloadedPlaybackSupported(build, nzVar.b())) {
-                        return k00.d;
-                    } else {
-                        ?? obj3 = new Object();
-                        obj3.a = true;
-                        obj3.c = booleanValue;
-                        return obj3.a();
-                    }
-                } catch (IllegalArgumentException unused) {
-                    return k00.d;
+                    i = i2;
                 }
             }
-            return k00.d;
         }
-        return k00.d;
+        return a;
+    }
+
+    public static final Object[] c(Collection collection, Object[] objArr) {
+        Object[] objArr2;
+        int size = collection.size();
+        int i = 0;
+        if (size == 0) {
+            if (objArr.length > 0) {
+                objArr[0] = null;
+                return objArr;
+            }
+        } else {
+            Iterator it = collection.iterator();
+            if (!it.hasNext()) {
+                if (objArr.length > 0) {
+                    objArr[0] = null;
+                }
+            } else {
+                if (size <= objArr.length) {
+                    objArr2 = objArr;
+                } else {
+                    Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), size);
+                    newInstance.getClass();
+                    objArr2 = (Object[]) newInstance;
+                }
+                while (true) {
+                    int i2 = i + 1;
+                    objArr2[i] = it.next();
+                    if (i2 >= objArr2.length) {
+                        if (!it.hasNext()) {
+                            return objArr2;
+                        }
+                        int i3 = ((i2 * 3) + 1) >>> 1;
+                        if (i3 <= i2) {
+                            i3 = 2147483645;
+                            if (i2 >= 2147483645) {
+                                throw new OutOfMemoryError();
+                            }
+                        }
+                        objArr2 = Arrays.copyOf(objArr2, i3);
+                    } else if (!it.hasNext()) {
+                        if (objArr2 == objArr) {
+                            objArr[i2] = null;
+                            return objArr;
+                        }
+                        return Arrays.copyOf(objArr2, i2);
+                    }
+                    i = i2;
+                }
+            }
+        }
+        return objArr;
+    }
+
+    public static final String d(dy2 dy2Var) {
+        Object yi9Var;
+        if (dy2Var instanceof eq3) {
+            return ((eq3) dy2Var).toString();
+        }
+        try {
+            yi9Var = dy2Var + '@' + a(dy2Var);
+        } catch (Throwable th) {
+            yi9Var = new yi9(th);
+        }
+        if (zi9.a(yi9Var) != null) {
+            yi9Var = dy2Var.getClass().getName() + '@' + a(dy2Var);
+        }
+        return (String) yi9Var;
     }
 }

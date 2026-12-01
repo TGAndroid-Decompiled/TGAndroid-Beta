@@ -1,68 +1,235 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-public abstract class w6b extends View {
-    public final Paint a;
-    private final Path b;
+import android.content.SharedPreferences;
+import java.io.File;
+import java.io.RandomAccessFile;
+import java.lang.reflect.Array;
+import org.telegram.messenger.a;
+public final class w6b extends bg0 {
+    public final byte[] a;
+    public long b;
+    public final long[][] c;
+    public final long[][] d;
+    public final int[][] e;
+    public final int[][] f;
+    public final long[] h;
+    public final int[] n;
+    public final RandomAccessFile r;
+    public final fr5 s;
+    public final woa w;
+    public static final zp3 x = new zp3("statsSaveQueue");
+    public static final ba4 y = new ba4((byte) 2);
+    public static volatile w6b[] E = new w6b[4];
 
-    public w6b(ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new Path();
-        paint.setColor(-1);
-        paint.setAlpha(40);
-        setLayerType(2, null);
+    public w6b(int i) {
+        super(i);
+        SharedPreferences sharedPreferences;
+        RandomAccessFile randomAccessFile;
+        byte[] bArr;
+        this.a = new byte[8];
+        Class cls = Long.TYPE;
+        this.c = (long[][]) Array.newInstance(cls, 3, 8);
+        this.d = (long[][]) Array.newInstance(cls, 3, 8);
+        Class cls2 = Integer.TYPE;
+        this.e = (int[][]) Array.newInstance(cls2, 3, 8);
+        this.f = (int[][]) Array.newInstance(cls2, 3, 8);
+        this.h = new long[3];
+        this.n = new int[3];
+        this.s = new fr5(32);
+        this.w = new woa(this, (byte) 5);
+        File h = a.h();
+        if (i != 0) {
+            h = new File(a.h(), nf4.o(i, "account", "/"));
+            h.mkdirs();
+        }
+        try {
+            RandomAccessFile randomAccessFile2 = new RandomAccessFile(new File(h, "stats2.dat"), "rw");
+            this.r = randomAccessFile2;
+            if (randomAccessFile2.length() > 0) {
+                boolean z = false;
+                for (int i2 = 0; i2 < 3; i2++) {
+                    int i3 = 0;
+                    while (true) {
+                        randomAccessFile = this.r;
+                        bArr = this.a;
+                        if (i3 >= 7) {
+                            break;
+                        }
+                        randomAccessFile.readFully(bArr, 0, 8);
+                        this.c[i2][i3] = b(this.a);
+                        this.r.readFully(this.a, 0, 8);
+                        this.d[i2][i3] = b(this.a);
+                        this.r.readFully(this.a, 0, 4);
+                        this.e[i2][i3] = a(this.a);
+                        this.r.readFully(this.a, 0, 4);
+                        this.f[i2][i3] = a(this.a);
+                        i3++;
+                    }
+                    randomAccessFile.readFully(bArr, 0, 4);
+                    this.n[i2] = a(this.a);
+                    this.r.readFully(this.a, 0, 8);
+                    this.h[i2] = b(this.a);
+                    long[] jArr = this.h;
+                    if (jArr[i2] == 0) {
+                        jArr[i2] = System.currentTimeMillis();
+                        z = true;
+                    }
+                }
+                for (int i4 = 0; i4 < 3; i4++) {
+                    this.r.readFully(this.a, 0, 8);
+                    this.c[i4][7] = b(this.a);
+                    this.r.readFully(this.a, 0, 8);
+                    this.d[i4][7] = b(this.a);
+                    this.r.readFully(this.a, 0, 4);
+                    this.e[i4][7] = a(this.a);
+                    this.r.readFully(this.a, 0, 4);
+                    this.f[i4][7] = a(this.a);
+                }
+                if (z) {
+                    m();
+                    return;
+                }
+                return;
+            }
+        } catch (Exception unused) {
+        }
+        if (i == 0) {
+            sharedPreferences = a.b.getSharedPreferences("stats", 0);
+        } else {
+            sharedPreferences = a.b.getSharedPreferences("stats" + i, 0);
+        }
+        boolean z2 = false;
+        for (int i5 = 0; i5 < 3; i5++) {
+            this.n[i5] = sharedPreferences.getInt("callsTotalTime" + i5, 0);
+            this.h[i5] = sharedPreferences.getLong("resetStatsDate" + i5, 0L);
+            for (int i6 = 0; i6 < 8; i6++) {
+                this.c[i5][i6] = sharedPreferences.getLong(m00.h(i5, i6, "sentBytes", "_"), 0L);
+                this.d[i5][i6] = sharedPreferences.getLong(m00.h(i5, i6, "receivedBytes", "_"), 0L);
+                this.e[i5][i6] = sharedPreferences.getInt(m00.h(i5, i6, "sentItems", "_"), 0);
+                this.f[i5][i6] = sharedPreferences.getInt(m00.h(i5, i6, "receivedItems", "_"), 0);
+            }
+            long[] jArr2 = this.h;
+            if (jArr2[i5] == 0) {
+                jArr2[i5] = System.currentTimeMillis();
+                z2 = true;
+            }
+        }
+        if (z2) {
+            m();
+        }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M = hl.M(10.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        canvas.save();
-        RectF rectF = hl.P;
-        float f2 = M + measuredWidth;
-        rectF.set(M, M, f2, f2);
-        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
-        float f3 = measuredWidth / 7.0f;
-        this.b.rewind();
-        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        int M2 = hl.M(10.0f);
-        canvas.save();
-        canvas.translate(rectF.left, rectF.top);
-        float f4 = M2;
-        int width = ((int) (rectF.width() / f4)) + 1;
-        int height = ((int) (rectF.height() / f4)) + 1;
-        for (int i = 0; i < height; i++) {
-            canvas.save();
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = i2 % 2;
-                if ((i3 == 0 && i % 2 == 0) || (i3 != 0 && i % 2 != 0)) {
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
-                } else {
-                    canvas2 = canvas;
+    public static int a(byte[] bArr) {
+        return (bArr[0] << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
+    }
+
+    public static long b(byte[] bArr) {
+        return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
+    }
+
+    public static w6b c(int i) {
+        w6b w6bVar;
+        w6b w6bVar2 = E[i];
+        if (w6bVar2 == null) {
+            synchronized (w6b.class) {
+                w6bVar = E[i];
+                if (w6bVar == null) {
+                    w6b[] w6bVarArr = E;
+                    w6b w6bVar3 = new w6b(i);
+                    w6bVarArr[i] = w6bVar3;
+                    w6bVar = w6bVar3;
                 }
-                canvas2.translate(f4, 0.0f);
-                i2++;
-                canvas = canvas2;
             }
-            Canvas canvas3 = canvas;
-            canvas3.restore();
-            canvas3.translate(0.0f, f4);
+            return w6bVar;
         }
-        Canvas canvas4 = canvas;
-        canvas4.restore();
-        canvas4.restore();
+        return w6bVar2;
+    }
+
+    public final long d(int i, int i2) {
+        long[][] jArr = this.d;
+        if (i2 == 1) {
+            long[] jArr2 = jArr[i];
+            return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
+        }
+        return jArr[i][i2];
+    }
+
+    public final long e(int i, int i2) {
+        long[][] jArr = this.c;
+        if (i2 == 1) {
+            long[] jArr2 = jArr[i];
+            return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
+        }
+        return jArr[i][i2];
+    }
+
+    public final void f(int i, int i2, long j) {
+        long[] jArr = this.d[i];
+        jArr[i2] = jArr[i2] + j;
+        m();
+    }
+
+    public final void g(int i, int i2, int i3) {
+        int[] iArr = this.f[i];
+        iArr[i2] = iArr[i2] + i3;
+        m();
+    }
+
+    public final void h(int i, int i2, long j) {
+        long[] jArr = this.c[i];
+        jArr[i2] = jArr[i2] + j;
+        m();
+    }
+
+    public final void i(int i, int i2, int i3) {
+        int[] iArr = this.e[i];
+        iArr[i2] = iArr[i2] + i3;
+        m();
+    }
+
+    public final byte[] j(int i) {
+        byte[] bArr = this.a;
+        bArr[0] = (byte) (i >>> 24);
+        bArr[1] = (byte) (i >>> 16);
+        bArr[2] = (byte) (i >>> 8);
+        bArr[3] = (byte) i;
+        return bArr;
+    }
+
+    public final byte[] k(long j) {
+        byte[] bArr = this.a;
+        bArr[0] = (byte) (j >>> 56);
+        bArr[1] = (byte) (j >>> 48);
+        bArr[2] = (byte) (j >>> 40);
+        bArr[3] = (byte) (j >>> 32);
+        bArr[4] = (byte) (j >>> 24);
+        bArr[5] = (byte) (j >>> 16);
+        bArr[6] = (byte) (j >>> 8);
+        bArr[7] = (byte) j;
+        return bArr;
+    }
+
+    public final void l(int i) {
+        this.h[i] = System.currentTimeMillis();
+        for (int i2 = 0; i2 < 8; i2++) {
+            this.c[i][i2] = 0;
+            this.d[i][i2] = 0;
+            this.e[i][i2] = 0;
+            this.f[i][i2] = 0;
+        }
+        this.n[i] = 0;
+        m();
+    }
+
+    public final void m() {
+        long currentTimeMillis = System.currentTimeMillis();
+        ba4 ba4Var = y;
+        if (Math.abs(currentTimeMillis - ((Long) ba4Var.get()).longValue()) >= 2000) {
+            ba4Var.set(Long.valueOf(currentTimeMillis));
+            zp3 zp3Var = x;
+            woa woaVar = this.w;
+            zp3Var.a(woaVar);
+            zp3Var.c(woaVar);
+        }
     }
 }

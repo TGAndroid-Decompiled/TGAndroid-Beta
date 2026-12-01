@@ -1,40 +1,27 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class r18 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class r18 extends AnimatorListenerAdapter {
     public final byte a;
-    public final PasscodeActivity b;
-    public final boolean c;
+    public final s18 b;
 
-    public r18(PasscodeActivity passcodeActivity, boolean z, byte b) {
+    public r18(s18 s18Var, byte b) {
         this.a = b;
-        this.b = passcodeActivity;
-        this.c = z;
+        this.b = s18Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        boolean z = this.c;
-        PasscodeActivity passcodeActivity = this.b;
+        s18 s18Var = this.b;
         switch (b) {
             case 0:
-                passcodeActivity.getMediaDataController().o();
-                if (z) {
-                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                    d86 d86Var = passcodeActivity.V;
-                    if (d86Var != null) {
-                        hl.d3(d86Var);
-                        passcodeActivity.V = null;
-                    }
-                } else {
-                    passcodeActivity.finishFragment();
-                }
-                lq7.e().k(51, new Object[0]);
+                s18Var.K = null;
+                s18Var.f.f(new ja7(this, (byte) 22));
                 return;
             default:
-                passcodeActivity.x.e(true, z);
-                hl.r(passcodeActivity.U);
+                s18Var.f.f(new ja7(this, (byte) 23));
                 return;
         }
     }

@@ -1,3 +1,5 @@
 package defpackage;
-public final class uhd extends Exception {
+
+import android.os.IInterface;
+public interface uhd extends IInterface {
 }

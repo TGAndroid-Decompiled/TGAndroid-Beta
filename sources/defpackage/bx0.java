@@ -1,51 +1,45 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class bx0 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class bx0 implements Runnable {
     public final byte a;
-    public final nx0 b;
+    public final dx0 b;
 
-    public bx0(nx0 nx0Var, byte b) {
+    public bx0(dx0 dx0Var, byte b) {
         this.a = b;
-        this.b = nx0Var;
+        this.b = dx0Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        nx0 nx0Var = this.b;
+        dx0 dx0Var = this.b;
         switch (b) {
             case 0:
-                nx0Var.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ex0 ex0Var = nx0Var.c;
-                if (ex0Var != null) {
-                    ex0Var.invalidate();
-                    return;
-                }
+                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
+                ix0 ix0Var = dx0Var.d;
+                toggleuseremojistatuspermission.bot = fg7.s1(ix0Var.I).o1(ix0Var.J);
+                toggleuseremojistatuspermission.enabled = false;
+                ConnectionsManager.getInstance(ix0Var.I).sendRequest(toggleuseremojistatuspermission, new cx0(dx0Var, (byte) 1));
                 return;
             case 1:
-                nx0Var.f0();
-                return;
-            case 2:
-                nx0Var.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ex0 ex0Var2 = nx0Var.c;
-                if (ex0Var2 != null) {
-                    ex0Var2.invalidate();
-                    return;
-                }
-                return;
-            case 3:
-                nx0Var.f0();
-                return;
-            case 4:
-                nx0Var.f0();
-                return;
-            case 5:
-                nx0Var.f0();
+                ix0 ix0Var2 = dx0Var.d;
+                er0.d(ix0Var2.getContext(), ix0Var2.I, ix0Var2.J).k(false, null);
                 return;
             default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                nx0Var.x0(nx0Var.Y.intValue(), intValue, intValue);
+                ix0 ix0Var3 = dx0Var.d;
+                e S = LaunchActivity.S();
+                if (S != null && S.getParentLayout() != null) {
+                    wn5 parentLayout = S.getParentLayout();
+                    S.presentFragment(ProfileActivity.P2(ix0Var3.J));
+                    gl.g3(parentLayout, "botPermissionLocation");
+                    ix0Var3.m(true);
+                    return;
+                }
                 return;
         }
     }

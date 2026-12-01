@@ -1,35 +1,200 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ox3 extends qoe {
-    public final tj a;
-
-    public ox3(tj tjVar) {
-        this.a = tjVar;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+public final class ox3 implements tx2 {
+    @Override
+    public final boolean A() {
+        return false;
     }
 
     @Override
-    public final void a(Throwable th) {
-        ((sx3) this.a.b).d(th);
+    public final boolean B(TLRPC.Document document) {
+        return false;
     }
 
     @Override
-    public final void b(nca ncaVar) {
-        tj tjVar = this.a;
-        tjVar.c = ncaVar;
-        tjVar.a = new vz6((nca) tjVar.c, new ak2((byte) 19), ((sx3) tjVar.b).h);
-        sx3 sx3Var = (sx3) tjVar.b;
-        ArrayList arrayList = new ArrayList();
-        sx3Var.a.writeLock().lock();
-        try {
-            sx3Var.c = (byte) 1;
-            arrayList.addAll(sx3Var.b);
-            sx3Var.b.clear();
-            sx3Var.a.writeLock().unlock();
-            sx3Var.d.post(new qx3(arrayList, sx3Var.c, null));
-        } catch (Throwable th) {
-            sx3Var.a.writeLock().unlock();
-            throw th;
-        }
+    public final String D(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final hx5 J(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean M() {
+        return false;
+    }
+
+    @Override
+    public final boolean R(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final Boolean T(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean U() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final boolean j(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final boolean t() {
+        return true;
+    }
+
+    @Override
+    public final z77 x() {
+        return null;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
+    }
+
+    @Override
+    public final void N() {
+    }
+
+    @Override
+    public final void P() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void C(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void F(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(dca dcaVar) {
+    }
+
+    @Override
+    public final void S(String str) {
+    }
+
+    @Override
+    public final void l(String str) {
+    }
+
+    @Override
+    public final void m(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void o(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void w(String str) {
+    }
+
+    @Override
+    public final void z(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void s(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void E(CharSequence charSequence, String str, gy1 gy1Var) {
+    }
+
+    @Override
+    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

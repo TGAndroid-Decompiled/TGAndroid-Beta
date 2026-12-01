@@ -1,9 +1,33 @@
 package defpackage;
-public abstract class x6f {
-    public static boolean a(byte b) {
-        if (b > -65) {
-            return true;
+public final class x6f {
+    public final vne a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
+
+    public x6f(vne vneVar, String str, Object[] objArr) {
+        this.a = vneVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
         }
-        return false;
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            } else {
+                this.d = i | (charAt2 << i2);
+                return;
+            }
+        }
     }
 }

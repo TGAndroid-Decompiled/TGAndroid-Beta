@@ -1,55 +1,200 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-public final class qef {
-    public final byte a;
-    public final iw6 b;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+public final class qef extends zof {
+    private static final qef zzb;
+    private int zzd;
+    private mgf zze;
+    private long zzf;
+    private int zzg;
+    private hpf zzh;
+    private hpf zzi;
+    private hpf zzj;
+    private hpf zzk;
 
-    public qef(iw6 iw6Var, byte b) {
-        this.a = b;
-        this.b = iw6Var;
+    static {
+        qef qefVar = new qef();
+        zzb = qefVar;
+        zof.e(qef.class, qefVar);
     }
 
-    public final void a(zh9 zh9Var) {
-        byte b = this.a;
-        iw6 iw6Var = this.b;
-        dmd dmdVar = (dmd) zh9Var;
-        switch (b) {
-            case 0:
-                Status a = dmdVar.a();
-                int i = a.a;
-                if (i != 0) {
-                    rg6 rg6Var = iw6Var.a;
-                    String str = a.b;
-                    Log.w(rg6Var.a, rg6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + str, new Object[0]));
-                }
-                iw6Var.l = null;
-                if (!iw6Var.h.isEmpty()) {
-                    qc9 qc9Var = iw6Var.i;
-                    hx3 hx3Var = iw6Var.j;
-                    qc9Var.removeCallbacks(hx3Var);
-                    qc9Var.postDelayed(hx3Var, 500L);
-                    return;
-                }
-                return;
-            default:
-                Status a2 = dmdVar.a();
-                int i2 = a2.a;
-                if (i2 != 0) {
-                    rg6 rg6Var2 = iw6Var.a;
-                    String str2 = a2.b;
-                    Log.w(rg6Var2.a, rg6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + str2, new Object[0]));
-                }
-                iw6Var.k = null;
-                if (!iw6Var.h.isEmpty()) {
-                    qc9 qc9Var2 = iw6Var.i;
-                    hx3 hx3Var2 = iw6Var.j;
-                    qc9Var2.removeCallbacks(hx3Var2);
-                    qc9Var2.postDelayed(hx3Var2, 500L);
-                    return;
-                }
-                return;
+    public qef() {
+        vqf vqfVar = vqf.d;
+        this.zzh = vqfVar;
+        this.zzi = vqfVar;
+        this.zzj = vqfVar;
+        this.zzk = vqfVar;
+    }
+
+    public static oef l() {
+        return (oef) zzb.j();
+    }
+
+    public static void m(qef qefVar, mgf mgfVar) {
+        qefVar.zze = mgfVar;
+        qefVar.zzd |= 1;
+    }
+
+    public static void n(qef qefVar, long j) {
+        qefVar.zzd |= 2;
+        qefVar.zzf = j;
+    }
+
+    public static void o(qef qefVar, ArrayList arrayList) {
+        hpf hpfVar = qefVar.zzh;
+        if (!((pnf) hpfVar).a) {
+            hpfVar = zof.b(hpfVar);
+            qefVar.zzh = hpfVar;
         }
+        Charset charset = ipf.a;
+        if (hpfVar instanceof ArrayList) {
+            ((ArrayList) hpfVar).ensureCapacity(arrayList.size() + hpfVar.size());
+        }
+        int size = hpfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String o = nf4.o(hpfVar.size() - size, "Element at index ", " is null.");
+                int size3 = hpfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        hpfVar.remove(size3);
+                    } else {
+                        p5d.j(o);
+                        return;
+                    }
+                }
+            } else {
+                hpfVar.add(obj);
+            }
+        }
+    }
+
+    public static void p(qef qefVar, ArrayList arrayList) {
+        hpf hpfVar = qefVar.zzi;
+        if (!((pnf) hpfVar).a) {
+            hpfVar = zof.b(hpfVar);
+            qefVar.zzi = hpfVar;
+        }
+        Charset charset = ipf.a;
+        if (hpfVar instanceof ArrayList) {
+            ((ArrayList) hpfVar).ensureCapacity(arrayList.size() + hpfVar.size());
+        }
+        int size = hpfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String o = nf4.o(hpfVar.size() - size, "Element at index ", " is null.");
+                int size3 = hpfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        hpfVar.remove(size3);
+                    } else {
+                        p5d.j(o);
+                        return;
+                    }
+                }
+            } else {
+                hpfVar.add(obj);
+            }
+        }
+    }
+
+    public static void q(qef qefVar, ArrayList arrayList) {
+        hpf hpfVar = qefVar.zzj;
+        if (!((pnf) hpfVar).a) {
+            hpfVar = zof.b(hpfVar);
+            qefVar.zzj = hpfVar;
+        }
+        Charset charset = ipf.a;
+        if (hpfVar instanceof ArrayList) {
+            ((ArrayList) hpfVar).ensureCapacity(arrayList.size() + hpfVar.size());
+        }
+        int size = hpfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String o = nf4.o(hpfVar.size() - size, "Element at index ", " is null.");
+                int size3 = hpfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        hpfVar.remove(size3);
+                    } else {
+                        p5d.j(o);
+                        return;
+                    }
+                }
+            } else {
+                hpfVar.add(obj);
+            }
+        }
+    }
+
+    public static void r(qef qefVar, ArrayList arrayList) {
+        hpf hpfVar = qefVar.zzk;
+        if (!((pnf) hpfVar).a) {
+            hpfVar = zof.b(hpfVar);
+            qefVar.zzk = hpfVar;
+        }
+        Charset charset = ipf.a;
+        if (hpfVar instanceof ArrayList) {
+            ((ArrayList) hpfVar).ensureCapacity(arrayList.size() + hpfVar.size());
+        }
+        int size = hpfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String o = nf4.o(hpfVar.size() - size, "Element at index ", " is null.");
+                int size3 = hpfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        hpfVar.remove(size3);
+                    } else {
+                        p5d.j(o);
+                        return;
+                    }
+                }
+            } else {
+                hpfVar.add(obj);
+            }
+        }
+    }
+
+    @Override
+    public final Object h(int i, zof zofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new yof(zzb);
+                }
+                return new qef();
+            }
+            return new wqf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", ncf.y, "zzh", mef.class, "zzi", ief.class, "zzj", zef.class, "zzk", uef.class});
+        }
+        return (byte) 1;
     }
 }

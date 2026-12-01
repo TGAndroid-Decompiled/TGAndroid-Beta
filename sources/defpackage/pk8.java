@@ -1,110 +1,198 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class pk8 extends kk8 implements Drawable.Callback, d94 {
-    public final String b;
-    public final Drawable d;
-    public final mi2 f;
-    public jk8 h;
-    public TLRPC.WebPage n;
-    public final fm0 r;
-    public final fm0 s;
-    public final kp c = new kp((byte) 12, false);
-    public final Paint e = new Paint(1);
+import android.os.Looper;
+import android.view.SurfaceHolder;
+import java.util.List;
+public interface pk8 {
+    int A();
 
-    public pk8(String str) {
-        mi2 mi2Var = new mi2(-1);
-        this.f = mi2Var;
-        v43 v43Var = v43.h;
-        this.r = new fm0(0, this, v43Var, 320L, false);
-        this.s = new fm0(0, this, v43Var, 320L, false);
-        this.b = str;
-        this.a.q0(hl.M(7.0f));
-        this.d = b00.e(a.b, 2131231752);
-        mi2Var.setCallback(this);
-        mi2Var.b(xrb.w0(null, xrb.o7, false));
-        mi2Var.a = hl.M(15.0f);
-    }
+    void A0(int i, iw6 iw6Var);
 
-    @Override
-    public final void B(int i, float f, float f2, e94 e94Var) {
-        jk8 jk8Var = this.h;
-        if (jk8Var != null) {
-            jk8Var.invalidate();
-        }
-    }
+    hlc B();
 
-    @Override
-    public final void a(View view) {
-        super.a(view);
-        this.h = (jk8) view;
-    }
+    Looper B0();
 
-    @Override
-    public final void b() {
-        super.b();
-        this.h = null;
-    }
+    void C();
 
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        float f = i;
-        float f2 = i2;
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, f, f2);
-        imageReceiver.h(canvas, null);
-        mi2 mi2Var = this.f;
-        mi2Var.setBounds(0, 0, i, i2);
-        int w0 = xrb.w0(null, xrb.a7, false);
-        fm0 fm0Var = this.s;
-        int f3 = fn2.f(fm0Var.e, w0, 1073741824);
-        Paint paint = this.e;
-        paint.setColor(f3);
-        canvas.drawRoundRect(0.0f, 0.0f, f, f2, hl.M(7.0f), hl.M(7.0f), paint);
-        int f4 = fn2.f(fm0Var.e, xrb.w0(null, xrb.o7, false), -1);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        kp kpVar = this.c;
-        kpVar.getClass();
-        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) kpVar.c;
-        if (porterDuffColorFilter == null || kpVar.b != f4 || ((PorterDuff.Mode) kpVar.d) != mode) {
-            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
-            kpVar.c = porterDuffColorFilter;
-            kpVar.b = f4;
-            kpVar.d = mode;
-        }
-        Drawable drawable = this.d;
-        drawable.setColorFilter(porterDuffColorFilter);
-        or3.e(this.d, f / 2.0f, f2 / 2.0f, hl.M(24.0f), hl.M(24.0f), 17);
-        fm0 fm0Var2 = this.r;
-        or3.b(canvas, drawable, 1.0f - fm0Var2.e);
-        or3.b(canvas, mi2Var, fm0Var2.e);
-    }
+    void C0();
 
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        jk8 jk8Var = this.h;
-        if (jk8Var != null) {
-            jk8Var.invalidate();
-        }
-    }
+    float D();
 
-    @Override
-    public final void X(float f, int i) {
-    }
+    void D0(iw6 iw6Var);
 
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
+    void E();
 
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-    }
+    void E0();
+
+    a00 F();
+
+    boolean F0();
+
+    void G(int i, boolean z);
+
+    c7c G0();
+
+    cg3 H();
+
+    long H0();
+
+    void I();
+
+    void I0(int i);
+
+    void J(int i, int i2);
+
+    void J0();
+
+    void K(int i);
+
+    void K0();
+
+    int L();
+
+    void L0();
+
+    void M(c7c c7cVar);
+
+    qw6 M0();
+
+    boolean N();
+
+    void N0(List list);
+
+    void O(int i);
+
+    long O0();
+
+    void P(int i, int i2);
+
+    boolean P0();
+
+    void Q(SurfaceHolder surfaceHolder);
+
+    void R(float f);
+
+    void S();
+
+    void T(List list, int i, long j);
+
+    k74 U();
+
+    void V(boolean z);
+
+    void W(int i);
+
+    long X();
+
+    long Y();
+
+    void Z(int i, List list);
+
+    void a();
+
+    void a0();
+
+    void b();
+
+    long b0();
+
+    void c(ak8 ak8Var);
+
+    boolean c0();
+
+    void d(long j);
+
+    void d0();
+
+    void e(float f);
+
+    void e0(int i);
+
+    boolean f();
+
+    f7c f0();
+
+    boolean g();
+
+    qw6 g0();
+
+    long getDuration();
+
+    int h();
+
+    t53 h0();
+
+    ak8 i();
+
+    void i0(a00 a00Var, boolean z);
+
+    void j();
+
+    void j0(qw6 qw6Var);
+
+    long k();
+
+    int k0();
+
+    int l();
+
+    int l0();
+
+    boolean m();
+
+    boolean m0(int i);
+
+    long n();
+
+    void n0(int i);
+
+    long o();
+
+    void o0(boolean z);
+
+    void p(int i, long j);
+
+    void p0(nk8 nk8Var);
+
+    lk8 q();
+
+    void q0(iw6 iw6Var);
+
+    void r(iw6 iw6Var, long j);
+
+    void r0(List list, int i, int i2);
+
+    boolean s();
+
+    void s0(int i, int i2);
+
+    void stop();
+
+    void t();
+
+    void t0(int i, int i2, int i3);
+
+    iw6 u();
+
+    boolean u0();
+
+    void v(boolean z);
+
+    int v0();
+
+    int w();
+
+    void w0(List list);
+
+    long x();
+
+    int x0();
+
+    void y(nk8 nk8Var);
+
+    zwb y0();
+
+    long z();
+
+    boolean z0();
 }

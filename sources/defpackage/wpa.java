@@ -1,13 +1,21 @@
 package defpackage;
-public final class wpa extends mib {
-    public final qe3 c;
 
-    public wpa(qe3 qe3Var) {
-        this.c = qe3Var;
+import java.util.Arrays;
+public final class wpa implements vn {
+    public static final wpa a = new Object();
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof wpa) && o0f.a(null, null) && o0f.a(null, null) && o0f.a(null, null) && o0f.a(null, null) && o0f.a(null, null)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void release() {
-        this.c.o(this);
+    public final int hashCode() {
+        Boolean bool = Boolean.FALSE;
+        return Arrays.hashCode(new Object[]{bool, bool, null, bool, bool, null, null, null, null});
     }
 }

@@ -1,21 +1,25 @@
 package defpackage;
 
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
-public final class e00 implements AudioManager.OnAudioFocusChangeListener {
-    public final Handler a;
-    public final AudioManager.OnAudioFocusChangeListener b;
+import android.media.AudioDeviceCallback;
+import android.media.AudioDeviceInfo;
+public final class e00 extends AudioDeviceCallback {
+    public final g00 a;
 
-    public e00(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
-        this.b = onAudioFocusChangeListener;
-        Looper looper = handler.getLooper();
-        String str = egc.a;
-        this.a = new Handler(looper, null);
+    public e00(g00 g00Var) {
+        this.a = g00Var;
     }
 
     @Override
-    public final void onAudioFocusChange(int i) {
-        egc.X(this.a, new zd(this, i, (byte) 3));
+    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
+        this.a.o();
+    }
+
+    @Override
+    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
+        g00 g00Var = this.a;
+        if (ghc.l(audioDeviceInfoArr, (AudioDeviceInfo) g00Var.s)) {
+            g00Var.s = null;
+        }
+        g00Var.o();
     }
 }

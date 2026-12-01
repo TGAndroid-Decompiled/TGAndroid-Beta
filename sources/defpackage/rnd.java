@@ -1,24 +1,31 @@
 package defpackage;
-public abstract class rnd {
-    public static final l94 a;
-    public static final l94 b;
-    public static final l94 c;
-    public static final l94 d;
-    public static final l94[] e;
 
-    static {
-        l94 l94Var = new l94("client_side_logging", 1L);
-        l94 l94Var2 = new l94("cxless_client_minimal", 1L);
-        a = l94Var2;
-        l94 l94Var3 = new l94("cxless_caf_control", 1L);
-        l94 l94Var4 = new l94("module_flag_control", 1L);
-        b = l94Var4;
-        l94 l94Var5 = new l94("discovery_hint_supply", 1L);
-        l94 l94Var6 = new l94("relay_casting_set_active_account", 1L);
-        l94 l94Var7 = new l94("analytics_proto_enum_translation", 1L);
-        c = l94Var7;
-        l94 l94Var8 = new l94("integer_to_integer_map", 1L);
-        d = l94Var8;
-        e = new l94[]{l94Var, l94Var2, l94Var3, l94Var4, l94Var5, l94Var6, l94Var7, l94Var8, new l94("relay_casting_set_remote_casting_mode", 1L), new l94("get_relay_access_token", 1L), new l94("get_cast_settings", 1L), new l94("set_bundle_setting", 1L), new l94("get_client_updated_info", 1L)};
+import android.util.Log;
+public final class rnd implements Runnable {
+    public final byte a;
+    public final fod b;
+
+    public rnd(fod fodVar, byte b) {
+        this.a = b;
+        this.b = fodVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        fod fodVar = this.b;
+        switch (b) {
+            case 0:
+                oh6 oh6Var = fod.i;
+                Log.i(oh6Var.a, oh6Var.d("transfer with type = %d has timed out", Integer.valueOf(fodVar.e)));
+                fodVar.b(101);
+                return;
+            default:
+                fc9 fc9Var = new fc9(fodVar, (byte) 28);
+                vea veaVar = fodVar.f;
+                t1f.h(veaVar);
+                veaVar.a(fc9Var);
+                return;
+        }
     }
 }

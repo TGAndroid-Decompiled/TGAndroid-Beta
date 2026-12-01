@@ -1,48 +1,31 @@
 package defpackage;
-public final class f33 implements Runnable {
-    public final byte a;
-    public final g33 b;
-    public final g13 c;
 
-    public f33(g33 g33Var, g13 g13Var, byte b) {
+import android.content.Context;
+public final class f33 implements j19 {
+    public final byte a;
+    public final ot5 b;
+
+    public f33(ot5 ot5Var, byte b) {
         this.a = b;
-        this.b = g33Var;
-        this.c = g13Var;
+        this.b = ot5Var;
     }
 
     @Override
-    public final void run() {
+    public final Object mo14get() {
         byte b = this.a;
-        g13 g13Var = this.c;
-        g33 g33Var = this.b;
+        ot5 ot5Var = this.b;
         switch (b) {
             case 0:
-                s23 s23Var = g33Var.f;
-                if (s23Var != null) {
-                    s23Var.a(g13Var);
-                    return;
-                } else {
-                    xt5.e("callback");
-                    throw null;
-                }
+                return new u07((Context) ot5Var.a, new Object(), new ncf((byte) 28), false, (byte) 26);
             case 1:
-                s23 s23Var2 = g33Var.f;
-                if (s23Var2 != null) {
-                    s23Var2.a(g13Var);
-                    return;
-                } else {
-                    xt5.e("callback");
-                    throw null;
+                String packageName = ((Context) ot5Var.a).getPackageName();
+                if (packageName == null) {
+                    p5d.j("Cannot return null from a non-@Nullable @Provides method");
+                    return null;
                 }
+                return packageName;
             default:
-                s23 s23Var3 = g33Var.f;
-                if (s23Var3 != null) {
-                    s23Var3.a(g13Var);
-                    return;
-                } else {
-                    xt5.e("callback");
-                    throw null;
-                }
+                return new xy9(xy9.d, (Context) ot5Var.a, "com.google.android.datatransport.events");
         }
     }
 }

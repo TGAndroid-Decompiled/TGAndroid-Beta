@@ -1,41 +1,31 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class rg3 implements ngc {
-    public final byte a;
-    public final int b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class rg3 extends ReplacementSpan {
+    public final int a;
 
-    public rg3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public rg3(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj) {
-        ArrayList<TLRPC.EmojiGroup> arrayList;
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ah3 ah3Var = (ah3) ((View) obj);
-                ah3Var.invalidate();
-                ah3Var.E.setTextColor(i);
-                return;
-            default:
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
-                        i2++;
-                        wl.g(i).b(emojiGroup.icon_emoji_id, null);
-                    }
-                    return;
-                }
-                return;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt == null) {
+            fontMetricsInt = paint.getFontMetricsInt();
         }
+        if (fontMetricsInt != null) {
+            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
+            fontMetricsInt.descent = i3;
+            fontMetricsInt.bottom = i3;
+            fontMetricsInt.ascent = -1;
+            fontMetricsInt.top = -1;
+        }
+        return this.a;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

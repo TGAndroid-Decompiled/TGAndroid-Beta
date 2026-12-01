@@ -1,120 +1,93 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.utils.recorder.audio.c;
-public final class w20 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final long c;
-    public final Object d;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import java.io.File;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class w20 implements uof {
+    public long a;
+    public Object b;
+    public Object c;
 
-    public w20(Object obj, long j, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+    public w20(File file, long j, byte[] bArr) {
+        byte[] bArr2;
+        this.b = file;
+        this.a = j;
+        if (bArr == null) {
+            bArr2 = null;
+        } else {
+            bArr2 = (byte[]) bArr.clone();
+        }
+        this.c = bArr2;
+    }
+
+    public static String b(long j, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("token", str);
+            jSONObject.put("appVersion", str2);
+            jSONObject.put("timestamp", j);
+            return jSONObject.toString();
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
+            return null;
+        }
+    }
+
+    public static w20 c(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        if (str.startsWith("{")) {
+            try {
+                JSONObject jSONObject = new JSONObject(str);
+                return new w20(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
+            } catch (JSONException e) {
+                Log.w("FirebaseMessaging", "Failed to parse token: " + e);
+                return null;
+            }
+        }
+        return new w20(0L, str, (Object) null);
+    }
+
+    public final x20 a() {
+        Object obj;
+        boolean z;
+        if (!((zwb) this.b).p() && (obj = this.c) != null) {
+            if (((zwb) this.b).b(obj) != -1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            u1f.f(z);
+        }
+        return new x20(this);
     }
 
     @Override
-    public final void run() {
-        jdc jdcVar;
-        switch (this.a) {
-            case 0:
-                h30 h30Var = (h30) this.d;
-                long j = this.b;
-                long j2 = this.c;
-                if (h30Var.G == 7) {
-                    long j3 = ((j - j2) * 48000) / 1000;
-                    h30Var.p = j3;
-                    h30Var.r = 0L;
-                    h30Var.s = h30.r(j3);
-                    h30Var.i();
-                    return;
-                }
-                return;
-            case 1:
-                long j4 = this.b;
-                long j5 = this.c;
-                h30 h30Var2 = (h30) ((m20) this.d).c;
-                if (j4 == h30Var2.o) {
-                    h30Var2.n = null;
-                    h30Var2.p += j5;
-                    h30Var2.q = 0L;
-                    h30Var2.i.removeCallbacks(h30Var2.D);
-                    int i = h30Var2.G;
-                    if (i == 10) {
-                        h30Var2.c();
-                        h30Var2.t();
-                        h30Var2.l("cancelled");
-                        return;
-                    } else if (i == 9) {
-                        h30Var2.c();
-                        h30Var2.t();
-                        return;
-                    } else if (h30Var2.v) {
-                        h30Var2.v = false;
-                        h30Var2.i();
-                        return;
-                    } else if (i == 4) {
-                        f30 f30Var = h30Var2.z;
-                        if (f30Var == null) {
-                            h30Var2.g(new IllegalStateException("Output generation is missing"));
-                            return;
-                        }
-                        long j6 = h30Var2.j();
-                        h30Var2.r = 0L;
-                        h30Var2.s = j6;
-                        h30Var2.j.execute(new c(h30Var2, f30Var, (byte) 1));
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            case 2:
-                ((n92) this.d).i0(this.b, this.c);
-                return;
-            case 3:
-                long j7 = this.b;
-                ((on3) this.d).l(j7, Math.max(120L, this.c - j7));
-                return;
-            case 4:
-                ef7 ef7Var = (ef7) this.d;
-                long j8 = this.b;
-                long j9 = this.c;
-                ik6 ik6Var = ef7Var.J1;
-                HashMap hashMap = ef7Var.L1;
-                if (j8 != 0) {
-                    String str = j9 + "_" + j8;
-                    xe7 xe7Var = (xe7) hashMap.get(str);
-                    if (xe7Var != null) {
-                        ef7Var.P(xe7Var);
-                        ef7Var.K1.remove(xe7Var);
-                        hashMap.remove(str);
-                        return;
-                    }
-                    return;
-                }
-                xe7 xe7Var2 = (xe7) ik6Var.f(j9);
-                if (xe7Var2 != null) {
-                    ef7Var.P(xe7Var2);
-                    ef7Var.I1.remove(xe7Var2);
-                    ik6Var.l(j9);
-                    return;
-                }
-                return;
-            default:
-                x1d x1dVar = (x1d) this.d;
-                long j10 = this.b;
-                long j11 = this.c;
-                x1dVar.h = j10;
-                x1dVar.n = j11;
-                wa waVar = x1dVar.a;
-                if (waVar != null && (jdcVar = waVar.g3) != null && waVar.H) {
-                    jdcVar.O(true);
-                    return;
-                }
-                return;
-        }
+    public final px zza() {
+        long j = this.a;
+        ?? obj = new Object();
+        obj.c = aff.TYPE_THIN;
+        jxd jxdVar = new jxd((byte) 11);
+        jxdVar.d = ((bxe) this.b).e.a();
+        jxdVar.b = (rff) this.c;
+        jxdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        obj.e = new qlf(jxdVar);
+        return new px((df4) obj, 0);
+    }
+
+    public w20() {
+        this.a = 0L;
+        this.b = zwb.a;
+        this.c = null;
+    }
+
+    public w20(long j, Object obj, Object obj2) {
+        this.b = obj;
+        this.c = obj2;
+        this.a = j;
     }
 }

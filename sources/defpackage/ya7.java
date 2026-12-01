@@ -1,75 +1,52 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.ui.NotificationsSettingsActivity;
 public final class ya7 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final gr7 b;
+    public final Cloneable c;
+    public final Cloneable d;
+    public final Cloneable e;
+    public final Cloneable f;
+    public final Cloneable h;
+    public final Cloneable n;
+    public final Cloneable r;
+    public final Object s;
+    public final Cloneable w;
 
-    public ya7(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    private final void a() {
-        uh7 uh7Var = (uh7) this.b;
-        ks7 ks7Var = (ks7) this.c;
-        long j = ks7Var.a;
-        try {
-            SQLiteDatabase sQLiteDatabase = uh7Var.b;
-            sQLiteDatabase.executeFast("DELETE FROM story_pushes WHERE uid = " + j).stepThis().dispose();
-            SQLitePreparedStatement executeFast = uh7Var.b.executeFast("REPLACE INTO story_pushes VALUES(?, ?, ?, ?, ?, ?)");
-            for (Map.Entry entry : ks7Var.c.entrySet()) {
-                int intValue = ((Integer) entry.getKey()).intValue();
-                long longValue = ((Long) ((Pair) entry.getValue()).first).longValue();
-                long longValue2 = ((Long) ((Pair) entry.getValue()).second).longValue();
-                executeFast.requery();
-                executeFast.bindLong(1, j);
-                executeFast.bindInteger(2, intValue);
-                executeFast.bindLong(3, longValue);
-                String str = ks7Var.b;
-                if (str == null) {
-                    str = "";
-                    ks7Var.b = "";
-                }
-                executeFast.bindString(4, str);
-                executeFast.bindInteger(5, ks7Var.d ? 1 : 0);
-                executeFast.bindLong(6, longValue2);
-                executeFast.step();
-            }
-            executeFast.dispose();
-        } catch (Exception e) {
-            uh7Var.p(e, true);
-        }
-    }
-
-    private final void b() {
-        uh7 uh7Var = (uh7) this.b;
-        HashMap hashMap = (HashMap) this.c;
-        for (th7 th7Var : hashMap.keySet()) {
-            Integer num = (Integer) hashMap.get(th7Var);
-            num.getClass();
-            try {
-                SQLiteDatabase sQLiteDatabase = uh7Var.b;
-                Locale locale = Locale.US;
-                long j = th7Var.a;
-                long j2 = th7Var.b;
-                sQLiteDatabase.executeFast("UPDATE topics SET read_outbox = max((SELECT read_outbox FROM topics WHERE did = " + j + " AND topic_id = " + j2 + "), " + num + ") WHERE did = " + j + " AND topic_id = " + j2).stepThis().dispose();
-            } catch (SQLiteException e) {
-                uh7Var.p(e, true);
-            }
-        }
+    public ya7(NotificationsSettingsActivity notificationsSettingsActivity, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, ew2 ew2Var) {
+        this.a = (byte) 2;
+        this.b = notificationsSettingsActivity;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.w = arrayList3;
+        this.e = arrayList4;
+        this.f = arrayList5;
+        this.h = arrayList6;
+        this.n = arrayList7;
+        this.r = arrayList8;
+        this.s = ew2Var;
     }
 
     @Override
     public final void run() {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ya7.run():void");
+    }
+
+    public ya7(fg7 fg7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, fl6 fl6Var, fl6 fl6Var2, fl6 fl6Var3, fl6 fl6Var4, fl6 fl6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
+        this.a = b;
+        this.b = fg7Var;
+        this.c = longSparseIntArray;
+        this.d = longSparseIntArray2;
+        this.e = sparseIntArray;
+        this.f = fl6Var;
+        this.h = fl6Var2;
+        this.n = fl6Var3;
+        this.r = fl6Var4;
+        this.s = fl6Var5;
+        this.w = longSparseIntArray3;
     }
 }

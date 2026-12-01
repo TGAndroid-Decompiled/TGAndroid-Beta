@@ -1,10 +1,15 @@
 package defpackage;
-public interface xx2 {
-    Object fold(Object obj, kt4 kt4Var);
+public final class xx2 implements Runnable {
+    public final boolean a;
+    public final zx2 b;
 
-    vx2 get(wx2 wx2Var);
+    public xx2(zx2 zx2Var, boolean z) {
+        this.b = zx2Var;
+        this.a = z;
+    }
 
-    xx2 minusKey(wx2 wx2Var);
-
-    xx2 plus(xx2 xx2Var);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xx2.run():void");
+    }
 }

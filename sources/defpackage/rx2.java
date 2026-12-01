@@ -1,15 +1,13 @@
 package defpackage;
-public final class rx2 {
-    public final byte a;
-    public final String b;
+public final class rx2 implements Runnable {
+    public final vx2 a;
 
-    public rx2(int i) {
-        this.a = i;
-        this.b = null;
+    public rx2(vx2 vx2Var) {
+        this.a = vx2Var;
     }
 
-    public rx2(String str) {
-        this.a = (byte) 1;
-        this.b = str;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rx2.run():void");
     }
 }

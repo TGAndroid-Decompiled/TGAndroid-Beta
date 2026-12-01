@@ -1,35 +1,30 @@
 package defpackage;
+public final class eqf implements hqf {
+    public final hqf[] a;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public final class eqf {
-    public final Context a;
-    public int b;
-    public byte c = 0;
-
-    public eqf(Context context) {
-        this.a = context;
+    public eqf(hqf... hqfVarArr) {
+        this.a = hqfVarArr;
     }
 
-    public final synchronized int a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eqf.a():int");
-    }
-
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = x7d.a(this.a).e(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
-            }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
+    @Override
+    public final wqf zzb(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            hqf hqfVar = this.a[i];
+            if (hqfVar.zzc(cls)) {
+                return hqfVar.zzb(cls);
             }
         }
-        return this.b;
+        hic.f("No factory is available for message type: ".concat(cls.getName()));
+        return null;
+    }
+
+    @Override
+    public final boolean zzc(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            if (this.a[i].zzc(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

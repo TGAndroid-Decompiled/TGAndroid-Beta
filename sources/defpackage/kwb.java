@@ -1,20 +1,40 @@
 package defpackage;
-public final class kwb extends ay9 implements Runnable {
-    public final long f;
+public final class kwb implements dj7 {
+    public final long a;
 
-    public kwb(long j, kx2 kx2Var) {
-        super(kx2Var, kx2Var.getContext());
-        this.f = j;
+    public kwb(long j) {
+        this.a = j;
     }
 
     @Override
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
+    public final jq4 a() {
+        return null;
     }
 
     @Override
-    public final void run() {
-        tme.b(this.d);
-        i(new jwb("Timed out waiting for " + this.f + " ms", this));
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && kwb.class == obj.getClass() && this.a == ((kwb) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return pye.b(this.a) + 527;
+    }
+
+    public final String toString() {
+        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
+    }
+
+    @Override
+    public final void b(ow6 ow6Var) {
     }
 }

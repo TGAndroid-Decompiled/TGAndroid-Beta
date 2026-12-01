@@ -1,28 +1,22 @@
 package defpackage;
-public enum tzb extends p0c {
+public enum tzb extends s1c {
     public tzb() {
-        super("Doctype", 50);
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        uzb uzbVar = p0c.p0;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '>') {
-                if (d != 65535) {
-                    zxbVar.m(this);
-                    zxbVar.c = uzbVar;
-                    return;
-                }
-                zxbVar.l(this);
-            }
-            zxbVar.m(this);
-            zxbVar.m.s();
-            zxbVar.j();
-            zxbVar.c = p0c.a;
-            return;
+    public final void c(czb czbVar, wk1 wk1Var) {
+        if (wk1Var.o()) {
+            czbVar.e();
+            czbVar.h.append(wk1Var.i());
+            czbVar.h("<" + wk1Var.i());
+            czbVar.a(s1c.R);
+        } else if (wk1Var.m('/')) {
+            czbVar.e();
+            czbVar.a(s1c.P);
+        } else {
+            czbVar.f('<');
+            czbVar.c = s1c.L;
         }
-        zxbVar.c = uzbVar;
     }
 }

@@ -1,27 +1,76 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-public abstract class il2 implements InputFilter {
-    public final short a;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import java.util.HashMap;
+public final class il2 extends CharacterStyle {
+    public final int a;
 
     public il2(int i) {
         this.a = i;
     }
 
     @Override
-    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        int codePointCount = this.a - (Character.codePointCount(spanned, 0, spanned.length()) - Character.codePointCount(spanned, i3, i4));
-        if (codePointCount > 0) {
-            if (codePointCount >= Character.codePointCount(charSequence, i, i2)) {
-                return null;
-            }
-            int i5 = codePointCount + i;
-            if (Character.isHighSurrogate(charSequence.charAt(i5 - 1)) && i5 - 1 == i) {
-                return "";
-            }
-            return charSequence.subSequence(i, i5);
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = lr8.b;
+        int i2 = this.a & 255;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
         }
-        return "";
+        switch (i2) {
+            case 1:
+                i = zsb.zl;
+                break;
+            case 2:
+                i = zsb.Al;
+                break;
+            case 3:
+                i = zsb.Bl;
+                break;
+            case 4:
+                i = zsb.Cl;
+                break;
+            case 5:
+                i = zsb.Dl;
+                break;
+            case 6:
+                i = zsb.El;
+                break;
+            case 7:
+                i = zsb.Fl;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        if (i >= 0) {
+            textPaint.setColor(zsb.w0(null, i, false));
+        }
     }
 }

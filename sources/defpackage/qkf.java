@@ -1,19 +1,17 @@
 package defpackage;
-public final class qkf extends aof {
+public final class qkf extends zof {
     private static final qkf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
-    private long zzg;
+    private String zze = "";
 
     static {
-        ?? aofVar = new aof();
-        zzb = aofVar;
-        aof.e(qkf.class, aofVar);
+        qkf qkfVar = new qkf();
+        zzb = qkfVar;
+        zof.e(qkf.class, qkfVar);
     }
 
     @Override
-    public final Object h(int i, aof aofVar) {
+    public final Object h(int i, zof zofVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +22,11 @@ public final class qkf extends aof {
                         }
                         return zzb;
                     }
-                    return new znf(zzb);
+                    return new yof(zzb);
                 }
-                return new aof();
+                return new qkf();
             }
-            return new xpf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", uef.E, "zzf", "zzg"});
+            return new wqf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
         }
         return (byte) 1;
     }

@@ -1,96 +1,108 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class gq2 {
-    public final Object a;
-    public final ta1 b;
-    public final mt4 c;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
+public final class gq2 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final long c;
     public final Object d;
-    public final Throwable e;
 
-    public gq2(java.lang.Object r3, defpackage.ta1 r4, defpackage.mt4 r5, java.util.concurrent.CancellationException r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gq2.<init>(java.lang.Object, ta1, mt4, java.util.concurrent.CancellationException, int):void");
+    public gq2(gr7 gr7Var, boolean z, long j, byte b) {
+        this.a = b;
+        this.d = gr7Var;
+        this.b = z;
+        this.c = j;
     }
 
-    public static gq2 a(gq2 gq2Var, ta1 ta1Var, CancellationException cancellationException, int i) {
-        Object obj = gq2Var.a;
-        if ((i & 2) != 0) {
-            ta1Var = gq2Var.b;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.b;
+        long j = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                iq2 iq2Var = (iq2) obj;
+                iq2Var.i = null;
+                iq2Var.g.l(j);
+                for (int size = iq2Var.j.size() - 1; size >= 0; size--) {
+                    if (bh3.n(((TL_communities.CommunityPeerRequest) iq2Var.j.get(size)).peer) == j) {
+                        iq2Var.j.remove(size);
+                    }
+                }
+                iq2Var.a();
+                hq2 hq2Var = iq2Var.h;
+                if (hq2Var != null) {
+                    hq2Var.e();
+                }
+                fg7 s1 = fg7.s1(iq2Var.d);
+                long j2 = iq2Var.e;
+                fq2 fq2Var = new fq2(iq2Var, (byte) 2);
+                TL_communities.TL_communities_togglePeerLinkRequestApproval tL_communities_togglePeerLinkRequestApproval = new TL_communities.TL_communities_togglePeerLinkRequestApproval();
+                tL_communities_togglePeerLinkRequestApproval.community = s1.h1(j2);
+                tL_communities_togglePeerLinkRequestApproval.peer = s1.j1(j);
+                tL_communities_togglePeerLinkRequestApproval.reject = !z;
+                s1.getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLinkRequestApproval, new hc((byte) 0), new wx4(s1, j2, fq2Var, (byte) 3));
+                return;
+            case 1:
+                HashSet hashSet = ((lt7) obj).y;
+                if (z) {
+                    hashSet.add(Long.valueOf(j));
+                    return;
+                } else {
+                    hashSet.remove(Long.valueOf(j));
+                    return;
+                }
+            case 2:
+                z4b z4bVar = (z4b) obj;
+                z4bVar.v1 = j;
+                z4bVar.u1 = j;
+                if (z) {
+                    sc6 sc6Var = z4bVar.w1;
+                    sc6Var.c = j;
+                    z4bVar.x1.set(sc6Var);
+                }
+                z4bVar.C0();
+                z4bVar.z1.a(true, true);
+                y4b y4bVar = z4bVar.t1;
+                if (y4bVar != null) {
+                    y4bVar.setMyPrivacy(z4bVar.u1);
+                    return;
+                }
+                return;
+            case 3:
+                qeb qebVar = (qeb) obj;
+                veb vebVar = qebVar.a0;
+                if (z) {
+                    int i = veb.T1;
+                    fg7.s1(vebVar.a).c3(Long.valueOf(j), new k04(qebVar, j, (byte) 2), 200);
+                    return;
+                }
+                int i2 = veb.T1;
+                fg7.s1(vebVar.a).e3(0, j, true);
+                return;
+            default:
+                s3c s3cVar = (s3c) obj;
+                s3cVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
+                s3cVar.a.l(j);
+                s3cVar.b.l(j);
+                s3cVar.d.delete(j);
+                s3cVar.s.l(j);
+                TLRPC.Chat M0 = s3cVar.getMessagesController().M0(Long.valueOf(j));
+                if (M0 != null && (M0.forum || M0.monoforum)) {
+                    s3cVar.n(0, j, z);
+                }
+                s3cVar.y(j, true);
+                return;
         }
-        ta1 ta1Var2 = ta1Var;
-        mt4 mt4Var = gq2Var.c;
-        Object obj2 = gq2Var.d;
-        CancellationException cancellationException2 = cancellationException;
-        if ((i & 16) != 0) {
-            cancellationException2 = gq2Var.e;
-        }
-        return new gq2(obj, ta1Var2, mt4Var, obj2, cancellationException2);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof gq2)) {
-            return false;
-        }
-        gq2 gq2Var = (gq2) obj;
-        if (xt5.a(this.a, gq2Var.a) && xt5.a(this.b, gq2Var.b) && xt5.a(this.c, gq2Var.c) && xt5.a(this.d, gq2Var.d) && xt5.a(this.e, gq2Var.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        int i2 = hashCode * 31;
-        ta1 ta1Var = this.b;
-        if (ta1Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = ta1Var.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        mt4 mt4Var = this.c;
-        if (mt4Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = mt4Var.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Object obj2 = this.d;
-        if (obj2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = obj2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Throwable th = this.e;
-        if (th != null) {
-            i = th.hashCode();
-        }
-        return i5 + i;
-    }
-
-    public final String toString() {
-        return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
-    }
-
-    public gq2(Object obj, ta1 ta1Var, mt4 mt4Var, Object obj2, Throwable th) {
-        this.a = obj;
-        this.b = ta1Var;
-        this.c = mt4Var;
-        this.d = obj2;
-        this.e = th;
+    public gq2(Object obj, long j, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = j;
+        this.b = z;
     }
 }

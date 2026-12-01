@@ -1,16 +1,17 @@
 package defpackage;
+public final class w1f implements dv7 {
+    public static final w1f a = new Object();
 
-import java.util.AbstractCollection;
-public final class w1f {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public Boolean f;
-    public Boolean g;
-    public Boolean h;
-    public Integer i;
-    public Integer j;
-    public AbstractCollection k;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

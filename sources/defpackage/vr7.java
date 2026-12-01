@@ -1,17 +1,10 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.Switch;
-public final class vr7 extends Switch {
-    public final wr7 b0;
-
-    public vr7(wr7 wr7Var, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.b0 = wr7Var;
-    }
-
-    @Override
-    public final int a(int i) {
-        return this.b0.a(i);
-    }
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
+public final class vr7 {
+    public PendingIntent a;
+    public IconCompat b;
+    public int c;
+    public int d;
 }

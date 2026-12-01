@@ -1,52 +1,44 @@
 package defpackage;
 
-import org.json.JSONObject;
-public final class gu0 implements Runnable {
-    public final byte a;
-    public final String[] b;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class gu0 implements TextWatcher {
+    public boolean a;
+    public final EditTextBoldCursor b;
     public final int c;
-    public final nv0 d;
-    public final pv0 e;
+    public final oy7 d;
 
-    public gu0(String[] strArr, int i, nv0 nv0Var, pv0 pv0Var, byte b) {
-        this.a = b;
-        this.b = strArr;
+    public gu0(EditTextBoldCursor editTextBoldCursor, int i, oy7 oy7Var) {
+        this.b = editTextBoldCursor;
         this.c = i;
-        this.d = nv0Var;
-        this.e = pv0Var;
+        this.d = oy7Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        pv0 pv0Var = this.e;
-        nv0 nv0Var = this.d;
-        int i = this.c;
-        String[] strArr = this.b;
-        switch (b) {
-            case 0:
-                if (strArr[0] != null) {
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("status", strArr[0]);
-                        rv0.t(i, nv0Var, pv0Var, "phone_requested", jSONObject);
-                        return;
-                    } catch (Exception e) {
-                        ed4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                try {
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("status", strArr[0]);
-                    rv0.t(i, nv0Var, pv0Var, "write_access_requested", jSONObject2);
-                    return;
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
-                    return;
-                }
+    public final void afterTextChanged(Editable editable) {
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        CharSequence text = editTextBoldCursor.getText();
+        if (!this.a) {
+            int length = text.length();
+            int i = this.c;
+            if (length > i) {
+                this.a = true;
+                text = text.subSequence(0, i);
+                editTextBoldCursor.setText(text);
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                this.a = false;
+            }
         }
+        this.d.c(editTextBoldCursor.isFocused(), !TextUtils.isEmpty(text));
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

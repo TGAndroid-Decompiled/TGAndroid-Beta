@@ -1,105 +1,352 @@
 package defpackage;
 
+import android.os.Bundle;
+import java.io.Serializable;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-public final class do2 implements ggc {
-    public final byte a;
-    public final ho2 b;
+import java.util.Arrays;
+public final class do2 {
+    public int a;
+    public final int b;
+    public final boolean c;
+    public Object d;
+    public final Cloneable e;
+    public Serializable f;
+    public Object g;
 
-    public do2(ho2 ho2Var, byte b) {
-        this.a = b;
-        this.b = ho2Var;
+    public do2(poe poeVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
+        rp3 rp3Var;
+        int i;
+        int i2;
+        int i3;
+        this.d = arrayList;
+        this.e = iArr;
+        this.f = iArr2;
+        Arrays.fill(iArr, 0);
+        Arrays.fill(iArr2, 0);
+        this.g = poeVar;
+        int d = poeVar.d();
+        this.a = d;
+        int c = poeVar.c();
+        this.b = c;
+        this.c = z;
+        if (arrayList.isEmpty()) {
+            rp3Var = null;
+        } else {
+            rp3Var = (rp3) arrayList.get(0);
+        }
+        if (rp3Var == null || rp3Var.a != 0 || rp3Var.b != 0) {
+            ?? obj = new Object();
+            obj.a = 0;
+            obj.b = 0;
+            obj.d = false;
+            obj.c = 0;
+            obj.e = false;
+            arrayList.add(0, obj);
+        }
+        int size = arrayList.size() - 1;
+        while (size >= 0) {
+            rp3 rp3Var2 = (rp3) arrayList.get(size);
+            int i4 = rp3Var2.a;
+            int i5 = rp3Var2.c;
+            int i6 = i4 + i5;
+            int i7 = rp3Var2.b + i5;
+            if (this.c) {
+                while (d > i6) {
+                    if (iArr[d - 1] == 0) {
+                        d(d, c, size, false);
+                    }
+                    d--;
+                }
+                while (c > i7) {
+                    if (iArr2[c - 1] == 0) {
+                        d(d, c, size, true);
+                    }
+                    c--;
+                }
+            }
+            int i8 = 0;
+            while (true) {
+                int i9 = rp3Var2.c;
+                i = rp3Var2.a;
+                i2 = rp3Var2.b;
+                if (i8 < i9) {
+                    int i10 = i + i8;
+                    int i11 = i2 + i8;
+                    if (((poe) this.g).a(i10, i11)) {
+                        i3 = 1;
+                    } else {
+                        i3 = 2;
+                    }
+                    iArr[i10] = (i11 << 5) | i3;
+                    iArr2[i11] = (i10 << 5) | i3;
+                    i8++;
+                }
+            }
+            size--;
+            d = i;
+            c = i2;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        ArrayList<TL_communities.CommunityPeer> arrayList;
-        String str;
-        String str2;
-        int i;
-        TLRPC.ChatPhoto chatPhoto;
-        byte b = this.a;
-        int i2 = 0;
-        ho2 ho2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    e31.b0(ho2Var).g0(tL_error, false);
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList2 = (ArrayList) obj;
-                jdc jdcVar = (jdc) obj2;
-                arrayList2.add(acc.l(140, ho2Var.s));
-                if (gd2.y(1, ho2Var.J)) {
-                    TLRPC.Chat chat = ho2Var.J;
-                    if (chat != null && (chatPhoto = chat.photo) != null && !(chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) {
-                        i = 2131751809;
+    public static pp3 e(int i, ArrayList arrayList, boolean z) {
+        int i2;
+        int size = arrayList.size() - 1;
+        while (size >= 0) {
+            pp3 pp3Var = (pp3) arrayList.get(size);
+            if (pp3Var.a == i && pp3Var.c == z) {
+                arrayList.remove(size);
+                while (size < arrayList.size()) {
+                    pp3 pp3Var2 = (pp3) arrayList.get(size);
+                    int i3 = pp3Var2.b;
+                    if (z) {
+                        i2 = 1;
                     } else {
-                        i = 2131751808;
+                        i2 = -1;
                     }
-                    acc c = acc.c(141, 2131232515, xd6.M0(i, null));
-                    c.r = true;
-                    arrayList2.add(c);
-                    arrayList2.add(acc.E(2, hl.M(14.0f)));
-                    arrayList2.add(acc.t(0, xd6.M0(2131751831, null)));
-                    arrayList2.add(acc.j(7, ho2Var.r));
-                    arrayList2.add(acc.E(1, hl.M(14.0f)));
+                    pp3Var2.b = i3 + i2;
+                    size++;
                 }
-                if (gd2.w(2, ho2Var.J)) {
-                    arrayList2.add(acc.t(3, xd6.M0(2131751829, null)));
-                    acc y = acc.y(150, xd6.M0(2131751800, null), xd6.M0(2131751799, null));
-                    y.L(ho2Var.n);
-                    arrayList2.add(y);
-                    acc y2 = acc.y(151, xd6.M0(2131751798, null), xd6.M0(2131751797, null));
-                    y2.L(!ho2Var.n);
-                    arrayList2.add(y2);
-                    arrayList2.add(acc.E(4, hl.M(14.0f)));
-                }
-                if (gd2.N(ho2Var.J)) {
-                    String M0 = xd6.M0(2131751922, null);
-                    TLRPC.ChatFull chatFull = ho2Var.K;
-                    String str3 = "";
-                    if (chatFull == null) {
-                        str = "";
-                    } else {
-                        str = Integer.toString(chatFull.admins_count);
-                    }
-                    arrayList2.add(acc.d(142, 2131232057, M0, str));
-                    String M02 = xd6.M0(2131751852, null);
-                    TLRPC.ChatFull chatFull2 = ho2Var.K;
-                    if (chatFull2 == null) {
-                        str2 = "";
-                    } else {
-                        str2 = Integer.toString(chatFull2.requests_pending);
-                    }
-                    arrayList2.add(acc.d(143, 2131231034, M02, str2));
-                    String M03 = xd6.M0(2131751838, null);
-                    TLRPC.ChatFull chatFull3 = ho2Var.K;
-                    if (chatFull3 != null) {
-                        str3 = Integer.toString(chatFull3.kicked_count);
-                    }
-                    arrayList2.add(acc.d(144, 2131232423, M03, str3));
-                }
-                arrayList2.add(acc.E(5, hl.M(14.0f)));
-                acc c2 = acc.c(146, 2131232184, xd6.M0(2131751875, null));
-                c2.r = true;
-                arrayList2.add(c2);
-                TLRPC.ChatFull chatFull4 = ho2Var.K;
-                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
-                        i2++;
-                        arrayList2.add(acc.w(ho2Var.getMessagesController().b2(ig3.n(communityPeer.peer))));
-                    }
-                    return;
-                }
-                return;
+                return pp3Var;
+            }
+            size--;
         }
+        return null;
+    }
+
+    public final eo2 a() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3 = false;
+        if (((bea) this.d) == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.a == -1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z != z2) {
+            z3 = true;
+        }
+        u1f.o("Exactly one of sessionCommand and playerCommand should be set", z3);
+        if (((kr5) this.f) == null) {
+            int i2 = this.a;
+            if (i2 != 1) {
+                if (i2 != 11 && i2 != 7) {
+                    i = 6;
+                    if (i2 != 6) {
+                        if (i2 == 12 || i2 == 9 || i2 == 8) {
+                            i = 3;
+                        }
+                    }
+                }
+                i = 2;
+            } else {
+                i = 1;
+            }
+            this.f = new kr5(new int[]{i}, 1);
+        }
+        return new eo2((bea) this.d, this.a, this.b, (Bundle) this.e, this.c, (kr5) this.f, this.g);
+    }
+
+    public final void b(za6 za6Var) {
+        mh0 mh0Var;
+        int i;
+        int[] iArr = (int[]) this.e;
+        ArrayList arrayList = (ArrayList) this.d;
+        poe poeVar = (poe) this.g;
+        if (za6Var instanceof mh0) {
+            mh0Var = (mh0) za6Var;
+        } else {
+            mh0Var = new mh0(za6Var);
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = this.a;
+        int size = arrayList.size() - 1;
+        int i3 = this.b;
+        while (size >= 0) {
+            rp3 rp3Var = (rp3) arrayList.get(size);
+            int i4 = rp3Var.c;
+            int i5 = rp3Var.a + i4;
+            int i6 = rp3Var.b + i4;
+            boolean z = this.c;
+            int[] iArr2 = iArr;
+            if (i5 < i2) {
+                int i7 = i2 - i5;
+                if (!z) {
+                    mh0Var.X(i5, i7);
+                } else {
+                    int i8 = i7 - 1;
+                    while (i8 >= 0) {
+                        int i9 = i5 + i8;
+                        int i10 = iArr2[i9];
+                        ArrayList arrayList3 = arrayList;
+                        int i11 = i10 & 31;
+                        poe poeVar2 = poeVar;
+                        if (i11 != 0) {
+                            if (i11 != 4 && i11 != 8) {
+                                if (i11 == 16) {
+                                    arrayList2.add(new pp3(i9, i9, true));
+                                    i = i8;
+                                } else {
+                                    hic.h(jm9.l(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
+                                    return;
+                                }
+                            } else {
+                                int i12 = i10 >> 5;
+                                i = i8;
+                                pp3 e = e(i12, arrayList2, false);
+                                mh0Var.r(i9, e.b - 1);
+                                if (i11 == 4) {
+                                    poeVar2.getClass();
+                                    mh0Var.g0(e.b - 1, 1);
+                                }
+                            }
+                        } else {
+                            i = i8;
+                            boolean z2 = true;
+                            mh0Var.X(i9, 1);
+                            int size2 = arrayList2.size();
+                            int i13 = 0;
+                            while (i13 < size2) {
+                                Object obj = arrayList2.get(i13);
+                                i13++;
+                                pp3 pp3Var = (pp3) obj;
+                                pp3Var.b--;
+                                z2 = true;
+                            }
+                        }
+                        i8 = i - 1;
+                        arrayList = arrayList3;
+                        poeVar = poeVar2;
+                    }
+                }
+            }
+            ArrayList arrayList4 = arrayList;
+            poe poeVar3 = poeVar;
+            if (i6 < i3) {
+                int i14 = i3 - i6;
+                if (!z) {
+                    mh0Var.J(i5, i14);
+                } else {
+                    for (int i15 = i14 - 1; i15 >= 0; i15--) {
+                        int i16 = i6 + i15;
+                        int i17 = ((int[]) this.f)[i16];
+                        int i18 = i17 & 31;
+                        if (i18 != 0) {
+                            if (i18 != 4 && i18 != 8) {
+                                if (i18 == 16) {
+                                    arrayList2.add(new pp3(i16, i5, false));
+                                } else {
+                                    hic.h(jm9.l(i16, "unknown flag for pos ", " "), Long.toBinaryString(i18));
+                                    return;
+                                }
+                            } else {
+                                mh0Var.r(e(i17 >> 5, arrayList2, true).b, i5);
+                                if (i18 == 4) {
+                                    poeVar3.getClass();
+                                    mh0Var.g0(i5, 1);
+                                }
+                            }
+                        } else {
+                            boolean z3 = true;
+                            mh0Var.J(i5, 1);
+                            int size3 = arrayList2.size();
+                            int i19 = 0;
+                            while (i19 < size3) {
+                                Object obj2 = arrayList2.get(i19);
+                                i19++;
+                                ((pp3) obj2).b++;
+                                z3 = true;
+                            }
+                        }
+                    }
+                }
+            }
+            while (true) {
+                i4--;
+                i2 = rp3Var.a;
+                if (i4 >= 0) {
+                    int i20 = i2 + i4;
+                    if ((iArr2[i20] & 31) == 2) {
+                        poeVar3.getClass();
+                        mh0Var.g0(i20, 1);
+                    }
+                }
+            }
+            i3 = rp3Var.b;
+            size--;
+            iArr = iArr2;
+            arrayList = arrayList4;
+            poeVar = poeVar3;
+        }
+        mh0Var.a();
+    }
+
+    public final void c(yb9 yb9Var) {
+        b(new oed(yb9Var));
+    }
+
+    public final void d(int i, int i2, int i3, boolean z) {
+        int i4;
+        int i5;
+        int[] iArr = (int[]) this.e;
+        int[] iArr2 = (int[]) this.f;
+        poe poeVar = (poe) this.g;
+        if (z) {
+            i2--;
+            i5 = i;
+            i4 = i2;
+        } else {
+            i4 = i - 1;
+            i5 = i4;
+        }
+        while (i3 >= 0) {
+            rp3 rp3Var = (rp3) ((ArrayList) this.d).get(i3);
+            int i6 = rp3Var.a;
+            int i7 = rp3Var.c;
+            int i8 = i6 + i7;
+            int i9 = rp3Var.b + i7;
+            int i10 = 4;
+            if (z) {
+                for (int i11 = i5 - 1; i11 >= i8; i11--) {
+                    if (poeVar.b(i11, i4)) {
+                        if (poeVar.a(i11, i4)) {
+                            i10 = 8;
+                        }
+                        iArr2[i4] = (i11 << 5) | 16;
+                        iArr[i11] = (i4 << 5) | i10;
+                        return;
+                    }
+                }
+                continue;
+            } else {
+                for (int i12 = i2 - 1; i12 >= i9; i12--) {
+                    if (poeVar.b(i4, i12)) {
+                        if (poeVar.a(i4, i12)) {
+                            i10 = 8;
+                        }
+                        int i13 = i - 1;
+                        iArr[i13] = (i12 << 5) | 16;
+                        iArr2[i12] = (i13 << 5) | i10;
+                        return;
+                    }
+                }
+                continue;
+            }
+            i5 = rp3Var.a;
+            i2 = rp3Var.b;
+            i3--;
+        }
+    }
+
+    public do2() {
+        this.b = 0;
+        this.e = Bundle.EMPTY;
+        this.a = -1;
+        this.c = true;
     }
 }

@@ -1,89 +1,111 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.View;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
 import java.util.ArrayList;
-public final class kb0 extends ra9 {
-    public final ArrayList f3;
-    public final int g3;
-    public int h3;
-    public final jr i3;
-    public jb0 j3;
-    public final ob0 k3;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+public final class kb0 extends yx0 {
+    public final byte h1 = 1;
+    public e i1;
 
-    public kb0(ob0 ob0Var, Activity activity) {
-        super(activity, null);
-        this.k3 = ob0Var;
-        this.f3 = new ArrayList();
-        this.g3 = 200;
-        this.h3 = -1;
-        e76 e76Var = new e76();
-        e76Var.i1(0);
-        setLayoutManager(e76Var);
-        for (int i = 0; i < 7; i++) {
-            ?? obj = new Object();
-            int i2 = this.g3;
-            this.g3 = i2 + 1;
-            obj.a = i2;
-            int[] iArr = ob0.d0[i];
-            obj.c = iArr[0];
-            obj.d = iArr[1];
-            obj.e = iArr[2];
-            obj.f = iArr[3];
-            this.f3.add(obj);
-        }
-        for (int i3 = 0; i3 < 30; i3++) {
-            ?? obj2 = new Object();
-            int i4 = this.g3;
-            this.g3 = i4 + 1;
-            obj2.a = i4;
-            int[] iArr2 = ob0.e0[i3];
-            obj2.c = iArr2[0];
-            obj2.d = iArr2[1];
-            obj2.e = 0;
-            obj2.f = 0;
-            obj2.b = true;
-            this.f3.add(obj2);
-        }
-        setPadding(hl.M(4.0f), 0, hl.M(4.0f), 0);
-        setClipToPadding(false);
-        this.g1 = true;
-        setOnItemClickListener(new u(this, (byte) 6));
-        jr jrVar = new jr(this, (byte) 1);
-        this.i3 = jrVar;
-        setAdapter(jrVar);
-        setOverScrollMode(1);
-    }
-
-    public final void C1(jb0 jb0Var) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.f3;
-            if (i < arrayList.size()) {
-                if (((jb0) arrayList.get(i)).equals(jb0Var)) {
-                    this.h3 = ((jb0) arrayList.get(i)).a;
-                    break;
-                }
-                i++;
-            } else {
-                this.j3 = jb0Var;
-                this.h3 = 1;
-                break;
-            }
-        }
-        this.i3.f();
+    public kb0(yb0 yb0Var, Activity activity) {
+        super(activity, true);
+        this.i1 = yb0Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i) / this.i3.b();
-        ob0 ob0Var = this.k3;
-        ob0Var.Q = size;
-        if (size < hl.M(39.0f)) {
-            ob0Var.Q = hl.M(39.0f);
-        } else if (ob0Var.Q > hl.M(150.0f)) {
-            ob0Var.Q = hl.M(48.0f);
+    public final boolean A() {
+        switch (this.h1) {
+            case 1:
+                return false;
+            default:
+                return super.A();
         }
-        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final boolean C() {
+        switch (this.h1) {
+            case 1:
+                return false;
+            default:
+                return super.C();
+        }
+    }
+
+    @Override
+    public final void F() {
+        switch (this.h1) {
+            case 0:
+                super.F();
+                yb0 yb0Var = (yb0) this.i1;
+                gl.W2(yb0Var.getParentActivity(), yb0Var.getClassGuid());
+                yb0Var.T = null;
+                return;
+            default:
+                super.F();
+                return;
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        switch (this.h1) {
+            case 0:
+                super.dismiss();
+                yb0 yb0Var = (yb0) this.i1;
+                yb0Var.K.F1(yb0Var.Z);
+                yb0Var.f = true;
+                yb0Var.fragmentView.invalidate();
+                yb0Var.e.animate().setListener(new h0(this, (byte) 17)).alpha(0.0f).setDuration(200L).start();
+                return;
+            default:
+                super.dismiss();
+                FilesMigrationService.e = null;
+                return;
+        }
+    }
+
+    public final void y0() {
+        boolean z;
+        Activity parentActivity = ((yk3) this.i1).getParentActivity();
+        boolean z2 = false;
+        if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
+            z2 = true;
+        }
+        if (z2 && z) {
+            boolean z3 = FilesMigrationService.c;
+            a.b.startService(new Intent(a.b, FilesMigrationService.class));
+            dismiss();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!z2) {
+            if (i >= 33) {
+                arrayList.add("android.permission.READ_MEDIA_IMAGES");
+                arrayList.add("android.permission.READ_MEDIA_VIDEO");
+                arrayList.add("android.permission.READ_MEDIA_AUDIO");
+            } else {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        }
+        if (!z) {
+            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+        }
+        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
+    }
+
+    public kb0(Context context, boolean z) {
+        super(context, z);
     }
 }

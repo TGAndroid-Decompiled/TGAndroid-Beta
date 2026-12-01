@@ -1,43 +1,87 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.ui.ActionBar.e;
-public final class ze implements fd {
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ze implements TextView.OnEditorActionListener {
     public final byte a;
-    public final String b;
-    public final e c;
+    public final int b;
+    public final hd[] c;
+    public final View d;
+    public final EditTextBoldCursor e;
+    public final Object f;
 
-    public ze(byte b, String str, e eVar) {
+    public ze(EditTextBoldCursor editTextBoldCursor, int i, Object obj, hd[] hdVarArr, View view, byte b) {
         this.a = b;
-        this.b = str;
-        this.c = eVar;
+        this.e = editTextBoldCursor;
+        this.b = i;
+        this.f = obj;
+        this.c = hdVarArr;
+        this.d = view;
     }
 
     @Override
-    public final void u(id idVar, int i) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        e eVar = this.c;
-        String str = this.b;
+        View view = this.d;
+        hd[] hdVarArr = this.c;
+        Object obj = this.f;
+        int i2 = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.e;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", wv2.r(eVar.getCurrentAccount()).s(1));
-                    eVar.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
+                hj hjVar = (hj) editTextBoldCursor;
+                si7 si7Var = (si7) obj;
+                if (i != 6) {
+                    return false;
                 }
+                String obj2 = hjVar.getText().toString();
+                if (obj2.length() > i2) {
+                    gl.A3(hjVar);
+                } else {
+                    si7Var.a(obj2);
+                    hd hdVar = hdVarArr[0];
+                    if (hdVar != null) {
+                        hdVar.dismiss();
+                    }
+                    if (view != null) {
+                        view.requestFocus();
+                    }
+                }
+                return true;
             default:
-                try {
-                    eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
-                    return;
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
-                    return;
+                w41 w41Var = (w41) editTextBoldCursor;
+                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
+                if (i != 6) {
+                    return false;
                 }
+                String obj3 = w41Var.getText().toString();
+                if (obj3.length() > 32) {
+                    gl.A3(w41Var);
+                } else {
+                    d51 d = d51.d(i2);
+                    TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
+                    if (c != null) {
+                        TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
+                        tL_inputBusinessChatLink.message = c.message;
+                        tL_inputBusinessChatLink.entities = c.entities;
+                        tL_inputBusinessChatLink.title = obj3;
+                        d.b(c, tL_inputBusinessChatLink, null);
+                    }
+                    hd hdVar2 = hdVarArr[0];
+                    if (hdVar2 != null) {
+                        hdVar2.dismiss();
+                    }
+                    if (hdVarArr[0] == z41.e) {
+                        z41.e = null;
+                    }
+                    if (view != null) {
+                        view.requestFocus();
+                    }
+                }
+                return true;
         }
     }
 }

@@ -1,51 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class v42 extends ff6 {
-    public final byte E = 1;
-    public final hq7 F;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class v42 implements ihc {
+    public final byte a;
+    public final c52 b;
 
-    public v42(df6 df6Var, Context context, trb trbVar, boolean z) {
-        super(trbVar, context, false, z);
-        this.F = df6Var;
+    public v42(c52 c52Var, byte b) {
+        this.a = b;
+        this.b = c52Var;
     }
 
     @Override
-    public final void f() {
-        byte b = this.E;
-        hq7 hq7Var = this.F;
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        c52 c52Var = this.b;
         switch (b) {
             case 0:
-                x42 x42Var = (x42) hq7Var;
-                v42 v42Var = x42Var.O;
-                r7 r7Var = x42Var.x;
-                if (r7Var != null) {
-                    r7Var.setShowSearchProgress(v42Var.w);
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                String str = (String) obj2;
+                TLRPC.User user = c52Var.K;
+                if (!c52Var.W) {
+                    c52Var.U = false;
+                    if (TextUtils.equals(str, "WALLET_USER_UNAVAILABLE")) {
+                        c52Var.V = true;
+                    }
+                    if (walletuseraddress != null && walletuseraddress.user_id == user.id) {
+                        c52Var.S = walletuseraddress.address;
+                        c52Var.T = walletuseraddress.public_key;
+                    }
+                    c52Var.M.a(c52Var.S, user);
+                    c52Var.w0();
+                    c52Var.m0();
+                    return;
                 }
-                TextView textView = x42Var.w;
-                if (textView != null) {
-                    textView.setText(xd6.a0(null, null, 2131747888, v42Var.h));
-                }
-                super.f();
                 return;
             default:
-                df6 df6Var = (df6) hq7Var;
-                kpa kpaVar = df6Var.r;
-                if (kpaVar != null) {
-                    kpaVar.setShowSearchProgress(df6Var.T.w);
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (!c52Var.W && wallettransaction != null) {
+                    c52Var.s0 = wallettransaction.fee;
+                    c52Var.x0();
+                    return;
                 }
-                TextView textView2 = df6Var.n;
-                if (textView2 != null) {
-                    textView2.setText(xd6.a0(null, null, 2131747888, df6Var.T.h));
-                }
-                super.f();
                 return;
         }
-    }
-
-    public v42(x42 x42Var, Context context, trb trbVar, boolean z) {
-        super(trbVar, context, z, false);
-        this.F = x42Var;
     }
 }

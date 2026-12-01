@@ -1,43 +1,48 @@
 package defpackage;
 
+import android.app.Activity;
 import android.view.View;
-import org.telegram.ui.o;
-public final class dv implements View.OnScrollChangeListener {
-    public final byte a;
-    public final Object b;
+import android.view.ViewGroup;
+import android.widget.HorizontalScrollView;
+import org.telegram.tgnet.tl.TL_iv;
+public final class dv extends HorizontalScrollView {
+    public final xl5 a;
+    public final fv b;
 
-    public dv(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dv(fv fvVar, Activity activity, xl5 xl5Var) {
+        super(activity);
+        this.b = fvVar;
+        this.a = xl5Var;
     }
 
     @Override
-    public final void onScrollChange(View view, int i, int i2, int i3, int i4) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ypb ypbVar = ((o) ((al5) obj)).Q0;
-                if (ypbVar != null && ypbVar.w()) {
-                    ypbVar.v();
-                    return;
-                }
-                return;
-            default:
-                ra4 ra4Var = (ra4) obj;
-                float f = ra4Var.S;
-                if (f <= 0.0f || f >= 1.0f) {
-                    if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < ra4Var.P; i5++) {
-                            if (ra4Var.j(i5)) {
-                            }
-                        }
-                        return;
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        fv fvVar;
+        TL_iv.pageBlockPreformatted pageblockpreformatted;
+        super.onScrollChanged(i, i2, i3, i4);
+        xl5 xl5Var = this.a;
+        if (xl5Var.d != null) {
+            xl5Var.d = null;
+            xl5Var.f = null;
+        }
+        fv fvVar2 = this.b;
+        TL_iv.pageBlockPreformatted pageblockpreformatted2 = fvVar2.f;
+        if (pageblockpreformatted2 != null && pageblockpreformatted2.diff && !fvVar2.n) {
+            cx cxVar = fvVar2.b;
+            if (cxVar != null) {
+                cxVar.I = i;
+            }
+            if (fvVar2.getParent() instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) fvVar2.getParent();
+                for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
+                    View childAt = viewGroup.getChildAt(i5);
+                    if (childAt != fvVar2 && (childAt instanceof fv) && (pageblockpreformatted = (fvVar = (fv) childAt).f) != null && pageblockpreformatted.diff) {
+                        fvVar.n = true;
+                        fvVar.d.scrollTo(i, 0);
+                        fvVar.n = false;
                     }
-                    return;
                 }
-                ra4Var.requestLayout();
-                return;
+            }
         }
     }
 }

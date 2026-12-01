@@ -1,10 +1,17 @@
 package defpackage;
-public final class h6f {
-    public final q6f a;
-    public final nod b;
+public final class h6f implements dv7 {
+    public static final h6f a = new Object();
 
-    public h6f(ylc ylcVar) {
-        this.a = (q6f) ylcVar.b;
-        this.b = (nod) ylcVar.c;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,69 +1,12 @@
 package defpackage;
+public final class ykb {
+    public final float a;
+    public final float b;
+    public final float c;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.LaunchActivity;
-public final class ykb extends ViewGroup {
-    public final LaunchActivity a;
-    public final Rect b;
-    public View c;
-    public int d;
-    public int e;
-    public boolean f;
-
-    public ykb(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.b = new Rect();
-        this.a = launchActivity;
-        setWillNotDraw(false);
-    }
-
-    public final void a(View view, Rect rect) {
-        View view2 = this.c;
-        if (view2 != null && view2 != view) {
-            removeView(view2);
-        }
-        this.c = view;
-        Rect rect2 = this.b;
-        if (rect != null) {
-            rect2.set(rect);
-        } else {
-            rect2.setEmpty();
-        }
-        if (view != null && view.getParent() != this) {
-            hl.C2(view);
-            addView(view);
-        }
-        requestLayout();
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.c != null && this.f) {
-            canvas.drawColor(-16777216);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.c == null) {
-            return;
-        }
-        if (!this.f) {
-            Rect rect = this.b;
-            if (!rect.isEmpty()) {
-                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
-                return;
-            }
-        }
-        this.c.layout(0, 0, i3 - i, i4 - i2);
-    }
-
-    @Override
-    public final void onMeasure(int r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ykb.onMeasure(int, int):void");
+    public ykb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

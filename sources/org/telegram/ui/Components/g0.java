@@ -50,26 +50,26 @@ public final class g0 implements TextWatcher {
         int length = obj.length();
         ThemeEditorView.EditorAlert editorAlert = this.a.c;
         if (length != 0) {
-            n34 n34Var = editorAlert.o1;
-            if (n34Var != null) {
-                n34Var.setText(xd6.M0(2131747890, null));
+            j44 j44Var = editorAlert.k1;
+            if (j44Var != null) {
+                j44Var.setText(ue6.M0(2131747890, null));
             }
         } else {
-            xa9 adapter = editorAlert.m1.getAdapter();
+            yb9 adapter = editorAlert.i1.getAdapter();
             ThemeEditorView.EditorAlert editorAlert2 = this.a.c;
-            if (adapter != editorAlert2.r1) {
-                int E0 = editorAlert2.E0();
-                this.a.c.o1.setText(xd6.M0(2131747953, null));
-                this.a.c.o1.c();
+            if (adapter != editorAlert2.n1) {
+                int y0 = editorAlert2.y0();
+                this.a.c.k1.setText(ue6.M0(2131747953, null));
+                this.a.c.k1.c();
                 ThemeEditorView.EditorAlert editorAlert3 = this.a.c;
-                editorAlert3.m1.setAdapter(editorAlert3.r1);
-                this.a.c.r1.f();
-                if (E0 > 0) {
-                    this.a.c.q1.g1(0, -E0);
+                editorAlert3.i1.setAdapter(editorAlert3.n1);
+                this.a.c.n1.f();
+                if (y0 > 0) {
+                    this.a.c.m1.g1(0, -y0);
                 }
             }
         }
-        d0 d0Var = this.a.c.s1;
+        d0 d0Var = this.a.c.o1;
         if (d0Var != null && !obj.equals(d0Var.n)) {
             d0Var.n = obj;
             if (d0Var.h != null) {
@@ -79,15 +79,15 @@ public final class g0 implements TextWatcher {
             if (obj.length() == 0) {
                 d0Var.e.clear();
                 ThemeEditorView.EditorAlert editorAlert4 = d0Var.r;
-                int i = ThemeEditorView.EditorAlert.G1;
-                editorAlert4.z1 = editorAlert4.E0();
+                int i = ThemeEditorView.EditorAlert.C1;
+                editorAlert4.v1 = editorAlert4.y0();
                 d0Var.d = -1;
                 d0Var.f();
                 return;
             }
             int i2 = d0Var.d + 1;
             d0Var.d = i2;
-            d0Var.h = new o69(d0Var, obj, i2, (byte) 24);
+            d0Var.h = new n79(d0Var, obj, i2, (byte) 24);
             Utilities.g.d(d0Var.h, 300L);
         }
     }

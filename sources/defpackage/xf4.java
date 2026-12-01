@@ -1,28 +1,43 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class xf4 extends FrameLayout {
-    public ImageView a;
-    public TextView b;
-    public int c;
-    public boolean d;
-    public Boolean e;
+import android.widget.PopupWindow;
+public final class xf4 implements PopupWindow.OnDismissListener {
+    public final byte a;
+    public final FrameLayout b;
+    public final View c;
+    public final ViewTreeObserver.OnPreDrawListener d;
+    public final ViewGroup e;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        TextView textView = this.b;
-        super.onDraw(canvas);
-        if (this.d) {
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), xrb.j0);
-        }
+    public xf4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
+        this.a = b;
+        this.e = viewGroup;
+        this.c = view;
+        this.b = frameLayout;
+        this.d = onPreDrawListener;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(48.0f), 1073741824));
+    public final void onDismiss() {
+        byte b = this.a;
+        View view = this.c;
+        ViewGroup viewGroup = this.e;
+        switch (b) {
+            case 0:
+                ((fg4) viewGroup).y = null;
+                m81 m81Var = (m81) view;
+                m81Var.animate().cancel();
+                m81Var.animate().alpha(0.0f).setDuration(150L).setListener(new rh2(this, (byte) 22));
+                return;
+            default:
+                ((l86) viewGroup).s = null;
+                m81 m81Var2 = (m81) view;
+                m81Var2.animate().cancel();
+                m81Var2.animate().alpha(0.0f).setDuration(150L).setListener(new fd5(this, (byte) 12));
+                return;
+        }
     }
 }

@@ -1,73 +1,81 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.widget.ImageView;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import org.telegram.messenger.video.VideoFramesRewinder;
+import org.telegram.messenger.video.VideoPlayerRewinder;
 import org.telegram.ui.PhotoViewer;
-public final class hg8 extends ImageView {
-    public static final int r = 0;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public jjc e;
-    public final v43 f;
-    public ValueAnimator h;
-    public final PhotoViewer n;
+public final class hg8 extends VideoPlayerRewinder {
+    public final PhotoViewer a;
 
-    public hg8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.n = photoViewer;
-        this.a = 0;
-        this.b = false;
-        this.c = false;
-        this.d = false;
-        this.f = v43.i;
-        setAlpha(0.0f);
+    public hg8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
+        super(videoFramesRewinder);
+        this.a = photoViewer;
     }
 
-    public final void a() {
-        PhotoViewer photoViewer = this.n;
-        jjc jjcVar = photoViewer.G2;
-        if (jjcVar != null && jjcVar.U() != -9223372036854775807L) {
-            long max = Math.max(0L, photoViewer.G2.U() - photoViewer.G2.S());
-            float max2 = 1.0f - Math.max(Math.min(((float) max) / 250.0f, 1.0f), 0.0f);
-            if (max2 <= 0.0f) {
-                ValueAnimator valueAnimator = this.h;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.h = null;
-                }
-                setAlpha(0.0f);
-                return;
-            }
-            boolean c0 = photoViewer.G2.c0();
-            ValueAnimator valueAnimator2 = this.h;
-            if (c0) {
-                if (valueAnimator2 == null) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
-                    this.h = ofFloat;
-                    ofFloat.addUpdateListener(new p18(this, (byte) 7));
-                    this.h.setDuration(max);
-                    this.h.setInterpolator(this.f);
-                    this.h.start();
-                    setAlpha(max2);
-                    return;
-                }
-                return;
-            }
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.h = null;
-            }
-            setAlpha(max2);
-            return;
+    @Override
+    public final void onRewindCanceled() {
+        wn4 wn4Var;
+        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.h1(obtain);
+        photoViewer.A1.d(false);
+        yi8 yi8Var = photoViewer.V8;
+        if (yi8Var != null && (wn4Var = yi8Var.e) != null) {
+            wn4Var.I.d(false);
         }
-        ValueAnimator valueAnimator3 = this.h;
-        if (valueAnimator3 != null) {
-            valueAnimator3.cancel();
-            this.h = null;
+    }
+
+    @Override
+    public final void onRewindStart(boolean z) {
+        wn4 wn4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A1.c(false);
+        boolean z2 = !z;
+        photoViewer.A1.b(z2);
+        photoViewer.A1.d(true);
+        photoViewer.f0.invalidate();
+        yi8 yi8Var = photoViewer.V8;
+        if (yi8Var != null && (wn4Var = yi8Var.e) != null) {
+            sjc sjcVar = wn4Var.I;
+            sjcVar.c(false);
+            sjcVar.b(z2);
+            sjcVar.d(true);
+            un4 un4Var = wn4Var.q;
+            if (un4Var != null) {
+                un4Var.invalidate();
+            }
+            nn4 nn4Var = wn4Var.o;
+            if (nn4Var != null) {
+                nn4Var.invalidate();
+            }
         }
-        setAlpha(0.0f);
+    }
+
+    @Override
+    public final void updateRewindProgressUi(long j, float f, boolean z) {
+        wn4 wn4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A1.e(Math.abs(j));
+        if (z) {
+            photoViewer.q3.h(false, f);
+            photoViewer.r3.invalidate();
+        }
+        yi8 yi8Var = photoViewer.V8;
+        if (yi8Var != null && (wn4Var = yi8Var.e) != null) {
+            wn4Var.I.e(0L);
+            if (z) {
+                wn4Var.L = f;
+                un4 un4Var = wn4Var.q;
+                if (un4Var != null) {
+                    un4Var.invalidate();
+                }
+                nn4 nn4Var = wn4Var.o;
+                if (nn4Var != null) {
+                    nn4Var.invalidate();
+                }
+            }
+        }
     }
 }

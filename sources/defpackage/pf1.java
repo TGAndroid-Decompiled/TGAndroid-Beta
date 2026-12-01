@@ -1,39 +1,14 @@
 package defpackage;
-public final class pf1 extends jb2 {
-    public int W;
-    public fv0 X;
-    public final yf1 Y;
+public final class pf1 implements ta9, f15 {
+    public final kg1 a;
 
-    public pf1(yf1 yf1Var, ra9 ra9Var, trb trbVar) {
-        super(null, ra9Var, trbVar);
-        this.Y = yf1Var;
-        this.W = -1;
+    @Override
+    public final void e() {
+        this.a.g1();
     }
 
     @Override
-    public final void N() {
-        super.N();
-        fv0 fv0Var = this.X;
-        if (fv0Var != null) {
-            hl.r(fv0Var);
-        }
-        fv0 fv0Var2 = new fv0(this, (byte) 24);
-        this.X = fv0Var2;
-        hl.d3(fv0Var2);
-    }
-
-    @Override
-    public final void V() {
-        if (this.W == -1) {
-            this.W = this.Y.getNotificationCenter().p(yf1.S0, this.W, false);
-        }
-        fv0 fv0Var = this.X;
-        if (fv0Var != null) {
-            hl.r(fv0Var);
-            this.X = null;
-        }
-        if (g11.a) {
-            ed4.b("admin logs chatItemAnimator disable notifications");
-        }
+    public final void o(int i) {
+        this.a.Q0(i);
     }
 }

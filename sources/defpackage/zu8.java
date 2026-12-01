@@ -1,40 +1,61 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
-public final class zu8 implements View.OnClickListener {
-    public final byte a;
-    public final lv8 b;
+public final class zu8 extends jl {
+    public final ProfileActivity V0;
 
-    public zu8(lv8 lv8Var, byte b) {
-        this.a = b;
-        this.b = lv8Var;
+    public zu8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.V0 = profileActivity;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        lv8 lv8Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = lv8Var.e;
-                profileActivity.getMessagesController().G3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
-                return;
-            default:
-                ProfileActivity profileActivity2 = lv8Var.e;
-                profileActivity2.S4 = !profileActivity2.S4;
-                if (!profileActivity2.R4) {
-                    profileActivity2.R4 = true;
-                }
-                profileActivity2.i3();
-                view.requestLayout();
-                profileActivity2.d.g(profileActivity2.P3);
-                int i = profileActivity2.r6;
-                if (i >= 0) {
-                    profileActivity2.c.g1(i, profileActivity2.s6 - profileActivity2.a.getPaddingTop());
-                    return;
-                }
-                return;
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        RectF rectF = ProfileActivity.Z6;
+        this.V0.H1();
+    }
+
+    @Override
+    public final void setTextColor(int i) {
+        int p1;
+        ProfileActivity profileActivity = this.V0;
+        profileActivity.K5 = i;
+        int f = yn2.f(profileActivity.G5, i, zsb.v0(zsb.y6, profileActivity.A0));
+        super.setTextColor(f);
+        vw8 vw8Var = profileActivity.F6;
+        if (vw8Var != null && vw8Var.c != (p1 = zsb.p1(1.4f, zsb.a(-0.02f, 0.15f, f)))) {
+            vw8Var.c = p1;
+            vw8Var.invalidateSelf();
+        }
+    }
+
+    @Override
+    public final void setTranslationX(float f) {
+        super.setTranslationX(f);
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.V0;
+        profileActivity.k2();
+        f0b f0bVar = profileActivity.T;
+        if (f0bVar != null) {
+            f0bVar.setTranslationX(f - profileActivity.k2());
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.V0;
+        if (profileActivity.T != null) {
+            gl.M(3.0f);
+            profileActivity.T.getVisibilityFactor();
+        }
+        f0b f0bVar = profileActivity.T;
+        if (f0bVar != null) {
+            f0bVar.setTranslationY(f - gl.M(5.0f));
         }
     }
 }

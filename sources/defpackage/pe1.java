@@ -1,35 +1,26 @@
 package defpackage;
-
-import android.app.Activity;
-import android.content.Context;
-public final class pe1 extends te1 {
-    public final byte K = 1;
-    public final qa9 L;
-
-    public pe1(qe1 qe1Var, Activity activity, trb trbVar) {
-        super(activity, trbVar);
-        this.L = qe1Var;
-        this.a = true;
-    }
+public final class pe1 extends njb implements Comparable {
+    public long s;
 
     @Override
-    public final String getUsernameEditable() {
-        byte b = this.K;
-        qa9 qa9Var = this.L;
-        switch (b) {
-            case 0:
-                return ((qe1) qa9Var).c.r;
-            default:
-                l7 l7Var = ((aa2) qa9Var).c.i3.b;
-                if (l7Var == null) {
-                    return null;
-                }
-                return l7Var.getText().toString();
+    public final int compareTo(Object obj) {
+        pe1 pe1Var = (pe1) obj;
+        if (isEndOfStream() != pe1Var.isEndOfStream()) {
+            if (isEndOfStream()) {
+                return 1;
+            }
+            return -1;
         }
-    }
-
-    public pe1(aa2 aa2Var, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.L = aa2Var;
+        long j = this.e - pe1Var.e;
+        if (j == 0) {
+            j = this.s - pe1Var.s;
+            if (j == 0) {
+                return 0;
+            }
+        }
+        if (j > 0) {
+            return 1;
+        }
+        return -1;
     }
 }

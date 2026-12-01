@@ -1,78 +1,70 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
-public final class c21 extends v86 {
-    public final byte M;
+import android.view.ViewGroup;
+public abstract class c21 extends l21 {
+    private b21 button;
+    private int childrenMeasuredWidth;
+    vsb resourcesProvider;
+    public a31 timerView;
+    private boolean wrapWidth;
 
-    public c21(Context context, trb trbVar, byte b) {
-        super(context, trbVar);
-        this.M = b;
+    public c21(Context context, vsb vsbVar) {
+        super(context, vsbVar);
+        this.resourcesProvider = vsbVar;
+    }
+
+    public b21 getButton() {
+        return this.button;
     }
 
     @Override
-    public final int a() {
-        switch (this.M) {
-            case 5:
-                return 3;
-            default:
-                return super.a();
+    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        b21 b21Var = this.button;
+        if (b21Var != null && view != b21Var) {
+            i2 = m00.A(12.0f, b21Var.getMeasuredWidth(), i2);
+        }
+        super.measureChildWithMargins(view, i, i2, i3, i4);
+        if (view != this.button) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
         }
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.M) {
-            case 3:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 4:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 5:
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-            case 6:
-                if (getAlpha() < 0.9f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+    public void onMeasure(int i, int i2) {
+        this.childrenMeasuredWidth = 0;
+        if (this.wrapWidth) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+        }
+        super.onMeasure(i, i2);
+        if (this.button != null && View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.M) {
-            case 7:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public void setButton(b21 b21Var) {
+        b21 b21Var2 = this.button;
+        if (b21Var2 != null) {
+            removeCallback(b21Var2);
+            removeView(this.button);
+        }
+        this.button = b21Var;
+        if (b21Var != null) {
+            addCallback(b21Var);
+            addView(b21Var, 0, rxe.h(-2.0f, -2.0f, 8388629));
         }
     }
 
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.M) {
-            case 0:
-                super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 1:
-                super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 2:
-                super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            default:
-                super.setText(charSequence, bufferType);
-                return;
-        }
+    public void setTimer() {
+        a31 a31Var = new a31(getContext(), this.resourcesProvider);
+        this.timerView = a31Var;
+        a31Var.b = 5000L;
+        addView(a31Var, rxe.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public void setWrapWidth() {
+        this.wrapWidth = true;
     }
 }

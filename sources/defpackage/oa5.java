@@ -1,84 +1,73 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class oa5 extends LinearLayout {
-    public final byte a = 1;
-    public final LinearLayout b;
-    public final LinearLayout c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class oa5 extends tv3 {
+    public final jc5 d0;
 
-    public oa5(Context context) {
-        super(context);
-        setOrientation(0);
-        setGravity(17);
-        setPadding(hl.M(3.0f), hl.M(3.0f), hl.M(3.0f), hl.M(3.0f));
-        LinearLayout a = a(2131232339, xd6.M0(2131745990, null));
-        this.c = a;
-        addView(a, rwe.o(-2, -1));
-        LinearLayout a2 = a(2131231735, xd6.M0(2131751292, null));
-        this.b = a2;
-        addView(a2, rwe.o(-2, -1));
+    public oa5(jc5 jc5Var, LaunchActivity launchActivity, pb5 pb5Var, e eVar, vsb vsbVar) {
+        super(launchActivity, pb5Var, eVar, 5, true, vsbVar);
+        this.d0 = jc5Var;
     }
 
-    public final LinearLayout a(int i, String str) {
-        Context context = getContext();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(17);
-        linearLayout.setPadding(hl.M(25.0f), hl.M(7.0f), hl.M(25.0f), hl.M(7.0f));
-        linearLayout.addView(se4.k(context, i), rwe.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
-        TextView textView = new TextView(context);
-        textView.setGravity(16);
-        textView.setText(str);
-        textView.setTextSize(2, 14.0f);
-        textView.setSingleLine(true);
-        textView.setTextColor(-1);
-        linearLayout.addView(textView, rwe.o(-2, -2));
-        c3f.a(linearLayout);
-        return linearLayout;
+    @Override
+    public final void C() {
+        this.d0.b.requestApplyInsets();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == getEditText()) {
+            canvas.save();
+            jc5 jc5Var = this.d0;
+            jc5Var.w1.getEditText().setTranslationY(view.getMeasuredHeight() - jc5Var.m5.f);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        w34 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.d0.b.getPaddingBottom());
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        LinearLayout linearLayout = this.c;
-        LinearLayout linearLayout2 = this.b;
-        switch (b) {
-            case 0:
-                linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE), 0);
-                if (linearLayout != null) {
-                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout2.getMeasuredWidth(), 1073741824), 0);
-                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredHeight() + linearLayout2.getMeasuredHeight());
-                    return;
-                }
-                setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout2.getMeasuredHeight());
-                return;
-            default:
-                ViewGroup.LayoutParams layoutParams = linearLayout2.getLayoutParams();
-                ViewGroup.LayoutParams layoutParams2 = linearLayout2.getLayoutParams();
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                int paddingRight = getPaddingRight() + getPaddingLeft();
-                int paddingTop = getPaddingTop();
-                int max = Math.max(0, size - paddingRight);
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - (getPaddingBottom() + paddingTop)), 1073741824);
-                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE);
-                linearLayout2.measure(makeMeasureSpec2, makeMeasureSpec);
-                linearLayout.measure(makeMeasureSpec2, makeMeasureSpec);
-                int min = Math.min(Math.max(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredWidth()), max / 2);
-                layoutParams2.width = min;
-                layoutParams.width = min;
-                super.onMeasure(i, i2);
-                return;
+        super.onMeasure(i, i2);
+        z94 z94Var = this.d0.m5;
+        if (z94Var.f == 0.0f) {
+            z94Var.c(getMeasuredHeight());
+        } else {
+            z94Var.a(getMeasuredHeight());
         }
     }
 
-    public oa5(Context context, LinearLayout linearLayout, LinearLayout linearLayout2) {
-        super(context);
-        this.b = linearLayout;
-        this.c = linearLayout2;
+    @Override
+    public final void r() {
+        int i;
+        if (this.e) {
+            i = Math.max(0, getEmojiPadding());
+        } else if (this.N) {
+            i = Math.max(0, getKeyboardHeight());
+        } else {
+            i = 0;
+        }
+        l8d l8dVar = this.d0.s3;
+        if (i > 0) {
+            l8dVar.g(i);
+        } else {
+            l8dVar.i(false);
+        }
     }
 }

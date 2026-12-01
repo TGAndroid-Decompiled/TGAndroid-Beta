@@ -1,16 +1,17 @@
 package defpackage;
-public final class r2e extends o23 {
-    public final ui7 b;
+public final class r2e implements dv7 {
+    public static final r2e a = new Object();
 
-    public r2e(ui7 ui7Var) {
-        super((byte) 4);
-        this.b = ui7Var;
+    static {
+        ksb.z(ksb.o(ohd.class, new lgd(1)));
     }
 
     @Override
-    public final Object a(Object obj) {
-        xnf b = fof.b();
-        ui7 ui7Var = this.b;
-        return new cwe(ui7Var, (bib) obj, b, new ylc(ui7Var.b(), (byte) 21));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
-public final class ei0 {
-    public final ls8 a;
-    public final String b;
 
-    public ei0(vz6 vz6Var) {
-        this.a = (ls8) vz6Var.b;
-        this.b = (String) vz6Var.c;
+import java.math.BigInteger;
+public abstract class ei0 {
+    public static final int a = 0;
+
+    static {
+        new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
     }
 }

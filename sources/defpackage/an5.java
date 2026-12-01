@@ -1,11 +1,10 @@
 package defpackage;
+public final class an5 {
+    public final double a;
+    public final double b;
 
-import android.os.IBinder;
-public final class an5 implements cn5 {
-    public IBinder a;
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public an5(double d, double d2) {
+        this.a = d;
+        this.b = d2;
     }
 }

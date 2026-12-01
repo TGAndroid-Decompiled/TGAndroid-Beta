@@ -1,18 +1,11 @@
 package defpackage;
+public abstract class izd implements tx0 {
+    @Override
+    public boolean b() {
+        return true;
+    }
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
-public abstract class izd {
-    public static Object a(Bundle bundle) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return t4.g(bundle);
-        }
-        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
-        if (Intent.class.isInstance(parcelable)) {
-            return parcelable;
-        }
-        return null;
+    @Override
+    public void a() {
     }
 }

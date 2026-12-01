@@ -1,12 +1,28 @@
 package defpackage;
-public final class nh7 {
-    public int a;
-    public int b;
-    public final int c;
 
-    public nh7(int i, int i2, int i3) {
+import java.util.ArrayList;
+public final class nh7 implements Runnable {
+    public final byte a;
+    public final ui7 b;
+    public final int c;
+    public final ArrayList d;
+
+    public nh7(ui7 ui7Var, ArrayList arrayList, int i) {
+        this.a = (byte) 2;
+        this.b = ui7Var;
+        this.d = arrayList;
         this.c = i;
-        this.a = i2;
-        this.b = i3;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nh7.run():void");
+    }
+
+    public nh7(ui7 ui7Var, int i, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = ui7Var;
+        this.c = i;
+        this.d = arrayList;
     }
 }

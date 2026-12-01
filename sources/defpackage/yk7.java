@@ -1,62 +1,111 @@
 package defpackage;
 
-import android.content.Context;
-public final class yk7 extends t6a {
-    public final byte L;
-    public boolean M;
-    public final oy0 N;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class yk7 extends Drawable {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public final lm f;
 
-    public yk7(oy0 oy0Var, Context context, trb trbVar, byte b) {
-        super(context, trbVar);
-        this.L = b;
-        this.N = oy0Var;
+    public yk7() {
+        Path path = new Path();
+        this.a = path;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.f = new lm(new ja7(this, (byte) 4), 320L, q53.h, 0);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint2.setPathEffect(new CornerPathEffect(gl.O(2.0f)));
+        paint2.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        path.moveTo(-gl.O(3.75f), -gl.O(5.4166f));
+        path.lineTo(gl.O(3.75f), 0.0f);
+        path.lineTo(-gl.O(3.75f), gl.O(5.4166f));
+        path.close();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.L;
-        oy0 oy0Var = this.N;
-        switch (b) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                bl7 bl7Var = (bl7) oy0Var;
-                bl7Var.g2 = hl.M(64.0f) + getMeasuredHeight();
-                bl7Var.f2.G();
-                boolean z2 = this.M;
-                boolean z3 = bl7Var.d;
-                if (z2 != z3) {
-                    this.M = z3;
-                    if (z3) {
-                        ra9 ra9Var = bl7Var.n1;
-                        g76 g76Var = new g76(bl7Var.getContext(), 2, 0.6f);
-                        g76Var.a = 1;
-                        g76Var.p = hl.M(36.0f);
-                        ra9Var.getLayoutManager().v0(g76Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                qfc qfcVar = (qfc) oy0Var;
-                qfcVar.k2 = hl.M(64.0f) + getMeasuredHeight();
-                qfcVar.j2.G();
-                boolean z4 = this.M;
-                boolean z5 = qfcVar.d;
-                if (z4 != z5) {
-                    this.M = z5;
-                    if (z5) {
-                        ra9 ra9Var2 = qfcVar.n1;
-                        g76 g76Var2 = new g76(qfcVar.getContext(), 2, 0.6f);
-                        g76Var2.a = 1;
-                        g76Var2.p = hl.M(36.0f);
-                        ra9Var2.getLayoutManager().v0(g76Var2);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float O = gl.O(1.66f);
+        Paint paint = this.b;
+        paint.setStrokeWidth(O);
+        float O2 = gl.O(3.32f);
+        Paint paint2 = this.d;
+        paint2.setStrokeWidth(O2);
+        float d = this.f.d(this.e);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float O3 = gl.O(10.66f);
+        RectF rectF = gl.P;
+        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
+        canvas.drawRoundRect(rectF, gl.O(8.33f), gl.O(8.33f), paint);
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas.saveLayerAlpha(rectF, 255, 31);
+        } else {
+            canvas.save();
         }
+        canvas.save();
+        canvas.translate(gl.O(1.0f) + centerX, centerY - gl.O(0.5f));
+        canvas.drawPath(this.a, this.c);
+        canvas.restore();
+        if (i > 0) {
+            if (this.e) {
+                canvas2 = canvas;
+                canvas2.drawLine(centerX - gl.O(8.33f), centerY - gl.O(8.33f), pp1.e(16.66f, d, centerX - gl.O(8.33f)), pp1.e(16.66f, d, centerY - gl.O(8.33f)), paint2);
+                canvas2.drawLine(centerX - gl.O(8.33f), centerY - gl.O(8.33f), pp1.e(16.66f, d, centerX - gl.O(8.33f)), pp1.e(16.66f, d, centerY - gl.O(8.33f)), paint);
+            } else {
+                canvas2 = canvas;
+                canvas2.drawLine(gl.O(8.33f) + centerX, gl.O(8.33f) + centerY, (gl.O(8.33f) + centerX) - (gl.O(16.66f) * d), (gl.O(8.33f) + centerY) - (gl.O(16.66f) * d), paint2);
+                canvas2.drawLine(gl.O(8.33f) + centerX, gl.O(8.33f) + centerY, (gl.O(8.33f) + centerX) - (gl.O(16.66f) * d), (gl.O(8.33f) + centerY) - (gl.O(16.66f) * d), paint);
+            }
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

@@ -1,140 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-public final class ko6 extends yma {
-    public final lo6 x2;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+public final class ko6 {
+    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
+    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
+    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
+    public final ArrayList a = new ArrayList(0);
+    public hl5 b = new hl5("", 0, Collections.EMPTY_MAP, null);
+    public boolean c;
+    public boolean d;
 
-    public ko6(lo6 lo6Var, Context context, long j, qma qmaVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, lo6 lo6Var2, jo6 jo6Var, trb trbVar, ll0 ll0Var) {
-        super(context, j, qmaVar, 0, null, chatFull, userFull, i, 0, lo6Var2, jo6Var, 0, trbVar, ll0Var);
-        this.x2 = lo6Var;
+    public ko6(tff tffVar, tk2 tk2Var) {
     }
 
-    @Override
-    public final boolean H() {
-        lo6 lo6Var = this.x2;
-        if (!lo6Var.c0() && lo6Var.a != 3) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void J0(SparseArray sparseArray) {
+    public static Map a(wyb wybVar) {
         boolean z;
-        int size = sparseArray.size();
-        lo6 lo6Var = this.x2;
-        lo6Var.w = sparseArray;
-        d51 d51Var = lo6Var.O;
-        if (d51Var != null) {
-            if (size > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            d51Var.setEnabled(z);
-            lo6Var.O.c(size, true);
-            if (lo6Var.S.getClosestTab() == 8) {
-                lo6Var.O.i(xd6.G(size, "ArchiveStories", new Object[0]), true, true);
-            }
-        }
-    }
-
-    @Override
-    public final void R0(boolean z) {
-        lo6 lo6Var = this.x2;
-        hl.z2(lo6Var.getParentActivity(), lo6.Z(lo6Var));
-    }
-
-    @Override
-    public final void S0() {
-        super.S0();
-        this.x2.e0();
-    }
-
-    @Override
-    public final void T0(float f) {
-        int i;
-        lo6 lo6Var = this.x2;
-        if (lo6Var.a != 1) {
-            return;
-        }
-        if (Math.round(f - 8.0f) > 0) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        ql6 ql6Var = lo6Var.K;
-        if (ql6Var != null && lo6Var.M != i) {
-            lo6Var.M = i;
-            ql6Var.r(lo6Var.L[i], true);
-        }
-        lo6Var.f0(true);
-    }
-
-    @Override
-    public final int getInitialTab() {
-        return this.x2.T;
-    }
-
-    @Override
-    public final String getStoriesHashtag() {
-        return this.x2.h;
-    }
-
-    @Override
-    public final String getStoriesHashtagUsername() {
-        return this.x2.n;
-    }
-
-    @Override
-    public final boolean h0() {
-        lo6 lo6Var = this.x2;
-        if (lo6Var.a == 0 && lo6Var.e == lo6Var.getUserConfig().e() && lo6Var.f == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean i0() {
-        return this.x2.c0();
-    }
-
-    @Override
-    public final boolean k0() {
-        if (this.x2.a == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void l1(boolean z) {
-        if (this.F1 != z) {
-            super.l1(z);
-            lo6 lo6Var = this.x2;
-            if (lo6Var.c0()) {
-                if (z) {
-                    r1(null);
+        ry ryVar = wybVar.m;
+        int i = ryVar.a;
+        if (i > 0) {
+            HashMap hashMap = new HashMap(i);
+            int i2 = 0;
+            while (true) {
+                if (i2 < ryVar.a) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                this.P1 = z;
+                if (z) {
+                    String str = ryVar.c[i2];
+                    String str2 = ryVar.b[i2];
+                    if (str == null) {
+                        str = "";
+                    }
+                    ?? obj = new Object();
+                    if (str2 != null) {
+                        obj.a = str2.trim();
+                        if (str2.length() != 0) {
+                            obj.b = str;
+                            obj.c = ryVar;
+                            i2++;
+                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
+                        } else {
+                            te6.j("String must not be empty");
+                            return null;
+                        }
+                    } else {
+                        te6.j("Object must not be null");
+                        return null;
+                    }
+                } else {
+                    return DesugarCollections.unmodifiableMap(hashMap);
+                }
             }
-            fm0 fm0Var = lo6Var.P;
-            if (fm0Var != null) {
-                fm0Var.a(z, true);
-            }
+        } else {
+            return Collections.EMPTY_MAP;
         }
     }
 
-    @Override
-    public final boolean q() {
-        return !this.x2.c0();
-    }
-
-    @Override
-    public final boolean s0() {
-        return this.x2.c0();
+    public final void b(java.lang.Appendable r17, java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ko6.b(java.lang.Appendable, java.lang.String):void");
     }
 }

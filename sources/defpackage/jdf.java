@@ -1,50 +1,30 @@
 package defpackage;
-public final class jdf extends aof {
+public final class jdf extends zof {
     private static final jdf zzb;
     private int zzd;
     private int zze;
-    private int zzf;
+    private boolean zzf;
     private int zzg;
-    private int zzh;
-    private int zzi;
+    private boolean zzh;
+    private hpf zzi;
+    private hpf zzj;
+    private String zzk;
 
     static {
-        ?? aofVar = new aof();
-        zzb = aofVar;
-        aof.e(jdf.class, aofVar);
+        jdf jdfVar = new jdf();
+        zzb = jdfVar;
+        zof.e(jdf.class, jdfVar);
     }
 
-    public static hdf l() {
-        return (hdf) zzb.j();
-    }
-
-    public static void m(jdf jdfVar, int i) {
-        jdfVar.zzd |= 2;
-        jdfVar.zzf = i;
-    }
-
-    public static void n(jdf jdfVar, int i) {
-        jdfVar.zzd |= 4;
-        jdfVar.zzg = i;
-    }
-
-    public static void o(jdf jdfVar, int i) {
-        jdfVar.zzd |= 8;
-        jdfVar.zzh = i;
-    }
-
-    public static void p(jdf jdfVar, int i) {
-        jdfVar.zzd |= 16;
-        jdfVar.zzi = i;
-    }
-
-    public static void q(jdf jdfVar, int i) {
-        jdfVar.zze = i - 1;
-        jdfVar.zzd |= 1;
+    public jdf() {
+        vqf vqfVar = vqf.d;
+        this.zzi = vqfVar;
+        this.zzj = vqfVar;
+        this.zzk = "";
     }
 
     @Override
-    public final Object h(int i, aof aofVar) {
+    public final Object h(int i, zof zofVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -55,11 +35,11 @@ public final class jdf extends aof {
                         }
                         return zzb;
                     }
-                    return new znf(zzb);
+                    return new yof(zzb);
                 }
-                return new aof();
+                return new jdf();
             }
-            return new xpf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", hof.y, "zzf", "zzg", "zzh", "zzi"});
+            return new wqf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", ck7.h, "zzf", "zzg", tk2.r, "zzh", "zzi", cjf.class, "zzj", cjf.class, "zzk"});
         }
         return (byte) 1;
     }

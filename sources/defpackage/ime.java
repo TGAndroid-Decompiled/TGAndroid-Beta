@@ -1,15 +1,30 @@
 package defpackage;
-public final class ime implements cu7 {
-    public static final ime a = new Object();
-    public static final ub4 b = new ub4("maxLabels", b00.n(irb.r(qtd.class, new isd(1))));
-    public static final ub4 c = new ub4("confidenceThreshold", b00.n(irb.r(qtd.class, new isd(2))));
-    public static final ub4 d = new ub4("customLocalModelOptions", b00.n(irb.r(qtd.class, new isd(3))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ime extends c4 {
+    public static final Parcelable.Creator<ime> CREATOR = new w8e((byte) 29);
+    public final String a;
+    public final String b;
+    public final float c;
+    public final int d;
+
+    public ime(float f, int i, String str, String str2) {
+        this.b = str2;
+        this.c = f;
+        this.a = str;
+        this.d = i;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, null);
-        du7Var.a(c, ((q6f) obj).a);
-        du7Var.a(d, null);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.l(parcel, 2, this.b);
+        u3f.q(parcel, 3, 4);
+        parcel.writeFloat(this.c);
+        u3f.l(parcel, 4, this.a);
+        u3f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        u3f.s(parcel, r);
     }
 }

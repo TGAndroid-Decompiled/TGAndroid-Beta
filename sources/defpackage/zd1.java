@@ -1,180 +1,92 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-public final class zd1 {
-    public static final boolean[] A;
-    public static final int[] B;
-    public static final int[] C;
-    public static final int[] D;
-    public static final int[] E;
-    public static final int v = c(2, 2, 2, 0);
-    public static final int w;
-    public static final int[] x;
-    public static final int[] y;
-    public static final int[] z;
-    public final ArrayList a = new ArrayList();
-    public final SpannableStringBuilder b = new SpannableStringBuilder();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
+public final class zd1 extends c4 {
+    public static final Parcelable.Creator<zd1> CREATOR;
+    public static final hxe H = new hxe(false);
+    public static final t6f I = new t6f(0);
+    public static final xd1 J;
+    public final boolean E;
+    public final hxe F;
+    public t6f G;
+    public final String a;
+    public final ArrayList b;
+    public final boolean c;
+    public final h56 d;
+    public final boolean e;
+    public final xd1 f;
+    public final boolean h;
+    public final double n;
+    public final boolean r;
+    public final boolean s;
+    public final boolean w;
+    public final ArrayList x;
+    public final boolean y;
 
     static {
-        int c = c(0, 0, 0, 0);
-        w = c;
-        int c2 = c(0, 0, 0, 3);
-        x = new int[]{0, 0, 0, 0, 0, 2, 0};
-        y = new int[]{0, 0, 0, 0, 0, 0, 2};
-        z = new int[]{3, 3, 3, 3, 3, 3, 1};
-        A = new boolean[]{false, false, false, true, true, true, false};
-        B = new int[]{c, c2, c, c, c2, c, c};
-        C = new int[]{0, 1, 2, 3, 4, 3, 4};
-        D = new int[]{0, 0, 0, 0, 0, 3, 3};
-        E = new int[]{c, c, c, c, c, c2, c2};
+        new qs7(qs7.Z, qs7.a0, 10000L, null, h0f.a("smallIconDrawableResId"), h0f.a("stopLiveStreamDrawableResId"), h0f.a("pauseDrawableResId"), h0f.a("playDrawableResId"), h0f.a("skipNextDrawableResId"), h0f.a("skipPrevDrawableResId"), h0f.a("forwardDrawableResId"), h0f.a("forward10DrawableResId"), h0f.a("forward30DrawableResId"), h0f.a("rewindDrawableResId"), h0f.a("rewind10DrawableResId"), h0f.a("rewind30DrawableResId"), h0f.a("disconnectDrawableResId"), h0f.a("notificationImageSizeDimenResId"), h0f.a("castingToDeviceStringResId"), h0f.a("stopLiveStreamStringResId"), h0f.a("pauseStringResId"), h0f.a("playStringResId"), h0f.a("skipNextStringResId"), h0f.a("skipPrevStringResId"), h0f.a("forwardStringResId"), h0f.a("forward10StringResId"), h0f.a("forward30StringResId"), h0f.a("rewindStringResId"), h0f.a("rewind10StringResId"), h0f.a("rewind30StringResId"), h0f.a("disconnectStringResId"), null, false, false);
+        J = new xd1("com.google.android.gms.cast.framework.media.MediaIntentReceiver", null, null, null, false, false);
+        CREATOR = new haf((byte) 7);
     }
 
-    public zd1() {
-        d();
+    public zd1(String str, ArrayList arrayList, boolean z, h56 h56Var, boolean z2, xd1 xd1Var, boolean z3, double d, boolean z4, boolean z5, boolean z6, ArrayList arrayList2, boolean z7, boolean z8, hxe hxeVar, t6f t6fVar) {
+        this.a = true == TextUtils.isEmpty(str) ? "" : str;
+        int size = arrayList == null ? 0 : arrayList.size();
+        ArrayList arrayList3 = new ArrayList(size);
+        this.b = arrayList3;
+        if (size > 0) {
+            arrayList3.addAll(arrayList);
+        }
+        this.c = z;
+        this.d = h56Var == null ? new h56() : h56Var;
+        this.e = z2;
+        this.f = xd1Var;
+        this.h = z3;
+        this.n = d;
+        this.r = z4;
+        this.s = z5;
+        this.w = z6;
+        this.x = arrayList2;
+        this.y = z7;
+        this.E = z8;
+        this.F = hxeVar;
+        this.G = t6fVar;
     }
 
-    public static int c(int r4, int r5, int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zd1.c(int, int, int, int):int");
-    }
-
-    public final void a(char c) {
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (c == '\n') {
-            SpannableString b = b();
-            ArrayList arrayList = this.a;
-            arrayList.add(b);
-            spannableStringBuilder.clear();
-            if (this.o != -1) {
-                this.o = 0;
-            }
-            if (this.p != -1) {
-                this.p = 0;
-            }
-            if (this.q != -1) {
-                this.q = 0;
-            }
-            if (this.s != -1) {
-                this.s = 0;
-            }
-            while (true) {
-                if (arrayList.size() < this.j && arrayList.size() < 15) {
-                    this.u = arrayList.size();
-                    return;
-                }
-                arrayList.remove(0);
-            }
-        } else {
-            spannableStringBuilder.append(c);
-        }
-    }
-
-    public final SpannableString b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.b);
-        int length = spannableStringBuilder.length();
-        if (length > 0) {
-            if (this.o != -1) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, length, 33);
-            }
-            if (this.p != -1) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, length, 33);
-            }
-            if (this.q != -1) {
-                spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, length, 33);
-            }
-            if (this.s != -1) {
-                spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, length, 33);
-            }
-        }
-        return new SpannableString(spannableStringBuilder);
-    }
-
-    public final void d() {
-        this.a.clear();
-        this.b.clear();
-        this.o = -1;
-        this.p = -1;
-        this.q = -1;
-        this.s = -1;
-        this.u = 0;
-        this.c = false;
-        this.d = false;
-        this.e = 4;
-        this.f = false;
-        this.g = 0;
-        this.h = 0;
-        this.i = 0;
-        this.j = 15;
-        this.k = 0;
-        this.l = 0;
-        this.m = 0;
-        int i = w;
-        this.n = i;
-        this.r = v;
-        this.t = i;
-    }
-
-    public final void e(boolean z2, boolean z3) {
-        int i = this.o;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (i != -1) {
-            if (!z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, spannableStringBuilder.length(), 33);
-                this.o = -1;
-            }
-        } else if (z2) {
-            this.o = spannableStringBuilder.length();
-        }
-        if (this.p != -1) {
-            if (!z3) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, spannableStringBuilder.length(), 33);
-                this.p = -1;
-            }
-        } else if (z3) {
-            this.p = spannableStringBuilder.length();
-        }
-    }
-
-    public final void f(int i, int i2) {
-        int i3 = this.q;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (i3 != -1 && this.r != i) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, spannableStringBuilder.length(), 33);
-        }
-        if (i != v) {
-            this.q = spannableStringBuilder.length();
-            this.r = i;
-        }
-        if (this.s != -1 && this.t != i2) {
-            spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, spannableStringBuilder.length(), 33);
-        }
-        if (i2 != w) {
-            this.s = spannableStringBuilder.length();
-            this.t = i2;
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.l(parcel, 2, this.a);
+        u3f.n(parcel, 3, DesugarCollections.unmodifiableList(this.b));
+        u3f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        u3f.k(parcel, 5, this.d, i);
+        u3f.q(parcel, 6, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        u3f.k(parcel, 7, this.f, i);
+        u3f.q(parcel, 8, 4);
+        parcel.writeInt(this.h ? 1 : 0);
+        u3f.q(parcel, 9, 8);
+        parcel.writeDouble(this.n);
+        u3f.q(parcel, 10, 4);
+        parcel.writeInt(this.r ? 1 : 0);
+        u3f.q(parcel, 11, 4);
+        parcel.writeInt(this.s ? 1 : 0);
+        u3f.q(parcel, 12, 4);
+        parcel.writeInt(this.w ? 1 : 0);
+        u3f.n(parcel, 13, DesugarCollections.unmodifiableList(this.x));
+        u3f.q(parcel, 14, 4);
+        parcel.writeInt(this.y ? 1 : 0);
+        u3f.q(parcel, 15, 4);
+        parcel.writeInt(0);
+        u3f.q(parcel, 16, 4);
+        parcel.writeInt(this.E ? 1 : 0);
+        u3f.k(parcel, 17, this.F, i);
+        u3f.k(parcel, 18, this.G, i);
+        u3f.s(parcel, r);
     }
 }

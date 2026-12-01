@@ -1,20 +1,37 @@
 package defpackage;
-public final class vle implements cu7 {
-    public static final vle a = new Object();
-    public static final ub4 b = new ub4("inferenceCommonLogEvent", b00.n(irb.r(qtd.class, new isd(1))));
-    public static final ub4 c = new ub4("options", b00.n(irb.r(qtd.class, new isd(2))));
-    public static final ub4 d = new ub4("imageInfo", b00.n(irb.r(qtd.class, new isd(3))));
-    public static final ub4 e = new ub4("labelCount", b00.n(irb.r(qtd.class, new isd(4))));
-    public static final ub4 f = new ub4("highestConfidence", b00.n(irb.r(qtd.class, new isd(5))));
+public abstract class vle {
+    public static final int[] a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        w5f w5fVar = (w5f) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, w5fVar.a);
-        du7Var.a(c, w5fVar.b);
-        du7Var.a(d, w5fVar.c);
-        du7Var.a(e, null);
-        du7Var.a(f, null);
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

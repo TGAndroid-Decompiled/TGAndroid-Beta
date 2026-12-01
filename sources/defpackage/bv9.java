@@ -1,208 +1,110 @@
 package defpackage;
 
-import android.app.ApplicationExitInfo;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.net.Uri;
-import android.util.Base64;
-import android.util.Log;
-import android.view.View;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpParameters;
-import org.webrtc.RtpReceiver;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class bv9 implements s84, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, sv9, xt2, fd, ssb, tsb, spa, tpa, Continuation, fw4 {
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.os.SystemClock;
+import android.provider.Settings;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class bv9 implements Runnable {
     public final byte a;
+    public final uv9 b;
 
-    public static ApplicationExitInfo c(Object obj) {
-        return (ApplicationExitInfo) obj;
-    }
-
-    public static void g(String str, Object obj, Throwable th) {
-        throw new RuntimeException(str + obj, th);
-    }
-
-    @Override
-    public final void a(int i, View view) {
-        int i2 = d1a.x;
-        ((d1a) view).setTextColor(i);
-    }
-
-    @Override
-    public final void accept(Object obj) {
-        ((nw9) obj).b.release();
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        byte[] decode;
-        Cursor rawQuery = ((SQLiteDatabase) obj).rawQuery("SELECT distinct t._id, t.backend_name, t.priority, t.extras FROM transport_contexts AS t, events AS e WHERE e.context_id = t._id", new String[0]);
-        try {
-            ArrayList arrayList = new ArrayList();
-            while (rawQuery.moveToNext()) {
-                wz6 a = ta0.a();
-                a.k0(rawQuery.getString(1));
-                a.d = dq8.b(rawQuery.getInt(2));
-                String string = rawQuery.getString(3);
-                if (string == null) {
-                    decode = null;
-                } else {
-                    decode = Base64.decode(string, 0);
-                }
-                a.c = decode;
-                arrayList.add(a.u());
-            }
-            return arrayList;
-        } finally {
-            rawQuery.close();
-        }
-    }
-
-    @Override
-    public final p84[] b(Uri uri, Map map) {
-        return new p84[]{new uc3()};
-    }
-
-    @Override
-    public final Object call(long j) {
-        RtpParameters lambda$getParameters$0;
-        String lambda$id$1;
-        String lambda$id$6;
-        RtpParameters lambda$getParameters$5;
-        List lambda$getStreams$3;
-        RtpTransceiver.RtpTransceiverDirection lambda$getCurrentDirection$4;
-        String lambda$getMid$1;
-        Boolean lambda$isStopped$2;
-        RtpTransceiver.RtpTransceiverDirection lambda$getDirection$3;
-        MediaStreamTrack.MediaType lambda$getMediaType$0;
-        switch (this.a) {
-            case 1:
-                lambda$getParameters$0 = RtpReceiver.lambda$getParameters$0(j);
-                return lambda$getParameters$0;
-            case 2:
-                lambda$id$1 = RtpReceiver.lambda$id$1(j);
-                return lambda$id$1;
-            case 3:
-                lambda$id$6 = RtpSender.lambda$id$6(j);
-                return lambda$id$6;
-            case 4:
-                lambda$getParameters$5 = RtpSender.lambda$getParameters$5(j);
-                return lambda$getParameters$5;
-            case 5:
-                lambda$getStreams$3 = RtpSender.lambda$getStreams$3(j);
-                return lambda$getStreams$3;
-            case 6:
-                lambda$getCurrentDirection$4 = RtpTransceiver.lambda$getCurrentDirection$4(j);
-                return lambda$getCurrentDirection$4;
-            case 7:
-            case 10:
-            default:
-                lambda$getMediaType$0 = RtpTransceiver.lambda$getMediaType$0(j);
-                return lambda$getMediaType$0;
-            case 8:
-                lambda$getMid$1 = RtpTransceiver.lambda$getMid$1(j);
-                return lambda$getMid$1;
-            case 9:
-                lambda$isStopped$2 = RtpTransceiver.lambda$isStopped$2(j);
-                return lambda$isStopped$2;
-            case 11:
-                lambda$getDirection$3 = RtpTransceiver.lambda$getDirection$3(j);
-                return lambda$getDirection$3;
-        }
-    }
-
-    @Override
-    public final void d(Object obj, float f) {
-        vba vbaVar = (vba) obj;
-        vbaVar.n = f;
-        vbaVar.invalidate();
-    }
-
-    @Override
-    public final int e(View view) {
-        return ((d1a) view).w;
-    }
-
-    @Override
-    public final float get(Object obj) {
-        return ((vba) obj).n;
-    }
-
-    @Override
-    public final Object k(Object obj) {
-        Integer num = (Integer) obj;
-        int i = dia.T2;
-        return 0;
-    }
-
-    @Override
-    public final void run(long j) {
-        switch (this.a) {
-            case 7:
-                RtpTransceiver.lambda$stop$6(j);
-                return;
-            case 10:
-                RtpTransceiver.lambda$stopInternal$8(j);
-                return;
-            default:
-                RtpTransceiver.lambda$stopStandard$9(j);
-                return;
-        }
-    }
-
-    @Override
-    public final Object then(Task task) {
-        boolean z;
-        if (task.isSuccessful()) {
-            d80 d80Var = (d80) task.getResult();
-            jfe jfeVar = jfe.b;
-            jfeVar.g("Crashlytics report successfully enqueued to DataTransport: " + d80Var.b);
-            File file = d80Var.c;
-            if (file.delete()) {
-                jfeVar.g("Deleted report file: " + file.getPath());
-            } else {
-                jfeVar.l("Crashlytics could not delete report file: " + file.getPath(), null);
-            }
-            z = true;
-        } else {
-            Log.w("FirebaseCrashlytics", "Crashlytics report could not be enqueued to DataTransport", task.getException());
-            z = false;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void u(id idVar, int i) {
-        switch (this.a) {
-            case 17:
-                idVar.dismiss();
-                return;
-            case 18:
-                idVar.dismiss();
-                return;
-            case 27:
-                return;
-            case 28:
-                idVar.dismiss();
-                return;
-            default:
-                idVar.dismiss();
-                return;
-        }
-    }
-
-    public bv9(byte b) {
+    public bv9(uv9 uv9Var, byte b) {
         this.a = b;
+        this.b = uv9Var;
     }
 
-    private final void h(id idVar, int i) {
+    @Override
+    public final void run() {
+        String str;
+        Bitmap bitmap;
+        byte b = this.a;
+        uv9 uv9Var = this.b;
+        switch (b) {
+            case 0:
+                uv9Var.e();
+                return;
+            case 1:
+                LaunchActivity launchActivity = uv9Var.a;
+                Typeface typeface = gl.a;
+                if (Settings.canDrawOverlays(launchActivity) && !zv9.e()) {
+                    zv9.f(launchActivity);
+                    return;
+                }
+                return;
+            case 2:
+                TextView textView = uv9Var.x;
+                if (!uv9Var.u0 && !uv9Var.J0) {
+                    if (ae2.w(14, uv9Var.d)) {
+                        textView.setText(gl.T2(ue6.M0(2131747886, null)));
+                    } else {
+                        TLRPC.Chat chat = uv9Var.d;
+                        if (chat != null) {
+                            str = chat.title;
+                        } else {
+                            str = "";
+                        }
+                        textView.setText(ue6.a0(null, null, 2131747885, str));
+                    }
+                    uv9Var.w.setVisibility(8);
+                    textView.setAlpha(0.0f);
+                    textView.setVisibility(0);
+                    vo8.s(textView.animate(), 1.0f, 150L);
+                    return;
+                }
+                return;
+            case 3:
+                if (!uv9Var.J0) {
+                    gl.e3(uv9Var.N0, 2000L);
+                    if (uv9Var.u0 && !uv9Var.T && !uv9Var.I0 && uv9Var.s0 && mb6.e(512) && (bitmap = uv9Var.n.getBitmap(4, 4)) != null) {
+                        int b2 = uv9.b(0, bitmap);
+                        int b3 = uv9.b(2, bitmap);
+                        bitmap.recycle();
+                        int i = uv9Var.z0;
+                        int i2 = uv9Var.A0;
+                        if (i != b2 || i2 != b3) {
+                            if (i == 0) {
+                                i = b2 & 16777215;
+                            }
+                            uv9Var.B0 = i;
+                            if (i2 == 0) {
+                                i2 = b3 & 16777215;
+                            }
+                            uv9Var.C0 = i2;
+                            uv9Var.D0 = b2;
+                            uv9Var.E0 = b3;
+                            uv9Var.F0 = SystemClock.uptimeMillis();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                uv9Var.q();
+                return;
+            case 5:
+                uv9Var.dismiss();
+                return;
+            case 6:
+                uv9Var.a0 = false;
+                uv9Var.k(!uv9Var.n0, true);
+                return;
+            case 7:
+                if (uv9Var.K.I) {
+                    uv9Var.j();
+                    return;
+                } else {
+                    uv9Var.k(false, true);
+                    return;
+                }
+            default:
+                uv9 uv9Var2 = uv9.Q0;
+                uv9Var.u();
+                return;
+        }
     }
 }

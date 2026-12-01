@@ -1,74 +1,33 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-public final class l42 implements TextWatcher {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class l42 extends AnimatorListenerAdapter {
     public final byte a = 0;
-    public boolean b;
-    public final TextView c;
+    public final m42 b;
 
-    public l42(k42 k42Var, TextView textView) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(k42Var.getText());
+    public l42(m42 m42Var) {
+        this.b = m42Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        int i = 2131754479;
-        TextView textView = this.c;
+        m42 m42Var = this.b;
         switch (b) {
             case 0:
-                boolean isEmpty = TextUtils.isEmpty(editable);
-                if (isEmpty != this.b) {
-                    this.b = isEmpty;
-                    if (isEmpty) {
-                        i = 2131746040;
-                    }
-                    textView.setText(xd6.M0(i, null));
-                    return;
-                }
+                ((o42) m42Var.d).V.e();
                 return;
             default:
-                boolean isEmpty2 = TextUtils.isEmpty(editable);
-                if (isEmpty2 != this.b) {
-                    this.b = isEmpty2;
-                    if (isEmpty2) {
-                        i = 2131746040;
-                    }
-                    textView.setText(xd6.M0(i, null));
-                    return;
-                }
+                rm4 rm4Var = m42Var.b;
+                rm4Var.setAlpha(1.0f);
+                gc9.w0(rm4Var);
+                ((o42) m42Var.d).Y.K.removeView(rm4Var);
                 return;
         }
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public l42(k42 k42Var, TextView textView, byte b) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(k42Var.getText());
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public l42(m42 m42Var, gc9 gc9Var) {
+        this.b = m42Var;
     }
 }

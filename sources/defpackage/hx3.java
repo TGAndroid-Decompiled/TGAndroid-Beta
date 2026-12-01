@@ -1,68 +1,50 @@
 package defpackage;
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.net.Socket;
-import java.util.ArrayDeque;
-import java.util.TimerTask;
-public final class hx3 extends TimerTask {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.view.View;
+public final class hx3 extends mnc {
+    public final boolean a;
+    public final Context b;
+    public final iy3 c;
 
-    public hx3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public hx3(iy3 iy3Var, boolean z, Context context) {
+        this.c = iy3Var;
+        this.a = z;
+        this.b = context;
     }
 
     @Override
-    public final void run() {
-        BasePendingResult basePendingResult;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new xw3(this, (byte) 2));
-                return;
-            case 1:
-                if (((ci6) obj).O != null) {
-                    hl.d3(new hb6(this, (byte) 8));
-                    return;
-                }
-                return;
-            case 2:
-                hl.d3(new qg7(this, (byte) 26));
-                return;
-            case 3:
-                try {
-                    Socket socket = ((q89) obj).a.a.g;
-                    if (socket != null) {
-                        socket.close();
-                        return;
-                    }
-                    return;
-                } catch (Throwable unused) {
-                    return;
-                }
-            default:
-                iw6 iw6Var = (iw6) obj;
-                ArrayDeque arrayDeque = iw6Var.h;
-                if (!arrayDeque.isEmpty() && iw6Var.k == null && iw6Var.b != 0) {
-                    kd9 kd9Var = iw6Var.c;
-                    int[] e = sd1.e(arrayDeque);
-                    kd9Var.getClass();
-                    r0f.e("Must be called from the main thread.");
-                    if (!kd9Var.w()) {
-                        basePendingResult = kd9.t();
-                    } else {
-                        wid widVar = new wid(kd9Var, e);
-                        kd9.x(widVar);
-                        basePendingResult = widVar;
-                    }
-                    iw6Var.k = basePendingResult;
-                    basePendingResult.i(new qef(iw6Var, (byte) 1));
-                    arrayDeque.clear();
-                    return;
-                }
-                return;
+    public final void b(View view, int i, int i2) {
+        sx3 sx3Var = (sx3) view;
+        if (this.a) {
+            i = 1;
         }
+        sx3Var.a(i);
+    }
+
+    @Override
+    public final View d(int i) {
+        Context context = this.b;
+        iy3 iy3Var = this.c;
+        if (i == 1) {
+            return new rx3(iy3Var, context);
+        }
+        return new xx3(iy3Var, context);
+    }
+
+    @Override
+    public final int e() {
+        if (this.a) {
+            return 1;
+        }
+        return 3;
+    }
+
+    @Override
+    public final int h(int i) {
+        if (i != 0 && i != 1) {
+            return 1;
+        }
+        return 0;
     }
 }

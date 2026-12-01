@@ -1,25 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class i3c extends ka {
-    public final TLRPC.TL_forumTopic c;
+import java.util.ArrayList;
+public final class i3c implements Runnable {
+    public final byte a;
+    public final s3c b;
+    public final long c;
+    public final ArrayList d;
+    public final boolean e;
+    public final long f;
 
-    public i3c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, true);
-        this.c = tL_forumTopic;
+    public i3c(s3c s3cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
+        this.a = b;
+        this.b = s3cVar;
+        this.c = j;
+        this.d = arrayList;
+        this.e = z;
+        this.f = j2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && i3c.class == obj.getClass()) {
-            i3c i3cVar = (i3c) obj;
-            int i = this.a;
-            if (i == i3cVar.a && i == 0 && this.c.id == i3cVar.c.id) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i3c.run():void");
     }
 }

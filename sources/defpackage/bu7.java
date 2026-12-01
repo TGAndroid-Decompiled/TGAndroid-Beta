@@ -1,83 +1,85 @@
 package defpackage;
 
-import java.lang.reflect.Modifier;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class bu7 {
-    public static final Logger a = Logger.getLogger(bu7.class.getName());
-    public static final HashMap b = new HashMap();
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class bu7 extends d6 {
+    public final Context a;
+    public final eu7 b;
 
-    static {
-        HashSet hashSet = new HashSet();
-        hashSet.add(ja3.class);
-        hashSet.add(qv9.class);
-        hashSet.add(tf0.class);
-        hashSet.add(d84.class);
-        hashSet.add(au7.class);
-        hashSet.add(ey8.class);
-        hashSet.add(y30.class);
-        hashSet.add(e84.class);
-        hashSet.add(ot3.class);
-        hashSet.add(aa3.class);
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Class cls = (Class) it.next();
-            ef3 ef3Var = (ef3) cls.getAnnotation(ef3.class);
-            int[] tags = ef3Var.tags();
-            int objectTypeIndication = ef3Var.objectTypeIndication();
-            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
-            if (map == null) {
-                map = new HashMap();
-            }
-            for (int i : tags) {
-                map.put(Integer.valueOf(i), cls);
-            }
-            b.put(Integer.valueOf(objectTypeIndication), map);
-        }
+    public bu7(eu7 eu7Var, Context context) {
+        this.b = eu7Var;
+        this.a = context;
     }
 
-    public static tf0 a(int i, ByteBuffer byteBuffer) {
-        tf0 tf0Var;
-        int i2 = tue.i(byteBuffer);
-        Integer valueOf = Integer.valueOf(i);
-        HashMap hashMap = b;
-        Map map = (Map) hashMap.get(valueOf);
-        if (map == null) {
-            map = (Map) hashMap.get(-1);
-        }
-        Class cls = (Class) map.get(Integer.valueOf(i2));
-        Logger logger = a;
-        if (cls != null && !cls.isInterface() && !Modifier.isAbstract(cls.getModifiers())) {
-            try {
-                tf0Var = (tf0) cls.newInstance();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
-                llb.h(e);
-                return null;
+    @Override
+    public final void b(int i) {
+        int i2;
+        int i3;
+        hqa hqaVar;
+        eu7 eu7Var = this.b;
+        vsb vsbVar = eu7Var.f;
+        SparseArray sparseArray = eu7Var.J;
+        if (i == -1) {
+            hqaVar = ((e) eu7Var).simpleActionBar;
+            if (hqaVar.N()) {
+                eu7Var.c0();
+                return;
+            } else {
+                eu7Var.finishFragment();
+                return;
             }
-        } else {
-            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
-            tf0Var = new Object();
         }
-        tf0Var.a = i2;
-        int a2 = tue.a(byteBuffer.get());
-        tf0Var.b = a2 & 127;
-        int i3 = 1;
-        while ((a2 >>> 7) == 1) {
-            a2 = tue.a(byteBuffer.get());
-            i3++;
-            tf0Var.b = (tf0Var.b << 7) | (a2 & 127);
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vsbVar, eu7Var.getParentActivity());
+            String G = ue6.G(sparseArray.size(), "DeleteTones", new Object[0]);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = G;
+            hdVar.U = gl.T2(ue6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
+            alertDialog$Builder.g(ue6.M0(2131752562, null), new xs7((byte) 2));
+            alertDialog$Builder.j(ue6.M0(2131751555, null), new gp6(this, (byte) 23));
+            TextView textView = (TextView) alertDialog$Builder.o().c(-1);
+            if (textView != null) {
+                xtb.X(textView, zsb.q7, vsbVar);
+            }
+        } else if (i == 2) {
+            int size = sparseArray.size();
+            Context context = this.a;
+            if (size == 1) {
+                Intent intent = new Intent(context, LaunchActivity.class);
+                intent.setAction("android.intent.action.SEND");
+                i3 = ((e) eu7Var).currentAccount;
+                Uri a = ((cu7) sparseArray.valueAt(0)).a(i3);
+                if (a != null) {
+                    intent.putExtra("android.intent.extra.STREAM", a);
+                    context.startActivity(intent);
+                }
+            } else {
+                Intent intent2 = new Intent(context, LaunchActivity.class);
+                intent2.setAction("android.intent.action.SEND_MULTIPLE");
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
+                    i2 = ((e) eu7Var).currentAccount;
+                    Uri a2 = ((cu7) sparseArray.valueAt(i4)).a(i2);
+                    if (a2 != null) {
+                        arrayList.add(a2);
+                    }
+                }
+                if (!arrayList.isEmpty()) {
+                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
+                    context.startActivity(intent2);
+                }
+            }
+            eu7Var.c0();
+            eu7Var.h0();
+            eu7Var.e.f();
         }
-        tf0Var.c = i3;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(tf0Var.b);
-        tf0Var.b(slice);
-        byteBuffer.position(byteBuffer.position() + tf0Var.b);
-        return tf0Var;
     }
 }

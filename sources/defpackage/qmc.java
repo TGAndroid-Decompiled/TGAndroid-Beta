@@ -1,14 +1,6 @@
 package defpackage;
+public interface qmc {
+    nmc c(Class cls, i33 i33Var);
 
-import android.text.TextPaint;
-public final class qmc {
-    public int a;
-    public CharSequence b;
-    public int c;
-
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(ni5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
-    }
+    nmc j(mj2 mj2Var, i33 i33Var);
 }

@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.util.AndroidRuntimeException;
-public final class fjb extends AndroidRuntimeException {
+public interface fjb {
 }

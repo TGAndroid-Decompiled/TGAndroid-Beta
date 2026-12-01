@@ -1,35 +1,45 @@
 package defpackage;
+public abstract class oic extends nic {
+    public w58[] a;
+    public String b;
+    public int c;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-public final class oic implements Runnable {
-    public final byte a;
-    public final VideoEncodingService b;
-
-    public oic(VideoEncodingService videoEncodingService, byte b) {
-        this.a = b;
-        this.b = videoEncodingService;
+    public oic(oic oicVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = oicVar.b;
+        this.a = c1f.e(oicVar.a);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
-        switch (b) {
-            case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
-                return;
-            default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                zq6 zq6Var = MediaController.z().b0;
-                if (zq6Var != null) {
-                    videoEncodingService.a(zq6Var);
-                    return;
-                } else {
-                    videoEncodingService.stopSelf();
-                    return;
-                }
+    public w58[] getPathData() {
+        return this.a;
+    }
+
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(w58[] w58VarArr) {
+        if (!c1f.a(this.a, w58VarArr)) {
+            this.a = c1f.e(w58VarArr);
+            return;
         }
+        w58[] w58VarArr2 = this.a;
+        for (int i = 0; i < w58VarArr.length; i++) {
+            w58VarArr2[i].a = w58VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = w58VarArr[i].b;
+                if (i2 < fArr.length) {
+                    w58VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
+    }
+
+    public oic() {
+        this.a = null;
+        this.c = 0;
     }
 }

@@ -1,32 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
-public final class n58 implements f68 {
-    public final p a;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class n58 extends TwoStepVerificationActivity {
+    public final k44 e0;
 
-    public n58(p pVar) {
-        this.a = pVar;
+    public n58(k44 k44Var) {
+        this.e0 = k44Var;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
-    }
-
-    @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.G0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override
-    public final void b() {
+    public final void onFragmentDestroy() {
+        k44 k44Var = this.e0;
+        if ((((lj4) k44Var.c) != null || ((v45) k44Var.d) != null) && !k44Var.b) {
+            k44Var.f();
+        }
+        super.onFragmentDestroy();
     }
 }

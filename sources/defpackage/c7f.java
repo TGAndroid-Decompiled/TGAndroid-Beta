@@ -1,13 +1,20 @@
 package defpackage;
+public interface c7f {
+    boolean a(Object obj);
 
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.util.Log;
-public abstract class c7f {
-    public static void a() {
-        int glGetError = GLES20.glGetError();
-        if (glGetError != 0) {
-            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
-        }
-    }
+    void b(Object obj);
+
+    void c(Object obj, byte[] bArr, int i, int i2, ald aldVar);
+
+    void d(txe txeVar, txe txeVar2);
+
+    void e(Object obj, ved vedVar);
+
+    boolean f(txe txeVar, txe txeVar2);
+
+    int g(txe txeVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

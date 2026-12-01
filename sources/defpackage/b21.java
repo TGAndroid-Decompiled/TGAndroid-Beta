@@ -1,13 +1,12 @@
 package defpackage;
-public final class b21 extends d21 {
-    public v86 d;
+
+import android.widget.FrameLayout;
+public abstract class b21 extends FrameLayout implements g21 {
+    @Override
+    public final void a() {
+    }
 
     @Override
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        v86 v86Var = this.d;
-        if (v86Var != null) {
-            v86Var.setTextColor(i);
-        }
+    public final void b() {
     }
 }

@@ -1,17 +1,22 @@
 package defpackage;
-
-import android.app.Notification;
-import android.graphics.drawable.Icon;
-public abstract class rq7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigPicture(icon);
+public final class rq7 extends bh6 implements gs5 {
+    @Override
+    public final boolean i() {
+        return false;
     }
 
-    public static void b(Notification.BigPictureStyle bigPictureStyle, CharSequence charSequence) {
-        bigPictureStyle.setContentDescription(charSequence);
+    @Override
+    public final boolean isActive() {
+        return true;
     }
 
-    public static void c(Notification.BigPictureStyle bigPictureStyle, boolean z) {
-        bigPictureStyle.showBigPictureWhenCollapsed(z);
+    @Override
+    public final String toString() {
+        return super.toString();
+    }
+
+    @Override
+    public final rq7 b() {
+        return this;
     }
 }

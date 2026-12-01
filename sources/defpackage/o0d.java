@@ -1,58 +1,91 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
-import android.view.View;
-import org.telegram.ui.WallpapersListActivity;
-public final class o0d implements fa9 {
-    public final byte a;
-    public final Object b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class o0d {
+    public static final Rect f = new Rect();
+    public final d25 a = new d25();
+    public final c25 b = new c25();
+    public final u07 c = new u07(new hic((byte) 6));
+    public final u07 d = new u07(new hic((byte) 7));
+    public final u07 e = new u07(new hic((byte) 8));
 
-    public o0d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final int a(b25 b25Var) {
+        if (b25Var instanceof d25) {
+            return ((d25) b25Var).b;
+        }
+        if (b25Var instanceof c25) {
+            return ((Integer) this.d.I(((c25) b25Var).d)).intValue();
+        } else if (b25Var instanceof h25) {
+            return a(((h25) b25Var).a);
+        } else {
+            return 0;
+        }
     }
 
-    @Override
-    public final void d(int i, View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                p0d p0dVar = (p0d) obj;
-                String M0 = xd6.M0(2131753723, null);
-                StringBuilder l = b00.l(M0, " ");
-                String[] strArr = WallpapersListActivity.k0;
-                l.append(xd6.M0(WallpapersListActivity.l0[i], strArr[i]));
-                SpannableString spannableString = new SpannableString(l.toString());
-                spannableString.setSpan(new ForegroundColorSpan(xrb.w0(null, xrb.B8, false)), M0.length(), spannableString.length(), 33);
-                WallpapersListActivity wallpapersListActivity = p0dVar.F;
-                wallpapersListActivity.K.setSearchFieldCaption(spannableString);
-                wallpapersListActivity.K.setSearchFieldHint(null);
-                wallpapersListActivity.K.P("", true);
-                p0dVar.n = strArr[i];
-                p0dVar.E("", true);
-                return;
-            default:
-                ci4 ci4Var = (ci4) obj;
-                if (view instanceof sia) {
-                    ci4Var.e(i, view, ((sia) view).getMessage(), 0);
-                    return;
-                } else if (view instanceof via) {
-                    ci4Var.e(i, view, ((via) view).getMessage(), 0);
-                    return;
-                } else if (view instanceof oia) {
-                    ci4Var.e(i, view, ((oia) view).getMessage(), 0);
-                    return;
-                } else if (view instanceof gx2) {
-                    ci4Var.e(i, view, ((gx2) view).getMessageObject(), 0);
-                    return;
-                } else if (view instanceof ag3) {
-                    ci4Var.e(i, view, ((ag3) view).getMessage(), 0);
-                    return;
+    public final int b(b25 b25Var) {
+        if (b25Var instanceof d25) {
+            return ((d25) b25Var).b;
+        }
+        if (b25Var instanceof c25) {
+            return ((Integer) this.e.I(((c25) b25Var).d)).intValue();
+        } else if (b25Var instanceof h25) {
+            return b(((h25) b25Var).a);
+        } else {
+            return 0;
+        }
+    }
+
+    public final b25 c(Drawable drawable) {
+        boolean z = drawable instanceof ColorDrawable;
+        d25 d25Var = this.a;
+        if (z) {
+            d25Var.a(((ColorDrawable) drawable).getColor());
+            return d25Var;
+        }
+        boolean z2 = drawable instanceof sk7;
+        c25 c25Var = this.b;
+        if (z2) {
+            sk7 sk7Var = (sk7) drawable;
+            if (sk7Var.q < 0) {
+                d25Var.a(-16777216);
+                return d25Var;
+            }
+            c25Var.a(sk7Var.k);
+            return c25Var;
+        }
+        boolean z3 = drawable instanceof BitmapDrawable;
+        u07 u07Var = this.c;
+        if (z3) {
+            c25Var.a((Bitmap) u07Var.I(((BitmapDrawable) drawable).getBitmap()));
+            return c25Var;
+        } else if (drawable instanceof h92) {
+            return c(((h92) drawable).c(false));
+        } else {
+            if (drawable != null) {
+                Bitmap bitmap = c25Var.f;
+                if (bitmap != null && !bitmap.isRecycled() && c25Var.f.getWidth() == 120 && c25Var.f.getHeight() == 120) {
+                    c25Var.f.eraseColor(0);
                 } else {
-                    return;
+                    c25Var.f = Bitmap.createBitmap(120, 120, Bitmap.Config.ARGB_8888);
                 }
+                Canvas canvas = new Canvas(c25Var.f);
+                canvas.scale(1.0f, 1.3333334f);
+                Rect bounds = drawable.getBounds();
+                Rect rect = f;
+                rect.set(bounds);
+                drawable.setBounds(0, 0, 120, 160);
+                drawable.draw(canvas);
+                drawable.setBounds(rect);
+                c25Var.a(c25Var.f);
+                c25Var.f = null;
+                c25Var.a((Bitmap) u07Var.I(c25Var.d));
+            }
+            return c25Var;
         }
     }
 }

@@ -1,50 +1,195 @@
 package defpackage;
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$CC;
-import java.util.function.Predicate;
-public final class q16 implements Predicate {
-    public final byte a;
-    public final String b;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class q16 implements x24 {
+    public final y16 a;
 
-    public q16(String str, byte b) {
-        this.a = b;
-        this.b = str;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+    public q16(y16 y16Var) {
+        this.a = y16Var;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
-        switch (b) {
-            case 0:
-                if (str2 == null || !str2.equals(str)) {
-                    return false;
-                }
-                return true;
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
-            default:
-                if (str2 == null || !str2.equals(str)) {
-                    return false;
-                }
-                return true;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        uv3 editText = ((sqb) this.a.I0).getEditText();
+        if (editText == null || editText.length() == 0) {
+            return false;
         }
+        editText.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override
+    public final void m(String str) {
+        sqb sqbVar;
+        uv3 editText;
+        vw3[] vw3VarArr;
+        o54 o54Var = this.a.I0;
+        if (!(o54Var instanceof sqb) || (editText = (sqbVar = (sqb) o54Var).getEditText()) == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = yw3.m(str, sqbVar.getFontMetricsInt(), false, null, 0);
+            if ((m instanceof Spanned) && (vw3VarArr = (vw3[]) ((Spanned) m).getSpans(0, m.length(), vw3.class)) != null) {
+                for (vw3 vw3Var : vw3VarArr) {
+                    vw3Var.b = 0.85f;
+                }
+            }
+            editText.setText(editText.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void n() {
+        y16 y16Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, y16Var.G1, y16Var.getContext());
+        String M0 = ue6.M0(2131752025, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M0;
+        hdVar.U = ue6.M0(2131752026, null);
+        alertDialog$Builder.j(ue6.M0(2131752056, null), new t25(this, (byte) 19));
+        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        gm gmVar;
+        uv3 editText = ((sqb) this.a.I0).getEditText();
+        if (editText == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            if (document != null) {
+                gmVar = new gm(document, editText.getPaint().getFontMetricsInt());
+            } else {
+                gmVar = new gm(j, editText.getPaint().getFontMetricsInt());
+            }
+            spannableString.setSpan(gmVar, 0, spannableString.length(), 33);
+            editText.setText(editText.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void g(cbc cbcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void j(int i) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, int i) {
     }
 }

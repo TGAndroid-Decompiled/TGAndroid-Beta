@@ -2,158 +2,153 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.tgnet.TLRPC;
-public abstract class oq0 extends LinearLayout implements ir5, le9 {
-    public final trb a;
-    public final FrameLayout b;
-    public TLRPC.TL_replyKeyboardMarkup c;
-    public lq0 d;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class oq0 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
     public int e;
-    public boolean f;
-    public int h;
-    public final ArrayList n;
-    public final ScrollView r;
-    public int s;
-    public final GradientDrawable w;
-    public int x;
-    public final me9 y;
+    public ColorFilter f;
 
-    public oq0(Context context, trb trbVar) {
-        super(context);
-        this.n = new ArrayList();
-        this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
-        this.y = new me9(this, v43.h, 320L);
-        this.a = trbVar;
-        setOrientation(1);
-        ScrollView scrollView = new ScrollView(context);
-        this.r = scrollView;
-        scrollView.setClipToPadding(false);
-        addView(scrollView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        scrollView.addView(frameLayout);
-        d();
+    public oq0(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new Paint();
+        this.e = 255;
+        Drawable e = m00.e(context, 2131232166);
+        this.a = e;
+        e.setColorFilter(new PorterDuffColorFilter(-13628751, PorterDuff.Mode.SRC_IN));
+        paint.setShader(new RadialGradient(400.0f, 213.0f, 500.0f, -4811527, -9674273, Shader.TileMode.CLAMP));
+        paint2.setColor(-1);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+    }
+
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        Drawable drawable = this.a;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+            drawable.setAlpha(Math.round(this.e * f4));
+            drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+            canvas.save();
+            canvas.translate(f, f2);
+            canvas.scale(f3 / intrinsicWidth, f3 / intrinsicHeight);
+            canvas.translate((-intrinsicWidth) / 2.0f, (-intrinsicHeight) / 2.0f);
+            drawable.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public final void b(Canvas canvas, Rect rect, float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7 = rect.left;
+        float f8 = rect.top;
+        canvas.drawLine((f3 * f) + f7, (f4 * f2) + f8, (f5 * f) + f7, (f6 * f2) + f8, this.c);
     }
 
     @Override
-    public final void a(int i) {
-        if (this.s == i) {
-            return;
-        }
-        this.s = i;
-        ScrollView scrollView = this.r;
-        if (scrollView.getPaddingBottom() != i) {
-            scrollView.setPadding(0, 0, 0, i);
-        }
-        invalidate();
-    }
-
-    public final void d() {
-        hl.v3(this.r, xrb.v0(xrb.zf, this.a));
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                ((mq0) arrayList.get(i)).a();
-                i++;
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty() && this.e != 0) {
+            ColorFilter colorFilter = this.f;
+            if (colorFilter != null) {
+                Paint paint = this.d;
+                paint.setColorFilter(colorFilter);
+                i = canvas.saveLayer(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+                canvas2 = canvas;
             } else {
-                invalidate();
-                return;
+                canvas2 = canvas;
+                i = -1;
+            }
+            float width = bounds.width() / 800.0f;
+            float height = bounds.height() / 427.0f;
+            int i2 = this.e;
+            Canvas canvas3 = canvas2;
+            Paint paint2 = this.b;
+            paint2.setAlpha(i2);
+            canvas3.save();
+            canvas3.translate(bounds.left, bounds.top);
+            canvas3.scale(width, height);
+            canvas3.drawRect(0.0f, 0.0f, 800.0f, 427.0f, paint2);
+            canvas3.restore();
+            int i3 = this.e;
+            Paint paint3 = this.c;
+            paint3.setAlpha(i3);
+            paint3.setStrokeWidth(Math.min(width, height) * 16.4f);
+            b(canvas3, bounds, width, height, 449.809f, 246.04f, 483.703f, 212.418f);
+            b(canvas3, bounds, width, height, 483.703f, 212.418f, 451.291f, 179.901f);
+            b(canvas3, bounds, width, height, 350.197f, 246.04f, 316.302f, 212.418f);
+            b(canvas3, bounds, width, height, 316.302f, 212.418f, 348.716f, 179.901f);
+            b(canvas3, bounds, width, height, 379.613f, 278.0f, 420.657f, 146.0f);
+            canvas3.save();
+            canvas3.translate(bounds.left, bounds.top);
+            canvas3.scale(width, height);
+            a(299.339f, 60.9305f, 56.0f, 0.1629f, canvas3);
+            a(500.651f, 60.9305f, 56.0f, 0.1629f, canvas3);
+            a(579.018f, 225.477f, 56.0f, 0.2239f, canvas3);
+            a(220.979f, 225.477f, 56.0f, 0.2239f, canvas3);
+            a(548.102f, 359.18f, 52.0f, 0.1816f, canvas3);
+            a(400.0f, 382.172f, 52.0f, 0.123f, canvas3);
+            a(251.891f, 359.18f, 52.0f, 0.1816f, canvas3);
+            a(698.424f, 175.361f, 42.0f, 0.12f, canvas3);
+            a(572.549f, 125.064f, 42.0f, 0.2409f, canvas3);
+            a(650.19f, 61.1149f, 42.0f, 0.0764f, canvas3);
+            a(399.994f, 18.0016f, 42.0f, 0.1231f, canvas3);
+            a(149.799f, 61.1149f, 42.0f, 0.0753f, canvas3);
+            a(227.44f, 125.064f, 42.0f, 0.2409f, canvas3);
+            a(101.565f, 175.361f, 42.0f, 0.12f, canvas3);
+            a(167.057f, 316.916f, 42.0f, 0.15f, canvas3);
+            a(114.502f, 408.888f, 42.0f, 0.075f, canvas3);
+            a(678.299f, 408.888f, 42.0f, 0.075f, canvas3);
+            a(655.947f, 316.916f, 42.0f, 0.15f, canvas3);
+            canvas3.restore();
+            if (i >= 0) {
+                canvas3.restoreToCount(i);
             }
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float R0 = hl.R0(this.s);
-        if (R0 > 0.0f) {
-            int p1 = xrb.p1(R0, xrb.v0(xrb.zf, this.a));
-            int i = this.x;
-            GradientDrawable gradientDrawable = this.w;
-            if (i != p1) {
-                gradientDrawable.setColors(new int[]{p1, xrb.p1(0.66f, p1), fn2.o(p1, 0)});
-                this.x = p1;
-            }
-            gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
-            gradientDrawable.draw(canvas);
+    public final int getIntrinsicHeight() {
+        return gl.M(427.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(800.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        int max = Math.max(0, Math.min(255, i));
+        if (this.e != max) {
+            this.e = max;
+            invalidateSelf();
         }
     }
 
     @Override
-    public final void e(me9 me9Var) {
-        Iterator it = this.y.iterator();
-        while (it.hasNext()) {
-            e96 e96Var = (e96) it.next();
-            float c = e96Var.c();
-            Object obj = e96Var.a;
-            float S1 = hl.S1(0.7f, 1.0f, c);
-            ((nq0) obj).setAlpha(c);
-            ((nq0) obj).setScaleX(S1);
-            ((nq0) obj).setScaleY(S1);
+    public final void setColorFilter(ColorFilter colorFilter) {
+        if (this.f != colorFilter) {
+            this.f = colorFilter;
+            invalidateSelf();
         }
-    }
-
-    public int getKeyboardHeight() {
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup = this.c;
-        if (tL_replyKeyboardMarkup == null) {
-            return 0;
-        }
-        if (this.f) {
-            return this.e;
-        }
-        int M = hl.M(this.h) * tL_replyKeyboardMarkup.rows.size();
-        return jl9.y(4.0f, this.c.rows.size() - 1, hl.M(16.0f) + M);
-    }
-
-    public void setButtons(org.telegram.tgnet.TLRPC.TL_replyKeyboardMarkup r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oq0.setButtons(org.telegram.tgnet.TLRPC$TL_replyKeyboardMarkup):void");
-    }
-
-    public void setDelegate(lq0 lq0Var) {
-        this.d = lq0Var;
-    }
-
-    public void setPanelHeight(int i) {
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup;
-        int max;
-        this.e = i;
-        if (this.f && (tL_replyKeyboardMarkup = this.c) != null && !tL_replyKeyboardMarkup.rows.isEmpty()) {
-            if (!this.f) {
-                max = 44;
-            } else {
-                max = (int) Math.max(44.0f, (((this.e - hl.M(16.0f)) - (hl.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / hl.p);
-            }
-            this.h = max;
-            int M = hl.M(max);
-            Iterator it = this.y.iterator();
-            while (it.hasNext()) {
-                e96 e96Var = (e96) it.next();
-                int childCount = ((nq0) e96Var.a).getChildCount();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = ((nq0) e96Var.a).getChildAt(i2);
-                    LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt.getLayoutParams();
-                    if (layoutParams.height != M) {
-                        layoutParams.height = M;
-                        childAt.setLayoutParams(layoutParams);
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c() {
     }
 }

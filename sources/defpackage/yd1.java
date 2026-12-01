@@ -1,20 +1,58 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-public final class yd1 {
-    public static final ta c = new ta((byte) 18);
-    public final x43 a;
-    public final int b;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import androidx.mediarouter.app.MediaRouteButton;
+import java.lang.reflect.Field;
+public abstract class yd1 extends MediaRouteButton {
+    public boolean a;
 
-    public yd1(SpannableStringBuilder spannableStringBuilder, Layout.Alignment alignment, float f, int i, float f2, int i2, boolean z, int i3, int i4) {
-        int i5;
-        if (z) {
-            i5 = i3;
-        } else {
-            i5 = -16777216;
+    public final void a() {
+        boolean b = b();
+        if (this.a != b) {
+            this.a = b;
+            c(b);
         }
-        this.a = new x43(spannableStringBuilder, alignment, null, null, f, 0, i, f2, i2, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, z, i5, Integer.MIN_VALUE, 0.0f, 0);
-        this.b = i4;
+    }
+
+    public final boolean b() {
+        Field declaredField;
+        try {
+            declaredField = MediaRouteButton.class.getDeclaredField("mConnectionState");
+            declaredField.setAccessible(true);
+        } catch (Exception unused) {
+        }
+        if (((Integer) declaredField.get(this)).intValue() <= 0) {
+            return false;
+        }
+        return true;
+    }
+
+    public abstract void c(boolean z);
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        a();
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        a();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        a();
+    }
+
+    @Override
+    public void setBackground(Drawable drawable) {
     }
 }

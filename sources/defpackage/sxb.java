@@ -1,7 +1,11 @@
 package defpackage;
-public final class sxb extends uxb {
-    @Override
-    public final String toString() {
-        return "</" + z() + ">";
-    }
+public final class sxb {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
 }

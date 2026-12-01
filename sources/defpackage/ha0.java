@@ -1,29 +1,65 @@
 package defpackage;
 public final class ha0 {
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public final ia0 a() {
-        if (this.h == 3 && this.b != 0) {
-            return new ia0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
+    public ha0(String str, String str2, String str3) {
+        if (str != null) {
+            this.a = str;
+            this.b = str2;
+            this.c = str3;
+            return;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.b == 0) {
-            sb.append(" registrationStatus");
+        p5d.j("Null crashlyticsInstallId");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" expiresInSecs");
+        if (obj instanceof ha0) {
+            ha0 ha0Var = (ha0) obj;
+            if (this.a.equals(ha0Var.a)) {
+                String str = ha0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = ha0Var.c;
+                    String str4 = this.c;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        return true;
+                    }
+                }
+            }
         }
-        if ((this.h & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
+        int i = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
         }
-        llb.g(ls2.n("Missing required properties:", sb));
-        return null;
+        int i2 = (hashCode2 ^ hashCode) * 1000003;
+        String str2 = this.c;
+        if (str2 != null) {
+            i = str2.hashCode();
+        }
+        return i2 ^ i;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        sb.append(this.a);
+        sb.append(", firebaseInstallationId=");
+        sb.append(this.b);
+        sb.append(", firebaseAuthenticationToken=");
+        return m00.k(sb, this.c, "}");
     }
 }

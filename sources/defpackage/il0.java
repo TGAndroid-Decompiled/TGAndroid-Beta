@@ -1,244 +1,55 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.RectF;
-public final class il0 {
-    public int d;
-    public boolean e;
-    public int f;
-    public float i;
-    public float j;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float t;
-    public float u;
-    public float v;
-    public float w;
-    public long x;
-    public final Rect a = new Rect();
-    public final float[] b = new float[8];
-    public final float[] c = new float[8];
-    public float g = 0.75f;
-    public final float h = 1.5f;
-    final Path k = new Path();
-    public boolean l = true;
-    public final Rect m = new Rect();
-    public int n = -1;
-    public final RectF s = new RectF();
-    public final Matrix y = new Matrix();
-    public final RectF z = new RectF();
-    public final float[] A = new float[4];
+import android.view.View;
+public final class il0 implements View.OnLayoutChangeListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public static long f(int i, long j) {
-        return (j ^ i) * 1099511628211L;
+    public il0(ko4 ko4Var) {
+        this.a = (byte) 1;
+        this.d = ko4Var;
+        this.b = new Rect();
+        this.c = new Rect();
     }
 
-    public final void a() {
-        boolean z;
-        float width;
-        float height;
-        int i;
-        float[] fArr;
-        float f;
-        float f2;
-        float f3;
-        float[] fArr2 = this.b;
-        this.l = s1f.a(fArr2);
-        Rect rect = this.a;
-        Rect rect2 = this.m;
-        rect2.set(rect);
-        int i2 = this.d;
-        rect2.inset(i2, i2);
-        RectF rectF = this.s;
-        rectF.set(rect2);
-        this.k.rewind();
-        if (e()) {
-            int i3 = this.n;
-            if (i3 != 0 && i3 != 2) {
-                z = false;
-            } else {
-                z = true;
-            }
-            if (i3 == 0) {
-                rectF.left += this.p;
-            } else if (i3 == 1) {
-                rectF.top += this.p;
-            } else if (i3 != 2) {
-                rectF.bottom -= this.p;
-            } else {
-                rectF.right -= this.p;
-            }
-            if (z) {
-                width = rectF.height();
-                height = rectF.width();
-            } else {
-                width = rectF.width();
-                height = rectF.height();
-            }
-            int i4 = this.n;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        i = 2;
-                    } else {
-                        i = 1;
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                ((l3a) obj3).setProgress(jl0.i1);
+                ((l3a) obj2).setProgress(jl0.j1);
+                ((l3a) obj).setProgress(jl0.k1);
+                return;
+            default:
+                Rect rect = (Rect) obj3;
+                rect.set(i, i2, i3, i4);
+                Rect rect2 = (Rect) obj2;
+                rect2.set(i5, i6, i7, i8);
+                ko4 ko4Var = (ko4) obj;
+                io4 io4Var = ko4Var.b;
+                if (io4Var.e() && !rect.equals(rect2)) {
+                    ko4Var.h = true;
+                    if (io4Var.e()) {
+                        ko4Var.c();
+                        return;
                     }
-                } else {
-                    i = 0;
+                    return;
                 }
-            } else {
-                i = 3;
-            }
-            float max = Math.max(0.0f, Math.min(width, height) / 2.0f);
-            int i5 = 0;
-            while (true) {
-                fArr = this.A;
-                if (i5 >= 4) {
-                    break;
-                }
-                fArr[i5] = Math.min(fArr2[((i + i5) % 4) << 1], max);
-                i5++;
-            }
-            float f4 = fArr[0];
-            float f5 = fArr[1];
-            float f6 = fArr[2];
-            float f7 = fArr[3];
-            float f8 = this.p;
-            float min = Math.min(this.q, f8);
-            float f9 = this.r;
-            float u = jl9.u(min, f9, 0.41421354f, f8);
-            this.u = u;
-            int i6 = this.n;
-            if (i6 != 0) {
-                if (i6 != 1) {
-                    if (i6 != 2) {
-                        f = rectF.right;
-                        f2 = this.o;
-                    } else {
-                        f = this.o;
-                        f2 = rectF.top;
-                    }
-                } else {
-                    f = this.o;
-                    f2 = rectF.left;
-                }
-            } else {
-                f = rectF.bottom;
-                f2 = this.o;
-            }
-            float f10 = f - f2;
-            float f11 = f4 + u;
-            float f12 = width - f5;
-            float f13 = f12 - u;
-            if (f11 <= f13) {
-                f3 = xxe.a(f10, f11, f13);
-            } else {
-                f3 = width / 2.0f;
-            }
-            this.t = f3;
-            this.v = f3 - f4;
-            this.w = f12 - f3;
-            this.k.moveTo(f4, 0.0f);
-            float f14 = this.u;
-            float f15 = f3 - f14;
-            float f16 = f15 - f9;
-            float f17 = width;
-            float f18 = f9 * (-2.0f);
-            float f19 = f3;
-            float f20 = f15 + f9;
-            RectF rectF2 = this.z;
-            rectF2.set(f16, f18, f20, 0.0f);
-            float f21 = height;
-            this.k.arcTo(rectF2, 90.0f, -45.0f, false);
-            float f22 = -f8;
-            rectF2.set(f19 - min, f22, f19 + min, (min * 2.0f) + f22);
-            this.k.arcTo(rectF2, 225.0f, 90.0f, false);
-            float f23 = f19 + f14;
-            rectF2.set(f23 - f9, f18, f23 + f9, 0.0f);
-            this.k.arcTo(rectF2, 135.0f, -45.0f, false);
-            b(f17 - (f5 * 2.0f), 0.0f, f5, 270.0f);
-            float f24 = f6 * 2.0f;
-            b(f17 - f24, f21 - f24, f6, 0.0f);
-            b(0.0f, f21 - (f7 * 2.0f), f7, 90.0f);
-            b(0.0f, 0.0f, f4, 180.0f);
-            int i7 = this.n;
-            Matrix matrix = this.y;
-            if (i7 != 0) {
-                if (i7 != 1) {
-                    if (i7 != 2) {
-                        matrix.setRotate(180.0f);
-                        matrix.postTranslate(rectF.right, rectF.bottom);
-                    } else {
-                        matrix.setRotate(90.0f);
-                        matrix.postTranslate(rectF.right, rectF.top);
-                    }
-                } else {
-                    matrix.setTranslate(rectF.left, rectF.top);
-                }
-            } else {
-                matrix.setRotate(-90.0f);
-                matrix.postTranslate(rectF.left, rectF.bottom);
-            }
-            this.k.transform(matrix);
-            long f25 = f(Math.round(f9 * 4.0f), f(Math.round(min * 4.0f), f(Math.round(f8 * 4.0f), f(Math.round(f19 * 4.0f), f(Math.round(f21 * 4.0f), f(Math.round(f17 * 4.0f), f(this.n, -3750763034362895579L)))))));
-            for (float f26 : fArr) {
-                f25 = f(Math.round(f26 * 4.0f), f25);
-            }
-            this.x = f(Math.round((rectF.top - rect2.top) * 4.0f), f(Math.round((rectF.left - rect2.left) * 4.0f), f25));
-        } else {
-            this.k.addRoundRect(rect2.left, rect2.top, rect2.right, rect2.bottom, fArr2, Path.Direction.CW);
+                return;
         }
-        this.k.close();
     }
 
-    public final void b(float f, float f2, float f3, float f4) {
-        if (f3 <= 0.0f) {
-            this.k.lineTo(f, f2);
-            return;
-        }
-        float f5 = f3 * 2.0f;
-        RectF rectF = this.z;
-        rectF.set(f, f2, f + f5, f5 + f2);
-        this.k.arcTo(rectF, f4, 90.0f, false);
-    }
-
-    public final void c(Canvas canvas, Paint paint) {
-        if (this.l && !e()) {
-            Rect rect = this.m;
-            float f = this.b[0];
-            canvas.drawRoundRect(rect.left, rect.top, rect.right, rect.bottom, f, f, paint);
-            return;
-        }
-        canvas.drawPath(this.k, paint);
-    }
-
-    public final void d(Canvas canvas, Paint paint, boolean z) {
-        Rect rect;
-        if (z && !e()) {
-            float f = this.m.top;
-            float[] fArr = this.b;
-            float a = xxe.a((fArr[0] * 2.0f) + f, f, rect.bottom);
-            canvas.save();
-            Rect rect2 = this.a;
-            canvas.clipRect(rect2.left, rect2.top, rect2.right, a);
-            float f2 = fArr[0];
-            canvas.drawRoundRect(rect.left, rect.top, rect.right, a, f2, f2, paint);
-            canvas.restore();
-            return;
-        }
-        c(canvas, paint);
-    }
-
-    public final boolean e() {
-        if (this.n != -1 && this.p > 0.0f) {
-            return true;
-        }
-        return false;
+    public il0(l3a l3aVar, l3a l3aVar2, l3a l3aVar3) {
+        this.a = (byte) 0;
+        this.b = l3aVar;
+        this.c = l3aVar2;
+        this.d = l3aVar3;
     }
 }

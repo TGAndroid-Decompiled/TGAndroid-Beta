@@ -1,3 +1,3 @@
 package defpackage;
-public interface mk4 {
+public final class mk4 {
 }

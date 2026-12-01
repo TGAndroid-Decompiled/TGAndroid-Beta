@@ -1,13 +1,20 @@
 package defpackage;
+public final class l93 extends ey2 {
+    public u93 a;
+    public int b;
+    public Object c;
+    public final u93 d;
+    public int e;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class l93 extends FrameLayout {
-    public TextView a;
+    public l93(u93 u93Var, ey2 ey2Var) {
+        super(ey2Var);
+        this.d = u93Var;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.f(this);
     }
 }

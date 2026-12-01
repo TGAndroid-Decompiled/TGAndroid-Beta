@@ -1,22 +1,45 @@
 package defpackage;
+public final class qo2 implements pi7 {
+    public final byte a;
+    public final hd b;
+    public final long c;
+    public final boolean d;
+    public final gr7 e;
 
-import android.view.View;
-import java.io.Serializable;
-public final class qo2 implements lgc, qu7 {
-    public final so2 a;
-
-    @Override
-    public final a7d O(View view, a7d a7dVar) {
-        this.a.Y(a7dVar.a.f(519).d);
-        return a7d.b;
+    public qo2(gr7 gr7Var, hd hdVar, long j, boolean z, byte b) {
+        this.a = b;
+        this.e = gr7Var;
+        this.b = hdVar;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.Z((acc) obj);
+    public final void run(long j) {
+        byte b = this.a;
+        boolean z = this.d;
+        long j2 = this.c;
+        hd hdVar = this.b;
+        gr7 gr7Var = this.e;
+        switch (b) {
+            case 0:
+                to2 to2Var = (to2) gr7Var;
+                hdVar.dismiss();
+                if (j != 0) {
+                    to2Var.b = -j;
+                    to2Var.c = to2Var.getMessagesController().M0(Long.valueOf(j));
+                    to2Var.Z(j2, z);
+                    return;
+                }
+                return;
+            default:
+                aq2 aq2Var = (aq2) gr7Var;
+                hdVar.dismiss();
+                if (j != 0) {
+                    aq2Var.A0(fg7.s1(aq2Var.a).M0(Long.valueOf(j)), j2, z);
+                    return;
+                }
+                return;
+        }
     }
 }

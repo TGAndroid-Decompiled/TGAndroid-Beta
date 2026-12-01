@@ -1,29 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class q67 implements tl {
-    public final byte a;
-    public final Object b;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class q67 extends Drawable {
+    public Paint a;
+    public Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public long l;
+    public yc2 m;
 
-    public q67(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void a() {
+        int i;
+        int i2;
+        Rect bounds = getBounds();
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        float f = bounds.left - centerX;
+        float f2 = bounds.top - centerY;
+        this.g = (float) Math.ceil(Math.sqrt(nf4.A(i2, centerY, f2, f * (i - centerX))));
     }
 
     @Override
-    public final void a(TLRPC.Document document) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new vp6((a77) obj, document, (byte) 18));
-                return;
-            case 1:
-                hl.d3(new h29((r29) obj, document));
-                return;
-            default:
-                hl.d3(new u0b((l7b) obj, document, (byte) 5));
-                return;
-        }
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q67.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        a();
     }
 }

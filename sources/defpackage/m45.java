@@ -1,44 +1,76 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
+import org.telegram.SQLite.SQLitePreparedStatement;
 public final class m45 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final String c;
-    public final TL_wallet.nftItem d;
-    public final String e;
-    public final ggc f;
-    public final c h;
+    public final byte a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    public m45(c cVar, String str, TL_wallet.nftItem nftitem, String str2, ggc ggcVar) {
-        this.h = cVar;
-        this.c = str;
-        this.d = nftitem;
-        this.e = str2;
-        this.f = ggcVar;
+    public m45(int i, long j, long j2, int i2, cq2 cq2Var) {
+        this.a = (byte) 0;
+        this.d = i;
+        this.b = j;
+        this.c = j2;
+        this.e = i2;
+        this.f = cq2Var;
     }
 
     @Override
-    public final synchronized void run() {
-        try {
-            try {
-                if (this.a) {
+    public final void run() {
+        SQLitePreparedStatement executeFast;
+        int i;
+        byte b = this.a;
+        int i2 = this.e;
+        long j = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                o45.a(this.d, this.b, this.c, i2 + 1, (cq2) obj);
+                return;
+            case 1:
+                nv6 nv6Var = (nv6) obj;
+                long j2 = this.c;
+                int i3 = this.d;
+                int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                try {
+                    if (i4 != 0) {
+                        executeFast = nv6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)");
+                    } else {
+                        executeFast = nv6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
+                    }
+                    executeFast.requery();
+                    executeFast.bindLong(1, j2);
+                    if (i4 != 0) {
+                        executeFast.bindLong(2, j);
+                        i = 3;
+                    } else {
+                        i = 2;
+                    }
+                    executeFast.bindInteger(i, i3);
+                    executeFast.bindInteger(i + 1, i2);
+                    executeFast.bindInteger(i + 2, 0);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    zd4.g(e, true);
                     return;
                 }
-                WalletEngine2 walletEngine2 = this.h.b;
-                String str = this.c;
-                TL_wallet.nftItem nftitem = this.d;
-                String str2 = nftitem.address;
-                String str3 = this.e;
-                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new nu0(this, nftitem, str3, this.f, (byte) 6));
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
+            default:
+                ((ui7) obj).g2(this.d, this.e, -j, this.c);
+                return;
         }
+    }
+
+    public m45(bg0 bg0Var, long j, long j2, int i, int i2, byte b) {
+        this.a = b;
+        this.f = bg0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = i;
+        this.e = i2;
     }
 }

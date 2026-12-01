@@ -1,101 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-public final class ua2 extends qa9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public ta2 f;
-    public final va2 h;
+public final class ua2 extends pb9 {
+    public final va2 c;
 
-    public ua2(va2 va2Var, Context context) {
-        this.h = va2Var;
-        this.c = context;
+    public ua2(va2 va2Var) {
+        this.c = va2Var;
     }
 
     @Override
-    public final void A(ub9 ub9Var) {
-        View view = ub9Var.a;
-        if (view instanceof ul6) {
-            ((ul6) view).a();
-        }
-    }
-
-    @Override
-    public final boolean D(ub9 ub9Var) {
-        if (ub9Var.f != 1) {
+    public final boolean D(vc9 vc9Var) {
+        if (vc9Var.f == 1) {
             return true;
         }
         return false;
     }
 
-    public final void E(ArrayList arrayList, ArrayList arrayList2) {
-        va2 va2Var = this.h;
-        if (!va2Var.O) {
-            return;
-        }
-        this.d = arrayList;
-        this.e = arrayList2;
-        if (va2Var.b.getAdapter() == va2Var.e) {
-            va2Var.d.c();
-        }
-        super.f();
-    }
-
-    public final void F(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.d.clear();
-            this.e.clear();
-            super.f();
-            return;
-        }
-        gp3 gp3Var = Utilities.g;
-        ta2 ta2Var = new ta2(this, str, (byte) 0);
-        this.f = ta2Var;
-        gp3Var.d(ta2Var, 300L);
-    }
-
     @Override
     public final int b() {
-        return this.d.size();
+        return this.c.i3.O.size() + 2;
     }
 
     @Override
     public final int d(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void t(ub9 ub9Var, int i) {
-        TLRPC.Chat chat = (TLRPC.Chat) this.d.get(i);
-        String K = gd2.K(chat, false);
-        CharSequence charSequence = (CharSequence) this.e.get(i);
-        CharSequence charSequence2 = null;
-        if (charSequence != null && !TextUtils.isEmpty(K)) {
-            if (charSequence.toString().startsWith("@" + K)) {
-                charSequence2 = charSequence;
-                charSequence = null;
-            }
+        if (i == 0) {
+            return 0;
         }
-        ul6 ul6Var = (ul6) ub9Var.a;
-        ul6Var.setTag(Integer.valueOf(i));
-        ul6Var.c(chat, charSequence, charSequence2, false);
+        if (i <= this.c.i3.O.size()) {
+            return 1;
+        }
+        return 2;
     }
 
     @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        ul6 ul6Var = new ul6(this.c, 6, 2, false, null);
-        vsb.h(xrb.d6, null, ul6Var);
-        return new ub9(ul6Var);
+    public final void t(vc9 vc9Var, int i) {
+        va2 va2Var = this.c;
+        wa2 wa2Var = va2Var.i3;
+        int i2 = vc9Var.f;
+        View view = vc9Var.a;
+        if (i2 != 0) {
+            boolean z = true;
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    ((iqb) view).setText(ue6.M0(2131743290, null));
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_username tL_username = (TLRPC.TL_username) wa2Var.O.get(i - 1);
+            ff1 ff1Var = (ff1) view;
+            if (ff1Var.I) {
+                wa2Var.P = null;
+            }
+            if (i >= wa2Var.O.size()) {
+                z = false;
+            }
+            ff1Var.a(tL_username, z, false, 0L);
+            if (tL_username != null && tL_username.editable) {
+                wa2Var.P = ff1Var;
+                return;
+            }
+            return;
+        }
+        li5 li5Var = (li5) view;
+        xtb.h(zsb.d6, va2Var.o2, li5Var);
+        li5Var.setText(ue6.M0(2131743291, null));
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        va2 va2Var = this.c;
+        vsb vsbVar = va2Var.o2;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return new vc9(new iqb(12, vsbVar, va2Var.getContext()));
+            }
+            return new vc9(new bf1(this, va2Var.getContext(), vsbVar));
+        }
+        return new vc9(new li5(va2Var.getContext(), vsbVar));
     }
 }

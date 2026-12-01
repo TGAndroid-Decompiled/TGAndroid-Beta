@@ -1,44 +1,15 @@
 package defpackage;
+public final class o82 implements Runnable {
+    public final byte a;
+    public final en9 b;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class o82 extends LinearLayout {
-    public final trb a;
-    public final TextView b;
-    public final ArrayList c;
-    public final ArrayList d;
-
-    public o82(android.app.Activity r24, android.view.View r25, int r26, defpackage.trb r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o82.<init>(android.app.Activity, android.view.View, int, trb):void");
+    public o82(en9 en9Var, byte b) {
+        this.a = b;
+        this.b = en9Var;
     }
 
-    public void setStatusText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i3 >= arrayList.size()) {
-                break;
-            }
-            ((TextView) arrayList.get(i3)).setTextColor(i);
-            i3++;
-        }
-        while (true) {
-            ArrayList arrayList2 = this.d;
-            if (i2 < arrayList2.size()) {
-                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(xrb.v0(xrb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
-                i2++;
-            } else {
-                return;
-            }
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o82.run():void");
     }
 }

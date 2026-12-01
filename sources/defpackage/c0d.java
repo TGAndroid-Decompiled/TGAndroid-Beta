@@ -1,56 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.view.WindowManager;
-public final class c0d implements SensorEventListener {
-    public final float[] a = new float[3];
-    public final float[] b = new float[3];
-    public int c;
-    public final WindowManager d;
-    public final SensorManager e;
-    public final Sensor f;
-    public boolean h;
-    public b0d n;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class c0d extends Drawable {
+    public final Paint a = new Paint(1);
+    public final boolean b;
+    public final int c;
 
-    public c0d(Context context) {
-        this.d = (WindowManager) context.getSystemService("window");
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.e = sensorManager;
-        this.f = sensorManager.getDefaultSensor(1);
+    public c0d(int i, boolean z) {
+        this.b = z;
+        this.c = i;
     }
 
-    public static float a(int i, int i2) {
-        float f = i;
-        float M = hl.M(16.0f) << 1;
-        float f2 = (f + M) / f;
-        float f3 = i2;
-        return Math.max(f2, (M + f3) / f3);
-    }
-
-    public final void b(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            Sensor sensor = this.f;
-            if (sensor != null) {
-                SensorManager sensorManager = this.e;
-                if (z) {
-                    sensorManager.registerListener(this, sensor, 1);
-                } else {
-                    sensorManager.unregisterListener(this);
-                }
-            }
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float exactCenterX = bounds.exactCenterX();
+        float exactCenterY = bounds.exactCenterY();
+        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
+        Paint paint = this.a;
+        paint.setColor(-1);
+        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
+        paint.setColor(this.c);
+        float f = 0.5927778f * min;
+        float f2 = min * 0.14833334f;
+        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
+        if (this.b) {
+            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
         }
     }
 
     @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c0d.onSensorChanged(android.hardware.SensorEvent):void");
+    public final int getIntrinsicHeight() {
+        return gl.M(18.0f);
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final int getIntrinsicWidth() {
+        return gl.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

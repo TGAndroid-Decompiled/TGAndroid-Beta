@@ -1,281 +1,86 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.voip.VoIPService;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class zc5 extends FrameLayout implements hq7, VoIPService.StateListener {
-    public float E;
-    public final int F;
-    public final s59 G;
-    public final p59 H;
-    public boolean I;
-    public final yc5[] J;
-    public boolean K;
-    public float L;
-    public float M;
-    public final OvershootInterpolator N;
-    public float O;
-    public final Paint a;
-    public final gk0 b;
-    public final gk0 c;
-    public float d;
-    public float e;
-    public float f;
-    public yc5 h;
-    public yc5 n;
-    public float r;
-    public boolean s;
-    public float w;
-    public final LinearGradient x;
-    public final Matrix y;
+import org.telegram.tgnet.tl.TL_stars;
+public final class zc5 implements RequestDelegate {
+    public final byte a = 0;
+    public final long b;
+    public final long c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public zc5(Context context, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new gk0(8);
-        this.c = new gk0(9);
-        this.r = 1.0f;
-        this.y = new Matrix();
-        this.E = 0.0f;
-        this.J = new yc5[4];
-        this.N = new OvershootInterpolator();
-        this.F = i;
-        for (int i2 = 0; i2 < 4; i2++) {
-            this.J[i2] = new yc5(i2);
-        }
-        this.b.b = hl.M(37.0f);
-        this.b.a = hl.M(32.0f);
-        this.c.b = hl.M(37.0f);
-        this.c.a = hl.M(32.0f);
-        this.b.b();
-        this.c.b();
-        p59 p59Var = new p59(2131624331, hl.M(22.0f), hl.M(30.0f), true, null);
-        this.H = p59Var;
-        setWillNotDraw(false);
-        ?? imageView = new ImageView(context);
-        this.G = imageView;
-        imageView.setAnimation(p59Var);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView);
-        this.x = new LinearGradient(0.0f, 0.0f, hl.M(350.0f), 0.0f, new int[]{-2801343, -561538, 0}, new float[]{0.0f, 0.4f, 1.0f}, Shader.TileMode.CLAMP);
+    public zc5(tza tzaVar, TLRPC.TL_inputInvoiceStarGiftTransfer tL_inputInvoiceStarGiftTransfer, long j, long j2, phc phcVar) {
+        this.d = tzaVar;
+        this.e = tL_inputInvoiceStarGiftTransfer;
+        this.b = j;
+        this.c = j2;
+        this.f = phcVar;
     }
 
-    private void setAmplitude(double d) {
-        float min = (float) (Math.min(8500.0d, d) / 8500.0d);
-        this.e = min;
-        this.f = (min - this.d) / 265.0f;
-    }
-
-    public final void a() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && sharedInstance.groupCall != null) {
-            int callState = sharedInstance.getCallState();
-            if (callState != 1 && callState != 2 && callState != 6 && callState != 5) {
-                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !gd2.w(14, sharedInstance.getChat())) {
-                    if (!sharedInstance.isMicMute()) {
-                        sharedInstance.setMicMute(true, false, false);
-                    }
-                    setState(3);
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                    if (getParent() != null) {
-                        ((View) getParent()).dispatchTouchEvent(obtain);
-                        return;
-                    }
-                    return;
-                }
-                setState(sharedInstance.isMicMute() ? 1 : 0);
+    @Override
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                ((GroupCallMessagesController) obj3).lambda$sendCallMessage$6((yc5) obj2, (GroupCallMessage) obj, this.b, this.c, tLObject, tL_error);
                 return;
-            }
-            setState(2);
+            default:
+                final tza tzaVar = (tza) obj3;
+                final TLRPC.TL_inputInvoiceStarGiftTransfer tL_inputInvoiceStarGiftTransfer = (TLRPC.TL_inputInvoiceStarGiftTransfer) obj2;
+                final phc phcVar = (phc) obj;
+                final long j = this.b;
+                final long j2 = this.c;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        TLObject tLObject2 = tLObject;
+                        boolean z = tLObject2 instanceof TLRPC.PaymentForm;
+                        tza tzaVar2 = tza.this;
+                        phc phcVar2 = phcVar;
+                        if (z) {
+                            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                            int i = 0;
+                            fg7.s1(tzaVar2.a).j4(paymentForm.users, false);
+                            TL_stars.TL_payments_sendStarsForm tL_payments_sendStarsForm = new TL_stars.TL_payments_sendStarsForm();
+                            tL_payments_sendStarsForm.form_id = paymentForm.form_id;
+                            tL_payments_sendStarsForm.invoice = tL_inputInvoiceStarGiftTransfer;
+                            ArrayList<TLRPC.TL_labeledPrice> arrayList = paymentForm.invoice.prices;
+                            int size = arrayList.size();
+                            long j3 = 0;
+                            while (i < size) {
+                                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                                i++;
+                                j3 += tL_labeledPrice.amount;
+                            }
+                            ConnectionsManager.getInstance(tzaVar2.a).sendRequest(tL_payments_sendStarsForm, new uwa(tzaVar2, j, j2, phcVar2, j3));
+                            return;
+                        }
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        phcVar2.a(tL_error2);
+                        h31 Z = tzaVar2.j().Z(tL_error2);
+                        Z.u = true;
+                        Z.j();
+                    }
+                });
+                return;
         }
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.Q4) {
-            setAmplitude(((Float) objArr[0]).floatValue() * 4000.0f);
-        } else if (i == lq7.v2) {
-            a();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        boolean z;
-        int i;
-        super.onAttachedToWindow();
-        setAmplitude(0.0d);
-        lq7.e().b(this, lq7.Q4);
-        lq7.f(this.F).b(this, lq7.v2);
-        if (VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().registerStateListener(this);
-        }
-        if (z) {
-            i = 13;
-        } else {
-            i = 24;
-        }
-        p59 p59Var = this.H;
-        p59Var.K(i);
-        p59Var.I(p59Var.f - 1, false, true);
-        a();
-    }
-
-    @Override
-    public final void onAudioSettingsChanged() {
-        boolean z;
-        int i;
-        if (VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            i = 13;
-        } else {
-            i = 24;
-        }
-        p59 p59Var = this.H;
-        if (p59Var.K(i)) {
-            if (z) {
-                p59Var.H(0);
-            } else {
-                p59Var.H(12);
-            }
-        }
-        this.G.d();
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        lq7.e().n(this, lq7.Q4);
-        lq7.f(this.F).n(this, lq7.v2);
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().unregisterStateListener(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zc5.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        int i;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        tc5 tc5Var = tc5.f0;
-        if (tc5Var != null) {
-            if (tc5Var.y) {
-                i = 2131754897;
-            } else {
-                i = 2131754811;
-            }
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, xd6.M0(i, null)));
-        }
-    }
-
-    @Override
-    public final void onStateChanged(int i) {
-        a();
-    }
-
-    public void setPinnedProgress(float f) {
-        this.M = f;
-    }
-
-    public void setPressedState(boolean z) {
-        this.K = z;
-    }
-
-    public void setRemoveAngle(double d) {
-        this.O = (float) d;
-    }
-
-    public void setState(int i) {
-        String M0;
-        yc5 yc5Var = this.h;
-        if (yc5Var != null && yc5Var.i == i) {
-            return;
-        }
-        this.n = yc5Var;
-        yc5 yc5Var2 = this.J[i];
-        this.h = yc5Var2;
-        float f = 0.0f;
-        if (yc5Var != null) {
-            this.r = 0.0f;
-        } else {
-            this.r = 1.0f;
-            int i2 = yc5Var2.i;
-            if (i2 != 3 && i2 != 2) {
-                f = 1.0f;
-            }
-            this.E = f;
-        }
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && gd2.W(sharedInstance.getChat())) {
-            M0 = xd6.M0(2131743091, null);
-        } else {
-            M0 = xd6.M0(2131742950, null);
-        }
-        if (i == 0) {
-            StringBuilder l = b00.l(M0, ", ");
-            l.append(xd6.M0(2131742877, null));
-            M0 = l.toString();
-        } else if (i == 2) {
-            StringBuilder l2 = b00.l(M0, ", ");
-            l2.append(xd6.M0(2131751766, null));
-            M0 = l2.toString();
-        } else if (i == 3) {
-            StringBuilder l3 = b00.l(M0, ", ");
-            l3.append(xd6.M0(2131742936, null));
-            M0 = l3.toString();
-        }
-        setContentDescription(M0);
-        invalidate();
-    }
-
-    @Override
-    public final void onCameraFirstFrameAvailable() {
-    }
-
-    @Override
-    public final void onCameraSwitch(boolean z) {
-    }
-
-    @Override
-    public final void onScreenOnChange(boolean z) {
-    }
-
-    @Override
-    public final void onSignalBarsCountChanged(int i) {
-    }
-
-    @Override
-    public final void onVideoAvailableChange(boolean z) {
-    }
-
-    @Override
-    public final void onMediaStateUpdated(int i, int i2) {
+    public zc5(GroupCallMessagesController groupCallMessagesController, yc5 yc5Var, GroupCallMessage groupCallMessage, long j, long j2) {
+        this.d = groupCallMessagesController;
+        this.e = yc5Var;
+        this.f = groupCallMessage;
+        this.b = j;
+        this.c = j2;
     }
 }

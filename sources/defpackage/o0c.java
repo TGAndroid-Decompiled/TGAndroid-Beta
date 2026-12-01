@@ -1,26 +1,22 @@
 package defpackage;
-public enum o0c extends p0c {
+public enum o0c extends s1c {
     public o0c() {
-        super("EndTagOpen", 8);
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        boolean j = kk1Var.j();
-        kyb kybVar = p0c.a;
-        if (j) {
-            zxbVar.l(this);
-            zxbVar.h("</");
-            zxbVar.c = kybVar;
-        } else if (kk1Var.o()) {
-            zxbVar.d(false);
-            zxbVar.c = p0c.r;
-        } else if (kk1Var.m('>')) {
-            zxbVar.m(this);
-            zxbVar.a(kybVar);
+    public final void c(czb czbVar, wk1 wk1Var) {
+        if (wk1Var.k("--")) {
+            czbVar.n.s();
+            czbVar.c = s1c.i0;
+        } else if (wk1Var.l("DOCTYPE")) {
+            czbVar.c = s1c.o0;
+        } else if (wk1Var.k("[CDATA[")) {
+            czbVar.e();
+            czbVar.c = s1c.E0;
         } else {
-            zxbVar.m(this);
-            zxbVar.a(p0c.g0);
+            czbVar.m(this);
+            czbVar.a(s1c.g0);
         }
     }
 }

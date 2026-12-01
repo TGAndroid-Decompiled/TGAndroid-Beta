@@ -1,22 +1,48 @@
 package defpackage;
-public interface nz0 {
-    void a(float f);
 
-    void b(uz0 uz0Var);
+import android.content.Context;
+import android.view.MotionEvent;
+public final class nz0 extends l3a {
+    public final byte n0;
 
-    void c(String str);
+    public nz0(Context context, qub qubVar) {
+        super(qubVar, context, false);
+        this.n0 = (byte) 3;
+    }
 
-    void d(long j);
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.n0) {
+            case 0:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return d(motionEvent);
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return d(motionEvent);
+            case 2:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return d(motionEvent);
+            default:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return d(motionEvent);
+        }
+    }
 
-    void e(ez0 ez0Var);
+    public nz0(Context context, boolean z, vsb vsbVar, byte b) {
+        super(vsbVar, context, z);
+        this.n0 = b;
+    }
 
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    wg i(rz0 rz0Var, qz0 qz0Var);
-
-    mz0 j(Runnable runnable, long j);
+    public nz0(Context context) {
+        super(context);
+        this.n0 = (byte) 1;
+    }
 }

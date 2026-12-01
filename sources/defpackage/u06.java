@@ -1,26 +1,13 @@
 package defpackage;
 
+import android.app.KeyguardManager;
 import android.content.Context;
-import android.graphics.Bitmap;
-public final class u06 extends ee9 {
-    public final Bitmap F;
-    public final pf8 G;
-
-    public u06(pf8 pf8Var, Context context, r08 r08Var, Bitmap bitmap, Bitmap bitmap2) {
-        super(context, r08Var, bitmap, null, null);
-        this.G = pf8Var;
-        this.F = bitmap2;
+public abstract class u06 {
+    public static KeyguardManager a(Context context) {
+        return (KeyguardManager) context.getSystemService(KeyguardManager.class);
     }
 
-    @Override
-    public final void g(w01 w01Var) {
-        int indexOf = w01.a.indexOf(w01Var);
-        int i = indexOf + 1;
-        if (i <= 1 || this.F != null) {
-            indexOf = i;
-        }
-        pf8 pf8Var = this.G;
-        pf8Var.j1.b(indexOf);
-        pf8Var.s(w01Var);
+    public static boolean b(KeyguardManager keyguardManager) {
+        return keyguardManager.isDeviceSecure();
     }
 }

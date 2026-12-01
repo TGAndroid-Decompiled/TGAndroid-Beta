@@ -1,42 +1,62 @@
 package defpackage;
-public final class m90 extends j03 {
-    public final int a;
+public final class m90 extends r03 {
+    public final long a;
     public final String b;
     public final String c;
-    public final boolean d;
+    public final long d;
+    public final int e;
 
-    public m90(int i, String str, String str2, boolean z) {
-        this.a = i;
+    public m90(String str, int i, String str2, long j, long j2) {
+        this.a = j;
         this.b = str;
         this.c = str2;
-        this.d = z;
+        this.d = j2;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof j03) {
-            m90 m90Var = (m90) ((j03) obj);
-            if (this.a == m90Var.a && this.b.equals(m90Var.b) && this.c.equals(m90Var.c) && this.d == m90Var.d) {
-                return true;
+        if (obj instanceof r03) {
+            m90 m90Var = (m90) ((r03) obj);
+            if (this.a == m90Var.a && this.b.equals(m90Var.b)) {
+                String str = m90Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.d == m90Var.d && this.e == m90Var.e) {
+                        return true;
+                    }
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int i;
-        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        if (this.d) {
-            i = 1231;
+        int hashCode;
+        long j = this.a;
+        int hashCode2 = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            i = 1237;
+            hashCode = str.hashCode();
         }
-        return hashCode ^ i;
+        long j2 = this.d;
+        return ((((hashCode2 ^ hashCode) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
+        StringBuilder sb = new StringBuilder("Frame{pc=");
+        sb.append(this.a);
+        sb.append(", symbol=");
+        sb.append(this.b);
+        sb.append(", file=");
+        sb.append(this.c);
+        sb.append(", offset=");
+        sb.append(this.d);
+        sb.append(", importance=");
+        return jm9.k(sb, this.e, "}");
     }
 }

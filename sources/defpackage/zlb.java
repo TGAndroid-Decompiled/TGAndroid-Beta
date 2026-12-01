@@ -1,3 +1,8 @@
 package defpackage;
-public final class zlb extends r53 {
+
+import android.media.MediaRouter2;
+public abstract class zlb {
+    public static boolean a(MediaRouter2 mediaRouter2) {
+        return mediaRouter2.showSystemOutputSwitcher();
+    }
 }

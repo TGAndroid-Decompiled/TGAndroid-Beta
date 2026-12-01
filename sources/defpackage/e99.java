@@ -1,46 +1,77 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class e99 {
-    public final int a;
-    public final TLRPC.InputPeer b;
-    public final int c;
-    public final byte[] d;
-    public final hk8 e;
-    public final ngc f;
-    public String g;
-    public boolean h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
+import android.content.Context;
+import android.graphics.Canvas;
+public final class e99 extends ne0 {
+    public boolean H;
+    public vl I;
+    public xl J;
+    public boolean K;
+    public final g99 L;
 
-    public e99(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, hk8 hk8Var, ngc ngcVar) {
-        this.a = i;
-        this.b = inputPeer;
-        this.c = i2;
-        this.d = bArr;
-        this.e = hk8Var;
-        this.f = ngcVar;
+    public e99(g99 g99Var, Context context) {
+        super(context);
+        this.L = g99Var;
+        getImageReceiver().T(3);
     }
 
-    public final void a() {
-        int i;
-        if (!this.h && !this.i) {
-            this.i = true;
-            TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
-            String str = this.g;
-            if (str != null) {
-                i = 10;
-            } else {
-                i = 15;
-            }
-            tL_messages_getPollVotes.limit = i;
-            tL_messages_getPollVotes.peer = this.b;
-            tL_messages_getPollVotes.id = this.c;
-            tL_messages_getPollVotes.option = this.d;
-            tL_messages_getPollVotes.offset = str;
-            ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new ic((byte) 0), new z89(this, (byte) 1));
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.K = true;
+        vl vlVar = this.I;
+        if (vlVar != null) {
+            vlVar.b(this);
         }
+        xl xlVar = this.J;
+        if (xlVar != null) {
+            xlVar.f(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.K = false;
+        vl vlVar = this.I;
+        if (vlVar != null) {
+            vlVar.o(this);
+        }
+        xl xlVar = this.J;
+        if (xlVar != null) {
+            xlVar.d(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        vl vlVar = this.I;
+        if (vlVar != null) {
+            vlVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            this.I.setAlpha(255);
+            this.I.draw(canvas);
+            this.H = true;
+            return;
+        }
+        xl xlVar = this.J;
+        if (xlVar != null) {
+            xlVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            this.J.b(canvas);
+            this.H = true;
+            return;
+        }
+        if (getImageReceiver().y() != null && getImageReceiver().y().l0) {
+            this.H = true;
+        }
+        if (!this.H && getImageReceiver().y() != null && !getImageReceiver().y().l0) {
+            g99 g99Var = this.L;
+            if (g99Var.a == 2 && !g99Var.z) {
+                getImageReceiver().y().I(getImageReceiver().y().e[0] - 1, false, false);
+            } else {
+                getImageReceiver().y().I(0, false, false);
+                getImageReceiver().y().start();
+            }
+        }
+        super.onDraw(canvas);
     }
 }

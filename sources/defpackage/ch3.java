@@ -1,35 +1,40 @@
 package defpackage;
-public final class ch3 implements oh7 {
-    public final byte a;
-    public final gk3 b;
 
-    public ch3(gk3 gk3Var, byte b) {
-        this.a = b;
-        this.b = gk3Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class ch3 implements sk3, pv2 {
+    public final gh3 a;
+
+    public ch3(gh3 gh3Var) {
+        this.a = gh3Var;
     }
 
     @Override
-    public final void a(int i) {
-        byte b = this.a;
-        boolean z = true;
-        gk3 gk3Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 0) {
-                    z = false;
-                }
-                gk3Var.W1 = z;
-                ef7.f1().edit().putBoolean("askAboutContacts", gk3Var.W1).apply();
-                gk3Var.B2(false);
-                return;
-            default:
-                if (i == 0) {
-                    z = false;
-                }
-                gk3Var.W1 = z;
-                ef7.f1().edit().putBoolean("askAboutContacts", gk3Var.W1).commit();
-                gk3Var.B2(false);
-                return;
+    public final boolean F() {
+        return false;
+    }
+
+    @Override
+    public final void b(TLRPC.User user) {
+        this.a.p0(user);
+    }
+
+    @Override
+    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, t4c t4cVar) {
+        if (!arrayList.isEmpty()) {
+            long j = ((ti7) arrayList.get(0)).a;
+            if (bh3.D(j)) {
+                gh3 gh3Var = this.a;
+                gh3Var.p0(gh3Var.getMessagesController().X1(Long.valueOf(j)));
+                return true;
+            }
+            return true;
         }
+        return true;
+    }
+
+    @Override
+    public final boolean s(yk3 yk3Var) {
+        return false;
     }
 }

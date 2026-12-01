@@ -1,76 +1,17 @@
 package defpackage;
+public final class qyd implements dv7 {
+    public static final qyd a = new Object();
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
-import java.util.HashMap;
-import java.util.Map;
-public final class qyd extends c4 {
-    public static final Parcelable.Creator<qyd> CREATOR = new xyd((byte) 0);
-    public final Uri a;
-    public final HashMap b;
-    public final byte[] c;
-
-    public qyd(Uri uri, Bundle bundle, byte[] bArr) {
-        this.a = uri;
-        HashMap hashMap = new HashMap();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        r0f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (String str : bundle.keySet()) {
-            Parcelable parcelable = bundle.getParcelable(str);
-            r0f.h(parcelable);
-            hashMap.put(str, (DataItemAssetParcelable) parcelable);
-        }
-        this.b = hashMap;
-        this.c = bArr;
-    }
-
-    public final String toString() {
-        Object valueOf;
-        boolean isLoggable = Log.isLoggable("DataItem", 3);
-        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
-        sb.append(Integer.toHexString(hashCode()));
-        byte[] bArr = this.c;
-        if (bArr == null) {
-            valueOf = "null";
-        } else {
-            valueOf = Integer.valueOf(bArr.length);
-        }
-        sb.append(",dataSz=".concat(valueOf.toString()));
-        HashMap hashMap = this.b;
-        int size = hashMap.size();
-        sb.append(", numAssets=" + size);
-        sb.append(", uri=".concat(String.valueOf(this.a)));
-        if (!isLoggable) {
-            sb.append("]");
-            return sb.toString();
-        }
-        sb.append("]\n  assets: ");
-        for (String str : hashMap.keySet()) {
-            String valueOf2 = String.valueOf(hashMap.get(str));
-            sb.append("\n    " + str + ": " + valueOf2);
-        }
-        sb.append("\n  ]");
-        return sb.toString();
+    static {
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.k(parcel, 2, this.a, i);
-        Bundle bundle = new Bundle();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        r0f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (Map.Entry entry : this.b.entrySet()) {
-            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        u2f.b(parcel, 4, bundle);
-        u2f.c(parcel, 5, this.c);
-        u2f.s(parcel, r);
+        throw new ClassCastException();
     }
 }

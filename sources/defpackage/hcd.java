@@ -1,16 +1,14 @@
 package defpackage;
+public final class hcd {
+    public final mj7 a;
+    public final int b;
+    public final long c;
+    public final int d;
 
-import android.os.Build;
-public abstract class hcd {
-    public static final int a;
-
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
-        }
-        a = i;
+    public hcd(mj7 mj7Var, int i, long j, int i2) {
+        this.a = mj7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 }

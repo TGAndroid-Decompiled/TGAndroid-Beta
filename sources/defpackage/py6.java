@@ -1,29 +1,30 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import java.util.Set;
-public abstract class py6 {
-    public static void a(MediaRoute2Info.Builder builder, kx6 kx6Var) {
-        if (kx6Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
-        } else {
-            builder.setVisibilityRestricted(kx6Var.a());
+import android.view.View;
+public final class py6 implements View.OnClickListener {
+    public final byte a;
+    public final zy6 b;
+
+    public py6(zy6 zy6Var, byte b) {
+        this.a = b;
+        this.b = zy6Var;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        zy6 zy6Var = this.b;
+        switch (b) {
+            case 0:
+                zy6Var.dismiss();
+                return;
+            default:
+                if (zy6Var.r.g()) {
+                    zy6Var.f.getClass();
+                    oz6.j(2);
+                }
+                zy6Var.dismiss();
+                return;
         }
-    }
-
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
-    }
-
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
-    }
-
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
-    }
-
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
     }
 }

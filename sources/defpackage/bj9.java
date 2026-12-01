@@ -1,90 +1,43 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 public final class bj9 {
-    public static ArrayList d;
-    public final int a;
-    public final String b;
-    public final List c;
+    public static final bj9 a;
+    public static final bj9 b;
+    public static final bj9 c;
+    public static final bj9 d;
+    public static final bj9 e;
+    public static final bj9 f;
+    public static final bj9[] h;
+    bj9 EF0;
 
-    public bj9(int i, String str, String... strArr) {
-        this.a = i;
-        this.b = str;
-        this.c = Arrays.asList(strArr);
+    static {
+        Enum r0 = new Enum("OTHER", 0);
+        Enum r1 = new Enum("ORIENTATION", 1);
+        ?? r3 = new Enum("BYTE_SEGMENTS", 2);
+        a = r3;
+        ?? r5 = new Enum("ERROR_CORRECTION_LEVEL", 3);
+        b = r5;
+        ?? r7 = new Enum("ERRORS_CORRECTED", 4);
+        c = r7;
+        Enum r9 = new Enum("ERASURES_CORRECTED", 5);
+        Enum r11 = new Enum("ISSUE_NUMBER", 6);
+        Enum r13 = new Enum("SUGGESTED_PRICE", 7);
+        Enum r15 = new Enum("POSSIBLE_COUNTRY", 8);
+        Enum r2 = new Enum("UPC_EAN_EXTENSION", 9);
+        Enum r4 = new Enum("PDF417_EXTRA_METADATA", 10);
+        ?? r6 = new Enum("STRUCTURED_APPEND_SEQUENCE", 11);
+        d = r6;
+        ?? r8 = new Enum("STRUCTURED_APPEND_PARITY", 12);
+        e = r8;
+        ?? r10 = new Enum("SYMBOLOGY_IDENTIFIER", 13);
+        f = r10;
+        h = new bj9[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10};
     }
 
-    public static ArrayList a(String str) {
-        String trim;
-        if (str == null) {
-            trim = "";
-        } else {
-            trim = str.trim();
-        }
-        if (trim.startsWith("/")) {
-            trim = trim.substring(1);
-        }
-        String lowerCase = trim.toLowerCase();
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = d;
-        if (arrayList2 == null) {
-            ArrayList arrayList3 = new ArrayList();
-            d = arrayList3;
-            arrayList3.add(new bj9(2131231565, xd6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
-            d.add(new bj9(2131231566, xd6.M0(2131754014, null), "##", "/h2"));
-            d.add(new bj9(2131231567, xd6.M0(2131754013, null), "###", "/h3"));
-            d.add(new bj9(2131231568, xd6.M0(2131754012, null), "####", "/h4"));
-            d.add(new bj9(2131231569, xd6.M0(2131754011, null), "#####", "/h5"));
-            d.add(new bj9(2131231570, xd6.M0(2131754010, null), "######", "/h6"));
-            d.add(new bj9(2131231587, xd6.M0(2131753981, null), "|", "/quote"));
-            d.add(new bj9(2131231586, xd6.M0(2131753982, null), "/pullquote"));
-            d.add(new bj9(2131231558, xd6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
-            d.add(new bj9(2131231561, xd6.M0(2131754017, null), "/footer"));
-            d.add(new bj9(2131231571, xd6.M0(2131754036, null), "-", "/list"));
-            d.add(new bj9(2131231583, xd6.M0(2131754033, null), "1."));
-            d.add(new bj9(2131231604, xd6.M0(2131753989, null), "[]", "/todo", "/checklist"));
-            d.add(new bj9(2131231559, xd6.M0(2131754031, null), ">", "/toggle", "/details"));
-            d.add(new bj9(2131231555, xd6.M0(2131745730, null), "/button"));
-            d.add(new bj9(2131231591, xd6.M0(2131754032, null), "/table"));
-            d.add(new bj9(2131231576, xd6.M0(2131754034, null), "/math", "/latex", "/expression"));
-            d.add(new bj9(2131231560, xd6.M0(2131754038, null), "---"));
-            d.add(new bj9(2131231577, xd6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
-            d.add(new bj9(2131231577, xd6.M0(2131754030, null), "/video", "/vid", "/media"));
-            d.add(new bj9(2131231553, xd6.M0(2131754039, null), "/audio", "/music", "/media"));
-            d.add(new bj9(2131231575, xd6.M0(2131754035, null), "/map", "/location", "/venue"));
-            arrayList2 = d;
-        }
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            bj9 bj9Var = (bj9) obj;
-            if (!lowerCase.isEmpty()) {
-                String[] split = bj9Var.b.toLowerCase().split(" ");
-                int length = split.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < length) {
-                        if (split[i2].startsWith(lowerCase)) {
-                            break;
-                        }
-                        i2++;
-                    } else {
-                        for (String str2 : bj9Var.c) {
-                            String lowerCase2 = str2.toLowerCase();
-                            if (lowerCase2.startsWith("/")) {
-                                lowerCase2 = lowerCase2.substring(1);
-                            }
-                            if (lowerCase2.startsWith(lowerCase)) {
-                            }
-                        }
-                    }
-                }
-            }
-            arrayList.add(bj9Var);
-        }
-        return arrayList;
+    public static bj9 valueOf(String str) {
+        return (bj9) Enum.valueOf(bj9.class, str);
+    }
+
+    public static bj9[] values() {
+        return (bj9[]) h.clone();
     }
 }

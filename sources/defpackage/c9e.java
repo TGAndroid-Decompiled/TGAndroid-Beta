@@ -1,17 +1,50 @@
 package defpackage;
-public final class c9e implements cu7 {
-    public static final c9e a = new Object();
 
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class c9e extends c4 {
+    public static final Parcelable.Creator<c9e> CREATOR = new w8e((byte) 12);
+    public final vke a;
+    public final vke b;
+
+    public c9e(vke vkeVar, vke vkeVar2) {
+        this.a = vkeVar;
+        this.b = vkeVar2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof c9e) {
+            c9e c9eVar = (c9e) obj;
+            if (o0f.a(this.a, c9eVar.a) && o0f.a(this.b, c9eVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public final void writeToParcel(Parcel parcel, int i) {
+        byte[] p;
+        int r = u3f.r(parcel, 20293);
+        byte[] bArr = null;
+        vke vkeVar = this.a;
+        if (vkeVar == null) {
+            p = null;
+        } else {
+            p = vkeVar.p();
         }
-        throw new ClassCastException();
+        u3f.c(parcel, 1, p);
+        vke vkeVar2 = this.b;
+        if (vkeVar2 != null) {
+            bArr = vkeVar2.p();
+        }
+        u3f.c(parcel, 2, bArr);
+        u3f.s(parcel, r);
     }
 }

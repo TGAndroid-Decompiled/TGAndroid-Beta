@@ -1,44 +1,209 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-public final class f0b implements Runnable {
-    public final byte a = 0;
-    public final boolean b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final TLObject h;
-    public final TLObject n;
-    public final Object r;
+public final class f0b extends View implements ssb {
+    public final pe0 a;
+    public final d0b b;
+    public final lm c;
+    public boolean d;
+    public e0b e;
+    public boolean f;
+    public boolean h;
 
-    public f0b(e1b e1bVar, boolean[] zArr, TL_stars.StarGift starGift, boolean z, boolean z2, long j, TLRPC.TL_textWithEntities tL_textWithEntities, h8a h8aVar) {
-        this.e = e1bVar;
-        this.f = zArr;
-        this.h = starGift;
-        this.b = z;
-        this.d = z2;
-        this.c = j;
-        this.n = tL_textWithEntities;
-        this.r = h8aVar;
+    public f0b(Context context) {
+        super(context);
+        ?? obj = new Object();
+        obj.c = -16777216;
+        obj.d = -1;
+        this.b = obj;
+        lm lmVar = new lm(new c0b(this, (byte) 0), 380L, q53.h);
+        this.c = lmVar;
+        pe0 pe0Var = new pe0(context);
+        this.a = pe0Var;
+        pe0Var.setCallback(this);
+        this.d = false;
+        lmVar.e(false, 0.0f);
+        a();
+    }
+
+    public final void a() {
+        boolean z;
+        if (this.h && this.f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
+        this.c.d(z);
+        setEnabled(this.d);
+        setClickable(this.d);
+        invalidate();
+    }
+
+    public float getVisibilityFactor() {
+        return this.c.c;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f0b.run():void");
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.getClass();
     }
 
-    public f0b(qfb qfbVar, TLObject tLObject, TL_stories.TL_startLive tL_startLive, boolean z, long j, boolean z2, TLRPC.TL_error tL_error, qbb qbbVar) {
-        this.e = qfbVar;
-        this.f = tLObject;
-        this.h = tL_startLive;
-        this.b = z;
-        this.c = j;
-        this.d = z2;
-        this.n = tL_error;
-        this.r = qbbVar;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float d = this.c.d(this.d);
+        int D = vo8.D(24.0f, getMeasuredWidth(), 2);
+        canvas.save();
+        canvas.translate(D, (getMeasuredHeight() - gl.M(24.0f)) / 2);
+        canvas.scale(d, d, 0.0f, gl.M(12.0f));
+        int M = gl.M(24.0f);
+        int M2 = gl.M(24.0f);
+        pe0 pe0Var = this.a;
+        pe0Var.setBounds(0, 0, M, M2);
+        d0b d0bVar = this.b;
+        int i = d0bVar.c;
+        if (pe0Var.f != i) {
+            pe0Var.f = i;
+            if (pe0Var.c != null) {
+                pe0Var.d.setColorFilter(i, PorterDuff.Mode.MULTIPLY);
+                pe0Var.invalidateSelf();
+            }
+        }
+        int i2 = d0bVar.d;
+        if (pe0Var.e != i2) {
+            pe0Var.e = i2;
+            Drawable drawable = pe0Var.c;
+            if (drawable != null) {
+                drawable.setColorFilter(i2, PorterDuff.Mode.MULTIPLY);
+                pe0Var.invalidateSelf();
+            }
+        }
+        int i3 = d0bVar.c | (-16777216);
+        if (pe0Var.h != i3) {
+            pe0Var.h = i3;
+            pe0Var.b.v(i3, false);
+            pe0Var.invalidateSelf();
+        }
+        pe0Var.draw(canvas);
+        canvas.restore();
+    }
+
+    public void set(TL_stars.Tl_starsRating tl_starsRating) {
+        boolean z;
+        String str;
+        int i;
+        int b;
+        if (tl_starsRating != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.f = z;
+        a();
+        if (tl_starsRating == null) {
+            return;
+        }
+        int i2 = tl_starsRating.level;
+        pe0 pe0Var = this.a;
+        if (pe0Var.r != i2 || pe0Var.c == null || pe0Var.d == null) {
+            gn gnVar = pe0Var.b;
+            if (i2 >= 0) {
+                str = Integer.toString(i2);
+            } else {
+                str = "!";
+            }
+            gnVar.t(str, true, true);
+            pe0Var.r = i2;
+            if (i2 < 0) {
+                b = 18;
+            } else {
+                if (i2 <= 10) {
+                    i = i2 - 1;
+                } else {
+                    i = (i2 / 10) + 8;
+                }
+                b = xye.b(i, 0, 17);
+            }
+            Context context = pe0Var.a;
+            if (pe0Var.n != b || pe0Var.c == null || pe0Var.d == null) {
+                int i3 = b << 1;
+                Drawable mutate = context.getResources().getDrawable(pe0.s[i3]).mutate();
+                pe0Var.c = mutate;
+                int i4 = pe0Var.e;
+                PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+                mutate.setColorFilter(i4, mode);
+                Drawable mutate2 = context.getResources().getDrawable(pe0.s[i3 + 1]).mutate();
+                pe0Var.d = mutate2;
+                mutate2.setColorFilter(pe0Var.f, mode);
+                pe0Var.n = b;
+                Drawable drawable = pe0Var.c;
+                if (drawable != null) {
+                    drawable.setBounds(pe0Var.getBounds());
+                }
+                Drawable drawable2 = pe0Var.d;
+                if (drawable2 != null) {
+                    drawable2.setBounds(pe0Var.getBounds());
+                }
+            }
+            pe0Var.invalidateSelf();
+        }
+        setContentDescription(ue6.M0(2131754792, null) + " " + tl_starsRating.level);
+        invalidate();
+    }
+
+    public void setDelegate(e0b e0bVar) {
+        this.e = e0bVar;
+    }
+
+    public void setParentExpanded(float f) {
+        d0b d0bVar = this.b;
+        d0bVar.e = f;
+        d0bVar.a(d0bVar.a);
+        invalidate();
+    }
+
+    public void setResourcesProvider(vsb vsbVar) {
+        this.b.b = vsbVar;
+    }
+
+    public void setVisibility(boolean z) {
+        this.h = z;
+        a();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            d0b d0bVar = this.b;
+            d0bVar.a(d0bVar.a);
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && drawable != this.a) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

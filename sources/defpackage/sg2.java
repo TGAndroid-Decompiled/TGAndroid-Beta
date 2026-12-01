@@ -1,38 +1,36 @@
 package defpackage;
+public final class sg2 extends fd3 {
+    public final on F = new on((int[]) null);
+    public final eh2 G;
 
-import android.view.View;
-import java.io.Serializable;
-public final class sg2 implements fd, lgc {
-    public final byte a;
-    public final wg2 b;
-
-    public sg2(wg2 wg2Var, byte b) {
-        this.a = b;
-        this.b = wg2Var;
+    public sg2(eh2 eh2Var) {
+        this.G = eh2Var;
     }
 
     @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.b.d0((acc) obj, (View) obj2);
+    public final void N() {
+        this.F.e();
     }
 
     @Override
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        wg2 wg2Var = this.b;
-        switch (b) {
-            case 0:
-                wg2Var.e0();
-                return;
-            case 1:
-                wg2Var.finishFragment();
-                return;
-            default:
-                wg2Var.e0();
-                return;
+    public final void O() {
+        this.G.c.invalidate();
+    }
+
+    @Override
+    public final void P(vc9 vc9Var) {
+        this.G.c.invalidate();
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            this.F.d();
         }
+        super.m();
     }
 }

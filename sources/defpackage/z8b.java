@@ -1,10 +1,28 @@
 package defpackage;
-public final class z8b {
-    public final long a;
-    public final long b;
 
-    public z8b(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.StickersActivity;
+public final class z8b extends zac {
+    public final StickersActivity b;
+
+    public z8b(StickersActivity stickersActivity) {
+        this.b = stickersActivity;
+    }
+
+    @Override
+    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
+        int i;
+        StickersActivity stickersActivity = this.b;
+        i = ((e) stickersActivity).currentAccount;
+        nv6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 2, this.b, false, false);
+    }
+
+    @Override
+    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
+        int i;
+        StickersActivity stickersActivity = this.b;
+        i = ((e) stickersActivity).currentAccount;
+        nv6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 0, this.b, false, false);
     }
 }

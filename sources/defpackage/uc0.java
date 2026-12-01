@@ -1,38 +1,55 @@
 package defpackage;
-public final class uc0 implements pc0 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
 
-    public uc0(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-    }
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class uc0 implements da6, bg3 {
+    public final ImageReceiver a;
+    public final bc0 b;
+    public long c;
+    public boolean d;
+    public final vc0 e;
 
-    public final int a() {
-        int i = this.a;
-        if (i != 1935960438) {
-            if (i != 1935963489) {
-                if (i != 1937012852) {
-                    xjd.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
-                    return -1;
-                }
-                return 3;
-            }
-            return 1;
-        }
-        return 2;
+    public uc0(vc0 vc0Var, View view) {
+        this.e = vc0Var;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.q0(vc0Var.e / 2);
+        bc0 bc0Var = new bc0((vsb) null);
+        this.b = bc0Var;
+        bc0Var.s(gl.M(22.0f));
     }
 
     @Override
-    public final int getType() {
-        return 1752331379;
+    public final void a() {
+        if (this.d) {
+            this.d = false;
+            this.a.K();
+        }
+        this.c = 0L;
+    }
+
+    @Override
+    public final int b(boolean z) {
+        if (z) {
+            return 0;
+        }
+        return -this.e.f;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof uc0) || this.c != ((uc0) obj).c) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int getHeight() {
+        return this.e.e;
+    }
+
+    @Override
+    public final int getWidth() {
+        return this.e.e;
     }
 }

@@ -1,18 +1,19 @@
 package defpackage;
 
 import android.os.Bundle;
-public interface vad {
-    void F0(int i);
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class vad extends z9d {
+    @Override
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            ead.b(parcel);
+            b((Bundle) ead.a(parcel));
+            return true;
+        }
+        return false;
+    }
 
-    void H1();
-
-    void J(Bundle bundle);
-
-    void a();
-
-    jg0 c(jg0 jg0Var);
-
-    boolean m1();
-
-    void x1(gt2 gt2Var, zn znVar, boolean z);
+    public abstract void b(Bundle bundle);
 }

@@ -1,26 +1,34 @@
 package defpackage;
-public abstract class ww5 {
-    public static final Integer a;
 
-    static {
-        Integer num;
-        Object obj;
-        Integer num2 = null;
-        try {
-            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-        } catch (Throwable unused) {
+import android.view.KeyEvent;
+public final class ww5 implements k8 {
+    public final byte a;
+    public final hx5 b;
+
+    public ww5(hx5 hx5Var, byte b) {
+        this.a = b;
+        this.b = hx5Var;
+    }
+
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        bx5 bx5Var;
+        bx5 bx5Var2;
+        byte b = this.a;
+        hx5 hx5Var = this.b;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (bx5Var = hx5Var.m) != null && bx5Var.isShowing()) {
+                    hx5Var.v();
+                    return;
+                }
+                return;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (bx5Var2 = hx5Var.m) != null && bx5Var2.isShowing()) {
+                    hx5Var.v();
+                    return;
+                }
+                return;
         }
-        if (obj instanceof Integer) {
-            num = (Integer) obj;
-            if (num != null && num.intValue() > 0) {
-                num2 = num;
-            }
-            a = num2;
-        }
-        num = null;
-        if (num != null) {
-            num2 = num;
-        }
-        a = num2;
     }
 }

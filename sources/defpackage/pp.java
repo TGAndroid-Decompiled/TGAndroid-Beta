@@ -1,27 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.util.AttributeSet;
+import android.app.Activity;
+import android.content.ClipData;
+import android.os.Build;
+import android.text.Selection;
+import android.text.Spannable;
+import android.view.DragEvent;
 import android.view.View;
-import android.widget.RatingBar;
-public final class pp extends RatingBar {
-    public final uh2 a;
-
-    public pp(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968908);
-        zub.a(getContext(), this);
-        uh2 uh2Var = new uh2(this, (byte) 1);
-        this.a = uh2Var;
-        uh2Var.K(attributeSet, 2130968908);
+import android.widget.TextView;
+public abstract class pp {
+    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
+        bx2 bx2Var;
+        activity.requestDragAndDropPermissions(dragEvent);
+        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
+        textView.beginBatchEdit();
+        try {
+            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
+            ClipData clipData = dragEvent.getClipData();
+            if (Build.VERSION.SDK_INT >= 31) {
+                bx2Var = new ax2(clipData, 3);
+            } else {
+                cx2 cx2Var = new cx2();
+                cx2Var.b = clipData;
+                cx2Var.c = (byte) 3;
+                bx2Var = cx2Var;
+            }
+            imc.j(textView, bx2Var.build());
+            textView.endBatchEdit();
+            return true;
+        } catch (Throwable th) {
+            textView.endBatchEdit();
+            throw th;
+        }
     }
 
-    @Override
-    public final synchronized void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Bitmap bitmap = (Bitmap) this.a.c;
-        if (bitmap != null) {
-            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
+    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
+        bx2 bx2Var;
+        activity.requestDragAndDropPermissions(dragEvent);
+        ClipData clipData = dragEvent.getClipData();
+        if (Build.VERSION.SDK_INT >= 31) {
+            bx2Var = new ax2(clipData, 3);
+        } else {
+            cx2 cx2Var = new cx2();
+            cx2Var.b = clipData;
+            cx2Var.c = (byte) 3;
+            bx2Var = cx2Var;
         }
+        imc.j(view, bx2Var.build());
+        return true;
     }
 }

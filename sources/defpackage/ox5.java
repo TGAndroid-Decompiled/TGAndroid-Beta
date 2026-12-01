@@ -1,36 +1,92 @@
 package defpackage;
-public final class ox5 extends mx5 {
-    public final wx5 e;
-    public final px5 f;
-    public final hh2 h;
-    public final Object n;
 
-    public ox5(wx5 wx5Var, px5 px5Var, hh2 hh2Var, Object obj) {
-        this.e = wx5Var;
-        this.f = px5Var;
-        this.h = hh2Var;
-        this.n = obj;
+import java.util.Iterator;
+public final class ox5 extends vec {
+    public int b;
+    public Object c;
+    public final byte d;
+    public final Iterator e;
+    public final Object f;
+
+    public ox5(wfa wfaVar) {
+        this();
+        this.d = (byte) 1;
+        this.f = wfaVar;
+        this.e = wfaVar.a.iterator();
     }
 
     @Override
-    public final boolean k() {
+    public final boolean hasNext() {
+        boolean z;
+        Object next;
+        if (this.b != 4) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u1f.p(z);
+        int F = vo8.F(this.b);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.b = 4;
+            byte b = this.d;
+            Object obj = null;
+            Object obj2 = this.f;
+            Iterator it = this.e;
+            switch (b) {
+                case 0:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((co8) obj2).apply(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+                default:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((wfa) obj2).b.contains(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+            }
+            this.c = obj;
+            if (this.b != 3) {
+                this.b = 1;
+                return true;
+            }
+        }
         return false;
     }
 
     @Override
-    public final void l(Throwable th) {
-        hh2 hh2Var = this.h;
-        hh2 E = wx5.E(hh2Var);
-        wx5 wx5Var = this.e;
-        px5 px5Var = this.f;
-        Object obj = this.n;
-        if (E == null || !wx5Var.O(px5Var, E, obj)) {
-            px5Var.a.c(new m96(2), 2);
-            hh2 E2 = wx5.E(hh2Var);
-            if (E2 != null && wx5Var.O(px5Var, E2, obj)) {
-                return;
-            }
-            wx5Var.f(wx5Var.p(px5Var, obj));
+    public final Object next() {
+        if (hasNext()) {
+            this.b = 2;
+            Object obj = this.c;
+            this.c = null;
+            return obj;
         }
+        a95.m();
+        return null;
+    }
+
+    public ox5(Iterator it, co8 co8Var) {
+        this();
+        this.d = (byte) 0;
+        this.e = it;
+        this.f = co8Var;
+    }
+
+    public ox5() {
+        super((byte) 0);
+        this.b = 2;
     }
 }

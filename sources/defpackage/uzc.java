@@ -1,23 +1,21 @@
 package defpackage;
+public final class uzc implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
-public final class uzc extends BitmapDrawable {
-    public final List a;
-
-    public uzc(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
+    public uzc(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
-        }
-        if (list != null && !list.isEmpty()) {
-            return new uzc(bitmap, list);
-        }
-        return new BitmapDrawable(bitmap);
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uzc.a():void");
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uzc.run():void");
     }
 }

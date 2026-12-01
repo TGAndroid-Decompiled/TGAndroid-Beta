@@ -1,17 +1,13 @@
 package defpackage;
-public final class v7f implements cu7 {
-    public static final v7f a = new Object();
-
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+public abstract class v7f {
+    public static byte a(long j) {
+        boolean z;
+        if ((j >> 8) == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        u1f.d(j, "out of range: %s", z);
+        return (byte) j;
     }
 }

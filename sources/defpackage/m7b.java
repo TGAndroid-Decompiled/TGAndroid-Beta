@@ -1,28 +1,194 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class m7b extends LinearLayout {
-    public TextView a;
-    public boolean b;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class m7b extends r69 implements ssb {
+    public float E;
+    public float F;
+    public ValueAnimator G;
+    public ValueAnimator H;
+    public final q7b I;
+    public int r;
+    public float s;
+    public ValueAnimator w;
+    public boolean x;
+    public long y;
+
+    public m7b(q7b q7bVar, Context context) {
+        super(context);
+        int v0;
+        vsb vsbVar = q7bVar.o2;
+        this.I = q7bVar;
+        this.x = false;
+        this.E = 1.0f;
+        if (q7bVar.E3) {
+            v0 = yn2.o(zsb.v0(zsb.Nl, vsbVar), 102);
+        } else {
+            v0 = zsb.v0(zsb.Ef, vsbVar);
+        }
+        k(v0);
+        setScaleType(ImageView.ScaleType.CENTER);
+        setLayerNum(null);
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - hl.M(24.0f))) {
-            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
+    public final void c() {
+        this.x = true;
+        if (this.E < 1.0f) {
+            ValueAnimator valueAnimator = this.H;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.H = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.E, 1.0f);
+            this.H = ofFloat;
+            ofFloat.addUpdateListener(new j7b(this, (byte) 2));
+            this.H.addListener(new l7b(this, (byte) 0));
+            this.H.setDuration(320L);
+            this.H.setInterpolator(q53.h);
+            this.H.start();
         }
     }
 
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
+    @Override
+    public final void draw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.F;
+            if (f != 1.0f) {
+                this.F = Utilities.i(((1000.0f / gl.r) / 100.0f) + f, 1.0f, 0.0f);
+                invalidate();
+                this.I.invalidate();
+            }
+        }
+        float A = nf4.A(1.0f, this.F, 0.15f, 0.85f) * this.E;
+        int i = (A > 1.0f ? 1 : (A == 1.0f ? 0 : -1));
+        if (i != 0) {
+            canvas.save();
+            canvas.scale(A, A, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        }
+        super.draw(canvas);
+        if (i != 0) {
+            canvas.restore();
+        }
     }
 
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
+    public final void j() {
+        if (System.currentTimeMillis() - this.y > 250) {
+            this.y = System.currentTimeMillis();
+            o69 animatedDrawable = getAnimatedDrawable();
+            if (animatedDrawable == null && getImageReceiver() != null) {
+                animatedDrawable = getImageReceiver().y();
+            }
+            if (animatedDrawable != null) {
+                animatedDrawable.stop();
+                animatedDrawable.H(0);
+                animatedDrawable.C(true);
+            } else if (animatedDrawable == null) {
+                setProgress(0.0f);
+                d();
+            }
+        }
+    }
+
+    public final void k(int i) {
+        if (this.r != i) {
+            this.r = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        }
+    }
+
+    public final void l(boolean z, boolean z2) {
+        if (Math.abs(this.s - (z ? 1.0f : 0.0f)) > 0.01f) {
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            float f = 0.0f;
+            if (z2) {
+                float f2 = this.s;
+                if (z) {
+                    f = 1.0f;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+                this.w = ofFloat;
+                ofFloat.addUpdateListener(new j7b(this, (byte) 1));
+                this.w.addListener(new l7b(this, (byte) 1));
+                this.w.setDuration(350L);
+                this.w.setInterpolator(q53.h);
+                this.w.start();
+                return;
+            }
+            if (z) {
+                f = 1.0f;
+            }
+            m(f);
+        }
+    }
+
+    public final void m(float f) {
+        this.s = f;
+        q7b q7bVar = this.I;
+        vsb vsbVar = q7bVar.o2;
+        if (q7bVar.E3) {
+            k(yn2.o(zsb.v0(zsb.Nl, vsbVar), (int) (gl.S1(0.4f, 0.8f, f) * 255.0f)));
+        } else {
+            k(yn2.f(this.s, zsb.v0(zsb.Ef, vsbVar), zsb.v0(zsb.Gf, vsbVar)));
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        super.onMeasure(vo8.f(4.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            this.I.invalidate();
+            if (z && (valueAnimator = this.G) != null) {
+                valueAnimator.removeAllListeners();
+                this.G.cancel();
+            }
+            if (!z) {
+                float f = this.F;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.G = ofFloat;
+                    ofFloat.addUpdateListener(new j7b(this, (byte) 0));
+                    this.G.addListener(new l7b(this, (byte) 2));
+                    m00.o(3.0f, this.G);
+                    this.G.setDuration(350L);
+                    this.G.start();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.w == null) {
+                m(this.s);
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

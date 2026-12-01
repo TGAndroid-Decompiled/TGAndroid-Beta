@@ -1,46 +1,40 @@
 package defpackage;
 
-import android.view.View;
-public final class tn1 implements View.OnLongClickListener {
+import org.telegram.ui.ActionBar.e;
+public final class tn1 implements phc {
     public final byte a;
-    public final cv1 b;
+    public final long b;
+    public final long c;
+    public final Long d;
+    public final Object e;
 
-    public tn1(cv1 cv1Var, byte b) {
+    public tn1(Object obj, long j, long j2, Long l, byte b) {
         this.a = b;
-        this.b = cv1Var;
+        this.e = obj;
+        this.b = j;
+        this.c = j2;
+        this.d = l;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
-        a77 a77Var;
-        a77 a77Var2;
+    public final void a(Object obj) {
+        int i;
         byte b = this.a;
-        cv1 cv1Var = this.b;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                return cv1Var.L9();
-            case 1:
-                cv1 cv1Var2 = this.b;
-                byte b2 = cv1Var2.hc;
-                if (b2 == 1 && (a77Var2 = cv1Var2.H5) != null) {
-                    cv1Var2.I(a77Var2.e1(), 0, 0, 0, true, true);
-                    return true;
-                } else if (cv1Var2.x5 == null || b2 != 2 || (a77Var = cv1Var2.F5) == null) {
-                    return false;
-                } else {
-                    cv1Var2.I(a77Var.e1(), 0, 0, 0, true, true);
-                    return true;
-                }
+                ((ov1) obj2).R9(this.b, this.c, this.d, (Boolean) obj);
+                return;
             default:
-                a77 a77Var3 = cv1Var.v5;
-                if (a77Var3 == null) {
-                    return false;
+                Boolean bool = (Boolean) obj;
+                i = ((e) ((cr1) obj2).b).currentAccount;
+                boolean z = false;
+                f2b v = f2b.v(i, false);
+                if (this.d.longValue() > 0 && bool.booleanValue()) {
+                    z = true;
                 }
-                if (!hl.g(a77Var3.T0)) {
-                    return true;
-                }
-                new e31(p11.a(cv1Var.getParentActivity()), cv1Var.Da).k(false).j();
-                return true;
+                v.h0(this.b, this.c, z, true);
+                return;
         }
     }
 }

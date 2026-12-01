@@ -1,32 +1,33 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Build;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class yv {
-    public long a;
-    public Bitmap b;
+import android.text.TextUtils;
+import org.telegram.ui.l;
+import org.telegram.ui.m;
+public final class yv extends jy0 {
+    @Override
+    public final String b() {
+        yv0 yv0Var = this.b;
+        if (yv0Var != null && !TextUtils.isEmpty(yv0Var.getTitle())) {
+            return this.b.getTitle();
+        }
+        return super.b();
+    }
 
-    public static yv a(VideoPlayerHolderBase videoPlayerHolderBase, xv xvVar) {
-        ?? obj = new Object();
-        obj.a = videoPlayerHolderBase.getCurrentPosition();
-        if (videoPlayerHolderBase.firstFrameRendered) {
-            TextureView textureView = xvVar.n;
-            TextureView textureView2 = xvVar.n;
-            if (textureView != null && textureView.getSurfaceTexture() != null) {
-                if (Build.VERSION.SDK_INT >= 24) {
-                    Surface surface = new Surface(textureView2.getSurfaceTexture());
-                    Bitmap createBitmap = Bitmap.createBitmap(textureView2.getMeasuredWidth(), textureView2.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                    hl.y0(surface, createBitmap);
-                    surface.release();
-                    obj.b = createBitmap;
-                    return obj;
-                }
-                obj.b = textureView2.getBitmap();
+    public final void c(m mVar) {
+        if (mVar != null) {
+            l lVar = mVar.f;
+            lVar.J();
+            this.b = lVar.getWebView();
+            this.d = lVar.getProxy();
+            yv0 yv0Var = this.b;
+            if (yv0Var != null) {
+                yv0Var.onPause();
+                this.E = this.b.getTitle();
+                this.F = this.b.getFavicon();
+                this.x = this.b.getUrl();
+                this.q = mVar.x;
+                this.r = mVar.y;
             }
         }
-        return obj;
     }
 }

@@ -1,56 +1,54 @@
 package defpackage;
 
-import java.util.HashSet;
 import java.util.Iterator;
-public final class zqf {
-    public final od1 a;
+import java.util.Map;
+public final class zqf extends xmf {
+    public final transient nhd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public zqf(od1 od1Var) {
-        this.a = od1Var;
+    public zqf(nhd nhdVar, Object[] objArr) {
+        super((byte) 2);
+        this.h = nhdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((zqf) it.next()).a();
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
+        return false;
     }
 
-    public final void b(int i) {
-        od1 od1Var = this.a;
-        od1.g(od1Var, i);
-        od1Var.d(i);
-        Iterator it = new HashSet(od1Var.d).iterator();
-        while (it.hasNext()) {
-            ((zqf) it.next()).b(i);
+    @Override
+    public final int h(Object[] objArr) {
+        khf khfVar = this.f;
+        if (khfVar == null) {
+            khfVar = new nqf(this);
+            this.f = khfVar;
         }
+        return khfVar.h(objArr);
     }
 
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((zqf) it.next()).c();
+    @Override
+    public final Iterator iterator() {
+        khf khfVar = this.f;
+        if (khfVar == null) {
+            khfVar = new nqf(this);
+            this.f = khfVar;
         }
+        return khfVar.listIterator(0);
     }
 
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((zqf) it.next()).d();
-        }
-    }
-
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((zqf) it.next()).e();
-        }
-    }
-
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((zqf) it.next()).f();
-        }
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

@@ -2,73 +2,40 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
-public final class ugc extends c4 {
-    public static final Parcelable.Creator<ugc> CREATOR = new rid((byte) 22);
-    public final ArrayList a;
+public enum ugc implements Parcelable {
+    USER_VERIFICATION_REQUIRED("required"),
+    USER_VERIFICATION_PREFERRED("preferred"),
+    USER_VERIFICATION_DISCOURAGED("discouraged");
+    
+    public static final Parcelable.Creator<ugc> CREATOR = new rjd((byte) 21);
+    public final String a;
 
-    public ugc(ArrayList arrayList) {
-        this.a = arrayList;
+    ugc(String str) {
+        this.a = str;
     }
 
-    public final JSONArray b() {
-        try {
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = this.a;
-            if (arrayList != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    vgc vgcVar = (vgc) arrayList.get(i);
-                    JSONArray jSONArray2 = new JSONArray();
-                    jSONArray2.put((int) vgcVar.c);
-                    jSONArray2.put((int) vgcVar.b);
-                    jSONArray2.put((int) vgcVar.c);
-                    jSONArray.put(i, jSONArray2);
-                }
-            }
-            return jSONArray;
-        } catch (JSONException e) {
-            fhc.g("Error encoding UvmEntries to JSON object", e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ugc) {
-            ArrayList arrayList = ((ugc) obj).a;
-            ArrayList arrayList2 = this.a;
-            if (arrayList2 == null) {
-                if (arrayList == null) {
-                    return true;
-                }
-                return false;
-            } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                return true;
-            } else {
-                return false;
+    public static ugc a(String str) {
+        ugc[] values;
+        for (ugc ugcVar : values()) {
+            if (str.equals(ugcVar.a)) {
+                return ugcVar;
             }
         }
-        return false;
+        throw new Exception(rw6.o("User verification requirement ", str, " not supported"));
     }
 
-    public final int hashCode() {
-        HashSet hashSet;
-        ArrayList arrayList = this.a;
-        if (arrayList == null) {
-            hashSet = null;
-        } else {
-            hashSet = new HashSet(arrayList);
-        }
-        return Arrays.hashCode(new Object[]{hashSet});
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.p(parcel, 1, this.a);
-        u2f.s(parcel, r);
+        parcel.writeString(this.a);
     }
 }

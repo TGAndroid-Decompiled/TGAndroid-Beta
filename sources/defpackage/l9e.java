@@ -1,53 +1,124 @@
 package defpackage;
-public abstract class l9e implements Cloneable {
-    public final jbe a;
-    public jbe b;
 
-    public l9e(jbe jbeVar) {
-        this.a = jbeVar;
-        if (!jbeVar.m()) {
-            this.b = (jbe) jbeVar.d(4);
-        } else {
-            wd6.i("Default instance must be immutable.");
-            throw null;
+import java.util.ListIterator;
+public final class l9e implements ListIterator {
+    public final byte a;
+    public ListIterator b;
+
+    public l9e(irf irfVar, int i) {
+        this.a = (byte) 2;
+        this.b = irfVar.a.listIterator(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                String str = (String) obj;
+                throw new UnsupportedOperationException();
+            default:
+                String str2 = (String) obj;
+                throw new UnsupportedOperationException();
         }
     }
 
-    public final jbe a() {
-        boolean m = this.b.m();
-        jbe jbeVar = this.b;
-        if (m) {
-            jbeVar.getClass();
-            pje.c.a(jbeVar.getClass()).zzf(jbeVar);
-            jbeVar.j();
-            jbeVar = this.b;
-        }
-        jbeVar.getClass();
-        if (jbe.c(jbeVar, true)) {
-            return jbeVar;
-        }
-        throw new bne();
-    }
-
-    public final void b() {
-        if (!this.b.m()) {
-            jbe jbeVar = (jbe) this.a.d(4);
-            pje.c.a(jbeVar.getClass()).zzg(jbeVar, this.b);
-            this.b = jbeVar;
+    @Override
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                return this.b.hasNext();
+            case 1:
+                return this.b.hasNext();
+            default:
+                return this.b.hasNext();
         }
     }
 
-    public final Object clone() {
-        l9e l9eVar = (l9e) this.a.d(5);
-        boolean m = this.b.m();
-        jbe jbeVar = this.b;
-        if (m) {
-            jbeVar.getClass();
-            pje.c.a(jbeVar.getClass()).zzf(jbeVar);
-            jbeVar.j();
-            jbeVar = this.b;
+    @Override
+    public final boolean hasPrevious() {
+        switch (this.a) {
+            case 0:
+                return this.b.hasPrevious();
+            case 1:
+                return this.b.hasPrevious();
+            default:
+                return this.b.hasPrevious();
         }
-        l9eVar.b = jbeVar;
-        return l9eVar;
+    }
+
+    @Override
+    public final Object next() {
+        switch (this.a) {
+            case 0:
+                return (String) this.b.next();
+            case 1:
+                return (String) this.b.next();
+            default:
+                return (String) this.b.next();
+        }
+    }
+
+    @Override
+    public final int nextIndex() {
+        switch (this.a) {
+            case 0:
+                return this.b.nextIndex();
+            case 1:
+                return this.b.nextIndex();
+            default:
+                return this.b.nextIndex();
+        }
+    }
+
+    @Override
+    public final Object previous() {
+        switch (this.a) {
+            case 0:
+                return (String) this.b.previous();
+            case 1:
+                return (String) this.b.previous();
+            default:
+                return (String) this.b.previous();
+        }
+    }
+
+    @Override
+    public final int previousIndex() {
+        switch (this.a) {
+            case 0:
+                return this.b.previousIndex();
+            case 1:
+                return this.b.previousIndex();
+            default:
+                return this.b.previousIndex();
+        }
+    }
+
+    @Override
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override
+    public final void set(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                String str = (String) obj;
+                throw new UnsupportedOperationException();
+            default:
+                String str2 = (String) obj;
+                throw new UnsupportedOperationException();
+        }
     }
 }

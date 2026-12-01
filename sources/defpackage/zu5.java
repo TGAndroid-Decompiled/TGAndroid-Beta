@@ -1,146 +1,178 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class zu5 extends qa9 {
-    public final ev5 c;
+import java.io.Serializable;
+import java.util.AbstractList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public final class zu5 extends AbstractList implements RandomAccess, Serializable {
+    public final int[] a;
+    public final int b;
+    public final int c;
 
-    public zu5(ev5 ev5Var) {
-        this.c = ev5Var;
+    public zu5(int i, int i2, int[] iArr) {
+        this.a = iArr;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final boolean D(ub9 ub9Var) {
-        int b = ub9Var.b();
-        ev5 ev5Var = this.c;
-        if (b == ev5Var.r1) {
-            if (ev5Var.l1.admin_id != wec.h(ev5Var.a).n) {
+    public final boolean contains(Object obj) {
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i = this.b;
+            while (true) {
+                if (i < this.c) {
+                    if (this.a[i] == intValue) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
+                }
+            }
+            if (i != -1) {
                 return true;
             }
             return false;
-        } else if (b < ev5Var.w1 || b >= ev5Var.x1) {
-            if (b >= ev5Var.I1 && b < ev5Var.J1) {
-                return true;
-            }
-            return false;
-        } else {
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
             return true;
         }
-    }
-
-    @Override
-    public final int b() {
-        return this.c.M1;
-    }
-
-    @Override
-    public final int d(int i) {
-        ev5 ev5Var = this.c;
-        if (i != ev5Var.q1 && i != ev5Var.H1 && i != ev5Var.v1 && i != ev5Var.o1) {
-            if (i != ev5Var.r1) {
-                if (i < ev5Var.I1 || i >= ev5Var.J1) {
-                    if (i < ev5Var.w1 || i >= ev5Var.x1) {
-                        if (i != ev5Var.s1 && i != ev5Var.t1) {
-                            if (i == ev5Var.B1) {
-                                return 3;
-                            }
-                            if (i == ev5Var.C1) {
-                                return 4;
-                            }
-                            if (i == ev5Var.D1) {
-                                return 5;
-                            }
-                            if (i != 0 && i != ev5Var.E1 && i != ev5Var.F1) {
-                                if (i == ev5Var.u1) {
-                                    return 7;
-                                }
-                                if (i == ev5Var.G1) {
-                                    return 8;
-                                }
-                                if (i == ev5Var.p1) {
-                                    return 9;
-                                }
-                                return 0;
-                            }
-                            return 6;
-                        }
-                        return 2;
-                    }
-                    return 1;
-                }
-                return 1;
+        if (obj instanceof zu5) {
+            zu5 zu5Var = (zu5) obj;
+            int size = size();
+            if (zu5Var.size() != size) {
+                return false;
             }
-            return 1;
+            for (int i = 0; i < size; i++) {
+                if (this.a[this.b + i] != zu5Var.a[zu5Var.b + i]) {
+                    return false;
+                }
+            }
+            return true;
         }
-        return 0;
+        return super.equals(obj);
     }
 
     @Override
-    public final void t(defpackage.ub9 r24, int r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zu5.t(ub9, int):void");
+    public final Object get(int i) {
+        u1f.j(i, size());
+        return Integer.valueOf(this.a[this.b + i]);
     }
 
     @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        ul4 ul4Var;
-        vu5 vu5Var;
-        Context context = viewGroup.getContext();
-        ev5 ev5Var = this.c;
-        switch (i) {
-            case 1:
-                vu5Var = new cv5(context);
-                break;
-            case 2:
-                int i2 = xrb.a7;
-                View kgaVar = new kga(context, xrb.w0(null, i2, false), 0);
-                vsb.h(i2, null, kgaVar);
-                vu5Var = kgaVar;
-                break;
-            case 3:
-                vu5 vu5Var2 = new vu5(this, context, ev5Var.O1, ev5Var, ev5Var.b2);
-                vu5Var2.setDelegate(new yu5(this));
-                vu5Var2.setLayoutParams(new gb9(-1, -2));
-                vu5Var = vu5Var2;
-                break;
-            case 4:
-                vu5Var = new dv5(ev5Var, context);
-                break;
-            case 5:
-                ul4 ul4Var2 = new ul4(context, null);
-                ul4Var2.setIsSingleCell(true);
-                ul4Var2.setViewType(10);
-                ul4Var2.x = false;
-                ul4Var2.setPaddingLeft(hl.M(10.0f));
-                ul4Var = ul4Var2;
-                vu5Var = ul4Var;
-                break;
-            case 6:
-                ul4Var = new a72(context, (byte) 10);
-                vu5Var = ul4Var;
-                break;
-            case 7:
-                vu5Var = new kga(context, (jl9) null);
-                break;
-            case 8:
-                ?? frameLayout = new FrameLayout(context);
-                TextView textView = new TextView(context);
-                frameLayout.a = textView;
-                textView.setTextSize(1, 14.0f);
-                vsb.X(textView, xrb.y6, null);
-                textView.setGravity(1);
-                frameLayout.addView(textView, rwe.d(-1, -2.0f, 16, 60.0f, 0.0f, 60.0f, 0.0f));
-                vu5Var = frameLayout;
-                break;
-            case 9:
-                vu5Var = new bv5(ev5Var, context);
-                break;
-            default:
-                vu5Var = new p75(context, ev5Var.J0);
-                break;
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = this.b; i2 < this.c; i2++) {
+            i = (i * 31) + this.a[i2];
         }
-        return uv6.h(vu5Var, vu5Var, -1, -2);
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i = this.b;
+            int i2 = i;
+            while (true) {
+                if (i2 < this.c) {
+                    if (this.a[i2] == intValue) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                return i2 - i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return false;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        int i;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i2 = this.c;
+            while (true) {
+                i2--;
+                i = this.b;
+                if (i2 >= i) {
+                    if (this.a[i2] == intValue) {
+                        break;
+                    }
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                return i2 - i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        Integer num = (Integer) obj;
+        u1f.j(i, size());
+        int i2 = this.b + i;
+        int[] iArr = this.a;
+        int i3 = iArr[i2];
+        num.getClass();
+        iArr[i2] = num.intValue();
+        return Integer.valueOf(i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.c - this.b;
+    }
+
+    @Override
+    public final List subList(int i, int i2) {
+        u1f.n(i, i2, size());
+        if (i == i2) {
+            return Collections.EMPTY_LIST;
+        }
+        int i3 = this.b;
+        return new zu5(i + i3, i3 + i2, this.a);
+    }
+
+    @Override
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(size() * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        int i = this.b;
+        sb.append(iArr[i]);
+        while (true) {
+            i++;
+            if (i < this.c) {
+                sb.append(", ");
+                sb.append(iArr[i]);
+            } else {
+                sb.append(']');
+                return sb.toString();
+            }
+        }
     }
 }

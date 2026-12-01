@@ -1,33 +1,33 @@
 package defpackage;
-public abstract class d2 implements vx2 {
-    public final wx2 a;
+public abstract class d2 implements oy2 {
+    public final py2 a;
 
-    public d2(wx2 wx2Var) {
-        this.a = wx2Var;
+    public d2(py2 py2Var) {
+        this.a = py2Var;
     }
 
     @Override
-    public final Object fold(Object obj, kt4 kt4Var) {
-        return kt4Var.invoke(obj, this);
+    public final Object fold(Object obj, gu4 gu4Var) {
+        return gu4Var.invoke(obj, this);
     }
 
     @Override
-    public vx2 get(wx2 wx2Var) {
-        return cie.a(this, wx2Var);
+    public oy2 get(py2 py2Var) {
+        return hje.a(this, py2Var);
     }
 
     @Override
-    public final wx2 getKey() {
+    public final py2 getKey() {
         return this.a;
     }
 
     @Override
-    public xx2 minusKey(wx2 wx2Var) {
-        return cie.b(this, wx2Var);
+    public qy2 minusKey(py2 py2Var) {
+        return hje.b(this, py2Var);
     }
 
     @Override
-    public final xx2 plus(xx2 xx2Var) {
-        return cie.c(this, xx2Var);
+    public final qy2 plus(qy2 qy2Var) {
+        return hje.c(this, qy2Var);
     }
 }

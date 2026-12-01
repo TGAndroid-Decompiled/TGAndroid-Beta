@@ -1,33 +1,18 @@
 package defpackage;
+public final class mw9 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class mw9 extends b2 {
-    public mw9() {
-        super("stsd");
+    static {
+        String str = ghc.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(8);
-        uue.f(0, allocate);
-        uue.e(0, allocate);
-        allocate.putInt(this.b.size());
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 8 + b;
-        if (b + 16 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
-        }
-        return j + i;
+    public mw9(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

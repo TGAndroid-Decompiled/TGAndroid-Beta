@@ -1,54 +1,28 @@
 package defpackage;
-
-import java.util.Iterator;
-import java.util.Map;
-public final class aqf extends ylf {
-    public final transient ngd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public aqf(ngd ngdVar, Object[] objArr) {
-        super((byte) 2);
-        this.h = ngdVar;
-        this.n = objArr;
-        this.r = true;
+public final class aqf extends cqf {
+    @Override
+    public final void a(long j, Object obj) {
+        pnf pnfVar = (pnf) ((hpf) krf.g(obj, j));
+        if (pnfVar.a) {
+            pnfVar.a = false;
+        }
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+    public final void b(long j, Object obj, Object obj2) {
+        hpf hpfVar = (hpf) krf.g(obj, j);
+        hpf hpfVar2 = (hpf) krf.g(obj2, j);
+        int size = hpfVar.size();
+        int size2 = hpfVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((pnf) hpfVar).a) {
+                hpfVar = hpfVar.zzg(size2 + size);
             }
+            hpfVar.addAll(hpfVar2);
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        lgf lgfVar = this.f;
-        if (lgfVar == null) {
-            lgfVar = new opf(this);
-            this.f = lgfVar;
+        if (size > 0) {
+            hpfVar2 = hpfVar;
         }
-        return lgfVar.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        lgf lgfVar = this.f;
-        if (lgfVar == null) {
-            lgfVar = new opf(this);
-            this.f = lgfVar;
-        }
-        return lgfVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+        krf.i(obj, j, hpfVar2);
     }
 }

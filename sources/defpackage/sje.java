@@ -1,17 +1,26 @@
 package defpackage;
-public final class sje implements cu7 {
-    public static final sje a = new Object();
-
-    static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+public abstract class sje {
+    public static final void a(qy2 qy2Var, Throwable th) {
+        Throwable runtimeException;
+        for (dk dkVar : uy2.a) {
+            try {
+                dkVar.c(th);
+            } catch (Throwable th2) {
+                if (th == th2) {
+                    runtimeException = th;
+                } else {
+                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                    eqe.a(runtimeException, th);
+                }
+                Thread currentThread = Thread.currentThread();
+                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
+            }
         }
-        throw new ClassCastException();
+        try {
+            eqe.a(th, new fg3(qy2Var));
+        } catch (Throwable unused) {
+        }
+        Thread currentThread2 = Thread.currentThread();
+        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
     }
 }

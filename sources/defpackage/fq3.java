@@ -1,28 +1,35 @@
 package defpackage;
-public final class fq3 extends qk1 {
-    public float[] l;
+
+import sun.misc.Unsafe;
+public final class fq3 extends zy9 {
+    public static final long f = dx.a.objectFieldOffset(fq3.class.getDeclaredField("_decision$volatile"));
+    private volatile int _decision$volatile;
 
     @Override
-    public final void e() {
-        super.e();
-        int size = this.d.size();
-        long j = 0;
-        for (int i = 0; i < size; i++) {
-            long j2 = ((pk1) this.d.get(i)).e;
-            if (j2 > j) {
-                j = j2;
+    public final void f(Object obj) {
+        g(obj);
+    }
+
+    @Override
+    public final void g(Object obj) {
+        while (true) {
+            Unsafe unsafe = dx.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1) {
+                    rcc.c(pve.a(this.e), j4e.a(obj));
+                    return;
+                } else {
+                    nmb.g("Already resumed");
+                    return;
+                }
             }
-        }
-        this.l = new float[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            long j3 = ((pk1) this.d.get(i2)).e;
-            int i3 = (j > j3 ? 1 : (j == j3 ? 0 : -1));
-            float[] fArr = this.l;
-            if (i3 == 0) {
-                fArr[i2] = 1.0f;
-            } else {
-                fArr[i2] = (float) (j / j3);
+            fq3 fq3Var = this;
+            if (unsafe.compareAndSwapInt(fq3Var, j, 0, 2)) {
+                return;
             }
+            this = fq3Var;
         }
     }
 }

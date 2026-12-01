@@ -1,32 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
-public final class q58 implements f68 {
-    public final p a;
-
-    public q58(p pVar) {
-        this.a = pVar;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+public abstract class q58 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
-    }
-
-    @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.G0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override
-    public final void b() {
+    public static String a(cz0 cz0Var, String str) {
+        uw2 parent = cz0Var.getParent();
+        ArrayList arrayList = ((jh0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            cz0 cz0Var2 = (cz0) obj;
+            if (cz0Var2.getType().equals(cz0Var.getType())) {
+                if (cz0Var2 == cz0Var) {
+                    break;
+                }
+                i++;
+            }
+        }
+        String concat = String.format("/%s[%d]", cz0Var.getType(), Integer.valueOf(i)).concat(str);
+        if (parent instanceof cz0) {
+            return a((cz0) parent, concat);
+        }
+        return concat;
     }
 }

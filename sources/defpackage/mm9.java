@@ -1,24 +1,17 @@
 package defpackage;
-public final class mm9 implements fd {
-    public final byte a;
-    public final bm9 b;
+public final class mm9 {
+    public final en9 a;
 
-    public mm9(bm9 bm9Var, byte b) {
-        this.a = b;
-        this.b = bm9Var;
+    public mm9(en9 en9Var) {
+        this.a = en9Var;
     }
 
-    @Override
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        bm9 bm9Var = this.b;
-        switch (b) {
-            case 1:
-                bm9Var.b();
-                return;
-            default:
-                bm9Var.b();
-                return;
+    public final void a() {
+        en9 en9Var = this.a;
+        rl9 rl9Var = en9Var.R3;
+        if (rl9Var != null) {
+            rl9Var.g();
         }
+        en9Var.p3.onContentChanged();
     }
 }

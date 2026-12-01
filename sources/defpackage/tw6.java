@@ -1,57 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import java.util.ArrayList;
-public final class tw6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+import android.media.MediaMetadata;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class tw6 implements Parcelable {
+    public static final Parcelable.Creator<tw6> CREATOR;
+    public static final os c;
+    public static final String[] d;
+    public final Bundle a;
+    public MediaMetadata b;
 
-    public tw6(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
-        this.b = svd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = svd.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = svd.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = svd.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    static {
+        ?? rqaVar = new rqa(0);
+        c = rqaVar;
+        rqaVar.put("android.media.metadata.TITLE", 1);
+        rqaVar.put("android.media.metadata.ARTIST", 1);
+        rqaVar.put("android.media.metadata.DURATION", 0);
+        rqaVar.put("android.media.metadata.ALBUM", 1);
+        rqaVar.put("android.media.metadata.AUTHOR", 1);
+        rqaVar.put("android.media.metadata.WRITER", 1);
+        rqaVar.put("android.media.metadata.COMPOSER", 1);
+        rqaVar.put("android.media.metadata.COMPILATION", 1);
+        rqaVar.put("android.media.metadata.DATE", 1);
+        rqaVar.put("android.media.metadata.YEAR", 0);
+        rqaVar.put("android.media.metadata.GENRE", 1);
+        rqaVar.put("android.media.metadata.TRACK_NUMBER", 0);
+        rqaVar.put("android.media.metadata.NUM_TRACKS", 0);
+        rqaVar.put("android.media.metadata.DISC_NUMBER", 0);
+        rqaVar.put("android.media.metadata.ALBUM_ARTIST", 1);
+        rqaVar.put("android.media.metadata.ART", 2);
+        rqaVar.put("android.media.metadata.ART_URI", 1);
+        rqaVar.put("android.media.metadata.ALBUM_ART", 2);
+        rqaVar.put("android.media.metadata.ALBUM_ART_URI", 1);
+        rqaVar.put("android.media.metadata.USER_RATING", 3);
+        rqaVar.put("android.media.metadata.RATING", 3);
+        rqaVar.put("android.media.metadata.DISPLAY_TITLE", 1);
+        rqaVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
+        rqaVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
+        rqaVar.put("android.media.metadata.DISPLAY_ICON", 2);
+        rqaVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
+        rqaVar.put("android.media.metadata.MEDIA_ID", 1);
+        rqaVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
+        rqaVar.put("android.media.metadata.MEDIA_URI", 1);
+        rqaVar.put("android.media.metadata.ADVERTISEMENT", 0);
+        rqaVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
+        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
+        CREATOR = new s31((byte) 28);
+    }
+
+    public tw6(Bundle bundle) {
+        Bundle bundle2 = new Bundle(bundle);
+        this.a = bundle2;
+        ClassLoader classLoader = t07.class.getClassLoader();
+        classLoader.getClass();
+        bundle2.setClassLoader(classLoader);
     }
 
     @Override
-    public final boolean areAllItemsEnabled() {
-        return false;
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tw6.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
     }
 
-    @Override
-    public final boolean isEnabled(int i) {
-        return ((oy6) getItem(i)).g;
-    }
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        oy6 oy6Var = (oy6) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(2131296543);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
-        }
-        oy6Var.l();
+    public tw6(Parcel parcel) {
+        Bundle readBundle = parcel.readBundle(t07.class.getClassLoader());
+        readBundle.getClass();
+        this.a = readBundle;
     }
 }

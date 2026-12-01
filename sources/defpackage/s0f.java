@@ -1,16 +1,32 @@
 package defpackage;
-public final class s0f {
-    public final Long a;
-    public final f2f b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
 
-    public s0f(km2 km2Var) {
-        this.a = (Long) km2Var.b;
-        this.b = (f2f) km2Var.c;
-        this.c = (Boolean) km2Var.d;
-        this.d = (Boolean) km2Var.e;
-        this.e = (Boolean) km2Var.f;
+import android.os.Build;
+import java.lang.reflect.Field;
+public abstract class s0f {
+    public static Boolean a;
+    public static int b;
+
+    public static boolean a() {
+        Boolean bool;
+        int intValue;
+        Boolean bool2 = a;
+        if (bool2 != null) {
+            return bool2.booleanValue();
+        }
+        try {
+            Field declaredField = Build.VERSION.class.getDeclaredField("SEM_PLATFORM_INT");
+            declaredField.setAccessible(true);
+            intValue = ((Integer) declaredField.get(null)).intValue();
+        } catch (Exception unused) {
+            bool = Boolean.FALSE;
+            a = bool;
+        }
+        if (intValue < 100000) {
+            return false;
+        }
+        b = intValue - 90000;
+        bool = Boolean.TRUE;
+        a = bool;
+        return bool.booleanValue();
     }
 }

@@ -1,11 +1,29 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public interface rp5 {
-    void G(int i, Drawable drawable);
+import android.os.SystemClock;
+public final class rp5 {
+    public final int a;
+    public final hq5 b;
 
-    void t(ImageReceiver imageReceiver);
+    public rp5(hq5 hq5Var, int i) {
+        this.b = hq5Var;
+        this.a = i;
+    }
 
-    void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
+    public final void a(kf4 kf4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = kf4Var.S;
+        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
+            return;
+        }
+        kf4Var.S = elapsedRealtime;
+        final int i = this.a;
+        gl.d3(new Runnable() {
+            @Override
+            public final void run() {
+                kr7.f(i).k(kr7.W1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+            }
+        });
+    }
 }

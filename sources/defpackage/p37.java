@@ -1,15 +1,32 @@
 package defpackage;
-public final class p37 extends ep {
-    public final x37 g;
 
-    public p37(x37 x37Var, o37 o37Var) {
-        super(o37Var);
-        this.g = x37Var;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
+public final class p37 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final long c;
+    public final VideoTrack d;
+
+    public p37(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = j;
+        this.d = videoTrack;
     }
 
     @Override
-    public final void o() {
-        super.o();
-        this.g.A0 = null;
+    public final Object call(long j) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
+            case 0:
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
+            default:
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
+        }
     }
 }

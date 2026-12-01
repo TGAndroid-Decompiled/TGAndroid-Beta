@@ -1,70 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Looper;
-import android.os.Parcel;
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteException;
+import android.net.Uri;
 import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Set;
-public final class xfd extends j8d {
-    public static final rg6 d = new rg6("AppVisibilityProxy", null);
-    public static final boolean e = true;
-    public final Set b;
-    public byte c;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class xfd {
+    public static final ConcurrentHashMap h = new ConcurrentHashMap();
+    public static final String[] i = {"key", "value"};
+    public final ContentResolver a;
+    public final Uri b;
+    public volatile HashMap e;
+    public final Object d = new Object();
+    public final Object f = new Object();
+    public final ArrayList g = new ArrayList();
+    public final z53 c = new z53(this, (byte) 2);
 
-    public xfd() {
-        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
-        this.b = DesugarCollections.synchronizedSet(new HashSet());
-        this.c = e ? (byte) 1 : (byte) 0;
+    public xfd(ContentResolver contentResolver, Uri uri) {
+        this.a = contentResolver;
+        this.b = uri;
     }
 
-    @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            Set<wjd> set = this.b;
-            rg6 rg6Var = d;
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        return false;
-                    }
-                    parcel2.writeNoException();
-                    parcel2.writeInt(12451000);
-                    return true;
+    public final HashMap a() {
+        try {
+            HashMap hashMap = new HashMap();
+            Cursor query = this.a.query(this.b, i, null, null, null);
+            if (query != null) {
+                while (query.moveToNext()) {
+                    hashMap.put(query.getString(0), query.getString(1));
                 }
-                Log.i(rg6Var.a, rg6Var.d("onAppEnteredBackground", new Object[0]));
-                this.c = (byte) 2;
-                for (wjd wjdVar : set) {
-                    zjd zjdVar = wjdVar.a;
-                    zjd.f.b("Stopping RouteDiscovery.", new Object[0]);
-                    zjdVar.c.clear();
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        gbb gbbVar = zjdVar.e;
-                        qy6 qy6Var = (qy6) gbbVar.c;
-                        if (qy6Var == null) {
-                            qy6Var = qy6.d((Context) gbbVar.b);
-                            gbbVar.c = qy6Var;
-                        }
-                        qy6Var.h(zjdVar);
-                    } else {
-                        new qc9(Looper.getMainLooper(), (byte) 3).post(new djd(zjdVar, (byte) 0));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
+                query.close();
+                return hashMap;
             }
-            Log.i(rg6Var.a, rg6Var.d("onAppEnteredForeground", new Object[0]));
-            this.c = (byte) 1;
-            for (wjd wjdVar2 : set) {
-                wjdVar2.a.m();
-            }
-            parcel2.writeNoException();
-            return true;
+            return hashMap;
+        } catch (SQLiteException | SecurityException unused) {
+            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
+            return null;
         }
-        eu7 eu7Var = new eu7(this);
-        parcel2.writeNoException();
-        ppd.d(parcel2, eu7Var);
-        return true;
+    }
+
+    public final void b() {
+        synchronized (this.f) {
+            Iterator it = this.g.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
     }
 }

@@ -1,34 +1,30 @@
 package defpackage;
-public enum aj7 {
-    TERMINATOR(new int[]{0, 0, 0}, 0),
-    NUMERIC(new int[]{10, 12, 14}, 1),
-    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
-    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
-    BYTE(new int[]{8, 16, 16}, 4),
-    ECI(new int[]{0, 0, 0}, 7),
-    KANJI(new int[]{8, 10, 12}, 8),
-    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
-    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
-    HANZI(new int[]{8, 10, 12}, 13);
-    
-    public final int[] a;
-    public final byte b;
 
-    aj7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
-    }
-
-    public final int a(whc whcVar) {
-        char c;
-        byte b = whcVar.a;
-        if (b <= 9) {
-            c = 0;
-        } else if (b <= 26) {
-            c = 1;
-        } else {
-            c = 2;
+import org.json.JSONObject;
+import org.telegram.ui.p;
+public final class aj7 extends JSONObject {
+    public aj7(p pVar, byte b) {
+        switch (b) {
+            case 4:
+                put("type", "PAYMENT_GATEWAY");
+                Object obj = pVar.N0;
+                if (obj != null) {
+                    put("parameters", obj);
+                    return;
+                }
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("gateway", "stripe");
+                jSONObject.put("stripe:publishableKey", pVar.k0);
+                jSONObject.put("stripe:version", "3.5.0");
+                put("parameters", jSONObject);
+                return;
+            default:
+                put("type", "DIRECT");
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("protocolVersion", "ECv2");
+                jSONObject2.put("publicKey", pVar.L0);
+                put("parameters", jSONObject2);
+                return;
         }
-        return this.a[c];
     }
 }

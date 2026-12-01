@@ -1,18 +1,37 @@
 package defpackage;
-public final class wc4 {
-    public final boolean a;
-    public final String b;
-    public final boolean c;
-    public final zc4 d;
+public final class wc4 implements Runnable {
+    public final byte a;
+    public final ed4 b;
+    public final int c;
 
-    public wc4(zc4 zc4Var, boolean z, String str, boolean z2) {
-        this.d = zc4Var;
-        this.a = z;
-        this.b = str;
-        this.c = z2;
+    public wc4(ed4 ed4Var, int i, byte b) {
+        this.a = b;
+        this.b = ed4Var;
+        this.c = i;
     }
 
-    public final void a() {
-        zc4.K.c(new da1(this, this.a, this.b, this.c, (byte) 2));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ed4 ed4Var = this.b;
+        switch (b) {
+            case 0:
+                sd4 sd4Var = ed4Var.g0;
+                if (sd4Var != null) {
+                    sd4Var.b(ed4Var, i);
+                }
+                ed4Var.g();
+                return;
+            case 1:
+                ed4Var.F0.add(Integer.valueOf(i));
+                return;
+            case 2:
+                ed4Var.F0.remove(Integer.valueOf(i));
+                return;
+            default:
+                ed4Var.F0.remove(Integer.valueOf(i));
+                return;
+        }
     }
 }

@@ -1,10 +1,26 @@
 package defpackage;
-public final class a8a extends wt4 implements kt4 {
-    public static final a8a a = new wt4(2, d8a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+
+import android.content.Context;
+import android.view.View;
+public final class a8a extends qb9 implements gbb {
+    public final r8a f3;
+    public final r8a g3;
+
+    public a8a(r8a r8aVar, Context context, d73 d73Var) {
+        super(context, d73Var);
+        this.g3 = r8aVar;
+        this.f3 = r8aVar;
+    }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        int i = d8a.a;
-        return new e8a(((Number) obj).longValue(), (e8a) obj2, 0);
+    public final void b(int[] iArr) {
+        iArr[0] = gl.M(this.f3.e);
+        iArr[1] = getMeasuredHeight();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        this.g3.n = View.MeasureSpec.getSize(i2);
+        super.onMeasure(i, i2);
     }
 }

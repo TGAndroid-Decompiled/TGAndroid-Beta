@@ -1,45 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class ie7 {
-    public final int a;
+public final class ie7 implements oi7 {
+    public final fg7 a;
     public final long b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e;
-    public int f;
-    public int g;
+    public final int c;
+    public final boolean d;
+    public final TLRPC.InputPeer e;
+    public final long f;
 
-    public ie7(int i, long j) {
-        long j2;
-        int i2;
-        ArrayList arrayList = new ArrayList();
-        this.e = arrayList;
-        this.f = -1;
-        this.a = i;
+    public ie7(fg7 fg7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.a = fg7Var;
         this.b = j;
-        if (!this.c && !this.d) {
-            boolean isEmpty = arrayList.isEmpty();
-            this.c = true;
-            TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
-            tL_messages_getCommonChats.user_id = ef7.s1(i).o1(j);
-            if (arrayList.isEmpty()) {
-                j2 = 0;
-            } else {
-                j2 = ((TLRPC.Chat) b00.g(1, arrayList)).id;
-            }
-            tL_messages_getCommonChats.max_id = j2;
-            if (isEmpty) {
-                i2 = 15;
-            } else {
-                i2 = 30;
-            }
-            tL_messages_getCommonChats.limit = i2;
-            int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCommonChats, new xi1(this, r7, isEmpty, (byte) 9));
-            this.f = sendRequest;
-            int[] iArr = {sendRequest};
+        this.c = i;
+        this.d = z;
+        this.e = inputPeer;
+        this.f = j2;
+    }
+
+    @Override
+    public final void a(int i) {
+        fg7 fg7Var = this.a;
+        long e = fg7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            fg7Var.F1().b();
         }
+        fg7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        fg7Var.H(1);
     }
 }

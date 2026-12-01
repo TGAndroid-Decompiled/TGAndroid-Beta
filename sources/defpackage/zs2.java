@@ -1,43 +1,34 @@
 package defpackage;
-public final class zs2 extends a11 {
-    public final y01 G;
+public final class zs2 extends ys2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-    public zs2(int i, y01 y01Var) {
-        super(i);
-        this.G = y01Var;
-        if (y01Var != y01.a) {
-            if (i >= 1) {
-                return;
-            }
-            qja.h(se4.o(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
-            throw null;
+    public final at2 u(mt2 mt2Var) {
+        boolean z;
+        double d = this.d;
+        if (d >= this.e && d <= this.f) {
+            z = true;
+        } else {
+            z = false;
         }
-        String b = hc9.a(a11.class).b();
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
+        r(z, Double.valueOf(d));
+        at2 at2Var = new at2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(mt2Var, at2Var);
+        return at2Var;
     }
 
-    public final java.lang.Object G(java.lang.Object r16, boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zs2.G(java.lang.Object, boolean):java.lang.Object");
-    }
-
-    @Override
-    public final Object a(kx2 kx2Var, Object obj) {
-        if (!(G(obj, true) instanceof pj1)) {
-            return edc.a;
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
+            return;
         }
-        throw n();
+        throw new IllegalArgumentException("precision " + d);
     }
 
-    @Override
-    public final Object d(Object obj) {
-        return G(obj, false);
-    }
-
-    @Override
-    public final boolean u() {
-        if (this.G == y01.b) {
-            return true;
-        }
-        return false;
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
     }
 }

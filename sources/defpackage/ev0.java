@@ -1,25 +1,32 @@
 package defpackage;
-public final class ev0 implements ngc {
-    public final byte a;
-    public final lu3 b;
 
-    public ev0(lu3 lu3Var, byte b) {
-        this.a = b;
-        this.b = lu3Var;
+import android.os.Bundle;
+import org.json.JSONObject;
+public final class ev0 extends yk3 {
+    public final boolean[] I4;
+    public final aw0 J4;
+    public final cw0 K4;
+
+    public ev0(cw0 cw0Var, Bundle bundle, boolean[] zArr, aw0 aw0Var) {
+        super(bundle);
+        this.K4 = cw0Var;
+        this.I4 = zArr;
+        this.J4 = aw0Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        lu3 lu3Var = this.b;
-        switch (b) {
-            case 0:
-                hl.u1(lu3Var);
-                hl.e3((Runnable) obj, 80L);
-                return;
-            default:
-                lu3Var.H(((Integer) obj).intValue());
-                return;
+    public final void onFragmentDestroy() {
+        JSONObject jSONObject;
+        super.onFragmentDestroy();
+        boolean[] zArr = this.I4;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            try {
+                jSONObject = new JSONObject();
+            } catch (Exception unused) {
+                jSONObject = null;
+            }
+            this.K4.u(this.J4, "requested_chat_failed", jSONObject);
         }
     }
 }

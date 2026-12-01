@@ -1,51 +1,100 @@
 package defpackage;
+public final class r3a {
+    public static final r3a c;
+    public static final r3a d;
+    public static final r3a e;
+    public static final r3a f;
+    public final long a;
+    public final long b;
 
-import java.util.ArrayList;
-public final class r3a extends yo {
-    public final byte c;
-    public final f5a d;
-
-    public r3a(f5a f5aVar, byte b) {
-        this.c = b;
-        this.d = f5aVar;
+    static {
+        r3a r3aVar = new r3a(0L, 0L);
+        c = r3aVar;
+        d = new r3a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new r3a(Long.MAX_VALUE, 0L);
+        new r3a(0L, Long.MAX_VALUE);
+        f = r3aVar;
     }
 
-    @Override
-    public final int i(int i) {
-        int i2;
-        byte b = this.c;
-        f5a f5aVar = this.d;
-        switch (b) {
-            case 0:
-                if (f5aVar.x0.indexOfKey(i) < 0 && f5aVar.A0.indexOfKey(i) < 0 && i != f5aVar.f && i != f5aVar.E && i != f5aVar.n && i != f5aVar.h && i != f5aVar.w && i != f5aVar.a && i != f5aVar.y) {
-                    if ((i >= f5aVar.F && i < f5aVar.G) || f5aVar.R) {
-                        return 8;
-                    }
-                    return 5;
-                }
-                return f5aVar.s0.J;
-            default:
-                p4a p4aVar = f5aVar.r0;
-                int d = p4aVar.d(i);
-                if (d == 6) {
-                    return f5aVar.s0.J;
-                }
-                if (d == 5) {
-                    return 8;
-                }
-                f5a f5aVar2 = p4aVar.s;
-                if (f5aVar2.a0 == 14) {
-                    ArrayList arrayList = f5aVar2.D1;
-                    if (arrayList != null && i >= (i2 = p4aVar.c) && i - i2 < arrayList.size()) {
-                        return 8;
-                    }
-                } else {
-                    int i3 = p4aVar.c;
-                    if (i > i3 && (i - i3) - 1 < f5aVar2.E1.size()) {
-                        return 8;
-                    }
-                }
-                return 5;
+    public r3a(long j, long j2) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        u1f.f(z);
+        u1f.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        boolean z;
+        boolean z2;
+        long j4;
+        boolean z3;
+        long j5 = this.a;
+        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
+        long j6 = this.b;
+        if (i == 0 && j6 == 0) {
+            return j;
+        }
+        String str = ghc.a;
+        long j7 = j - j5;
+        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
+        boolean z4 = true;
+        if (i2 >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if ((j ^ j7) >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z | z2) {
+            j4 = j7;
+        } else {
+            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
+        }
+        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
+            j4 = Long.MIN_VALUE;
+        }
+        long a = ghc.a(j, j6);
+        if (j4 <= j2 && j2 <= a) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (j4 > j3 || j3 > a) {
+            z4 = false;
+        }
+        if (z3) {
+            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z4) {
+            return j4;
+        }
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && r3a.class == obj.getClass()) {
+            r3a r3aVar = (r3a) obj;
+            if (this.a == r3aVar.a && this.b == r3aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

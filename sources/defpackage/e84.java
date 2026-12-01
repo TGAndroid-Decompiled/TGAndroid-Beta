@@ -1,3 +1,14 @@
 package defpackage;
-public abstract class e84 extends tf0 {
+public final class e84 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final mpa d;
+
+    public e84(int i, int i2, int i3, mpa mpaVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = mpaVar;
+    }
 }

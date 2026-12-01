@@ -1,62 +1,34 @@
 package defpackage;
-public final class c90 extends yz2 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final long d;
-    public final int e;
+public final class c90 {
+    public long a;
+    public String b;
+    public f90 c;
+    public p90 d;
+    public q90 e;
+    public u90 f;
+    public byte g;
 
-    public c90(String str, int i, String str2, long j, long j2) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = j2;
-        this.e = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final d90 a() {
+        String str;
+        f90 f90Var;
+        p90 p90Var;
+        if (this.g == 1 && (str = this.b) != null && (f90Var = this.c) != null && (p90Var = this.d) != null) {
+            return new d90(this.a, str, f90Var, p90Var, this.e, this.f);
         }
-        if (obj instanceof yz2) {
-            c90 c90Var = (c90) ((yz2) obj);
-            if (this.a == c90Var.a && this.b.equals(c90Var.b)) {
-                String str = c90Var.c;
-                String str2 = this.c;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.d == c90Var.d && this.e == c90Var.e) {
-                        return true;
-                    }
-                }
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.g & 1) == 0) {
+            sb.append(" timestamp");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        long j = this.a;
-        int hashCode2 = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
-        String str = this.c;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
+        if (this.b == null) {
+            sb.append(" type");
         }
-        long j2 = this.d;
-        return ((((hashCode2 ^ hashCode) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Frame{pc=");
-        sb.append(this.a);
-        sb.append(", symbol=");
-        sb.append(this.b);
-        sb.append(", file=");
-        sb.append(this.c);
-        sb.append(", offset=");
-        sb.append(this.d);
-        sb.append(", importance=");
-        return jl9.k(sb, this.e, "}");
+        if (this.c == null) {
+            sb.append(" app");
+        }
+        if (this.d == null) {
+            sb.append(" device");
+        }
+        nmb.g(et2.n("Missing required properties:", sb));
+        return null;
     }
 }

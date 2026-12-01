@@ -1,18 +1,44 @@
 package defpackage;
-public final class t54 {
-    public final q54[] a;
-    public final long[] b;
-    public final String c;
-    public final String d;
 
-    public t54(String str, String str2, long[] jArr, q54[] q54VarArr) {
-        this.c = str;
-        this.d = str2;
-        this.b = jArr;
-        this.a = q54VarArr;
-    }
-
-    public final String a() {
-        return this.c + "/" + this.d;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public final class t54 extends s54 {
+    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_message b = v54.b((TL_ephemeral.EphemeralMessage) obj);
+            int i4 = i;
+            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
+            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
+            z77 z77Var = new z77(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
+            long B0 = z77.B0(b);
+            if (i2 != 0) {
+                b.edit_date = i2;
+                b.flags |= 32768;
+            }
+            fl6 fl6Var = this.b;
+            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) fl6Var.f(B0);
+            if (tL_messages_messages == null) {
+                tL_messages_messages = new TLRPC.TL_messages_messages();
+                fl6Var.k(B0, tL_messages_messages);
+            }
+            tL_messages_messages.messages.add(b);
+            fl6 fl6Var2 = this.c;
+            ArrayList arrayList2 = (ArrayList) fl6Var2.f(B0);
+            if (arrayList2 == null) {
+                arrayList2 = nf4.t(fl6Var2, B0);
+            }
+            arrayList2.add(z77Var);
+            i = i4;
+            concurrentHashMap = concurrentHashMap3;
+            concurrentHashMap2 = concurrentHashMap4;
+        }
     }
 }

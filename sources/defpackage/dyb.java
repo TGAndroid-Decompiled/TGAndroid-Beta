@@ -1,43 +1,27 @@
 package defpackage;
-public enum dyb extends p0c {
-    public dyb() {
-        super("RCDATAEndTagName", 12);
-    }
+public final class dyb implements Runnable {
+    public final byte a;
+    public final lyb b;
 
-    public static void e(zxb zxbVar, kk1 kk1Var) {
-        zxbVar.h("</".concat(zxbVar.h.toString()));
-        kk1Var.q();
-        zxbVar.c = p0c.c;
+    public dyb(lyb lybVar, byte b) {
+        this.a = b;
+        this.b = lybVar;
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        if (kk1Var.o()) {
-            String e = kk1Var.e();
-            zxbVar.i.y(e);
-            zxbVar.h.append(e);
-            return;
-        }
-        char d = kk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                if (d != '>') {
-                    e(zxbVar, kk1Var);
-                } else if (zxbVar.n()) {
-                    zxbVar.k();
-                    zxbVar.c = p0c.a;
-                } else {
-                    e(zxbVar, kk1Var);
-                }
-            } else if (zxbVar.n()) {
-                zxbVar.c = p0c.f0;
-            } else {
-                e(zxbVar, kk1Var);
-            }
-        } else if (zxbVar.n()) {
-            zxbVar.c = p0c.X;
-        } else {
-            e(zxbVar, kk1Var);
+    public final void run() {
+        byte b = this.a;
+        lyb lybVar = this.b;
+        switch (b) {
+            case 0:
+                lybVar.b(false);
+                return;
+            case 1:
+                lybVar.c();
+                return;
+            default:
+                lybVar.b(false);
+                return;
         }
     }
 }

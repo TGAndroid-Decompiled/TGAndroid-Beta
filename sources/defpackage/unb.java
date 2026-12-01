@@ -1,27 +1,35 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class unb {
-    public final l94[] a;
-    public final boolean b;
-    public final char c;
+import android.view.ViewGroup;
+public final class unb extends ViewGroup.MarginLayoutParams {
+    public wnb a;
+    public wnb b;
 
-    public unb(l94[] l94VarArr, boolean z, int i) {
-        this.a = l94VarArr;
-        boolean z2 = false;
-        if (l94VarArr != null && z) {
-            z2 = true;
+    public unb() {
+        super(-2, -2);
+        wnb wnbVar = wnb.e;
+        this.a = wnbVar;
+        this.b = wnbVar;
+        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
+        this.a = wnbVar;
+        this.b = wnbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.b = z2;
-        this.c = i;
+        if (obj == null || unb.class != obj.getClass()) {
+            return false;
+        }
+        unb unbVar = (unb) obj;
+        if (this.b.equals(unbVar.b) && this.a.equals(unbVar.a)) {
+            return true;
+        }
+        return false;
     }
 
-    public static tnb b() {
-        ?? obj = new Object();
-        obj.b = true;
-        obj.d = (char) 0;
-        return obj;
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
-
-    public abstract void c(v15 v15Var, TaskCompletionSource taskCompletionSource);
 }

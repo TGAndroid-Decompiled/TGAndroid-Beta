@@ -1,164 +1,137 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class yr4 implements Parcelable {
-    public static final Parcelable.Creator<yr4> CREATOR = new h31((byte) 20);
-    public final int E;
-    public final boolean F;
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final int e;
-    public final int f;
-    public final String h;
-    public final boolean n;
-    public final boolean r;
-    public final boolean s;
-    public final boolean w;
-    public final int x;
-    public final String y;
+import android.app.Activity;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+public final class yr4 implements LayoutInflater.Factory2 {
+    public final is4 a;
 
-    public yr4(Parcel parcel) {
+    public yr4(is4 is4Var) {
+        this.a = is4Var;
+    }
+
+    @Override
+    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
         boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        this.a = parcel.readString();
-        this.b = parcel.readString();
-        if (parcel.readInt() != 0) {
-            z = true;
-        } else {
-            z = false;
+        fr4 fr4Var;
+        Activity activity;
+        vs4 g;
+        int i;
+        Activity activity2;
+        boolean equals = jr4.class.getName().equals(str);
+        is4 is4Var = this.a;
+        if (equals) {
+            return new jr4(context, attributeSet, is4Var);
         }
-        this.c = z;
-        if (parcel.readInt() != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+        if ("fragment".equals(str)) {
+            String attributeValue = attributeSet.getAttributeValue(null, "class");
+            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, h69.a);
+            int i2 = 0;
+            if (attributeValue == null) {
+                attributeValue = obtainStyledAttributes.getString(0);
+            }
+            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
+            String string = obtainStyledAttributes.getString(2);
+            obtainStyledAttributes.recycle();
+            if (attributeValue != null) {
+                try {
+                    z = fr4.class.isAssignableFrom(cs4.b(context.getClassLoader(), attributeValue));
+                } catch (ClassNotFoundException unused) {
+                    z = false;
+                }
+                if (z) {
+                    if (view != null) {
+                        i2 = view.getId();
+                    }
+                    if (i2 == -1 && resourceId == -1 && string == null) {
+                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
+                    }
+                    if (resourceId != -1) {
+                        fr4Var = is4Var.C(resourceId);
+                    } else {
+                        fr4Var = null;
+                    }
+                    if (fr4Var == null && string != null) {
+                        fr4Var = is4Var.D(string);
+                    }
+                    if (fr4Var == null && i2 != -1) {
+                        fr4Var = is4Var.C(i2);
+                    }
+                    if (fr4Var == null) {
+                        cs4 H = is4Var.H();
+                        context.getClassLoader();
+                        fr4Var = H.a(attributeValue);
+                        fr4Var.E = true;
+                        if (resourceId != 0) {
+                            i = resourceId;
+                        } else {
+                            i = i2;
+                        }
+                        fr4Var.O = i;
+                        fr4Var.P = i2;
+                        fr4Var.Q = string;
+                        fr4Var.F = true;
+                        fr4Var.K = is4Var;
+                        hr4 hr4Var = is4Var.w;
+                        fr4Var.L = hr4Var;
+                        Context context2 = hr4Var.b;
+                        fr4Var.V = true;
+                        if (hr4Var == null) {
+                            activity2 = null;
+                        } else {
+                            activity2 = hr4Var.a;
+                        }
+                        if (activity2 != null) {
+                            fr4Var.V = true;
+                        }
+                        g = is4Var.a(fr4Var);
+                        if (is4.K(2)) {
+                            Log.v("FragmentManager", "Fragment " + fr4Var + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
+                        }
+                    } else if (!fr4Var.F) {
+                        fr4Var.F = true;
+                        fr4Var.K = is4Var;
+                        hr4 hr4Var2 = is4Var.w;
+                        fr4Var.L = hr4Var2;
+                        Context context3 = hr4Var2.b;
+                        fr4Var.V = true;
+                        if (hr4Var2 == null) {
+                            activity = null;
+                        } else {
+                            activity = hr4Var2.a;
+                        }
+                        if (activity != null) {
+                            fr4Var.V = true;
+                        }
+                        g = is4Var.g(fr4Var);
+                        if (is4.K(2)) {
+                            Log.v("FragmentManager", "Retained Fragment " + fr4Var + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
+                        }
+                    } else {
+                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(i2) + " with another fragment for " + attributeValue);
+                    }
+                    ViewGroup viewGroup = (ViewGroup) view;
+                    ws4 ws4Var = xs4.a;
+                    xs4.b(new ns4(fr4Var, "Attempting to use <fragment> tag to add fragment " + fr4Var + " to container " + viewGroup));
+                    xs4.a(fr4Var).getClass();
+                    fr4Var.W = viewGroup;
+                    g.j();
+                    g.i();
+                    nmb.g(rw6.o("Fragment ", attributeValue, " did not create a view."));
+                    return null;
+                }
+            }
         }
-        this.d = z2;
-        this.e = parcel.readInt();
-        this.f = parcel.readInt();
-        this.h = parcel.readString();
-        if (parcel.readInt() != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.n = z3;
-        if (parcel.readInt() != 0) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        this.r = z4;
-        if (parcel.readInt() != 0) {
-            z5 = true;
-        } else {
-            z5 = false;
-        }
-        this.s = z5;
-        if (parcel.readInt() != 0) {
-            z6 = true;
-        } else {
-            z6 = false;
-        }
-        this.w = z6;
-        this.x = parcel.readInt();
-        this.y = parcel.readString();
-        this.E = parcel.readInt();
-        this.F = parcel.readInt() != 0;
+        return null;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(128);
-        sb.append("FragmentState{");
-        sb.append(this.a);
-        sb.append(" (");
-        sb.append(this.b);
-        sb.append(")}:");
-        if (this.c) {
-            sb.append(" fromLayout");
-        }
-        if (this.d) {
-            sb.append(" dynamicContainer");
-        }
-        int i = this.f;
-        if (i != 0) {
-            sb.append(" id=0x");
-            sb.append(Integer.toHexString(i));
-        }
-        String str = this.h;
-        if (str != null && !str.isEmpty()) {
-            sb.append(" tag=");
-            sb.append(str);
-        }
-        if (this.n) {
-            sb.append(" retainInstance");
-        }
-        if (this.r) {
-            sb.append(" removing");
-        }
-        if (this.s) {
-            sb.append(" detached");
-        }
-        if (this.w) {
-            sb.append(" hidden");
-        }
-        String str2 = this.y;
-        if (str2 != null) {
-            tn8.z(" targetWho=", str2, " targetRequestCode=", sb);
-            sb.append(this.E);
-        }
-        if (this.F) {
-            sb.append(" userVisibleHint");
-        }
-        return sb.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeString(this.b);
-        parcel.writeInt(this.c ? 1 : 0);
-        parcel.writeInt(this.d ? 1 : 0);
-        parcel.writeInt(this.e);
-        parcel.writeInt(this.f);
-        parcel.writeString(this.h);
-        parcel.writeInt(this.n ? 1 : 0);
-        parcel.writeInt(this.r ? 1 : 0);
-        parcel.writeInt(this.s ? 1 : 0);
-        parcel.writeInt(this.w ? 1 : 0);
-        parcel.writeInt(this.x);
-        parcel.writeString(this.y);
-        parcel.writeInt(this.E);
-        parcel.writeInt(this.F ? 1 : 0);
-    }
-
-    public yr4(jq4 jq4Var) {
-        this.a = jq4Var.getClass().getName();
-        this.b = jq4Var.e;
-        this.c = jq4Var.E;
-        this.d = jq4Var.G;
-        this.e = jq4Var.O;
-        this.f = jq4Var.P;
-        this.h = jq4Var.Q;
-        this.n = jq4Var.T;
-        this.r = jq4Var.x;
-        this.s = jq4Var.S;
-        this.w = jq4Var.R;
-        this.x = jq4Var.d0.ordinal();
-        this.y = jq4Var.n;
-        this.E = jq4Var.r;
-        this.F = jq4Var.Y;
+    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
+        return onCreateView(null, str, context, attributeSet);
     }
 }

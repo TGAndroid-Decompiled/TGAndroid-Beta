@@ -1,6 +1,9 @@
 package defpackage;
+
+import android.content.Context;
+import java.io.File;
 public abstract class fne {
-    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fne.a(android.content.Context, java.lang.String, java.lang.String):int");
+    public static final File a(Context context, String str) {
+        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
     }
 }

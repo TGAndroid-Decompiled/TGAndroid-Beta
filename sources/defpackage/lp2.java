@@ -1,98 +1,240 @@
 package defpackage;
 
 import android.content.Context;
+import android.os.Bundle;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.WeakHashMap;
 import org.telegram.tgnet.TLRPC;
-public final class lp2 extends zbc {
-    static {
-        zbc.h(new zbc());
+import org.telegram.ui.ActionBar.e;
+public final class lp2 extends e implements y94 {
+    public final qm0 a;
+    public long b;
+    public FrameLayout c;
+    public qec d;
+    public xz1 e;
+    public LinearLayout f;
+    public o51 h;
+    public o51 n;
+    public w7b r;
+    public TLRPC.ChatFull s;
+    public iq2 w;
+    public int x;
+
+    public lp2(Bundle bundle) {
+        super(bundle);
+        this.a = new qm0(0, this, q53.h, 320L, false);
     }
 
-    public static acc i(je7 je7Var, wf3 wf3Var) {
-        long j;
-        TLRPC.User user = je7Var.c;
-        if (user != null) {
-            acc K = acc.K(lp2.class);
-            long j2 = user.id;
-            K.C = j2;
-            K.d = (int) (j2 ^ (j2 >>> 32));
-            K.H = user;
-            K.I = wf3Var;
-            return K;
+    public final void Y(int i) {
+        this.d.setPadding(0, 0, 0, gl.M(60.0f) + i);
+        this.f.setPadding(gl.M(7.0f), 0, gl.M(7.0f), gl.M(12.0f) + i);
+        this.r.setTranslationY((this.d.getPaddingTop() - this.d.getPaddingBottom()) / 2.0f);
+        this.e.setFadeZoneBottom(gl.M(72.0f) + i);
+    }
+
+    public final void Z(cdc cdcVar) {
+        Object obj = cdcVar.H;
+        if (obj instanceof gp2) {
+            gp2 gp2Var = (gp2) obj;
+            long j = gp2Var.a;
+            TLRPC.Chat M0 = fg7.s1(this.currentAccount).M0(Long.valueOf(-j));
+            TLRPC.User X1 = fg7.s1(this.currentAccount).X1(Long.valueOf(j));
+            if (X1 != null) {
+                presentFragment(ov1.fa(X1.id));
+            } else if (!ae2.t0(M0) && !ae2.j0(M0)) {
+                new bp2(getParentActivity(), M0, new kb2(this, gp2Var, (byte) 20)).show();
+            } else {
+                presentFragment(ov1.fa(-M0.id));
+            }
         }
-        TLRPC.Chat chat = je7Var.b;
-        acc K2 = acc.K(lp2.class);
-        if (chat != null) {
-            j = -chat.id;
+    }
+
+    @Override
+    public final View createView(Context context) {
+        boolean z = true;
+        setHasOwnBackground(true);
+        iq2 iq2Var = new iq2(getParentActivity(), this.resourceProvider, p31.b0(this), this.currentAccount, this.b);
+        this.w = iq2Var;
+        iq2Var.h = new xl6(this, (byte) 20);
+        iq2Var.d();
+        this.w.e();
+        this.actionBar.setBackButtonDrawable(new qd0(false));
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 2));
+        this.actionBar.setTitle(ue6.M0(2131751852, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        int i = zsb.a7;
+        xtb.h(i, null, frameLayout);
+        qec qecVar = new qec(this, new o92(this, (byte) 9), new jp2(this), new x22(this, (byte) 28));
+        this.d = qecVar;
+        qecVar.setClipToPadding(false);
+        qec qecVar2 = this.d;
+        qecVar2.g3.r = false;
+        qecVar2.x1();
+        this.d.j(new y(this, (byte) 29));
+        this.actionBar.setAdaptiveBackground(this.d);
+        this.c.addView(this.d, rxe.c(-1.0f, -1));
+        xz1 xz1Var = new xz1(context);
+        this.e = xz1Var;
+        xz1Var.setupColorKey(i);
+        this.e.setFadeZoneBottom(gl.M(72.0f));
+        this.e.setFadeHeightBottom(gl.M(24.0f));
+        this.c.addView(this.e, rxe.g());
+        this.c.addView(this.actionBar, rxe.e(-1, -2, 48));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.f = linearLayout;
+        linearLayout.setOrientation(0);
+        this.f.setPadding(gl.M(7.0f), 0, gl.M(7.0f), gl.M(12.0f));
+        o51 o51Var = new o51(this.resourceProvider, context, true);
+        this.n = o51Var;
+        o51Var.e();
+        o51 o51Var2 = this.n;
+        int f = yn2.f(0.125f, getThemedColor(zsb.d6), getThemedColor(zsb.G6));
+        this.x = f;
+        o51Var2.setColor(f);
+        this.n.setText(ue6.M0(2131751857, null));
+        this.n.f();
+        this.n.setOnClickListener(new View.OnClickListener(this) {
+            public final lp2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                lp2 lp2Var = this.b;
+                switch (b) {
+                    case 0:
+                        lp2Var.w.f(false, true);
+                        return;
+                    default:
+                        lp2Var.w.f(true, true);
+                        return;
+                }
+            }
+        });
+        this.f.addView(this.n, rxe.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+        o51 o51Var3 = new o51(this.resourceProvider, context, true);
+        this.h = o51Var3;
+        o51Var3.setText(ue6.M0(2131751859, null));
+        this.h.f();
+        this.h.setOnClickListener(new View.OnClickListener(this) {
+            public final lp2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                lp2 lp2Var = this.b;
+                switch (b) {
+                    case 0:
+                        lp2Var.w.f(false, true);
+                        return;
+                    default:
+                        lp2Var.w.f(true, true);
+                        return;
+                }
+            }
+        });
+        this.f.addView(this.h, rxe.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+        this.c.addView(this.f, rxe.e(-1, -2, 80));
+        w7b w7bVar = new w7b(getParentActivity(), null, 16, this.resourceProvider);
+        this.r = w7bVar;
+        w7bVar.d.setText(ue6.M0(2131747948, null));
+        this.r.e.setText(ue6.M0(2131747947, null));
+        this.r.setAnimateLayoutChange(true);
+        this.r.setVisibility(8);
+        this.c.addView(this.r, rxe.e(-2, -2, 17));
+        TLRPC.ChatFull chatFull = this.s;
+        if (chatFull != null && chatFull.requests_pending != 0) {
+            z = false;
+        }
+        this.a.a(z, false);
+        Y(0);
+        FrameLayout frameLayout2 = this.c;
+        jp2 jp2Var = new jp2(this);
+        WeakHashMap weakHashMap = imc.a;
+        amc.i(frameLayout2, jp2Var);
+        setBulletinDelegate(new az((byte) 6));
+        FrameLayout frameLayout3 = this.c;
+        this.fragmentView = frameLayout3;
+        return frameLayout3;
+    }
+
+    @Override
+    public final boolean drawEdgeNavigationBar() {
+        return false;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.b = this.arguments.getLong("community_id", 0L);
+        getMessagesController().M0(Long.valueOf(this.b));
+        this.s = getMessagesController().N0(this.b);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        iq2 iq2Var = this.w;
+        gq2 gq2Var = iq2Var.i;
+        if (gq2Var != null) {
+            gq2Var.run();
+        }
+        iq2Var.i = null;
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            int f = yn2.f(0.125f, getThemedColor(zsb.d6), getThemedColor(zsb.G6));
+            o51 o51Var = this.n;
+            if (o51Var != null && f != this.x) {
+                this.x = f;
+                o51Var.setColor(f);
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void v(int i, float f, float f2, z94 z94Var) {
+        int i2;
+        float f3 = 1.0f - f;
+        this.f.setAlpha(f3);
+        LinearLayout linearLayout = this.f;
+        int i3 = 8;
+        if (f3 > 0.0f) {
+            i2 = 0;
         } else {
-            j = 0;
+            i2 = 8;
         }
-        K2.C = j;
-        K2.d = (int) (j ^ (j >>> 32));
-        K2.H = chat;
-        K2.I = wf3Var;
-        return K2;
+        linearLayout.setVisibility(i2);
+        this.r.setAlpha(f);
+        w7b w7bVar = this.r;
+        if (f > 0.0f) {
+            i3 = 0;
+        }
+        w7bVar.setVisibility(i3);
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ag3 ag3Var = (ag3) view;
-        ag3Var.setDialogCellDelegate((wf3) accVar.I);
-        Object obj = accVar.H;
-        boolean z2 = true;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            ag3Var.R0 = gd2.e0(wec.t0, chat);
-            TLRPC.Dialog S0 = ef7.s1(wec.t0).S0(-chat.id);
-            if (S0 != null) {
-                z2 = false;
-            }
-            ag3Var.Q0 = z2;
-            if (S0 != null) {
-                ag3Var.setCustomMessageWithoutRebuild(null);
-                ag3Var.g0(S0, 0, 0);
-                return;
-            }
-            ag3Var.setCustomMessageWithoutRebuild(xd6.G(chat.participants_count, "Members", new Object[0]));
-            ag3Var.f0(-chat.id, null, 0, false, false);
-        } else if (obj instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) obj;
-            ag3Var.R0 = gd2.f0(wec.t0, user);
-            TLRPC.Dialog S02 = ef7.s1(wec.t0).S0(user.id);
-            if (S02 != null) {
-                z2 = false;
-            }
-            ag3Var.Q0 = z2;
-            if (S02 != null) {
-                ag3Var.setCustomMessageWithoutRebuild(null);
-                ag3Var.g0(S02, 0, 0);
-                return;
-            }
-            ag3Var.setCustomMessageWithoutRebuild(xd6.M0(2131753141, null));
-            ag3Var.f0(user.id, null, 0, false, false);
-        }
-    }
-
-    @Override
-    public final boolean c(acc accVar, acc accVar2) {
-        if (accVar.d == accVar2.d) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        ag3 ag3Var = new ag3(null, context, false, i, trbVar);
-        ag3Var.P0 = true;
-        return ag3Var;
-    }
-
-    @Override
-    public final boolean e(acc accVar, acc accVar2) {
-        if (accVar.d == accVar2.d) {
-            return true;
-        }
-        return false;
+    public final void D(float f, int i) {
     }
 }

@@ -1,68 +1,127 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class as6 implements Runnable {
-    public final byte a;
-    public final qu6 b;
-    public final ArrayList c;
-    public final int d;
-    public final int e;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.ParcelableVolumeInfo;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+public final class as6 extends Binder implements kn5 {
+    public final WeakReference a;
 
-    public as6(qu6 qu6Var, ArrayList arrayList, int i, int i2, byte b) {
-        this.a = b;
-        this.b = qu6Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
+    public as6(by6 by6Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(by6Var);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        ArrayList arrayList = this.c;
-        qu6 qu6Var = this.b;
-        switch (b) {
-            case 0:
-                qu6Var.z1(i2, i, arrayList, true);
-                return;
-            default:
-                try {
-                    if (arrayList != null) {
-                        qu6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
-                        SQLitePreparedStatement executeFast = qu6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
-                        executeFast.requery();
-                        int i3 = 4;
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
-                        }
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
-                        nativeByteBuffer.writeInt32(arrayList.size());
-                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
-                        }
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i2);
-                        executeFast.bindInteger(3, i);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                        executeFast.dispose();
-                        return;
-                    }
-                    SQLitePreparedStatement executeFast2 = qu6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
-                    executeFast2.requery();
-                    executeFast2.bindLong(1, i);
-                    executeFast2.step();
-                    executeFast2.dispose();
-                    return;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return;
-                }
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        by6 by6Var = (by6) this.a.get();
+        if (by6Var != null) {
+            by6Var.e(2, playbackStateCompat, null);
         }
+    }
+
+    @Override
+    public final void g(int i) {
+        by6 by6Var = (by6) this.a.get();
+        if (by6Var != null) {
+            by6Var.e(9, Integer.valueOf(i), null);
+        }
+    }
+
+    @Override
+    public final void i(int i) {
+        by6 by6Var = (by6) this.a.get();
+        if (by6Var != null) {
+            by6Var.e(12, Integer.valueOf(i), null);
+        }
+    }
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        }
+        if (i == 1598968902) {
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            return true;
+        }
+        boolean z = false;
+        switch (i) {
+            case 1:
+                String readString = parcel.readString();
+                Bundle bundle = (Bundle) mue.a(parcel, Bundle.CREATOR);
+                by6 by6Var = (by6) this.a.get();
+                if (by6Var != null) {
+                    by6Var.e(1, readString, bundle);
+                    break;
+                }
+                break;
+            case 2:
+                a95.g();
+                return false;
+            case 3:
+                N((PlaybackStateCompat) mue.a(parcel, PlaybackStateCompat.CREATOR));
+                break;
+            case 4:
+                MediaMetadataCompat mediaMetadataCompat = (MediaMetadataCompat) mue.a(parcel, MediaMetadataCompat.CREATOR);
+                a95.g();
+                return false;
+            case 5:
+                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                a95.g();
+                return false;
+            case 6:
+                CharSequence charSequence = (CharSequence) mue.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR);
+                a95.g();
+                return false;
+            case 7:
+                Bundle bundle2 = (Bundle) mue.a(parcel, Bundle.CREATOR);
+                a95.g();
+                return false;
+            case 8:
+                ParcelableVolumeInfo parcelableVolumeInfo = (ParcelableVolumeInfo) mue.a(parcel, ParcelableVolumeInfo.CREATOR);
+                a95.g();
+                return false;
+            case 9:
+                g(parcel.readInt());
+                break;
+            case 10:
+                parcel.readInt();
+                break;
+            case 11:
+                if (parcel.readInt() != 0) {
+                    z = true;
+                }
+                by6 by6Var2 = (by6) this.a.get();
+                if (by6Var2 != null) {
+                    by6Var2.e(11, Boolean.valueOf(z), null);
+                    break;
+                }
+                break;
+            case 12:
+                i(parcel.readInt());
+                break;
+            case 13:
+                by6 by6Var3 = (by6) this.a.get();
+                if (by6Var3 != null) {
+                    by6Var3.e(13, null, null);
+                    break;
+                }
+                break;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
+        }
+        return true;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

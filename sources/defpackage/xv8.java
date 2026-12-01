@@ -1,338 +1,379 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 public final class xv8 extends FrameLayout {
-    public static final int R = 0;
-    public RadialGradient E;
-    public final Matrix F;
-    public final Paint G;
-    public int H;
-    public int I;
-    public final ul J;
-    public final mm K;
-    public boolean L;
-    public boolean M;
-    public final Paint N;
-    public final RectF O;
-    public boolean P;
-    public final ProfileActivity Q;
-    public int a;
-    public final Paint b;
-    public boolean c;
-    public final mm d;
-    public int e;
-    public int f;
-    public final ll h;
-    public final ll n;
-    public int r;
-    public int s;
-    public int w;
-    public float x;
-    public float y;
+    public final byte a;
 
-    public xv8(ProfileActivity profileActivity, Context context) {
+    public xv8(Context context, wg9 wg9Var, vsb vsbVar) {
         super(context);
-        this.Q = profileActivity;
-        this.b = new Paint();
-        v43 v43Var = v43.h;
-        this.d = new mm(350L, this, v43Var);
-        this.h = new ll(this, 350L, v43Var);
-        this.n = new ll(this, 350L, v43Var);
-        this.F = new Matrix();
-        this.G = new Paint(1);
-        this.J = new ul(hl.M(20.0f), 13, this, false);
-        this.K = new mm(this, 0L, 440L, v43Var);
-        new mm(this, 0L, 440L, v43Var);
-        this.N = new Paint();
-        this.O = new RectF();
-        setWillNotDraw(false);
-    }
-
-    public final void a(ue7 ue7Var, boolean z) {
-        ProfileActivity profileActivity = this.Q;
-        if (ue7Var != null) {
-            this.c = true;
-            this.e = ue7Var.c(xrb.I.o());
-            int d = ue7Var.d(xrb.I.o());
-            this.f = d;
-            profileActivity.c1 = fn2.f(0.25f, this.e, d);
-            int i = ue7Var.a;
-            if (i != 0) {
-                this.H = i;
-                this.I = xrb.p1(0.45f, i);
-            } else {
-                this.H = n78.y0(this.e);
-                this.I = xrb.p1(0.15f, n78.y0(this.e));
-            }
-        } else {
-            profileActivity.c1 = this.a;
-            this.c = false;
-            int i2 = xrb.s8;
-            if (hl.B(xrb.v0(i2, profileActivity.A0)) > 0.8f) {
-                this.H = -1;
-                this.I = -1;
-            } else {
-                int i3 = (hl.B(xrb.v0(i2, profileActivity.A0)) > 0.2f ? 1 : (hl.B(xrb.v0(i2, profileActivity.A0)) == 0.2f ? 0 : -1));
-                trb trbVar = profileActivity.A0;
-                if (i3 < 0) {
-                    this.H = xrb.p1(0.5f, xrb.a(0.02f, 0.25f, xrb.v0(i2, trbVar)));
-                    this.I = xrb.p1(0.35f, xrb.a(0.02f, 0.25f, xrb.v0(i2, profileActivity.A0)));
-                } else {
-                    this.H = n78.y0(xrb.v0(i2, trbVar));
-                    this.I = xrb.p1(0.15f, n78.y0(xrb.v0(i2, profileActivity.A0)));
-                }
-            }
-        }
-        if (!z) {
-            this.h.a(this.e, true);
-            this.n.a(this.f, true);
-        }
-        invalidate();
-    }
-
-    public final void b(long j, boolean z) {
-        ul ulVar = this.J;
-        boolean z2 = true;
-        ulVar.j(j, true);
-        ulVar.k(Integer.valueOf(this.H));
-        if (!this.L && (j == 0 || j == -1)) {
-            z2 = false;
-        }
-        this.L = z2;
-        invalidate();
+        this.a = (byte) 3;
+        LinearLayout i = jm9.i(context, 1);
+        addView(i, rxe.e(-1, -2, 23));
+        ne0 ne0Var = new ne0(context);
+        ne0Var.setImageDrawable(new o69(2131624317, gl.M(130.0f), gl.M(130.0f)));
+        i.addView(ne0Var, rxe.r(130, 130, 17));
+        TextView textView = new TextView(context);
+        xtb.X(textView, zsb.G6, vsbVar);
+        textView.setTextSize(1, 17.0f);
+        textView.setGravity(17);
+        textView.setTypeface(gl.o());
+        textView.setText(ue6.M0(2131749950, null));
+        i.addView(textView, rxe.t(-2, -2, 17, 32, 12, 32, 9));
+        t96 t96Var = new t96(context, null);
+        xtb.X(t96Var, zsb.A6, vsbVar);
+        t96Var.setTextSize(1, 14.0f);
+        t96Var.setGravity(17);
+        t96Var.setText(ue6.M0(2131749951, null));
+        t96Var.setMaxWidth(gl.M(200.0f));
+        i.addView(t96Var, rxe.t(-2, -2, 17, 32, 0, 32, 12));
+        TextView textView2 = new TextView(context);
+        int i2 = zsb.Fi;
+        xtb.X(textView2, i2, vsbVar);
+        rf0 Y = zsb.Y(zsb.p1(0.1f, zsb.v0(i2, vsbVar)), 6, 6);
+        ttb K = xtb.K(0.1f, i2);
+        textView2.setBackground(Y);
+        xtb.j(textView2, Y, null, K, vsbVar);
+        textView2.setGravity(17);
+        textView2.setText(ue6.M0(2131749952, null));
+        textView2.setPadding(gl.M(13.0f), 0, gl.M(13.0f), 0);
+        c4f.a(textView2);
+        i.addView(textView2, rxe.t(-2, 27, 17, 32, 0, 32, 12));
+        textView2.setOnClickListener(wg9Var);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.J.a();
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 18:
+                zsb.i3.setBounds(0, 0, getMeasuredWidth(), zsb.i3.getIntrinsicHeight());
+                zsb.i3.draw(canvas);
+                super.dispatchDraw(canvas);
+                return;
+            case 19:
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.J.b();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 23:
+                return false;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 10:
+            case 23:
+                return false;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        a aVar;
-        int i;
-        boolean z;
-        Canvas canvas2;
-        float f;
-        vu8 vu8Var;
-        float f2;
-        a aVar2;
-        int i2;
-        a aVar3;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        a aVar4;
-        float f7;
-        a aVar5;
-        nl nlVar;
-        n05 n05Var;
-        boolean z2 = this.P;
-        ProfileActivity profileActivity = this.Q;
-        if (!z2) {
-            n05Var = ((e) profileActivity).glassEngine;
-            n05Var.g();
-        }
-        int currentActionBarHeight = a.getCurrentActionBarHeight();
-        aVar = ((e) profileActivity).actionBar;
-        if (aVar.getOccupyStatusBar()) {
-            i = hl.m;
-        } else {
-            i = 0;
-        }
-        float f8 = currentActionBarHeight + i + profileActivity.Q1 + profileActivity.U1;
-        int i3 = (int) ((1.0f - profileActivity.W5) * f8);
-        boolean z3 = true;
-        if (profileActivity.G5 > 0.0f && i3 != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), i3, (int) ((1.0f - profileActivity.G5) * 255.0f));
-        }
-        if (i3 != 0) {
-            int i4 = this.a;
-            Paint paint = this.b;
-            paint.setColor(i4);
-            int a = this.h.a(this.e, false);
-            int a2 = this.n.a(this.f, false);
-            ps8 ps8Var = profileActivity.a0;
-            if (ps8Var != null) {
-                int i5 = this.I;
-                boolean z4 = this.c;
-                f2 = 1.0f;
-                if (ps8Var.Q == null || ps8Var.O != i5 || ps8Var.P != z4) {
-                    ps8Var.O = i5;
-                    ps8Var.P = z4;
-                    ps8Var.g();
-                }
-            } else {
-                f2 = 1.0f;
-            }
-            iy8 iy8Var = profileActivity.c0;
-            if (iy8Var != null) {
-                iy8Var.d(this.I, this.c);
-            }
-            fw8 fw8Var = profileActivity.O5;
-            if (fw8Var != null) {
-                int i6 = this.I;
-                boolean z5 = this.c;
-                if (fw8Var.i != i6 || fw8Var.j != z5) {
-                    fw8Var.i = i6;
-                    fw8Var.j = z5;
-                    fw8Var.a();
-                }
-            }
-            int width = getWidth() / 2;
-            RadialGradient radialGradient = this.E;
-            f = 0.0f;
-            Paint paint2 = this.G;
-            if (radialGradient != null && this.r == a && this.s == a2 && this.w == width) {
-                f3 = 2.0f;
-            } else {
-                this.x = hl.M(96.0f) << 1;
-                aVar2 = ((e) profileActivity).actionBar;
-                if (aVar2.getOccupyStatusBar()) {
-                    i2 = hl.m;
-                } else {
-                    i2 = 0;
-                }
-                aVar3 = ((e) profileActivity).actionBar;
-                this.y = aVar3.getTranslationY() + ((a.getCurrentActionBarHeight() + i2) - (hl.p * 21.0f));
-                this.w = width;
-                float f9 = this.y;
-                f3 = 2.0f;
-                float f10 = this.x;
-                this.s = a2;
-                this.r = a;
-                RadialGradient radialGradient2 = new RadialGradient(width, (f10 / 2.0f) + f9, f10, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                this.E = radialGradient2;
-                radialGradient2.setLocalMatrix(this.F);
-                paint2.setShader(this.E);
-            }
-            if (profileActivity.J1 == 0) {
-                f4 = f2;
-            } else {
-                f4 = profileActivity.T1;
-            }
-            float d = this.d.d(this.c) * f4;
-            if (d < f2) {
-                f5 = 255.0f;
-                f6 = f3;
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), i3, paint);
-            } else {
-                f5 = 255.0f;
-                f6 = f3;
-            }
-            if (d > 0.0f) {
-                paint2.setAlpha((int) (d * f5));
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), i3, paint2);
-            } else {
-                canvas2 = canvas;
-            }
-            if (this.L && !this.P) {
-                boolean z6 = this.M;
-                ul ulVar = this.J;
-                if (!z6) {
-                    if (ulVar != null) {
-                        Drawable drawable = ulVar.f[0];
-                        if ((drawable instanceof wl) && (nlVar = ((wl) drawable).k) != null && nlVar.C()) {
-                            this.M = true;
-                        }
-                    }
-                    z3 = false;
-                }
-                float d2 = this.K.d(z3);
-                if ((!profileActivity.G1 || profileActivity.J1 != 2) && d2 > 0.0f && profileActivity.Y != null) {
-                    canvas2.save();
-                    canvas2.clipRect(0, 0, getMeasuredWidth(), i3);
-                    aVar4 = ((e) profileActivity).actionBar;
-                    if (aVar4.getOccupyStatusBar()) {
-                        f7 = hl.m;
-                    } else {
-                        f7 = 0.0f;
-                    }
-                    aVar5 = ((e) profileActivity).actionBar;
-                    float z7 = dp1.z(aVar5.getHeight(), f7, f6, profileActivity.d2() + f7);
-                    int measuredWidth = getMeasuredWidth();
-                    float C1 = profileActivity.C1();
-                    i46 i46Var = profileActivity.Y;
-                    float[][] fArr = rua.a;
-                    RectF rectF = hl.P;
-                    rectF.set(i46Var.getX(), i46Var.getY(), (i46Var.getScaleX() * i46Var.getWidth()) + i46Var.getX(), (i46Var.getScaleY() * i46Var.getHeight()) + i46Var.getY());
-                    canvas2 = canvas;
-                    rua.c(canvas2, ulVar, measuredWidth, z7, C1, rectF, 1.0f);
-                    canvas2.restore();
-                }
-            }
-            nz1 nz1Var = profileActivity.m5;
-            if (nz1Var != null) {
-                a actionBar = ((e) nz1Var).getActionBar();
-                r6 r6Var = actionBar.F;
-                View view = (View) actionBar.getParent();
-                if (r6Var != null && view != null) {
-                    RectF rectF2 = this.O;
-                    if (xmc.c(r6Var, view, rectF2)) {
-                        int save = canvas2.save();
-                        canvas2.translate(rectF2.left, rectF2.top);
-                        canvas2.saveLayerAlpha(0.0f, 0.0f, r6Var.getMeasuredWidth(), r6Var.getMeasuredHeight(), (int) ((f2 - profileActivity.T1) * f5), 31);
-                        r6Var.draw(canvas2);
-                        canvas2.restoreToCount(save);
-                    }
-                }
-            }
-        } else {
-            canvas2 = canvas;
-            f = 0.0f;
-        }
-        if (z) {
-            canvas2.restore();
-        }
-        if (profileActivity.W5 > f) {
-            float f11 = i3;
-            if (f11 < f8 && (vu8Var = profileActivity.O) != null && vu8Var.isAttachedToWindow()) {
-                float y = (profileActivity.O.getY() + profileActivity.a.getY()) - profileActivity.a6;
-                if (y > f11) {
-                    int v0 = xrb.v0(xrb.a7, profileActivity.A0);
-                    Paint paint3 = this.N;
-                    paint3.setColor(v0);
-                    canvas.drawRect(0.0f, f11, getMeasuredWidth(), Math.min(f8, y), paint3);
-                }
-            }
+        switch (this.a) {
+            case 8:
+                canvas.drawLine(0.0f, gl.M(40.0f), getMeasuredWidth(), gl.M(40.0f), zsb.j0);
+                return;
+            case 17:
+                super.onDraw(canvas);
+                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), 1.0f, zsb.j0);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
     }
 
     @Override
-    public final void setBackgroundColor(int i) {
-        if (i != this.a) {
-            this.a = i;
-            this.b.setColor(i);
-            invalidate();
-            if (!this.c) {
-                this.Q.c1 = this.a;
-            }
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 13:
+                getParent().requestDisallowInterceptTouchEvent(true);
+                return true;
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
         }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 12:
+                int childCount = getChildCount();
+                int i5 = 0;
+                int i6 = 0;
+                for (int i7 = 0; i7 < childCount; i7++) {
+                    if (getChildAt(i7).getMeasuredWidth() + i5 > getMeasuredWidth()) {
+                        i6 += getChildAt(i7).getMeasuredHeight();
+                        i5 = 0;
+                    }
+                    getChildAt(i7).layout(i5, i6, getChildAt(i7).getMeasuredWidth() + i5, getChildAt(i7).getMeasuredHeight() + i6);
+                    i5 += getChildAt(i7).getMeasuredWidth();
+                }
+                return;
+            case 13:
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+            case 14:
+                int childCount2 = getChildCount();
+                int i8 = 0;
+                int i9 = 0;
+                for (int i10 = 0; i10 < childCount2; i10++) {
+                    if (getChildAt(i10).getVisibility() != 8) {
+                        if (getChildAt(i10).getMeasuredWidth() + i8 > getMeasuredWidth()) {
+                            i9 = jm9.v(8.0f, getChildAt(i10).getMeasuredHeight(), i9);
+                            i8 = 0;
+                        }
+                        getChildAt(i10).layout(i8, i9, getChildAt(i10).getMeasuredWidth() + i8, getChildAt(i10).getMeasuredHeight() + i9);
+                        i8 = jm9.v(16.0f, getChildAt(i10).getMeasuredWidth(), i8);
+                    }
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(View.MeasureSpec.getSize(i2), gl.M(60.0f)), View.MeasureSpec.getMode(i2)));
+                return;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 10:
+            case 11:
+            case 13:
+            case 17:
+            case 18:
+            case 19:
+            case 22:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 6:
+                super.onMeasure(i, vo8.E(36.0f, View.MeasureSpec.getSize(i2), 1073741824));
+                return;
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(300.0f), View.MeasureSpec.getSize(i) - gl.M(32.0f)), Integer.MIN_VALUE), i2);
+                return;
+            case 8:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), vo8.E(48.0f, 1, 1073741824));
+                return;
+            case 9:
+                super.onMeasure(i, i2);
+                return;
+            case 12:
+                int size = View.MeasureSpec.getSize(i);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+                int childCount = getChildCount();
+                int i4 = 0;
+                if (childCount > 0) {
+                    i3 = getChildAt(0).getMeasuredHeight();
+                } else {
+                    i3 = 0;
+                }
+                int i5 = 0;
+                int i6 = 0;
+                for (int i7 = 0; i7 < childCount; i7++) {
+                    if (getChildAt(i7).getMeasuredWidth() + i5 > size) {
+                        i6 += getChildAt(i7).getMeasuredHeight();
+                        i5 = 0;
+                    }
+                    i5 += getChildAt(i7).getMeasuredWidth();
+                }
+                int measuredWidth = getMeasuredWidth();
+                if (getChildCount() != 0) {
+                    i4 = gl.M(16.0f) + i3 + i6;
+                }
+                setMeasuredDimension(measuredWidth, i4);
+                return;
+            case 14:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+                int childCount2 = getChildCount();
+                int i8 = 0;
+                int i9 = 0;
+                int i10 = 0;
+                for (int i11 = 0; i11 < childCount2; i11++) {
+                    if (getChildAt(i11).getVisibility() != 8) {
+                        if (getChildAt(i11).getMeasuredWidth() + i9 > View.MeasureSpec.getSize(i)) {
+                            i10 = jm9.v(8.0f, getChildAt(i11).getMeasuredHeight(), i10);
+                            i9 = 0;
+                        }
+                        i9 = jm9.v(16.0f, getChildAt(i11).getMeasuredWidth(), i9);
+                        i8 = getChildAt(i11).getMeasuredHeight() + i10;
+                    }
+                }
+                setMeasuredDimension(getMeasuredWidth(), i8);
+                return;
+            case 15:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(60.0f), 1073741824));
+                return;
+            case 16:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(60.0f), 1073741824));
+                return;
+            case 20:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+                return;
+            case 21:
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+                measureChildren(makeMeasureSpec, i2);
+                int i12 = 0;
+                for (int i13 = 0; i13 < getChildCount(); i13++) {
+                    i12 = Math.max(i12, getChildAt(i13).getMeasuredHeight());
+                }
+                super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i12, 1073741824));
+                return;
+            case 23:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(500.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(500.0f), 1073741824));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 23:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    public xv8(wg5 wg5Var, Activity activity, int i, String str, CharSequence charSequence) {
+        super(activity);
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        int i5;
+        this.a = (byte) 5;
+        boolean z = ue6.a0;
+        ImageView imageView = new ImageView(getContext());
+        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
+        int i6 = zsb.G6;
+        xtb.x(this, mutate, i6, wg5Var.H0, PorterDuff.Mode.MULTIPLY);
+        imageView.setImageDrawable(mutate);
+        if (z) {
+            i2 = 5;
+            f = 0.0f;
+        } else {
+            i2 = 3;
+            f = 27.0f;
+        }
+        addView(imageView, rxe.d(24, 24.0f, i2, f, 6.0f, z ? 27.0f : 0.0f, 0.0f));
+        TextView textView = new TextView(getContext());
+        textView.setText(str);
+        nf4.x(textView, i6, wg5Var.H0, 1, 14.0f);
+        if (z) {
+            i3 = 5;
+            f2 = 27.0f;
+        } else {
+            f2 = 68.0f;
+            i3 = 3;
+        }
+        addView(textView, rxe.d(-2, -2.0f, i3, f2, 0.0f, z ? 68.0f : 27.0f, 0.0f));
+        t96 t96Var = new t96(getContext(), null);
+        t96Var.setText(charSequence);
+        t96Var.setTextSize(1, 14.0f);
+        xtb.X(t96Var, zsb.Gj, wg5Var.H0);
+        xtb.G(t96Var, zsb.Xc, wg5Var.H0);
+        t96Var.setLineSpacing(gl.M(2.0f), 1.0f);
+        t96Var.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        if (z) {
+            i5 = 5;
+            i4 = 27;
+        } else {
+            i4 = 68;
+            i5 = 3;
+        }
+        addView(t96Var, rxe.d(-2, -2.0f, i5, i4 - 4, 18.0f, (z ? 68 : 27) - 4, 0.0f));
+    }
+
+    public xv8(wg5 wg5Var, Context context, int i, String str, CharSequence charSequence) {
+        super(context);
+        float f;
+        int i2;
+        float f2;
+        int i3;
+        float f3;
+        int i4;
+        this.a = (byte) 4;
+        boolean z = ue6.a0;
+        ImageView imageView = new ImageView(getContext());
+        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
+        int i5 = zsb.G6;
+        xtb.x(this, mutate, i5, wg5Var.H0, PorterDuff.Mode.SRC_IN);
+        imageView.setImageDrawable(mutate);
+        if (z) {
+            f = 0.0f;
+            i2 = 5;
+        } else {
+            f = 24.0f;
+            i2 = 3;
+        }
+        addView(imageView, rxe.d(24, 24.0f, i2, f, 8.0f, z ? 24.0f : 0.0f, 0.0f));
+        TextView textView = new TextView(getContext());
+        textView.setText(str);
+        nf4.x(textView, i5, wg5Var.H0, 1, 15.0f);
+        if (z) {
+            f2 = 12.0f;
+            i3 = 5;
+        } else {
+            f2 = 66.0f;
+            i3 = 3;
+        }
+        addView(textView, rxe.d(-2, -2.0f, i3, f2, 0.0f, z ? 66.0f : 12.0f, 0.0f));
+        t96 t96Var = new t96(getContext(), null);
+        t96Var.setText(charSequence);
+        t96Var.setTextSize(1, 14.0f);
+        xtb.X(t96Var, zsb.Gj, wg5Var.H0);
+        xtb.G(t96Var, zsb.q6, wg5Var.H0);
+        t96Var.setLineSpacing(gl.M(2.0f), 1.0f);
+        t96Var.setBreakStrategy(0);
+        if (z) {
+            f3 = 12.0f;
+            i4 = 5;
+        } else {
+            f3 = 66.0f;
+            i4 = 3;
+        }
+        addView(t96Var, rxe.d(-2, -2.0f, i4, f3, 21.0f, z ? 66.0f : 12.0f, 0.0f));
+    }
+
+    public xv8(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    public xv8(Context context) {
+        super(context);
+        this.a = (byte) 0;
+        setPadding(gl.M(11.0f), gl.M(11.0f), gl.M(11.0f), gl.M(11.0f));
     }
 }

@@ -1,42 +1,77 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-public final class hle extends jg0 {
-    public final s2e q;
-
-    public hle(s2e s2eVar, dbd dbdVar) {
-        super(kj2.j, dbdVar);
-        this.q = s2eVar;
-    }
-
-    @Override
-    public final void n(v15 v15Var) {
-        s2e s2eVar = this.q;
-        gwe gweVar = (gwe) v15Var;
-        are areVar = new are(this);
+import android.os.Bundle;
+import org.json.JSONObject;
+public abstract class hle {
+    public static i33 a(String str, Bundle bundle) {
+        bundle.getClass();
         try {
-            zle zleVar = s2eVar.r;
-            int c = zleVar.c();
-            byte[] bArr = new byte[c];
-            sde.b(zleVar, bArr, c);
-            s2eVar.b = bArr;
-            pef pefVar = (pef) gweVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = qpd.a;
-            obtain.writeStrongBinder(areVar);
-            obtain.writeInt(1);
-            s2eVar.writeToParcel(obtain, 0);
-            try {
-                pefVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
+            switch (str.hashCode()) {
+                case -1678407252:
+                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
+                        try {
+                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
+                            string.getClass();
+                            i33 i33Var = new i33("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
+                            if (string.length() != 0) {
+                                try {
+                                    new JSONObject(string);
+                                    return i33Var;
+                                } catch (Exception unused) {
+                                }
+                            }
+                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
+                        } catch (Exception unused2) {
+                            throw new Exception();
+                        }
+                    }
+                    throw new Exception();
+                case -1072734346:
+                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
+                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
+                        if (string2 != null) {
+                            i33 i33Var2 = new i33("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
+                            if (string2.length() != 0) {
+                                try {
+                                    new JSONObject(string2);
+                                    return i33Var2;
+                                } catch (Exception unused3) {
+                                }
+                            }
+                            throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
+                        }
+                        throw new pq7("The device does not contain a restore credential.");
+                    }
+                    throw new Exception();
+                case -543568185:
+                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
+                        try {
+                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
+                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
+                            string3.getClass();
+                            string4.getClass();
+                            return new d63(string4, bundle, (byte) 2);
+                        } catch (Exception unused4) {
+                            throw new Exception();
+                        }
+                    }
+                    throw new Exception();
+                case -95037569:
+                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
+                        try {
+                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
+                            string5.getClass();
+                            return new d63(string5, bundle, (byte) 3);
+                        } catch (Exception unused5) {
+                            throw new Exception();
+                        }
+                    }
+                    throw new Exception();
+                default:
+                    throw new Exception();
             }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
+        } catch (lt4 unused6) {
+            return new d63(str, bundle, (byte) 0);
         }
     }
 }

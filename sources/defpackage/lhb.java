@@ -1,10 +1,11 @@
 package defpackage;
-public final class lhb {
-    public final er9 a;
-    public final ohb b;
 
-    public lhb(er9 er9Var, ohb ohbVar) {
-        this.b = ohbVar;
-        this.a = er9Var;
-    }
+import android.graphics.Canvas;
+import android.view.View;
+public abstract class lhb {
+    public abstract void a(Canvas canvas, float f);
+
+    public abstract void b(boolean z);
+
+    public abstract void c(View view);
 }

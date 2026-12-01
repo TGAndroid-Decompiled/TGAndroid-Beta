@@ -1,140 +1,76 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.animation.Interpolator;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class cb9 {
-    public du8 a;
-    public ArrayList b;
-    public short c;
-    public short d;
-    public short e;
-    public short f;
-    public short g;
-    public Interpolator h;
-    public Interpolator i;
-    public Interpolator j;
-    public Interpolator k;
-    public short l;
+public final class cb9 extends ec9 implements yl5 {
+    public final qhc a;
+    public final qb9 b;
+    public final int c;
+    public final boolean d;
 
-    public static int b(ub9 ub9Var) {
-        int i = ub9Var.l;
-        int i2 = i & 14;
-        if (ub9Var.h()) {
-            return 4;
-        }
-        if ((i & 4) == 0) {
-            int i3 = ub9Var.d;
-            int b = ub9Var.b();
-            if (i3 != -1 && b != -1 && i3 != b) {
-                return i2 | 2048;
-            }
-            return i2;
-        }
-        return i2;
+    public cb9(qb9 qb9Var, qhc qhcVar, int i, boolean z) {
+        this.b = qb9Var;
+        this.a = qhcVar;
+        this.c = i;
+        this.d = z;
     }
 
-    public abstract boolean a(ub9 ub9Var, a49 a49Var, a49 a49Var2);
-
-    public boolean c(ub9 ub9Var, List list) {
-        return ub9Var.a instanceof el3;
+    @Override
+    public final void a(qjb qjbVar, RectF rectF) {
+        qjbVar.b = true;
     }
 
-    public final void d(ub9 ub9Var) {
-        du8 du8Var = this.a;
-        if (du8Var != null) {
-            RecyclerView recyclerView = (RecyclerView) du8Var.b;
-            boolean z = true;
-            ub9Var.q(true);
-            View view = ub9Var.a;
-            if (ub9Var.j != null && ub9Var.k == null) {
-                ub9Var.j = null;
-            }
-            ub9Var.k = null;
-            if ((ub9Var.l & 16) == 0) {
-                xh2 xh2Var = recyclerView.b;
-                recyclerView.C0();
-                wz6 wz6Var = recyclerView.e;
-                ih2 ih2Var = (ih2) wz6Var.c;
-                h44 h44Var = (h44) wz6Var.b;
-                int indexOfChild = ((RecyclerView) h44Var.b).indexOfChild(view);
-                if (indexOfChild == -1) {
-                    wz6Var.x0(view);
-                } else if (ih2Var.x(indexOfChild)) {
-                    ih2Var.z(indexOfChild);
-                    wz6Var.x0(view);
-                    h44Var.W(indexOfChild);
+    @Override
+    public final void d(Rect rect, View view, RecyclerView recyclerView, sc9 sc9Var) {
+        int b;
+        boolean z;
+        int M;
+        if (((Boolean) this.a.a(view)).booleanValue()) {
+            int i = this.c;
+            rect.right = i;
+            rect.left = i;
+            vc9 U = recyclerView.U(view);
+            yb9 adapter = recyclerView.getAdapter();
+            if (U != null && adapter != null && (b = U.b()) != -1) {
+                boolean z2 = false;
+                if (b == 0) {
+                    z = true;
                 } else {
                     z = false;
                 }
-                if (z) {
-                    ub9 V = RecyclerView.V(view);
-                    xh2Var.l(V);
-                    xh2Var.i(V);
+                if (b == adapter.b() - 1) {
+                    z2 = true;
                 }
-                recyclerView.D0(!z);
-                if (!z && ub9Var.l()) {
-                    recyclerView.removeDetachedView(view, false);
+                if (z) {
+                    if (this.d) {
+                        M = i;
+                    } else {
+                        M = gl.M(4.0f);
+                    }
+                    rect.top = M;
+                }
+                if (z2) {
+                    rect.bottom = i;
                 }
             }
         }
     }
 
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            r99 r99Var = (r99) arrayList.get(i);
-            r99Var.a.k(r99Var.b, r99Var.c, r99Var.d, false);
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.save();
+        canvas.clipRect(rectF);
+        this.b.U0(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        if (recyclerView instanceof qb9) {
+            ((qb9) recyclerView).U0(canvas);
         }
-        arrayList.clear();
-    }
-
-    public abstract void f(ub9 ub9Var);
-
-    public abstract void g();
-
-    public long h() {
-        return this.c;
-    }
-
-    public long i() {
-        return Math.max(this.f, this.g);
-    }
-
-    public long j() {
-        return this.e;
-    }
-
-    public abstract boolean k();
-
-    public a49 l(rb9 rb9Var, ub9 ub9Var, int i, List list) {
-        a49 a49Var = new a49((byte) 4);
-        View view = ub9Var.a;
-        a49Var.b = view.getLeft();
-        a49Var.c = view.getTop();
-        view.getRight();
-        view.getBottom();
-        return a49Var;
-    }
-
-    public abstract void m();
-
-    public final void n(long j) {
-        ?? r1 = (int) j;
-        this.c = r1;
-        this.e = r1;
-        this.d = r1;
-        this.f = r1;
-        this.g = r1;
-    }
-
-    public final void o(Interpolator interpolator) {
-        this.h = interpolator;
-        this.i = interpolator;
-        this.j = interpolator;
-        this.k = interpolator;
     }
 }

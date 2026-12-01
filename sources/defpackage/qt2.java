@@ -1,39 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qt2 implements Runnable {
-    public final byte a;
-    public final ggc b;
-    public final TLObject c;
-    public final TLRPC.TL_error d;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
+public final class qt2 extends ys2 {
+    public int d;
+    public er e;
+    public TimeUnit f;
 
-    public qt2(ggc ggcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = ggcVar;
-        this.c = tLObject;
-        this.d = tL_error;
+    public final rt2 u(mt2 mt2Var) {
+        boolean z;
+        if (this.e == null) {
+            long j = this.d;
+            if (j >= 0 && j <= Long.MAX_VALUE) {
+                z = true;
+            } else {
+                z = false;
+            }
+            r(z, Long.valueOf(j));
+        }
+        if (this.f != null) {
+            String s = s();
+            er erVar = this.e;
+            if (erVar == null) {
+                final long j2 = this.d;
+                erVar = new LongSupplier(j2) {
+                    public final int a;
+
+                    {
+                        this.a = (int) j2;
+                    }
+
+                    @Override
+                    public final long getAsLong() {
+                        return this.a;
+                    }
+                };
+            }
+            rt2 rt2Var = new rt2(s, erVar, this.f, this.a);
+            q(mt2Var, rt2Var);
+            return rt2Var;
+        }
+        throw new IllegalStateException("ConfigTime " + s() + " without a unit");
     }
 
-    @Override
-    public final void run() {
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        ggc ggcVar = this.b;
-        switch (b) {
-            case 0:
-                ggcVar.a(tLObject, tL_error);
-                return;
-            default:
-                if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
-                    tL_starsRevenueStatus = ((TLRPC.TL_payments_starsRevenueStats) tLObject).status;
-                } else {
-                    tL_starsRevenueStatus = null;
-                }
-                ggcVar.a(tL_starsRevenueStatus, tL_error);
-                return;
-        }
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

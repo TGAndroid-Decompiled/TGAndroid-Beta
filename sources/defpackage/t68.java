@@ -1,97 +1,157 @@
 package defpackage;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class t68 extends FrameLayout {
-    public long a;
-    public TL_stars.starGiftAttributeBackdrop b;
-    public TL_stars.starGiftAttributePattern c;
-    public final FrameLayout d;
-    public final hz4 e;
-    public final de0 f;
-    public final lz4 h;
-    public TLRPC.Document n;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.p;
+public final class t68 extends WebViewClient {
+    public final byte a;
+    public final Context b;
+    public final p c;
 
-    public t68(trb trbVar, Context context, boolean z) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        hz4 hz4Var = new hz4(frameLayout, trbVar, false);
-        this.e = hz4Var;
-        frameLayout.setBackground(hz4Var);
-        addView(frameLayout, rwe.e(-1, -1, 119));
-        c3f.b(frameLayout, 0.025f, 1.25f);
-        de0 de0Var = new de0(context);
-        this.f = de0Var;
-        frameLayout.addView(de0Var, rwe.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
-        if (z) {
-            lz4 lz4Var = new lz4(context);
-            this.h = lz4Var;
-            addView(lz4Var, rwe.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
-            return;
-        }
-        this.h = null;
+    public t68(p pVar, Context context, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = context;
     }
 
-    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i2;
-        int i3;
-        this.a = tL_starGiftUnique.id;
-        boolean z = true;
-        if (i % 3 != 1) {
-            z = false;
-        }
-        if (z) {
-            i3 = hl.M(4.0f);
-            i2 = hl.M(4.0f);
-        } else {
-            i2 = 0;
-            i3 = 0;
-        }
-        setPadding(i3, 0, i2, 0);
-        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
-        this.b = (TL_stars.starGiftAttributeBackdrop) e1b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        this.c = (TL_stars.starGiftAttributePattern) e1b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
-        hz4 hz4Var = this.e;
-        hz4Var.d(stargiftattributebackdrop);
-        hz4Var.e(this.c);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f;
-        this.e.f(z, z2);
-        if (z) {
-            f = 0.9f;
-        } else {
-            f = 1.0f;
-        }
-        de0 de0Var = this.f;
-        if (z2) {
-            de0Var.animate().scaleX(f).scaleY(f).start();
-            return;
-        }
-        de0Var.animate().cancel();
-        de0Var.setScaleX(f);
-        de0Var.setScaleY(f);
-    }
-
-    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
-        de0 de0Var = this.f;
-        if (document == null) {
-            de0Var.b();
-            this.n = null;
-        } else if (this.n == document) {
-        } else {
-            this.n = document;
-            TLRPC.PhotoSize x = zc4.x(document.thumbs, hl.M(100.0f), false, null, false);
-            de0Var.k(mp5.b(document), "100_100", mp5.c(x, document), "100_100", yp3.f(document, xrb.a7, 0.3f, null), starGift);
+    @Override
+    public final void onPageFinished(WebView webView, String str) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.M0(true, false);
+                pVar.P0();
+                return;
+            default:
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.M0(true, false);
+                pVar.P0();
+                return;
         }
     }
 
-    public long getGiftId() {
-        return this.a;
+    @Override
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    if (gl.L1(pVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                        hd hdVar = alertDialog$Builder.a;
+                        hdVar.S = ue6.M0(2131752061, null);
+                        hdVar.U = gl.O2(ue6.M0(2131752062, null), -1, 0, new b58(this, (byte) 1), null);
+                        alertDialog$Builder.j(ue6.M0(2131747550, null), null);
+                        alertDialog$Builder.o();
+                    }
+                    return true;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    return false;
+                }
+            default:
+                try {
+                    if (gl.L1(pVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                        hd hdVar2 = alertDialog$Builder2.a;
+                        hdVar2.S = ue6.M0(2131752061, null);
+                        hdVar2.U = gl.O2(ue6.M0(2131752062, null), -1, 0, new b58(this, (byte) 3), null);
+                        alertDialog$Builder2.j(ue6.M0(2131747550, null), null);
+                        alertDialog$Builder2.o();
+                    }
+                    return true;
+                } catch (Exception e2) {
+                    zd4.g(e2, true);
+                    return false;
+                }
+        }
+    }
+
+    @Override
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        boolean z;
+        Uri parse;
+        byte b = this.a;
+        Context context = this.b;
+        boolean z2 = false;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    Uri parse2 = Uri.parse(str);
+                    if ("t.me".equals(parse2.getHost())) {
+                        pVar.h0();
+                    } else if (!p.i1.contains(parse2.getScheme())) {
+                        if (p.h1.contains(parse2.getScheme())) {
+                            return false;
+                        }
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), 210);
+                            }
+                        } catch (ActivityNotFoundException unused) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                            hd hdVar = alertDialog$Builder.a;
+                            hdVar.S = pVar.q0;
+                            hdVar.U = ue6.M0(2131747148, null);
+                            alertDialog$Builder.j(ue6.M0(2131747550, null), null);
+                            alertDialog$Builder.o();
+                        }
+                    }
+                    return true;
+                } catch (Exception unused2) {
+                    return false;
+                }
+            default:
+                pVar.E = !str.equals(pVar.y);
+                try {
+                    parse = Uri.parse(str);
+                } catch (Exception unused3) {
+                }
+                if ("t.me".equals(parse.getHost())) {
+                    pVar.h0();
+                    return true;
+                } else if (p.i1.contains(parse.getScheme())) {
+                    return true;
+                } else {
+                    if (!p.h1.contains(parse.getScheme())) {
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                z2 = true;
+                            }
+                            if (!z2) {
+                                return true;
+                            }
+                            pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), 210);
+                            return true;
+                        } catch (ActivityNotFoundException unused4) {
+                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
+                            hd hdVar2 = alertDialog$Builder2.a;
+                            hdVar2.S = pVar.q0;
+                            hdVar2.U = ue6.M0(2131747148, null);
+                            alertDialog$Builder2.j(ue6.M0(2131747550, null), null);
+                            alertDialog$Builder2.o();
+                            return true;
+                        }
+                    }
+                    return super.shouldOverrideUrlLoading(webView, str);
+                }
+        }
     }
 }

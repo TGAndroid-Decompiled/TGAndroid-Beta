@@ -1,11 +1,32 @@
 package defpackage;
-public final class rsd {
-    public static final rsd b = new rsd(new qsd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final rsd c = new rsd(new qsd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
 
-    public rsd(Throwable th) {
-        th.getClass();
-        this.a = th;
+import j$.util.Objects;
+public final class rsd extends lpd {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    public rsd(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        naf.a(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

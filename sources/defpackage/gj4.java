@@ -1,73 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.Build;
-import android.os.CancellationSignal;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
-public abstract class gj4 {
-    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, fj4 fj4Var) {
-        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, fj4Var, null);
-    }
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class gj4 extends ja {
+    public CharSequence c;
+    public lf7 d;
+    public TLRPC.TL_dialogFilterSuggested e;
 
-    public static FingerprintManager.CryptoObject b(Object obj) {
-        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
-    }
-
-    public static FingerprintManager c(Context context) {
-        int i = Build.VERSION.SDK_INT;
-        if (i == 23) {
-            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        if (obj == this) {
+            return true;
         }
-        if (i > 23 && context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
-            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+        if (!(obj instanceof gj4)) {
+            return false;
         }
-        return null;
-    }
-
-    public static boolean d(Object obj) {
-        return ((FingerprintManager) obj).hasEnrolledFingerprints();
-    }
-
-    public static boolean e(Object obj) {
-        return ((FingerprintManager) obj).isHardwareDetected();
-    }
-
-    public static cn3 f(Object obj) {
-        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
-        if (cryptoObject != null) {
-            if (cryptoObject.getCipher() != null) {
-                return new cn3(cryptoObject.getCipher());
+        gj4 gj4Var = (gj4) obj;
+        int i = gj4Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, gj4Var.c)) {
+            return false;
+        }
+        int i3 = this.a;
+        if (i3 == 2) {
+            lf7 lf7Var = this.d;
+            if (lf7Var == null) {
+                z3 = true;
+            } else {
+                z3 = false;
             }
-            if (cryptoObject.getSignature() != null) {
-                return new cn3(cryptoObject.getSignature());
+            lf7 lf7Var2 = gj4Var.d;
+            if (lf7Var2 == null) {
+                z4 = true;
+            } else {
+                z4 = false;
             }
-            if (cryptoObject.getMac() != null) {
-                return new cn3(cryptoObject.getMac());
+            if (z3 != z4) {
+                return false;
             }
-            return null;
+            if (lf7Var != null && lf7Var.a != lf7Var2.a) {
+                return false;
+            }
         }
-        return null;
-    }
-
-    public static FingerprintManager.CryptoObject g(cn3 cn3Var) {
-        if (cn3Var == null) {
-            return null;
+        if (i3 == 5) {
+            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested = this.e;
+            if (tL_dialogFilterSuggested == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested2 = gj4Var.e;
+            if (tL_dialogFilterSuggested2 == null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z != z2) {
+                return false;
+            }
+            if (tL_dialogFilterSuggested != null && tL_dialogFilterSuggested.filter.id != tL_dialogFilterSuggested2.filter.id) {
+                return false;
+            }
         }
-        Mac mac = (Mac) cn3Var.d;
-        Signature signature = (Signature) cn3Var.b;
-        Cipher cipher = (Cipher) cn3Var.c;
-        if (cipher != null) {
-            return new FingerprintManager.CryptoObject(cipher);
-        }
-        if (signature != null) {
-            return new FingerprintManager.CryptoObject(signature);
-        }
-        if (mac == null) {
-            return null;
-        }
-        return new FingerprintManager.CryptoObject(mac);
+        return true;
     }
 }

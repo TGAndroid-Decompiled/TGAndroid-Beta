@@ -1,76 +1,79 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class m68 implements ngc {
-    public final byte a = 1;
-    public final Object b;
-    public final Object c;
-    public final long d;
-    public final Object e;
-    public final Object f;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class m68 extends LinearLayout {
+    public boolean a;
+    public final int b;
+    public final int[] c;
+    public final int[] d;
 
-    public m68(n78 n78Var, pj pjVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, k68 k68Var) {
-        this.e = n78Var;
-        this.b = pjVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.f = k68Var;
+    public m68(Context context, int i, int[] iArr, int[] iArr2) {
+        super(context);
+        this.b = i;
+        this.c = iArr;
+        this.d = iArr2;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        Object obj5 = this.e;
-        switch (b) {
-            case 0:
-                ((n78) obj5).F0((pj) obj4, (TL_stars.TL_starGiftUnique) obj3, this.d, (k68) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
-                return;
-            case 1:
-                dh9 dh9Var = (dh9) obj5;
-                pj pjVar = (pj) obj4;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
-                ((id) obj2).dismiss();
-                if (tL_payments_paymentFormStarGift != null) {
-                    vxa vxaVar = new vxa(pjVar, tL_payments_paymentFormStarGift);
-                    Context context = dh9Var.getContext();
-                    trb trbVar = dh9Var.J0;
-                    int i = dh9Var.a;
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(tL_starGiftUnique.title);
-                    sb.append(" #");
-                    String m = uv6.m(tL_starGiftUnique.num, ',', sb);
-                    long j = this.d;
-                    new xxa(context, trbVar, tL_starGiftUnique, vxaVar, i, j, m, true, new ax4(dh9Var, tL_starGiftUnique, j, (byte) 5)).b();
-                    return;
+    public final void onMeasure(int i, int i2) {
+        View childAt;
+        int size = View.MeasureSpec.getSize(i);
+        this.a = true;
+        int M = gl.M(9.0f);
+        int i3 = this.b;
+        int i4 = i3 - 1;
+        int i5 = M * i4;
+        int[] iArr = this.c;
+        int i6 = (iArr[0] * i3) + i5;
+        float f = 1.0f;
+        if (i6 <= size) {
+            setWeightSum(1.0f);
+            int childCount = getChildCount();
+            for (int i7 = 0; i7 < childCount; i7++) {
+                getChildAt(i7).getLayoutParams().width = 0;
+                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
+            }
+        } else if (this.d[0] + i5 <= size) {
+            setWeightSum(1.0f);
+            int i8 = size - i5;
+            int childCount2 = getChildCount();
+            for (int i9 = 0; i9 < childCount2; i9++) {
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
+                layoutParams.width = 0;
+                float intValue = ((Integer) childAt.getTag(2131296741)).intValue() / i8;
+                layoutParams.weight = intValue;
+                f -= intValue;
+            }
+            float f2 = f / i4;
+            if (f2 > 0.0f) {
+                int childCount3 = getChildCount();
+                for (int i10 = 0; i10 < childCount3; i10++) {
+                    View childAt2 = getChildAt(i10);
+                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt2.getLayoutParams();
+                    if (((Integer) childAt2.getTag(2131296741)).intValue() != iArr[0]) {
+                        layoutParams2.weight += f2;
+                    }
                 }
-                return;
-            default:
-                long longValue = ((Long) obj3).longValue();
-                long j2 = this.d;
-                ((sya) obj5).k1(j2, (TL_stars.starGiftDepositPayload) obj4, longValue, (m01) obj, (ty4) obj2);
-                return;
+            }
+        } else {
+            setWeightSum(0.0f);
+            int childCount4 = getChildCount();
+            for (int i11 = 0; i11 < childCount4; i11++) {
+                getChildAt(i11).getLayoutParams().width = -2;
+                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
+            }
         }
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
-    public m68(dh9 dh9Var, id idVar, pj pjVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
-        this.e = dh9Var;
-        this.f = idVar;
-        this.b = pjVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-    }
-
-    public m68(sya syaVar, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload, Long l, ty4 ty4Var) {
-        this.e = syaVar;
-        this.d = j;
-        this.b = stargiftdepositpayload;
-        this.c = l;
-        this.f = ty4Var;
+    @Override
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

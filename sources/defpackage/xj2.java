@@ -1,76 +1,76 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class xj2 extends y7d {
-    public final ArrayList l;
-    public final wvb m;
-    public final av6 n;
-    public vj2 o;
-    public wj2 p;
-    public long q;
-    public long r;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import androidx.core.widget.NestedScrollView;
+public final class xj2 extends NestedScrollView {
+    public boolean W;
+    public final bk2 a0;
 
-    public xj2(qx qxVar) {
-        super((rg0) qxVar.c);
-        this.n = new av6((zu6) qxVar.d);
-        this.l = new ArrayList();
-        this.m = new wvb();
+    public xj2(bk2 bk2Var, Activity activity) {
+        super(activity);
+        this.a0 = bk2Var;
     }
 
     @Override
-    public final void A(xvb xvbVar) {
-        if (this.p != null) {
-            return;
+    public final void onDraw(Canvas canvas) {
+        bk2 bk2Var = this.a0;
+        int scrollY = (int) ((getScrollY() + (bk2Var.m1 - bk2Var.r0)) - getTranslationY());
+        Drawable drawable = bk2Var.h1;
+        drawable.setBounds(0, scrollY, getMeasuredWidth(), gl.M(19.0f) + bk2Var.j1.getMeasuredHeight() + scrollY + bk2Var.r0);
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            bk2 bk2Var = this.a0;
+            if (bk2Var.m1 != 0 && motionEvent.getY() < bk2Var.m1) {
+                bk2Var.dismiss();
+                return true;
+            }
         }
-        C(xvbVar);
-    }
-
-    public final void C(defpackage.xvb r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xj2.C(xvb):void");
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean a(lv6 lv6Var) {
-        rg0 rg0Var = this.k;
-        if (rg0Var.a(lv6Var) && rg0Var.i().e.equals(lv6Var.e)) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a0.y0();
+    }
+
+    @Override
+    public final void onMeasure(int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xj2.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.a0.y0();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.a0.I && super.onTouchEvent(motionEvent)) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final ew6 c(a27 a27Var, wz6 wz6Var, long j) {
-        uj2 uj2Var = new uj2(this.k.c(a27Var, wz6Var, j), !this.n.g, this.q, this.r, 0);
-        this.l.add(uj2Var);
-        return uj2Var;
-    }
-
-    @Override
-    public final void k() {
-        wj2 wj2Var = this.p;
-        if (wj2Var == null) {
-            super.k();
+    public final void requestLayout() {
+        if (this.W) {
             return;
         }
-        throw wj2Var;
+        super.requestLayout();
     }
 
     @Override
-    public final void o(ew6 ew6Var) {
-        ArrayList arrayList = this.l;
-        u0f.p(arrayList.remove(ew6Var));
-        this.k.o(((uj2) ew6Var).a);
-        if (arrayList.isEmpty() && !this.n.e) {
-            vj2 vj2Var = this.o;
-            vj2Var.getClass();
-            C(vj2Var.e);
-        }
-    }
-
-    @Override
-    public final void q() {
-        super.q();
-        this.p = null;
-        this.o = null;
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.a0.y0();
     }
 }

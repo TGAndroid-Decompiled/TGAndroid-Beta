@@ -1,31 +1,41 @@
 package defpackage;
 
-import android.app.Activity;
-public final class z0a extends fm3 {
-    public final gk3 J0;
-    public final Activity K0;
-    public final mj3 L0;
-
-    public z0a(mj3 mj3Var, Activity activity, gk3 gk3Var, int i, int i2, lc3 lc3Var, boolean z, gk3 gk3Var2, Activity activity2) {
-        super(activity, gk3Var, i, i2, lc3Var, z);
-        this.L0 = mj3Var;
-        this.J0 = gk3Var2;
-        this.K0 = activity2;
+import android.view.View;
+public final class z0a extends fd3 {
+    @Override
+    public final boolean r(vc9 vc9Var, z49 z49Var, int i, int i2, int i3, int i4) {
+        f1a f1aVar;
+        e1a e1aVar;
+        View view = vc9Var.a;
+        if ((view instanceof f1a) && (e1aVar = (f1aVar = (f1a) view).a) != null) {
+            e1aVar.h = e1aVar.M;
+            e1aVar.f = e1aVar.N;
+            e1aVar.g = e1aVar.O;
+            f1aVar.b.e(true, 0.0f);
+            f1aVar.invalidate();
+        }
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(vc9Var);
+        int i5 = i3 - translationX;
+        int i6 = i4 - translationY;
+        if (i5 == 0) {
+            if (i6 == 0) {
+                v(vc9Var);
+                return false;
+            }
+        } else {
+            view.setTranslationX(-i5);
+        }
+        if (i6 != 0) {
+            view.setTranslationY(-i6);
+        }
+        this.r.add(new ed3(vc9Var, translationX, translationY, i3, i4));
+        return true;
     }
 
     @Override
-    public final void f() {
-        yz9 yz9Var;
-        int i = this.C0;
-        super.f();
-        mj3 mj3Var = this.L0;
-        if (!mj3Var.L0 && (yz9Var = mj3Var.b0) != null) {
-            yz9Var.y0(0);
-            mj3Var.L0 = true;
-        }
-        if (b() != 0 || i == 0 || this.E0 > 0) {
-            return;
-        }
-        mj3Var.c0.e(false, false);
+    public final boolean t(vc9 vc9Var) {
+        return true;
     }
 }

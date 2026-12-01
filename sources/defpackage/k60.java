@@ -1,23 +1,29 @@
 package defpackage;
-public final class k60 implements cu7 {
+public final class k60 implements dv7 {
     public static final k60 a = new Object();
-    public static final ub4 b = ub4.c("batteryLevel");
-    public static final ub4 c = ub4.c("batteryVelocity");
-    public static final ub4 d = ub4.c("proximityOn");
-    public static final ub4 e = ub4.c("orientation");
-    public static final ub4 f = ub4.c("ramUsed");
-    public static final ub4 g = ub4.c("diskUsed");
+    public static final pc4 b = pc4.c("arch");
+    public static final pc4 c = pc4.c("model");
+    public static final pc4 d = pc4.c("cores");
+    public static final pc4 e = pc4.c("ram");
+    public static final pc4 f = pc4.c("diskSpace");
+    public static final pc4 g = pc4.c("simulator");
+    public static final pc4 h = pc4.c("state");
+    public static final pc4 i = pc4.c("manufacturer");
+    public static final pc4 j = pc4.c("modelClass");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        d03 d03Var = (d03) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, ((f90) d03Var).a);
-        f90 f90Var = (f90) d03Var;
-        du7Var.e(c, f90Var.b);
-        du7Var.d(d, f90Var.c);
-        du7Var.e(e, f90Var.d);
-        du7Var.g(f, f90Var.e);
-        du7Var.g(g, f90Var.f);
+        n03 n03Var = (n03) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.e(b, ((b90) n03Var).a);
+        b90 b90Var = (b90) n03Var;
+        ev7Var.a(c, b90Var.b);
+        ev7Var.e(d, b90Var.c);
+        ev7Var.g(e, b90Var.d);
+        ev7Var.g(f, b90Var.e);
+        ev7Var.d(g, b90Var.f);
+        ev7Var.e(h, b90Var.g);
+        ev7Var.a(i, b90Var.h);
+        ev7Var.a(j, b90Var.i);
     }
 }

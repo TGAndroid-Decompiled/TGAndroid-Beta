@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class mid extends j8d implements vid {
-    public static final int b = 0;
+
+import android.os.IInterface;
+public interface mid extends IInterface {
 }

@@ -1,19 +1,21 @@
 package defpackage;
+
+import java.util.Arrays;
 public final class qk7 {
-    public byte a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public String l;
-    public String m;
-    public int n;
-    public boolean o;
-    public String p;
+    public float a;
+    public float[] b;
+    public int[] c;
+    public boolean d;
+    public int[] e;
+    public float f;
+
+    public final String toString() {
+        String str;
+        if (this.d) {
+            str = "columns ";
+        } else {
+            str = "rows ";
+        }
+        return str + Arrays.toString(this.e) + " aspect=" + this.a + " cost=" + this.f + " order=" + Arrays.toString(this.c);
+    }
 }

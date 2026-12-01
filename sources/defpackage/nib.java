@@ -1,10 +1,10 @@
 package defpackage;
-public interface nib {
-    public static final hof B = new hof((byte) 26);
+public final class nib {
+    public final ds9 a;
+    public final qib b;
 
-    int B(np4 np4Var);
-
-    boolean j(np4 np4Var);
-
-    pib r(np4 np4Var);
+    public nib(ds9 ds9Var, qib qibVar) {
+        this.b = qibVar;
+        this.a = ds9Var;
+    }
 }

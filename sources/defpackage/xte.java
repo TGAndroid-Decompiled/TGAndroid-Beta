@@ -1,17 +1,16 @@
 package defpackage;
-public final class xte implements cu7 {
-    public static final xte a = new Object();
-
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)));
+public abstract class xte {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
+    public static int b(Object obj) {
+        int hashCode;
         if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
-        throw new ClassCastException();
+        return a(hashCode);
     }
 }

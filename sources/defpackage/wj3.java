@@ -1,167 +1,158 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.view.View;
 import org.telegram.ui.ActionBar.e;
-public final class wj3 implements dh4 {
-    public final Context a;
-    public final gk3 b;
+public final class wj3 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final yk3 c;
 
-    public wj3(gk3 gk3Var, Context context) {
-        this.b = gk3Var;
-        this.a = context;
+    public wj3(yk3 yk3Var, boolean z, byte b) {
+        this.a = b;
+        this.c = yk3Var;
+        this.b = z;
     }
 
     @Override
-    public final void a(float f) {
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        gk3 gk3Var = this.b;
-        if (i != 0 || gk3Var.f0[1].getVisibility() == 0 || gk3Var.l2) {
-            boolean z = gk3Var.k3;
-            fk3[] fk3VarArr = gk3Var.f0;
-            if (z) {
-                fk3 fk3Var = fk3VarArr[0];
-                fk3Var.setTranslationX((-f) * fk3Var.getMeasuredWidth());
-                fk3[] fk3VarArr2 = gk3Var.f0;
-                fk3VarArr2[1].setTranslationX(fk3VarArr2[0].getMeasuredWidth() - (f * gk3Var.f0[0].getMeasuredWidth()));
-            } else {
-                fk3 fk3Var2 = fk3VarArr[0];
-                fk3Var2.setTranslationX(fk3Var2.getMeasuredWidth() * f);
-                fk3[] fk3VarArr3 = gk3Var.f0;
-                fk3VarArr3[1].setTranslationX((f * fk3VarArr3[0].getMeasuredWidth()) - gk3Var.f0[0].getMeasuredWidth());
-            }
-            if (i == 0) {
-                fk3[] fk3VarArr4 = gk3Var.f0;
-                fk3 fk3Var3 = fk3VarArr4[0];
-                fk3VarArr4[0] = fk3VarArr4[1];
-                fk3VarArr4[1] = fk3Var3;
-                fk3Var3.setVisibility(8);
-                gk3Var.i5(true);
-                gk3Var.o5(false);
-                gk3Var.E5(-1, true);
-                gk3Var.A0.Q = false;
-                gk3Var.L2(gk3Var.f0[0]);
-                gk3Var.f0[0].d.getClass();
-                gk3Var.f0[1].d.getClass();
-            }
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        return !this.b.l2;
-    }
-
-    public final void c(ke7 ke7Var) {
-        boolean c = ke7Var.c();
-        gk3 gk3Var = this.b;
-        if (c) {
-            so4.c1(gk3Var, ke7Var.a, null);
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(gk3Var.getParentActivity());
-        String M0 = xd6.M0(2131750747, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        idVar.U = xd6.M0(2131750746, null);
-        alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-        alertDialog$Builder.j(xd6.M0(2131751555, null), new x72(this, ke7Var, (byte) 27));
-        gk3Var.showDialog(idVar);
-        TextView textView = (TextView) idVar.c(-1);
-        if (textView != null) {
-            vsb.X(textView, xrb.q7, gk3Var.getResourceProvider());
-        }
-    }
-
-    @Override
-    public final void e() {
-        this.b.Q4(true, false);
-    }
-
-    @Override
-    public final boolean f(defpackage.gh4 r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wj3.f(gh4):boolean");
-    }
-
-    @Override
-    public final boolean i() {
-        jw5 jw5Var = this.b.M0;
-        if (jw5Var != null && jw5Var.G()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        c((ke7) this.b.getMessagesController().T0().get(i));
-    }
-
-    @Override
-    public final void m(int i, int i2) {
-        int i3 = 0;
-        while (true) {
-            fk3[] fk3VarArr = this.b.f0;
-            if (i3 < fk3VarArr.length) {
-                fk3 fk3Var = fk3VarArr[i3];
-                int i4 = fk3Var.h;
-                if (i4 == i) {
-                    fk3Var.h = i2;
-                } else if (i4 == i2) {
-                    fk3Var.h = i;
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                yk3 yk3Var = this.c;
+                yk3Var.r3.e();
+                if (yk3Var.y1 == animator) {
+                    xk3[] xk3VarArr = yk3Var.f0;
+                    if (this.b) {
+                        xk3VarArr[0].a.h1();
+                    } else {
+                        uk3 uk3Var = xk3VarArr[0].a;
+                        if (uk3Var.h1) {
+                            uk3Var.h1 = false;
+                            uk3Var.O0(false);
+                        }
+                    }
+                    yk3Var.y1 = null;
+                    return;
                 }
-                i3++;
-            } else {
                 return;
-            }
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
     @Override
-    public final int p(int i) {
-        gk3 gk3Var = this.b;
-        if (gk3Var.T0 != 3) {
-            if (i == gk3Var.A0.getDefaultTabId()) {
-                return gk3Var.getMessagesStorage().L;
-            }
-            ArrayList T0 = gk3Var.getMessagesController().T0();
-            if (i >= 0 && i < T0.size()) {
-                return ((ke7) gk3Var.getMessagesController().T0().get(i)).d;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void q(eh4 eh4Var, boolean z) {
+    public final void onAnimationEnd(Animator animator) {
         int i;
-        int i2;
-        gk3 gk3Var = this.b;
-        int i3 = gk3Var.f0[0].h;
-        int i4 = eh4Var.a;
-        if (i3 != i4) {
-            if (eh4Var.f) {
-                gk3Var.A0.n(i4);
-                i2 = ((e) gk3Var).currentAccount;
-                gk3Var.showDialog(new s66(3, i2, null, this.a, gk3Var));
+        r7 r7Var;
+        byte b = this.a;
+        int i2 = 0;
+        float f = 0.0f;
+        boolean z = this.b;
+        yk3 yk3Var = this.c;
+        switch (b) {
+            case 0:
+                yk3Var.r3.e();
+                if (yk3Var.y1 == animator) {
+                    yk3Var.T4(false, true);
+                    if (z) {
+                        yk3Var.f0[0].a.h1();
+                        nj3 nj3Var = yk3Var.F0;
+                        if (nj3Var != null) {
+                            nj3Var.setVisibility(8);
+                        }
+                        yk3Var.t3 = true;
+                        Activity parentActivity = yk3Var.getParentActivity();
+                        i = ((e) yk3Var).classGuid;
+                        gl.W2(parentActivity, i);
+                        yk3Var.k0.setVisibility(8);
+                        qj3 qj3Var = yk3Var.H3;
+                        if (qj3Var != null) {
+                            qj3Var.setVisibility(8);
+                        }
+                    } else {
+                        yk3Var.u3 = false;
+                        fk3 fk3Var = yk3Var.D0;
+                        if (fk3Var != null) {
+                            fk3Var.setVisibility(8);
+                        }
+                        lk3 lk3Var = yk3Var.Y;
+                        if (lk3Var != null) {
+                            lk3Var.d();
+                        }
+                        fk3 fk3Var2 = yk3Var.D0;
+                        if (fk3Var2 != null) {
+                            fk3Var2.D0.clear();
+                            fk3Var2.L();
+                        }
+                        uk3 uk3Var = yk3Var.f0[0].a;
+                        if (uk3Var.h1) {
+                            uk3Var.h1 = false;
+                            uk3Var.O0(false);
+                        }
+                        yk3Var.t3 = false;
+                        qj3 qj3Var2 = yk3Var.H3;
+                        if (qj3Var2 != null) {
+                            qj3Var2.setVisibility(0);
+                        }
+                    }
+                    View view = yk3Var.fragmentView;
+                    if (view != null) {
+                        view.requestLayout();
+                    }
+                    if (z) {
+                        f = 1.0f;
+                    }
+                    yk3Var.W4(f);
+                    yk3Var.f0[0].a.setVerticalScrollBarEnabled(true);
+                    fk3 fk3Var3 = yk3Var.D0;
+                    if (fk3Var3 != null) {
+                        fk3Var3.setBackground(null);
+                    }
+                    yk3Var.y1 = null;
+                    return;
+                }
                 return;
-            }
-            ArrayList T0 = gk3Var.getMessagesController().T0();
-            if (!eh4Var.e && ((i = eh4Var.a) < 0 || i >= T0.size())) {
+            case 1:
+                yk3Var.V3 = null;
+                if (!z && (r7Var = yk3Var.n0) != null) {
+                    r7Var.setVisibility(8);
+                    return;
+                }
                 return;
-            }
-            fk3 fk3Var = gk3Var.f0[1];
-            fk3Var.h = eh4Var.a;
-            fk3Var.setVisibility(0);
-            fk3[] fk3VarArr = gk3Var.f0;
-            fk3VarArr[1].setTranslationX(fk3VarArr[0].getMeasuredWidth());
-            gk3Var.i5(false);
-            gk3Var.m5(true);
-            gk3Var.E5(eh4Var.a, true);
-            gk3Var.k3 = z;
+            default:
+                yk3Var.J = null;
+                yk3Var.L = z;
+                if (!z && !yk3Var.M) {
+                    yk3Var.F0.setVisibility(8);
+                }
+                if (!z) {
+                    yk3Var.V4(0.0f);
+                    yk3Var.A3 = gl.M(81.0f);
+                } else {
+                    yk3Var.A3 = -gl.M(81.0f);
+                    yk3Var.V4(-yk3Var.q3());
+                }
+                while (true) {
+                    xk3[] xk3VarArr = yk3Var.f0;
+                    if (i2 < xk3VarArr.length) {
+                        xk3 xk3Var = xk3VarArr[i2];
+                        if (xk3Var != null) {
+                            xk3Var.a.requestLayout();
+                        }
+                        i2++;
+                    } else {
+                        View view2 = yk3Var.fragmentView;
+                        if (view2 != null) {
+                            view2.requestLayout();
+                            return;
+                        }
+                        return;
+                    }
+                }
+                break;
         }
     }
 }

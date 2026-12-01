@@ -128,11 +128,11 @@ public class DataChannel {
     }
 
     public long bufferedAmount() {
-        return ((Long) this.lifecycleLock.call(new a73(this, (byte) 5))).longValue();
+        return ((Long) this.lifecycleLock.call(new u73(this, (byte) 5))).longValue();
     }
 
     public void close() {
-        this.lifecycleLock.runIfAlive(new a73(this, (byte) 0));
+        this.lifecycleLock.runIfAlive(new u73(this, (byte) 0));
     }
 
     public void dispose() {
@@ -142,7 +142,7 @@ public class DataChannel {
         if (this.nativeObserver != 0) {
             unregisterObserver();
         }
-        this.lifecycleLock.dispose(new ru2((byte) 15));
+        this.lifecycleLock.dispose(new kv2((byte) 15));
     }
 
     public long getNativeDataChannel() {
@@ -150,26 +150,26 @@ public class DataChannel {
     }
 
     public int id() {
-        return ((Integer) this.lifecycleLock.call(new a73(this, (byte) 4))).intValue();
+        return ((Integer) this.lifecycleLock.call(new u73(this, (byte) 4))).intValue();
     }
 
     public String label() {
-        return (String) this.lifecycleLock.call(new a73(this, (byte) 3));
+        return (String) this.lifecycleLock.call(new u73(this, (byte) 3));
     }
 
     public void registerObserver(Observer observer) {
-        this.lifecycleLock.run(new x72(this, observer, (byte) 16));
+        this.lifecycleLock.run(new r82(this, observer, (byte) 16));
     }
 
     public boolean send(Buffer buffer) {
-        return ((Boolean) this.lifecycleLock.call(new x72(this, buffer, (byte) 17))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new r82(this, buffer, (byte) 17))).booleanValue();
     }
 
     public State state() {
-        return (State) this.lifecycleLock.call(new a73(this, (byte) 1));
+        return (State) this.lifecycleLock.call(new u73(this, (byte) 1));
     }
 
     public void unregisterObserver() {
-        this.lifecycleLock.runIfAlive(new a73(this, (byte) 2));
+        this.lifecycleLock.runIfAlive(new u73(this, (byte) 2));
     }
 }

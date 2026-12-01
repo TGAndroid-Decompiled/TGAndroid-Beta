@@ -1,23 +1,217 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-public final class et2 {
-    public final Object a;
-    public final wy0 b;
-    public bda d;
-    public jj8 e;
-    public boolean f;
-    public xvb h;
-    public d6c i;
-    public final ArrayDeque c = new ArrayDeque();
-    public jj8 g = jj8.b;
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.SQLite.SQLiteDatabase;
+public abstract class et2 {
+    public static void A(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        sQLiteDatabase.executeFast(str2).stepThis().dispose();
+        sQLiteDatabase.executeFast(str3).stepThis().dispose();
+        sQLiteDatabase.executeFast(str4).stepThis().dispose();
+    }
 
-    public et2(Object obj, wy0 wy0Var, bda bdaVar, jj8 jj8Var, xvb xvbVar, d6c d6cVar) {
-        this.a = obj;
-        this.b = wy0Var;
-        this.d = bdaVar;
-        this.e = jj8Var;
-        this.h = xvbVar;
-        this.i = d6cVar;
+    public static float B(float f, float f2, float f3, float f4) {
+        return f4 - ((f + f2) / f3);
+    }
+
+    public static void C(qs3 qs3Var, qs3 qs3Var2) {
+        if (qs3Var != qs3Var2) {
+            if (qs3Var2 != null) {
+                qs3Var2.d(null);
+            }
+            if (qs3Var != null) {
+                qs3Var.c(null);
+            }
+        }
+    }
+
+    public static boolean a(int i, int i2, int i3) {
+        switch (i) {
+            case 1:
+                if (((i2 + i3) & 1) == 0) {
+                    return true;
+                }
+                return false;
+            case 2:
+                if ((i2 & 1) == 0) {
+                    return true;
+                }
+                return false;
+            case 3:
+                if (i3 % 3 == 0) {
+                    return true;
+                }
+                return false;
+            case 4:
+                if ((i2 + i3) % 3 == 0) {
+                    return true;
+                }
+                return false;
+            case 5:
+                if ((((i3 / 3) + (i2 / 2)) & 1) == 0) {
+                    return true;
+                }
+                return false;
+            case 6:
+                if ((i2 * i3) % 6 == 0) {
+                    return true;
+                }
+                return false;
+            case 7:
+                if ((i2 * i3) % 6 < 3) {
+                    return true;
+                }
+                return false;
+            default:
+                if (((((i2 * i3) % 3) + i2 + i3) & 1) == 0) {
+                    return true;
+                }
+                return false;
+        }
+    }
+
+    public static ft2 b() {
+        ?? ys2Var = new ys2();
+        ys2Var.f = Integer.MIN_VALUE;
+        ys2Var.g = Integer.MAX_VALUE;
+        return ys2Var;
+    }
+
+    public static it2 c() {
+        ?? ys2Var = new ys2();
+        ys2Var.e = Long.MIN_VALUE;
+        ys2Var.f = Long.MAX_VALUE;
+        return ys2Var;
+    }
+
+    public static kt2 d() {
+        ?? ys2Var = new ys2();
+        ys2Var.d = Collections.EMPTY_SET;
+        return ys2Var;
+    }
+
+    public static qt2 e() {
+        return new ys2();
+    }
+
+    public static kt2 f() {
+        return new ys2();
+    }
+
+    public static kt2 g() {
+        ?? ys2Var = new ys2();
+        ys2Var.d = Collections.EMPTY_SET;
+        return ys2Var;
+    }
+
+    public static byte h(int i) {
+        byte b = 1;
+        if (i != 1) {
+            b = 2;
+            if (i != 2) {
+                b = 3;
+                if (i != 3) {
+                    if (i == 4) {
+                        return (byte) 4;
+                    }
+                    throw null;
+                }
+            }
+        }
+        return b;
+    }
+
+    public static float i(float f, float f2, float f3, float f4) {
+        return (f * f2) + f3 + f4;
+    }
+
+    public static int j(int i, int i2, String str) {
+        return (str.hashCode() + i) * i2;
+    }
+
+    public static int k(int i, int i2, ArrayList arrayList) {
+        return i2 - (arrayList.size() + i);
+    }
+
+    public static Bundle l(String str, boolean z) {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(str, z);
+        return bundle;
+    }
+
+    public static String m(int i, int i2, String str) {
+        return str.substring(i2, str.length() - i);
+    }
+
+    public static String n(String str, StringBuilder sb) {
+        return str + ((Object) sb);
+    }
+
+    public static StringBuilder o(String str, int i, String str2, int i2, String str3) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i);
+        sb.append(str2);
+        sb.append(i2);
+        sb.append(str3);
+        return sb;
+    }
+
+    public static void p() {
+    }
+
+    public static void q(float f, int i, int i2, TextView textView, String str) {
+        textView.setTextSize(i, f);
+        textView.setText(ue6.M0(i2, str));
+    }
+
+    public static void r(jl3 jl3Var, int i, ArrayList arrayList) {
+        arrayList.add(new hl3(jl3Var, i));
+    }
+
+    public static void s(TextView textView, int i, float f) {
+        textView.setTextSize(i, f);
+        textView.setTypeface(gl.o());
+    }
+
+    public static void t(Object obj) {
+        if (obj == null) {
+            return;
+        }
+        hic.d();
+    }
+
+    public static void u(String str, int i, p31 p31Var, int i2, int i3) {
+        p31Var.Q(i2, i3, ue6.M0(i, str)).j();
+    }
+
+    public static void v(StringBuilder sb, int i, String str, int i2, String str2) {
+        sb.append(i);
+        sb.append(str);
+        sb.append(i2);
+        sb.append(str2);
+    }
+
+    public static void w(StringBuilder sb, String str, String str2) {
+        sb.append(str);
+        Log.d(str2, sb.toString());
+    }
+
+    public static void x(SQLiteDatabase sQLiteDatabase, String str) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+    }
+
+    public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        sQLiteDatabase.executeFast(str2).stepThis().dispose();
+    }
+
+    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        sQLiteDatabase.executeFast(str2).stepThis().dispose();
+        sQLiteDatabase.executeFast(str3).stepThis().dispose();
     }
 }

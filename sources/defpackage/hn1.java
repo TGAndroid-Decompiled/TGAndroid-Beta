@@ -1,39 +1,55 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.e;
-public final class hn1 implements ngc {
+public final class hn1 implements su2 {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final Long d;
-    public final Object e;
+    public final ov1 b;
 
-    public hn1(Object obj, long j, long j2, Long l, byte b) {
+    public hn1(ov1 ov1Var, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = j;
-        this.c = j2;
-        this.d = l;
+        this.b = ov1Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        int i;
-        byte b = this.a;
-        Object obj2 = this.e;
-        switch (b) {
+    public final void accept(Object obj) {
+        switch (this.a) {
             case 0:
-                ((cv1) obj2).R9(this.b, this.c, this.d, (Boolean) obj);
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                ov1 ov1Var = this.b;
+                if (intValue == 0) {
+                    ov1Var.A1 = 0;
+                    ov1Var.hd(true);
+                    ov1Var.getMessagesController().B3(ov1Var.l6, ov1Var.c());
+                    return;
+                }
+                ov1Var.hd(true);
+                ov1Var.J(num.intValue(), 0, 0, 0, false, true);
+                return;
+            case 1:
+                Integer num2 = (Integer) obj;
+                int intValue2 = num2.intValue();
+                ov1 ov1Var2 = this.b;
+                if (intValue2 == 0) {
+                    ov1Var2.B1 = 0;
+                    ov1Var2.gd(true);
+                    ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
+                    return;
+                }
+                int i = ov1Var2.B1 - 1;
+                ov1Var2.B1 = i;
+                if (i <= 0) {
+                    ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
+                }
+                ov1Var2.gd(true);
+                ov1Var2.J(num2.intValue(), 0, 0, 0, false, true);
                 return;
             default:
-                Boolean bool = (Boolean) obj;
-                i = ((e) ((qq1) obj2).b).currentAccount;
-                boolean z = false;
-                e1b v = e1b.v(i, false);
-                if (this.d.longValue() > 0 && bool.booleanValue()) {
-                    z = true;
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                ov1 ov1Var3 = this.b;
+                ov1Var3.x7 = booleanValue;
+                if (!booleanValue) {
+                    ov1Var3.M6();
+                    return;
                 }
-                v.h0(this.b, this.c, z, true);
                 return;
         }
     }

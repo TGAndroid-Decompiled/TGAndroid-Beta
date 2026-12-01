@@ -1,112 +1,117 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-public final class uvc extends Drawable {
-    public static float[] k;
-    public static Bitmap l;
-    public static Bitmap m;
-    public final int b;
-    public final int c;
-    public final Drawable d;
-    public float f;
-    public float g;
-    public static final float[] j = {0.2126f, 0.7152f, 0.0722f};
-    public static final int[] n = new int[2];
-    public static final int[] o = new int[2];
-    public final Paint a = new Paint(3);
-    public float e = -1.0f;
-    public int h = 255;
-    public float i = 1.0f;
+import android.graphics.RectF;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class uvc extends FrameLayout implements ssb {
+    public final vsb a;
+    public final x0 b;
+    public final TextView[] c;
+    public int d;
+    public boolean e;
+    public final lm f;
+    public final Paint h;
 
-    public uvc(int i, int i2) {
-        this.b = i;
-        this.c = i2;
-        Drawable e = b00.e(a.b, 2131232836);
-        this.d = e;
-        if (l != null) {
+    public uvc(Context context, CharSequence[] charSequenceArr, hm9 hm9Var, vsb vsbVar) {
+        super(context);
+        int i;
+        this.d = 0;
+        this.e = false;
+        this.h = new Paint(1);
+        this.a = vsbVar;
+        x0 x0Var = new x0(this, context, vsbVar);
+        this.b = x0Var;
+        this.f = new lm(new tvc(this, (byte) 0), 420L, q53.h);
+        x0Var.setOrientation(0);
+        x0Var.setPadding(gl.M(3.0f), gl.M(3.0f), gl.M(3.0f), gl.M(3.0f));
+        this.c = new TextView[charSequenceArr.length];
+        for (int i2 = 0; i2 < charSequenceArr.length; i2++) {
+            TextView textView = new TextView(context);
+            textView.setPadding(gl.M(12.0f), gl.M(6.0f), gl.M(12.0f), gl.M(6.0f));
+            textView.setTypeface(gl.o());
+            textView.setTextSize(1, 14.0f);
+            textView.setText(charSequenceArr[i2]);
+            textView.setOnClickListener(new zd(this, hm9Var, i2, (byte) 21));
+            c4f.a(textView);
+            x0 x0Var2 = this.b;
+            if (i2 == 0) {
+                i = 0;
+            } else {
+                i = 3;
+            }
+            x0Var2.addView(textView, rxe.q(-2, -2, 0.0f, 19, i, 0, 0, 0));
+            this.c[i2] = textView;
+        }
+        addView(this.b, rxe.e(-2, -2, 17));
+        updateColors();
+    }
+
+    public final void a() {
+        int i = 0;
+        float e = this.f.e(false, this.d);
+        while (true) {
+            TextView[] textViewArr = this.c;
+            if (i < textViewArr.length) {
+                float l = Utilities.l(1.0f - Math.abs(e - i));
+                TextView textView = textViewArr[i];
+                int i2 = zsb.z6;
+                vsb vsbVar = this.a;
+                textView.setTextColor(yn2.f(l, zsb.v0(i2, vsbVar), zsb.v0(zsb.Fi, vsbVar)));
+                i++;
+            } else {
+                this.b.invalidate();
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(zsb.z6));
+        hashSet.add(Integer.valueOf(zsb.Fi));
+        hashSet.add(Integer.valueOf(zsb.d6));
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x0 x0Var;
+        if (this.e && view == (x0Var = this.b)) {
+            float O = gl.O(1.67f);
+            float O2 = gl.O(0.67f);
+            Paint paint = this.h;
+            paint.setShadowLayer(O, 0.0f, O2, 520093696);
+            paint.setColor(zsb.v0(zsb.d6, this.a));
+            RectF rectF = gl.P;
+            rectF.set(x0Var.getX(), x0Var.getY(), x0Var.getX() + x0Var.getWidth(), x0Var.getY() + x0Var.getHeight());
+            canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), paint);
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public void setSelected(int i) {
+        if (this.d == i) {
             return;
         }
-        Bitmap createBitmap = Bitmap.createBitmap(84, 84, Bitmap.Config.ARGB_8888);
-        e.setBounds(0, 0, 84, 84);
-        e.draw(new Canvas(createBitmap));
-        Paint paint = new Paint();
-        BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
-        paint.setMaskFilter(new BlurMaskFilter(15.0f, blur));
-        l = createBitmap.extractAlpha(paint, n);
-        paint.setMaskFilter(new BlurMaskFilter(4.5f, blur));
-        m = createBitmap.extractAlpha(paint, o);
-        createBitmap.recycle();
+        this.d = i;
+        a();
     }
 
-    public static float[] a(float f, float f2, float f3) {
-        float max = Math.max(f, Math.max(f2, f3));
-        float min = max - Math.min(f, Math.min(f2, f3));
-        float f4 = 0.55f * max;
-        if (min > f4) {
-            float f5 = f4 / min;
-            f = se4.A(f, max, f5, max);
-            f2 = se4.A(f2, max, f5, max);
-            f3 = se4.A(f3, max, f5, max);
+    @Override
+    public final void updateColors() {
+        ShapeDrawable b0;
+        a();
+        if (this.e) {
+            b0 = null;
+        } else {
+            b0 = zsb.b0(gl.M(18.0f), zsb.v0(zsb.d6, this.a));
         }
-        return new float[]{f, f2, f3};
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.h > 0 && this.e >= 0.0f) {
-            Rect bounds = getBounds();
-            if (this.i > 0.0f) {
-                float width = bounds.width() / 84.0f;
-                canvas.save();
-                canvas.translate(bounds.left, bounds.top);
-                canvas.scale(width, bounds.height() / 84.0f);
-                Paint paint = this.a;
-                paint.setColor(-16777216);
-                paint.setAlpha((int) (this.h * 0.35f * this.i));
-                Bitmap bitmap = l;
-                int[] iArr = n;
-                canvas.drawBitmap(bitmap, iArr[0], (hl.M(1.0f) / width) + iArr[1], paint);
-                paint.setAlpha((int) (this.h * 0.55f * this.i));
-                Bitmap bitmap2 = m;
-                int[] iArr2 = o;
-                canvas.drawBitmap(bitmap2, iArr2[0], iArr2[1], paint);
-                canvas.restore();
-            }
-            Drawable drawable = this.d;
-            drawable.setBounds(bounds);
-            drawable.setAlpha(this.h);
-            drawable.draw(canvas);
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.c;
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.b;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.h = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setBackground(b0);
     }
 }

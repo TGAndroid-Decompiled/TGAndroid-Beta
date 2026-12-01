@@ -1,22 +1,29 @@
 package defpackage;
-public interface yi9 {
-    void B1();
 
-    ypb E0();
+import java.io.Serializable;
+public final class yi9 implements Serializable {
+    public final Throwable a;
 
-    void L0(CharSequence charSequence);
+    public yi9(Throwable th) {
+        th.getClass();
+        this.a = th;
+    }
 
-    xpb S0();
+    public final boolean equals(Object obj) {
+        if (obj instanceof yi9) {
+            if (uu5.a(this.a, ((yi9) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
 
-    mk0 X0();
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 
-    boolean d1();
-
-    void e(tj9 tj9Var);
-
-    void f2();
-
-    void n();
-
-    void o1(int i, int i2);
+    public final String toString() {
+        return "Failure(" + this.a + ')';
+    }
 }

@@ -1,51 +1,16 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class q30 extends d4 {
-    public int f;
-    public byte h;
-    public long n;
+import android.content.Context;
+public final class q30 implements bu3 {
+    public int a;
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(28);
-        allocate.position(6);
-        uue.d(1, allocate);
-        uue.d(0, allocate);
-        uue.d(0, allocate);
-        allocate.putInt(0);
-        uue.d(this.f, allocate);
-        uue.d(this.h, allocate);
-        uue.d(0, allocate);
-        uue.d(0, allocate);
-        boolean equals = this.e.equals("mlpa");
-        long j = this.n;
-        if (equals) {
-            allocate.putInt((int) j);
-        } else {
-            allocate.putInt((int) (j << 16));
-        }
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
+    public final int a(Context context, String str, boolean z) {
+        return 0;
     }
 
     @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 28 + b;
-        if (b + 36 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
-        }
-        return j + i;
-    }
-
-    @Override
-    public final String toString() {
-        return "AudioSampleEntry{bytesPerSample=0, bytesPerFrame=0, bytesPerPacket=0, samplesPerPacket=0, packetSize=0, compressionId=0, soundVersion=0, sampleRate=" + this.n + ", sampleSize=" + ((int) this.h) + ", channelCount=" + this.f + ", boxes=" + this.b + '}';
+    public final int b(Context context, String str) {
+        return this.a;
     }
 }

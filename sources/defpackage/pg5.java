@@ -1,36 +1,49 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-public final class pg5 implements Executor {
-    public final byte a;
-    public final Object b;
+import java.util.ArrayList;
+public final class pg5 implements h0a {
+    public final qg5 a;
 
-    public pg5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new qc9(looper, (byte) 4);
+    public pg5(qg5 qg5Var) {
+        this.a = qg5Var;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((qc9) obj).post(runnable);
-                return;
-            case 1:
-                ((ExecutorService) obj).execute(new gw9(runnable, (byte) 0));
-                return;
-            default:
-                ((qc9) obj).post(runnable);
-                return;
+    public final boolean F1(int i) {
+        return true;
+    }
+
+    @Override
+    public final fl6 G0() {
+        return this.a.x.U1;
+    }
+
+    @Override
+    public final fl6 e1() {
+        return null;
+    }
+
+    @Override
+    public final void o(int i) {
+        qg5 qg5Var = this.a;
+        rg5 rg5Var = qg5Var.x;
+        if (i >= 0 && i == qg5Var.n && !qg5Var.h) {
+            boolean z = true;
+            int i2 = qg5Var.f - 1;
+            if (rg5Var.p1.getVisibility() != 0) {
+                z = false;
+            }
+            qg5Var.f();
+            if (qg5Var.f > i2) {
+                rg5Var.E0(i2);
+            }
+            if (!qg5Var.d.e() && rg5Var.j1.W0()) {
+                rg5Var.p1.e(false, z);
+            }
         }
     }
 
-    public pg5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final void a2(ArrayList arrayList) {
     }
 }

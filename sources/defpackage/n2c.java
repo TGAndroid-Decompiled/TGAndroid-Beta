@@ -1,6 +1,8 @@
 package defpackage;
-public final class n2c {
-    public int a;
-    public int b;
-    public long c;
+
+import android.view.View;
+public abstract class n2c {
+    public static void a(View view, CharSequence charSequence) {
+        view.setTooltipText(charSequence);
+    }
 }

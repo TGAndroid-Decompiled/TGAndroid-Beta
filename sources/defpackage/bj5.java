@@ -1,31 +1,38 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class bj5 {
-    public final String a;
-    public Uri c;
-    public Uri d;
-    public boolean j;
-    public Boolean o;
-    public String p;
-    public String q;
-    public String t;
-    public final HashMap b = new HashMap();
-    public long e = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public ArrayList i = new ArrayList();
-    public long k = -9223372036854775807L;
-    public long l = -9223372036854775807L;
-    public ArrayList m = new ArrayList();
-    public ArrayList n = new ArrayList();
-    public long r = -9223372036854775807L;
-    public long s = -9223372036854775807L;
+import android.view.View;
+import android.view.ViewGroup;
+public final class bj5 implements phc {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final View d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final ViewGroup h;
+    public final Object i;
+    public final Object j;
+    public final Object k;
+    public final Object l;
 
-    public bj5(String str) {
-        this.a = str;
+    public bj5(Object obj, View view, Object obj2, Object obj3, Object obj4, int i, ViewGroup viewGroup, Object obj5, Object obj6, Object obj7, Object obj8, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = view;
+        this.e = obj2;
+        this.f = obj3;
+        this.g = obj4;
+        this.b = i;
+        this.h = viewGroup;
+        this.i = obj5;
+        this.j = obj6;
+        this.k = obj7;
+        this.l = obj8;
+    }
+
+    @Override
+    public final void a(java.lang.Object r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bj5.a(java.lang.Object):void");
     }
 }

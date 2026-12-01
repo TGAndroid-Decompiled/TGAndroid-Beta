@@ -1,34 +1,29 @@
 package defpackage;
+
+import java.util.List;
 public final class e90 {
-    public Double a;
-    public int b;
-    public boolean c;
-    public int d;
-    public long e;
-    public long f;
-    public byte g;
+    public g90 a;
+    public List b;
+    public List c;
+    public Boolean d;
+    public u03 e;
+    public List f;
+    public int g;
+    public byte h;
 
     public final f90 a() {
-        if (this.g != 31) {
-            StringBuilder sb = new StringBuilder();
-            if ((this.g & 1) == 0) {
-                sb.append(" batteryVelocity");
-            }
-            if ((this.g & 2) == 0) {
-                sb.append(" proximityOn");
-            }
-            if ((this.g & 4) == 0) {
-                sb.append(" orientation");
-            }
-            if ((this.g & 8) == 0) {
-                sb.append(" ramUsed");
-            }
-            if ((this.g & 16) == 0) {
-                sb.append(" diskUsed");
-            }
-            llb.g(ls2.n("Missing required properties:", sb));
-            return null;
+        g90 g90Var;
+        if (this.h == 1 && (g90Var = this.a) != null) {
+            return new f90(g90Var, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        return new f90(this.a, this.b, this.c, this.d, this.e, this.f);
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" execution");
+        }
+        if ((this.h & 1) == 0) {
+            sb.append(" uiOrientation");
+        }
+        nmb.g(et2.n("Missing required properties:", sb));
+        return null;
     }
 }

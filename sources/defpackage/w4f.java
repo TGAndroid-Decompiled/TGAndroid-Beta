@@ -1,1761 +1,4165 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.util.HashMap;
-public abstract class w4f {
-    public static SparseArray a;
-    public static HashMap b;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.security.AccessController;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.logging.Level;
+import sun.misc.Unsafe;
+public final class w4f implements c7f {
+    public static final int[] n = new int[0];
+    public static final Unsafe o;
+    public final int[] a;
+    public final Object[] b;
+    public final int c;
+    public final int d;
+    public final vne e;
+    public final boolean f;
+    public final int[] g;
+    public final int h;
+    public final int i;
+    public final y5f j;
+    public final f1f k;
+    public final r9f l;
+    public final o3f m;
 
-    public static SparseArray a() {
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(xrb.g5, "wallpaperFileOffset");
-        sparseArray.put(xrb.h5, "dialogBackground");
-        sparseArray.put(xrb.i5, "dialogBackgroundGray");
-        sparseArray.put(xrb.j5, "dialogTextBlack");
-        sparseArray.put(xrb.k5, "dialogTextLink");
-        sparseArray.put(xrb.l5, "dialogLinkSelection");
-        sparseArray.put(xrb.m5, "dialogTextBlue");
-        sparseArray.put(xrb.n5, "dialogTextBlue2");
-        sparseArray.put(xrb.o5, "dialogTextBlue4");
-        sparseArray.put(xrb.p5, "dialogTextGray");
-        sparseArray.put(xrb.q5, "dialogTextGray2");
-        sparseArray.put(xrb.r5, "dialogTextGray3");
-        sparseArray.put(xrb.s5, "dialogTextGray4");
-        sparseArray.put(xrb.t5, "dialogTextHint");
-        sparseArray.put(xrb.u5, "dialogInputField");
-        sparseArray.put(xrb.v5, "dialogInputFieldActivated");
-        sparseArray.put(xrb.w5, "dialogCheckboxSquareBackground");
-        sparseArray.put(xrb.x5, "dialogCheckboxSquareCheck");
-        sparseArray.put(xrb.y5, "dialogCheckboxSquareUnchecked");
-        sparseArray.put(xrb.z5, "dialogCheckboxSquareDisabled");
-        sparseArray.put(xrb.A5, "dialogScrollGlow");
-        sparseArray.put(xrb.B5, "dialogRoundCheckBox");
-        sparseArray.put(xrb.C5, "dialogRoundCheckBoxCheck");
-        sparseArray.put(xrb.D5, "dialogRadioBackground");
-        sparseArray.put(xrb.E5, "dialogRadioBackgroundChecked");
-        sparseArray.put(xrb.F5, "dialogLineProgress");
-        sparseArray.put(xrb.G5, "dialogLineProgressBackground");
-        sparseArray.put(xrb.H5, "dialogButton");
-        sparseArray.put(xrb.I5, "dialogButtonSelector");
-        sparseArray.put(xrb.J5, "dialogIcon");
-        sparseArray.put(xrb.K5, "dialogGrayLine");
-        sparseArray.put(xrb.L5, "dialogTopBackground");
-        sparseArray.put(xrb.M5, "dialog_inlineProgressBackground");
-        sparseArray.put(xrb.N5, "dialog_inlineProgress");
-        sparseArray.put(xrb.O5, "dialogSearchBackground");
-        sparseArray.put(xrb.P5, "dialogSearchHint");
-        sparseArray.put(xrb.Bj, "bot_loadingIcon");
-        sparseArray.put(xrb.Cj, "gift_ribbon");
-        sparseArray.put(xrb.Dj, "gift_ribbon_soldout");
-        sparseArray.put(xrb.Q5, "dialogSearchIcon");
-        sparseArray.put(xrb.R5, "dialogSearchText");
-        sparseArray.put(xrb.S5, "dialogFloatingButton");
-        sparseArray.put(xrb.T5, "dialogFloatingButtonPressed");
-        sparseArray.put(xrb.U5, "dialogFloatingIcon");
-        sparseArray.put(xrb.V5, "dialogShadowLine");
-        sparseArray.put(xrb.W5, "dialogEmptyImage");
-        sparseArray.put(xrb.X5, "dialogEmptyText");
-        sparseArray.put(xrb.Y5, "dialogSwipeRemove");
-        sparseArray.put(xrb.Z5, "dialogReactionMentionBackground");
-        sparseArray.put(xrb.d6, "windowBackgroundWhite");
-        sparseArray.put(xrb.e6, "windowBackgroundUnchecked");
-        sparseArray.put(xrb.f6, "windowBackgroundChecked");
-        sparseArray.put(xrb.g6, "windowBackgroundCheckText");
-        sparseArray.put(xrb.h6, "progressCircle");
-        sparseArray.put(xrb.i6, "listSelectorSDK21");
-        sparseArray.put(xrb.k6, "windowBackgroundWhiteInputField");
-        sparseArray.put(xrb.l6, "windowBackgroundWhiteInputFieldActivated");
-        sparseArray.put(xrb.o7, "pollCreateIcons");
-        sparseArray.put(xrb.am, "wallet_comment");
-        sparseArray.put(xrb.bm, "wallet_out_commentBorder");
-        sparseArray.put(xrb.cm, "wallet_inputCurrency");
-        sparseArray.put(xrb.m6, "windowBackgroundWhiteGrayIcon");
-        sparseArray.put(xrb.n6, "windowBackgroundWhiteBlueText");
-        sparseArray.put(xrb.o6, "windowBackgroundWhiteBlueText2");
-        sparseArray.put(xrb.p6, "windowBackgroundWhiteBlueText3");
-        sparseArray.put(xrb.q6, "windowBackgroundWhiteBlueText4");
-        sparseArray.put(xrb.r6, "windowBackgroundWhiteBlueText5");
-        sparseArray.put(xrb.s6, "windowBackgroundWhiteBlueText6");
-        sparseArray.put(xrb.t6, "windowBackgroundWhiteBlueText7");
-        sparseArray.put(xrb.u6, "windowBackgroundWhiteBlueButton");
-        sparseArray.put(xrb.v6, "windowBackgroundWhiteBlueIcon");
-        sparseArray.put(xrb.w6, "windowBackgroundWhiteGreenText");
-        sparseArray.put(xrb.x6, "windowBackgroundWhiteGreenText2");
-        sparseArray.put(xrb.y6, "windowBackgroundWhiteGrayText");
-        sparseArray.put(xrb.z6, "windowBackgroundWhiteGrayText2");
-        sparseArray.put(xrb.A6, "windowBackgroundWhiteGrayText3");
-        sparseArray.put(xrb.B6, "windowBackgroundWhiteGrayText4");
-        sparseArray.put(xrb.C6, "windowBackgroundWhiteGrayText5");
-        sparseArray.put(xrb.D6, "windowBackgroundWhiteGrayText6");
-        sparseArray.put(xrb.E6, "windowBackgroundWhiteGrayText7");
-        sparseArray.put(xrb.F6, "windowBackgroundWhiteGrayText8");
-        sparseArray.put(xrb.G6, "windowBackgroundWhiteBlackText");
-        sparseArray.put(xrb.H6, "windowBackgroundWhiteHintText");
-        sparseArray.put(xrb.I6, "windowBackgroundWhiteValueText");
-        sparseArray.put(xrb.J6, "windowBackgroundWhiteLinkText");
-        sparseArray.put(xrb.K6, "windowBackgroundWhiteLinkSelection");
-        sparseArray.put(xrb.L6, "windowBackgroundWhiteBlueHeader");
-        sparseArray.put(xrb.M6, "switchTrack");
-        sparseArray.put(xrb.N6, "switchTrackChecked");
-        sparseArray.put(xrb.O6, "switchTrackBlue");
-        sparseArray.put(xrb.P6, "switchTrackBlueChecked");
-        sparseArray.put(xrb.Q6, "switchTrackBlueThumb");
-        sparseArray.put(xrb.R6, "switchTrackBlueThumbChecked");
-        sparseArray.put(xrb.S6, "switchTrackBlueSelector");
-        sparseArray.put(xrb.T6, "switchTrackBlueSelectorChecked");
-        sparseArray.put(xrb.U6, "switch2Track");
-        sparseArray.put(xrb.V6, "switch2TrackChecked");
-        sparseArray.put(xrb.W6, "checkboxSquareBackground");
-        sparseArray.put(xrb.X6, "checkboxSquareCheck");
-        sparseArray.put(xrb.Y6, "checkboxSquareUnchecked");
-        sparseArray.put(xrb.Z6, "checkboxSquareDisabled");
-        sparseArray.put(xrb.a7, "windowBackgroundGray");
-        sparseArray.put(xrb.b7, "windowBackgroundGrayShadow");
-        sparseArray.put(xrb.c7, "emptyListPlaceholder");
-        sparseArray.put(xrb.d7, "divider");
-        sparseArray.put(xrb.e7, "graySection");
-        sparseArray.put(xrb.f7, "key_graySectionText");
-        sparseArray.put(xrb.g7, "radioBackground");
-        sparseArray.put(xrb.h7, "radioBackgroundChecked");
-        sparseArray.put(xrb.i7, "checkbox");
-        sparseArray.put(xrb.j7, "checkboxDisabled");
-        sparseArray.put(xrb.k7, "checkboxCheck");
-        sparseArray.put(xrb.l7, "fastScrollActive");
-        sparseArray.put(xrb.m7, "fastScrollInactive");
-        sparseArray.put(xrb.n7, "fastScrollText");
-        sparseArray.put(xrb.p7, "text_RedRegular");
-        sparseArray.put(xrb.q7, "text_RedBold");
-        sparseArray.put(xrb.r7, "fill_RedNormal");
-        sparseArray.put(xrb.s7, "fill_RedDark");
-        sparseArray.put(xrb.t7, "inappPlayerPerformer");
-        sparseArray.put(xrb.u7, "inappPlayerTitle");
-        sparseArray.put(xrb.v7, "inappPlayerBackground");
-        sparseArray.put(xrb.w7, "inappPlayerPlayPause");
-        sparseArray.put(xrb.x7, "inappPlayerClose");
-        sparseArray.put(xrb.y7, "returnToCallBackground");
-        sparseArray.put(xrb.z7, "returnToCallMutedBackground");
-        sparseArray.put(xrb.A7, "returnToCallText");
-        sparseArray.put(xrb.B7, "contextProgressInner1");
-        sparseArray.put(xrb.C7, "contextProgressOuter1");
-        sparseArray.put(xrb.D7, "contextProgressInner2");
-        sparseArray.put(xrb.E7, "contextProgressOuter2");
-        sparseArray.put(xrb.F7, "contextProgressInner3");
-        sparseArray.put(xrb.G7, "contextProgressOuter3");
-        sparseArray.put(xrb.H7, "contextProgressInner4");
-        sparseArray.put(xrb.I7, "contextProgressOuter4");
-        sparseArray.put(xrb.J7, "avatar_text");
-        sparseArray.put(xrb.K7, "avatar_backgroundSaved");
-        sparseArray.put(xrb.L7, "avatar_background2Saved");
-        sparseArray.put(xrb.M7, "avatar_backgroundArchived");
-        sparseArray.put(xrb.N7, "avatar_backgroundArchivedHidden");
-        sparseArray.put(xrb.O7, "avatar_backgroundRed");
-        sparseArray.put(xrb.P7, "avatar_backgroundOrange");
-        sparseArray.put(xrb.Q7, "avatar_backgroundViolet");
-        sparseArray.put(xrb.R7, "avatar_backgroundGreen");
-        sparseArray.put(xrb.S7, "avatar_backgroundCyan");
-        sparseArray.put(xrb.T7, "avatar_backgroundBlue");
-        sparseArray.put(xrb.U7, "avatar_backgroundPink");
-        sparseArray.put(xrb.V7, "avatar_background2Red");
-        sparseArray.put(xrb.W7, "avatar_background2Orange");
-        sparseArray.put(xrb.X7, "avatar_background2Violet");
-        sparseArray.put(xrb.Y7, "avatar_background2Green");
-        sparseArray.put(xrb.Z7, "avatar_background2Cyan");
-        sparseArray.put(xrb.a8, "avatar_background2Blue");
-        sparseArray.put(xrb.b8, "avatar_background2Pink");
-        sparseArray.put(xrb.d8, "avatar_backgroundInProfileBlue");
-        sparseArray.put(xrb.e8, "avatar_backgroundActionBarBlue");
-        sparseArray.put(xrb.f8, "avatar_actionBarSelectorBlue");
-        sparseArray.put(xrb.g8, "avatar_actionBarIconBlue");
-        sparseArray.put(xrb.h8, "avatar_subtitleInProfileBlue");
-        sparseArray.put(xrb.i8, "avatar_nameInMessageRed");
-        sparseArray.put(xrb.j8, "avatar_nameInMessageOrange");
-        sparseArray.put(xrb.k8, "avatar_nameInMessageViolet");
-        sparseArray.put(xrb.l8, "avatar_nameInMessageGreen");
-        sparseArray.put(xrb.m8, "avatar_nameInMessageCyan");
-        sparseArray.put(xrb.n8, "avatar_nameInMessageBlue");
-        sparseArray.put(xrb.o8, "avatar_nameInMessagePink");
-        sparseArray.put(xrb.s8, "actionBarDefault");
-        sparseArray.put(xrb.t8, "actionBarDefaultSelector");
-        sparseArray.put(xrb.u8, "actionBarWhiteSelector");
-        sparseArray.put(xrb.v8, "actionBarDefaultIcon");
-        sparseArray.put(xrb.w8, "actionBarActionModeDefault");
-        sparseArray.put(xrb.x8, "actionBarActionModeDefaultTop");
-        sparseArray.put(xrb.y8, "actionBarActionModeDefaultIcon");
-        sparseArray.put(xrb.z8, "actionBarActionModeDefaultSelector");
-        sparseArray.put(xrb.lb, "actionBarActionModeReaction");
-        sparseArray.put(xrb.mb, "actionBarActionModeReactionText");
-        sparseArray.put(xrb.nb, "actionBarActionModeReactionDot");
-        sparseArray.put(xrb.A8, "actionBarDefaultTitle");
-        sparseArray.put(xrb.B8, "actionBarDefaultSubtitle");
-        sparseArray.put(xrb.C8, "actionBarDefaultSearch");
-        sparseArray.put(xrb.D8, "actionBarDefaultSearchPlaceholder");
-        sparseArray.put(xrb.E8, "actionBarDefaultSubmenuItem");
-        sparseArray.put(xrb.F8, "actionBarDefaultSubmenuItemIcon");
-        sparseArray.put(xrb.G8, "actionBarDefaultSubmenuBackground");
-        sparseArray.put(xrb.H8, "actionBarDefaultSubmenuSeparator");
-        sparseArray.put(xrb.I8, "actionBarTabActiveText");
-        sparseArray.put(xrb.J8, "actionBarTabUnactiveText");
-        sparseArray.put(xrb.K8, "actionBarTabLine");
-        sparseArray.put(xrb.L8, "actionBarTabSelector");
-        sparseArray.put(xrb.gi, "table_background");
-        sparseArray.put(xrb.hi, "table_border");
-        sparseArray.put(xrb.il, "chat_inTableBackground");
-        sparseArray.put(xrb.jl, "chat_outTableBackground");
-        sparseArray.put(xrb.kl, "chat_inTableBorder");
-        sparseArray.put(xrb.ll, "chat_outTableBorder");
-        sparseArray.put(xrb.ml, "chat_inDivider");
-        sparseArray.put(xrb.nl, "chat_outDivider");
-        sparseArray.put(xrb.ol, "chat_inArticleCodeBackground");
-        sparseArray.put(xrb.pl, "chat_outArticleCodeBackground");
-        sparseArray.put(xrb.ql, "chat_inArticleCodeScrollbarBackground");
-        sparseArray.put(xrb.rl, "chat_inArticleCodeScrollbar");
-        sparseArray.put(xrb.sl, "chat_outArticleCodeScrollbarBackground");
-        sparseArray.put(xrb.tl, "chat_outArticleCodeScrollbar");
-        sparseArray.put(xrb.ul, "chat_inArticleDetailsArrow");
-        sparseArray.put(xrb.vl, "chat_outArticleDetailsArrow");
-        sparseArray.put(xrb.wl, "chat_inArticleDetailsLine");
-        sparseArray.put(xrb.xl, "chat_outArticleDetailsLine");
-        sparseArray.put(xrb.M8, "actionBarDefaultArchived");
-        sparseArray.put(xrb.N8, "actionBarDefaultArchivedSelector");
-        sparseArray.put(xrb.O8, "actionBarDefaultArchivedIcon");
-        sparseArray.put(xrb.P8, "actionBarDefaultArchivedTitle");
-        sparseArray.put(xrb.Q8, "actionBarDefaultArchivedSearch");
-        sparseArray.put(xrb.R8, "actionBarDefaultSearchArchivedPlaceholder");
-        sparseArray.put(xrb.S8, "actionBarBrowser");
-        sparseArray.put(xrb.T8, "chats_onlineCircle");
-        sparseArray.put(xrb.U8, "chats_unreadCounter");
-        sparseArray.put(xrb.V8, "chats_unreadCounterMuted");
-        sparseArray.put(xrb.W8, "chats_unreadCounterText");
-        sparseArray.put(xrb.X8, "chats_name");
-        sparseArray.put(xrb.Y8, "chats_nameArchived");
-        sparseArray.put(xrb.Z8, "chats_secretName");
-        sparseArray.put(xrb.a9, "chats_secretIcon");
-        sparseArray.put(xrb.b9, "chats_pinnedIcon");
-        sparseArray.put(xrb.c9, "chats_archiveBackground");
-        sparseArray.put(xrb.d9, "chats_archivePinBackground");
-        sparseArray.put(xrb.e9, "chats_archiveIcon");
-        sparseArray.put(xrb.f9, "chats_archiveText");
-        sparseArray.put(xrb.g9, "chats_message");
-        sparseArray.put(xrb.h9, "chats_messageArchived");
-        sparseArray.put(xrb.i9, "chats_message_threeLines");
-        sparseArray.put(xrb.j9, "chats_draft");
-        sparseArray.put(xrb.k9, "chats_nameMessage");
-        sparseArray.put(xrb.l9, "chats_nameMessageArchived");
-        sparseArray.put(xrb.m9, "chats_nameMessage_threeLines");
-        sparseArray.put(xrb.n9, "chats_nameMessageArchived_threeLines");
-        sparseArray.put(xrb.o9, "chats_attachMessage");
-        sparseArray.put(xrb.p9, "chats_actionMessage");
-        sparseArray.put(xrb.q9, "chats_date");
-        sparseArray.put(xrb.r9, "chats_date_bold");
-        sparseArray.put(xrb.s9, "chats_pinnedOverlay");
-        sparseArray.put(xrb.t9, "chats_tabletSelectedOverlay");
-        sparseArray.put(xrb.u9, "chats_sentCheck");
-        sparseArray.put(xrb.v9, "chats_sentReadCheck");
-        sparseArray.put(xrb.w9, "chats_sentClock");
-        sparseArray.put(xrb.x9, "chats_sentError");
-        sparseArray.put(xrb.y9, "chats_sentErrorIcon");
-        sparseArray.put(xrb.z9, "chats_verifiedBackground");
-        sparseArray.put(xrb.A9, "chats_verifiedCheck");
-        sparseArray.put(xrb.B9, "chats_muteIcon");
-        sparseArray.put(xrb.C9, "chats_mentionIcon");
-        sparseArray.put(xrb.D9, "chats_menuTopShadow");
-        sparseArray.put(xrb.E9, "chats_menuTopShadowCats");
-        sparseArray.put(xrb.F9, "chats_menuBackground");
-        sparseArray.put(xrb.G9, "chats_menuItemText");
-        sparseArray.put(xrb.H9, "chats_menuItemCheck");
-        sparseArray.put(xrb.I9, "chats_menuItemIcon");
-        sparseArray.put(xrb.J9, "chats_menuName");
-        sparseArray.put(xrb.K9, "chats_menuPhone");
-        sparseArray.put(xrb.L9, "chats_menuPhoneCats");
-        sparseArray.put(xrb.M9, "chats_menuTopBackgroundCats");
-        sparseArray.put(xrb.N9, "chats_menuTopBackground");
-        sparseArray.put(xrb.O9, "chats_actionIcon");
-        sparseArray.put(xrb.P9, "chats_actionBackground");
-        sparseArray.put(xrb.Q9, "chats_actionPressedBackground");
-        sparseArray.put(xrb.R9, "chats_archivePullDownBackground");
-        sparseArray.put(xrb.S9, "chats_archivePullDownBackgroundActive");
-        sparseArray.put(xrb.T9, "chats_tabUnreadActiveBackground");
-        sparseArray.put(xrb.U9, "chats_tabUnreadUnactiveBackground");
-        sparseArray.put(xrb.V9, "chat_attachCheckBoxCheck");
-        sparseArray.put(xrb.W9, "chat_attachCheckBoxBackground");
-        sparseArray.put(xrb.X9, "chat_attachPhotoBackground");
-        sparseArray.put(xrb.Y9, "chat_attachActiveTab");
-        sparseArray.put(xrb.Z9, "chat_attachUnactiveTab");
-        sparseArray.put(xrb.aa, "chat_attachPermissionImage");
-        sparseArray.put(xrb.ba, "chat_attachPermissionMark");
-        sparseArray.put(xrb.ca, "chat_attachPermissionText");
-        sparseArray.put(xrb.da, "chat_attachEmptyImage");
-        sparseArray.put(xrb.ea, "chat_inPollCorrectAnswer");
-        sparseArray.put(xrb.fa, "chat_outPollCorrectAnswer");
-        sparseArray.put(xrb.ga, "chat_inPollWrongAnswer");
-        sparseArray.put(xrb.ha, "chat_outPollWrongAnswer");
-        sparseArray.put(xrb.ia, "chat_attachIcon");
-        sparseArray.put(xrb.ja, "chat_attachGalleryBackground");
-        sparseArray.put(xrb.ka, "chat_attachAudioBackground");
-        sparseArray.put(xrb.la, "chat_attachContactBackground");
-        sparseArray.put(xrb.ma, "chat_attachContactText");
-        sparseArray.put(xrb.na, "chat_attachLocationBackground");
-        sparseArray.put(xrb.oa, "chat_attachPollBackground");
-        sparseArray.put(xrb.pa, "chat_status");
-        sparseArray.put(xrb.qa, "chat_inDownCall");
-        sparseArray.put(xrb.zb, "chat_outUpCall");
-        sparseArray.put(xrb.ra, "chat_inBubble");
-        sparseArray.put(xrb.ua, "chat_compact_background");
-        sparseArray.put(xrb.va, "chat_compact_backgroundGradient");
-        sparseArray.put(xrb.wa, "chat_compact_glassOutline");
-        sparseArray.put(xrb.xa, "chat_compact_glassShadow");
-        sparseArray.put(xrb.ya, "chat_compact_glassHairline");
-        sparseArray.put(xrb.za, "chat_compact_topicSeparatorText");
-        sparseArray.put(xrb.Aa, "chat_compact_inputGlassOutline");
-        sparseArray.put(xrb.Ba, "chat_compact_buttonGlassOutline");
-        sparseArray.put(xrb.Ca, "chat_compact_fadeEdge");
-        sparseArray.put(xrb.Da, "chat_compact_fadeMiddle");
-        sparseArray.put(xrb.Ea, "chat_compact_actionBackground");
-        sparseArray.put(xrb.Fa, "chat_compact_actionText");
-        sparseArray.put(xrb.Ga, "chat_compact_actionIcon");
-        sparseArray.put(xrb.Ha, "chat_compact_botButtonText");
-        sparseArray.put(xrb.Ia, "chat_compact_pullingDownText");
-        sparseArray.put(xrb.Ja, "chat_compact_topicEmptyText");
-        sparseArray.put(xrb.Ka, "chat_compact_progress");
-        sparseArray.put(xrb.La, "chat_compact_outBackground");
-        sparseArray.put(xrb.Ma, "chat_compact_outTimeText");
-        sparseArray.put(xrb.Na, "chat_compact_outCheck");
-        sparseArray.put(xrb.Oa, "chat_compact_outReplyBackground");
-        sparseArray.put(xrb.Pa, "chat_compact_outReplyLine");
-        sparseArray.put(xrb.Qa, "chat_compact_outReplyText");
-        sparseArray.put(xrb.Ra, "chat_compact_inTimeText");
-        sparseArray.put(xrb.Sa, "chat_compact_replyText");
-        sparseArray.put(xrb.Ta, "chat_compact_sideButtonIcon");
-        sparseArray.put(xrb.Ua, "chat_compact_inAudioDuration");
-        sparseArray.put(xrb.Va, "chat_compact_inWaveform");
-        sparseArray.put(xrb.Wa, "chat_compact_inWaveformBackground");
-        sparseArray.put(xrb.Xa, "chat_compact_inTranscribeButton");
-        sparseArray.put(xrb.Ya, "chat_compact_outTranscribeButton");
-        sparseArray.put(xrb.Za, "chat_compact_spokenWord");
-        sparseArray.put(xrb.ab, "chat_outSpokenWord");
-        sparseArray.put(xrb.bb, "chat_compact_outAccent");
-        sparseArray.put(xrb.cb, "chat_compact_outAccentFill");
-        sparseArray.put(xrb.db, "chat_compact_outAccentIcon");
-        sparseArray.put(xrb.eb, "chat_compact_outSecondaryText");
-        sparseArray.put(xrb.fb, "chat_compact_outAccentLight");
-        sparseArray.put(xrb.gb, "chat_compact_outAccentBorder");
-        sparseArray.put(xrb.hb, "chat_compact_reactionBackground");
-        sparseArray.put(xrb.ib, "chat_compact_reactionText");
-        sparseArray.put(xrb.jb, "chat_compact_reactionBackgroundSelected");
-        sparseArray.put(xrb.kb, "chat_compact_reactionTextSelected");
-        sparseArray.put(xrb.Uc, "chat_inBubbleSelected");
-        sparseArray.put(xrb.sa, "chat_inBubbleSelectedOverlay");
-        sparseArray.put(xrb.ta, "chat_inBubbleShadow");
-        sparseArray.put(xrb.rb, "chat_outBubble");
-        sparseArray.put(xrb.ub, "chat_outBubbleGradient");
-        sparseArray.put(xrb.vb, "chat_outBubbleGradient2");
-        sparseArray.put(xrb.wb, "chat_outBubbleGradient3");
-        sparseArray.put(xrb.Rc, "chat_outBubbleGradientAnimated");
-        sparseArray.put(xrb.Sc, "chat_outBubbleGradientSelectedOverlay");
-        sparseArray.put(xrb.sb, "chat_outBubbleSelected");
-        sparseArray.put(xrb.Pc, "chat_outBubbleSelectedOverlay");
-        sparseArray.put(xrb.tb, "chat_outBubbleShadow");
-        sparseArray.put(xrb.Vc, "chat_messageTextIn");
-        sparseArray.put(xrb.Wc, "chat_messageTextOut");
-        sparseArray.put(xrb.Xc, "chat_messageLinkIn");
-        sparseArray.put(xrb.Yc, "chat_messageLinkOut");
-        sparseArray.put(xrb.Zc, "chat_serviceText");
-        sparseArray.put(xrb.ad, "chat_serviceLink");
-        sparseArray.put(xrb.bd, "chat_serviceIcon");
-        sparseArray.put(xrb.cd, "chat_serviceBackground");
-        sparseArray.put(xrb.dd, "chat_serviceBackgroundSelected");
-        sparseArray.put(xrb.ed, "chat_serviceBackgroundSelector");
-        sparseArray.put(xrb.Jd, "chat_inQuote");
-        sparseArray.put(xrb.Kd, "chat_outQuote");
-        sparseArray.put(xrb.fd, "chat_muteIcon");
-        sparseArray.put(xrb.gd, "chat_lockIcon");
-        sparseArray.put(xrb.Ab, "chat_outSentCheck");
-        sparseArray.put(xrb.Bb, "chat_outSentCheckSelected");
-        sparseArray.put(xrb.Cb, "chat_outSentCheckRead");
-        sparseArray.put(xrb.Db, "chat_outSentCheckReadSelected");
-        sparseArray.put(xrb.Eb, "chat_outSentClock");
-        sparseArray.put(xrb.Fb, "chat_outSentClockSelected");
-        sparseArray.put(xrb.hd, "chat_inSentClock");
-        sparseArray.put(xrb.id, "chat_inSentClockSelected");
-        sparseArray.put(xrb.jd, "chat_mediaSentCheck");
-        sparseArray.put(xrb.kd, "chat_mediaSentClock");
-        sparseArray.put(xrb.ld, "chat_inMediaIcon");
-        sparseArray.put(xrb.Gb, "chat_outMediaIcon");
-        sparseArray.put(xrb.md, "chat_inMediaIconSelected");
-        sparseArray.put(xrb.Hb, "chat_outMediaIconSelected");
-        sparseArray.put(xrb.nd, "chat_mediaTimeBackground");
-        sparseArray.put(xrb.Ib, "chat_outViews");
-        sparseArray.put(xrb.Jb, "chat_outViewsSelected");
-        sparseArray.put(xrb.od, "chat_inViews");
-        sparseArray.put(xrb.pd, "chat_inViewsSelected");
-        sparseArray.put(xrb.qd, "chat_mediaViews");
-        sparseArray.put(xrb.Kb, "chat_outMenu");
-        sparseArray.put(xrb.Lb, "chat_outMenuSelected");
-        sparseArray.put(xrb.rd, "chat_inMenu");
-        sparseArray.put(xrb.sd, "chat_inMenuSelected");
-        sparseArray.put(xrb.td, "chat_mediaMenu");
-        sparseArray.put(xrb.Mb, "chat_outInstant");
-        sparseArray.put(xrb.Nb, "chat_outInstantSelected");
-        sparseArray.put(xrb.ud, "chat_inInstant");
-        sparseArray.put(xrb.vd, "chat_inInstantSelected");
-        sparseArray.put(xrb.wd, "chat_sentError");
-        sparseArray.put(xrb.xd, "chat_sentErrorIcon");
-        sparseArray.put(xrb.yd, "chat_selectedBackground");
-        sparseArray.put(xrb.zd, "chat_previewDurationText");
-        sparseArray.put(xrb.Ad, "chat_previewGameText");
-        sparseArray.put(xrb.Bd, "chat_inPreviewInstantText");
-        sparseArray.put(xrb.Ob, "chat_outPreviewInstantText");
-        sparseArray.put(xrb.Cd, "chat_secretTimeText");
-        sparseArray.put(xrb.Dd, "chat_stickerNameText");
-        sparseArray.put(xrb.Ed, "chat_botButtonText");
-        sparseArray.put(xrb.Fd, "chat_inForwardedNameText");
-        sparseArray.put(xrb.Pb, "chat_outForwardedNameText");
-        sparseArray.put(xrb.Gd, "chat_inPsaNameText");
-        sparseArray.put(xrb.Qc, "chat_outPsaNameText");
-        sparseArray.put(xrb.Hd, "chat_inViaBotNameText");
-        sparseArray.put(xrb.Qb, "chat_outViaBotNameText");
-        sparseArray.put(xrb.Id, "chat_stickerViaBotNameText");
-        sparseArray.put(xrb.Ld, "chat_inReplyLine");
-        sparseArray.put(xrb.Rb, "chat_outReplyLine");
-        sparseArray.put(xrb.Sb, "chat_outReplyLine2");
-        sparseArray.put(xrb.Md, "chat_stickerReplyLine");
-        sparseArray.put(xrb.Nd, "chat_inReplyNameText");
-        sparseArray.put(xrb.Tb, "chat_outReplyNameText");
-        sparseArray.put(xrb.Od, "chat_stickerReplyNameText");
-        sparseArray.put(xrb.Pd, "chat_inReplyMessageText");
-        sparseArray.put(xrb.Ub, "chat_outReplyMessageText");
-        sparseArray.put(xrb.Qd, "chat_inReplyMediaMessageText");
-        sparseArray.put(xrb.Vb, "chat_outReplyMediaMessageText");
-        sparseArray.put(xrb.Rd, "chat_inReplyMediaMessageSelectedText");
-        sparseArray.put(xrb.Wb, "chat_outReplyMediaMessageSelectedText");
-        sparseArray.put(xrb.Sd, "chat_stickerReplyMessageText");
-        sparseArray.put(xrb.Td, "chat_inPreviewLine");
-        sparseArray.put(xrb.Xb, "chat_outPreviewLine");
-        sparseArray.put(xrb.Ud, "chat_inSiteNameText");
-        sparseArray.put(xrb.Yb, "chat_outSiteNameText");
-        sparseArray.put(xrb.Vd, "chat_inContactNameText");
-        sparseArray.put(xrb.Zb, "chat_outContactNameText");
-        sparseArray.put(xrb.Wd, "chat_inContactPhoneText");
-        sparseArray.put(xrb.Xd, "chat_inContactPhoneSelectedText");
-        sparseArray.put(xrb.ac, "chat_outContactPhoneText");
-        sparseArray.put(xrb.bc, "chat_outContactPhoneSelectedText");
-        sparseArray.put(xrb.Yd, "chat_mediaProgress");
-        sparseArray.put(xrb.Zd, "chat_inAudioProgress");
-        sparseArray.put(xrb.hc, "chat_outAudioProgress");
-        sparseArray.put(xrb.ae, "chat_inAudioSelectedProgress");
-        sparseArray.put(xrb.ic, "chat_outAudioSelectedProgress");
-        sparseArray.put(xrb.be, "chat_mediaTimeText");
-        sparseArray.put(xrb.ce, "chat_adminText");
-        sparseArray.put(xrb.de, "chat_adminSelectedText");
-        sparseArray.put(xrb.fc, "chat_outAdminText");
-        sparseArray.put(xrb.gc, "chat_outAdminSelectedText");
-        sparseArray.put(xrb.ee, "chat_inTimeText");
-        sparseArray.put(xrb.jc, "chat_outTimeText");
-        sparseArray.put(xrb.fe, "chat_inTimeSelectedText");
-        sparseArray.put(xrb.ec, "chat_outTimeSelectedText");
-        sparseArray.put(xrb.ge, "chat_inAudioPerfomerText");
-        sparseArray.put(xrb.he, "chat_inAudioPerfomerSelectedText");
-        sparseArray.put(xrb.cc, "chat_outAudioPerfomerText");
-        sparseArray.put(xrb.dc, "chat_outAudioPerfomerSelectedText");
-        sparseArray.put(xrb.ie, "chat_inAudioTitleText");
-        sparseArray.put(xrb.kc, "chat_outAudioTitleText");
-        sparseArray.put(xrb.je, "chat_inAudioDurationText");
-        sparseArray.put(xrb.lc, "chat_outAudioDurationText");
-        sparseArray.put(xrb.ke, "chat_inAudioDurationSelectedText");
-        sparseArray.put(xrb.mc, "chat_outAudioDurationSelectedText");
-        sparseArray.put(xrb.le, "chat_inAudioSeekbar");
-        sparseArray.put(xrb.me, "chat_inAudioCacheSeekbar");
-        sparseArray.put(xrb.nc, "chat_outAudioSeekbar");
-        sparseArray.put(xrb.oc, "chat_outAudioCacheSeekbar");
-        sparseArray.put(xrb.ne, "chat_inAudioSeekbarSelected");
-        sparseArray.put(xrb.pc, "chat_outAudioSeekbarSelected");
-        sparseArray.put(xrb.oe, "chat_inAudioSeekbarFill");
-        sparseArray.put(xrb.qc, "chat_outAudioSeekbarFill");
-        sparseArray.put(xrb.pe, "chat_inVoiceSeekbar");
-        sparseArray.put(xrb.rc, "chat_outVoiceSeekbar");
-        sparseArray.put(xrb.qe, "chat_inVoiceSeekbarSelected");
-        sparseArray.put(xrb.sc, "chat_outVoiceSeekbarSelected");
-        sparseArray.put(xrb.re, "chat_inVoiceSeekbarFill");
-        sparseArray.put(xrb.tc, "chat_outVoiceSeekbarFill");
-        sparseArray.put(xrb.se, "chat_inFileProgress");
-        sparseArray.put(xrb.uc, "chat_outFileProgress");
-        sparseArray.put(xrb.te, "chat_inFileProgressSelected");
-        sparseArray.put(xrb.vc, "chat_outFileProgressSelected");
-        sparseArray.put(xrb.ue, "chat_inFileNameText");
-        sparseArray.put(xrb.wc, "chat_outFileNameText");
-        sparseArray.put(xrb.ve, "chat_inFileInfoText");
-        sparseArray.put(xrb.xc, "chat_outFileInfoText");
-        sparseArray.put(xrb.we, "chat_inFileInfoSelectedText");
-        sparseArray.put(xrb.yc, "chat_outFileInfoSelectedText");
-        sparseArray.put(xrb.xe, "chat_inFileBackground");
-        sparseArray.put(xrb.zc, "chat_outFileBackground");
-        sparseArray.put(xrb.ye, "chat_inFileBackgroundSelected");
-        sparseArray.put(xrb.Ac, "chat_outFileBackgroundSelected");
-        sparseArray.put(xrb.ze, "chat_inVenueInfoText");
-        sparseArray.put(xrb.Bc, "chat_outVenueInfoText");
-        sparseArray.put(xrb.Ae, "chat_inVenueInfoSelectedText");
-        sparseArray.put(xrb.Cc, "chat_outVenueInfoSelectedText");
-        sparseArray.put(xrb.Be, "chat_mediaInfoText");
-        sparseArray.put(xrb.Ce, "chat_linkSelectBackground");
-        sparseArray.put(xrb.Dc, "chat_outLinkSelectBackground");
-        sparseArray.put(xrb.De, "chat_textSelectBackground");
-        sparseArray.put(xrb.Ee, "chat_wallpaper");
-        sparseArray.put(xrb.Fe, "chat_wallpaper_gradient_to");
-        sparseArray.put(xrb.Ge, "key_chat_wallpaper_gradient_to2");
-        sparseArray.put(xrb.He, "key_chat_wallpaper_gradient_to3");
-        sparseArray.put(xrb.Ie, "chat_wallpaper_gradient_rotation");
-        sparseArray.put(xrb.Je, "chat_messagePanelBackground");
-        sparseArray.put(xrb.Ke, "chat_messagePanelShadow");
-        sparseArray.put(xrb.Le, "chat_messagePanelText");
-        sparseArray.put(xrb.Me, "chat_messagePanelHint");
-        sparseArray.put(xrb.Ne, "chat_messagePanelCursor");
-        sparseArray.put(xrb.Oe, "chat_messagePanelIcons");
-        sparseArray.put(xrb.Pe, "chat_messagePanelSend");
-        sparseArray.put(xrb.Qe, "key_chat_messagePanelVoiceLock");
-        sparseArray.put(xrb.Re, "key_chat_messagePanelVoiceLockBackground");
-        sparseArray.put(xrb.Se, "key_chat_messagePanelVoiceLockShadow");
-        sparseArray.put(xrb.Te, "chat_topPanelBackground");
-        sparseArray.put(xrb.Ue, "chat_topPanelClose");
-        sparseArray.put(xrb.Ve, "chat_topPanelLine");
-        sparseArray.put(xrb.We, "chat_topPanelTitle");
-        sparseArray.put(xrb.Xe, "chat_topPanelMessage");
-        sparseArray.put(xrb.Ye, "chat_addContact");
-        sparseArray.put(xrb.Ze, "chat_inLoader");
-        sparseArray.put(xrb.af, "chat_inLoaderSelected");
-        sparseArray.put(xrb.Ec, "chat_outLoader");
-        sparseArray.put(xrb.Fc, "chat_outLoaderSelected");
-        sparseArray.put(xrb.bf, "chat_inLoaderPhoto");
-        sparseArray.put(xrb.cf, "chat_mediaLoaderPhoto");
-        sparseArray.put(xrb.df, "chat_mediaLoaderPhotoSelected");
-        sparseArray.put(xrb.ef, "chat_mediaLoaderPhotoIcon");
-        sparseArray.put(xrb.ff, "chat_mediaLoaderPhotoIconSelected");
-        sparseArray.put(xrb.gf, "chat_inLocationBackground");
-        sparseArray.put(xrb.hf, "chat_inLocationIcon");
-        sparseArray.put(xrb.Gc, "chat_outLocationIcon");
-        sparseArray.put(xrb.jf, "chat_inContactBackground");
-        sparseArray.put(xrb.kf, "chat_inContactIcon");
-        sparseArray.put(xrb.Hc, "chat_outContactBackground");
-        sparseArray.put(xrb.Ic, "chat_outContactIcon");
-        sparseArray.put(xrb.lf, "chat_replyPanelIcons");
-        sparseArray.put(xrb.mf, "chat_replyPanelClose");
-        sparseArray.put(xrb.nf, "chat_replyPanelName");
-        sparseArray.put(xrb.of, "chat_replyPanelLine");
-        sparseArray.put(xrb.pf, "chat_searchPanelIcons");
-        sparseArray.put(xrb.qf, "chat_searchPanelText");
-        sparseArray.put(xrb.rf, "chat_secretChatStatusText");
-        sparseArray.put(xrb.sf, "chat_fieldOverlayText");
-        sparseArray.put(xrb.tf, "chat_stickersHintPanel");
-        sparseArray.put(xrb.uf, "chat_botSwitchToInlineText");
-        sparseArray.put(xrb.vf, "chat_unreadMessagesStartArrowIcon");
-        sparseArray.put(xrb.wf, "chat_unreadMessagesStartText");
-        sparseArray.put(xrb.xf, "chat_unreadMessagesStartBackground");
-        sparseArray.put(xrb.yf, "chat_inlineResultIcon");
-        sparseArray.put(xrb.zf, "chat_emojiPanelBackground");
-        sparseArray.put(xrb.Af, "chat_emojiSearchBackground");
-        sparseArray.put(xrb.Bf, "chat_emojiSearchIcon");
-        sparseArray.put(xrb.Cf, "chat_emojiPanelShadowLine");
-        sparseArray.put(xrb.Df, "chat_emojiPanelEmptyText");
-        sparseArray.put(xrb.Ef, "chat_emojiPanelIcon");
-        sparseArray.put(xrb.Ff, "chat_emojiBottomPanelIcon");
-        sparseArray.put(xrb.Gf, "chat_emojiPanelIconSelected");
-        sparseArray.put(xrb.Hf, "chat_emojiPanelStickerPackSelector");
-        sparseArray.put(xrb.If, "chat_emojiPanelStickerPackSelectorLine");
-        sparseArray.put(xrb.Jf, "chat_emojiPanelBackspace");
-        sparseArray.put(xrb.Kf, "chat_emojiPanelTrendingTitle");
-        sparseArray.put(xrb.Lf, "chat_emojiPanelStickerSetName");
-        sparseArray.put(xrb.Mf, "chat_emojiPanelStickerSetNameHighlight");
-        sparseArray.put(xrb.Nf, "chat_emojiPanelStickerSetNameIcon");
-        sparseArray.put(xrb.Of, "chat_emojiPanelTrendingDescription");
-        sparseArray.put(xrb.Pf, "chat_botKeyboardButtonText");
-        sparseArray.put(xrb.Qf, "chat_botKeyboardButtonBackground");
-        sparseArray.put(xrb.Rf, "chat_botKeyboardButtonBackgroundPressed");
-        sparseArray.put(xrb.Sf, "chat_emojiPanelNewTrending");
-        sparseArray.put(xrb.Tf, "chat_messagePanelVoicePressed");
-        sparseArray.put(xrb.Uf, "chat_messagePanelVoiceBackground");
-        sparseArray.put(xrb.Vf, "chat_messagePanelVoiceDelete");
-        sparseArray.put(xrb.Wf, "chat_messagePanelVoiceDuration");
-        sparseArray.put(xrb.Xf, "chat_recordedVoicePlayPause");
-        sparseArray.put(xrb.Yf, "chat_recordedVoiceProgress");
-        sparseArray.put(xrb.Zf, "chat_recordedVoiceProgressInner");
-        sparseArray.put(xrb.ag, "chat_recordedVoiceDot");
-        sparseArray.put(xrb.bg, "chat_recordedVoiceBackground");
-        sparseArray.put(xrb.cg, "chat_recordedVoiceDarkerBackground");
-        sparseArray.put(xrb.dg, "chat_recordVoiceCancel");
-        sparseArray.put(xrb.eg, "chat_recordTime");
-        sparseArray.put(xrb.fg, "chat_messagePanelCancelInlineBot");
-        sparseArray.put(xrb.gg, "chat_gifSaveHintText");
-        sparseArray.put(xrb.hg, "chat_gifSaveHintBackground");
-        sparseArray.put(xrb.ig, "chat_goDownButton");
-        sparseArray.put(xrb.jg, "chat_goDownButtonCounter");
-        sparseArray.put(xrb.kg, "chat_goDownButtonCounterBackground");
-        sparseArray.put(xrb.Mc, "chat_outTextSelectionHighlight");
-        sparseArray.put(xrb.lg, "chat_inTextSelectionHighlight");
-        sparseArray.put(xrb.mg, "chat_TextSelectionCursor");
-        sparseArray.put(xrb.Nc, "chat_outTextSelectionCursor");
-        sparseArray.put(xrb.ng, "chat_inBubbleLocationPlaceholder");
-        sparseArray.put(xrb.Oc, "chat_outBubbleLocationPlaceholder");
-        sparseArray.put(xrb.og, "chat_BlurAlpha");
-        sparseArray.put(xrb.pg, "chat_BlurAlphaSlow");
-        sparseArray.put(xrb.qg, "chat_editMediaButton");
-        sparseArray.put(xrb.rg, "chat_msgIvButtonDefaultIn");
-        sparseArray.put(xrb.sg, "chat_msgIvButtonDefaultInPressed");
-        sparseArray.put(xrb.tg, "chat_msgIvButtonDefaultInText");
-        sparseArray.put(xrb.ug, "chat_msgIvButtonPrimaryIn");
-        sparseArray.put(xrb.vg, "chat_msgIvButtonPrimaryInPressed");
-        sparseArray.put(xrb.wg, "chat_msgIvButtonPrimaryInText");
-        sparseArray.put(xrb.xg, "chat_msgIvButtonDangerIn");
-        sparseArray.put(xrb.yg, "chat_msgIvButtonDangerInPressed");
-        sparseArray.put(xrb.zg, "chat_msgIvButtonDangerInText");
-        sparseArray.put(xrb.Ag, "chat_msgIvButtonSuccessIn");
-        sparseArray.put(xrb.Bg, "chat_msgIvButtonSuccessInPressed");
-        sparseArray.put(xrb.Cg, "chat_msgIvButtonSuccessInText");
-        sparseArray.put(xrb.Dg, "chat_msgIvButtonDefaultInlineIn");
-        sparseArray.put(xrb.Eg, "chat_msgIvButtonDefaultInlineInPressed");
-        sparseArray.put(xrb.Fg, "chat_msgIvButtonDefaultInlineInText");
-        sparseArray.put(xrb.Gg, "chat_msgIvButtonDefaultOut");
-        sparseArray.put(xrb.Hg, "chat_msgIvButtonDefaultOutPressed");
-        sparseArray.put(xrb.Ig, "chat_msgIvButtonDefaultOutText");
-        sparseArray.put(xrb.Jg, "chat_msgIvButtonPrimaryOut");
-        sparseArray.put(xrb.Kg, "chat_msgIvButtonPrimaryOutPressed");
-        sparseArray.put(xrb.Lg, "chat_msgIvButtonPrimaryOutText");
-        sparseArray.put(xrb.Mg, "chat_msgIvButtonDangerOut");
-        sparseArray.put(xrb.Ng, "chat_msgIvButtonDangerOutPressed");
-        sparseArray.put(xrb.Og, "chat_msgIvButtonDangerOutText");
-        sparseArray.put(xrb.Pg, "chat_msgIvButtonSuccessOut");
-        sparseArray.put(xrb.Qg, "chat_msgIvButtonSuccessOutPressed");
-        sparseArray.put(xrb.Rg, "chat_msgIvButtonSuccessOutText");
-        sparseArray.put(xrb.Sg, "chat_msgIvButtonDefaultInlineOut");
-        sparseArray.put(xrb.Tg, "chat_msgIvButtonDefaultInlineOutPressed");
-        sparseArray.put(xrb.Ug, "chat_msgIvButtonDefaultInlineOutText");
-        sparseArray.put(xrb.Vg, "voipgroup_listSelector");
-        sparseArray.put(xrb.Wg, "voipgroup_inviteMembersBackground");
-        sparseArray.put(xrb.Xg, "voipgroup_actionBar");
-        sparseArray.put(xrb.Yg, "voipgroup_actionBarItems");
-        sparseArray.put(xrb.Zg, "voipgroup_actionBarItemsSelector");
-        sparseArray.put(xrb.ah, "voipgroup_actionBarUnscrolled");
-        sparseArray.put(xrb.bh, "voipgroup_listViewBackgroundUnscrolled");
-        sparseArray.put(xrb.ch, "voipgroup_lastSeenTextUnscrolled");
-        sparseArray.put(xrb.dh, "voipgroup_mutedIconUnscrolled");
-        sparseArray.put(xrb.eh, "voipgroup_nameText");
-        sparseArray.put(xrb.fh, "voipgroup_lastSeenText");
-        sparseArray.put(xrb.gh, "voipgroup_listeningText");
-        sparseArray.put(xrb.hh, "voipgroup_speakingText");
-        sparseArray.put(xrb.ih, "voipgroup_mutedIcon");
-        sparseArray.put(xrb.jh, "voipgroup_mutedByAdminIcon");
-        sparseArray.put(xrb.kh, "voipgroup_listViewBackground");
-        sparseArray.put(xrb.lh, "voipgroup_dialogBackground");
-        sparseArray.put(xrb.mh, "voipgroup_leaveCallMenu");
-        sparseArray.put(xrb.nh, "voipgroup_checkMenu");
-        sparseArray.put(xrb.oh, "voipgroup_soundButton");
-        sparseArray.put(xrb.ph, "voipgroup_soundButtonActive");
-        sparseArray.put(xrb.qh, "voipgroup_soundButtonActiveScrolled");
-        sparseArray.put(xrb.rh, "voipgroup_soundButton2");
-        sparseArray.put(xrb.sh, "voipgroup_soundButtonActive2");
-        sparseArray.put(xrb.th, "voipgroup_soundButtonActive2Scrolled");
-        sparseArray.put(xrb.uh, "voipgroup_leaveButton");
-        sparseArray.put(xrb.vh, "voipgroup_leaveButtonScrolled");
-        sparseArray.put(xrb.wh, "voipgroup_muteButton");
-        sparseArray.put(xrb.xh, "voipgroup_muteButton2");
-        sparseArray.put(xrb.yh, "voipgroup_muteButton3");
-        sparseArray.put(xrb.zh, "voipgroup_unmuteButton");
-        sparseArray.put(xrb.Ah, "voipgroup_unmuteButton2");
-        sparseArray.put(xrb.Bh, "voipgroup_disabledButton");
-        sparseArray.put(xrb.Ch, "voipgroup_rtmpButton");
-        sparseArray.put(xrb.Dh, "voipgroup_disabledButtonActive");
-        sparseArray.put(xrb.Eh, "voipgroup_disabledButtonActiveScrolled");
-        sparseArray.put(xrb.Fh, "voipgroup_connectingProgress");
-        sparseArray.put(xrb.Gh, "voipgroup_scrollUp");
-        sparseArray.put(xrb.Hh, "voipgroup_searchPlaceholder");
-        sparseArray.put(xrb.Ih, "voipgroup_searchBackground");
-        sparseArray.put(xrb.Jh, "voipgroup_searchText");
-        sparseArray.put(xrb.Kh, "voipgroup_overlayGreen1");
-        sparseArray.put(xrb.Lh, "voipgroup_overlayGreen2");
-        sparseArray.put(xrb.Mh, "voipgroup_overlayBlue1");
-        sparseArray.put(xrb.Nh, "voipgroup_overlayBlue2");
-        sparseArray.put(xrb.Oh, "voipgroup_topPanelGreen1");
-        sparseArray.put(xrb.Ph, "voipgroup_topPanelGreen2");
-        sparseArray.put(xrb.Qh, "voipgroup_topPanelBlue1");
-        sparseArray.put(xrb.Rh, "voipgroup_topPanelBlue2");
-        sparseArray.put(xrb.Sh, "voipgroup_topPanelGray");
-        sparseArray.put(xrb.Th, "voipgroup_overlayAlertGradientMuted");
-        sparseArray.put(xrb.Uh, "voipgroup_overlayAlertGradientMuted2");
-        sparseArray.put(xrb.Vh, "voipgroup_overlayAlertGradientUnmuted");
-        sparseArray.put(xrb.Wh, "voipgroup_overlayAlertGradientUnmuted2");
-        sparseArray.put(xrb.Xh, "voipgroup_overlayAlertMutedByAdmin");
-        sparseArray.put(xrb.Yh, "voipgroup_overlayAlertMutedByAdmin2");
-        sparseArray.put(xrb.Zh, "voipgroup_mutedByAdminGradient");
-        sparseArray.put(xrb.ai, "voipgroup_mutedByAdminGradient2");
-        sparseArray.put(xrb.bi, "voipgroup_mutedByAdminGradient3");
-        sparseArray.put(xrb.ci, "voipgroup_mutedByAdminMuteButton");
-        sparseArray.put(xrb.di, "voipgroup_mutedByAdminMuteButtonDisabled");
-        sparseArray.put(xrb.ei, "voipgroup_windowBackgroundWhiteInputField");
-        sparseArray.put(xrb.fi, "voipgroup_windowBackgroundWhiteInputFieldActivated");
-        sparseArray.put(xrb.ii, "passport_authorizeBackground");
-        sparseArray.put(xrb.ji, "passport_authorizeBackgroundSelected");
-        sparseArray.put(xrb.ki, "passport_authorizeText");
-        sparseArray.put(xrb.li, "profile_creatorIcon");
-        sparseArray.put(xrb.ti, "chat_tagAdmin");
-        sparseArray.put(xrb.ui, "chat_tagCreator");
-        sparseArray.put(xrb.mi, "profile_title");
-        sparseArray.put(xrb.ni, "profile_actionIcon");
-        sparseArray.put(xrb.oi, "profile_actionBackground");
-        sparseArray.put(xrb.pi, "profile_actionPressedBackground");
-        sparseArray.put(xrb.qi, "profile_verifiedBackground");
-        sparseArray.put(xrb.ri, "profile_verifiedCheck");
-        sparseArray.put(xrb.si, "profile_status");
-        sparseArray.put(xrb.vi, "profile_tabText");
-        sparseArray.put(xrb.wi, "profile_tabSelectedText");
-        sparseArray.put(xrb.xi, "profile_tabSelectedLine");
-        sparseArray.put(xrb.yi, "profile_tabSelector");
-        sparseArray.put(xrb.zi, "sharedMedia_startStopLoadIcon");
-        sparseArray.put(xrb.Ai, "sharedMedia_linkPlaceholder");
-        sparseArray.put(xrb.Bi, "sharedMedia_linkPlaceholderText");
-        sparseArray.put(xrb.Ci, "sharedMedia_photoPlaceholder");
-        sparseArray.put(xrb.Di, "featuredStickers_addedIcon");
-        sparseArray.put(xrb.Ei, "featuredStickers_buttonProgress");
-        sparseArray.put(xrb.Fi, "featuredStickers_addButton");
-        sparseArray.put(xrb.Gi, "featuredStickers_addButton2");
-        sparseArray.put(xrb.Hi, "featuredStickers_addButtonPressed");
-        sparseArray.put(xrb.Ii, "featuredStickers_removeButtonText");
-        sparseArray.put(xrb.Ji, "featuredStickers_buttonText");
-        sparseArray.put(xrb.Ki, "featuredStickers_unread");
-        sparseArray.put(xrb.ob, "buttonNeutral");
-        sparseArray.put(xrb.pb, "buttonNeutralText");
-        sparseArray.put(xrb.Li, "stickers_menu");
-        sparseArray.put(xrb.Mi, "stickers_menuSelector");
-        sparseArray.put(xrb.Ni, "changephoneinfo_image2");
-        sparseArray.put(xrb.Oi, "groupcreate_hintText");
-        sparseArray.put(xrb.Pi, "groupcreate_cursor");
-        sparseArray.put(xrb.Qi, "groupcreate_sectionShadow");
-        sparseArray.put(xrb.Ri, "groupcreate_sectionText");
-        sparseArray.put(xrb.Si, "groupcreate_spanText");
-        sparseArray.put(xrb.Ti, "groupcreate_spanBackground");
-        sparseArray.put(xrb.Ui, "groupcreate_spanDelete");
-        sparseArray.put(xrb.Vi, "contacts_inviteBackground");
-        sparseArray.put(xrb.Wi, "contacts_inviteText");
-        sparseArray.put(xrb.Xi, "login_progressInner");
-        sparseArray.put(xrb.Yi, "login_progressOuter");
-        sparseArray.put(xrb.Zi, "picker_enabledButton");
-        sparseArray.put(xrb.aj, "picker_disabledButton");
-        sparseArray.put(xrb.bj, "picker_badge");
-        sparseArray.put(xrb.cj, "picker_badgeText");
-        sparseArray.put(xrb.dj, "location_sendLocationBackground");
-        sparseArray.put(xrb.ej, "location_sendLocationIcon");
-        sparseArray.put(xrb.fj, "location_sendLocationText");
-        sparseArray.put(xrb.gj, "location_sendLiveLocationBackground");
-        sparseArray.put(xrb.hj, "location_sendLiveLocationIcon");
-        sparseArray.put(xrb.ij, "location_sendLiveLocationText");
-        sparseArray.put(xrb.jj, "location_liveLocationProgress");
-        sparseArray.put(xrb.kj, "location_placeLocationBackground");
-        sparseArray.put(xrb.lj, "location_actionIcon");
-        sparseArray.put(xrb.mj, "location_actionActiveIcon");
-        sparseArray.put(xrb.nj, "location_actionBackground");
-        sparseArray.put(xrb.oj, "location_actionPressedBackground");
-        sparseArray.put(xrb.pj, "dialog_liveLocationProgress");
-        sparseArray.put(xrb.qj, "files_folderIcon");
-        sparseArray.put(xrb.rj, "files_folderIconBackground");
-        sparseArray.put(xrb.sj, "files_iconText");
-        sparseArray.put(xrb.tj, "sessions_devicesImage");
-        sparseArray.put(xrb.uj, "calls_callReceivedGreenIcon");
-        sparseArray.put(xrb.vj, "calls_callReceivedRedIcon");
-        sparseArray.put(xrb.wj, "undo_background");
-        sparseArray.put(xrb.xj, "undo_cancelColor");
-        sparseArray.put(xrb.yj, "undo_infoColor");
-        sparseArray.put(xrb.zj, "key_sheet_scrollUp");
-        sparseArray.put(xrb.Aj, "key_sheet_other");
-        sparseArray.put(xrb.Ej, "player_actionBarSelector");
-        sparseArray.put(xrb.Fj, "player_actionBarTitle");
-        sparseArray.put(xrb.Gj, "player_actionBarSubtitle");
-        sparseArray.put(xrb.Hj, "player_actionBarItems");
-        sparseArray.put(xrb.Ij, "player_background");
-        sparseArray.put(xrb.Jj, "player_time");
-        sparseArray.put(xrb.Kj, "player_progressBackground");
-        sparseArray.put(xrb.Lj, "key_player_progressCachedBackground");
-        sparseArray.put(xrb.Mj, "player_progress");
-        sparseArray.put(xrb.Nj, "player_button");
-        sparseArray.put(xrb.Oj, "player_buttonActive");
-        sparseArray.put(xrb.Pj, "statisticChartSignature");
-        sparseArray.put(xrb.Qj, "statisticChartSignatureAlpha");
-        sparseArray.put(xrb.Rj, "statisticChartHintLine");
-        sparseArray.put(xrb.Sj, "statisticChartActiveLine");
-        sparseArray.put(xrb.Tj, "statisticChartInactivePickerChart");
-        sparseArray.put(xrb.Uj, "statisticChartActivePickerChart");
-        sparseArray.put(xrb.Vj, "statisticChartRipple");
-        sparseArray.put(xrb.Wj, "statisticChartBackZoomColor");
-        sparseArray.put(xrb.Xj, "statisticChartChevronColor");
-        sparseArray.put(xrb.Yj, "statisticChartLine_blue");
-        sparseArray.put(xrb.Zj, "statisticChartLine_green");
-        sparseArray.put(xrb.ak, "statisticChartLine_red");
-        sparseArray.put(xrb.bk, "statisticChartLine_golden");
-        sparseArray.put(xrb.ck, "statisticChartLine_lightblue");
-        sparseArray.put(xrb.dk, "statisticChartLine_lightgreen");
-        sparseArray.put(xrb.ek, "statisticChartLine_orange");
-        sparseArray.put(xrb.fk, "statisticChartLine_indigo");
-        sparseArray.put(xrb.gk, "statisticChartLine_purple");
-        sparseArray.put(xrb.hk, "statisticChartLine_cyan");
-        sparseArray.put(xrb.ik, "statisticChartLineEmpty");
-        sparseArray.put(xrb.jk, "color_lightblue");
-        sparseArray.put(xrb.kk, "color_blue");
-        sparseArray.put(xrb.lk, "color_green");
-        sparseArray.put(xrb.mk, "color_lightgreen");
-        sparseArray.put(xrb.nk, "color_red");
-        sparseArray.put(xrb.ok, "color_orange");
-        sparseArray.put(xrb.pk, "color_yellow");
-        sparseArray.put(xrb.qk, "color_purple");
-        sparseArray.put(xrb.rk, "color_cyan");
-        sparseArray.put(xrb.Jc, "chat_outReactionButtonBackground");
-        sparseArray.put(xrb.tk, "chat_inReactionButtonBackground");
-        sparseArray.put(xrb.uk, "chat_outReactionButtonText");
-        sparseArray.put(xrb.vk, "chat_inReactionButtonText");
-        sparseArray.put(xrb.wk, "chat_inReactionButtonTextSelected");
-        sparseArray.put(xrb.xk, "chat_outReactionButtonTextSelected");
-        sparseArray.put(xrb.yk, "chat_reactionServiceButtonBackgroundSelected");
-        sparseArray.put(xrb.zk, "chat_reactionServiceButtonTextSelected");
-        sparseArray.put(xrb.Bk, "premiumGradient0");
-        sparseArray.put(xrb.Ck, "premiumGradient1");
-        sparseArray.put(xrb.Dk, "premiumGradient2");
-        sparseArray.put(xrb.Ek, "premiumGradient3");
-        sparseArray.put(xrb.Fk, "premiumGradient4");
-        sparseArray.put(xrb.Gk, "premiumGradientBackground1");
-        sparseArray.put(xrb.Hk, "premiumGradientBackground2");
-        sparseArray.put(xrb.Ik, "premiumGradientBackground3");
-        sparseArray.put(xrb.Jk, "premiumGradientBackground4");
-        sparseArray.put(xrb.Kk, "premiumGradientBackgroundOverlay");
-        sparseArray.put(xrb.Lk, "premiumStartSmallStarsColor");
-        sparseArray.put(xrb.Mk, "premiumStarGradient1");
-        sparseArray.put(xrb.Nk, "premiumStarGradient2");
-        sparseArray.put(xrb.Ok, "premiumCoinGradient1");
-        sparseArray.put(xrb.Pk, "premiumCoinGradient2");
-        sparseArray.put(xrb.Qk, "premiumStartSmallStarsColor2");
-        sparseArray.put(xrb.Rk, "premiumGradientBottomSheet1");
-        sparseArray.put(xrb.Sk, "premiumGradientBottomSheet2");
-        sparseArray.put(xrb.Tk, "premiumGradientBottomSheet3");
-        sparseArray.put(xrb.Uk, "topics_unreadCounter");
-        sparseArray.put(xrb.Vk, "topics_unreadCounterMuted");
-        sparseArray.put(xrb.Yk, "stories_circle1");
-        sparseArray.put(xrb.Zk, "stories_circle2");
-        sparseArray.put(xrb.al, "stories_circle_dialog1");
-        sparseArray.put(xrb.bl, "stories_circle_dialog2");
-        sparseArray.put(xrb.cl, "stories_circle_closeFriends1");
-        sparseArray.put(xrb.dl, "stories_circle_closeFriends2");
-        sparseArray.put(xrb.el, "stories_circle_live1");
-        sparseArray.put(xrb.fl, "stories_circle_live2");
-        sparseArray.put(xrb.gl, "chat_inCodeBackground");
-        sparseArray.put(xrb.hl, "chat_outCodeBackground");
-        sparseArray.put(xrb.zl, "code_keyword");
-        sparseArray.put(xrb.Al, "code_operator");
-        sparseArray.put(xrb.Bl, "code_constant");
-        sparseArray.put(xrb.Cl, "code_string");
-        sparseArray.put(xrb.Dl, "code_number");
-        sparseArray.put(xrb.El, "code_comment");
-        sparseArray.put(xrb.Fl, "code_function");
-        sparseArray.put(xrb.Gl, "iv_background");
-        sparseArray.put(xrb.Hl, "iv_backgroundGray");
-        sparseArray.put(xrb.Jl, "iv_navigationBackground");
-        sparseArray.put(xrb.Il, "iv_ab_progress");
-        sparseArray.put(xrb.Ak, "reactionStarSelector");
-        sparseArray.put(xrb.a6, "dialogCardShadow");
-        sparseArray.put(xrb.b6, "dialogGiftsBackground");
-        sparseArray.put(xrb.c6, "dialogGiftsTabText");
-        sparseArray.put(xrb.Ml, "share_icon");
-        sparseArray.put(xrb.Kl, "share_linkText");
-        sparseArray.put(xrb.Ll, "share_linkBackground");
-        sparseArray.put(xrb.Nl, "glass_defaultIcon");
-        sparseArray.put(xrb.Ol, "glass_defaultText");
-        sparseArray.put(xrb.Rl, "glass_tabSelected");
-        sparseArray.put(xrb.Pl, "glass_targetMainTabs");
-        sparseArray.put(xrb.Ql, "glass_targetMainTopPanel");
-        sparseArray.put(xrb.Sl, "glass_tabSelectedText");
-        sparseArray.put(xrb.Tl, "glass_tabUnselected");
-        sparseArray.put(xrb.Vl, "botKeyboard_button_danger");
-        sparseArray.put(xrb.Ul, "botKeyboard_button_primary");
-        sparseArray.put(xrb.Wl, "botKeyboard_button_success");
-        sparseArray.put(xrb.Yl, "telegram_color");
-        sparseArray.put(xrb.Zl, "telegram_color_text");
-        sparseArray.put(xrb.Xl, "telegram_color_dialogsLogo");
-        return sparseArray;
-    }
-
-    public static int[] b() {
-        int[] iArr = new int[xrb.f5];
-        iArr[xrb.g5] = 0;
-        iArr[xrb.h5] = -1;
-        iArr[xrb.i5] = -986896;
-        iArr[xrb.j5] = -15065823;
-        iArr[xrb.k5] = -14255946;
-        iArr[xrb.l5] = 862104035;
-        iArr[xrb.m5] = -13660983;
-        iArr[xrb.n5] = -12937771;
-        iArr[xrb.o5] = -15095832;
-        iArr[xrb.p5] = -13333567;
-        iArr[xrb.q5] = -9079435;
-        iArr[xrb.r5] = -6710887;
-        iArr[xrb.s5] = -5000269;
-        iArr[xrb.t5] = -6842473;
-        iArr[xrb.J5] = -15065823;
-        iArr[xrb.K5] = -2960686;
-        iArr[xrb.L5] = -14054705;
-        iArr[xrb.u5] = -2368549;
-        iArr[xrb.v5] = -14509328;
-        iArr[xrb.w5] = -14509328;
-        iArr[xrb.x5] = -1;
-        iArr[xrb.y5] = -9211021;
-        iArr[xrb.z5] = -5197648;
-        iArr[xrb.D5] = -5000269;
-        iArr[xrb.E5] = -14509328;
-        iArr[xrb.F5] = -11371101;
-        iArr[xrb.G5] = -2368549;
-        iArr[xrb.H5] = -14054705;
-        iArr[xrb.I5] = 251658240;
-        iArr[xrb.A5] = -657673;
-        iArr[xrb.B5] = -14509328;
-        iArr[xrb.C5] = -1;
-        iArr[xrb.M5] = -151981323;
-        iArr[xrb.N5] = -9735304;
-        iArr[xrb.O5] = -854795;
-        iArr[xrb.P5] = -6774617;
-        iArr[xrb.Q5] = -6182737;
-        iArr[xrb.R5] = -14540254;
-        iArr[xrb.S5] = -14509328;
-        iArr[xrb.T5] = 251658240;
-        iArr[xrb.U5] = -1;
-        iArr[xrb.V5] = 301989888;
-        iArr[xrb.W5] = -6314840;
-        iArr[xrb.X5] = -7565164;
-        iArr[xrb.Y5] = -1743531;
-        iArr[xrb.Z5] = -1352098;
-        iArr[xrb.a6] = 385875968;
-        iArr[xrb.b6] = -657673;
-        iArr[xrb.c6] = -11118244;
-        iArr[xrb.Bj] = -855310;
-        iArr[xrb.Cj] = -12147470;
-        iArr[xrb.Dj] = -3389625;
-        iArr[xrb.Ml] = -9538955;
-        iArr[xrb.Kl] = -14540254;
-        iArr[xrb.Ll] = 251658240;
-        iArr[xrb.d6] = -1;
-        iArr[xrb.e6] = -6905171;
-        iArr[xrb.f6] = -14509328;
-        iArr[xrb.g6] = -1;
-        iArr[xrb.h6] = -14904349;
-        iArr[xrb.m6] = -15065823;
-        iArr[xrb.n6] = -12545331;
-        iArr[xrb.o6] = -12937771;
-        iArr[xrb.p6] = -14255946;
-        iArr[xrb.q6] = -14904349;
-        iArr[xrb.r6] = -11759926;
-        iArr[xrb.s6] = -12940081;
-        iArr[xrb.t6] = -13141330;
-        iArr[xrb.u6] = -14776109;
-        iArr[xrb.v6] = -13132315;
-        iArr[xrb.w6] = -14248148;
-        iArr[xrb.x6] = -13129704;
-        iArr[xrb.p7] = -3397335;
-        iArr[xrb.q7] = -3389625;
-        iArr[xrb.r7] = -1352098;
-        iArr[xrb.y6] = -8354940;
-        iArr[xrb.z6] = -8223094;
-        iArr[xrb.A6] = -6710887;
-        iArr[xrb.B6] = -8355712;
-        iArr[xrb.C6] = -6052957;
-        iArr[xrb.D6] = -9079435;
-        iArr[xrb.E6] = -3750202;
-        iArr[xrb.F6] = -9605774;
-        iArr[xrb.G6] = -15065823;
-        iArr[xrb.H6] = -5723992;
-        iArr[xrb.I6] = -14054705;
-        iArr[xrb.J6] = -14054705;
-        iArr[xrb.K6] = 862104035;
-        iArr[xrb.L6] = -14054705;
-        iArr[xrb.k6] = -2368549;
-        iArr[xrb.l6] = -14509328;
-        iArr[xrb.M6] = -5853773;
-        iArr[xrb.N6] = -14509328;
-        iArr[xrb.O6] = -8879478;
-        iArr[xrb.P6] = -15697468;
-        iArr[xrb.Q6] = -1;
-        iArr[xrb.R6] = -1;
-        iArr[xrb.S6] = 390089299;
-        iArr[xrb.T6] = 553797505;
-        iArr[xrb.U6] = -688514;
-        iArr[xrb.V6] = -14509328;
-        iArr[xrb.W6] = -14509328;
-        iArr[xrb.X6] = -1;
-        iArr[xrb.Y6] = -9211021;
-        iArr[xrb.Z6] = -5197648;
-        iArr[xrb.i6] = 251658240;
-        iArr[xrb.j6] = 486539280;
-        iArr[xrb.g7] = -5000269;
-        iArr[xrb.h7] = -14509328;
-        iArr[xrb.a7] = -921101;
-        iArr[xrb.b7] = -16777216;
-        iArr[xrb.c7] = -9209733;
-        iArr[xrb.d7] = -2500135;
-        iArr[xrb.e7] = -657931;
-        iArr[xrb.f7] = -8222838;
-        iArr[xrb.B7] = -4202506;
-        iArr[xrb.C7] = -13920542;
-        iArr[xrb.D7] = -4202506;
-        iArr[xrb.E7] = -1;
-        iArr[xrb.F7] = -5000269;
-        iArr[xrb.G7] = -1;
-        iArr[xrb.H7] = -3486256;
-        iArr[xrb.I7] = -13683656;
-        iArr[xrb.l7] = -14509328;
-        iArr[xrb.m7] = -3551791;
-        iArr[xrb.n7] = -1;
-        iArr[xrb.o7] = -7301735;
-        iArr[xrb.am] = -657931;
-        iArr[xrb.bm] = -2500135;
-        iArr[xrb.cm] = -14575287;
-        iArr[xrb.J7] = -1;
-        iArr[xrb.K7] = -9847303;
-        iArr[xrb.L7] = -12541983;
-        iArr[xrb.M7] = -4668724;
-        iArr[xrb.N7] = -14509328;
-        iArr[xrb.O7] = -31650;
-        iArr[xrb.V7] = -2862522;
-        iArr[xrb.P7] = -83109;
-        iArr[xrb.W7] = -622282;
-        iArr[xrb.Q7] = -4811527;
-        iArr[xrb.X7] = -9674273;
-        iArr[xrb.R7] = -6631068;
-        iArr[xrb.Y7] = -12142013;
-        iArr[xrb.S7] = -10761245;
-        iArr[xrb.Z7] = -13264172;
-        iArr[xrb.T7] = -10702854;
-        iArr[xrb.a8] = -12547377;
-        iArr[xrb.U7] = -30036;
-        iArr[xrb.b8] = -2534028;
-        iArr[xrb.c8] = -6181963;
-        iArr[xrb.d8] = -1;
-        iArr[xrb.e8] = -657931;
-        iArr[xrb.h8] = -15065823;
-        iArr[xrb.f8] = 303701281;
-        iArr[xrb.g8] = -15065823;
-        iArr[xrb.i8] = -3387319;
-        iArr[xrb.j8] = -2722014;
-        iArr[xrb.k8] = -6988581;
-        iArr[xrb.l8] = -12539616;
-        iArr[xrb.m8] = -13590854;
-        iArr[xrb.n8] = -13202735;
-        iArr[xrb.o8] = -3714933;
-        iArr[xrb.s8] = -1;
-        iArr[xrb.v8] = -15065823;
-        iArr[xrb.w8] = -1;
-        iArr[xrb.x8] = 268435456;
-        iArr[xrb.y8] = -15065823;
-        iArr[xrb.A8] = -15065823;
-        iArr[xrb.B8] = -8814210;
-        iArr[xrb.t8] = 303701281;
-        iArr[xrb.u8] = 303701281;
-        iArr[xrb.C8] = -15065823;
-        iArr[xrb.D8] = -8814210;
-        iArr[xrb.E8] = -15065823;
-        iArr[xrb.F8] = -15065823;
-        iArr[xrb.G8] = -1;
-        iArr[xrb.H8] = -657931;
-        iArr[xrb.z8] = -1907998;
-        iArr[xrb.lb] = -986896;
-        iArr[xrb.mb] = -8223094;
-        iArr[xrb.nb] = -4144960;
-        iArr[xrb.I8] = -14054705;
-        iArr[xrb.J8] = -8946561;
-        iArr[xrb.K8] = -14054705;
-        iArr[xrb.T9] = -10048031;
-        iArr[xrb.U9] = -3814964;
-        iArr[xrb.L8] = 303701281;
-        iArr[xrb.S8] = -1;
-        iArr[xrb.gi] = -526345;
-        iArr[xrb.hi] = -2039584;
-        iArr[xrb.M8] = -1;
-        iArr[xrb.N8] = 303701281;
-        iArr[xrb.O8] = -15065823;
-        iArr[xrb.P8] = -15065823;
-        iArr[xrb.Q8] = -15065823;
-        iArr[xrb.R8] = -8156010;
-        iArr[xrb.T8] = -11810020;
-        iArr[xrb.U8] = -14509328;
-        iArr[xrb.V8] = -4275257;
-        iArr[xrb.W8] = -1;
-        iArr[xrb.c9] = -14509328;
-        iArr[xrb.d9] = -6313293;
-        iArr[xrb.e9] = -1;
-        iArr[xrb.f9] = -1;
-        iArr[xrb.X8] = -15065823;
-        iArr[xrb.Y8] = -15065823;
-        iArr[xrb.Z8] = -16734706;
-        iArr[xrb.a9] = -15093466;
-        iArr[xrb.b9] = -7236972;
-        iArr[xrb.g9] = -9078662;
-        iArr[xrb.h9] = -7237231;
-        iArr[xrb.i9] = -7434095;
-        iArr[xrb.j9] = -2274503;
-        iArr[xrb.k9] = -14054705;
-        iArr[xrb.l9] = -7631473;
-        iArr[xrb.m9] = -12434359;
-        iArr[xrb.n9] = -10592674;
-        iArr[xrb.o9] = -14054705;
-        iArr[xrb.p9] = -14054705;
-        iArr[xrb.q9] = -8092024;
-        iArr[xrb.r9] = -7236715;
-        iArr[xrb.s9] = 134217728;
-        iArr[xrb.t9] = 251658240;
-        iArr[xrb.u9] = -12146122;
-        iArr[xrb.v9] = -12146122;
-        iArr[xrb.w9] = -9061026;
-        iArr[xrb.x9] = -2796974;
-        iArr[xrb.y9] = -1;
-        iArr[xrb.z9] = -13391642;
-        iArr[xrb.A9] = -1;
-        iArr[xrb.B9] = -4341308;
-        iArr[xrb.C9] = -1;
-        iArr[xrb.F9] = -1;
-        iArr[xrb.G9] = -12303292;
-        iArr[xrb.H9] = -10907718;
-        iArr[xrb.I9] = -7827048;
-        iArr[xrb.J9] = -1;
-        iArr[xrb.K9] = -1;
-        iArr[xrb.L9] = -4004353;
-        iArr[xrb.O9] = -1;
-        iArr[xrb.P9] = -10114592;
-        iArr[xrb.Q9] = -11100714;
-        iArr[xrb.M9] = -10907718;
-        iArr[xrb.R9] = -3749428;
-        iArr[xrb.S9] = -14509328;
-        iArr[xrb.V9] = -1;
-        iArr[xrb.W9] = -14509328;
-        iArr[xrb.X9] = 201326592;
-        iArr[xrb.Y9] = -13391883;
-        iArr[xrb.Z9] = -7169634;
-        iArr[xrb.aa] = -13421773;
-        iArr[xrb.ba] = -1945520;
-        iArr[xrb.ca] = -9472134;
-        iArr[xrb.da] = -3355444;
-        iArr[xrb.ia] = -1;
-        iArr[xrb.ja] = -12214795;
-        iArr[xrb.ka] = -1351584;
-        iArr[xrb.la] = -868277;
-        iArr[xrb.ma] = -2121728;
-        iArr[xrb.na] = -10436011;
-        iArr[xrb.oa] = -868277;
-        iArr[xrb.ea] = -10436011;
-        iArr[xrb.fa] = -10436011;
-        iArr[xrb.ga] = -1351584;
-        iArr[xrb.ha] = -1351584;
-        iArr[xrb.pa] = -14054705;
-        iArr[xrb.qa] = -16725933;
-        iArr[xrb.zb] = -16725933;
-        iArr[xrb.gd] = -14540254;
-        iArr[xrb.fd] = -8814210;
-        iArr[xrb.ra] = -1;
-        iArr[xrb.Uc] = -1247235;
-        iArr[xrb.ta] = -14862509;
-        iArr[xrb.ua] = -1;
-        iArr[xrb.va] = 134217728;
-        iArr[xrb.wa] = 603979776;
-        iArr[xrb.xa] = 335544320;
-        iArr[xrb.ya] = 218103808;
-        iArr[xrb.za] = -16777216;
-        iArr[xrb.Aa] = 603979776;
-        iArr[xrb.Ba] = 603979776;
-        iArr[xrb.Ca] = -1;
-        iArr[xrb.Da] = -1543503873;
-        iArr[xrb.Ea] = 218103808;
-        iArr[xrb.Fa] = -16777216;
-        iArr[xrb.Ga] = -16777216;
-        iArr[xrb.Ha] = -16777216;
-        iArr[xrb.Ia] = -16777216;
-        iArr[xrb.Ja] = -16777216;
-        iArr[xrb.Ka] = -16777216;
-        iArr[xrb.La] = 251658240;
-        iArr[xrb.Ma] = -8354940;
-        iArr[xrb.Na] = -15065823;
-        iArr[xrb.Oa] = 218103808;
-        iArr[xrb.Pa] = -15065823;
-        iArr[xrb.Qa] = -15065823;
-        iArr[xrb.Ra] = -2136888653;
-        iArr[xrb.Sa] = -8354940;
-        iArr[xrb.Ta] = -15065823;
-        iArr[xrb.Ua] = -15065823;
-        iArr[xrb.Va] = -15065823;
-        iArr[xrb.Wa] = 1293557025;
-        iArr[xrb.Xa] = -15065823;
-        iArr[xrb.Ya] = -15065823;
-        iArr[xrb.Za] = -15065823;
-        iArr[xrb.ab] = -8863118;
-        iArr[xrb.bb] = -15065823;
-        iArr[xrb.cb] = -15065823;
-        iArr[xrb.db] = -1;
-        iArr[xrb.eb] = -8354940;
-        iArr[xrb.fb] = 437919009;
-        iArr[xrb.gb] = 639245601;
-        iArr[xrb.hb] = 218103808;
-        iArr[xrb.ib] = -15065823;
-        iArr[xrb.jb] = -15065823;
-        iArr[xrb.kb] = -1;
-        iArr[xrb.rb] = -1048610;
-        iArr[xrb.Sc] = 335544320;
-        iArr[xrb.sb] = -2492475;
-        iArr[xrb.tb] = -14781172;
-        iArr[xrb.ld] = -1;
-        iArr[xrb.md] = -1050370;
-        iArr[xrb.Gb] = -1048610;
-        iArr[xrb.Hb] = -1967921;
-        iArr[xrb.Vc] = -16777216;
-        iArr[xrb.Wc] = -16777216;
-        iArr[xrb.Xc] = -14255946;
-        iArr[xrb.Yc] = -14255946;
-        iArr[xrb.Zc] = -1;
-        iArr[xrb.ad] = -1;
-        iArr[xrb.bd] = -1;
-        iArr[xrb.nd] = 1711276032;
-        iArr[xrb.Ab] = -10637232;
-        iArr[xrb.Bb] = -10637232;
-        iArr[xrb.Cb] = -10637232;
-        iArr[xrb.Db] = -10637232;
-        iArr[xrb.Eb] = -9061026;
-        iArr[xrb.Fb] = -9061026;
-        iArr[xrb.hd] = -6182221;
-        iArr[xrb.id] = -7094838;
-        iArr[xrb.jd] = -1;
-        iArr[xrb.kd] = -1;
-        iArr[xrb.od] = -6182221;
-        iArr[xrb.pd] = -7094838;
-        iArr[xrb.Ib] = -9522601;
-        iArr[xrb.Jb] = -9522601;
-        iArr[xrb.qd] = -1;
-        iArr[xrb.rd] = -4801083;
-        iArr[xrb.sd] = -6766130;
-        iArr[xrb.Kb] = -7221634;
-        iArr[xrb.Lb] = -7221634;
-        iArr[xrb.td] = -1;
-        iArr[xrb.Mb] = -11162801;
-        iArr[xrb.Nb] = -12019389;
-        iArr[xrb.ud] = -14054705;
-        iArr[xrb.vd] = -13600331;
-        iArr[xrb.wd] = -2411211;
-        iArr[xrb.xd] = -1;
-        iArr[xrb.yd] = 671781104;
-        iArr[xrb.zd] = -1;
-        iArr[xrb.Ad] = -1;
-        iArr[xrb.Bd] = -14054705;
-        iArr[xrb.Ob] = -11162801;
-        iArr[xrb.Cd] = -1776928;
-        iArr[xrb.Dd] = -1;
-        iArr[xrb.Ed] = -1;
-        iArr[xrb.Fd] = -13072697;
-        iArr[xrb.Pb] = -11162801;
-        iArr[xrb.Gd] = -10838983;
-        iArr[xrb.Qc] = -10838983;
-        iArr[xrb.Hd] = -14054705;
-        iArr[xrb.Qb] = -11162801;
-        iArr[xrb.Id] = -1;
-        iArr[xrb.Ld] = -10903592;
-        iArr[xrb.Rb] = -9520791;
-        iArr[xrb.Sb] = -12539616;
-        iArr[xrb.Md] = -1;
-        iArr[xrb.Nd] = -14054705;
-        iArr[xrb.Tb] = -11162801;
-        iArr[xrb.Od] = -1;
-        iArr[xrb.Pd] = -16777216;
-        iArr[xrb.Ub] = -16777216;
-        iArr[xrb.Qd] = -6182221;
-        iArr[xrb.Vb] = -10112933;
-        iArr[xrb.Rd] = -7752511;
-        iArr[xrb.Wb] = -10112933;
-        iArr[xrb.Sd] = -1;
-        iArr[xrb.Td] = -9390872;
-        iArr[xrb.Xb] = -7812741;
-        iArr[xrb.Ud] = -14054705;
-        iArr[xrb.Yb] = -11162801;
-        iArr[xrb.Vd] = -11625772;
-        iArr[xrb.Zb] = -11162801;
-        iArr[xrb.Wd] = -13683656;
-        iArr[xrb.Xd] = -13683656;
-        iArr[xrb.ac] = -13286860;
-        iArr[xrb.bc] = -13286860;
-        iArr[xrb.Yd] = -1;
-        iArr[xrb.Zd] = -1;
-        iArr[xrb.hc] = -1048610;
-        iArr[xrb.ae] = -1050370;
-        iArr[xrb.ic] = -1967921;
-        iArr[xrb.be] = -1;
-        iArr[xrb.ce] = -4143413;
-        iArr[xrb.de] = -7752511;
-        iArr[xrb.fc] = -9391780;
-        iArr[xrb.gc] = -9391780;
-        iArr[xrb.ee] = -6182221;
-        iArr[xrb.fe] = -7752511;
-        iArr[xrb.jc] = -9391780;
-        iArr[xrb.ec] = -9391780;
-        iArr[xrb.ge] = -13683656;
-        iArr[xrb.he] = -13683656;
-        iArr[xrb.cc] = -13286860;
-        iArr[xrb.dc] = -13286860;
-        iArr[xrb.ie] = -11625772;
-        iArr[xrb.kc] = -11162801;
-        iArr[xrb.je] = -6182221;
-        iArr[xrb.lc] = -10112933;
-        iArr[xrb.ke] = -7752511;
-        iArr[xrb.mc] = -10112933;
-        iArr[xrb.le] = -1774864;
-        iArr[xrb.me] = 1071966960;
-        iArr[xrb.nc] = -4463700;
-        iArr[xrb.oc] = 1069278124;
-        iArr[xrb.ne] = -4399384;
-        iArr[xrb.pc] = -5644906;
-        iArr[xrb.oe] = -14509328;
-        iArr[xrb.qc] = -8863118;
-        iArr[xrb.pe] = -2169365;
-        iArr[xrb.rc] = -4463700;
-        iArr[xrb.qe] = -4399384;
-        iArr[xrb.sc] = -5644906;
-        iArr[xrb.re] = -14509328;
-        iArr[xrb.tc] = -8863118;
-        iArr[xrb.se] = -1314571;
-        iArr[xrb.uc] = -2427453;
-        iArr[xrb.te] = -3413258;
-        iArr[xrb.vc] = -3806041;
-        iArr[xrb.ue] = -14054705;
-        iArr[xrb.wc] = -11162801;
-        iArr[xrb.ve] = -6182221;
-        iArr[xrb.xc] = -10112933;
-        iArr[xrb.we] = -7752511;
-        iArr[xrb.yc] = -10112933;
-        iArr[xrb.xe] = -1314571;
-        iArr[xrb.zc] = -2427453;
-        iArr[xrb.ye] = -3413258;
-        iArr[xrb.Ac] = -3806041;
-        iArr[xrb.ze] = -6182221;
-        iArr[xrb.Bc] = -10112933;
-        iArr[xrb.Ae] = -7752511;
-        iArr[xrb.Cc] = -10112933;
-        iArr[xrb.Be] = -1;
-        iArr[xrb.Ce] = 862104035;
-        iArr[xrb.Dc] = 862104035;
-        iArr[xrb.De] = 1717742051;
-        iArr[xrb.zf] = -986379;
-        iArr[xrb.Af] = -1709586;
-        iArr[xrb.Bf] = -7036497;
-        iArr[xrb.Cf] = 301989888;
-        iArr[xrb.Df] = -7038047;
-        iArr[xrb.Ef] = -6445909;
-        iArr[xrb.Ff] = -7564905;
-        iArr[xrb.Gf] = -10589834;
-        iArr[xrb.Hf] = -1907225;
-        iArr[xrb.If] = -11097104;
-        iArr[xrb.Jf] = -7564905;
-        iArr[xrb.Kf] = -14540254;
-        iArr[xrb.Lf] = -8221804;
-        iArr[xrb.Mf] = -14184997;
-        iArr[xrb.Nf] = -5130564;
-        iArr[xrb.Of] = -7697782;
-        iArr[xrb.Pf] = -263961532;
-        iArr[xrb.Qf] = 1723646920;
-        iArr[xrb.Rf] = 1719700628;
-        iArr[xrb.vf] = -6113849;
-        iArr[xrb.wf] = -11102772;
-        iArr[xrb.xf] = -1;
-        iArr[xrb.gf] = -1314571;
-        iArr[xrb.hf] = -6113849;
-        iArr[xrb.Gc] = -7880840;
-        iArr[xrb.jf] = -14509328;
-        iArr[xrb.kf] = -1;
-        iArr[xrb.Hc] = -8863118;
-        iArr[xrb.Ic] = -1048610;
-        iArr[xrb.pf] = -9999761;
-        iArr[xrb.qf] = -9999761;
-        iArr[xrb.rf] = -8421505;
-        iArr[xrb.sf] = -14054705;
-        iArr[xrb.tf] = -1;
-        iArr[xrb.lf] = -14509328;
-        iArr[xrb.mf] = -7432805;
-        iArr[xrb.nf] = -14054705;
-        iArr[xrb.of] = -1513240;
-        iArr[xrb.Je] = -1;
-        iArr[xrb.Le] = -16777216;
-        iArr[xrb.Me] = -8025468;
-        iArr[xrb.Ne] = -11230757;
-        iArr[xrb.Ke] = -16777216;
-        iArr[xrb.Oe] = -7432805;
-        iArr[xrb.Xf] = -1;
-        iArr[xrb.ag] = -2468275;
-        iArr[xrb.bg] = -10637848;
-        iArr[xrb.cg] = -14710309;
-        iArr[xrb.Yf] = -5120257;
-        iArr[xrb.Zf] = -1;
-        iArr[xrb.dg] = -12937772;
-        iArr[xrb.Pe] = -14509328;
-        iArr[xrb.Qe] = -5987164;
-        iArr[xrb.Re] = -1;
-        iArr[xrb.Se] = -16777216;
-        iArr[xrb.eg] = -7432805;
-        iArr[xrb.Sf] = -11688214;
-        iArr[xrb.gg] = -1;
-        iArr[xrb.hg] = -501273800;
-        iArr[xrb.ig] = -1;
-        iArr[xrb.jg] = -1;
-        iArr[xrb.kg] = -14509328;
-        iArr[xrb.fg] = -5395027;
-        iArr[xrb.Tf] = -1;
-        iArr[xrb.Uf] = -14509328;
-        iArr[xrb.Vf] = -9211021;
-        iArr[xrb.Wf] = -1;
-        iArr[xrb.yf] = -11037236;
-        iArr[xrb.Te] = -1;
-        iArr[xrb.Ue] = -8288378;
-        iArr[xrb.Ve] = -12605201;
-        iArr[xrb.We] = -14054705;
-        iArr[xrb.Xe] = -9011588;
-        iArr[xrb.Ye] = -14054705;
-        iArr[xrb.Ze] = -14509328;
-        iArr[xrb.af] = -10114080;
-        iArr[xrb.Ec] = -8863118;
-        iArr[xrb.Fc] = -9783964;
-        iArr[xrb.bf] = -6113080;
-        iArr[xrb.cf] = 1711276032;
-        iArr[xrb.df] = 2130706432;
-        iArr[xrb.ef] = -1;
-        iArr[xrb.ff] = -2500135;
-        iArr[xrb.ed] = 553648127;
-        iArr[xrb.Jd] = -12215336;
-        iArr[xrb.Kd] = -9783200;
-        iArr[xrb.li] = -12937771;
-        iArr[xrb.ni] = -8288630;
-        iArr[xrb.oi] = -1;
-        iArr[xrb.pi] = 303701281;
-        iArr[xrb.qi] = -14509328;
-        iArr[xrb.ri] = -1;
-        iArr[xrb.mi] = -14540254;
-        iArr[xrb.si] = -14540254;
-        iArr[xrb.ti] = -12539616;
-        iArr[xrb.ui] = -6988581;
-        iArr[xrb.vi] = -7893872;
-        iArr[xrb.wi] = -12937771;
-        iArr[xrb.xi] = -11557143;
-        iArr[xrb.yi] = 251658240;
-        iArr[xrb.Ej] = 251658240;
-        iArr[xrb.Fj] = -13683656;
-        iArr[xrb.Gj] = -7697782;
-        iArr[xrb.Hj] = -7697782;
-        iArr[xrb.Ij] = -1;
-        iArr[xrb.Jj] = -7564650;
-        iArr[xrb.Kj] = -1315344;
-        iArr[xrb.Lj] = -3810064;
-        iArr[xrb.Mj] = -11228437;
-        iArr[xrb.Nj] = -13421773;
-        iArr[xrb.Oj] = -11753238;
-        iArr[xrb.zj] = -1973016;
-        iArr[xrb.Aj] = -3551789;
-        iArr[xrb.qj] = -1;
-        iArr[xrb.rj] = -10637333;
-        iArr[xrb.sj] = -1;
-        iArr[xrb.tj] = -6908266;
-        iArr[xrb.ii] = -12211217;
-        iArr[xrb.ji] = -12542501;
-        iArr[xrb.ki] = -1;
-        iArr[xrb.dj] = -12149258;
-        iArr[xrb.ej] = -1;
-        iArr[xrb.fj] = -14906664;
-        iArr[xrb.gj] = -11550140;
-        iArr[xrb.hj] = -1;
-        iArr[xrb.ij] = -13194460;
-        iArr[xrb.jj] = -13262875;
-        iArr[xrb.kj] = -11753238;
-        iArr[xrb.lj] = -12959675;
-        iArr[xrb.mj] = -12414746;
-        iArr[xrb.nj] = -1;
-        iArr[xrb.oj] = -855310;
-        iArr[xrb.pj] = -13262875;
-        iArr[xrb.uj] = -16725933;
-        iArr[xrb.vj] = -47032;
-        iArr[xrb.Di] = -14509328;
-        iArr[xrb.Ei] = -1;
-        iArr[xrb.Fi] = -14509328;
-        iArr[xrb.Gi] = -11093264;
-        iArr[xrb.Hi] = -14513967;
-        iArr[xrb.Ii] = -11496493;
-        iArr[xrb.Ji] = -1;
-        iArr[xrb.Ki] = -11688214;
-        iArr[xrb.ob] = -1776412;
-        iArr[xrb.pb] = -15065823;
-        iArr[xrb.t7] = -15065823;
-        iArr[xrb.u7] = -15065823;
-        iArr[xrb.v7] = -1;
-        iArr[xrb.w7] = -14509328;
-        iArr[xrb.x7] = -7763066;
-        iArr[xrb.y7] = -12279325;
-        iArr[xrb.z7] = -6445135;
-        iArr[xrb.A7] = -1;
-        iArr[xrb.zi] = -13196562;
-        iArr[xrb.Ai] = -986123;
-        iArr[xrb.Bi] = -4735293;
-        iArr[xrb.Ci] = -1182729;
-        iArr[xrb.i7] = -10567099;
-        iArr[xrb.k7] = -1;
-        iArr[xrb.j7] = -5195326;
-        iArr[xrb.Li] = -4801083;
-        iArr[xrb.Mi] = 251658240;
-        iArr[xrb.Ni] = -14509328;
-        iArr[xrb.Oi] = -6182221;
-        iArr[xrb.Pi] = -11361317;
-        iArr[xrb.Qi] = -16777216;
-        iArr[xrb.Ri] = -8617336;
-        iArr[xrb.Si] = -14540254;
-        iArr[xrb.Ti] = -855310;
-        iArr[xrb.Ui] = -1;
-        iArr[xrb.Vi] = -11157919;
-        iArr[xrb.Wi] = -1;
-        iArr[xrb.Xi] = -1971470;
-        iArr[xrb.Yi] = -10313520;
-        iArr[xrb.Zi] = -15095832;
-        iArr[xrb.aj] = -6710887;
-        iArr[xrb.bj] = -14043401;
-        iArr[xrb.cj] = -1;
-        iArr[xrb.uf] = -12348980;
-        iArr[xrb.wj] = -366530760;
-        iArr[xrb.xj] = -8008961;
-        iArr[xrb.yj] = -1;
-        iArr[xrb.Mc] = 775919907;
-        iArr[xrb.lg] = 1348643299;
-        iArr[xrb.mg] = -12476440;
-        iArr[xrb.Nc] = -12476440;
-        iArr[xrb.Oc] = 506491665;
-        iArr[xrb.ng] = 508584819;
-        iArr[xrb.og] = -1308622848;
-        iArr[xrb.pg] = -1056964608;
-        iArr[xrb.qg] = -15033089;
-        iArr[xrb.rg] = -1184275;
-        iArr[xrb.sg] = -1184275;
-        iArr[xrb.tg] = -15065823;
-        iArr[xrb.ug] = -14509328;
-        iArr[xrb.vg] = -14509328;
-        iArr[xrb.wg] = -459521;
-        iArr[xrb.xg] = -464151;
-        iArr[xrb.yg] = -464151;
-        iArr[xrb.zg] = -3387319;
-        iArr[xrb.Ag] = -1510172;
-        iArr[xrb.Bg] = -1510172;
-        iArr[xrb.Cg] = -12539616;
-        iArr[xrb.Dg] = -1444870;
-        iArr[xrb.Eg] = -1444870;
-        iArr[xrb.Fg] = -14054705;
-        iArr[xrb.Gg] = -2296629;
-        iArr[xrb.Hg] = -2296629;
-        iArr[xrb.Ig] = -11293879;
-        iArr[xrb.Jg] = -11293879;
-        iArr[xrb.Kg] = -11293879;
-        iArr[xrb.Lg] = -328455;
-        iArr[xrb.Mg] = -1381941;
-        iArr[xrb.Ng] = -1381941;
-        iArr[xrb.Og] = -3387319;
-        iArr[xrb.Pg] = -2296629;
-        iArr[xrb.Qg] = -2296629;
-        iArr[xrb.Rg] = -12539616;
-        iArr[xrb.Sg] = -2296629;
-        iArr[xrb.Tg] = -2296629;
-        iArr[xrb.Ug] = -11293879;
-        iArr[xrb.Pj] = 2133140777;
-        iArr[xrb.Qj] = 2133140777;
-        iArr[xrb.Rj] = 437792059;
-        iArr[xrb.Sj] = 855638016;
-        iArr[xrb.Tj] = -1713180935;
-        iArr[xrb.Uj] = -658846503;
-        iArr[xrb.Vj] = 746495415;
-        iArr[xrb.Wj] = -15692829;
-        iArr[xrb.Xj] = -2959913;
-        iArr[xrb.Yj] = -13467675;
-        iArr[xrb.Zj] = -10369198;
-        iArr[xrb.ak] = -2075818;
-        iArr[xrb.bk] = -1333971;
-        iArr[xrb.ck] = -10966803;
-        iArr[xrb.dk] = -7352519;
-        iArr[xrb.ek] = -881607;
-        iArr[xrb.fk] = -8422925;
-        iArr[xrb.gk] = -6325784;
-        iArr[xrb.hk] = -12529462;
-        iArr[xrb.ik] = -1118482;
-        iArr[xrb.kk] = -13467675;
-        iArr[xrb.lk] = -10369198;
-        iArr[xrb.nk] = -2075818;
-        iArr[xrb.pk] = -1333971;
-        iArr[xrb.jk] = -10966803;
-        iArr[xrb.mk] = -7352519;
-        iArr[xrb.ok] = -881607;
-        iArr[xrb.qk] = -6325784;
-        iArr[xrb.rk] = -12529462;
-        iArr[xrb.nh] = -9718023;
-        iArr[xrb.wh] = -8919716;
-        iArr[xrb.xh] = -8528726;
-        iArr[xrb.yh] = -11089922;
-        iArr[xrb.Jh] = -1;
-        iArr[xrb.Hh] = -8024684;
-        iArr[xrb.Ih] = -13616313;
-        iArr[xrb.mh] = -35467;
-        iArr[xrb.Gh] = -13023660;
-        iArr[xrb.oh] = 2100052301;
-        iArr[xrb.ph] = 2099422443;
-        iArr[xrb.qh] = -2110540545;
-        iArr[xrb.rh] = 2099796282;
-        iArr[xrb.sh] = 2098771793;
-        iArr[xrb.th] = -2111520954;
-        iArr[xrb.uh] = 2113363036;
-        iArr[xrb.vh] = -2100212396;
-        iArr[xrb.Fh] = -14107905;
-        iArr[xrb.Bh] = -14933463;
-        iArr[xrb.Ch] = -14010285;
-        iArr[xrb.Dh] = -13878715;
-        iArr[xrb.Eh] = -2106088964;
-        iArr[xrb.zh] = -11297032;
-        iArr[xrb.Ah] = -10038021;
-        iArr[xrb.ah] = -15130842;
-        iArr[xrb.bh] = -14538189;
-        iArr[xrb.ch] = -8024684;
-        iArr[xrb.dh] = -8485236;
-        iArr[xrb.Xg] = -15789289;
-        iArr[xrb.Yg] = -1;
-        iArr[xrb.Zg] = 515562495;
-        iArr[xrb.jh] = -36752;
-        iArr[xrb.ih] = -9471616;
-        iArr[xrb.fh] = -8813686;
-        iArr[xrb.eh] = -1;
-        iArr[xrb.kh] = -14933463;
-        iArr[xrb.lh] = -14933463;
-        iArr[xrb.gh] = -11683585;
-        iArr[xrb.hh] = -8917379;
-        iArr[xrb.Vg] = 251658239;
-        iArr[xrb.Wg] = -14538189;
-        iArr[xrb.Mh] = -13906177;
-        iArr[xrb.Nh] = -16156957;
-        iArr[xrb.Kh] = -15551198;
-        iArr[xrb.Lh] = -16722239;
-        iArr[xrb.Qh] = -10434565;
-        iArr[xrb.Rh] = -11427847;
-        iArr[xrb.Oh] = -11350435;
-        iArr[xrb.Ph] = -16731712;
-        iArr[xrb.Sh] = -8021590;
-        iArr[xrb.Th] = -14455406;
-        iArr[xrb.Uh] = -13873813;
-        iArr[xrb.Vh] = -15955316;
-        iArr[xrb.Wh] = -14136203;
-        iArr[xrb.Zh] = -11033346;
-        iArr[xrb.ai] = -1026983;
-        iArr[xrb.bi] = -9015575;
-        iArr[xrb.Xh] = -9998178;
-        iArr[xrb.Yh] = -13676424;
-        iArr[xrb.ci] = 2138612735;
-        iArr[xrb.di] = 863544319;
-        iArr[xrb.ei] = -2368549;
-        iArr[xrb.fi] = -14509328;
-        iArr[xrb.Jc] = -8863118;
-        iArr[xrb.tk] = -14509328;
-        iArr[xrb.vk] = -14054705;
-        iArr[xrb.uk] = -11162801;
-        iArr[xrb.wk] = -1;
-        iArr[xrb.xk] = -1;
-        iArr[xrb.yk] = -1;
-        iArr[xrb.zk] = -16777216;
-        iArr[xrb.Bk] = -11875005;
-        iArr[xrb.Ck] = -11164161;
-        iArr[xrb.Dk] = -5806081;
-        iArr[xrb.Ek] = -2401123;
-        iArr[xrb.Fk] = -816858;
-        iArr[xrb.Gk] = -11164161;
-        iArr[xrb.Hk] = -5806081;
-        iArr[xrb.Ik] = -2401123;
-        iArr[xrb.Jk] = -816858;
-        iArr[xrb.Kk] = -1;
-        iArr[xrb.Mk] = -1;
-        iArr[xrb.Nk] = -1839878;
-        iArr[xrb.Ok] = -15436801;
-        iArr[xrb.Pk] = -4167942;
-        iArr[xrb.Lk] = fn2.o(-1, 90);
-        iArr[xrb.Qk] = fn2.o(-1, 90);
-        iArr[xrb.Rk] = -10773017;
-        iArr[xrb.Sk] = -5535779;
-        iArr[xrb.Tk] = -1600322;
-        iArr[xrb.Uk] = -11613090;
-        iArr[xrb.Vk] = -7631473;
-        iArr[xrb.Wk] = -79802;
-        iArr[xrb.Xk] = -1273334;
-        iArr[xrb.Yk] = -13852932;
-        iArr[xrb.Zk] = -13647485;
-        iArr[xrb.al] = -13852932;
-        iArr[xrb.bl] = -13647485;
-        iArr[xrb.cl] = -8270291;
-        iArr[xrb.dl] = -15155914;
-        iArr[xrb.el] = -38053;
-        iArr[xrb.fl] = -374668;
-        iArr[xrb.gl] = -9467746;
-        iArr[xrb.hl] = 305952003;
-        iArr[xrb.il] = -526345;
-        iArr[xrb.jl] = -2166580;
-        iArr[xrb.kl] = -2039584;
-        iArr[xrb.ll] = -3548234;
-        iArr[xrb.ml] = -1710619;
-        iArr[xrb.nl] = 862894441;
-        iArr[xrb.ol] = -920071;
-        iArr[xrb.ql] = -1972501;
-        iArr[xrb.rl] = -3813931;
-        iArr[xrb.sl] = -1774628;
-        iArr[xrb.tl] = -3353150;
-        iArr[xrb.ul] = -6380376;
-        iArr[xrb.vl] = -8084613;
-        iArr[xrb.wl] = -2565928;
-        iArr[xrb.xl] = -3417915;
-        iArr[xrb.zl] = -2075818;
-        iArr[xrb.Al] = -11682817;
-        iArr[xrb.Bl] = -8422925;
-        iArr[xrb.Cl] = -13123293;
-        iArr[xrb.Dl] = -13467675;
-        iArr[xrb.El] = Integer.MIN_VALUE;
-        iArr[xrb.Fl] = -881607;
-        iArr[xrb.Gl] = -1;
-        iArr[xrb.Hl] = -986896;
-        iArr[xrb.Il] = -14509328;
-        iArr[xrb.Jl] = -986896;
-        iArr[xrb.Ak] = 1089514271;
-        iArr[xrb.Nl] = -1726275033;
-        iArr[xrb.Ol] = -1726275033;
-        iArr[xrb.Pl] = -1;
-        iArr[xrb.Ql] = -1;
-        iArr[xrb.Rl] = -15035930;
-        iArr[xrb.Sl] = -15892529;
-        iArr[xrb.Tl] = -15065823;
-        iArr[xrb.Vl] = -2406842;
-        iArr[xrb.Ul] = -14509328;
-        iArr[xrb.Wl] = -12537547;
-        iArr[xrb.Xl] = -15299621;
-        iArr[xrb.Yl] = -14509328;
-        iArr[xrb.Zl] = -14054705;
-        return iArr;
-    }
-
-    public static String c(int i) {
-        SparseArray sparseArray = a;
-        if (sparseArray == null) {
-            sparseArray = a();
-            a = sparseArray;
+    static {
+        Unsafe unsafe;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 5));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-        return (String) sparseArray.get(i);
+        o = unsafe;
     }
 
-    public static int d(String str) {
-        HashMap hashMap = b;
-        if (hashMap == null) {
-            if (a == null) {
-                a = a();
+    public w4f(int[] iArr, Object[] objArr, int i, int i2, vne vneVar, boolean z, int[] iArr2, int i3, int i4, y5f y5fVar, f1f f1fVar, r9f r9fVar, cve cveVar, o3f o3fVar) {
+        this.a = iArr;
+        this.b = objArr;
+        this.c = i;
+        this.d = i2;
+        this.f = z;
+        this.g = iArr2;
+        this.h = i3;
+        this.i = i4;
+        this.j = y5fVar;
+        this.k = f1fVar;
+        this.l = r9fVar;
+        this.e = vneVar;
+        this.m = o3fVar;
+    }
+
+    public static long A(long j, Object obj) {
+        return ((Long) oaf.l(obj, j)).longValue();
+    }
+
+    public static v9f B(Object obj) {
+        txe txeVar = (txe) obj;
+        v9f v9fVar = txeVar.zzb;
+        if (v9fVar == v9f.f) {
+            v9f b = v9f.b();
+            txeVar.zzb = b;
+            return b;
+        }
+        return v9fVar;
+    }
+
+    public static Field k(Class cls, String str) {
+        try {
+            return cls.getDeclaredField(str);
+        } catch (NoSuchFieldException unused) {
+            Field[] declaredFields = cls.getDeclaredFields();
+            for (Field field : declaredFields) {
+                if (str.equals(field.getName())) {
+                    return field;
+                }
             }
-            hashMap = new HashMap();
-            for (int i = 0; i < a.size(); i++) {
-                hashMap.put((String) a.valueAt(i), Integer.valueOf(a.keyAt(i)));
+            String name = cls.getName();
+            String arrays = Arrays.toString(declaredFields);
+            StringBuilder sb = new StringBuilder(String.valueOf(arrays).length() + name.length() + String.valueOf(str).length() + 40);
+            sb.append("Field ");
+            sb.append(str);
+            sb.append(" for ");
+            sb.append(name);
+            kk4.j(m00.k(sb, " not found. Known fields are ", arrays));
+            return null;
+        }
+    }
+
+    public static defpackage.w4f l(defpackage.x6f r33, defpackage.y5f r34, defpackage.f1f r35, defpackage.r9f r36, defpackage.cve r37, defpackage.o3f r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w4f.l(x6f, y5f, f1f, r9f, cve, o3f):w4f");
+    }
+
+    public static void n(int i, Object obj, ved vedVar) {
+        if (obj instanceof String) {
+            String str = (String) obj;
+            rte rteVar = (rte) vedVar.b;
+            rteVar.c(i, 2);
+            byte[] bArr = rteVar.b;
+            int i2 = rteVar.d;
+            try {
+                int t = rte.t(str.length() * 3);
+                int t2 = rte.t(str.length());
+                if (t2 == t) {
+                    int i3 = i2 + t2;
+                    rteVar.d = i3;
+                    int b = vaf.a.b(str, bArr, i3, rteVar.e());
+                    rteVar.d = i2;
+                    rteVar.g((b - i2) - t2);
+                    rteVar.d = b;
+                    return;
+                }
+                rteVar.g(vaf.a(str));
+                rteVar.d = vaf.a.b(str, bArr, rteVar.d, rteVar.e());
+                return;
+            } catch (ebf e) {
+                rteVar.d = i2;
+                rte.e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e);
+                byte[] bytes = str.getBytes(mye.a);
+                try {
+                    rteVar.g(bytes.length);
+                    rteVar.k(bytes, 0, bytes.length);
+                    return;
+                } catch (IndexOutOfBoundsException e2) {
+                    throw new ste(e2);
+                } catch (ste e3) {
+                    throw e3;
+                }
+            } catch (IndexOutOfBoundsException e4) {
+                throw new ste(e4);
             }
-            b = hashMap;
         }
-        if (((Integer) hashMap.get(str)) == null) {
-            return -1;
+        vedVar.c(i, (xse) obj);
+    }
+
+    public static int z(long j, Object obj) {
+        return ((Integer) oaf.l(obj, j)).intValue();
+    }
+
+    @Override
+    public final boolean a(java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w4f.a(java.lang.Object):boolean");
+    }
+
+    @Override
+    public final void b(Object obj) {
+        int[] iArr;
+        int i;
+        int i2 = this.h;
+        while (true) {
+            iArr = this.g;
+            i = this.i;
+            if (i2 >= i) {
+                break;
+            }
+            long y = y(iArr[i2]) & 1048575;
+            Object l = oaf.l(obj, y);
+            if (l != null) {
+                this.m.getClass();
+                ((g3f) l).a = false;
+                oaf.d(y, obj, l);
+            }
+            i2++;
         }
-        return ((Integer) b.get(str)).intValue();
+        int length = iArr.length;
+        while (i < length) {
+            this.k.b(iArr[i], obj);
+            i++;
+        }
+        this.l.getClass();
+        ((txe) obj).zzb.e = false;
+    }
+
+    @Override
+    public final void c(Object obj, byte[] bArr, int i, int i2, ald aldVar) {
+        int i3;
+        int i4;
+        int i5;
+        Object obj2;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        Object obj3;
+        int i10;
+        int i11;
+        boolean z;
+        Object obj4;
+        int i12;
+        int i13;
+        int i14;
+        int i15;
+        w4f w4fVar = this;
+        Object obj5 = obj;
+        byte[] bArr2 = bArr;
+        int i16 = i2;
+        ald aldVar2 = aldVar;
+        if (w4fVar.f) {
+            int i17 = i;
+            int i18 = -1;
+            int i19 = 0;
+            int i20 = 1048575;
+            int i21 = 0;
+            while (true) {
+                Unsafe unsafe = o;
+                if (i17 < i16) {
+                    int i22 = i17 + 1;
+                    int i23 = bArr2[i17];
+                    if (i23 < 0) {
+                        i22 = rcf.d(i23, bArr2, i22, aldVar2);
+                        i23 = aldVar2.a;
+                    }
+                    int i24 = i22;
+                    int i25 = i23 >>> 3;
+                    int i26 = i23 & 7;
+                    int i27 = w4fVar.d;
+                    int i28 = w4fVar.c;
+                    if (i25 > i18) {
+                        int i29 = i19 / 3;
+                        if (i25 >= i28 && i25 <= i27) {
+                            i4 = w4fVar.s(i25, i29);
+                        } else {
+                            i4 = -1;
+                        }
+                        i3 = 0;
+                    } else if (i25 >= i28 && i25 <= i27) {
+                        i3 = 0;
+                        i4 = w4fVar.s(i25, 0);
+                    } else {
+                        i3 = 0;
+                        i4 = -1;
+                    }
+                    int i30 = i4;
+                    if (i30 == -1) {
+                        i5 = i23;
+                        obj2 = obj5;
+                        i6 = i21;
+                        i7 = i24;
+                        i8 = i3;
+                    } else {
+                        int[] iArr = w4fVar.a;
+                        int i31 = iArr[i30 + 1];
+                        int i32 = (i31 & 267386880) >>> 20;
+                        int i33 = i23;
+                        long j = i31 & 1048575;
+                        if (i32 <= 17) {
+                            int i34 = iArr[i30 + 2];
+                            int i35 = 1 << (i34 >>> 20);
+                            int i36 = i34 & 1048575;
+                            if (i36 != i20) {
+                                int i37 = 1048575;
+                                i9 = 1;
+                                if (i20 != 1048575) {
+                                    unsafe.putInt(obj5, i20, i21);
+                                    i37 = 1048575;
+                                }
+                                if (i36 != i37) {
+                                    i21 = unsafe.getInt(obj5, i36);
+                                }
+                                i20 = i36;
+                            } else {
+                                i9 = 1;
+                            }
+                            switch (i32) {
+                                case 0:
+                                    i10 = i25;
+                                    if (i26 != i9) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        oaf.c.m(obj5, j, Double.longBitsToDouble(rcf.j(i24, bArr2)));
+                                        i21 |= i35;
+                                        obj5 = obj5;
+                                        i17 = i24 + 8;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 1:
+                                    i10 = i25;
+                                    if (i26 != 5) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        oaf.c.n(obj5, j, Float.intBitsToFloat(rcf.a(i24, bArr2)));
+                                        i17 = i24 + 4;
+                                        i21 |= i35;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 2:
+                                case 3:
+                                    i10 = i25;
+                                    if (i26 != 0) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        i11 = rcf.i(bArr2, i24, aldVar2);
+                                        unsafe.putLong(obj5, j, aldVar2.b);
+                                        i21 |= i35;
+                                        i17 = i11;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 4:
+                                case 11:
+                                    i10 = i25;
+                                    if (i26 != 0) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        int h = rcf.h(bArr2, i24, aldVar2);
+                                        unsafe.putInt(obj5, j, aldVar2.a);
+                                        i21 |= i35;
+                                        i17 = h;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 5:
+                                case 14:
+                                    i10 = i25;
+                                    if (i26 != i9) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        unsafe.putLong(obj5, j, rcf.j(i24, bArr2));
+                                        i17 = i24 + 8;
+                                        i21 |= i35;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 6:
+                                case 13:
+                                    i10 = i25;
+                                    if (i26 != 5) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        unsafe.putInt(obj5, j, rcf.a(i24, bArr2));
+                                        i17 = i24 + 4;
+                                        i21 |= i35;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 7:
+                                    i10 = i25;
+                                    if (i26 != 0) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        i17 = rcf.i(bArr2, i24, aldVar2);
+                                        if (aldVar2.b != 0) {
+                                            z = i9;
+                                        } else {
+                                            z = false;
+                                        }
+                                        oaf.c.o(obj5, j, z);
+                                        i21 |= i35;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 8:
+                                    i10 = i25;
+                                    if (i26 != 2) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        if ((i31 & 536870912) == 0) {
+                                            i17 = rcf.k(bArr2, i24, aldVar2);
+                                        } else {
+                                            i17 = rcf.l(bArr2, i24, aldVar2);
+                                        }
+                                        unsafe.putObject(obj5, j, aldVar2.c);
+                                        i21 |= i35;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 9:
+                                    i10 = i25;
+                                    if (i26 != 2) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        i17 = rcf.g(w4fVar.m(i30), bArr2, i24, i16, aldVar2);
+                                        Object object = unsafe.getObject(obj5, j);
+                                        Object obj6 = aldVar2.c;
+                                        if (object == null) {
+                                            unsafe.putObject(obj5, j, obj6);
+                                        } else {
+                                            unsafe.putObject(obj5, j, mye.b(object, obj6));
+                                        }
+                                        i21 |= i35;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 10:
+                                    i10 = i25;
+                                    if (i26 != 2) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        i17 = rcf.m(bArr2, i24, aldVar2);
+                                        unsafe.putObject(obj5, j, aldVar2.c);
+                                        i21 |= i35;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 12:
+                                    i10 = i25;
+                                    if (i26 != 0) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        i17 = rcf.h(bArr2, i24, aldVar2);
+                                        unsafe.putInt(obj5, j, aldVar2.a);
+                                        i21 |= i35;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 15:
+                                    i10 = i25;
+                                    if (i26 != 0) {
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    } else {
+                                        i17 = rcf.h(bArr2, i24, aldVar2);
+                                        unsafe.putInt(obj5, j, fdf.a(aldVar2.a));
+                                        i21 |= i35;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    }
+                                case 16:
+                                    if (i26 == 0) {
+                                        i11 = rcf.i(bArr2, i24, aldVar2);
+                                        long j2 = aldVar2.b;
+                                        i10 = i25;
+                                        unsafe.putLong(obj5, j, (j2 >>> i9) ^ (-(j2 & 1)));
+                                        i21 |= i35;
+                                        i17 = i11;
+                                        i19 = i30;
+                                        i18 = i10;
+                                        break;
+                                    } else {
+                                        i10 = i25;
+                                        obj3 = obj5;
+                                        obj2 = obj3;
+                                        i6 = i21;
+                                        i7 = i24;
+                                        i8 = i30;
+                                        i25 = i10;
+                                        i5 = i33;
+                                        break;
+                                    }
+                                default:
+                                    obj3 = obj5;
+                                    i10 = i25;
+                                    obj2 = obj3;
+                                    i6 = i21;
+                                    i7 = i24;
+                                    i8 = i30;
+                                    i25 = i10;
+                                    i5 = i33;
+                                    break;
+                            }
+                        } else {
+                            Object obj7 = obj5;
+                            i10 = i25;
+                            if (i32 == 27) {
+                                if (i26 == 2) {
+                                    qze qzeVar = (qze) unsafe.getObject(obj7, j);
+                                    if (!qzeVar.zza()) {
+                                        int size = qzeVar.size();
+                                        if (size == 0) {
+                                            i14 = 10;
+                                        } else {
+                                            i14 = size << 1;
+                                        }
+                                        qzeVar = qzeVar.zza(i14);
+                                        unsafe.putObject(obj7, j, qzeVar);
+                                    }
+                                    i17 = rcf.e(w4fVar.m(i30), i33, bArr2, i24, i16, qzeVar, aldVar2);
+                                    obj5 = obj;
+                                    bArr2 = bArr;
+                                    i16 = i2;
+                                    aldVar2 = aldVar;
+                                    i19 = i30;
+                                    i18 = i10;
+                                } else {
+                                    obj4 = obj;
+                                    i6 = i21;
+                                    i12 = i24;
+                                    i8 = i30;
+                                    i25 = i10;
+                                    i5 = i33;
+                                    i13 = i20;
+                                }
+                            } else {
+                                i5 = i33;
+                                if (i32 <= 49) {
+                                    i6 = i21;
+                                    i13 = i20;
+                                    i25 = i10;
+                                    i15 = w4fVar.i(obj, bArr, i24, i2, i5, i25, i26, i30, i31, i32, j, aldVar);
+                                    obj5 = obj;
+                                    i8 = i30;
+                                    if (i15 == i24) {
+                                        obj2 = obj5;
+                                        i7 = i15;
+                                    } else {
+                                        i16 = i2;
+                                        aldVar2 = aldVar;
+                                        i18 = i25;
+                                        i17 = i15;
+                                        i19 = i8;
+                                        i20 = i13;
+                                        i21 = i6;
+                                        bArr2 = bArr;
+                                    }
+                                } else {
+                                    obj4 = obj;
+                                    i6 = i21;
+                                    i8 = i30;
+                                    i13 = i20;
+                                    i12 = i24;
+                                    i25 = i10;
+                                    if (i32 == 50) {
+                                        if (i26 == 2) {
+                                            w4fVar.o(j, obj4, i8);
+                                            throw null;
+                                        }
+                                    } else {
+                                        i15 = w4fVar.h(obj4, bArr, i12, i2, i5, i25, i26, i31, i32, j, i8, aldVar);
+                                        obj2 = obj4;
+                                        if (i15 == i12) {
+                                            i7 = i15;
+                                        } else {
+                                            w4fVar = this;
+                                            aldVar2 = aldVar;
+                                            i18 = i25;
+                                            i17 = i15;
+                                            obj5 = obj2;
+                                            i19 = i8;
+                                            i20 = i13;
+                                            i21 = i6;
+                                            bArr2 = bArr;
+                                            i16 = i2;
+                                        }
+                                    }
+                                }
+                                i20 = i13;
+                            }
+                            obj2 = obj4;
+                            i7 = i12;
+                            i20 = i13;
+                        }
+                    }
+                    bArr2 = bArr;
+                    aldVar2 = aldVar;
+                    i17 = rcf.c(i5, bArr, i7, i2, B(obj2), aldVar);
+                    obj5 = obj2;
+                    i19 = i8;
+                    i21 = i6;
+                    w4fVar = this;
+                    i16 = i2;
+                    i18 = i25;
+                } else {
+                    int i38 = i16;
+                    int i39 = i20;
+                    int i40 = i21;
+                    Object obj8 = obj5;
+                    if (i39 != 1048575) {
+                        unsafe.putInt(obj8, i39, i40);
+                    }
+                    if (i17 == i38) {
+                        return;
+                    }
+                    throw new IOException("Failed to parse the message.");
+                }
+            }
+        } else {
+            j(obj5, bArr, i, i16, 0, aldVar);
+        }
+    }
+
+    @Override
+    public final void d(txe txeVar, txe txeVar2) {
+        txe txeVar3;
+        txeVar2.getClass();
+        int i = 0;
+        while (true) {
+            int[] iArr = this.a;
+            if (i < iArr.length) {
+                int y = y(i);
+                long j = y & 1048575;
+                int i2 = iArr[i];
+                switch ((y & 267386880) >>> 20) {
+                    case 0:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            cfc cfcVar = oaf.c;
+                            cfcVar.m(txeVar3, j, cfcVar.t(j, txeVar2));
+                            u(txeVar3, i);
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 1:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            cfc cfcVar2 = oaf.c;
+                            cfcVar2.n(txeVar3, j, cfcVar2.r(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 2:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.c.a.putLong(txeVar3, j, oaf.g(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 3:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.c.a.putLong(txeVar3, j, oaf.g(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 4:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.c(j, txeVar3, oaf.b(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 5:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.c.a.putLong(txeVar3, j, oaf.g(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 6:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.c(j, txeVar3, oaf.b(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 7:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            cfc cfcVar3 = oaf.c;
+                            cfcVar3.o(txeVar3, j, cfcVar3.q(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 8:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.d(j, txeVar3, oaf.l(txeVar2, j));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 9:
+                        txeVar3 = txeVar;
+                        p(txeVar3, txeVar2, i);
+                        continue;
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 10:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.d(j, txeVar3, oaf.l(txeVar2, j));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 11:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.c(j, txeVar3, oaf.b(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 12:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.c(j, txeVar3, oaf.b(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 13:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.c(j, txeVar3, oaf.b(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 14:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.c.a.putLong(txeVar3, j, oaf.g(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 15:
+                        txeVar3 = txeVar;
+                        if (r(i, txeVar2)) {
+                            oaf.c(j, txeVar3, oaf.b(j, txeVar2));
+                            u(txeVar3, i);
+                        } else {
+                            continue;
+                        }
+                        i += 3;
+                        txeVar = txeVar3;
+                    case 16:
+                        if (r(i, txeVar2)) {
+                            txeVar3 = txeVar;
+                            oaf.c.a.putLong(txeVar3, j, oaf.g(j, txeVar2));
+                            u(txeVar3, i);
+                            continue;
+                            i += 3;
+                            txeVar = txeVar3;
+                        }
+                        break;
+                    case 17:
+                        p(txeVar, txeVar2, i);
+                        break;
+                    case 18:
+                    case 19:
+                    case 20:
+                    case 21:
+                    case 22:
+                    case 23:
+                    case 24:
+                    case 25:
+                    case 26:
+                    case 27:
+                    case 28:
+                    case 29:
+                    case 30:
+                    case 31:
+                    case 32:
+                    case 33:
+                    case 34:
+                    case 35:
+                    case 36:
+                    case 37:
+                    case 38:
+                    case 39:
+                    case 40:
+                    case 41:
+                    case 42:
+                    case 43:
+                    case 44:
+                    case 45:
+                    case 46:
+                    case 47:
+                    case 48:
+                    case 49:
+                        this.k.a(txeVar, txeVar2, j);
+                        break;
+                    case 50:
+                        Class cls = k7f.a;
+                        Object l = oaf.l(txeVar, j);
+                        Object l2 = oaf.l(txeVar2, j);
+                        this.m.getClass();
+                        oaf.d(j, txeVar, o3f.a(l, l2));
+                        break;
+                    case 51:
+                    case 52:
+                    case 53:
+                    case 54:
+                    case 55:
+                    case 56:
+                    case 57:
+                    case 58:
+                    case 59:
+                        if (q(i2, i, txeVar2)) {
+                            oaf.d(j, txeVar, oaf.l(txeVar2, j));
+                            oaf.c(iArr[i + 2] & 1048575, txeVar, i2);
+                            break;
+                        }
+                        break;
+                    case 60:
+                        v(txeVar, txeVar2, i);
+                        break;
+                    case 61:
+                    case 62:
+                    case 63:
+                    case 64:
+                    case 65:
+                    case 66:
+                    case 67:
+                        if (q(i2, i, txeVar2)) {
+                            oaf.d(j, txeVar, oaf.l(txeVar2, j));
+                            oaf.c(iArr[i + 2] & 1048575, txeVar, i2);
+                            break;
+                        }
+                        break;
+                    case 68:
+                        v(txeVar, txeVar2, i);
+                        break;
+                }
+                txeVar3 = txeVar;
+                i += 3;
+                txeVar = txeVar3;
+            } else {
+                k7f.h(this.l, txeVar, txeVar2);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void e(Object obj, ved vedVar) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        vedVar.getClass();
+        rte rteVar = (rte) vedVar.b;
+        boolean z = this.f;
+        r9f r9fVar = this.l;
+        o3f o3fVar = this.m;
+        int[] iArr = this.a;
+        int i5 = 1;
+        int i6 = 1048575;
+        if (z) {
+            int length = iArr.length;
+            for (int i7 = 0; i7 < length; i7 += 3) {
+                int y = y(i7);
+                int i8 = iArr[i7];
+                switch ((y & 267386880) >>> 20) {
+                    case 0:
+                        if (r(i7, obj)) {
+                            long doubleToRawLongBits = Double.doubleToRawLongBits(oaf.c.t(y & 1048575, obj));
+                            rteVar.c(i8, 1);
+                            rteVar.j(doubleToRawLongBits);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 1:
+                        if (r(i7, obj)) {
+                            int floatToRawIntBits = Float.floatToRawIntBits(oaf.c.r(y & 1048575, obj));
+                            rteVar.c(i8, 5);
+                            rteVar.l(floatToRawIntBits);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 2:
+                        if (r(i7, obj)) {
+                            long g = oaf.g(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.d(g);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 3:
+                        if (r(i7, obj)) {
+                            long g2 = oaf.g(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.d(g2);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 4:
+                        if (r(i7, obj)) {
+                            int b = oaf.b(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.b(b);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 5:
+                        if (r(i7, obj)) {
+                            long g3 = oaf.g(y & 1048575, obj);
+                            rteVar.c(i8, 1);
+                            rteVar.j(g3);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 6:
+                        if (r(i7, obj)) {
+                            int b2 = oaf.b(y & 1048575, obj);
+                            rteVar.c(i8, 5);
+                            rteVar.l(b2);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 7:
+                        if (r(i7, obj)) {
+                            boolean q = oaf.c.q(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.a(q ? (byte) 1 : (byte) 0);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 8:
+                        if (r(i7, obj)) {
+                            n(i8, oaf.l(obj, y & 1048575), vedVar);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 9:
+                        if (r(i7, obj)) {
+                            vedVar.b(i8, oaf.l(obj, y & 1048575), m(i7));
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 10:
+                        if (r(i7, obj)) {
+                            vedVar.c(i8, (xse) oaf.l(obj, y & 1048575));
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 11:
+                        if (r(i7, obj)) {
+                            int b3 = oaf.b(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.g(b3);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 12:
+                        if (r(i7, obj)) {
+                            int b4 = oaf.b(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.b(b4);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 13:
+                        if (r(i7, obj)) {
+                            int b5 = oaf.b(y & 1048575, obj);
+                            rteVar.c(i8, 5);
+                            rteVar.l(b5);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 14:
+                        if (r(i7, obj)) {
+                            long g4 = oaf.g(y & 1048575, obj);
+                            rteVar.c(i8, 1);
+                            rteVar.j(g4);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 15:
+                        if (r(i7, obj)) {
+                            int b6 = oaf.b(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.g((b6 << 1) ^ (b6 >> 31));
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 16:
+                        if (r(i7, obj)) {
+                            long g5 = oaf.g(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.d((g5 << 1) ^ (g5 >> 63));
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 17:
+                        if (r(i7, obj)) {
+                            vedVar.d(i8, oaf.l(obj, y & 1048575), m(i7));
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 18:
+                        k7f.g(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 19:
+                        k7f.n(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 20:
+                        k7f.q(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 21:
+                        k7f.s(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 22:
+                        k7f.B(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 23:
+                        k7f.w(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 24:
+                        k7f.G(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 25:
+                        k7f.J(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 26:
+                        k7f.e(i8, (List) oaf.l(obj, y & 1048575), vedVar);
+                        break;
+                    case 27:
+                        k7f.f(i8, (List) oaf.l(obj, y & 1048575), vedVar, m(i7));
+                        break;
+                    case 28:
+                        k7f.l(i8, (List) oaf.l(obj, y & 1048575), vedVar);
+                        break;
+                    case 29:
+                        k7f.E(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 30:
+                        k7f.I(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 31:
+                        k7f.H(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 32:
+                        k7f.y(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 33:
+                        k7f.F(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 34:
+                        k7f.u(i8, (List) oaf.l(obj, y & 1048575), vedVar, false);
+                        break;
+                    case 35:
+                        k7f.g(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 36:
+                        k7f.n(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 37:
+                        k7f.q(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 38:
+                        k7f.s(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 39:
+                        k7f.B(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 40:
+                        k7f.w(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 41:
+                        k7f.G(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 42:
+                        k7f.J(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 43:
+                        k7f.E(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 44:
+                        k7f.I(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 45:
+                        k7f.H(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 46:
+                        k7f.y(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 47:
+                        k7f.F(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 48:
+                        k7f.u(i8, (List) oaf.l(obj, y & 1048575), vedVar, true);
+                        break;
+                    case 49:
+                        k7f.m(i8, (List) oaf.l(obj, y & 1048575), vedVar, m(i7));
+                        break;
+                    case 50:
+                        if (oaf.l(obj, y & 1048575) != null) {
+                            Object t = t(i7);
+                            o3fVar.getClass();
+                            if (t != null) {
+                                hic.d();
+                                return;
+                            }
+                            throw new NoSuchMethodError();
+                        }
+                        break;
+                    case 51:
+                        if (q(i8, i7, obj)) {
+                            long doubleToRawLongBits2 = Double.doubleToRawLongBits(((Double) oaf.l(obj, y & 1048575)).doubleValue());
+                            rteVar.c(i8, 1);
+                            rteVar.j(doubleToRawLongBits2);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 52:
+                        if (q(i8, i7, obj)) {
+                            int floatToRawIntBits2 = Float.floatToRawIntBits(((Float) oaf.l(obj, y & 1048575)).floatValue());
+                            rteVar.c(i8, 5);
+                            rteVar.l(floatToRawIntBits2);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 53:
+                        if (q(i8, i7, obj)) {
+                            long A = A(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.d(A);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 54:
+                        if (q(i8, i7, obj)) {
+                            long A2 = A(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.d(A2);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 55:
+                        if (q(i8, i7, obj)) {
+                            int z2 = z(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.b(z2);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 56:
+                        if (q(i8, i7, obj)) {
+                            long A3 = A(y & 1048575, obj);
+                            rteVar.c(i8, 1);
+                            rteVar.j(A3);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 57:
+                        if (q(i8, i7, obj)) {
+                            int z3 = z(y & 1048575, obj);
+                            rteVar.c(i8, 5);
+                            rteVar.l(z3);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 58:
+                        if (q(i8, i7, obj)) {
+                            boolean booleanValue = ((Boolean) oaf.l(obj, y & 1048575)).booleanValue();
+                            rteVar.c(i8, 0);
+                            rteVar.a(booleanValue ? (byte) 1 : (byte) 0);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 59:
+                        if (q(i8, i7, obj)) {
+                            n(i8, oaf.l(obj, y & 1048575), vedVar);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 60:
+                        if (q(i8, i7, obj)) {
+                            vedVar.b(i8, oaf.l(obj, y & 1048575), m(i7));
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 61:
+                        if (q(i8, i7, obj)) {
+                            vedVar.c(i8, (xse) oaf.l(obj, y & 1048575));
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 62:
+                        if (q(i8, i7, obj)) {
+                            int z4 = z(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.g(z4);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 63:
+                        if (q(i8, i7, obj)) {
+                            int z5 = z(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.b(z5);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 64:
+                        if (q(i8, i7, obj)) {
+                            int z6 = z(y & 1048575, obj);
+                            rteVar.c(i8, 5);
+                            rteVar.l(z6);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 65:
+                        if (q(i8, i7, obj)) {
+                            long A4 = A(y & 1048575, obj);
+                            rteVar.c(i8, 1);
+                            rteVar.j(A4);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 66:
+                        if (q(i8, i7, obj)) {
+                            int z7 = z(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.g((z7 << 1) ^ (z7 >> 31));
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 67:
+                        if (q(i8, i7, obj)) {
+                            long A5 = A(y & 1048575, obj);
+                            rteVar.c(i8, 0);
+                            rteVar.d((A5 << 1) ^ (A5 >> 63));
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 68:
+                        if (q(i8, i7, obj)) {
+                            vedVar.d(i8, oaf.l(obj, y & 1048575), m(i7));
+                            break;
+                        } else {
+                            break;
+                        }
+                }
+            }
+            r9fVar.getClass();
+            ((txe) obj).zzb.c(vedVar);
+            return;
+        }
+        int length2 = iArr.length;
+        int i9 = 0;
+        int i10 = 0;
+        int i11 = 1048575;
+        while (i9 < length2) {
+            int y2 = y(i9);
+            int i12 = iArr[i9];
+            int i13 = i6;
+            int i14 = (y2 & 267386880) >>> 20;
+            int i15 = i5;
+            Unsafe unsafe = o;
+            if (i14 <= 17) {
+                int i16 = iArr[i9 + 2];
+                i = length2;
+                int i17 = i16 & i13;
+                if (i17 != i11) {
+                    i10 = unsafe.getInt(obj, i17);
+                    i11 = i17;
+                }
+                i2 = i15 << (i16 >>> 20);
+            } else {
+                i = length2;
+                i2 = 0;
+            }
+            int i18 = i2;
+            r9f r9fVar2 = r9fVar;
+            long j = y2 & i13;
+            switch (i14) {
+                case 0:
+                    if ((i10 & i18) != 0) {
+                        long doubleToRawLongBits3 = Double.doubleToRawLongBits(oaf.c.t(j, obj));
+                        i3 = 1;
+                        rteVar.c(i12, 1);
+                        rteVar.j(doubleToRawLongBits3);
+                        break;
+                    }
+                    i3 = 1;
+                    break;
+                case 1:
+                    if ((i10 & i18) != 0) {
+                        int floatToRawIntBits3 = Float.floatToRawIntBits(oaf.c.r(j, obj));
+                        rteVar.c(i12, 5);
+                        rteVar.l(floatToRawIntBits3);
+                    }
+                    i3 = 1;
+                    break;
+                case 2:
+                    if ((i10 & i18) != 0) {
+                        long j2 = unsafe.getLong(obj, j);
+                        rteVar.c(i12, 0);
+                        rteVar.d(j2);
+                    }
+                    i3 = 1;
+                    break;
+                case 3:
+                    if ((i10 & i18) != 0) {
+                        long j3 = unsafe.getLong(obj, j);
+                        rteVar.c(i12, 0);
+                        rteVar.d(j3);
+                    }
+                    i3 = 1;
+                    break;
+                case 4:
+                    if ((i10 & i18) != 0) {
+                        int i19 = unsafe.getInt(obj, j);
+                        rteVar.c(i12, 0);
+                        rteVar.b(i19);
+                    }
+                    i3 = 1;
+                    break;
+                case 5:
+                    if ((i10 & i18) != 0) {
+                        long j4 = unsafe.getLong(obj, j);
+                        rteVar.c(i12, 1);
+                        rteVar.j(j4);
+                    }
+                    i3 = 1;
+                    break;
+                case 6:
+                    if ((i10 & i18) != 0) {
+                        int i20 = unsafe.getInt(obj, j);
+                        rteVar.c(i12, 5);
+                        rteVar.l(i20);
+                    }
+                    i3 = 1;
+                    break;
+                case 7:
+                    if ((i10 & i18) != 0) {
+                        boolean q2 = oaf.c.q(j, obj);
+                        rteVar.c(i12, 0);
+                        rteVar.a(q2 ? (byte) 1 : (byte) 0);
+                    }
+                    i3 = 1;
+                    break;
+                case 8:
+                    if ((i10 & i18) != 0) {
+                        n(i12, unsafe.getObject(obj, j), vedVar);
+                    }
+                    i3 = 1;
+                    break;
+                case 9:
+                    if ((i10 & i18) != 0) {
+                        vedVar.b(i12, unsafe.getObject(obj, j), m(i9));
+                    }
+                    i3 = 1;
+                    break;
+                case 10:
+                    if ((i10 & i18) != 0) {
+                        vedVar.c(i12, (xse) unsafe.getObject(obj, j));
+                    }
+                    i3 = 1;
+                    break;
+                case 11:
+                    if ((i10 & i18) != 0) {
+                        int i21 = unsafe.getInt(obj, j);
+                        rteVar.c(i12, 0);
+                        rteVar.g(i21);
+                    }
+                    i3 = 1;
+                    break;
+                case 12:
+                    if ((i10 & i18) != 0) {
+                        int i22 = unsafe.getInt(obj, j);
+                        rteVar.c(i12, 0);
+                        rteVar.b(i22);
+                    }
+                    i3 = 1;
+                    break;
+                case 13:
+                    if ((i10 & i18) != 0) {
+                        int i23 = unsafe.getInt(obj, j);
+                        rteVar.c(i12, 5);
+                        rteVar.l(i23);
+                    }
+                    i3 = 1;
+                    break;
+                case 14:
+                    if ((i10 & i18) != 0) {
+                        long j5 = unsafe.getLong(obj, j);
+                        rteVar.c(i12, 1);
+                        rteVar.j(j5);
+                    }
+                    i3 = 1;
+                    break;
+                case 15:
+                    if ((i10 & i18) != 0) {
+                        int i24 = unsafe.getInt(obj, j);
+                        rteVar.c(i12, 0);
+                        rteVar.g((i24 << 1) ^ (i24 >> 31));
+                    }
+                    i3 = 1;
+                    break;
+                case 16:
+                    if ((i10 & i18) != 0) {
+                        long j6 = unsafe.getLong(obj, j);
+                        rteVar.c(i12, 0);
+                        rteVar.d((j6 << 1) ^ (j6 >> 63));
+                    }
+                    i3 = 1;
+                    break;
+                case 17:
+                    if ((i10 & i18) != 0) {
+                        vedVar.d(i12, unsafe.getObject(obj, j), m(i9));
+                    }
+                    i3 = 1;
+                    break;
+                case 18:
+                    k7f.g(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 19:
+                    k7f.n(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 20:
+                    k7f.q(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 21:
+                    k7f.s(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 22:
+                    k7f.B(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 23:
+                    k7f.w(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 24:
+                    k7f.G(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 25:
+                    k7f.J(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 26:
+                    k7f.e(iArr[i9], (List) unsafe.getObject(obj, j), vedVar);
+                    i3 = 1;
+                    break;
+                case 27:
+                    k7f.f(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, m(i9));
+                    i3 = 1;
+                    break;
+                case 28:
+                    k7f.l(iArr[i9], (List) unsafe.getObject(obj, j), vedVar);
+                    i3 = 1;
+                    break;
+                case 29:
+                    k7f.E(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 30:
+                    k7f.I(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 31:
+                    k7f.H(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 32:
+                    k7f.y(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 33:
+                    k7f.F(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 34:
+                    k7f.u(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, false);
+                    i3 = 1;
+                    break;
+                case 35:
+                    boolean z8 = i15;
+                    k7f.g(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z8);
+                    i4 = z8;
+                    i3 = i4;
+                    break;
+                case 36:
+                    boolean z9 = i15;
+                    k7f.n(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z9);
+                    i4 = z9;
+                    i3 = i4;
+                    break;
+                case 37:
+                    boolean z10 = i15;
+                    k7f.q(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z10);
+                    i4 = z10;
+                    i3 = i4;
+                    break;
+                case 38:
+                    boolean z11 = i15;
+                    k7f.s(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z11);
+                    i4 = z11;
+                    i3 = i4;
+                    break;
+                case 39:
+                    boolean z12 = i15;
+                    k7f.B(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z12);
+                    i4 = z12;
+                    i3 = i4;
+                    break;
+                case 40:
+                    boolean z13 = i15;
+                    k7f.w(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z13);
+                    i4 = z13;
+                    i3 = i4;
+                    break;
+                case 41:
+                    boolean z14 = i15;
+                    k7f.G(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z14);
+                    i4 = z14;
+                    i3 = i4;
+                    break;
+                case 42:
+                    boolean z15 = i15;
+                    k7f.J(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z15);
+                    i4 = z15;
+                    i3 = i4;
+                    break;
+                case 43:
+                    boolean z16 = i15;
+                    k7f.E(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z16);
+                    i4 = z16;
+                    i3 = i4;
+                    break;
+                case 44:
+                    boolean z17 = i15;
+                    k7f.I(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z17);
+                    i4 = z17;
+                    i3 = i4;
+                    break;
+                case 45:
+                    boolean z18 = i15;
+                    k7f.H(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z18);
+                    i4 = z18;
+                    i3 = i4;
+                    break;
+                case 46:
+                    boolean z19 = i15;
+                    k7f.y(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z19);
+                    i4 = z19;
+                    i3 = i4;
+                    break;
+                case 47:
+                    boolean z20 = i15;
+                    k7f.F(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, z20);
+                    i4 = z20;
+                    i3 = i4;
+                    break;
+                case 48:
+                    i4 = 1;
+                    k7f.u(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, true);
+                    i3 = i4;
+                    break;
+                case 49:
+                    k7f.m(iArr[i9], (List) unsafe.getObject(obj, j), vedVar, m(i9));
+                    i3 = 1;
+                    break;
+                case 50:
+                    if (unsafe.getObject(obj, j) != null) {
+                        Object t2 = t(i9);
+                        o3fVar.getClass();
+                        if (t2 != null) {
+                            hic.d();
+                            return;
+                        }
+                        throw new NoSuchMethodError();
+                    }
+                    i3 = 1;
+                    break;
+                case 51:
+                    if (q(i12, i9, obj)) {
+                        long doubleToRawLongBits4 = Double.doubleToRawLongBits(((Double) oaf.l(obj, j)).doubleValue());
+                        rteVar.c(i12, 1);
+                        rteVar.j(doubleToRawLongBits4);
+                    }
+                    i3 = 1;
+                    break;
+                case 52:
+                    if (q(i12, i9, obj)) {
+                        int floatToRawIntBits4 = Float.floatToRawIntBits(((Float) oaf.l(obj, j)).floatValue());
+                        rteVar.c(i12, 5);
+                        rteVar.l(floatToRawIntBits4);
+                    }
+                    i3 = 1;
+                    break;
+                case 53:
+                    if (q(i12, i9, obj)) {
+                        long A6 = A(j, obj);
+                        rteVar.c(i12, 0);
+                        rteVar.d(A6);
+                    }
+                    i3 = 1;
+                    break;
+                case 54:
+                    if (q(i12, i9, obj)) {
+                        long A7 = A(j, obj);
+                        rteVar.c(i12, 0);
+                        rteVar.d(A7);
+                    }
+                    i3 = 1;
+                    break;
+                case 55:
+                    if (q(i12, i9, obj)) {
+                        int z21 = z(j, obj);
+                        rteVar.c(i12, 0);
+                        rteVar.b(z21);
+                    }
+                    i3 = 1;
+                    break;
+                case 56:
+                    if (q(i12, i9, obj)) {
+                        long A8 = A(j, obj);
+                        rteVar.c(i12, 1);
+                        rteVar.j(A8);
+                    }
+                    i3 = 1;
+                    break;
+                case 57:
+                    if (q(i12, i9, obj)) {
+                        int z22 = z(j, obj);
+                        rteVar.c(i12, 5);
+                        rteVar.l(z22);
+                    }
+                    i3 = 1;
+                    break;
+                case 58:
+                    if (q(i12, i9, obj)) {
+                        boolean booleanValue2 = ((Boolean) oaf.l(obj, j)).booleanValue();
+                        rteVar.c(i12, 0);
+                        rteVar.a(booleanValue2 ? (byte) 1 : (byte) 0);
+                    }
+                    i3 = 1;
+                    break;
+                case 59:
+                    if (q(i12, i9, obj)) {
+                        n(i12, unsafe.getObject(obj, j), vedVar);
+                    }
+                    i3 = 1;
+                    break;
+                case 60:
+                    if (q(i12, i9, obj)) {
+                        vedVar.b(i12, unsafe.getObject(obj, j), m(i9));
+                    }
+                    i3 = 1;
+                    break;
+                case 61:
+                    if (q(i12, i9, obj)) {
+                        vedVar.c(i12, (xse) unsafe.getObject(obj, j));
+                    }
+                    i3 = 1;
+                    break;
+                case 62:
+                    if (q(i12, i9, obj)) {
+                        int z23 = z(j, obj);
+                        rteVar.c(i12, 0);
+                        rteVar.g(z23);
+                    }
+                    i3 = 1;
+                    break;
+                case 63:
+                    if (q(i12, i9, obj)) {
+                        int z24 = z(j, obj);
+                        rteVar.c(i12, 0);
+                        rteVar.b(z24);
+                    }
+                    i3 = 1;
+                    break;
+                case 64:
+                    if (q(i12, i9, obj)) {
+                        int z25 = z(j, obj);
+                        rteVar.c(i12, 5);
+                        rteVar.l(z25);
+                    }
+                    i3 = 1;
+                    break;
+                case 65:
+                    if (q(i12, i9, obj)) {
+                        long A9 = A(j, obj);
+                        rteVar.c(i12, i15);
+                        rteVar.j(A9);
+                    }
+                    i3 = 1;
+                    break;
+                case 66:
+                    if (q(i12, i9, obj)) {
+                        int z26 = z(j, obj);
+                        rteVar.c(i12, 0);
+                        rteVar.g((z26 << 1) ^ (z26 >> 31));
+                    }
+                    i3 = i15;
+                    break;
+                case 67:
+                    if (q(i12, i9, obj)) {
+                        long A10 = A(j, obj);
+                        rteVar.c(i12, 0);
+                        rteVar.d((A10 << i15) ^ (A10 >> 63));
+                    }
+                    i3 = i15;
+                    break;
+                case 68:
+                    if (q(i12, i9, obj)) {
+                        vedVar.d(i12, unsafe.getObject(obj, j), m(i9));
+                    }
+                    i3 = i15;
+                    break;
+                default:
+                    i3 = i15;
+                    break;
+            }
+            i9 += 3;
+            r9fVar = r9fVar2;
+            i5 = i3;
+            i6 = i13;
+            length2 = i;
+        }
+        r9fVar.getClass();
+        ((txe) obj).zzb.c(vedVar);
+    }
+
+    @Override
+    public final boolean f(defpackage.txe r12, defpackage.txe r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w4f.f(txe, txe):boolean");
+    }
+
+    @Override
+    public final int g(defpackage.txe r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w4f.g(txe):int");
+    }
+
+    public final int h(Object obj, byte[] bArr, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j, int i8, ald aldVar) {
+        int i9;
+        int i10;
+        int i11;
+        long j2 = this.a[i8 + 2] & 1048575;
+        Object obj2 = null;
+        boolean z = true;
+        Unsafe unsafe = o;
+        switch (i7) {
+            case 51:
+                i9 = i;
+                if (i5 == 1) {
+                    unsafe.putObject(obj, j, Double.valueOf(Double.longBitsToDouble(rcf.j(i9, bArr))));
+                    i11 = i9 + 8;
+                    unsafe.putInt(obj, j2, i4);
+                    return i11;
+                }
+                return i9;
+            case 52:
+                i10 = i;
+                if (i5 == 5) {
+                    unsafe.putObject(obj, j, Float.valueOf(Float.intBitsToFloat(rcf.a(i10, bArr))));
+                    i11 = i10 + 4;
+                    unsafe.putInt(obj, j2, i4);
+                    return i11;
+                }
+                return i10;
+            case 53:
+            case 54:
+                if (i5 != 0) {
+                    return i;
+                }
+                i11 = rcf.i(bArr, i, aldVar);
+                unsafe.putObject(obj, j, Long.valueOf(aldVar.b));
+                unsafe.putInt(obj, j2, i4);
+                return i11;
+            case 55:
+            case 62:
+                if (i5 != 0) {
+                    return i;
+                }
+                i11 = rcf.h(bArr, i, aldVar);
+                unsafe.putObject(obj, j, Integer.valueOf(aldVar.a));
+                unsafe.putInt(obj, j2, i4);
+                return i11;
+            case 56:
+            case 65:
+                i9 = i;
+                if (i5 == 1) {
+                    unsafe.putObject(obj, j, Long.valueOf(rcf.j(i9, bArr)));
+                    i11 = i9 + 8;
+                    unsafe.putInt(obj, j2, i4);
+                    return i11;
+                }
+                return i9;
+            case 57:
+            case 64:
+                i10 = i;
+                if (i5 == 5) {
+                    unsafe.putObject(obj, j, Integer.valueOf(rcf.a(i10, bArr)));
+                    i11 = i10 + 4;
+                    unsafe.putInt(obj, j2, i4);
+                    return i11;
+                }
+                return i10;
+            case 58:
+                if (i5 != 0) {
+                    return i;
+                }
+                i11 = rcf.i(bArr, i, aldVar);
+                if (aldVar.b == 0) {
+                    z = false;
+                }
+                unsafe.putObject(obj, j, Boolean.valueOf(z));
+                unsafe.putInt(obj, j2, i4);
+                return i11;
+            case 59:
+                if (i5 != 2) {
+                    return i;
+                }
+                int h = rcf.h(bArr, i, aldVar);
+                int i12 = aldVar.a;
+                if (i12 == 0) {
+                    unsafe.putObject(obj, j, "");
+                } else {
+                    if ((i6 & 536870912) != 0) {
+                        if (!vaf.a.c(h, h + i12, bArr)) {
+                            throw lze.c();
+                        }
+                    }
+                    unsafe.putObject(obj, j, new String(bArr, h, i12, mye.a));
+                    h += i12;
+                }
+                unsafe.putInt(obj, j2, i4);
+                return h;
+            case 60:
+                if (i5 != 2) {
+                    return i;
+                }
+                int g = rcf.g(m(i8), bArr, i, i2, aldVar);
+                if (unsafe.getInt(obj, j2) == i4) {
+                    obj2 = unsafe.getObject(obj, j);
+                }
+                Object obj3 = aldVar.c;
+                if (obj2 == null) {
+                    unsafe.putObject(obj, j, obj3);
+                } else {
+                    unsafe.putObject(obj, j, mye.b(obj2, obj3));
+                }
+                unsafe.putInt(obj, j2, i4);
+                return g;
+            case 61:
+                if (i5 != 2) {
+                    return i;
+                }
+                i11 = rcf.m(bArr, i, aldVar);
+                unsafe.putObject(obj, j, aldVar.c);
+                unsafe.putInt(obj, j2, i4);
+                return i11;
+            case 63:
+                if (i5 != 0) {
+                    return i;
+                }
+                int h2 = rcf.h(bArr, i, aldVar);
+                int i13 = aldVar.a;
+                hde w = w(i8);
+                if (w != null && !w.a(i13)) {
+                    B(obj).a(i3, Long.valueOf(i13));
+                    return h2;
+                }
+                unsafe.putObject(obj, j, Integer.valueOf(i13));
+                i11 = h2;
+                unsafe.putInt(obj, j2, i4);
+                return i11;
+            case 66:
+                if (i5 != 0) {
+                    return i;
+                }
+                i11 = rcf.h(bArr, i, aldVar);
+                unsafe.putObject(obj, j, Integer.valueOf(fdf.a(aldVar.a)));
+                unsafe.putInt(obj, j2, i4);
+                return i11;
+            case 67:
+                if (i5 != 0) {
+                    return i;
+                }
+                i11 = rcf.i(bArr, i, aldVar);
+                long j3 = aldVar.b;
+                unsafe.putObject(obj, j, Long.valueOf((j3 >>> 1) ^ (-(j3 & 1))));
+                unsafe.putInt(obj, j2, i4);
+                return i11;
+            case 68:
+                if (i5 == 3) {
+                    i11 = rcf.f(m(i8), bArr, i, i2, (i3 & (-8)) | 4, aldVar);
+                    if (unsafe.getInt(obj, j2) == i4) {
+                        obj2 = unsafe.getObject(obj, j);
+                    }
+                    Object obj4 = aldVar.c;
+                    if (obj2 == null) {
+                        unsafe.putObject(obj, j, obj4);
+                    } else {
+                        unsafe.putObject(obj, j, mye.b(obj2, obj4));
+                    }
+                    unsafe.putInt(obj, j2, i4);
+                    return i11;
+                }
+                return i;
+            default:
+                return i;
+        }
+    }
+
+    public final int i(java.lang.Object r13, byte[] r14, int r15, int r16, int r17, int r18, int r19, int r20, long r21, int r23, long r24, defpackage.ald r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w4f.i(java.lang.Object, byte[], int, int, int, int, int, int, long, int, long, ald):int");
+    }
+
+    public final int j(Object obj, byte[] bArr, int i, int i2, int i3, ald aldVar) {
+        int i4;
+        Unsafe unsafe;
+        int[] iArr;
+        int i5;
+        w4f w4fVar;
+        Object obj2;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        int i11;
+        int[] iArr2;
+        int i12;
+        int i13;
+        Unsafe unsafe2;
+        byte[] bArr2;
+        ald aldVar2;
+        int i14;
+        int i15;
+        byte[] bArr3;
+        int i16;
+        Object obj3;
+        int i17;
+        int i18;
+        int i19;
+        int h;
+        w4f w4fVar2 = this;
+        Object obj4 = obj;
+        byte[] bArr4 = bArr;
+        int i20 = i2;
+        ald aldVar3 = aldVar;
+        int i21 = i;
+        int i22 = -1;
+        int i23 = 0;
+        int i24 = 0;
+        int i25 = 1048575;
+        int i26 = 0;
+        while (true) {
+            int[] iArr3 = w4fVar2.a;
+            Unsafe unsafe3 = o;
+            if (i21 < i20) {
+                int i27 = i21 + 1;
+                int i28 = bArr4[i21];
+                if (i28 < 0) {
+                    i27 = rcf.d(i28, bArr4, i27, aldVar3);
+                    i28 = aldVar3.a;
+                }
+                int i29 = i27;
+                int i30 = i28;
+                int i31 = i30 >>> 3;
+                int i32 = i30 & 7;
+                int i33 = w4fVar2.d;
+                int i34 = w4fVar2.c;
+                if (i31 > i22) {
+                    i7 = (i31 < i34 || i31 > i33) ? -1 : w4fVar2.s(i31, i23 / 3);
+                    i6 = 0;
+                } else if (i31 < i34 || i31 > i33) {
+                    i6 = 0;
+                    i7 = -1;
+                } else {
+                    i6 = 0;
+                    i7 = w4fVar2.s(i31, 0);
+                }
+                if (i7 == -1) {
+                    iArr = iArr3;
+                    i8 = i30;
+                    i4 = i25;
+                    unsafe = unsafe3;
+                    i5 = i6;
+                    i9 = i31;
+                    w4fVar = w4fVar2;
+                    obj2 = obj4;
+                    i10 = i29;
+                    i11 = i5;
+                } else {
+                    int i35 = iArr3[i7 + 1];
+                    int i36 = (i35 & 267386880) >>> 20;
+                    long j = i35 & 1048575;
+                    if (i36 <= 17) {
+                        int i37 = iArr3[i7 + 2];
+                        int i38 = 1 << (i37 >>> 20);
+                        int i39 = i37 & 1048575;
+                        if (i39 != i25) {
+                            iArr2 = iArr3;
+                            if (i25 != 1048575) {
+                                unsafe3.putInt(obj4, i25, i26);
+                            }
+                            i13 = i39;
+                            i12 = unsafe3.getInt(obj4, i39);
+                        } else {
+                            iArr2 = iArr3;
+                            i12 = i26;
+                            i13 = i25;
+                        }
+                        switch (i36) {
+                            case 0:
+                                bArr2 = bArr;
+                                i8 = i30;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i14 = i29;
+                                if (i32 == 1) {
+                                    oaf.c.m(obj4, j, Double.longBitsToDouble(rcf.j(i14, bArr2)));
+                                    i21 = i14 + 8;
+                                    int i40 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr2;
+                                    i25 = i40;
+                                    i20 = i2;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    int i41 = i14;
+                                    obj2 = obj4;
+                                    i10 = i41;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 1:
+                                bArr2 = bArr;
+                                i8 = i30;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i14 = i29;
+                                if (i32 == 5) {
+                                    oaf.c.n(obj4, j, Float.intBitsToFloat(rcf.a(i14, bArr2)));
+                                    i21 = i14 + 4;
+                                    int i402 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr2;
+                                    i25 = i402;
+                                    i20 = i2;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    int i412 = i14;
+                                    obj2 = obj4;
+                                    i10 = i412;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 2:
+                            case 3:
+                                i8 = i30;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i14 = i29;
+                                if (i32 == 0) {
+                                    int i42 = rcf.i(bArr, i14, aldVar2);
+                                    unsafe2.putLong(obj4, j, aldVar2.b);
+                                    int i43 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr;
+                                    i25 = i43;
+                                    i20 = i2;
+                                    i21 = i42;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    int i4122 = i14;
+                                    obj2 = obj4;
+                                    i10 = i4122;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 4:
+                            case 11:
+                                i8 = i30;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i14 = i29;
+                                if (i32 == 0) {
+                                    int h2 = rcf.h(bArr, i14, aldVar2);
+                                    unsafe2.putInt(obj4, j, aldVar2.a);
+                                    int i44 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr;
+                                    i25 = i44;
+                                    i20 = i2;
+                                    i21 = h2;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    int i41222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i41222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 5:
+                            case 14:
+                                bArr2 = bArr;
+                                i8 = i30;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i14 = i29;
+                                if (i32 == 1) {
+                                    unsafe2.putLong(obj4, j, rcf.j(i14, bArr2));
+                                    i21 = i14 + 8;
+                                    int i4022 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr2;
+                                    i25 = i4022;
+                                    i20 = i2;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    int i412222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i412222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 6:
+                            case 13:
+                                bArr2 = bArr;
+                                i8 = i30;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i14 = i29;
+                                if (i32 == 5) {
+                                    unsafe2.putInt(obj4, j, rcf.a(i14, bArr2));
+                                    i21 = i14 + 4;
+                                    int i40222 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr2;
+                                    i25 = i40222;
+                                    i20 = i2;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    int i4122222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i4122222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 7:
+                                bArr2 = bArr;
+                                i8 = i30;
+                                i15 = i29;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                if (i32 == 0) {
+                                    i21 = rcf.i(bArr2, i15, aldVar2);
+                                    oaf.c.o(obj4, j, aldVar2.b != 0);
+                                    int i402222 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr2;
+                                    i25 = i402222;
+                                    i20 = i2;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    i14 = i15;
+                                    int i41222222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i41222222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 8:
+                                bArr2 = bArr;
+                                i8 = i30;
+                                i15 = i29;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                if (i32 == 2) {
+                                    if ((i35 & 536870912) == 0) {
+                                        i21 = rcf.k(bArr2, i15, aldVar2);
+                                    } else {
+                                        i21 = rcf.l(bArr2, i15, aldVar2);
+                                    }
+                                    unsafe2.putObject(obj4, j, aldVar2.c);
+                                    int i4022222 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr2;
+                                    i25 = i4022222;
+                                    i20 = i2;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    i14 = i15;
+                                    int i412222222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i412222222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 9:
+                                bArr3 = bArr;
+                                i8 = i30;
+                                i15 = i29;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i16 = i2;
+                                if (i32 == 2) {
+                                    i21 = rcf.g(w4fVar2.m(i11), bArr3, i15, i16, aldVar2);
+                                    if ((i12 & i38) == 0) {
+                                        unsafe2.putObject(obj4, j, aldVar2.c);
+                                    } else {
+                                        unsafe2.putObject(obj4, j, mye.b(unsafe2.getObject(obj4, j), aldVar2.c));
+                                    }
+                                    int i45 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr3;
+                                    i25 = i45;
+                                    i20 = i16;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    i14 = i15;
+                                    int i4122222222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i4122222222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 10:
+                                bArr3 = bArr;
+                                i8 = i30;
+                                i15 = i29;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i16 = i2;
+                                if (i32 == 2) {
+                                    i21 = rcf.m(bArr3, i15, aldVar2);
+                                    unsafe2.putObject(obj4, j, aldVar2.c);
+                                    int i452 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr3;
+                                    i25 = i452;
+                                    i20 = i16;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    i14 = i15;
+                                    int i41222222222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i41222222222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 12:
+                                bArr3 = bArr;
+                                i8 = i30;
+                                i15 = i29;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i16 = i2;
+                                if (i32 == 0) {
+                                    i21 = rcf.h(bArr3, i15, aldVar2);
+                                    int i46 = aldVar2.a;
+                                    hde w = w4fVar2.w(i11);
+                                    if (w != null && !w.a(i46)) {
+                                        B(obj4).a(i8, Long.valueOf(i46));
+                                        bArr4 = bArr3;
+                                        i20 = i16;
+                                        i23 = i11;
+                                        i25 = i13;
+                                        i26 = i12;
+                                        i24 = i8;
+                                        i22 = i31;
+                                        aldVar3 = aldVar2;
+                                        break;
+                                    } else {
+                                        unsafe2.putInt(obj4, j, i46);
+                                        int i4522 = i13;
+                                        i26 = i12 | i38;
+                                        bArr4 = bArr3;
+                                        i25 = i4522;
+                                        i20 = i16;
+                                        aldVar3 = aldVar2;
+                                        i23 = i11;
+                                        i24 = i8;
+                                        i22 = i31;
+                                        break;
+                                    }
+                                } else {
+                                    i14 = i15;
+                                    int i412222222222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i412222222222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                                break;
+                            case 15:
+                                bArr3 = bArr;
+                                i8 = i30;
+                                i15 = i29;
+                                aldVar2 = aldVar;
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i16 = i2;
+                                if (i32 == 0) {
+                                    i21 = rcf.h(bArr3, i15, aldVar2);
+                                    unsafe2.putInt(obj4, j, fdf.a(aldVar2.a));
+                                    int i45222 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr3;
+                                    i25 = i45222;
+                                    i20 = i16;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    i14 = i15;
+                                    int i4122222222222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i4122222222222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 16:
+                                i8 = i30;
+                                i15 = i29;
+                                if (i32 == 0) {
+                                    int i47 = rcf.i(bArr, i15, aldVar);
+                                    int i48 = i7;
+                                    long j2 = aldVar.b;
+                                    aldVar2 = aldVar;
+                                    obj4 = obj;
+                                    i11 = i48;
+                                    i16 = i2;
+                                    unsafe3.putLong(obj4, j, (j2 >>> 1) ^ (-(j2 & 1)));
+                                    int i49 = i13;
+                                    i26 = i12 | i38;
+                                    bArr4 = bArr;
+                                    i25 = i49;
+                                    i21 = i47;
+                                    i20 = i16;
+                                    aldVar3 = aldVar2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i22 = i31;
+                                    break;
+                                } else {
+                                    i11 = i7;
+                                    unsafe2 = unsafe3;
+                                    i14 = i15;
+                                    int i41222222222222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i41222222222222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            case 17:
+                                if (i32 == 3) {
+                                    i21 = rcf.f(w4fVar2.m(i7), bArr, i29, i2, (i31 << 3) | 4, aldVar);
+                                    if ((i12 & i38) == 0) {
+                                        unsafe3.putObject(obj4, j, aldVar.c);
+                                    } else {
+                                        unsafe3.putObject(obj4, j, mye.b(unsafe3.getObject(obj4, j), aldVar.c));
+                                    }
+                                    int i50 = i12 | i38;
+                                    i23 = i7;
+                                    aldVar3 = aldVar;
+                                    bArr4 = bArr;
+                                    i25 = i13;
+                                    i24 = i30;
+                                    i22 = i31;
+                                    i26 = i50;
+                                    i20 = i2;
+                                    break;
+                                } else {
+                                    i8 = i30;
+                                    i11 = i7;
+                                    unsafe2 = unsafe3;
+                                    i14 = i29;
+                                    int i412222222222222 = i14;
+                                    obj2 = obj4;
+                                    i10 = i412222222222222;
+                                    w4fVar = w4fVar2;
+                                    unsafe = unsafe2;
+                                    iArr = iArr2;
+                                    i9 = i31;
+                                    i4 = i13;
+                                    i26 = i12;
+                                    i5 = 0;
+                                    break;
+                                }
+                            default:
+                                i11 = i7;
+                                unsafe2 = unsafe3;
+                                i8 = i30;
+                                i14 = i29;
+                                int i4122222222222222 = i14;
+                                obj2 = obj4;
+                                i10 = i4122222222222222;
+                                w4fVar = w4fVar2;
+                                unsafe = unsafe2;
+                                iArr = iArr2;
+                                i9 = i31;
+                                i4 = i13;
+                                i26 = i12;
+                                i5 = 0;
+                                break;
+                        }
+                    } else {
+                        ald aldVar4 = aldVar3;
+                        i8 = i30;
+                        i11 = i7;
+                        if (i36 == 27) {
+                            if (i32 == 2) {
+                                qze qzeVar = (qze) unsafe3.getObject(obj4, j);
+                                if (!qzeVar.zza()) {
+                                    int size = qzeVar.size();
+                                    qzeVar = qzeVar.zza(size == 0 ? 10 : size << 1);
+                                    unsafe3.putObject(obj4, j, qzeVar);
+                                }
+                                obj4 = obj;
+                                i20 = i2;
+                                aldVar3 = aldVar;
+                                i21 = rcf.e(w4fVar2.m(i11), i8, bArr, i29, i2, qzeVar, aldVar4);
+                                i23 = i11;
+                                i24 = i8;
+                                i22 = i31;
+                                bArr4 = bArr;
+                            } else {
+                                obj3 = obj;
+                                unsafe = unsafe3;
+                                i17 = i29;
+                                i18 = i26;
+                                iArr = iArr3;
+                                i19 = i31;
+                                i4 = i25;
+                                i5 = 0;
+                                w4fVar = w4fVar2;
+                                obj2 = obj3;
+                                i10 = i17;
+                                i9 = i19;
+                            }
+                        } else if (i36 <= 49) {
+                            unsafe = unsafe3;
+                            i18 = i26;
+                            iArr = iArr3;
+                            i4 = i25;
+                            i5 = 0;
+                            h = w4fVar2.i(obj, bArr, i29, i2, i8, i31, i32, i11, i35, i36, j, aldVar);
+                            obj4 = obj;
+                            i8 = i8;
+                            i22 = i31;
+                            i11 = i11;
+                            if (h == i29) {
+                                w4fVar = w4fVar2;
+                                obj2 = obj4;
+                                i9 = i22;
+                                i10 = h;
+                            } else {
+                                bArr4 = bArr;
+                                i20 = i2;
+                                aldVar3 = aldVar;
+                                i21 = h;
+                                i23 = i11;
+                                i24 = i8;
+                                i25 = i4;
+                                i26 = i18;
+                            }
+                        } else {
+                            obj3 = obj;
+                            unsafe = unsafe3;
+                            i18 = i26;
+                            iArr = iArr3;
+                            i4 = i25;
+                            i17 = i29;
+                            i19 = i31;
+                            i5 = 0;
+                            if (i36 == 50) {
+                                if (i32 == 2) {
+                                    w4fVar2.o(j, obj3, i11);
+                                    throw null;
+                                }
+                                w4fVar = w4fVar2;
+                                obj2 = obj3;
+                                i10 = i17;
+                                i9 = i19;
+                            } else {
+                                i9 = i19;
+                                h = w4fVar2.h(obj3, bArr, i17, i2, i8, i9, i32, i35, i36, j, i11, aldVar);
+                                w4fVar = w4fVar2;
+                                obj2 = obj3;
+                                i11 = i11;
+                                if (h == i17) {
+                                    i10 = h;
+                                } else {
+                                    bArr4 = bArr;
+                                    i20 = i2;
+                                    aldVar3 = aldVar;
+                                    i22 = i9;
+                                    i21 = h;
+                                    w4fVar2 = w4fVar;
+                                    obj4 = obj2;
+                                    i23 = i11;
+                                    i24 = i8;
+                                    i25 = i4;
+                                    i26 = i18;
+                                }
+                            }
+                        }
+                        i26 = i18;
+                    }
+                }
+                if (i8 != i3 || i3 == 0) {
+                    bArr4 = bArr;
+                    aldVar3 = aldVar;
+                    i20 = i2;
+                    i22 = i9;
+                    w4fVar2 = w4fVar;
+                    i23 = i11;
+                    i24 = i8;
+                    i25 = i4;
+                    i21 = rcf.c(i8, bArr4, i10, i2, B(obj2), aldVar);
+                    obj4 = obj2;
+                } else {
+                    i20 = i2;
+                    i21 = i10;
+                    i24 = i8;
+                }
+            } else {
+                i4 = i25;
+                unsafe = unsafe3;
+                iArr = iArr3;
+                i5 = 0;
+                w4fVar = w4fVar2;
+                obj2 = obj4;
+            }
+        }
+        int i51 = i4;
+        if (i51 != 1048575) {
+            unsafe.putInt(obj2, i51, i26);
+        }
+        for (int i52 = w4fVar.h; i52 < w4fVar.i; i52++) {
+            int i53 = w4fVar.g[i52];
+            int i54 = iArr[i53];
+            Object l = oaf.l(obj2, w4fVar.y(i53) & 1048575);
+            if (l != null && w4fVar.w(i53) != null) {
+                w4fVar.m.getClass();
+                g3f g3fVar = (g3f) l;
+                if (w4fVar.t(i53) != null) {
+                    hic.d();
+                    return i5;
+                }
+                throw new NoSuchMethodError();
+            }
+        }
+        if (i3 == 0) {
+            if (i21 != i20) {
+                throw new IOException("Failed to parse the message.");
+            }
+        } else if (i21 > i20 || i24 != i3) {
+            throw new IOException("Failed to parse the message.");
+        }
+        return i21;
+    }
+
+    public final c7f m(int i) {
+        int i2 = (i / 3) << 1;
+        Object[] objArr = this.b;
+        c7f c7fVar = (c7f) objArr[i2];
+        if (c7fVar != null) {
+            return c7fVar;
+        }
+        c7f a = k6f.c.a((Class) objArr[i2 + 1]);
+        objArr[i2] = a;
+        return a;
+    }
+
+    public final void o(long j, Object obj, int i) {
+        g3f g3fVar;
+        Object t = t(i);
+        Unsafe unsafe = o;
+        Object object = unsafe.getObject(obj, j);
+        this.m.getClass();
+        if (!((g3f) object).a) {
+            g3f g3fVar2 = g3f.b;
+            if (g3fVar2.isEmpty()) {
+                g3fVar = new g3f();
+            } else {
+                ?? linkedHashMap = new LinkedHashMap(g3fVar2);
+                linkedHashMap.a = true;
+                g3fVar = linkedHashMap;
+            }
+            o3f.a(g3fVar, object);
+            unsafe.putObject(obj, j, g3fVar);
+        }
+        if (t == null) {
+            throw new NoSuchMethodError();
+        }
+        throw new ClassCastException();
+    }
+
+    public final void p(txe txeVar, txe txeVar2, int i) {
+        long y = y(i) & 1048575;
+        if (r(i, txeVar2)) {
+            Object l = oaf.l(txeVar, y);
+            Object l2 = oaf.l(txeVar2, y);
+            if (l != null && l2 != null) {
+                oaf.d(y, txeVar, mye.b(l, l2));
+                u(txeVar, i);
+            } else if (l2 != null) {
+                oaf.d(y, txeVar, l2);
+                u(txeVar, i);
+            }
+        }
+    }
+
+    public final boolean q(int i, int i2, Object obj) {
+        if (oaf.b(this.a[i2 + 2] & 1048575, obj) == i) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean r(int r8, java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w4f.r(int, java.lang.Object):boolean");
+    }
+
+    public final int s(int i, int i2) {
+        int[] iArr = this.a;
+        int length = (iArr.length / 3) - 1;
+        while (i2 <= length) {
+            int i3 = (length + i2) >>> 1;
+            int i4 = i3 * 3;
+            int i5 = iArr[i4];
+            if (i == i5) {
+                return i4;
+            }
+            if (i < i5) {
+                length = i3 - 1;
+            } else {
+                i2 = i3 + 1;
+            }
+        }
+        return -1;
+    }
+
+    public final Object t(int i) {
+        return this.b[(i / 3) << 1];
+    }
+
+    public final void u(txe txeVar, int i) {
+        int i2 = this.a[i + 2];
+        long j = 1048575 & i2;
+        if (j == 1048575) {
+            return;
+        }
+        oaf.c(j, txeVar, oaf.b(j, txeVar) | (1 << (i2 >>> 20)));
+    }
+
+    public final void v(txe txeVar, txe txeVar2, int i) {
+        int[] iArr;
+        Object obj;
+        int y = y(i);
+        int i2 = this.a[i];
+        long j = y & 1048575;
+        if (q(i2, i, txeVar2)) {
+            if (q(i2, i, txeVar)) {
+                obj = oaf.l(txeVar, j);
+            } else {
+                obj = null;
+            }
+            Object l = oaf.l(txeVar2, j);
+            if (obj != null && l != null) {
+                oaf.d(j, txeVar, mye.b(obj, l));
+                oaf.c(iArr[i + 2] & 1048575, txeVar, i2);
+            } else if (l != null) {
+                oaf.d(j, txeVar, l);
+                oaf.c(iArr[i + 2] & 1048575, txeVar, i2);
+            }
+        }
+    }
+
+    public final hde w(int i) {
+        return (hde) this.b[((i / 3) << 1) + 1];
+    }
+
+    public final boolean x(txe txeVar, txe txeVar2, int i) {
+        if (r(i, txeVar) == r(i, txeVar2)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int y(int i) {
+        return this.a[i + 1];
+    }
+
+    @Override
+    public final Object zza() {
+        this.j.getClass();
+        return ((txe) this.e).d(4);
+    }
+
+    @Override
+    public final int zzb(Object obj) {
+        r9f r9fVar;
+        int i;
+        int i2;
+        int o2;
+        int t;
+        int f;
+        int i3;
+        int t2;
+        int i4;
+        int t3;
+        int f2;
+        int i5;
+        int t4;
+        int o3;
+        int n2;
+        int i6;
+        r9f r9fVar2 = this.l;
+        o3f o3fVar = this.m;
+        int i7 = 267386880;
+        int i8 = 1048575;
+        int[] iArr = this.a;
+        int i9 = 1;
+        boolean z = this.f;
+        Unsafe unsafe = o;
+        if (z) {
+            int i10 = 0;
+            int i11 = 0;
+            while (i10 < iArr.length) {
+                int y = y(i10);
+                int i12 = (y & i7) >>> 20;
+                int i13 = i7;
+                int i14 = iArr[i10];
+                int i15 = i8;
+                int[] iArr2 = iArr;
+                long j = y & i8;
+                if (i12 >= ewe.b.a && i12 <= ewe.c.a) {
+                    int i16 = iArr2[i10 + 2];
+                }
+                switch (i12) {
+                    case 0:
+                        if (r(i10, obj)) {
+                            i11 = qte.a(i14 << 3, 8, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 1:
+                        if (r(i10, obj)) {
+                            i11 = qte.a(i14 << 3, 4, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 2:
+                        if (r(i10, obj)) {
+                            long g = oaf.g(j, obj);
+                            t4 = rte.t(i14 << 3);
+                            o3 = rte.o(g);
+                            i11 += o3 + t4;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 3:
+                        if (r(i10, obj)) {
+                            n2 = rte.n(i14, oaf.g(j, obj));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 4:
+                        if (r(i10, obj)) {
+                            int b = oaf.b(j, obj);
+                            t4 = rte.t(i14 << 3);
+                            o3 = rte.p(b);
+                            i11 += o3 + t4;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 5:
+                        if (r(i10, obj)) {
+                            n2 = rte.r(i14);
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 6:
+                        if (r(i10, obj)) {
+                            n2 = rte.v(i14);
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 7:
+                        if (r(i10, obj)) {
+                            i11 = qte.a(i14 << 3, 1, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 8:
+                        if (r(i10, obj)) {
+                            Object l = oaf.l(obj, j);
+                            if (l instanceof xse) {
+                                n2 = rte.i(i14, (xse) l);
+                                i11 += n2;
+                                break;
+                            } else {
+                                t4 = rte.t(i14 << 3);
+                                o3 = rte.f((String) l);
+                                i11 += o3 + t4;
+                                break;
+                            }
+                        } else {
+                            break;
+                        }
+                    case 9:
+                        if (r(i10, obj)) {
+                            n2 = k7f.a(i14, oaf.l(obj, j), m(i10));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 10:
+                        if (r(i10, obj)) {
+                            n2 = rte.i(i14, (xse) oaf.l(obj, j));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 11:
+                        if (r(i10, obj)) {
+                            n2 = rte.s(i14, oaf.b(j, obj));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 12:
+                        if (r(i10, obj)) {
+                            int b2 = oaf.b(j, obj);
+                            t4 = rte.t(i14 << 3);
+                            o3 = rte.p(b2);
+                            i11 += o3 + t4;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 13:
+                        if (r(i10, obj)) {
+                            i11 = qte.a(i14 << 3, 4, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 14:
+                        if (r(i10, obj)) {
+                            i11 = qte.a(i14 << 3, 8, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 15:
+                        if (r(i10, obj)) {
+                            n2 = rte.u(i14, oaf.b(j, obj));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 16:
+                        if (r(i10, obj)) {
+                            n2 = rte.q(i14, oaf.g(j, obj));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 17:
+                        if (r(i10, obj)) {
+                            n2 = rte.h(i14, (vne) oaf.l(obj, j), m(i10));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 18:
+                        n2 = k7f.C(i14, (List) oaf.l(obj, j));
+                        i11 += n2;
+                        break;
+                    case 19:
+                        n2 = k7f.z(i14, (List) oaf.l(obj, j));
+                        i11 += n2;
+                        break;
+                    case 20:
+                        List list = (List) oaf.l(obj, j);
+                        Class cls = k7f.a;
+                        if (list.size() != 0) {
+                            n2 = qte.d(i14, list.size(), k7f.c(list));
+                            i11 += n2;
+                            break;
+                        }
+                        n2 = 0;
+                        i11 += n2;
+                    case 21:
+                        List list2 = (List) oaf.l(obj, j);
+                        Class cls2 = k7f.a;
+                        int size = list2.size();
+                        if (size != 0) {
+                            n2 = qte.d(i14, size, k7f.k(list2));
+                            i11 += n2;
+                            break;
+                        }
+                        n2 = 0;
+                        i11 += n2;
+                    case 22:
+                        List list3 = (List) oaf.l(obj, j);
+                        Class cls3 = k7f.a;
+                        int size2 = list3.size();
+                        if (size2 != 0) {
+                            n2 = qte.d(i14, size2, k7f.t(list3));
+                            i11 += n2;
+                            break;
+                        }
+                        n2 = 0;
+                        i11 += n2;
+                    case 23:
+                        n2 = k7f.C(i14, (List) oaf.l(obj, j));
+                        i11 += n2;
+                        break;
+                    case 24:
+                        n2 = k7f.z(i14, (List) oaf.l(obj, j));
+                        i11 += n2;
+                        break;
+                    case 25:
+                        Class cls4 = k7f.a;
+                        int size3 = ((List) oaf.l(obj, j)).size();
+                        if (size3 != 0) {
+                            n2 = (rte.t(i14 << 3) + 1) * size3;
+                            i11 += n2;
+                            break;
+                        }
+                        n2 = 0;
+                        i11 += n2;
+                    case 26:
+                        n2 = k7f.j(i14, (List) oaf.l(obj, j));
+                        i11 += n2;
+                        break;
+                    case 27:
+                        n2 = k7f.b(i14, (List) oaf.l(obj, j), m(i10));
+                        i11 += n2;
+                        break;
+                    case 28:
+                        n2 = k7f.o(i14, (List) oaf.l(obj, j));
+                        i11 += n2;
+                        break;
+                    case 29:
+                        List list4 = (List) oaf.l(obj, j);
+                        Class cls5 = k7f.a;
+                        int size4 = list4.size();
+                        if (size4 != 0) {
+                            n2 = qte.d(i14, size4, k7f.v(list4));
+                            i11 += n2;
+                            break;
+                        }
+                        n2 = 0;
+                        i11 += n2;
+                    case 30:
+                        List list5 = (List) oaf.l(obj, j);
+                        Class cls6 = k7f.a;
+                        int size5 = list5.size();
+                        if (size5 != 0) {
+                            n2 = qte.d(i14, size5, k7f.r(list5));
+                            i11 += n2;
+                            break;
+                        }
+                        n2 = 0;
+                        i11 += n2;
+                    case 31:
+                        n2 = k7f.z(i14, (List) oaf.l(obj, j));
+                        i11 += n2;
+                        break;
+                    case 32:
+                        n2 = k7f.C(i14, (List) oaf.l(obj, j));
+                        i11 += n2;
+                        break;
+                    case 33:
+                        List list6 = (List) oaf.l(obj, j);
+                        Class cls7 = k7f.a;
+                        int size6 = list6.size();
+                        if (size6 != 0) {
+                            n2 = qte.d(i14, size6, k7f.x(list6));
+                            i11 += n2;
+                            break;
+                        }
+                        n2 = 0;
+                        i11 += n2;
+                    case 34:
+                        List list7 = (List) oaf.l(obj, j);
+                        Class cls8 = k7f.a;
+                        int size7 = list7.size();
+                        if (size7 != 0) {
+                            n2 = qte.d(i14, size7, k7f.p(list7));
+                            i11 += n2;
+                            break;
+                        }
+                        n2 = 0;
+                        i11 += n2;
+                    case 35:
+                        int D = k7f.D((List) unsafe.getObject(obj, j));
+                        if (D > 0) {
+                            i11 = qte.b(D, rte.m(i14), D, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 36:
+                        int A = k7f.A((List) unsafe.getObject(obj, j));
+                        if (A > 0) {
+                            i11 = qte.b(A, rte.m(i14), A, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 37:
+                        int c = k7f.c((List) unsafe.getObject(obj, j));
+                        if (c > 0) {
+                            i11 = qte.b(c, rte.m(i14), c, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 38:
+                        int k = k7f.k((List) unsafe.getObject(obj, j));
+                        if (k > 0) {
+                            i11 = qte.b(k, rte.m(i14), k, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 39:
+                        int t5 = k7f.t((List) unsafe.getObject(obj, j));
+                        if (t5 > 0) {
+                            i11 = qte.b(t5, rte.m(i14), t5, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 40:
+                        int D2 = k7f.D((List) unsafe.getObject(obj, j));
+                        if (D2 > 0) {
+                            i11 = qte.b(D2, rte.m(i14), D2, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 41:
+                        int A2 = k7f.A((List) unsafe.getObject(obj, j));
+                        if (A2 > 0) {
+                            i11 = qte.b(A2, rte.m(i14), A2, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 42:
+                        Class cls9 = k7f.a;
+                        int size8 = ((List) unsafe.getObject(obj, j)).size();
+                        if (size8 > 0) {
+                            i11 = qte.b(size8, rte.m(i14), size8, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 43:
+                        int v = k7f.v((List) unsafe.getObject(obj, j));
+                        if (v > 0) {
+                            i11 = qte.b(v, rte.m(i14), v, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 44:
+                        int r = k7f.r((List) unsafe.getObject(obj, j));
+                        if (r > 0) {
+                            i11 = qte.b(r, rte.m(i14), r, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 45:
+                        int A3 = k7f.A((List) unsafe.getObject(obj, j));
+                        if (A3 > 0) {
+                            i11 = qte.b(A3, rte.m(i14), A3, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 46:
+                        int D3 = k7f.D((List) unsafe.getObject(obj, j));
+                        if (D3 > 0) {
+                            i11 = qte.b(D3, rte.m(i14), D3, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 47:
+                        int x = k7f.x((List) unsafe.getObject(obj, j));
+                        if (x > 0) {
+                            i11 = qte.b(x, rte.m(i14), x, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 48:
+                        int p = k7f.p((List) unsafe.getObject(obj, j));
+                        if (p > 0) {
+                            i11 = qte.b(p, rte.m(i14), p, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 49:
+                        List list8 = (List) oaf.l(obj, j);
+                        c7f m = m(i10);
+                        Class cls10 = k7f.a;
+                        int size9 = list8.size();
+                        if (size9 == 0) {
+                            i6 = 0;
+                        } else {
+                            i6 = 0;
+                            for (int i17 = 0; i17 < size9; i17++) {
+                                i6 = rte.h(i14, (vne) list8.get(i17), m) + i6;
+                            }
+                        }
+                        i11 = i6 + i11;
+                        break;
+                    case 50:
+                        Object l2 = oaf.l(obj, j);
+                        Object t6 = t(i10);
+                        o3fVar.getClass();
+                        o3f.b(l2, t6);
+                        break;
+                    case 51:
+                        if (q(i14, i10, obj)) {
+                            i11 = qte.a(i14 << 3, 8, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 52:
+                        if (q(i14, i10, obj)) {
+                            i11 = qte.a(i14 << 3, 4, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 53:
+                        if (q(i14, i10, obj)) {
+                            long A4 = A(j, obj);
+                            t4 = rte.t(i14 << 3);
+                            o3 = rte.o(A4);
+                            i11 += o3 + t4;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 54:
+                        if (q(i14, i10, obj)) {
+                            n2 = rte.n(i14, A(j, obj));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 55:
+                        if (q(i14, i10, obj)) {
+                            int z2 = z(j, obj);
+                            t4 = rte.t(i14 << 3);
+                            o3 = rte.p(z2);
+                            i11 += o3 + t4;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 56:
+                        if (q(i14, i10, obj)) {
+                            n2 = rte.r(i14);
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 57:
+                        if (q(i14, i10, obj)) {
+                            n2 = rte.v(i14);
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 58:
+                        if (q(i14, i10, obj)) {
+                            i11 = qte.a(i14 << 3, 1, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 59:
+                        if (q(i14, i10, obj)) {
+                            Object l3 = oaf.l(obj, j);
+                            if (l3 instanceof xse) {
+                                n2 = rte.i(i14, (xse) l3);
+                                i11 += n2;
+                                break;
+                            } else {
+                                t4 = rte.t(i14 << 3);
+                                o3 = rte.f((String) l3);
+                                i11 += o3 + t4;
+                                break;
+                            }
+                        } else {
+                            break;
+                        }
+                    case 60:
+                        if (q(i14, i10, obj)) {
+                            n2 = k7f.a(i14, oaf.l(obj, j), m(i10));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 61:
+                        if (q(i14, i10, obj)) {
+                            n2 = rte.i(i14, (xse) oaf.l(obj, j));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 62:
+                        if (q(i14, i10, obj)) {
+                            n2 = rte.s(i14, z(j, obj));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 63:
+                        if (q(i14, i10, obj)) {
+                            int z3 = z(j, obj);
+                            t4 = rte.t(i14 << 3);
+                            o3 = rte.p(z3);
+                            i11 += o3 + t4;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 64:
+                        if (q(i14, i10, obj)) {
+                            i11 = qte.a(i14 << 3, 4, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 65:
+                        if (q(i14, i10, obj)) {
+                            i11 = qte.a(i14 << 3, 8, i11);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 66:
+                        if (q(i14, i10, obj)) {
+                            n2 = rte.u(i14, z(j, obj));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 67:
+                        if (q(i14, i10, obj)) {
+                            n2 = rte.q(i14, A(j, obj));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 68:
+                        if (q(i14, i10, obj)) {
+                            n2 = rte.h(i14, (vne) oaf.l(obj, j), m(i10));
+                            i11 += n2;
+                            break;
+                        } else {
+                            break;
+                        }
+                }
+                i10 += 3;
+                i7 = i13;
+                i8 = i15;
+                iArr = iArr2;
+            }
+            r9fVar2.getClass();
+            return ((txe) obj).zzb.d() + i11;
+        }
+        int i18 = 1048575;
+        int i19 = 0;
+        int i20 = 0;
+        int i21 = 0;
+        while (i19 < iArr.length) {
+            int y2 = y(i19);
+            int i22 = iArr[i19];
+            int i23 = (y2 & 267386880) >>> 20;
+            int i24 = i9;
+            if (i23 <= 17) {
+                int i25 = iArr[i19 + 2];
+                int i26 = i25 & 1048575;
+                i = i24 << (i25 >>> 20);
+                r9fVar = r9fVar2;
+                if (i26 != i18) {
+                    i21 = unsafe.getInt(obj, i26);
+                    i18 = i26;
+                }
+            } else {
+                r9fVar = r9fVar2;
+                i = 0;
+            }
+            long j2 = y2 & 1048575;
+            switch (i23) {
+                case 0:
+                    i2 = i24;
+                    if ((i & i21) != 0) {
+                        i20 = qte.a(i22 << 3, 8, i20);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 1:
+                    i2 = i24;
+                    if ((i & i21) != 0) {
+                        i20 = qte.a(i22 << 3, 4, i20);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 2:
+                    i2 = i24;
+                    if ((i & i21) != 0) {
+                        o2 = rte.o(unsafe.getLong(obj, j2)) + rte.t(i22 << 3);
+                        i20 += o2;
+                        break;
+                    } else {
+                        break;
+                    }
+                case 3:
+                    i2 = i24;
+                    if ((i & i21) != 0) {
+                        o2 = rte.n(i22, unsafe.getLong(obj, j2));
+                        i20 += o2;
+                        break;
+                    } else {
+                        break;
+                    }
+                case 4:
+                    i2 = i24;
+                    if ((i & i21) != 0) {
+                        o2 = rte.p(unsafe.getInt(obj, j2)) + rte.t(i22 << 3);
+                        i20 += o2;
+                        break;
+                    } else {
+                        break;
+                    }
+                case 5:
+                    i2 = i24;
+                    if ((i & i21) != 0) {
+                        o2 = rte.r(i22);
+                        i20 += o2;
+                        break;
+                    } else {
+                        break;
+                    }
+                case 6:
+                    i2 = i24;
+                    if ((i & i21) != 0) {
+                        o2 = rte.v(i22);
+                        i20 += o2;
+                        break;
+                    } else {
+                        break;
+                    }
+                case 7:
+                    if ((i & i21) != 0) {
+                        i2 = 1;
+                        i20 = qte.a(i22 << 3, 1, i20);
+                        break;
+                    }
+                    i2 = 1;
+                    break;
+                case 8:
+                    if ((i & i21) != 0) {
+                        Object object = unsafe.getObject(obj, j2);
+                        if (object instanceof xse) {
+                            i3 = rte.i(i22, (xse) object);
+                            i20 += i3;
+                        } else {
+                            t = rte.t(i22 << 3);
+                            f = rte.f((String) object);
+                            i3 = f + t;
+                            i20 += i3;
+                        }
+                    }
+                    i2 = 1;
+                    break;
+                case 9:
+                    if ((i & i21) != 0) {
+                        i3 = k7f.a(i22, unsafe.getObject(obj, j2), m(i19));
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 10:
+                    if ((i & i21) != 0) {
+                        i3 = rte.i(i22, (xse) unsafe.getObject(obj, j2));
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 11:
+                    if ((i & i21) != 0) {
+                        i3 = rte.s(i22, unsafe.getInt(obj, j2));
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 12:
+                    if ((i & i21) != 0) {
+                        int i27 = unsafe.getInt(obj, j2);
+                        t = rte.t(i22 << 3);
+                        f = rte.p(i27);
+                        i3 = f + t;
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 13:
+                    if ((i & i21) != 0) {
+                        i20 = qte.a(i22 << 3, 4, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 14:
+                    if ((i & i21) != 0) {
+                        i20 = qte.a(i22 << 3, 8, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 15:
+                    if ((i & i21) != 0) {
+                        i3 = rte.u(i22, unsafe.getInt(obj, j2));
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 16:
+                    if ((i & i21) != 0) {
+                        i3 = rte.q(i22, unsafe.getLong(obj, j2));
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 17:
+                    if ((i & i21) != 0) {
+                        i3 = rte.h(i22, (vne) unsafe.getObject(obj, j2), m(i19));
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 18:
+                    i3 = k7f.C(i22, (List) unsafe.getObject(obj, j2));
+                    i20 += i3;
+                    i2 = 1;
+                    break;
+                case 19:
+                    i3 = k7f.z(i22, (List) unsafe.getObject(obj, j2));
+                    i20 += i3;
+                    i2 = 1;
+                    break;
+                case 20:
+                    List list9 = (List) unsafe.getObject(obj, j2);
+                    Class cls11 = k7f.a;
+                    if (list9.size() != 0) {
+                        i3 = qte.d(i22, list9.size(), k7f.c(list9));
+                        i20 += i3;
+                        i2 = 1;
+                        break;
+                    }
+                    i3 = 0;
+                    i20 += i3;
+                    i2 = 1;
+                case 21:
+                    List list10 = (List) unsafe.getObject(obj, j2);
+                    Class cls12 = k7f.a;
+                    int size10 = list10.size();
+                    if (size10 != 0) {
+                        i3 = qte.d(i22, size10, k7f.k(list10));
+                        i20 += i3;
+                        i2 = 1;
+                        break;
+                    }
+                    i3 = 0;
+                    i20 += i3;
+                    i2 = 1;
+                case 22:
+                    List list11 = (List) unsafe.getObject(obj, j2);
+                    Class cls13 = k7f.a;
+                    int size11 = list11.size();
+                    if (size11 != 0) {
+                        i3 = qte.d(i22, size11, k7f.t(list11));
+                        i20 += i3;
+                        i2 = 1;
+                        break;
+                    }
+                    i3 = 0;
+                    i20 += i3;
+                    i2 = 1;
+                case 23:
+                    i3 = k7f.C(i22, (List) unsafe.getObject(obj, j2));
+                    i20 += i3;
+                    i2 = 1;
+                    break;
+                case 24:
+                    i3 = k7f.z(i22, (List) unsafe.getObject(obj, j2));
+                    i20 += i3;
+                    i2 = 1;
+                    break;
+                case 25:
+                    Class cls14 = k7f.a;
+                    int size12 = ((List) unsafe.getObject(obj, j2)).size();
+                    if (size12 == 0) {
+                        t2 = 0;
+                    } else {
+                        t2 = (rte.t(i22 << 3) + 1) * size12;
+                    }
+                    i20 += t2;
+                    i2 = 1;
+                    break;
+                case 26:
+                    i3 = k7f.j(i22, (List) unsafe.getObject(obj, j2));
+                    i20 += i3;
+                    i2 = 1;
+                    break;
+                case 27:
+                    i3 = k7f.b(i22, (List) unsafe.getObject(obj, j2), m(i19));
+                    i20 += i3;
+                    i2 = 1;
+                    break;
+                case 28:
+                    i3 = k7f.o(i22, (List) unsafe.getObject(obj, j2));
+                    i20 += i3;
+                    i2 = 1;
+                    break;
+                case 29:
+                    List list12 = (List) unsafe.getObject(obj, j2);
+                    Class cls15 = k7f.a;
+                    int size13 = list12.size();
+                    if (size13 != 0) {
+                        i3 = qte.d(i22, size13, k7f.v(list12));
+                        i20 += i3;
+                        i2 = 1;
+                        break;
+                    }
+                    i3 = 0;
+                    i20 += i3;
+                    i2 = 1;
+                case 30:
+                    List list13 = (List) unsafe.getObject(obj, j2);
+                    Class cls16 = k7f.a;
+                    int size14 = list13.size();
+                    if (size14 != 0) {
+                        i3 = qte.d(i22, size14, k7f.r(list13));
+                        i20 += i3;
+                        i2 = 1;
+                        break;
+                    }
+                    i3 = 0;
+                    i20 += i3;
+                    i2 = 1;
+                case 31:
+                    i3 = k7f.z(i22, (List) unsafe.getObject(obj, j2));
+                    i20 += i3;
+                    i2 = 1;
+                    break;
+                case 32:
+                    i3 = k7f.C(i22, (List) unsafe.getObject(obj, j2));
+                    i20 += i3;
+                    i2 = 1;
+                    break;
+                case 33:
+                    List list14 = (List) unsafe.getObject(obj, j2);
+                    Class cls17 = k7f.a;
+                    int size15 = list14.size();
+                    if (size15 != 0) {
+                        i3 = qte.d(i22, size15, k7f.x(list14));
+                        i20 += i3;
+                        i2 = 1;
+                        break;
+                    }
+                    i3 = 0;
+                    i20 += i3;
+                    i2 = 1;
+                case 34:
+                    List list15 = (List) unsafe.getObject(obj, j2);
+                    Class cls18 = k7f.a;
+                    int size16 = list15.size();
+                    if (size16 != 0) {
+                        i3 = qte.d(i22, size16, k7f.p(list15));
+                        i20 += i3;
+                        i2 = 1;
+                        break;
+                    }
+                    i3 = 0;
+                    i20 += i3;
+                    i2 = 1;
+                case 35:
+                    int D4 = k7f.D((List) unsafe.getObject(obj, j2));
+                    if (D4 > 0) {
+                        i20 = qte.b(D4, rte.m(i22), D4, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 36:
+                    int A5 = k7f.A((List) unsafe.getObject(obj, j2));
+                    if (A5 > 0) {
+                        i20 = qte.b(A5, rte.m(i22), A5, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 37:
+                    int c2 = k7f.c((List) unsafe.getObject(obj, j2));
+                    if (c2 > 0) {
+                        i20 = qte.b(c2, rte.m(i22), c2, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 38:
+                    int k2 = k7f.k((List) unsafe.getObject(obj, j2));
+                    if (k2 > 0) {
+                        i20 = qte.b(k2, rte.m(i22), k2, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 39:
+                    int t7 = k7f.t((List) unsafe.getObject(obj, j2));
+                    if (t7 > 0) {
+                        i20 = qte.b(t7, rte.m(i22), t7, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 40:
+                    int D5 = k7f.D((List) unsafe.getObject(obj, j2));
+                    if (D5 > 0) {
+                        i20 = qte.b(D5, rte.m(i22), D5, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 41:
+                    int A6 = k7f.A((List) unsafe.getObject(obj, j2));
+                    if (A6 > 0) {
+                        i20 = qte.b(A6, rte.m(i22), A6, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 42:
+                    Class cls19 = k7f.a;
+                    int size17 = ((List) unsafe.getObject(obj, j2)).size();
+                    if (size17 > 0) {
+                        i20 = qte.b(size17, rte.m(i22), size17, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 43:
+                    int v2 = k7f.v((List) unsafe.getObject(obj, j2));
+                    if (v2 > 0) {
+                        i20 = qte.b(v2, rte.m(i22), v2, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 44:
+                    int r2 = k7f.r((List) unsafe.getObject(obj, j2));
+                    if (r2 > 0) {
+                        i20 = qte.b(r2, rte.m(i22), r2, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 45:
+                    int A7 = k7f.A((List) unsafe.getObject(obj, j2));
+                    if (A7 > 0) {
+                        i20 = qte.b(A7, rte.m(i22), A7, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 46:
+                    int D6 = k7f.D((List) unsafe.getObject(obj, j2));
+                    if (D6 > 0) {
+                        i20 = qte.b(D6, rte.m(i22), D6, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 47:
+                    int x2 = k7f.x((List) unsafe.getObject(obj, j2));
+                    if (x2 > 0) {
+                        i20 = qte.b(x2, rte.m(i22), x2, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 48:
+                    int p2 = k7f.p((List) unsafe.getObject(obj, j2));
+                    if (p2 > 0) {
+                        i20 = qte.b(p2, rte.m(i22), p2, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 49:
+                    List list16 = (List) unsafe.getObject(obj, j2);
+                    c7f m2 = m(i19);
+                    Class cls20 = k7f.a;
+                    int size18 = list16.size();
+                    if (size18 == 0) {
+                        i4 = 0;
+                    } else {
+                        i4 = 0;
+                        for (int i28 = 0; i28 < size18; i28++) {
+                            i4 += rte.h(i22, (vne) list16.get(i28), m2);
+                        }
+                    }
+                    i20 += i4;
+                    i2 = 1;
+                    break;
+                case 50:
+                    Object object2 = unsafe.getObject(obj, j2);
+                    Object t8 = t(i19);
+                    o3fVar.getClass();
+                    o3f.b(object2, t8);
+                    i2 = 1;
+                    break;
+                case 51:
+                    if (q(i22, i19, obj)) {
+                        i20 = qte.a(i22 << 3, 8, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 52:
+                    if (q(i22, i19, obj)) {
+                        i20 = qte.a(i22 << 3, 4, i20);
+                    }
+                    i2 = 1;
+                    break;
+                case 53:
+                    if (q(i22, i19, obj)) {
+                        i3 = rte.o(A(j2, obj)) + rte.t(i22 << 3);
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 54:
+                    if (q(i22, i19, obj)) {
+                        i3 = rte.n(i22, A(j2, obj));
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 55:
+                    if (q(i22, i19, obj)) {
+                        int z4 = z(j2, obj);
+                        t = rte.t(i22 << 3);
+                        f = rte.p(z4);
+                        i3 = f + t;
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 56:
+                    if (q(i22, i19, obj)) {
+                        i3 = rte.r(i22);
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 57:
+                    if (q(i22, i19, obj)) {
+                        i3 = rte.v(i22);
+                        i20 += i3;
+                    }
+                    i2 = 1;
+                    break;
+                case 58:
+                    if (q(i22, i19, obj)) {
+                        i20 = qte.a(i22 << 3, i24, i20);
+                        i2 = i24;
+                        break;
+                    }
+                    i2 = 1;
+                    break;
+                case 59:
+                    if (q(i22, i19, obj)) {
+                        Object object3 = unsafe.getObject(obj, j2);
+                        if (object3 instanceof xse) {
+                            i5 = rte.i(i22, (xse) object3);
+                            i20 += i5;
+                        } else {
+                            t3 = rte.t(i22 << 3);
+                            f2 = rte.f((String) object3);
+                            i5 = f2 + t3;
+                            i20 += i5;
+                        }
+                    }
+                    i2 = i24;
+                    break;
+                case 60:
+                    if (q(i22, i19, obj)) {
+                        i5 = k7f.a(i22, unsafe.getObject(obj, j2), m(i19));
+                        i20 += i5;
+                    }
+                    i2 = i24;
+                    break;
+                case 61:
+                    if (q(i22, i19, obj)) {
+                        i5 = rte.i(i22, (xse) unsafe.getObject(obj, j2));
+                        i20 += i5;
+                    }
+                    i2 = i24;
+                    break;
+                case 62:
+                    if (q(i22, i19, obj)) {
+                        i5 = rte.s(i22, z(j2, obj));
+                        i20 += i5;
+                    }
+                    i2 = i24;
+                    break;
+                case 63:
+                    if (q(i22, i19, obj)) {
+                        int z5 = z(j2, obj);
+                        t3 = rte.t(i22 << 3);
+                        f2 = rte.p(z5);
+                        i5 = f2 + t3;
+                        i20 += i5;
+                    }
+                    i2 = i24;
+                    break;
+                case 64:
+                    if (q(i22, i19, obj)) {
+                        i20 = qte.a(i22 << 3, 4, i20);
+                    }
+                    i2 = i24;
+                    break;
+                case 65:
+                    if (q(i22, i19, obj)) {
+                        i20 = qte.a(i22 << 3, 8, i20);
+                    }
+                    i2 = i24;
+                    break;
+                case 66:
+                    if (q(i22, i19, obj)) {
+                        i5 = rte.u(i22, z(j2, obj));
+                        i20 += i5;
+                    }
+                    i2 = i24;
+                    break;
+                case 67:
+                    if (q(i22, i19, obj)) {
+                        i5 = rte.q(i22, A(j2, obj));
+                        i20 += i5;
+                    }
+                    i2 = i24;
+                    break;
+                case 68:
+                    if (q(i22, i19, obj)) {
+                        i5 = rte.h(i22, (vne) unsafe.getObject(obj, j2), m(i19));
+                        i20 += i5;
+                    }
+                    i2 = i24;
+                    break;
+                default:
+                    i2 = i24;
+                    break;
+            }
+            i19 += 3;
+            i9 = i2;
+            r9fVar2 = r9fVar;
+        }
+        r9fVar2.getClass();
+        return ((txe) obj).zzb.d() + i20;
     }
 }

@@ -1,5 +1,8 @@
 package defpackage;
+public final class wkd {
+    public final zkd a;
 
-import android.os.Parcelable;
-public abstract class wkd implements Parcelable.Creator {
+    public wkd(zkd zkdVar) {
+        this.a = zkdVar;
+    }
 }

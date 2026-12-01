@@ -1,4 +1,3 @@
 package defpackage;
-public interface vnf {
-    qx zza();
+public abstract class vnf {
 }

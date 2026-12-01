@@ -1,28 +1,12 @@
 package defpackage;
+public final class clc {
+    public final double a;
+    public final int b;
+    public final int c;
 
-import android.view.View;
-public abstract class clc {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
-    }
-
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
-    }
-
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
-    }
-
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
-    }
-
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    public clc(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
     }
 }

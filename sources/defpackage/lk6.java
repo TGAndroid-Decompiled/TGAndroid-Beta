@@ -1,63 +1,54 @@
 package defpackage;
-public final class lk6 extends aq4 {
-    public final byte f;
+public final class lk6 implements Runnable {
+    public final byte a;
+    public final wk6 b;
 
-    public lk6(xvb xvbVar, byte b) {
-        super(xvbVar);
-        this.f = b;
+    public lk6(wk6 wk6Var, byte b) {
+        this.a = b;
+        this.b = wk6Var;
     }
 
     @Override
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
+    public final void run() {
+        byte b = this.a;
+        wk6 wk6Var = this.b;
+        switch (b) {
             case 0:
-                xvb xvbVar = this.e;
-                int e = xvbVar.e(i, i2, z);
-                if (e == -1) {
-                    return xvbVar.a(z);
+                tk6 tk6Var = wk6Var.a;
+                xk6 xk6Var = wk6Var.h0;
+                tk6 tk6Var2 = wk6Var.b;
+                if (tk6Var2 != null) {
+                    if (xk6Var.d0) {
+                        tk6Var.clearFocus();
+                        tk6Var2.clearFocus();
+                    } else if (tk6Var.length() != 0) {
+                        tk6Var2.requestFocus();
+                        if (!wk6Var.U) {
+                            tk6Var2.setSelection(tk6Var2.length());
+                        }
+                        xk6Var.L1(tk6Var2);
+                    } else {
+                        tk6Var.requestFocus();
+                        xk6Var.L1(tk6Var);
+                    }
                 }
-                return e;
-            default:
-                return super.e(i, i2, z);
-        }
-    }
-
-    @Override
-    public final uvb f(int i, uvb uvbVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, uvbVar, z);
-                uvbVar.f = true;
-                return uvbVar;
-            default:
-                return super.f(i, uvbVar, z);
-        }
-    }
-
-    @Override
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                xvb xvbVar = this.e;
-                int k = xvbVar.k(i, i2, z);
-                if (k == -1) {
-                    return xvbVar.c(z);
+                if (xk6Var.G == 0) {
+                    wk6Var.s();
+                    return;
                 }
-                return k;
-            default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override
-    public final wvb m(int i, wvb wvbVar, long j) {
-        switch (this.f) {
+                return;
             case 1:
-                super.m(i, wvbVar, j);
-                wvbVar.j = true;
-                return wvbVar;
+                wk6Var.postDelayed(new lk6(wk6Var, (byte) 2), 200L);
+                return;
+            case 2:
+                wk6Var.h(null);
+                return;
+            case 3:
+                wk6Var.t(true);
+                return;
             default:
-                return super.m(i, wvbVar, j);
+                wk6Var.h0.L1(wk6Var.b);
+                return;
         }
     }
 }

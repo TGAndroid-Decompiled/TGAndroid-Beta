@@ -1,28 +1,43 @@
 package defpackage;
+public final class w0d implements Runnable {
+    public final byte a = 0;
+    public final y0d b;
+    public final x0d c;
+    public final n0d d;
 
-import com.google.android.gms.tasks.OnFailureListener;
-public final class w0d implements OnFailureListener {
-    public final byte a;
-    public final d51 b;
-
-    public w0d(d51 d51Var, byte b) {
-        this.a = b;
-        this.b = d51Var;
+    public w0d(y0d y0dVar, n0d n0dVar, x0d x0dVar) {
+        this.b = y0dVar;
+        this.d = n0dVar;
+        this.c = x0dVar;
     }
 
     @Override
-    public final void onFailure(Exception exc) {
+    public final void run() {
         byte b = this.a;
-        d51 d51Var = this.b;
+        n0d n0dVar = this.d;
+        x0d x0dVar = this.c;
+        y0d y0dVar = this.b;
         switch (b) {
             case 0:
-                ed4.d("wear-auth: /answer send failed: " + exc.getMessage());
-                d51Var.setLoading(false);
-                return;
+                if (n0dVar != null) {
+                    y0dVar.a(x0dVar, n0dVar);
+                    return;
+                } else if (x0dVar.e != null) {
+                    y0dVar.c(x0dVar);
+                    return;
+                } else {
+                    y0dVar.e(x0dVar);
+                    return;
+                }
             default:
-                ed4.d("wear-auth: /token send failed: " + exc.getMessage());
-                d51Var.setLoading(false);
+                y0dVar.a(x0dVar, n0dVar);
                 return;
         }
+    }
+
+    public w0d(y0d y0dVar, x0d x0dVar, n0d n0dVar) {
+        this.b = y0dVar;
+        this.c = x0dVar;
+        this.d = n0dVar;
     }
 }

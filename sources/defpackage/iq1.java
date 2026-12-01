@@ -1,31 +1,22 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class iq1 extends FrameLayout {
-    public final cv1 a;
+import org.telegram.tgnet.TLRPC;
+public final class iq1 extends ab2 {
+    public final ov1 N;
 
-    public iq1(cv1 cv1Var, Activity activity) {
-        super(activity);
-        this.a = cv1Var;
+    public iq1(ov1 ov1Var, Activity activity, int i, TLRPC.Document document, vsb vsbVar) {
+        super(activity, i, document, vsbVar);
+        this.N = ov1Var;
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.L5(true);
-        }
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), hl.M(300.0f));
-        if (min == 0) {
-            min = hl.M(300.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE));
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        float y = getY();
+        ov1 ov1Var = this.N;
+        float y2 = ov1Var.g1.getY() + y;
+        this.K = ov1Var.m1.getBackgroundSizeY();
+        this.J = y2;
     }
 }

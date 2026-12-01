@@ -1,24 +1,17 @@
 package defpackage;
+public final class lfe implements dv7 {
+    public static final lfe a = new Object();
 
-import android.os.Bundle;
-public final class lfe extends udd {
-    public final hg0 g;
-
-    public lfe(hg0 hg0Var, int i, Bundle bundle) {
-        super(hg0Var, i, bundle);
-        this.g = hg0Var;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean a() {
-        this.g.o.a(gt2.f);
-        return true;
-    }
-
-    @Override
-    public final void b(gt2 gt2Var) {
-        hg0 hg0Var = this.g;
-        hg0Var.o.a(gt2Var);
-        hg0Var.s(gt2Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

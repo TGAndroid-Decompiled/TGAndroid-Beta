@@ -29,7 +29,7 @@ public class InputSurface {
         if (!z) {
             return;
         }
-        oj4.i("EGL error encountered (see log)");
+        kk4.j("EGL error encountered (see log)");
     }
 
     private void eglSetup() {
@@ -48,20 +48,20 @@ public class InputSurface {
                         if (this.mEGLSurface != null) {
                             return;
                         }
-                        oj4.i("surface was null");
+                        kk4.j("surface was null");
                         return;
                     }
-                    oj4.i("null context");
+                    kk4.j("null context");
                     return;
                 }
-                oj4.i("unable to find RGB888+recordable ES2 EGL config");
+                kk4.j("unable to find RGB888+recordable ES2 EGL config");
                 return;
             }
             this.mEGLDisplay = null;
-            oj4.i("unable to initialize EGL14");
+            kk4.j("unable to initialize EGL14");
             return;
         }
-        oj4.i("unable to get EGL14 display");
+        kk4.j("unable to get EGL14 display");
     }
 
     public Surface getSurface() {
@@ -74,7 +74,7 @@ public class InputSurface {
         if (EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.mEGLContext)) {
             return;
         }
-        oj4.i("eglMakeCurrent failed");
+        kk4.j("eglMakeCurrent failed");
     }
 
     public void release() {

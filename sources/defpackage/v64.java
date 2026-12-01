@@ -1,68 +1,125 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-public final class v64 implements ha6, fw4, xt2, NativeLifecycleLock.NativePointerCallable, tt4 {
-    public final byte a;
-    public final boolean b;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class v64 extends u64 implements cf3 {
+    public final Executor c;
 
-    public v64(byte b, boolean z) {
-        this.a = b;
-        this.b = z;
-    }
-
-    @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        yj8 yj8Var = (yj8) obj;
-        switch (b) {
-            case 3:
-                yj8Var.V(z);
-                return;
-            case 4:
-                yj8Var.o0(z);
-                return;
-            default:
-                yj8Var.v(z);
-                return;
+    public v64(Executor executor) {
+        this.c = executor;
+        if (executor instanceof ScheduledThreadPoolExecutor) {
+            ((ScheduledThreadPoolExecutor) executor).setRemoveOnCancelPolicy(true);
         }
     }
 
     @Override
-    public final w21 b(e31 e31Var) {
-        return e31Var.k(this.b);
+    public final kq3 a(long j, nxb nxbVar, qy2 qy2Var) {
+        ScheduledExecutorService scheduledExecutorService;
+        Executor executor = this.c;
+        ScheduledFuture<?> scheduledFuture = null;
+        if (executor instanceof ScheduledExecutorService) {
+            scheduledExecutorService = (ScheduledExecutorService) executor;
+        } else {
+            scheduledExecutorService = null;
+        }
+        if (scheduledExecutorService != null) {
+            try {
+                scheduledFuture = scheduledExecutorService.schedule(nxbVar, j, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                CancellationException cancellationException = new CancellationException("The task was rejected");
+                cancellationException.initCause(e);
+                gy5 gy5Var = (gy5) qy2Var.get(pi5.c);
+                if (gy5Var != null) {
+                    gy5Var.cancel(cancellationException);
+                }
+            }
+        }
+        if (scheduledFuture != null) {
+            return new jq3(scheduledFuture);
+        }
+        return gc3.w.a(j, nxbVar, qy2Var);
     }
 
     @Override
-    public final Object call(long j) {
-        Boolean lambda$setEnabled$3;
-        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
-        return lambda$setEnabled$3;
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        lj8 lj8Var = (lj8) obj;
-        switch (b) {
-            case 0:
-                lj8Var.v(z);
-                return;
-            default:
-                lj8Var.h(z);
-                return;
+    public final void b(long j, jb1 jb1Var) {
+        ScheduledExecutorService scheduledExecutorService;
+        Executor executor = this.c;
+        ScheduledFuture<?> scheduledFuture = null;
+        if (executor instanceof ScheduledExecutorService) {
+            scheduledExecutorService = (ScheduledExecutorService) executor;
+        } else {
+            scheduledExecutorService = null;
+        }
+        if (scheduledExecutorService != null) {
+            awd awdVar = new awd(this, jb1Var, (byte) 8);
+            qy2 qy2Var = jb1Var.e;
+            try {
+                scheduledFuture = scheduledExecutorService.schedule(awdVar, j, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                CancellationException cancellationException = new CancellationException("The task was rejected");
+                cancellationException.initCause(e);
+                gy5 gy5Var = (gy5) qy2Var.get(pi5.c);
+                if (gy5Var != null) {
+                    gy5Var.cancel(cancellationException);
+                }
+            }
+        }
+        if (scheduledFuture != null) {
+            jb1Var.v(new eb1(scheduledFuture, (byte) 0));
+        } else {
+            gc3.w.b(j, jb1Var);
         }
     }
 
     @Override
-    public final Object k(Object obj) {
-        Void r1 = (Void) obj;
-        Bundle l = ls2.l("afterSignup", this.b);
-        ol6 ol6Var = new ol6();
-        ol6Var.s0(l);
-        return ol6Var;
+    public final void c(qy2 qy2Var, Runnable runnable) {
+        try {
+            this.c.execute(runnable);
+        } catch (RejectedExecutionException e) {
+            CancellationException cancellationException = new CancellationException("The task was rejected");
+            cancellationException.initCause(e);
+            gy5 gy5Var = (gy5) qy2Var.get(pi5.c);
+            if (gy5Var != null) {
+                gy5Var.cancel(cancellationException);
+            }
+            wd3 wd3Var = hq3.a;
+            wc3.c.c(qy2Var, runnable);
+        }
+    }
+
+    @Override
+    public final void close() {
+        ExecutorService executorService;
+        Executor executor = this.c;
+        if (executor instanceof ExecutorService) {
+            executorService = (ExecutorService) executor;
+        } else {
+            executorService = null;
+        }
+        if (executorService != null) {
+            executorService.shutdown();
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if ((obj instanceof v64) && ((v64) obj).c == this.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return System.identityHashCode(this.c);
+    }
+
+    @Override
+    public final String toString() {
+        return this.c.toString();
     }
 }

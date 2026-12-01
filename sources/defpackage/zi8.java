@@ -1,102 +1,91 @@
 package defpackage;
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-import java.util.List;
-public abstract class zi8 {
-    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
-        builder.addCustomAction(customAction);
+import android.app.Activity;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class zi8 extends TextureView implements TextureView.SurfaceTextureListener {
+    public SurfaceTexture a;
+    public TextureView.SurfaceTextureListener b;
+    public Runnable c;
+    public long d;
+
+    public zi8(Activity activity) {
+        super(activity);
+        setOpaque(false);
+        super.setSurfaceTextureListener(this);
     }
 
-    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
-        return builder.build();
+    @Override
+    public final void onAttachedToWindow() {
+        if (this.a != null) {
+            SurfaceTexture surfaceTexture = getSurfaceTexture();
+            SurfaceTexture surfaceTexture2 = this.a;
+            if (surfaceTexture != surfaceTexture2) {
+                setSurfaceTexture(surfaceTexture2);
+            }
+        }
+        super.onAttachedToWindow();
     }
 
-    public static PlaybackState c(PlaybackState.Builder builder) {
-        return builder.build();
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.a = surfaceTexture;
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+        }
     }
 
-    public static PlaybackState.Builder d() {
-        return new PlaybackState.Builder();
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (surfaceTexture == this.a) {
+            post(new j68(this, surfaceTexture, (byte) 18));
+            return false;
+        }
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
+            return false;
+        }
+        return true;
     }
 
-    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
-        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        }
     }
 
-    public static String f(PlaybackState.CustomAction customAction) {
-        return customAction.getAction();
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        if (this.c != null) {
+            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
+                Runnable runnable = this.c;
+                this.c = null;
+                runnable.run();
+            }
+        }
     }
 
-    public static long g(PlaybackState playbackState) {
-        return playbackState.getActions();
+    public void setFirstFrameCallback(Runnable runnable) {
+        long j;
+        this.c = runnable;
+        SurfaceTexture surfaceTexture = this.a;
+        if (surfaceTexture != null) {
+            j = surfaceTexture.getTimestamp();
+        } else {
+            j = 0;
+        }
+        this.d = j;
     }
 
-    public static long h(PlaybackState playbackState) {
-        return playbackState.getActiveQueueItemId();
-    }
-
-    public static long i(PlaybackState playbackState) {
-        return playbackState.getBufferedPosition();
-    }
-
-    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
-        return playbackState.getCustomActions();
-    }
-
-    public static CharSequence k(PlaybackState playbackState) {
-        return playbackState.getErrorMessage();
-    }
-
-    public static Bundle l(PlaybackState.CustomAction customAction) {
-        return customAction.getExtras();
-    }
-
-    public static int m(PlaybackState.CustomAction customAction) {
-        return customAction.getIcon();
-    }
-
-    public static long n(PlaybackState playbackState) {
-        return playbackState.getLastPositionUpdateTime();
-    }
-
-    public static CharSequence o(PlaybackState.CustomAction customAction) {
-        return customAction.getName();
-    }
-
-    public static float p(PlaybackState playbackState) {
-        return playbackState.getPlaybackSpeed();
-    }
-
-    public static long q(PlaybackState playbackState) {
-        return playbackState.getPosition();
-    }
-
-    public static int r(PlaybackState playbackState) {
-        return playbackState.getState();
-    }
-
-    public static void s(PlaybackState.Builder builder, long j) {
-        builder.setActions(j);
-    }
-
-    public static void t(PlaybackState.Builder builder, long j) {
-        builder.setActiveQueueItemId(j);
-    }
-
-    public static void u(PlaybackState.Builder builder, long j) {
-        builder.setBufferedPosition(j);
-    }
-
-    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
-        builder.setErrorMessage(charSequence);
-    }
-
-    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
-
-    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
-        builder.setState(i, j, f, j2);
+    @Override
+    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = surfaceTextureListener;
     }
 }

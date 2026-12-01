@@ -1,56 +1,86 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class r19 extends c4 {
-    public static final Parcelable.Creator<r19> CREATOR = new rid((byte) 2);
-    public final wje a;
-    public final String b;
-    public final String c;
-    public final String d;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class r19 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public final Paint c;
+    public final RectF d;
+    public int e;
+    public long f;
+    public float g;
+    public boolean h;
+    public boolean i;
 
-    public r19(String str, byte[] bArr, String str2, String str3) {
-        r0f.h(bArr);
-        this.a = wje.o(bArr.length, bArr);
-        r0f.h(str);
-        this.b = str;
-        this.c = str2;
-        r0f.h(str3);
-        this.d = str3;
+    public r19(Context context) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RectF();
+        this.e = 0;
+        this.a = m00.e(context, 2131232526);
+        this.b = m00.e(context, 2131232525);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(1.66f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.f = SystemClock.elapsedRealtime();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof r19) {
-            r19 r19Var = (r19) obj;
-            if (nze.a(this.a, r19Var.a) && nze.a(this.b, r19Var.b) && nze.a(this.c, r19Var.c) && nze.a(this.d, r19Var.d)) {
-                return true;
+    public final void a(Drawable drawable) {
+        Rect bounds = getBounds();
+        drawable.setBounds(pp1.A(2, bounds.centerX(), drawable), pp1.y(2, bounds.centerY(), drawable), pp1.w(2, bounds.centerX(), drawable), pp1.i(2, bounds.centerY(), drawable));
+    }
+
+    public final void b(boolean z, boolean z2, boolean z3) {
+        float f;
+        this.i = z;
+        this.h = z2;
+        this.f = SystemClock.elapsedRealtime();
+        if (!z3) {
+            if (this.h) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
             }
-            return false;
+            this.g = f;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
-    }
-
-    public final String toString() {
-        StringBuilder p = tn8.p("PublicKeyCredentialUserEntity{\n id=", hxd.b(this.a.p()), ", \n name='");
-        p.append(this.b);
-        p.append("', \n icon='");
-        p.append(this.c);
-        p.append("', \n displayName='");
-        return b00.k(p, this.d, "'}");
+        invalidateSelf();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.c(parcel, 2, this.a.p());
-        u2f.l(parcel, 3, this.b);
-        u2f.l(parcel, 4, this.c);
-        u2f.l(parcel, 5, this.d);
-        u2f.s(parcel, r);
+    public final void draw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r19.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

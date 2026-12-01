@@ -1,39 +1,63 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class l35 implements fd {
-    public final byte a;
-    public final TwoStepVerificationActivity b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import com.google.android.gms.maps.model.LatLng;
+public final class l35 {
+    public final io6 a;
 
-    public l35(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
+    public l35(io6 io6Var) {
+        this.a = io6Var;
     }
 
-    @Override
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                twoStepVerificationActivity.presentFragment(new nbc(6, null));
-                return;
-            case 1:
-                twoStepVerificationActivity.finishFragment();
-                return;
-            case 2:
-                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TL_account.declinePasswordReset(), new qac(twoStepVerificationActivity, (byte) 2));
-                return;
-            case 3:
-                twoStepVerificationActivity.c0();
-                return;
-            case 4:
-                twoStepVerificationActivity.y0();
-                return;
-            default:
-                twoStepVerificationActivity.y0();
-                return;
+    public final an5 a() {
+        LatLng createFromParcel;
+        io6 io6Var = this.a;
+        io6Var.getClass();
+        try {
+            vrf vrfVar = (vrf) io6Var.a;
+            Parcel Q = vrfVar.Q(vrfVar.R(), 4);
+            Parcelable.Creator<LatLng> creator = LatLng.CREATOR;
+            int i = yqd.a;
+            if (Q.readInt() == 0) {
+                createFromParcel = null;
+            } else {
+                createFromParcel = creator.createFromParcel(Q);
+            }
+            LatLng latLng = createFromParcel;
+            Q.recycle();
+            return new an5(latLng.a, latLng.b);
+        } catch (RemoteException e) {
+            p5d.k(e);
+            return null;
+        }
+    }
+
+    public final void b(an5 an5Var) {
+        LatLng latLng = new LatLng(an5Var.a, an5Var.b);
+        io6 io6Var = this.a;
+        io6Var.getClass();
+        try {
+            vrf vrfVar = (vrf) io6Var.a;
+            Parcel R = vrfVar.R();
+            yqd.b(R, latLng);
+            vrfVar.V(R, 3);
+        } catch (RemoteException e) {
+            p5d.k(e);
+        }
+    }
+
+    public final void c(float f) {
+        io6 io6Var = this.a;
+        io6Var.getClass();
+        try {
+            vrf vrfVar = (vrf) io6Var.a;
+            Parcel R = vrfVar.R();
+            R.writeFloat(f);
+            vrfVar.V(R, 22);
+        } catch (RemoteException e) {
+            p5d.k(e);
         }
     }
 }

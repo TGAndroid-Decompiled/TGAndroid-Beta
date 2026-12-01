@@ -1,245 +1,109 @@
 package defpackage;
+public final class vrd {
+    public static final vrd b;
+    public static final vrd c;
+    public static final vrd d;
+    public static final vrd e;
+    public static final vrd f;
+    public static final vrd h;
+    public static final vrd n;
+    public static final vrd r;
+    public static final vrd s;
+    public static final vrd[] w;
+    public static final vrd[] x;
+    public final byte a;
+    vrd EF0;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-public final class vrd implements du7 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final ub4 f = new ub4("key", b00.n(irb.q(mrd.class, new hpd(1))));
-    public static final ub4 g = new ub4("value", b00.n(irb.q(mrd.class, new hpd(2))));
-    public static final ahd h = ahd.f;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final h09 d = new h09(this, (byte) 3);
-
-    public vrd(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int j(ub4 ub4Var) {
-        mrd mrdVar = (mrd) ub4Var.b(mrd.class);
-        if (mrdVar != null) {
-            return mrdVar.zza();
-        }
-        throw new RuntimeException("Field has no @Protobuf config");
-    }
-
-    @Override
-    public final du7 a(ub4 ub4Var, Object obj) {
-        c(ub4Var, obj, true);
-        return this;
-    }
-
-    public final void b(ub4 ub4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
-        }
-        l((j(ub4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(ub4 ub4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((j(ub4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
-                }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    c(ub4Var, obj2, false);
-                }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    k(h, ub4Var, entry, false);
-                }
-            } else if (obj instanceof Double) {
-                b(ub4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((j(ub4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                i(ub4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                h(ub4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((j(ub4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-            } else {
-                cu7 cu7Var = (cu7) this.b.get(obj.getClass());
-                if (cu7Var != null) {
-                    k(cu7Var, ub4Var, obj, z);
-                    return;
-                }
-                wgc wgcVar = (wgc) this.c.get(obj.getClass());
-                if (wgcVar != null) {
-                    h09 h09Var = this.d;
-                    h09Var.b = false;
-                    h09Var.d = ub4Var;
-                    h09Var.c = z;
-                    wgcVar.a(obj, h09Var);
-                } else if (obj instanceof zqd) {
-                    h(ub4Var, ((zqd) obj).zza(), true);
-                } else if (obj instanceof Enum) {
-                    h(ub4Var, ((Enum) obj).ordinal(), true);
-                } else {
-                    k(ahd.g, ub4Var, obj, z);
-                }
-            }
+    static {
+        nvd nvdVar = nvd.DOUBLE;
+        vrd vrdVar = new vrd("DOUBLE", 0, 0, 1, nvdVar);
+        nvd nvdVar2 = nvd.FLOAT;
+        vrd vrdVar2 = new vrd("FLOAT", 1, 1, 1, nvdVar2);
+        nvd nvdVar3 = nvd.LONG;
+        vrd vrdVar3 = new vrd("INT64", 2, 2, 1, nvdVar3);
+        vrd vrdVar4 = new vrd("UINT64", 3, 3, 1, nvdVar3);
+        nvd nvdVar4 = nvd.INT;
+        vrd vrdVar5 = new vrd("INT32", 4, 4, 1, nvdVar4);
+        vrd vrdVar6 = new vrd("FIXED64", 5, 5, 1, nvdVar3);
+        vrd vrdVar7 = new vrd("FIXED32", 6, 6, 1, nvdVar4);
+        nvd nvdVar5 = nvd.BOOLEAN;
+        vrd vrdVar8 = new vrd("BOOL", 7, 7, 1, nvdVar5);
+        nvd nvdVar6 = nvd.STRING;
+        vrd vrdVar9 = new vrd("STRING", 8, 8, 1, nvdVar6);
+        nvd nvdVar7 = nvd.MESSAGE;
+        vrd vrdVar10 = new vrd("MESSAGE", 9, 9, 1, nvdVar7);
+        b = vrdVar10;
+        nvd nvdVar8 = nvd.BYTE_STRING;
+        vrd vrdVar11 = new vrd("BYTES", 10, 10, 1, nvdVar8);
+        vrd vrdVar12 = new vrd("UINT32", 11, 11, 1, nvdVar4);
+        nvd nvdVar9 = nvd.ENUM;
+        vrd vrdVar13 = new vrd("ENUM", 12, 12, 1, nvdVar9);
+        c = vrdVar13;
+        vrd vrdVar14 = new vrd("SFIXED32", 13, 13, 1, nvdVar4);
+        vrd vrdVar15 = new vrd("SFIXED64", 14, 14, 1, nvdVar3);
+        vrd vrdVar16 = new vrd("SINT32", 15, 15, 1, nvdVar4);
+        vrd vrdVar17 = new vrd("SINT64", 16, 16, 1, nvdVar3);
+        vrd vrdVar18 = new vrd("GROUP", 17, 17, 1, nvdVar7);
+        d = vrdVar18;
+        vrd vrdVar19 = new vrd("DOUBLE_LIST", 18, 18, 2, nvdVar);
+        e = vrdVar19;
+        vrd vrdVar20 = new vrd("FLOAT_LIST", 19, 19, 2, nvdVar2);
+        vrd vrdVar21 = new vrd("INT64_LIST", 20, 20, 2, nvdVar3);
+        vrd vrdVar22 = new vrd("UINT64_LIST", 21, 21, 2, nvdVar3);
+        vrd vrdVar23 = new vrd("INT32_LIST", 22, 22, 2, nvdVar4);
+        vrd vrdVar24 = new vrd("FIXED64_LIST", 23, 23, 2, nvdVar3);
+        vrd vrdVar25 = new vrd("FIXED32_LIST", 24, 24, 2, nvdVar4);
+        vrd vrdVar26 = new vrd("BOOL_LIST", 25, 25, 2, nvdVar5);
+        vrd vrdVar27 = new vrd("STRING_LIST", 26, 26, 2, nvdVar6);
+        vrd vrdVar28 = new vrd("MESSAGE_LIST", 27, 27, 2, nvdVar7);
+        f = vrdVar28;
+        vrd vrdVar29 = new vrd("BYTES_LIST", 28, 28, 2, nvdVar8);
+        vrd vrdVar30 = new vrd("UINT32_LIST", 29, 29, 2, nvdVar4);
+        vrd vrdVar31 = new vrd("ENUM_LIST", 30, 30, 2, nvdVar9);
+        h = vrdVar31;
+        vrd vrdVar32 = new vrd("SFIXED32_LIST", 31, 31, 2, nvdVar4);
+        vrd vrdVar33 = new vrd("SFIXED64_LIST", 32, 32, 2, nvdVar3);
+        vrd vrdVar34 = new vrd("SINT32_LIST", 33, 33, 2, nvdVar4);
+        vrd vrdVar35 = new vrd("SINT64_LIST", 34, 34, 2, nvdVar3);
+        vrd vrdVar36 = new vrd("DOUBLE_LIST_PACKED", 35, 35, 3, nvdVar);
+        vrd vrdVar37 = new vrd("FLOAT_LIST_PACKED", 36, 36, 3, nvdVar2);
+        vrd vrdVar38 = new vrd("INT64_LIST_PACKED", 37, 37, 3, nvdVar3);
+        vrd vrdVar39 = new vrd("UINT64_LIST_PACKED", 38, 38, 3, nvdVar3);
+        vrd vrdVar40 = new vrd("INT32_LIST_PACKED", 39, 39, 3, nvdVar4);
+        vrd vrdVar41 = new vrd("FIXED64_LIST_PACKED", 40, 40, 3, nvdVar3);
+        vrd vrdVar42 = new vrd("FIXED32_LIST_PACKED", 41, 41, 3, nvdVar4);
+        vrd vrdVar43 = new vrd("BOOL_LIST_PACKED", 42, 42, 3, nvdVar5);
+        vrd vrdVar44 = new vrd("UINT32_LIST_PACKED", 43, 43, 3, nvdVar4);
+        vrd vrdVar45 = new vrd("ENUM_LIST_PACKED", 44, 44, 3, nvdVar9);
+        n = vrdVar45;
+        vrd vrdVar46 = new vrd("SFIXED32_LIST_PACKED", 45, 45, 3, nvdVar4);
+        vrd vrdVar47 = new vrd("SFIXED64_LIST_PACKED", 46, 46, 3, nvdVar3);
+        vrd vrdVar48 = new vrd("SINT32_LIST_PACKED", 47, 47, 3, nvdVar4);
+        vrd vrdVar49 = new vrd("SINT64_LIST_PACKED", 48, 48, 3, nvdVar3);
+        vrd vrdVar50 = new vrd("GROUP_LIST", 49, 49, 2, nvdVar7);
+        r = vrdVar50;
+        vrd vrdVar51 = new vrd("MAP", 50, 50, 4, nvd.VOID);
+        s = vrdVar51;
+        x = new vrd[]{vrdVar, vrdVar2, vrdVar3, vrdVar4, vrdVar5, vrdVar6, vrdVar7, vrdVar8, vrdVar9, vrdVar10, vrdVar11, vrdVar12, vrdVar13, vrdVar14, vrdVar15, vrdVar16, vrdVar17, vrdVar18, vrdVar19, vrdVar20, vrdVar21, vrdVar22, vrdVar23, vrdVar24, vrdVar25, vrdVar26, vrdVar27, vrdVar28, vrdVar29, vrdVar30, vrdVar31, vrdVar32, vrdVar33, vrdVar34, vrdVar35, vrdVar36, vrdVar37, vrdVar38, vrdVar39, vrdVar40, vrdVar41, vrdVar42, vrdVar43, vrdVar44, vrdVar45, vrdVar46, vrdVar47, vrdVar48, vrdVar49, vrdVar50, vrdVar51};
+        vrd[] values = values();
+        w = new vrd[values.length];
+        for (vrd vrdVar52 : values) {
+            w[vrdVar52.a] = vrdVar52;
         }
     }
 
-    @Override
-    public final du7 d(ub4 ub4Var, boolean z) {
-        h(ub4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override
-    public final du7 e(ub4 ub4Var, int i) {
-        h(ub4Var, i, true);
-        return this;
-    }
-
-    @Override
-    public final du7 f(ub4 ub4Var, double d) {
-        b(ub4Var, d, true);
-        return this;
-    }
-
-    @Override
-    public final du7 g(ub4 ub4Var, long j) {
-        i(ub4Var, j, true);
-        return this;
-    }
-
-    public final void h(ub4 ub4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            mrd mrdVar = (mrd) ub4Var.b(mrd.class);
-            if (mrdVar != null) {
-                int ordinal = mrdVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((mrdVar.zza() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
-                    }
-                    l(mrdVar.zza() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
-                }
-                l(mrdVar.zza() << 3);
-                l(i);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
+    public vrd(String str, int i, int i2, int i3, nvd nvdVar) {
+        this.a = i2;
+        int i4 = csd.a[vo8.F(i3)];
+        if (i4 == 1 || i4 == 2) {
+            Class cls = nvdVar.a;
+        }
+        if (i3 == 1) {
+            int i5 = csd.b[nvdVar.ordinal()];
         }
     }
 
-    public final void i(ub4 ub4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            mrd mrdVar = (mrd) ub4Var.b(mrd.class);
-            if (mrdVar != null) {
-                int ordinal = mrdVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((mrdVar.zza() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
-                    }
-                    l(mrdVar.zza() << 3);
-                    m((j << 1) ^ (j >> 63));
-                    return;
-                }
-                l(mrdVar.zza() << 3);
-                m(j);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void k(cu7 cu7Var, ub4 ub4Var, Object obj, boolean z) {
-        w46 w46Var = new w46((byte) 3);
-        w46Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = w46Var;
-            cu7Var.a(obj, this);
-            this.a = outputStream;
-            long j = w46Var.b;
-            w46Var.close();
-            if (z && j == 0) {
-                return;
-            }
-            l((j(ub4Var) << 3) | 2);
-            m(j);
-            cu7Var.a(obj, this);
-        } catch (Throwable th) {
-            try {
-                w46Var.close();
-            } catch (Throwable th2) {
-                try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
-                } catch (Exception unused) {
-                }
-            }
-            throw th;
-        }
-    }
-
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            int i3 = i & 127;
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write(i3 | 128);
-                i >>>= 7;
-            } else {
-                outputStream.write(i3);
-                return;
-            }
-        }
-    }
-
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            int i2 = ((int) j) & 127;
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write(i2 | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(i2);
-                return;
-            }
-        }
+    public static vrd[] values() {
+        return (vrd[]) x.clone();
     }
 }

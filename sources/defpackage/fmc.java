@@ -1,15 +1,13 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class fmc {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public float f;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class fmc {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
 
-    public fmc(e eVar) {
-        this.a = eVar;
+    public static CharSequence b(View view) {
+        return view.getStateDescription();
     }
 }

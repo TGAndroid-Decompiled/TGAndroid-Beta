@@ -1,41 +1,86 @@
 package defpackage;
 
+import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ku0 implements ngc {
+public final class ku0 implements ihc {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final cw0 b;
+    public final aw0 c;
 
-    public ku0(ChatActivityEnterView chatActivityEnterView, a77 a77Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, TLRPC.User user) {
-        this.a = (byte) 3;
-        this.b = chatActivityEnterView;
-        this.c = a77Var;
-        this.e = tL_buttonTypeRequestPeer;
-        this.d = user;
+    public ku0(cw0 cw0Var, aw0 aw0Var, byte b) {
+        this.a = b;
+        this.b = cw0Var;
+        this.c = aw0Var;
     }
 
     @Override
-    public final void a(java.lang.Object r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku0.a(java.lang.Object):void");
-    }
-
-    public ku0(Object obj, String str, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = str;
-        this.c = obj2;
-        this.e = obj3;
-    }
-
-    public ku0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public final void a(Object obj, Object obj2) {
+        gv0 gv0Var;
+        String str;
+        byte b = this.a;
+        aw0 aw0Var = this.c;
+        cw0 cw0Var = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj2;
+                cw0Var.u(aw0Var, "emoji_status_access_requested", cw0.x(str2, "status"));
+                if (((Boolean) obj).booleanValue() && "allowed".equalsIgnoreCase(str2) && (gv0Var = cw0Var.c) != null) {
+                    gv0Var.a();
+                    return;
+                }
+                return;
+            case 1:
+                Boolean bool = (Boolean) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (cw0Var.c != null && bool.booleanValue()) {
+                    cw0Var.c.w(bool2.booleanValue());
+                }
+                cw0Var.l0.i(new lu0(cw0Var, aw0Var, (byte) 1));
+                return;
+            case 2:
+                String str3 = (String) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    fp0 fp0Var = cw0Var.k0;
+                    fp0Var.e = true;
+                    fp0Var.i();
+                }
+                cw0Var.s(aw0Var);
+                return;
+            case 3:
+                Boolean bool3 = (Boolean) obj;
+                String str4 = (String) obj2;
+                if (bool3.booleanValue()) {
+                    cw0Var.k0.e = true;
+                }
+                try {
+                    JSONObject jSONObject = new JSONObject();
+                    if (bool3.booleanValue()) {
+                        str = "authorized";
+                    } else {
+                        str = "failed";
+                    }
+                    jSONObject.put("status", str);
+                    jSONObject.put("token", str4);
+                    cw0Var.u(aw0Var, "biometry_auth_requested", jSONObject);
+                    return;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    return;
+                }
+            default:
+                String str5 = (String) obj;
+                TLRPC.Document document = (TLRPC.Document) obj2;
+                if (str5 == null) {
+                    cw0Var.u(aw0Var, "emoji_status_set", null);
+                    gv0 gv0Var2 = cw0Var.c;
+                    if (gv0Var2 != null) {
+                        gv0Var2.d(document);
+                        return;
+                    }
+                    return;
+                }
+                cw0Var.u(aw0Var, "emoji_status_failed", cw0.x(str5, "error"));
+                return;
+        }
     }
 }

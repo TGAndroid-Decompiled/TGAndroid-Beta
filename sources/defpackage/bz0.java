@@ -1,32 +1,54 @@
 package defpackage;
 
-import android.support.v4.media.session.MediaSessionCompat$Token;
-public final class bz0 {
-    public final boolean a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public abstract class bz0 {
+    public static final byte[] a = {-75, 0, 60, 0, 1, 4};
 
-    public bz0(nob nobVar, int i, bz0 bz0Var, af3 af3Var, boolean z) {
-        this.c = true;
-        this.d = false;
-        this.e = nobVar;
-        this.b = i;
-        this.a = z;
-        this.f = bz0Var;
-        this.g = af3Var;
+    public static Object a(Class cls, InvocationHandler invocationHandler) {
+        if (invocationHandler == null) {
+            return null;
+        }
+        return cls.cast(Proxy.newProxyInstance(bz0.class.getClassLoader(), new Class[]{cls}, invocationHandler));
     }
 
-    public bz0(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = i;
-        this.f = str;
-        this.g = str2;
-        this.e = mediaSessionCompat$Token;
-        this.c = z2;
-        this.d = z3;
+    public static void b(ByteBuffer byteBuffer, boolean z) {
+        boolean z2;
+        ArrayList b = r0f.b(byteBuffer.asReadOnlyBuffer());
+        int size = b.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = b.get(i);
+            i++;
+            iv7 iv7Var = (iv7) obj;
+            byte b2 = iv7Var.a;
+            ByteBuffer byteBuffer2 = iv7Var.b;
+            if (b2 == 5) {
+                if (b2 == 5) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                try {
+                    u1f.f(z2);
+                    ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
+                    if (r0f.a(asReadOnlyBuffer) == 4) {
+                        if (z && asReadOnlyBuffer.remaining() >= 6) {
+                            int position = asReadOnlyBuffer.position();
+                            for (int i2 = 0; i2 < 6; i2++) {
+                                if (asReadOnlyBuffer.get(position + i2) == a[i2]) {
+                                }
+                            }
+                        }
+                        byteBuffer.put(byteBuffer2.position(), (byte) 31);
+                        break;
+                    }
+                } catch (BufferUnderflowException unused) {
+                }
+            }
+        }
     }
 }

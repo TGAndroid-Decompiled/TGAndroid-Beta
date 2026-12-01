@@ -1,26 +1,19 @@
 package defpackage;
-public final class afd extends oof {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public afd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class afd extends c4 {
+    public static final Parcelable.Creator<afd> CREATOR = new rjd((byte) 13);
+    public final String a;
+
+    public afd(String str) {
+        this.a = str;
     }
 
     @Override
-    public final Object get(int i) {
-        icf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.l(parcel, 2, this.a);
+        u3f.s(parcel, r);
     }
 }

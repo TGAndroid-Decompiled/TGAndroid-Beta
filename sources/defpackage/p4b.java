@@ -1,60 +1,22 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class p4b extends mmc {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final FrameLayout d;
-    public final q5b e;
+import android.os.Bundle;
+import org.telegram.ui.ProfileActivity;
+public final class p4b extends ProfileActivity {
+    public final boolean b7;
+    public final z4b c7;
 
-    public p4b(q5b q5bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = q5bVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public p4b(z4b z4bVar, Bundle bundle, boolean z) {
+        super(bundle, null);
+        this.c7 = z4bVar;
+        this.b7 = z;
     }
 
     @Override
-    public final View d(int i) {
-        q5b q5bVar = this.e;
-        if (q5bVar.o0) {
-            return q5bVar.j0;
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (!this.b7) {
+            this.c7.show();
         }
-        if (this.a) {
-            if (i != 0) {
-                i--;
-            }
-            return this.d;
-        }
-        if (this.b) {
-            if (i == 0) {
-                return q5bVar.j0;
-            }
-            i--;
-        }
-        if (this.c && i == 0) {
-            return q5bVar.k0;
-        }
-        return this.d;
-    }
-
-    @Override
-    public final int e() {
-        if (this.e.o0) {
-            return 1;
-        }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
-    }
-
-    @Override
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
     }
 }

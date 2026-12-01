@@ -1,5 +1,8 @@
 package defpackage;
-
-import android.support.v4.media.session.c;
-public class ir6 extends c {
+public final class ir6 {
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public z77 e;
 }

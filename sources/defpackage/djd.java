@@ -1,32 +1,28 @@
 package defpackage;
+public final class djd extends nhd {
+    public static final djd n = new djd(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-import android.content.Context;
-public final class djd implements Runnable {
-    public final byte a;
-    public final zjd b;
+    public djd(Object obj, Object[] objArr, int i) {
+        super((byte) 0);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
 
-    public djd(zjd zjdVar, byte b) {
-        this.a = b;
-        this.b = zjdVar;
+    public static defpackage.djd c(int r19, java.lang.Object[] r20, defpackage.jp r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.djd.c(int, java.lang.Object[], jp):djd");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        zjd zjdVar = this.b;
-        switch (b) {
-            case 0:
-                gbb gbbVar = zjdVar.e;
-                qy6 qy6Var = (qy6) gbbVar.c;
-                if (qy6Var == null) {
-                    qy6Var = qy6.d((Context) gbbVar.b);
-                    gbbVar.c = qy6Var;
-                }
-                qy6Var.h(zjdVar);
-                return;
-            default:
-                zjdVar.n();
-                return;
-        }
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.djd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

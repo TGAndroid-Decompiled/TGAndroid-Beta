@@ -1,46 +1,17 @@
 package defpackage;
+public final class jp1 implements hhc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class jp1 implements z60 {
-    public final cv1 a;
-
-    public jp1(cv1 cv1Var) {
-        this.a = cv1Var;
+    public jp1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void A(int i, int i2) {
-        int i3;
-        cv1 cv1Var = this.a;
-        cv1Var.getMessagesController().V4(i, cv1Var.l6);
-        if (cv1Var.t8 != null || cv1Var.s8 != null) {
-            cv1Var.h6();
-            UndoView undoView = cv1Var.N3;
-            if (undoView == null) {
-                return;
-            }
-            long j = cv1Var.l6;
-            TLRPC.User user = cv1Var.f;
-            TLRPC.UserFull userFull = cv1Var.t8;
-            if (userFull != null) {
-                i3 = userFull.ttl_period;
-            } else {
-                i3 = cv1Var.s8.ttl_period;
-            }
-            undoView.k(j, i2, user, Integer.valueOf(i3), null, null);
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        m8 m8Var = this.a.i9;
-        if (m8Var != null) {
-            m8Var.dismiss();
-        }
-    }
-
-    @Override
-    public final void G() {
+    public final java.lang.Object run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jp1.run():java.lang.Object");
     }
 }

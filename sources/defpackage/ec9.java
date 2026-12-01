@@ -1,10 +1,18 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ec9 implements Serializable {
-    public Object a;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class ec9 {
+    public void d(Rect rect, View view, RecyclerView recyclerView, sc9 sc9Var) {
+        ((hc9) view.getLayoutParams()).b();
+        rect.set(0, 0, 0, 0);
+    }
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    public void f(Canvas canvas, RecyclerView recyclerView) {
+    }
+
+    public void g(Canvas canvas, RecyclerView recyclerView) {
     }
 }

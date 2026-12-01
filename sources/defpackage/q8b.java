@@ -1,44 +1,20 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class q8b extends qa9 {
-    public final Activity c;
-    public final r8b d;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class q8b extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final vsb b;
 
-    public q8b(r8b r8bVar, Activity activity) {
-        this.d = r8bVar;
-        this.c = activity;
+    public q8b(int i, vsb vsbVar) {
+        this.a = i;
+        this.b = vsbVar;
     }
 
     @Override
-    public final boolean D(ub9 ub9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override
-    public final void t(ub9 ub9Var, int i) {
-        es esVar = (es) ub9Var.a;
-        ArrayList arrayList = this.d.c;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
-        }
-        esVar.b(stickerSetCovered, z);
-    }
-
-    @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        es esVar = new es(this.c, false);
-        esVar.setLayoutParams(new gb9(-1, hl.M(82.0f)));
-        return new ub9(esVar);
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(zsb.v0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

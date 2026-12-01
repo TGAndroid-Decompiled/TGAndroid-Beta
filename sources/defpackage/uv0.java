@@ -1,49 +1,81 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-public final class uv0 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final xw0 b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Build;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class uv0 extends WebViewClient {
+    public final WebView a;
+    public final vv0 b;
 
-    public uv0(xw0 xw0Var, int i, int i2, byte b) {
-        this.a = b;
-        this.b = xw0Var;
-        this.c = i;
-        this.d = i2;
+    public uv0(vv0 vv0Var, WebView webView) {
+        this.b = vv0Var;
+        this.a = webView;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
-        byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        xw0 xw0Var = this.b;
-        switch (b) {
-            case 0:
-                Paint paint = xw0Var.R;
-                paint.setColor(fn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                xw0Var.F();
-                xw0Var.f.invalidate();
-                cw cwVar = xw0Var.Z0;
-                if (cwVar != null) {
-                    if (hl.B(paint.getColor()) <= 0.721f) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    cwVar.b(z, false);
-                    xw0Var.Z0.setBackgroundColor(paint.getColor());
-                }
-                xw0Var.K();
-                return;
-            default:
-                xw0Var.T = fn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                xw0Var.i();
-                return;
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        vsb vsbVar;
+        Integer valueOf;
+        Boolean valueOf2;
+        int i = Build.VERSION.SDK_INT;
+        yv0 yv0Var = this.b.e;
+        if (i >= 26) {
+            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
+            if (renderProcessGoneDetail == null) {
+                valueOf = null;
+            } else {
+                valueOf = Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit());
+            }
+            sb.append(valueOf);
+            sb.append(" didCrash=");
+            if (renderProcessGoneDetail == null) {
+                valueOf2 = null;
+            } else {
+                valueOf2 = Boolean.valueOf(renderProcessGoneDetail.didCrash());
+            }
+            sb.append(valueOf2);
+            yv0Var.b(sb.toString());
+        } else {
+            yv0Var.b("newWebView.onRenderProcessGone");
         }
+        try {
+            if (!gl.L1(yv0Var.getContext())) {
+                return true;
+            }
+            Context context = yv0Var.getContext();
+            cw0 cw0Var = yv0Var.R;
+            if (cw0Var == null) {
+                vsbVar = null;
+            } else {
+                vsbVar = cw0Var.e;
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vsbVar, context);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = ue6.M0(2131752061, null);
+            hdVar.U = gl.O2(ue6.M0(2131752062, null), -1, 0, new gs0(this, (byte) 3), null);
+            alertDialog$Builder.j(ue6.M0(2131747550, null), null);
+            hdVar.setOnDismissListener(new o1(this, (byte) 8));
+            alertDialog$Builder.o();
+            return true;
+        } catch (Exception e) {
+            zd4.g(e, true);
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        cw0 cw0Var = this.b.e.R;
+        if (cw0Var != null) {
+            Uri parse = Uri.parse(str);
+            boolean z = cw0.R0;
+            cw0Var.E(parse, null, !cw0Var.p0, false, false);
+            this.a.destroy();
+        }
+        return true;
     }
 }

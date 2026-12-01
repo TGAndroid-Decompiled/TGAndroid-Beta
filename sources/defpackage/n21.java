@@ -1,52 +1,78 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-public final class n21 extends r11 {
-    public float a;
-    public m21 b;
-    public de0 c;
-    public in d;
-    public boolean e;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class n21 extends t96 {
+    public final byte M;
+
+    public n21(Context context, vsb vsbVar, byte b) {
+        super(context, vsbVar);
+        this.M = b;
+    }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.d.getText();
+    public final int a() {
+        switch (this.M) {
+            case 5:
+                return 3;
+            default:
+                return super.a();
+        }
     }
 
-    public void setProgress(float f) {
-        boolean z;
-        float f2;
-        boolean z2 = this.e;
-        float f3 = 1.0f;
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        boolean z3 = false;
-        if (i < 0) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.M) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
         }
-        if (z2 != z) {
-            if (i < 0) {
-                z3 = true;
-            }
-            this.e = z3;
-            ViewPropertyAnimator animate = this.c.animate();
-            if (this.e) {
-                f2 = 0.78f;
-            } else {
-                f2 = 1.0f;
-            }
-            ViewPropertyAnimator scaleX = animate.scaleX(f2);
-            if (this.e) {
-                f3 = 0.78f;
-            }
-            scaleX.scaleY(f3).setDuration(320L).setInterpolator(v43.h).start();
-        }
-        this.a = f;
-        this.b.invalidate();
     }
 
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.M) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.M) {
+            case 0:
+                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 1:
+                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 2:
+                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            default:
+                super.setText(charSequence, bufferType);
+                return;
+        }
     }
 }

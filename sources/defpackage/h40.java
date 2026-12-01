@@ -1,19 +1,3 @@
 package defpackage;
-
-import android.os.Handler;
-import java.util.concurrent.Executor;
-public final class h40 implements Executor {
-    public final byte a;
-    public final Handler b;
-
-    public h40(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
-    }
+public interface h40 {
 }

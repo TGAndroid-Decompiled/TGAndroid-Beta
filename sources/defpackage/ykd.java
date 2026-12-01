@@ -1,3 +1,4 @@
 package defpackage;
-public final class ykd extends k8d implements dn5 {
+public abstract class ykd {
+    public static final Object a = new Object();
 }

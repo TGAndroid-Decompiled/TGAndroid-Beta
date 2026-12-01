@@ -1,5 +1,5 @@
 package defpackage;
-public final class r0 extends v4a {
+public final class r0 extends u5a {
     public final s0 e;
 
     public r0(s0 s0Var, q0 q0Var) {
@@ -10,6 +10,6 @@ public final class r0 extends v4a {
     @Override
     public final void dismiss() {
         super.dismiss();
-        this.e.d2 = null;
+        this.e.Z1 = null;
     }
 }

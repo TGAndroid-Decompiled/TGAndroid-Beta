@@ -1,20 +1,13 @@
 package defpackage;
-public interface bl0 {
-    float B0();
+public final class bl0 extends k64 {
+    public final Thread w;
 
-    float D0();
+    public bl0(Thread thread) {
+        this.w = thread;
+    }
 
-    int Q1();
-
-    int X();
-
-    float m1();
-
-    int p0();
-
-    int p1();
-
-    int x0();
-
-    int x1();
+    @Override
+    public final Thread m() {
+        return this.w;
+    }
 }

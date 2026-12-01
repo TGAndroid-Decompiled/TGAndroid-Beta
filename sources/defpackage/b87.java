@@ -1,109 +1,64 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.util.LongSparseArray;
+import android.util.SparseBooleanArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class b87 extends FrameLayout {
-    public final l04 E;
-    public final ArrayList F;
-    public final x77 G;
-    public final ll0 H;
-    public TLRPC.Peer a;
-    public final boolean b;
-    public final cv1 c;
-    public final e77 d;
-    public final z77 e;
-    public final g77 f;
-    public ValueAnimator h;
-    public final TLRPC.User n;
-    public final TLRPC.Chat r;
-    public boolean s;
-    public boolean w;
-    public final int x;
-    public boolean y;
+public final class b87 {
+    public final Boolean a;
+    public final byte b;
+    public final long c;
+    public final ArrayList e;
+    public final SparseBooleanArray g;
+    public final boolean i;
+    public final boolean j;
+    public final d87 k;
+    public final LongSparseArray d = new LongSparseArray();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public b87(Context context, cv1 cv1Var, ll0 ll0Var, e77 e77Var, TLRPC.User user, TLRPC.Chat chat, int i, x77 x77Var, int i2, final boolean z) {
-        super(context);
-        this.E = new l04(this, (byte) 28);
-        this.F = new ArrayList(10);
-        this.b = z;
-        this.c = cv1Var;
-        this.x = i;
-        this.H = ll0Var;
-        this.n = user;
-        this.r = chat;
-        this.d = e77Var;
-        this.G = x77Var;
-        this.f = new g77(this, context, x77Var);
-        z77 z77Var = new z77(context, x77Var);
-        this.e = z77Var;
-        jl0 c = ll0Var.c(z77Var, null, false);
-        c.q(cyd.k(x77Var));
-        c.S.e = true;
-        c.r(hl.M(8.0f));
-        c.s(hl.M(16.0f));
-        z77Var.setBackground(c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < 3; i4++) {
-            if (i4 == 0 && e77Var.a != null) {
-                this.e.a(0, xd6.M0(2131748293, null));
-            } else if (i4 == 1 && e77Var.b != null && !z) {
-                this.e.a(1, xd6.M0(2131748297, null));
-            } else {
-                if (i4 == 2 && e77Var.c != null && !z) {
-                    this.e.a(2, xd6.M0(2131748296, null));
+    public b87(defpackage.d87 r21, java.lang.Boolean r22, int r23, java.util.ArrayList r24, long r25, android.util.SparseBooleanArray r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b87.<init>(d87, java.lang.Boolean, int, java.util.ArrayList, long, android.util.SparseBooleanArray):void");
+    }
+
+    public final b87 a(ArrayList arrayList) {
+        ArrayList arrayList2 = this.e;
+        if (arrayList2 != null && arrayList2.size() <= 1 && arrayList != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList2.size(); i++) {
+                z77 z77Var = (z77) arrayList2.get(i);
+                if (z77Var != null) {
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= arrayList.size()) {
+                            break;
+                        }
+                        z77 z77Var2 = (z77) arrayList.get(i2);
+                        if (z77Var2 != null && z77Var.e1() == z77Var2.e1() && z77.B0(z77Var.k) == z77.B0(z77Var2.k)) {
+                            arrayList2.set(i, z77Var2);
+                            z = true;
+                            break;
+                        }
+                        i2++;
+                    }
                 }
             }
-            if (i4 == i2) {
-                i3 = this.e.a.size() - 1;
+            if (z) {
+                return new b87(this.k, this.a, this.b, arrayList2, this.c, null);
             }
+            return null;
         }
-        this.f.setAdapter(new h77(this, context));
-        this.f.setPosition(i3);
-        this.e.setSelectedTab(i3);
-        addView(this.e, rwe.e(-1, 66, 87));
-        addView(this.f, rwe.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 66.0f));
-        this.e.setOnTabClick(new lk3(this, (byte) 27));
-        setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public final boolean onTouch(View view, MotionEvent motionEvent) {
-                if (motionEvent.getAction() == 1 && !z) {
-                    b87.this.a(true);
-                }
-                return true;
-            }
-        });
-        this.s = true;
-        setAlpha(0.0f);
-        setScaleX(0.95f);
-        setScaleY(0.95f);
-        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(jb2.V).scaleY(1.0f);
+        return null;
     }
 
-    public final void a(boolean r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b87.a(boolean):void");
-    }
-
-    public abstract void b();
-
-    public abstract void c(boolean z);
-
-    public void setSendAsPeer(TLRPC.Peer peer) {
-        this.a = peer;
+    public final void b(ArrayList arrayList) {
+        arrayList.clear();
         int i = 0;
         while (true) {
-            View[] viewArr = this.f.e;
-            if (i < viewArr.length) {
-                View view = viewArr[i];
-                if (view != null) {
-                    v77 v77Var = (v77) view;
-                    if (v77Var.a == 1) {
-                        v77Var.i();
-                    }
+            ArrayList arrayList2 = this.e;
+            if (i < arrayList2.size()) {
+                z77 z77Var = (z77) arrayList2.get(i);
+                if (this.g.get(z77Var.e1(), false)) {
+                    arrayList.add(z77Var);
                 }
                 i++;
             } else {

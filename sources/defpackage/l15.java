@@ -1,129 +1,141 @@
 package defpackage;
-public final class l15 {
-    public static final l15 E;
-    public static final l15 F;
-    public static final l15 G;
-    public static final l15 H;
-    public static final l15 I;
-    public static final l15 J;
-    public static final l15 K;
-    public static final l15 L;
-    public static final l15 M;
-    public static final l15 N;
-    public static final l15 O;
-    public static final l15 P;
-    public static final l15 Q;
-    public static final l15 R;
-    public static final l15 S;
-    public static final l15 T;
-    public static final l15[] U;
-    public static final l15 f;
-    public static final l15 h;
-    public static final l15 n;
-    public static final l15 r;
-    public static final l15 s;
-    public static final l15 w;
-    public static final l15 x;
-    public static final l15 y;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    l15 EF9;
-    l15 EF1;
 
-    static {
-        l15 l15Var = new l15("CONTACTS", 0, 2131624256);
-        f = l15Var;
-        l15 l15Var2 = new l15("NEWS", 1, 2131624271);
-        h = l15Var2;
-        l15 l15Var3 = new l15("CALLS", 2, 2131624250);
-        n = l15Var3;
-        l15 l15Var4 = new l15("CHATS", 3, 2131624251);
-        r = l15Var4;
-        l15 l15Var5 = new l15("SETTINGS", 4, 2131624276);
-        s = l15Var5;
-        l15 l15Var6 = new l15(5, 2131624252, 2131624253, "CHECKLIST");
-        w = l15Var6;
-        l15 l15Var7 = new l15(6, 2131624254, 2131624255, "COLORS");
-        x = l15Var7;
-        l15 l15Var8 = new l15(7, 2131624259, 2131624260, "FILES");
-        y = l15Var8;
-        l15 l15Var9 = new l15(8, 2131624261, 2131624262, "GALLERY");
-        E = l15Var9;
-        l15 l15Var10 = new l15(9, 2131624263, 2131624264, "GIFT");
-        l15 l15Var11 = new l15(10, 2131624265, 2131624266, "LOCATION");
-        F = l15Var11;
-        l15 l15Var12 = new l15(11, 2131624277, 2131624278, "STICKER");
-        G = l15Var12;
-        l15 l15Var13 = new l15(12, 2131624257, 2131624258, "EMOJI");
-        H = l15Var13;
-        l15 l15Var14 = new l15(13, 2131624267, 2131624268, "MODELS");
-        I = l15Var14;
-        l15 l15Var15 = new l15(14, 2131624269, 2131624270, "MUSIC");
-        J = l15Var15;
-        l15 l15Var16 = new l15(15, 2131624272, 2131624273, "POLL");
-        K = l15Var16;
-        l15 l15Var17 = new l15(16, 2131624279, 2131624280, "SYMBOLS");
-        L = l15Var17;
-        l15 l15Var18 = new l15(17, 2131624274, 2131624275, "REPLIES");
-        M = l15Var18;
-        l15 l15Var19 = new l15(18, 2131624281, 2131624282, "WALLET");
-        l15 l15Var20 = new l15();
-        N = l15Var20;
-        l15 l15Var21 = new l15(20, 2131624248, 2131624249, "ARTICLE");
-        O = l15Var21;
-        l15 l15Var22 = new l15(21, 2131624041, 2131624042, "GRAM");
-        P = l15Var22;
-        l15 l15Var23 = new l15(22, 2131623944, 25, 49, "BOOSTS");
-        Q = l15Var23;
-        l15 l15Var24 = new l15(23, 2131624091, 19, 45, "MONETIZATION");
-        R = l15Var24;
-        l15 l15Var25 = new l15(24, 2131624102, 20, 40, "STORIES_SAVED");
-        S = l15Var25;
-        l15 l15Var26 = new l15("STORIES_ARCHIVE", 25, 2131624101);
-        T = l15Var26;
-        U = new l15[]{l15Var, l15Var2, l15Var3, l15Var4, l15Var5, l15Var6, l15Var7, l15Var8, l15Var9, l15Var10, l15Var11, l15Var12, l15Var13, l15Var14, l15Var15, l15Var16, l15Var17, l15Var18, l15Var19, l15Var20, l15Var21, l15Var22, l15Var23, l15Var24, l15Var25, l15Var26};
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+public final class l15 extends mte {
+    public final boolean a;
+    public final Paint b = new Paint();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public final p15 g;
+
+    public l15(p15 p15Var, boolean z) {
+        this.g = p15Var;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = -1;
+        this.f = -1;
+        this.a = z;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    public l15() {
-        this.c = 2131232798;
-        this.a = -1;
-        this.b = -1;
-        this.d = -1;
+    @Override
+    public final void b() {
         this.e = -1;
     }
 
-    public static l15 valueOf(String str) {
-        return (l15) Enum.valueOf(l15.class, str);
+    @Override
+    public final void c(Canvas canvas) {
+        boolean z;
+        Paint paint;
+        float f;
+        Paint paint2;
+        float f2;
+        Paint paint3;
+        p15 p15Var;
+        float f3;
+        float f4;
+        p15 p15Var2 = this.g;
+        Rect bounds = p15Var2.getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        float f5 = width;
+        int ceil = (int) Math.ceil(f5 / 5.0f);
+        float f6 = height;
+        int ceil2 = (int) Math.ceil(f6 / 5.0f);
+        boolean z2 = this.a;
+        if (z2) {
+            z = p15Var2.w;
+        } else {
+            z = p15Var2.x;
+        }
+        Paint paint4 = this.c;
+        Paint paint5 = this.d;
+        if (!z && this.e == width && this.f == height) {
+            p15Var = p15Var2;
+            paint2 = paint4;
+            f2 = f5;
+            paint3 = paint5;
+        } else {
+            int i = p15Var2.y;
+            if (i != 1 && i != 4) {
+                paint = paint4;
+                f = f5;
+            } else {
+                paint = paint4;
+                f = f6;
+            }
+            if (z2) {
+                q15 q15Var = p15Var2.E;
+                q15Var.getClass();
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                paint2.setShader(p15Var2.l(q15Var, f, 0.0f, -1, 5));
+                q15 q15Var2 = p15Var2.F;
+                q15Var2.getClass();
+                paint3.setShader(p15Var2.l(q15Var2, f, 0.0f, p15Var2.I, 5));
+                p15Var = p15Var2;
+            } else {
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                q15 q15Var3 = p15Var2.G;
+                q15Var3.getClass();
+                p15Var = p15Var2;
+                paint3.setShader(p15Var2.l(q15Var3, f, 0.0f, p15Var2.K, 1));
+            }
+            this.e = width;
+            this.f = height;
+            if (z2) {
+                p15Var.w = false;
+            } else {
+                p15Var.x = false;
+            }
+        }
+        Paint paint6 = this.b;
+        if (!z2) {
+            paint3.setAlpha(paint6.getAlpha());
+            canvas.drawRect(0.0f, 0.0f, f2, f6, paint3);
+            return;
+        }
+        Paint paint7 = paint3;
+        canvas.save();
+        canvas.scale(5.0f, 5.0f);
+        float f7 = ceil;
+        float f8 = ceil2;
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f7, f8, paint6);
+        if (z2) {
+            canvas.drawColor((p15Var.I & 16777215) | (-16777216));
+            canvas.save();
+            canvas.scale(0.2f, 0.2f);
+            float f9 = p15Var.d;
+            float f10 = bounds.left + f9;
+            float f11 = p15Var.e;
+            float f12 = bounds.top + f11;
+            canvas.translate(-f10, -f12);
+            p15Var.f.e(f10, f12, bounds.right + f9, f11 + bounds.bottom, canvas);
+            canvas.restore();
+            f3 = f7;
+            f4 = f8;
+            canvas.drawRect(0.0f, 0.0f, f3, f4, paint2);
+        } else {
+            f3 = f7;
+            f4 = f8;
+        }
+        canvas.drawRect(0.0f, 0.0f, f3, f4, paint7);
+        canvas.restoreToCount(saveLayer);
+        canvas.restore();
     }
 
-    public static l15[] values() {
-        return (l15[]) U.clone();
-    }
-
-    public l15(int i, int i2, int i3, int i4, String str) {
-        this.a = i2;
-        this.b = i2;
-        this.d = i3;
-        this.e = i4;
-        this.c = -1;
-    }
-
-    public l15(String str, int i, int i2) {
-        this.a = i2;
-        this.b = i2;
-        this.d = -1;
-        this.e = -1;
-        this.c = -1;
-    }
-
-    public l15(int i, int i2, int i3, String str) {
-        this.a = i2;
-        this.b = i3;
-        this.d = -1;
-        this.e = -1;
-        this.c = -1;
+    @Override
+    public final void e(float f) {
+        this.b.setAlpha(Math.round(f * 255.0f));
     }
 }

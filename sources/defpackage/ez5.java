@@ -1,13 +1,18 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public abstract class ez5 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class ez5 extends FrameLayout {
+    public View a;
+    public TextView b;
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), 1073741824));
     }
 
-    public static boolean a(java.lang.Object r4, java.lang.Object r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ez5.a(java.lang.Object, java.lang.Object):boolean");
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

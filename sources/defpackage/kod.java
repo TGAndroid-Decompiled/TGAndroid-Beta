@@ -1,192 +1,123 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class kod extends tnd implements List, RandomAccess, j$.util.List {
-    public static final ynd b = new ynd(tqd.e, 0);
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class kod implements Runnable {
+    public final byte a;
+    public final apd b;
+    public final int c;
 
-    public static tqd o(int i, Object[] objArr) {
-        if (i == 0) {
-            return tqd.e;
-        }
-        return new tqd(i, objArr);
+    public kod(apd apdVar, int i, byte b) {
+        this.a = b;
+        this.b = apdVar;
+        this.c = i;
     }
 
-    public static kod p(List list) {
-        if (list instanceof tnd) {
-            kod k = ((tnd) list).k();
-            if (k.l()) {
-                Object[] array = k.toArray(tnd.a);
-                return o(array.length, array);
-            }
-            return k;
-        }
-        Object[] array2 = list.toArray();
-        int length = array2.length;
-        baf.a(length, array2);
-        return o(length, array2);
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
-                        return true;
-                    }
-                    ynd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
+    private final void a() {
+        apd apdVar = this.b;
+        hpd hpdVar = apdVar.c;
+        hpdVar.y = -1;
+        hpdVar.z = -1;
+        hpdVar.u = null;
+        hpdVar.v = null;
+        hpdVar.w = 0.0d;
+        hpdVar.j();
+        hpdVar.x = false;
+        hpdVar.A = null;
+        hpd hpdVar2 = apdVar.c;
+        hpdVar2.G = (byte) 1;
+        int i = this.c;
+        synchronized (hpdVar2.F) {
+            for (rfd rfdVar : apdVar.c.F) {
+                nid nidVar = rfdVar.a.e;
+                if (nidVar != null) {
+                    try {
+                        zt2 zt2Var = new zt2(i, null, null);
+                        cid cidVar = (cid) nidVar;
+                        Parcel R = cidVar.R();
+                        pqd.c(R, zt2Var);
+                        cidVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        ae1.m.a(e, "Unable to call %s on %s.", "onDisconnected", nid.class.getSimpleName());
                     }
                 }
             }
-            return false;
         }
-        return true;
+        apdVar.c.h();
+        hpd hpdVar3 = apdVar.c;
+        cb6 cb6Var = eo3.z(hpdVar3.g, hpdVar3.l, "castDeviceControllerListenerKey").b;
+        t1f.i(cb6Var, "Key must not be null");
+        hpdVar3.c(cb6Var, 8415);
     }
 
-    @Override
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+    private final void b() {
+        apd apdVar = this.b;
+        int i = this.c;
+        hpd hpdVar = apdVar.c;
+        if (i == 0) {
+            hpdVar.G = (byte) 2;
+            hpdVar.n = true;
+            hpdVar.o = true;
+            synchronized (hpdVar.F) {
+                for (rfd rfdVar : apdVar.c.F) {
+                    rfdVar.a();
+                }
+            }
+            return;
         }
-        return size;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+        hpdVar.G = (byte) 1;
+        synchronized (hpdVar.F) {
+            for (rfd rfdVar2 : apdVar.c.F) {
+                nid nidVar = rfdVar2.a.e;
+                if (nidVar != null) {
+                    try {
+                        zt2 zt2Var = new zt2(i, null, null);
+                        cid cidVar = (cid) nidVar;
+                        Parcel R = cidVar.R();
+                        pqd.c(R, zt2Var);
+                        cidVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        ae1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", nid.class.getSimpleName());
+                    }
+                }
             }
         }
-        return -1;
+        apdVar.c.h();
     }
 
     @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                b();
+                return;
+            case 2:
+                this.b.c.E.b(this.c);
+                return;
+            default:
+                apd apdVar = this.b;
+                hpd hpdVar = apdVar.c;
+                hpdVar.G = (byte) 3;
+                int i = this.c;
+                synchronized (hpdVar.F) {
+                    for (rfd rfdVar : apdVar.c.F) {
+                        nid nidVar = rfdVar.a.e;
+                        if (nidVar != null) {
+                            try {
+                                cid cidVar = (cid) nidVar;
+                                Parcel R = cidVar.R();
+                                R.writeInt(i);
+                                cidVar.V(R, 2);
+                            } catch (RemoteException e) {
+                                ae1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", nid.class.getSimpleName());
+                            }
+                        }
+                    }
+                }
+                return;
         }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public kod subList(int i, int i2) {
-        n9f.c(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return tqd.e;
-        }
-        return new fod(this, i, i3);
-    }
-
-    @Override
-    public final ynd listIterator(int i) {
-        n9f.b(i, size());
-        if (isEmpty()) {
-            return b;
-        }
-        return new ynd(this, i);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public final kod k() {
-        return this;
     }
 }

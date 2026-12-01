@@ -1,35 +1,17 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-public final class pq8 implements Runnable {
-    public final byte a;
-    public final PrivacyControlActivity b;
+import android.content.Context;
+import android.view.View;
+public final class pq8 extends View {
+    public final qq8 a;
 
-    public pq8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    public pq8(qq8 qq8Var, Context context) {
+        super(context);
+        this.a = qq8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                return;
-            case 1:
-                privacyControlActivity.F0();
-                return;
-            case 2:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                return;
-            default:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                return;
-        }
+    public final void draw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pq8.draw(android.graphics.Canvas):void");
     }
 }

@@ -1,47 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-public final class zu4 extends View {
-    public int a;
-    public final cv4 b;
+import android.animation.ValueAnimator;
+public final class zu4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final Object e;
 
-    public zu4(cv4 cv4Var, Context context) {
-        super(context);
-        this.b = cv4Var;
+    public zu4(Object obj, float f, float f2, float f3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        cv4 cv4Var = this.b;
-        ar0 ar0Var = cv4Var.e;
-        ArrayList arrayList = cv4Var.c0;
-        int size = View.MeasureSpec.getSize(i);
-        int i5 = this.a;
-        if (i5 == -1) {
-            if (cv4Var.f0 == cv4.m0) {
-                i3 = arrayList.size();
-            } else {
-                List list = cv4Var.g0;
-                if (list != null) {
-                    int size2 = list.size() + (cv4Var.d0 ? 1 : 0);
-                    if (cv4Var.e0) {
-                        i4 = arrayList.size();
-                    } else {
-                        i4 = 0;
-                    }
-                    i3 = i4 + size2;
-                } else {
-                    i3 = 0;
-                }
-            }
-            setMeasuredDimension(size, Math.max(0, (hl.q.y - hl.M(62.0f)) - (((int) (((int) (size / ar0Var.J)) * cv4Var.P)) * ((int) Math.ceil(i3 / ar0Var.J)))));
-            return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        float f3 = this.b;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wu4 wu4Var = ((gv4) obj).b;
+                wu4Var.d = f3 * floatValue;
+                wu4Var.e = f2 * floatValue;
+                wu4Var.i = floatValue * f;
+                return;
+            case 1:
+                me5 me5Var = (me5) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                me5Var.z0 = nf4.A(1.0f, floatValue2, 1.0f, f3 * floatValue2);
+                me5Var.s0 = f2 * floatValue2;
+                me5Var.t0 = f * floatValue2;
+                me5Var.invalidate();
+                return;
+            default:
+                ppc ppcVar = (ppc) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ppcVar.f1 = nf4.A(1.0f, floatValue3, 1.0f, f3 * floatValue3);
+                ppcVar.Y0 = f2 * floatValue3;
+                ppcVar.Z0 = f * floatValue3;
+                ppcVar.s.invalidate();
+                return;
         }
-        setMeasuredDimension(size, i5);
     }
 }

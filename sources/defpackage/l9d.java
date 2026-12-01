@@ -1,22 +1,38 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
 import java.util.ArrayList;
-public final class l9d extends c4 {
-    public static final Parcelable.Creator<l9d> CREATOR = new rz6((byte) 24);
-    public final ArrayList a;
+public final class l9d extends yad {
+    public final IBinder h;
+    public final nda n;
 
-    public l9d(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
+    public l9d(nda ndaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = ndaVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u2f.r(parcel, 20293);
-        u2f.p(parcel, 1, this.a);
-        u2f.s(parcel, r);
+    public final void b() {
+        n9d n9dVar = (n9d) this.n.b;
+        n9dVar.n = (IInterface) n9dVar.i.a(this.h);
+        wad wadVar = n9dVar.b;
+        int i = 0;
+        wadVar.b("linkToDeath", new Object[0]);
+        try {
+            n9dVar.n.asBinder().linkToDeath(n9dVar.k, 0);
+        } catch (RemoteException e) {
+            wadVar.a(e, "linkToDeath failed", new Object[0]);
+        }
+        n9dVar.g = false;
+        ArrayList arrayList = n9dVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        n9dVar.d.clear();
     }
 }

@@ -1,8 +1,13 @@
 package defpackage;
-public final class lr5 {
-    public final kr5 a;
+public final class lr5 extends gr5 {
+    @Override
+    public final hr5 a(Object obj) {
+        c(obj);
+        return this;
+    }
 
-    public lr5(kr5 kr5Var) {
-        this.a = kr5Var;
+    public final zd9 f() {
+        this.c = true;
+        return or5.o(this.b, this.a);
     }
 }

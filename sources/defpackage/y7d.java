@@ -1,75 +1,125 @@
 package defpackage;
-public abstract class y7d extends mr2 {
-    public final rg0 k;
 
-    public y7d(rg0 rg0Var) {
-        this.k = rg0Var;
+import android.os.Build;
+import android.view.View;
+import j$.util.Objects;
+public class y7d {
+    public static final b8d b;
+    public final b8d a;
+
+    static {
+        r7d n7dVar;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            n7dVar = new q7d();
+        } else if (i >= 30) {
+            n7dVar = new p7d();
+        } else if (i >= 29) {
+            n7dVar = new o7d();
+        } else {
+            n7dVar = new n7d();
+        }
+        b = n7dVar.b().a.a().a.b().a.c();
     }
 
-    public void A(xvb xvbVar) {
-        n(new lk6(xvbVar, (byte) 0));
+    public y7d(b8d b8dVar) {
+        this.a = b8dVar;
     }
 
-    public void B() {
-        y(null, this.k);
+    public b8d a() {
+        return this.a;
     }
 
-    @Override
-    public boolean a(lv6 lv6Var) {
-        return this.k.a(lv6Var);
+    public b8d b() {
+        return this.a;
     }
 
-    @Override
-    public xvb h() {
-        return this.k.h();
+    public b8d c() {
+        return this.a;
     }
 
-    @Override
-    public final lv6 i() {
-        return this.k.i();
+    public iq3 e() {
+        return null;
     }
 
-    @Override
-    public boolean j() {
-        return this.k.j();
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof y7d)) {
+            return false;
+        }
+        y7d y7dVar = (y7d) obj;
+        if (o() == y7dVar.o() && n() == y7dVar.n() && Objects.equals(k(), y7dVar.k()) && Objects.equals(i(), y7dVar.i()) && Objects.equals(e(), y7dVar.e())) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void m(t6c t6cVar) {
-        this.j = egc.q(null);
-        B();
+    public kt5 f(int i) {
+        return kt5.e;
     }
 
-    @Override
-    public void t(lv6 lv6Var) {
-        this.k.t(lv6Var);
+    public kt5 g(int i) {
+        if ((i & 8) == 0) {
+            return kt5.e;
+        }
+        te6.j("Unable to query the maximum insets for IME");
+        return null;
     }
 
-    @Override
-    public final a27 u(Integer num, a27 a27Var) {
-        Void r1 = (Void) num;
-        return z(a27Var);
+    public kt5 h() {
+        return k();
     }
 
-    @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
+    public int hashCode() {
+        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
     }
 
-    @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
+    public kt5 i() {
+        return kt5.e;
     }
 
-    @Override
-    public final void x(Integer num, rg0 rg0Var, xvb xvbVar) {
-        Void r1 = (Void) num;
-        A(xvbVar);
+    public kt5 j() {
+        return k();
     }
 
-    public a27 z(a27 a27Var) {
-        return a27Var;
+    public kt5 k() {
+        return kt5.e;
+    }
+
+    public kt5 l() {
+        return k();
+    }
+
+    public b8d m(int i, int i2, int i3, int i4) {
+        return b;
+    }
+
+    public boolean n() {
+        return false;
+    }
+
+    public boolean o() {
+        return false;
+    }
+
+    public boolean p(int i) {
+        return true;
+    }
+
+    public void d(View view) {
+    }
+
+    public void q(kt5[] kt5VarArr) {
+    }
+
+    public void r(b8d b8dVar) {
+    }
+
+    public void s(kt5 kt5Var) {
+    }
+
+    public void t(int i) {
     }
 }

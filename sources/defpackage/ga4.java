@@ -1,115 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class ga4 extends ViewGroup implements hq7 {
-    public static final int e = 0;
-    public final trb a;
-    public final TextView b;
-    public final int c;
-    public ArrayList d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ga4 extends c4 {
+    public static final Parcelable.Creator<ga4> CREATOR = new rjd((byte) 18);
+    public final String a;
+    public final int b;
+    public final long c;
+    public final boolean d;
 
-    public ga4(int i, trb trbVar, Context context) {
-        super(context);
-        this.a = trbVar;
-        this.c = i;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setText(xd6.M0(2131747981, null));
-        textView.setTextSize(13.0f);
-        textView.setTypeface(hl.o());
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(1);
-        vsb.X(textView, xrb.G6, trbVar);
-        addView(textView);
+    public ga4(String str, int i, long j, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        for (int i3 = 1; i3 < getChildCount(); i3++) {
-            getChildAt(i3).invalidate();
+    public final long b() {
+        long j = this.c;
+        if (j == -1) {
+            return this.b;
         }
+        return j;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        lq7.e().b(this, lq7.l4);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        lq7.e().n(this, lq7.l4);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(hl.M(14.0f), getHeight() - 1, getWidth() - hl.M(14.0f), getHeight() - 1, xrb.j0);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        this.b.layout(hl.M(14.0f), hl.M(11.0f), getWidth() - hl.M(14.0f), hl.M(31.0f));
-        int width = getWidth() - hl.M(28.0f);
-        int childCount = getChildCount();
-        int M = hl.M(36.0f);
-        for (int i7 = 1; i7 < childCount; i7 = i5) {
-            int i8 = 0;
-            i5 = i7;
-            while (i5 < childCount) {
-                int measuredWidth = getChildAt(i5).getMeasuredWidth();
-                if (i8 != 0) {
-                    measuredWidth = jl9.v(5.0f, i8, measuredWidth);
-                }
-                if (i8 > 0 && measuredWidth > width) {
-                    break;
-                }
-                i5++;
-                i8 = measuredWidth;
+    public final boolean equals(Object obj) {
+        if (obj instanceof ga4) {
+            ga4 ga4Var = (ga4) obj;
+            if (o0f.a(this.a, ga4Var.a) && b() == ga4Var.b() && this.d == ga4Var.d) {
+                return true;
             }
-            int width2 = (getWidth() - i8) / 2;
-            for (int i9 = i7; i9 < i5; i9++) {
-                if (xd6.a0) {
-                    i6 = ((i7 + i5) - 1) - i9;
-                } else {
-                    i6 = i9;
-                }
-                View childAt = getChildAt(i6);
-                childAt.layout(width2, M, childAt.getMeasuredWidth() + width2, hl.M(28.0f) + M);
-                width2 = jl9.v(5.0f, childAt.getMeasuredWidth(), width2);
-            }
-            M += hl.M(34.0f);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        zo4 zo4Var = new zo4(this);
+        zo4Var.a(this.a, "name");
+        zo4Var.a(Long.valueOf(b()), "version");
+        zo4Var.a(Boolean.valueOf(this.d), "is_fully_rolled_out");
+        return zo4Var.toString();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - hl.M(28.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), 1073741824));
-        int M2 = hl.M(36.0f);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 1; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            childAt.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(hl.M(28.0f), 1073741824));
-            if (i4 > 0 && childAt.getMeasuredWidth() + i4 > M) {
-                M2 = hl.M(34.0f) + M2;
-                i4 = 0;
-            }
-            i4 = jl9.v(5.0f, childAt.getMeasuredWidth(), i4);
-        }
-        if (getChildCount() > 1) {
-            i3 = hl.M(28.0f);
-        }
-        setMeasuredDimension(size, hl.M(13.0f) + M2 + i3);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.l(parcel, 1, this.a);
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        long b = b();
+        u3f.q(parcel, 3, 8);
+        parcel.writeLong(b);
+        u3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        u3f.s(parcel, r);
+    }
+
+    public ga4(String str, long j) {
+        this(str, -1, j, false);
     }
 }

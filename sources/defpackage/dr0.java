@@ -2,145 +2,115 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class dr0 extends LinearLayout {
-    public final byte a = 3;
-    public final Object b;
-    public final View c;
-    public final Object d;
-    public final Object e;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class dr0 extends Drawable implements ly {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final ImageReceiver d;
+    public final ImageReceiver e;
+    public final Drawable f;
+    public int h;
 
-    public dr0(int i, trb trbVar, Context context) {
-        super(context);
-        setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setClipChildren(false);
-        frameLayout.setClipToPadding(false);
-        o2b o2bVar = new o2b(context, 70, 0);
-        frameLayout.addView(o2bVar, rwe.c(-1.0f, -1));
-        ku4 ku4Var = new ku4(context, 1, 2);
-        this.c = ku4Var;
-        au4 au4Var = ku4Var.b;
-        au4Var.z = xrb.Wk;
-        au4Var.A = xrb.Xk;
-        au4Var.b();
-        ku4Var.setStarParticlesView(o2bVar);
-        frameLayout.addView(ku4Var, rwe.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-        ku4Var.setPaused(false);
-        w2b w2bVar = new w2b(i, trbVar, context);
-        this.d = w2bVar;
-        c3f.a(w2bVar);
-        w2bVar.setOnClickListener(new iwa(this, (byte) 5));
-        frameLayout.addView(w2bVar, rwe.d(-2, -2.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, rwe.c(150.0f, -1));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        ls2.s(textView, 1, 20.0f);
-        int i2 = xrb.j5;
-        vsb.X(textView, i2, trbVar);
-        textView.setGravity(17);
-        addView(textView, rwe.t(-2, -2, 1, 0, 2, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 14.0f);
-        vsb.X(textView2, i2, trbVar);
-        textView2.setGravity(17);
-        addView(textView2, rwe.t(-2, -2, 1, 0, 9, 0, 18));
+    public dr0(Context context, TLRPC.User user, TLRPC.User user2) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.d = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(null);
+        this.e = imageReceiver2;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(-1);
+        Drawable mutate = context.getResources().getDrawable(2131231134).mutate();
+        this.f = mutate;
+        int w0 = zsb.w0(null, zsb.L5, false);
+        this.h = w0;
+        mutate.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+        bc0 bc0Var = new bc0((vsb) null);
+        bc0Var.q(user);
+        imageReceiver.U(user, bc0Var, null);
+        imageReceiver.q0(gl.M(25.0f));
+        bc0 bc0Var2 = new bc0((vsb) null);
+        bc0Var2.q(user2);
+        imageReceiver2.U(user2, bc0Var2, null);
+        imageReceiver2.q0(gl.M(25.0f));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 2:
-                mm mmVar = (mm) this.e;
-                super.dispatchDraw(canvas);
-                Paint paint = (Paint) this.d;
-                paint.setColor(xrb.v0(xrb.a7, (trb) this.b));
-                ra9 ra9Var = (ra9) this.c;
-                float f = 1.0f;
-                if (ra9Var != null) {
-                    if (!ra9Var.canScrollVertically(1)) {
-                        f = 0.0f;
-                    }
-                    paint.setAlpha((int) (mmVar.e(false, f) * 255.0f));
-                } else {
-                    paint.setAlpha((int) (mmVar.e(false, 1.0f) * 255.0f));
-                }
-                canvas.drawRect(0.0f, 0.0f, getWidth(), hl.f1(), paint);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final void a(r69 r69Var) {
+        this.e.p0(r69Var);
+        this.d.p0(r69Var);
+    }
+
+    @Override
+    public final void b(ImageReceiver imageReceiver) {
+        this.d.K();
+        this.e.K();
+    }
+
+    @Override
+    public final void c(ImageReceiver imageReceiver) {
+        this.d.I();
+        this.e.I();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int i = zsb.L5;
+        int w0 = zsb.w0(null, i, false);
+        Paint paint = this.b;
+        paint.setColor(w0);
+        float M = gl.M(136.0f) / 2.0f;
+        ImageReceiver imageReceiver = this.d;
+        imageReceiver.i0(bounds.centerX() - M, bounds.centerY() - gl.M(25.0f), gl.M(50.0f), gl.M(50.0f));
+        imageReceiver.h(canvas, null);
+        float centerX = (bounds.centerX() - M) + gl.M(41.0f);
+        float M2 = gl.M(16.0f) + bounds.centerY();
+        canvas.drawCircle(centerX, M2, gl.M(14.0f), paint);
+        canvas.drawCircle(centerX, M2, gl.M(12.0f), this.c);
+        int w02 = zsb.w0(null, i, false);
+        int i2 = this.h;
+        Drawable drawable = this.f;
+        if (w02 != i2) {
+            this.h = w02;
+            drawable.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN));
         }
+        drawable.setBounds((int) (centerX - gl.M(9.0f)), (int) (M2 - gl.M(9.0f)), (int) (centerX + gl.M(9.0f)), (int) (M2 + gl.M(9.0f)));
+        drawable.draw(canvas);
+        int centerX2 = bounds.centerX();
+        Paint paint2 = this.a;
+        canvas.drawLine(bounds.centerX() - gl.M(3.33f), bounds.centerY() - gl.M(7.0f), gl.M(3.33f) + centerX2, bounds.centerY(), paint2);
+        canvas.drawLine(bounds.centerX() - gl.M(3.33f), gl.M(7.0f) + bounds.centerY(), gl.M(3.33f) + bounds.centerX(), bounds.centerY(), paint2);
+        ImageReceiver imageReceiver2 = this.e;
+        imageReceiver2.i0((bounds.centerX() + M) - gl.M(50.0f), bounds.centerY() - gl.M(25.0f), gl.M(50.0f), gl.M(50.0f));
+        imageReceiver2.h(canvas, null);
     }
 
-    public dr0(Context context) {
-        super(context);
-        setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        addView(frameLayout, rwe.r(-1, -2, 1));
-        frameLayout.setClipChildren(false);
-        setClipChildren(false);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 22.0f);
-        textView.setTypeface(hl.o());
-        textView.setGravity(1);
-        addView(textView, rwe.q(-2, -2, 0.0f, 1, 16, 20, 16, 0));
-        v86 v86Var = new v86(context, null);
-        this.c = v86Var;
-        v86Var.setTextSize(1, 14.0f);
-        v86Var.setLineSpacing(hl.M(2.0f), 1.0f);
-        v86Var.setGravity(1);
-        addView(v86Var, rwe.q(-1, -2, 0.0f, 1, 24, 7, 24, 0));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.e = frameLayout2;
-        addView(frameLayout2, rwe.r(-1, -2, 1));
-        frameLayout2.setClipChildren(false);
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public dr0(Context context, trb trbVar) {
-        super(context);
-        setPadding(hl.M(24.0f), hl.M(21.0f), hl.M(24.0f), hl.M(21.0f));
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        int i = xrb.y6;
-        vsb.X(textView, i, trbVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        textView.setTextAlignment(4);
-        addView(textView, rwe.k(0.0f, 0.0f, 0.0f, 19.0f, -1, -2));
-        ub ubVar = new ub(context, true, trbVar, (byte) 2);
-        this.c = ubVar;
-        ubVar.setMinWidth(hl.M(200.0f));
-        ubVar.i(xd6.M0(2131746436, null), false, true);
-        addView(ubVar, rwe.r(-2, 44, 17));
-        t8 t8Var = new t8(context, trbVar);
-        this.d = t8Var;
-        vsb.X(t8Var, i, trbVar);
-        t8Var.setText(xd6.M0(2131746422, null));
-        t8Var.setTextSize(1, 14.0f);
-        t8Var.setTextAlignment(4);
-        t8Var.setGravity(17);
-        t8Var.setTypeface(hl.o());
-        addView(t8Var, rwe.t(165, -2, 17, 0, 17, 0, 12));
-        d51 d51Var = new d51(trbVar, context, false);
-        this.e = d51Var;
-        d51Var.setMinWidth(hl.M(200.0f));
-        addView(d51Var, rwe.r(-2, 44, 17));
+    @Override
+    public final void setAlpha(int i) {
     }
 
-    public dr0(Context context, trb trbVar, ra9 ra9Var) {
-        super(context);
-        this.d = new Paint(1);
-        this.e = new mm(this);
-        this.b = trbVar;
-        this.c = ra9Var;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

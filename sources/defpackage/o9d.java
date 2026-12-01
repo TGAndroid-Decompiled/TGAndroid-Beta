@@ -1,3 +1,3 @@
 package defpackage;
-public final class o9d extends k8d implements s9d {
+public final class o9d extends RuntimeException {
 }

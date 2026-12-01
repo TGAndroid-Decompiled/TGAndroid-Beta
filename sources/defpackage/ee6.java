@@ -1,96 +1,109 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.tgnet.SerializedData;
-public final class ee6 {
-    public static SparseIntArray b;
-    public static final ee6 c = new ee6();
-    public final SparseArray a;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class ee6 extends Drawable {
+    public final Bitmap a;
+    public final Paint b = new Paint(2);
+    public long c;
+    public LinearGradient d;
+    public final Matrix e;
+    public float f;
+    public float g;
+    public final ne0 h;
+    public int i;
+    public int j;
 
-    public ee6(de6 de6Var) {
-        SparseArray sparseArray = de6Var.a;
-        this.a = sparseArray == null ? new SparseArray() : sparseArray;
-    }
-
-    public static SparseArray c(Context context, String str, SparseArray sparseArray) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getAssets().open(str));
+    public ee6(ne0 ne0Var, String str, int i, int i2) {
+        Bitmap bitmap;
         try {
-            SerializedData serializedData = new SerializedData(bufferedInputStream);
-            int readInt32 = serializedData.readInt32(true);
-            int i = 0;
-            if (sparseArray == null) {
-                sparseArray = new SparseArray(readInt32);
-                while (i < readInt32) {
-                    sparseArray.append(serializedData.readInt32(true), serializedData.readString(true));
-                    i++;
-                }
+            Path b = glb.b(str);
+            bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            canvas.scale(i / 512.0f, i2 / 512.0f);
+            Paint paint = new Paint();
+            paint.setColor(-1);
+            canvas.drawPath(b, paint);
+        } catch (Exception e) {
+            zd4.g(e, true);
+            bitmap = null;
+        }
+        this.a = bitmap;
+        this.h = ne0Var;
+        this.e = new Matrix();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
+            return;
+        }
+        int i = zsb.h5;
+        int i2 = zsb.i5;
+        int w0 = zsb.w0(null, i, false);
+        int w02 = zsb.w0(null, i2, false);
+        int i3 = this.i;
+        Paint paint = this.b;
+        Matrix matrix = this.e;
+        if (i3 != w0 || this.j != w02) {
+            this.i = w0;
+            this.j = w02;
+            int x0 = gl.x0(w02, w0);
+            paint.setColor(w02);
+            float M = gl.M(500.0f);
+            this.g = M;
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{w02, x0, w02}, new float[]{0.0f, 0.18f, 0.36f}, Shader.TileMode.REPEAT);
+            this.d = linearGradient;
+            linearGradient.setLocalMatrix(matrix);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            paint.setShader(new ComposeShader(this.d, new BitmapShader(bitmap, tileMode, tileMode), PorterDuff.Mode.MULTIPLY));
+        }
+        Rect bounds = getBounds();
+        canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long abs = Math.abs(this.c - elapsedRealtime);
+        if (abs > 17) {
+            abs = 16;
+        }
+        this.c = elapsedRealtime;
+        this.f = rw6.d((float) abs, this.g, 1800.0f, this.f);
+        while (true) {
+            float f = this.f;
+            float f2 = this.g * 2.0f;
+            if (f >= f2) {
+                this.f = f - f2;
             } else {
-                while (i < readInt32) {
-                    sparseArray.put(serializedData.readInt32(true), serializedData.readString(true));
-                    i++;
-                }
+                matrix.setTranslate(f, 0.0f);
+                this.d.setLocalMatrix(matrix);
+                this.h.invalidate();
+                return;
             }
-            bufferedInputStream.close();
-            return sparseArray;
-        } catch (Throwable th) {
-            try {
-                bufferedInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
         }
     }
 
-    public final String a(String str) {
-        if (str != null) {
-            return (String) this.a.get(str.hashCode());
-        }
-        return null;
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final String b(int i, Context context, String str) {
-        String str2;
-        if (str != null) {
-            str2 = a(str);
-        } else {
-            str2 = null;
-        }
-        if (str2 == null && i != 0) {
-            if (context != null && i != 0) {
-                SparseIntArray sparseIntArray = b;
-                if (sparseIntArray == null) {
-                    try {
-                        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getResources().getAssets().open("string_resource_ids.bin"));
-                        SerializedData serializedData = new SerializedData(bufferedInputStream);
-                        int readInt32 = serializedData.readInt32(true);
-                        SparseIntArray sparseIntArray2 = new SparseIntArray(readInt32);
-                        for (int i2 = 0; i2 < readInt32; i2++) {
-                            sparseIntArray2.append(serializedData.readInt32(true), serializedData.readInt32(true));
-                        }
-                        bufferedInputStream.close();
-                        b = sparseIntArray2;
-                        sparseIntArray = sparseIntArray2;
-                    } catch (IOException e) {
-                        llb.h(e);
-                        return null;
-                    }
-                }
-                int i3 = sparseIntArray.get(i);
-                if (i3 != 0) {
-                    return (String) this.a.get(i3);
-                }
-            }
-            return null;
-        }
-        return str2;
+    @Override
+    public final void setAlpha(int i) {
     }
 
-    public ee6() {
-        this.a = new SparseArray();
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

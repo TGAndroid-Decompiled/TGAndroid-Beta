@@ -1,28 +1,13 @@
 package defpackage;
-public final class did extends ngd {
-    public static final did n = new did(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
 
-    public did(Object obj, Object[] objArr, int i) {
-        super((byte) 0);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
-    }
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
+public abstract class did {
+    public static final wn a = new Object();
 
-    public static defpackage.did c(int r19, java.lang.Object[] r20, defpackage.kp r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.did.c(int, java.lang.Object[], kp):did");
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.did.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    static {
+        Charset charset = StandardCharsets.UTF_8;
+        Pattern pattern = ee1.a;
     }
 }

@@ -1,13 +1,24 @@
 package defpackage;
+public enum sdf implements zrd {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import sun.misc.Unsafe;
-public abstract class sdf {
-    public static boolean a(Unsafe unsafe, alf alfVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(alfVar, j, obj, obj2)) {
-            if (unsafe.getObject(alfVar, j) != obj && unsafe.getObject(alfVar, j) != obj) {
-                return false;
-            }
-        }
-        return true;
+    sdf(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

@@ -1,73 +1,281 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.ProfileActivity;
-public final class xd5 extends RadialProgressView {
-    public final byte O = 0;
-    public final Paint P;
-    public final Object Q;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class xd5 extends FrameLayout implements gr7, VoIPService.StateListener {
+    public float E;
+    public final int F;
+    public final r69 G;
+    public final o69 H;
+    public boolean I;
+    public final wd5[] J;
+    public boolean K;
+    public float L;
+    public float M;
+    public final OvershootInterpolator N;
+    public float O;
+    public final Paint a;
+    public final rk0 b;
+    public final rk0 c;
+    public float d;
+    public float e;
+    public float f;
+    public wd5 h;
+    public wd5 n;
+    public float r;
+    public boolean s;
+    public float w;
+    public final LinearGradient x;
+    public final Matrix y;
 
-    public xd5(be5 be5Var, Context context) {
-        super(context, null);
-        this.Q = be5Var;
-        Paint paint = new Paint(1);
-        this.P = paint;
-        paint.setColor(1426063360);
+    public xd5(Context context, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new rk0(8);
+        this.c = new rk0(9);
+        this.r = 1.0f;
+        this.y = new Matrix();
+        this.E = 0.0f;
+        this.J = new wd5[4];
+        this.N = new OvershootInterpolator();
+        this.F = i;
+        for (int i2 = 0; i2 < 4; i2++) {
+            this.J[i2] = new wd5(i2);
+        }
+        this.b.b = gl.M(37.0f);
+        this.b.a = gl.M(32.0f);
+        this.c.b = gl.M(37.0f);
+        this.c.a = gl.M(32.0f);
+        this.b.b();
+        this.c.b();
+        o69 o69Var = new o69(2131624331, gl.M(22.0f), gl.M(30.0f), true, null);
+        this.H = o69Var;
+        setWillNotDraw(false);
+        ?? imageView = new ImageView(context);
+        this.G = imageView;
+        imageView.setAnimation(o69Var);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        this.x = new LinearGradient(0.0f, 0.0f, gl.M(350.0f), 0.0f, new int[]{-2801343, -561538, 0}, new float[]{0.0f, 0.4f, 1.0f}, Shader.TileMode.CLAMP);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.O;
-        Object obj = this.Q;
-        Paint paint = this.P;
-        switch (b) {
-            case 0:
-                be5 be5Var = (be5) obj;
-                de0 de0Var = be5Var.b;
-                if (de0Var.getImageReceiver().E() && de0Var.getAlpha() > 0.0f) {
-                    paint.setAlpha((int) (de0Var.getAlpha() * de0Var.getImageReceiver().i1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+    private void setAmplitude(double d) {
+        float min = (float) (Math.min(8500.0d, d) / 8500.0d);
+        this.e = min;
+        this.f = (min - this.d) / 265.0f;
+    }
+
+    public final void a() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && sharedInstance.groupCall != null) {
+            int callState = sharedInstance.getCallState();
+            if (callState != 1 && callState != 2 && callState != 6 && callState != 5) {
+                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !ae2.w(14, sharedInstance.getChat())) {
+                    if (!sharedInstance.isMicMute()) {
+                        sharedInstance.setMicMute(true, false, false);
+                    }
+                    setState(3);
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                    if (getParent() != null) {
+                        ((View) getParent()).dispatchTouchEvent(obtain);
+                        return;
+                    }
+                    return;
                 }
-                be5Var.y.setProgressColor(fn2.o(-1, (int) (de0Var.getAlpha() * de0Var.getImageReceiver().i1 * 255.0f)));
-                super.onDraw(canvas);
+                setState(sharedInstance.isMicMute() ? 1 : 0);
                 return;
-            case 1:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                wt8 wt8Var = profileActivity.f0;
-                if (wt8Var != null && wt8Var.getImageReceiver().E()) {
-                    paint.setAlpha((int) (profileActivity.f0.getImageReceiver().i1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
-                }
-                super.onDraw(canvas);
-                return;
-            default:
-                mfa mfaVar = (mfa) obj;
-                de0 de0Var2 = mfaVar.H;
-                if (de0Var2 != null && de0Var2.getImageReceiver().E()) {
-                    paint.setAlpha((int) (mfaVar.H.getImageReceiver().i1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
-                }
-                super.onDraw(canvas);
-                return;
+            }
+            setState(2);
         }
     }
 
-    public xd5(mfa mfaVar, Context context) {
-        super(context, null);
-        this.Q = mfaVar;
-        Paint paint = new Paint(1);
-        this.P = paint;
-        paint.setColor(1426063360);
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == kr7.Q4) {
+            setAmplitude(((Float) objArr[0]).floatValue() * 4000.0f);
+        } else if (i == kr7.v2) {
+            a();
+        }
     }
 
-    public xd5(ProfileActivity profileActivity, Context context) {
-        super(context, null);
-        this.Q = profileActivity;
-        Paint paint = new Paint(1);
-        this.P = paint;
-        paint.setColor(1426063360);
+    @Override
+    public final void onAttachedToWindow() {
+        boolean z;
+        int i;
+        super.onAttachedToWindow();
+        setAmplitude(0.0d);
+        kr7.e().b(this, kr7.Q4);
+        kr7.f(this.F).b(this, kr7.v2);
+        if (VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().registerStateListener(this);
+        }
+        if (z) {
+            i = 13;
+        } else {
+            i = 24;
+        }
+        o69 o69Var = this.H;
+        o69Var.K(i);
+        o69Var.I(o69Var.f - 1, false, true);
+        a();
+    }
+
+    @Override
+    public final void onAudioSettingsChanged() {
+        boolean z;
+        int i;
+        if (VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            i = 13;
+        } else {
+            i = 24;
+        }
+        o69 o69Var = this.H;
+        if (o69Var.K(i)) {
+            if (z) {
+                o69Var.H(0);
+            } else {
+                o69Var.H(12);
+            }
+        }
+        this.G.d();
+        a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        kr7.e().n(this, kr7.Q4);
+        kr7.f(this.F).n(this, kr7.v2);
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().unregisterStateListener(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd5.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        rd5 rd5Var = rd5.f0;
+        if (rd5Var != null) {
+            if (rd5Var.y) {
+                i = 2131754897;
+            } else {
+                i = 2131754811;
+            }
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(i, null)));
+        }
+    }
+
+    @Override
+    public final void onStateChanged(int i) {
+        a();
+    }
+
+    public void setPinnedProgress(float f) {
+        this.M = f;
+    }
+
+    public void setPressedState(boolean z) {
+        this.K = z;
+    }
+
+    public void setRemoveAngle(double d) {
+        this.O = (float) d;
+    }
+
+    public void setState(int i) {
+        String M0;
+        wd5 wd5Var = this.h;
+        if (wd5Var != null && wd5Var.i == i) {
+            return;
+        }
+        this.n = wd5Var;
+        wd5 wd5Var2 = this.J[i];
+        this.h = wd5Var2;
+        float f = 0.0f;
+        if (wd5Var != null) {
+            this.r = 0.0f;
+        } else {
+            this.r = 1.0f;
+            int i2 = wd5Var2.i;
+            if (i2 != 3 && i2 != 2) {
+                f = 1.0f;
+            }
+            this.E = f;
+        }
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && ae2.W(sharedInstance.getChat())) {
+            M0 = ue6.M0(2131743091, null);
+        } else {
+            M0 = ue6.M0(2131742950, null);
+        }
+        if (i == 0) {
+            StringBuilder l = m00.l(M0, ", ");
+            l.append(ue6.M0(2131742877, null));
+            M0 = l.toString();
+        } else if (i == 2) {
+            StringBuilder l2 = m00.l(M0, ", ");
+            l2.append(ue6.M0(2131751766, null));
+            M0 = l2.toString();
+        } else if (i == 3) {
+            StringBuilder l3 = m00.l(M0, ", ");
+            l3.append(ue6.M0(2131742936, null));
+            M0 = l3.toString();
+        }
+        setContentDescription(M0);
+        invalidate();
+    }
+
+    @Override
+    public final void onCameraFirstFrameAvailable() {
+    }
+
+    @Override
+    public final void onCameraSwitch(boolean z) {
+    }
+
+    @Override
+    public final void onScreenOnChange(boolean z) {
+    }
+
+    @Override
+    public final void onSignalBarsCountChanged(int i) {
+    }
+
+    @Override
+    public final void onVideoAvailableChange(boolean z) {
+    }
+
+    @Override
+    public final void onMediaStateUpdated(int i, int i2) {
     }
 }

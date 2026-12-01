@@ -1,89 +1,120 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.RemoteViews;
-import android.widget.RemoteViewsService;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
-public final class zv2 implements RemoteViewsService.RemoteViewsFactory {
-    public ArrayList a;
-    public Context b;
-    public int c;
-    public k5 d;
-    public Paint e;
-    public RectF f;
-    public ik6 g;
-    public boolean h;
+import android.app.Activity;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class zv2 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    @Override
-    public final int getCount() {
-        if (this.h) {
-            return 1;
-        }
-        return ((int) Math.ceil(this.a.size() / 2.0f)) + 1;
+    public zv2(yk3 yk3Var, boolean z, boolean z2, boolean z3, Activity activity) {
+        this.a = (byte) 1;
+        this.e = yk3Var;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.f = activity;
     }
 
     @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final RemoteViews getLoadingView() {
-        return null;
-    }
-
-    @Override
-    public final android.widget.RemoteViews getViewAt(int r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zv2.getViewAt(int):android.widget.RemoteViews");
-    }
-
-    @Override
-    public final int getViewTypeCount() {
-        return 2;
-    }
-
-    @Override
-    public final boolean hasStableIds() {
-        return true;
-    }
-
-    @Override
-    public final void onCreate() {
-        a.v();
-    }
-
-    @Override
-    public final void onDataSetChanged() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        k5 k5Var = this.d;
-        if (k5Var != null) {
-            int i = k5Var.a;
-            if (wec.h(i).o()) {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ik6 ik6Var = new ik6();
-                uh7 a0 = uh7.a0(i);
-                int i2 = this.c;
-                ik6 ik6Var2 = this.g;
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.c(new ch7(a0, i2, arrayList, 1, ik6Var2, ik6Var, arrayList3, arrayList2, countDownLatch));
-                try {
-                    countDownLatch.await();
-                } catch (Exception e) {
-                    a0.p(e, true);
+    public final void run() {
+        v45 v45Var;
+        String p;
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                pw2 pw2Var = (pw2) obj2;
+                HashMap hashMap = (HashMap) obj;
+                if (r11.a) {
+                    zd4.b("sync contacts by alert");
                 }
-                ef7.s1(i).j4(arrayList2, true);
-                ef7.s1(i).c4(arrayList3, true);
-            }
+                pw2Var.F(hashMap, true, this.b, this.c, false, false, this.d);
+                return;
+            case 1:
+                yk3 yk3Var = (yk3) obj2;
+                Activity activity = (Activity) obj;
+                if (yk3Var.getParentActivity() != null) {
+                    yk3Var.v2 = false;
+                    boolean z2 = this.c;
+                    boolean z3 = this.d;
+                    if (z || z2 || z3) {
+                        yk3Var.B0 = true;
+                        if (z && us7.z0(activity)) {
+                            g1f.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new n72(new gy1(yk3Var, activity, (byte) 13), (byte) 3));
+                            return;
+                        } else if (z2 && yk3Var.W1 && yk3Var.getUserConfig().V && activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
+                            hd hdVar = ij.v(activity, new vh3(yk3Var, (byte) 0)).a;
+                            yk3Var.V1 = hdVar;
+                            yk3Var.showDialog(hdVar);
+                            return;
+                        } else if (z3 && activity.shouldShowRequestPermissionRationale("android.permission.WRITE_EXTERNAL_STORAGE")) {
+                            if (activity instanceof eh0) {
+                                hd x = ((eh0) activity).x(2131624121, ue6.M0(2131747018, null));
+                                yk3Var.V1 = x;
+                                yk3Var.showDialog(x);
+                                return;
+                            }
+                            return;
+                        } else {
+                            yk3Var.B2(true);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            default:
+                c cVar = (c) obj2;
+                ihc ihcVar = (ihc) obj;
+                c.S("getSecretPhrase: ready!");
+                TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
+                if (cVar.c.f(tL_walletState.public_key)) {
+                    c.S("getSecretPhrase: device has secured phrase, requesting");
+                    i65 i65Var = cVar.c;
+                    byte[] bArr = tL_walletState.public_key;
+                    b62 b62Var = new b62(cVar, ihcVar, z, (byte) 2);
+                    if (bArr == null) {
+                        p = "";
+                    } else {
+                        i65Var.getClass();
+                        p = i65.p(bArr);
+                    }
+                    i65.i.execute(new uf2(i65Var, i65Var.l(), p, true, (phc) b62Var));
+                    return;
+                } else if (!tL_walletState.backup_enabled) {
+                    c.m("getSecretPhrase: no server backup!");
+                    ihcVar.a(null, "NO_LOCAL_BACKUP");
+                    return;
+                } else {
+                    c.S("getSecretPhrase: exportSecretPhrase through password request");
+                    int i = cVar.a;
+                    rb rbVar = new rb((byte) 5);
+                    bp0 bp0Var = new bp0(cVar, ihcVar, (byte) 2);
+                    if (!z) {
+                        v45Var = null;
+                    } else {
+                        v45Var = new v45(cVar, ihcVar);
+                    }
+                    o58.a(i, rbVar, null, null, null, bp0Var, this.c, this.d, new k44((lj4) null, v45Var));
+                    return;
+                }
         }
     }
 
-    @Override
-    public final void onDestroy() {
+    public zv2(Object obj, Object obj2, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.f = obj2;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 }

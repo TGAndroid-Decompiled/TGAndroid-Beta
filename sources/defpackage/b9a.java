@@ -1,37 +1,10 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_update;
-public final class b9a implements Runnable {
-    public final byte a;
-    public final kba b;
-    public final TL_update.TL_updateNewChannelMessage c;
-    public final long d;
-
-    public b9a(kba kbaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
-        this.a = b;
-        this.b = kbaVar;
-        this.c = tL_updateNewChannelMessage;
-        this.d = j;
-    }
+public final class b9a extends su4 implements gu4 {
+    public static final b9a a = new su4(2, d9a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        kba kbaVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                kbaVar.getMessagesStorage().e2(-j, arrayList, true, -1, 0, false, null);
-                return;
-            default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                kbaVar.getMessagesStorage().e2(-j, arrayList2, true, -1, 0, false, null);
-                return;
-        }
+    public final Object invoke(Object obj, Object obj2) {
+        int i = d9a.a;
+        return new e9a(((Number) obj).longValue(), (e9a) obj2, 0);
     }
 }

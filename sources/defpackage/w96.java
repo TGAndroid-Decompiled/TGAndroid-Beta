@@ -1,40 +1,115 @@
 package defpackage;
 
-import java.util.WeakHashMap;
-public final class w96 implements Runnable {
-    public final byte a;
-    public final y96 b;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+public final class w96 extends o54 {
+    public final l96 s0;
+    public int t0;
+    public int u0;
+    public boolean v0;
+    public k96 w0;
 
-    public w96(y96 y96Var, byte b) {
-        this.a = b;
-        this.b = y96Var;
+    public w96(Context context, PointF pointF, int i, k96 k96Var, float f, int i2) {
+        super(context, pointF);
+        l96 l96Var = new l96(context, f);
+        this.s0 = l96Var;
+        l96Var.setMaxWidth(i2);
+        this.w0 = k96Var;
+        l96Var.b(i, k96Var, false);
+        m();
+        this.u0 = 3;
+        l96Var.c(3, this.t0);
+        addView(l96Var, rxe.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        y96 y96Var = this.b;
-        switch (b) {
-            case 0:
-                is3 is3Var = y96Var.c;
-                if (is3Var != null) {
-                    is3Var.setListSelectionHidden(true);
-                    is3Var.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                is3 is3Var2 = y96Var.c;
-                if (is3Var2 != null) {
-                    WeakHashMap weakHashMap = hlc.a;
-                    if (is3Var2.isAttachedToWindow() && y96Var.c.getCount() > y96Var.c.getChildCount() && y96Var.c.getChildCount() <= y96Var.y) {
-                        y96Var.P.setInputMethodMode(2);
-                        y96Var.g();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final n54 a() {
+        return new v96(this, getContext());
+    }
+
+    public int getColor() {
+        return this.t0;
+    }
+
+    @Override
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    public int getNextType() {
+        int i = this.u0 + 1;
+        if (i == 4) {
+            return !this.v0 ? 1 : 0;
         }
+        return i;
+    }
+
+    @Override
+    public na9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = getScale();
+        float M = (gl.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
+        float scale2 = getScale();
+        float M2 = (gl.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
+        float e = jm9.e(M, 2.0f, getPositionX(), scaleX);
+        return new na9(e, jm9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override
+    public float getStickyPaddingBottom() {
+        return this.s0.h;
+    }
+
+    @Override
+    public float getStickyPaddingLeft() {
+        return this.s0.f;
+    }
+
+    @Override
+    public float getStickyPaddingRight() {
+        return this.s0.f;
+    }
+
+    @Override
+    public float getStickyPaddingTop() {
+        return this.s0.h;
+    }
+
+    public int getType() {
+        return this.u0;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void setColor(int i) {
+        this.v0 = true;
+        this.t0 = i;
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.u0 = i;
+        this.s0.c(i, this.t0);
     }
 }

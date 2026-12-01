@@ -1,25 +1,21 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class pf7 implements Runnable {
-    public final uh7 a;
+public final class pf7 {
+    public final int a;
     public final int b;
-    public final long c;
-    public final int d;
-    public final ArrayList e;
-    public final int f;
 
-    public pf7(uh7 uh7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
-        this.a = uh7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-        this.e = arrayList;
-        this.f = i3;
+    public pf7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pf7.run():void");
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pf7)) {
+            return false;
+        }
+        pf7 pf7Var = (pf7) obj;
+        if (this.a != pf7Var.a || this.b != pf7Var.b) {
+            return false;
+        }
+        return true;
     }
 }

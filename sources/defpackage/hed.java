@@ -1,38 +1,83 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-public final class hed implements dr2, OnSuccessListener, OnFailureListener {
-    public final byte a;
+import java.util.ListIterator;
+public final class hed extends vec implements ListIterator {
+    public final int b;
+    public int c;
+    public final ked d;
 
-    public hed(kd1 kd1Var) {
-        this.a = (byte) 3;
-    }
-
-    @Override
-    public final Object b0(km2 km2Var) {
-        switch (this.a) {
-            case 0:
-                ui7 ui7Var = (ui7) km2Var.a(ui7.class);
-                return new cj7((byte) 0);
-            default:
-                return new nd9(km2Var.G(md9.class));
+    public hed(ked kedVar, int i) {
+        super((byte) 2);
+        int size = kedVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = kedVar;
+            return;
         }
+        dt3.g(j9f.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        m8f.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
     }
 
-    public hed(byte b) {
-        this.a = b;
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

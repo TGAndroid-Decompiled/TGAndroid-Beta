@@ -1,30 +1,43 @@
 package defpackage;
-public interface r44 {
-    void A(t44 t44Var);
 
-    void B(boolean z);
+import java.util.Arrays;
+public final class r44 {
+    public final v44 a;
+    public final byte[] b;
 
-    void C();
+    public r44(v44 v44Var, byte[] bArr) {
+        if (v44Var != null) {
+            if (bArr != null) {
+                this.a = v44Var;
+                this.b = bArr;
+                return;
+            }
+            p5d.j("bytes is null");
+            throw null;
+        }
+        p5d.j("encoding is null");
+        throw null;
+    }
 
-    void d(boolean z);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof r44)) {
+            return false;
+        }
+        r44 r44Var = (r44) obj;
+        if (!this.a.equals(r44Var.a)) {
+            return false;
+        }
+        return Arrays.equals(this.b, r44Var.b);
+    }
 
-    void e(boolean z);
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    }
 
-    void f();
-
-    void g();
-
-    boolean i(t44 t44Var);
-
-    void j(boolean z);
-
-    boolean o();
-
-    boolean p();
-
-    void u(float f, float f2, float[] fArr);
-
-    int[] v(t44 t44Var);
-
-    void x();
+    public final String toString() {
+        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+    }
 }

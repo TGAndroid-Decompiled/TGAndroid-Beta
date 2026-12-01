@@ -1,15 +1,23 @@
 package defpackage;
-public final class fp8 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public int e;
 
-    public fp8(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
+import android.content.Context;
+import android.widget.Scroller;
+public final class fp8 extends Scroller {
+    public final gp8 a;
+
+    public fp8(gp8 gp8Var, Context context) {
+        super(context);
+        this.a = gp8Var;
+    }
+
+    @Override
+    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
+        int i6;
+        if (this.a.y0) {
+            i6 = 3;
+        } else {
+            i6 = 1;
+        }
+        super.startScroll(i, i2, i3, i4, i5 * i6);
     }
 }

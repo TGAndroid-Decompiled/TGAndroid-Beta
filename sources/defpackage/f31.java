@@ -1,83 +1,135 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Collection;
-public abstract class f31 {
-    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class f31 extends b21 implements ssb {
+    public final vsb a;
+    public Runnable b;
+    public Runnable c;
+    public h31 d;
+    public final TextView e;
+    public boolean f;
+    public final Drawable h;
+    public final Drawable n;
 
-    public static String a(byte[] bArr) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if (bArr == 0) {
-            return null;
+    public f31(vsb vsbVar, Context context, boolean z, boolean z2) {
+        super(context);
+        int w0;
+        float f;
+        float f2;
+        this.a = vsbVar;
+        int i = zsb.xj;
+        if (vsbVar != null) {
+            w0 = vsbVar.i(i);
+        } else {
+            w0 = zsb.w0(null, i, false);
         }
-        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
-        StringBuilder sb = new StringBuilder(length);
-        int i6 = 0;
-        while (true) {
-            int i7 = i6 / 8;
-            if (bArr.length <= i7) {
-                i3 = -1;
+        if (z) {
+            TextView textView = new TextView(context);
+            this.e = textView;
+            textView.setBackground(zsb.f0((w0 & 16777215) | 419430400, 7, -1));
+            this.h = textView.getBackground();
+            et2.s(textView, 1, 14.0f);
+            vo8.x(textView, i, vsbVar, null, 2131743532);
+            textView.setGravity(16);
+            if (z2) {
+                f = 34.0f;
             } else {
-                if (bArr.length - 1 == i7) {
-                    i = 0;
-                } else {
-                    i = bArr[i7 + 1];
-                }
-                int i8 = (i6 % 24) / 6;
-                if (i8 != 0) {
-                    if (i8 != 1) {
-                        if (i8 != 2) {
-                            if (i8 != 3) {
-                                i3 = 0;
-                            } else {
-                                i2 = bArr[i7];
-                            }
-                        } else {
-                            i4 = (bArr[i7] << 2) & 60;
-                            i5 = (i >> 6) & 3;
-                        }
-                    } else {
-                        i4 = (bArr[i7] << 4) & 48;
-                        i5 = (i >> 4) & 15;
-                    }
-                    i3 = i4 | i5;
-                } else {
-                    i2 = bArr[i7] >> 2;
-                }
-                i3 = i2 & 63;
+                f = 12.0f;
             }
-            if (i3 < 0) {
-                break;
+            if (ue6.a0) {
+                f2 = 12.0f;
+            } else {
+                f2 = f;
+                f = 12.0f;
             }
-            sb.append((char) a[i3]);
-            i6 += 6;
+            f8f.a(textView, f2, 8.0f, f, 8.0f);
+            addView(textView, rxe.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
-        for (int length2 = sb.length(); length2 < length; length2++) {
-            sb.append('=');
+        if (z2) {
+            ImageView imageView = new ImageView(getContext());
+            imageView.setImageResource(2131231006);
+            xtb.s(imageView, i, vsbVar, PorterDuff.Mode.MULTIPLY);
+            if (!z) {
+                imageView.setBackground(zsb.f0((w0 & 16777215) | 419430400, 1, -1));
+                this.n = imageView.getBackground();
+            }
+            f8f.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
+            addView(imageView, rxe.h(56.0f, 48.0f, 16));
         }
-        return sb.toString();
+        setOnClickListener(new k1(this, (byte) 24));
     }
 
-    public static yc9 b(gt4 gt4Var, ArrayList arrayList) {
-        pq5 p = sq5.p();
-        for (int i = 0; i < arrayList.size(); i++) {
-            Bundle bundle = (Bundle) arrayList.get(i);
-            bundle.getClass();
-            p.c(gt4Var.apply(bundle));
+    @Override
+    public final void c() {
+        this.d = null;
+        Runnable runnable = this.c;
+        if (runnable != null && !this.f) {
+            runnable.run();
         }
-        return p.f();
     }
 
-    public static ArrayList c(Collection collection, gt4 gt4Var) {
-        ArrayList arrayList = new ArrayList(collection.size());
-        for (Object obj : collection) {
-            arrayList.add((Bundle) gt4Var.apply(obj));
+    @Override
+    public final void d(h31 h31Var) {
+        this.d = h31Var;
+    }
+
+    public final void e(String str) {
+        TextView textView = this.e;
+        if (textView != null) {
+            textView.setText(str);
         }
-        return arrayList;
+    }
+
+    public final void f() {
+        if (this.d != null) {
+            this.f = true;
+            Runnable runnable = this.b;
+            if (runnable != null) {
+                runnable.run();
+            }
+            h31 h31Var = this.d;
+            if (h31Var != null) {
+                h31Var.b();
+            }
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        int w0;
+        Drawable drawable;
+        try {
+            int i = zsb.xj;
+            vsb vsbVar = this.a;
+            if (vsbVar != null) {
+                w0 = vsbVar.i(i);
+            } else {
+                w0 = zsb.w0(null, i, false);
+            }
+            int i2 = (w0 & 16777215) | 419430400;
+            TextView textView = this.e;
+            if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
+                zsb.F1(drawable, i2, true);
+            }
+            Drawable drawable2 = this.n;
+            if (drawable2 != null) {
+                zsb.F1(drawable2, i2, true);
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public f31(vsb vsbVar, Context context, boolean z) {
+        this(vsbVar, context, z, !z);
     }
 }

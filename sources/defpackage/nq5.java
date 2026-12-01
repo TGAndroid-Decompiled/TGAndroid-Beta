@@ -1,28 +1,11 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class nq5 extends n3 implements Serializable {
-    public final Object b;
-    public final Object c;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public interface nq5 {
+    void B0(int i, Drawable drawable);
 
-    public nq5(Object obj, Object obj2) {
-        super((byte) 0, false);
-        this.b = obj;
-        this.c = obj2;
-    }
+    void L(ImageReceiver imageReceiver);
 
-    @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
-    }
+    void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
 }

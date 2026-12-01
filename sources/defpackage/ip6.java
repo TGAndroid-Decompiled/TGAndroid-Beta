@@ -1,67 +1,140 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import android.os.SystemClock;
-import android.view.Surface;
-public final class ip6 implements Handler.Callback {
-    public final Handler a;
-    public final jp6 b;
+import android.content.Context;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
+public final class ip6 extends coa {
+    public final jp6 x2;
 
-    public ip6(jp6 jp6Var, qo6 qo6Var) {
-        this.b = jp6Var;
-        Handler q = egc.q(this);
-        this.a = q;
-        qo6Var.m(this, q);
+    public ip6(jp6 jp6Var, Context context, long j, una unaVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, jp6 jp6Var2, hp6 hp6Var, vsb vsbVar, wl0 wl0Var) {
+        super(context, j, unaVar, 0, null, chatFull, userFull, i, 0, jp6Var2, hp6Var, 0, vsbVar, wl0Var);
+        this.x2 = jp6Var;
     }
 
-    public final void a(long j) {
+    @Override
+    public final boolean H() {
+        jp6 jp6Var = this.x2;
+        if (!jp6Var.c0() && jp6Var.a != 3) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void J0(SparseArray sparseArray) {
         boolean z;
-        Surface surface;
-        jp6 jp6Var = this.b;
-        gbb gbbVar = jp6Var.c1;
-        if (this == jp6Var.Q1 && jp6Var.c0 != null) {
-            if (j == Long.MAX_VALUE) {
-                jp6Var.M0 = true;
-                return;
+        int size = sparseArray.size();
+        jp6 jp6Var = this.x2;
+        jp6Var.w = sparseArray;
+        o51 o51Var = jp6Var.O;
+        if (o51Var != null) {
+            if (size > 0) {
+                z = true;
+            } else {
+                z = false;
             }
-            try {
-                jp6Var.I0(j);
-                fkc fkcVar = jp6Var.L1;
-                if (!fkcVar.equals(fkc.d) && !fkcVar.equals(jp6Var.M1)) {
-                    jp6Var.M1 = fkcVar;
-                    gbbVar.t(fkcVar);
-                }
-                jp6Var.O0.e++;
-                tic ticVar = jp6Var.f1;
-                if (ticVar.e != 3) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                ticVar.e = 3;
-                ticVar.k.getClass();
-                ticVar.g = egc.T(SystemClock.elapsedRealtime());
-                if (z && (surface = jp6Var.v1) != null) {
-                    gbbVar.s(surface);
-                    jp6Var.y1 = true;
-                }
-                jp6Var.n0(j);
-            } catch (p64 e) {
-                jp6Var.N0 = e;
+            o51Var.setEnabled(z);
+            jp6Var.O.c(size, true);
+            if (jp6Var.S.getClosestTab() == 8) {
+                jp6Var.O.i(ue6.G(size, "ArchiveStories", new Object[0]), true, true);
             }
         }
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        if (message.what != 0) {
-            return false;
+    public final void R0(boolean z) {
+        jp6 jp6Var = this.x2;
+        gl.z2(jp6Var.getParentActivity(), jp6.Z(jp6Var));
+    }
+
+    @Override
+    public final void S0() {
+        super.S0();
+        this.x2.e0();
+    }
+
+    @Override
+    public final void T0(float f) {
+        int i;
+        jp6 jp6Var = this.x2;
+        if (jp6Var.a != 1) {
+            return;
         }
-        int i = message.arg1;
-        int i2 = message.arg2;
-        String str = egc.a;
-        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
-        return true;
+        if (Math.round(f - 8.0f) > 0) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        nm6 nm6Var = jp6Var.K;
+        if (nm6Var != null && jp6Var.M != i) {
+            jp6Var.M = i;
+            nm6Var.r(jp6Var.L[i], true);
+        }
+        jp6Var.f0(true);
+    }
+
+    @Override
+    public final int getInitialTab() {
+        return this.x2.T;
+    }
+
+    @Override
+    public final String getStoriesHashtag() {
+        return this.x2.h;
+    }
+
+    @Override
+    public final String getStoriesHashtagUsername() {
+        return this.x2.n;
+    }
+
+    @Override
+    public final boolean h0() {
+        jp6 jp6Var = this.x2;
+        if (jp6Var.a == 0 && jp6Var.e == jp6Var.getUserConfig().e() && jp6Var.f == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean i0() {
+        return this.x2.c0();
+    }
+
+    @Override
+    public final boolean k0() {
+        if (this.x2.a == 2) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void l1(boolean z) {
+        if (this.F1 != z) {
+            super.l1(z);
+            jp6 jp6Var = this.x2;
+            if (jp6Var.c0()) {
+                if (z) {
+                    r1(null);
+                }
+                this.P1 = z;
+            }
+            qm0 qm0Var = jp6Var.P;
+            if (qm0Var != null) {
+                qm0Var.a(z, true);
+            }
+        }
+    }
+
+    @Override
+    public final boolean q() {
+        return !this.x2.c0();
+    }
+
+    @Override
+    public final boolean s0() {
+        return this.x2.c0();
     }
 }

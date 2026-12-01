@@ -1,41 +1,36 @@
 package defpackage;
-
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class i1c extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public qbb d;
-
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i3 += view2.getTop();
-            i2 += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i2) - (getMeasuredWidth() / 2);
-        if (width >= 0) {
-            if (getMeasuredWidth() + width > view.getMeasuredWidth()) {
-                i = (view.getMeasuredWidth() - getMeasuredWidth()) - hl.M(16.0f);
-            } else {
-                i = width;
-            }
-        }
-        setTranslationX(i);
-        setTranslationY(i3 - getMeasuredHeight());
+public enum i1c extends s1c {
+    public i1c() {
+        super("BeforeDoctypeSystemIdentifier", 61);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    public final void c(czb czbVar, wk1 wk1Var) {
+        char d = wk1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    nzb nzbVar = s1c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            czbVar.m(this);
+                            czbVar.c = s1c.D0;
+                            return;
+                        }
+                        czbVar.l(this);
+                        czbVar.j();
+                        czbVar.c = nzbVar;
+                        return;
+                    }
+                    czbVar.m(this);
+                    czbVar.j();
+                    czbVar.c = nzbVar;
+                    return;
+                }
+                czbVar.c = s1c.B0;
+                return;
+            }
+            czbVar.c = s1c.A0;
+        }
     }
 }

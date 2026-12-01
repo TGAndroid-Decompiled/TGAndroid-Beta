@@ -1,151 +1,73 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class l51 implements Iterator {
-    public final byte a = 5;
-    public int b = 0;
-    public final int c;
-    public final Object d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.SpannableString;
+import android.text.style.ReplacementSpan;
+public final class l51 extends ReplacementSpan {
+    public final vsb a;
+    public final Paint b = new Paint(1);
+    public final ppb c;
+    public final Runnable d;
+    public h51 e;
+    public Integer f;
 
-    public l51(kmd kmdVar) {
-        this.d = kmdVar;
-        this.c = kmdVar.size();
+    public l51(String str, Runnable runnable, vsb vsbVar) {
+        this.a = vsbVar;
+        this.d = runnable;
+        this.c = new ppb(str, 12.0f, null);
+    }
+
+    public static SpannableString b(String str, Runnable runnable, vsb vsbVar, Integer num) {
+        SpannableString spannableString = new SpannableString("btn");
+        l51 l51Var = new l51(str, runnable, vsbVar);
+        spannableString.setSpan(l51Var, 0, spannableString.length(), 33);
+        l51Var.f = num;
+        return spannableString;
+    }
+
+    public final int a() {
+        return (int) (this.c.c + gl.M(14.0f));
     }
 
     @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            default:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float a;
+        int v0;
+        float O = gl.O(17.0f);
+        float f2 = (i3 + i5) / 2.0f;
+        RectF rectF = gl.P;
+        float f3 = O / 2.0f;
+        rectF.set(f, f2 - f3, a() + f, f2 + f3);
+        h51 h51Var = this.e;
+        if (h51Var == null) {
+            a = 1.0f;
+        } else {
+            a = h51Var.a(0.025f);
         }
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Integer num = this.f;
+        if (num != null) {
+            v0 = num.intValue();
+        } else {
+            v0 = zsb.v0(zsb.Fi, this.a);
+        }
+        int i6 = v0;
+        int p1 = zsb.p1(0.15f, i6);
+        Paint paint2 = this.b;
+        paint2.setColor(p1);
+        canvas.drawRoundRect(rectF, f3, f3, paint2);
+        this.c.c(f + gl.M(7.0f), f2, 1.0f, i6, canvas);
+        canvas.restore();
     }
 
     @Override
-    public final Object next() {
-        byte b = this.a;
-        int i = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                int i2 = this.b;
-                if (i2 < i) {
-                    this.b = i2 + 1;
-                    return Byte.valueOf(((o51) obj).m(i2));
-                }
-                d85.m();
-                return null;
-            case 1:
-                try {
-                    int i3 = this.b;
-                    this.b = i3 + 1;
-                    return Byte.valueOf(((kmd) obj).j(i3));
-                } catch (IndexOutOfBoundsException e) {
-                    throw new NoSuchElementException(e.getMessage());
-                }
-            case 2:
-                int i4 = this.b;
-                if (i4 < i) {
-                    this.b = i4 + 1;
-                    return Byte.valueOf(((f4e) obj).i(i4));
-                }
-                d85.m();
-                return null;
-            case 3:
-                int i5 = this.b;
-                if (i5 < i) {
-                    this.b = i5 + 1;
-                    return Byte.valueOf(((wje) obj).i(i5));
-                }
-                d85.m();
-                return null;
-            case 4:
-                int i6 = this.b;
-                if (i6 < i) {
-                    this.b = i6 + 1;
-                    return Byte.valueOf(((yre) obj).k(i6));
-                }
-                d85.m();
-                return null;
-            default:
-                int i7 = this.b;
-                if (i7 < i) {
-                    this.b = i7 + 1;
-                    return Byte.valueOf(((cnf) obj).i(i7));
-                }
-                d85.m();
-                return null;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public l51(f4e f4eVar) {
-        this.d = f4eVar;
-        this.c = f4eVar.j();
-    }
-
-    public l51(wje wjeVar) {
-        this.d = wjeVar;
-        this.c = wjeVar.k();
-    }
-
-    public l51(cnf cnfVar) {
-        this.d = cnfVar;
-        this.c = cnfVar.j();
-    }
-
-    public l51(yre yreVar) {
-        this.d = yreVar;
-        this.c = yreVar.i();
-    }
-
-    public l51(o51 o51Var) {
-        this.d = o51Var;
-        this.c = o51Var.size();
+        return a();
     }
 }

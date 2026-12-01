@@ -1,43 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.ArrayList;
-public class ad3 {
-    public final Context a;
-    public final vj0 b;
-    public boolean c = false;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class ad3 extends AnimatorListenerAdapter {
+    public final byte a = 1;
+    public final vc9 b;
+    public final View c;
+    public final ViewPropertyAnimator d;
+    public final fd3 e;
 
-    public ad3(Context context) {
-        this.a = context;
-        this.b = new vj0(context, 0);
+    public ad3(fd3 fd3Var, vc9 vc9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = fd3Var;
+        this.b = vc9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
     }
 
-    public void a(android.content.Context r14, int r15, defpackage.x30 r16, android.os.Handler r17, defpackage.y64 r18, java.util.ArrayList r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ad3.a(android.content.Context, int, x30, android.os.Handler, y64, java.util.ArrayList):void");
-    }
-
-    public va3 b(Context context) {
-        return new c30(context, (byte) 2).b();
-    }
-
-    public void c(android.content.Context r18, int r19, android.os.Handler r20, defpackage.y64 r21, java.util.ArrayList r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ad3.c(android.content.Context, int, android.os.Handler, y64, java.util.ArrayList):void");
-    }
-
-    public final vg0[] d(Handler handler, y64 y64Var, y64 y64Var2, y64 y64Var3, y64 y64Var4) {
-        ArrayList arrayList = new ArrayList();
-        c(this.a, this.c ? 1 : 0, handler, y64Var, arrayList);
-        Context context = this.a;
-        a(this.a, this.c ? 1 : 0, b(context), handler, y64Var2, arrayList);
-        arrayList.add(new tpb(y64Var3, handler.getLooper()));
-        Looper looper = handler.getLooper();
-        for (int i = 0; i < 4; i++) {
-            arrayList.add(new ki7(y64Var4, looper));
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                View view = this.c;
+                view.setAlpha(1.0f);
+                if (this.e.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        arrayList.add(new ea1());
-        arrayList.add(new wp5(new vj0(context, (byte) 0)));
-        return (vg0[]) arrayList.toArray(new vg0[0]);
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vc9 vc9Var = this.b;
+        fd3 fd3Var = this.e;
+        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                View view = this.c;
+                view.setAlpha(1.0f);
+                if (fd3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                fd3Var.Q();
+                fd3Var.d(vc9Var);
+                fd3Var.A.remove(vc9Var);
+                fd3Var.G();
+                return;
+            default:
+                viewPropertyAnimator.setListener(null);
+                fd3Var.M();
+                fd3Var.u(vc9Var);
+                fd3Var.y.remove(vc9Var);
+                fd3Var.G();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+    }
+
+    public ad3(fd3 fd3Var, vc9 vc9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = fd3Var;
+        this.b = vc9Var;
+        this.c = view;
+        this.d = viewPropertyAnimator;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

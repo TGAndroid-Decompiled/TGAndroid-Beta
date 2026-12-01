@@ -1,15 +1,15 @@
 package defpackage;
-public final class zdb implements Runnable {
-    public final byte a;
-    public final qfb b;
 
-    public zdb(qfb qfbVar, byte b) {
-        this.a = b;
-        this.b = qfbVar;
+import androidx.recyclerview.widget.RecyclerView;
+public final class zdb extends lc9 {
+    public final beb a;
+
+    public zdb(beb bebVar) {
+        this.a = bebVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zdb.run():void");
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.b.invalidate();
     }
 }

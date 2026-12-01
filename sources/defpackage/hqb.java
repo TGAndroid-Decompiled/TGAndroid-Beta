@@ -1,71 +1,60 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.Layout;
-public class hqb extends kqb {
-    public final bbb p0;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class hqb extends iqb {
+    public Drawable E;
+    public int F;
+    public boolean G;
+    public final vsb x;
+    public ColorDrawable y;
 
-    public hqb(bbb bbbVar, j63 j63Var) {
-        this.p0 = bbbVar;
-        this.g0 = j63Var;
+    public hqb(Context context, vsb vsbVar) {
+        super(context, vsbVar);
+        this.x = vsbVar;
     }
 
-    public final void V(Canvas canvas) {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        int v0 = xrb.v0(xrb.De, this.g0);
-        this.o.setColor(v0);
-        this.p.setColor(v0);
-        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
+    public void setBackground(boolean z) {
+        int i;
+        Context context = getContext();
+        if (z) {
+            i = 2131231236;
+        } else {
+            i = 2131231235;
+        }
+        int i2 = zsb.b7;
+        vsb vsbVar = this.x;
+        Drawable V0 = zsb.V0(context, i, zsb.v0(i2, vsbVar));
+        ColorDrawable colorDrawable = new ColorDrawable(zsb.v0(zsb.a7, vsbVar));
+        this.y = colorDrawable;
+        this.E = V0;
+        co2 co2Var = new co2(colorDrawable, V0, 0, 0);
+        co2Var.x = true;
+        setBackground(co2Var);
     }
 
     @Override
-    public final void h(int i, mj2 mj2Var, boolean z) {
-        mj2Var.d = this.p0.getStaticTextLayout();
-        mj2Var.b = 0.0f;
-        mj2Var.c = 0.0f;
-        mj2Var.a = 0;
-    }
-
-    @Override
-    public final int j(int i, int i2, int i3, int i4, fqb fqbVar, boolean z) {
-        gqb gqbVar = (gqb) fqbVar;
-        if (i2 < 0) {
-            i2 = 1;
-        }
-        Layout staticTextLayout = gqbVar.getStaticTextLayout();
-        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
-            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
-        }
-        mj2 mj2Var = this.a0;
-        Layout layout = (Layout) mj2Var.d;
-        if (layout != null) {
-            int i5 = (int) (i - mj2Var.c);
-            int i6 = 0;
-            while (true) {
-                if (i6 < layout.getLineCount()) {
-                    if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
-                        break;
-                    }
-                    i6++;
-                } else {
-                    i6 = -1;
-                    break;
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            ColorDrawable colorDrawable = this.y;
+            vsb vsbVar = this.x;
+            if (colorDrawable != null) {
+                colorDrawable.setColor(zsb.v0(zsb.a7, vsbVar));
+            }
+            if (this.E != null) {
+                int v0 = zsb.v0(zsb.b7, vsbVar);
+                if (v0 != this.F || !this.G) {
+                    this.F = v0;
+                    this.G = true;
+                    this.E.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
                 }
             }
-            if (i6 >= 0) {
-                try {
-                    return mj2Var.a + layout.getOffsetForHorizontal(i6, i5);
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                }
-            }
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
-        return -1;
-    }
-
-    @Override
-    public final int l() {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

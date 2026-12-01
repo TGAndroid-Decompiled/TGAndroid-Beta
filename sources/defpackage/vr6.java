@@ -1,137 +1,64 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class vr6 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final long d;
-    public final Object e;
-
-    public vr6(qu6 qu6Var, long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages) {
-        this.a = (byte) 1;
-        this.b = qu6Var;
-        this.c = j;
-        this.d = j2;
-        this.e = tL_channels_getMessages;
-    }
+public final class vr6 extends kr6 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        long j;
-        long j2;
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                qu6 qu6Var = (qu6) obj2;
-                int[] iArr = (int[]) obj;
-                qu6Var.getClass();
-                for (int i3 = 0; i3 < 9; i3++) {
-                    if (iArr[i3] < 0) {
-                        iArr[i3] = 0;
-                    }
-                }
-                boolean z = tLObject instanceof Vector;
-                long j3 = this.c;
-                long j4 = this.d;
-                if (z) {
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    int i4 = 0;
-                    while (i4 < size) {
-                        TLRPC.TL_messages_searchCounter tL_messages_searchCounter = (TLRPC.TL_messages_searchCounter) vector.objects.get(i4);
-                        TLRPC.MessagesFilter messagesFilter = tL_messages_searchCounter.filter;
-                        if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotoVideo) {
-                            i2 = 0;
-                        } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterDocument) {
-                            i2 = 1;
-                        } else {
-                            if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterRoundVoice) {
-                                i = 2;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterUrl) {
-                                i = 3;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterMusic) {
-                                i = 4;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterGif) {
-                                i = 5;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotos) {
-                                i = 6;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterVideo) {
-                                i = 7;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPoll) {
-                                i = 8;
-                            } else {
-                                j = j3;
-                                j2 = j4;
-                                i4++;
-                                j3 = j;
-                                j4 = j2;
-                            }
-                            i2 = i;
-                        }
-                        int i5 = tL_messages_searchCounter.count;
-                        iArr[i2] = i5;
-                        long j5 = j3;
-                        long j6 = j4;
-                        qu6Var.L1(i2, i5, j5, j6);
-                        j = j5;
-                        j2 = j6;
-                        i4++;
-                        j3 = j;
-                        j4 = j2;
-                    }
-                }
-                hl.d3(new ur6(qu6Var, j3, j4, iArr, (byte) 2));
-                return;
-            case 1:
-                qu6 qu6Var2 = (qu6) obj2;
-                TLRPC.TL_channels_getMessages tL_channels_getMessages = (TLRPC.TL_channels_getMessages) obj;
-                long j7 = this.d;
-                if (tL_error == null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    qu6.O1(messages_messages.messages);
-                    if (!messages_messages.messages.isEmpty()) {
-                        qu6Var2.getMessagesController().M0(Long.valueOf(this.c));
-                        lp5.S(messages_messages.messages);
-                        qu6Var2.m(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
-                        qu6Var2.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
-                        ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
-                        if (!arrayList.isEmpty()) {
-                            qu6Var2.getMessagesStorage().a.c(new is6(qu6Var2, arrayList, j7, (byte) 1));
-                            return;
-                        }
-                        return;
-                    }
-                }
-                qu6Var2.getMessagesStorage().e2(j7, tL_channels_getMessages.id, false, -1, 0, false, null);
-                return;
-            case 2:
-                sya syaVar = (sya) obj2;
-                ngc ngcVar = (ngc) obj;
-                if (tLObject instanceof TLRPC.Updates) {
-                    ef7.s1(syaVar.a).Y3((TLRPC.Updates) tLObject, false);
-                }
-                hl.d3(new i55(syaVar, ngcVar, tL_error, tLObject, this.c, this.d));
-                return;
-            default:
-                hl.d3(new zw4((p2c) obj2, tLObject, (TLRPC.TL_forumTopic) obj, this.c, this.d, (byte) 1));
-                return;
+    public final String a() {
+        if (this.L != null) {
+            ud4.H(yfc.t0);
+            return ud4.L(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            ud4.H(yfc.t0);
+            return ud4.L(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return hq5.w(this.C).getAbsolutePath();
         }
     }
 
-    public vr6(Object obj, Object obj2, long j, long j2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.d = j2;
+    public final vr6 clone() {
+        ?? obj = new Object();
+        obj.B = this.B;
+        obj.C = this.C;
+        obj.D = this.D;
+        obj.E = this.E;
+        obj.F = this.F;
+        obj.G = this.G;
+        obj.H = this.H;
+        obj.I = this.I;
+        obj.J = this.J;
+        obj.K = this.K;
+        obj.L = this.L;
+        obj.M = this.M;
+        obj.N = this.N;
+        obj.O = this.O;
+        return obj;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            ud4.H(yfc.t0);
+            return ud4.L(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            ud4.H(yfc.t0);
+            return ud4.L(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return this.C;
+        }
     }
 }

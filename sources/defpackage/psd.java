@@ -1,20 +1,17 @@
 package defpackage;
-public final class psd implements Runnable {
-    public final zxd a;
-    public final ewd b;
+public final class psd implements dv7 {
+    public static final psd a = new Object();
 
-    public psd(zxd zxdVar, ewd ewdVar) {
-        this.a = zxdVar;
-        this.b = ewdVar;
+    static {
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
     }
 
     @Override
-    public final void run() {
-        if (this.a.a == this) {
-            ewd ewdVar = this.b;
-            if (gtd.h.f(this.a, this, zxd.h(ewdVar))) {
-                zxd.j(this.a);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

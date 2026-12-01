@@ -1,27 +1,73 @@
 package defpackage;
-public final class rj1 {
-    public static final qj1 b = new Object();
-    public final Object a;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof rj1) {
-            if (!this.a.equals(((rj1) obj).a)) {
-                return false;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
+public final class rj1 extends mnc {
+    public final Activity a;
+    public final int b;
+    public final int c;
+    public final vsb d;
+    public final ArrayList e = new ArrayList();
+    public final sj1 f;
+
+    public rj1(sj1 sj1Var, Activity activity, int i, long j, int i2, vsb vsbVar) {
+        this.f = sj1Var;
+        this.a = activity;
+        this.b = i;
+        this.c = i2;
+        this.d = vsbVar;
+        i();
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
+        this.f.b.L(view);
+    }
+
+    @Override
+    public final View d(int i) {
+        return new qj1(this.f, this.a, i, this.b, this.c, new yd(this, i, (byte) 13), this.d);
+    }
+
+    @Override
+    public final int e() {
+        return this.e.size();
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        int h = h(i);
+        if (h != 0) {
+            if (h != 1) {
+                return "";
             }
-            return true;
+            return ue6.M0(2131748098, null);
         }
-        return false;
+        return ue6.M0(2131748099, null);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final int h(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                return ((cdc) arrayList.get(i)).A;
+            }
+            return 1;
+        }
+        return 1;
     }
 
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof pj1) {
-            return ((pj1) obj).toString();
+    public final void i() {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        sj1 sj1Var = this.f;
+        if (!sj1Var.n.isEmpty()) {
+            arrayList.add(cdc.D(1));
         }
-        return "Value(" + obj + ')';
+        if (!sj1Var.r.isEmpty()) {
+            arrayList.add(cdc.D(0));
+        }
     }
 }

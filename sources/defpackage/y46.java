@@ -1,29 +1,16 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class y46 extends FrameLayout {
-    public TextView a;
-
-    public void setCellHeight(int i) {
-        setLayoutParams(new ViewGroup.LayoutParams(hl.M(54.0f), i));
+import j$.util.function.Consumer$CC;
+import java.util.function.Consumer;
+import org.telegram.ui.LaunchActivity;
+public final class y46 implements Consumer {
+    @Override
+    public final void accept(Object obj) {
+        ((Boolean) obj).getClass();
+        String str = LaunchActivity.C1;
     }
 
-    public void setLetter(String str) {
-        this.a.setText(str.toUpperCase());
-    }
-
-    public void setLetterProgress(float f) {
-        TextView textView = this.a;
-        textView.setAlpha(f);
-        float f2 = (0.4f * f) + 0.6f;
-        textView.setScaleX(f2);
-        textView.setScaleY(f2);
-        textView.setTranslationX((1.0f - f) * (-hl.M(10.0f)));
-    }
-
-    public void setLetterTextSize(float f) {
-        this.a.setTextSize(1, f);
+    public final Consumer andThen(Consumer consumer) {
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

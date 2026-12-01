@@ -1,22 +1,37 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ProfileActivity;
-public final class o3b extends ProfileActivity {
-    public final boolean b7;
-    public final y3b c7;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class o3b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final EditTextBoldCursor c;
+    public final oy7 d;
+    public final long e;
+    public final boolean f;
+    public final o51 h;
+    public final TextView n;
 
-    public o3b(y3b y3bVar, Bundle bundle, boolean z) {
-        super(bundle, null);
-        this.c7 = y3bVar;
-        this.b7 = z;
+    public o3b(EditTextBoldCursor editTextBoldCursor, oy7 oy7Var, long j, boolean z, o51 o51Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = oy7Var;
+        this.e = j;
+        this.f = z;
+        this.h = o51Var;
+        this.n = textView;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.b7) {
-            this.c7.show();
-        }
+    public final void afterTextChanged(android.text.Editable r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o3b.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,55 +1,42 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class xg3 extends la {
-    public final boolean d;
-    public final ui3 e;
+import android.app.Dialog;
+import android.view.View;
+public final class xg3 extends yse {
+    public final byte a = 1;
+    public final fr4 b;
 
-    public xg3(ui3 ui3Var, boolean z) {
-        this.e = ui3Var;
-        this.d = z;
+    public xg3(yg3 yg3Var, xg3 xg3Var) {
+        this.b = yg3Var;
     }
 
     @Override
-    public final boolean D(ub9 ub9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList;
-        boolean z = this.d;
-        ui3 ui3Var = this.e;
-        if (z) {
-            arrayList = ui3Var.E;
-        } else {
-            arrayList = ui3Var.y;
-        }
-        return arrayList.size();
-    }
-
-    @Override
-    public final void t(ub9 ub9Var, int i) {
-        ah3 ah3Var = (ah3) ub9Var.a;
-        ah3Var.b = i;
-        boolean z = this.d;
-        ui3 ui3Var = this.e;
-        if (z) {
-            ah3Var.setDialogId(((yg3) ui3Var.E.get(i)).c);
-        } else {
-            ah3Var.setDialogId(((yg3) ui3Var.y.get(i)).c);
+    public final View b(int i) {
+        byte b = this.a;
+        fr4 fr4Var = this.b;
+        switch (b) {
+            case 0:
+                Dialog dialog = ((yg3) fr4Var).w0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
+                }
+                return null;
+            default:
+                throw new IllegalStateException("Fragment " + fr4Var + " does not have a view");
         }
     }
 
     @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        ah3 ah3Var = new ah3(this.e, viewGroup.getContext());
-        boolean z = this.d;
-        ah3Var.O = z;
-        if (z) {
-            ah3Var.d(1.0f, 1.0f, 0.0f, false);
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((yg3) this.b).A0;
+            default:
+                return false;
         }
-        return new ub9(ah3Var);
+    }
+
+    public xg3(fr4 fr4Var) {
+        this.b = fr4Var;
     }
 }

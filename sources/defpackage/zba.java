@@ -1,91 +1,19 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class zba implements Iterator, kx2 {
-    public byte a;
-    public Object b;
-    public kx2 c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class zba implements RequestDelegate {
+    public final String a;
+    public final bca b;
 
-    public final RuntimeException a() {
-        byte b = this.a;
-        if (b != 4) {
-            if (b != 5) {
-                return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
-            }
-            return new IllegalStateException("Iterator has failed.");
-        }
-        return new NoSuchElementException();
-    }
-
-    public final void c(Object obj, wh9 wh9Var) {
-        this.b = obj;
-        this.a = (byte) 3;
-        this.c = wh9Var;
+    public zba(bca bcaVar, String str) {
+        this.b = bcaVar;
+        this.a = str;
     }
 
     @Override
-    public final xx2 getContext() {
-        return g34.a;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        byte b;
-        while (true) {
-            b = this.a;
-            if (b != 0) {
-                break;
-            }
-            this.a = (byte) 5;
-            kx2 kx2Var = this.c;
-            kx2Var.getClass();
-            this.c = null;
-            kx2Var.resumeWith(edc.a);
-        }
-        if (b != 1) {
-            if (b == 2 || b == 3) {
-                return true;
-            }
-            if (b == 4) {
-                return false;
-            }
-            throw a();
-        }
-        throw null;
-    }
-
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b != 0 && b != 1) {
-            if (b != 2) {
-                if (b == 3) {
-                    this.a = (byte) 0;
-                    Object obj = this.b;
-                    this.b = null;
-                    return obj;
-                }
-                throw a();
-            }
-            this.a = (byte) 1;
-            throw null;
-        } else if (hasNext()) {
-            return next();
-        } else {
-            d85.m();
-            return null;
-        }
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        e2f.b(obj);
-        this.a = (byte) 4;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        gl.d3(new yba(this, this.a, (byte) 0));
     }
 }

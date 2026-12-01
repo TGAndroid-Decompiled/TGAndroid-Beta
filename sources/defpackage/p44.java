@@ -1,58 +1,53 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
-public final class p44 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final t44 b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class p44 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public l44 f;
+    public bp0 h;
 
-    public p44(t44 t44Var, byte b) {
-        this.a = b;
-        this.b = t44Var;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 14));
+        this.simpleActionBar.setTitle(ue6.M0(2131743628, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        l44 l44Var = new l44(this, new o92(this, (byte) 27), new ov3(this, (byte) 7), null, (byte) 0);
+        this.f = l44Var;
+        l44Var.x1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, rxe.e(-1, -1, 119));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        t44 t44Var = this.b;
-        switch (b) {
-            case 0:
-                t44Var.g(hl.a2(t44Var.N, t44Var.k0, t44Var.S.getAnimatedFraction()));
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t44Var.p0 = floatValue;
-                t44Var.setAlpha(floatValue);
-                s44 s44Var = t44Var.J;
-                if (s44Var != null) {
-                    s44Var.setScaleX(Utilities.i(t44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.S1(0.9f, 1.0f, t44Var.l0));
-                    t44Var.J.setScaleY(Utilities.i(t44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.S1(0.9f, 1.0f, t44Var.l0));
-                    t44Var.J.setAlpha(Math.max(0.0f, t44Var.p0 - 0.8f) * t44Var.l0 * 5.0f);
-                }
-                t44Var.invalidate();
-                return;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t44Var.l0 = floatValue2;
-                s44 s44Var2 = t44Var.J;
-                if (s44Var2 != null) {
-                    s44Var2.setScaleX(Utilities.i(t44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.S1(0.9f, 1.0f, floatValue2));
-                    t44Var.J.setScaleY(Utilities.i(t44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.S1(0.9f, 1.0f, t44Var.l0));
-                    t44Var.J.setAlpha(Math.max(0.0f, t44Var.p0 - 0.8f) * t44Var.l0 * 5.0f);
-                    return;
-                }
-                return;
-            case 3:
-                t44Var.k();
-                return;
-            case 4:
-                t44Var.k();
-                return;
-            default:
-                float a2 = hl.a2(t44Var.k0, t44Var.N, valueAnimator.getAnimatedFraction());
-                t44Var.Q = a2;
-                t44Var.g(a2);
-                return;
-        }
+    public final qb9 getListViewForSimpleGlass() {
+        return this.f;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().M0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

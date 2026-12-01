@@ -1,36 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
-public final class sl6 extends de0 {
-    public final trb H;
-    public final ul6 I;
+import java.io.File;
+import java.io.FileInputStream;
+public final class sl6 extends FileInputStream {
+    public final long a;
 
-    public sl6(ul6 ul6Var, Context context, trb trbVar) {
-        super(context);
-        this.I = ul6Var;
-        this.H = trbVar;
+    public sl6(long j, long j2, File file) {
+        super(file);
+        this.a = j2;
+        if (j > 0 && skip(j) != j) {
+            kk4.j("BoundedInputStream failed to skip");
+            throw null;
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        ul6 ul6Var = this.I;
-        mab mabVar = ul6Var.O;
-        if (ul6Var.r != null) {
-            float M2 = hl.M(1.0f);
-            mabVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
-            mabVar.a = false;
-            mabVar.b = false;
-            mabVar.v = true;
-            mabVar.o = false;
-            mabVar.J = this.H;
-            TL_stories.StoryItem storyItem = ul6Var.r;
-            mabVar.d = storyItem;
-            pab.h(storyItem.dialogId, canvas, this.a, mabVar);
-            return;
+    public final int read(byte[] bArr, int i, int i2) {
+        long position = getChannel().position();
+        long j = this.a;
+        if (position >= j) {
+            return -1;
         }
-        super.onDraw(canvas);
+        long position2 = j - getChannel().position();
+        if (i2 > position2) {
+            i2 = (int) position2;
+        }
+        return super.read(bArr, i, i2);
+    }
+
+    @Override
+    public final int read() {
+        if (getChannel().position() >= this.a) {
+            return -1;
+        }
+        return super.read();
     }
 }

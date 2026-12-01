@@ -1,8 +1,16 @@
 package defpackage;
 
-import java.io.Closeable;
-public interface mo5 extends Closeable, m56, bx7 {
-    @Override
-    @hv7(d56.ON_DESTROY)
-    void close();
+import android.os.Build;
+public abstract class mo5 {
+    public static final as5 a;
+
+    static {
+        as5 s;
+        if (Build.VERSION.SDK_INT < 32) {
+            s = as5.p(4, 12, 252, 6396, 4);
+        } else {
+            s = as5.s(12, 252, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
+        }
+        a = s;
+    }
 }

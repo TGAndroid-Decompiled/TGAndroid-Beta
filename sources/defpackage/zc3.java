@@ -1,113 +1,55 @@
 package defpackage;
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Random;
-public final class zc3 {
-    public static final l40 h = new l40((byte) 2);
-    public static final Random i = new Random();
-    public cw6 d;
-    public String f;
-    public final wvb a = new wvb();
-    public final uvb b = new uvb();
-    public final HashMap c = new HashMap();
-    public xvb e = xvb.a;
-    public long g = -1;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+public final class zc3 implements Runnable {
+    public final byte a;
+    public final ArrayList b;
+    public final fd3 c;
 
-    public final void a(yc3 yc3Var) {
-        long j = yc3Var.c;
-        if (j != -1 && yc3Var.e) {
-            this.g = j;
-        }
-        this.f = null;
+    public zc3(fd3 fd3Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = fd3Var;
+        this.b = arrayList;
     }
 
-    public final synchronized void b(uj ujVar) {
-        cw6 cw6Var;
-        String str = this.f;
-        if (str != null) {
-            yc3 yc3Var = (yc3) this.c.get(str);
-            yc3Var.getClass();
-            a(yc3Var);
-        }
-        Iterator it = this.c.values().iterator();
-        while (it.hasNext()) {
-            yc3 yc3Var2 = (yc3) it.next();
-            it.remove();
-            if (yc3Var2.e && (cw6Var = this.d) != null) {
-                cw6Var.p(ujVar, yc3Var2.a);
-            }
-        }
-    }
-
-    public final defpackage.yc3 c(int r19, defpackage.a27 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zc3.c(int, a27):yc3");
-    }
-
-    public final synchronized String d(xvb xvbVar, a27 a27Var) {
-        return c(xvbVar.g(a27Var.a, this.b).c, a27Var).a;
-    }
-
-    public final void e(uj ujVar) {
-        a27 a27Var;
-        xvb xvbVar = ujVar.b;
-        int i2 = ujVar.c;
-        a27 a27Var2 = ujVar.d;
-        boolean p = xvbVar.p();
-        String str = this.f;
-        HashMap hashMap = this.c;
-        if (p) {
-            if (str != null) {
-                yc3 yc3Var = (yc3) hashMap.get(str);
-                yc3Var.getClass();
-                a(yc3Var);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        fd3 fd3Var = this.c;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ed3 ed3Var = (ed3) obj;
+                    fd3Var.C(ed3Var.a, ed3Var);
+                    fd3Var.w.add(ed3Var);
+                }
+                arrayList.clear();
+                fd3Var.u.remove(arrayList);
                 return;
-            }
-            return;
-        }
-        yc3 yc3Var2 = (yc3) hashMap.get(str);
-        this.f = c(i2, a27Var2).a;
-        f(ujVar);
-        if (a27Var2 != null) {
-            long j = a27Var2.d;
-            if (a27Var2.c()) {
-                if (yc3Var2 == null || yc3Var2.c != j || (a27Var = yc3Var2.d) == null || a27Var.b != a27Var2.b || a27Var.c != a27Var2.c) {
-                    c(i2, new a27(j, a27Var2.a));
-                    this.d.getClass();
+            default:
+                int i2 = Integer.MAX_VALUE;
+                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                    i2 = Math.min(i2, ((vc9) arrayList.get(size2)).b());
                 }
-            }
-        }
-    }
-
-    public final synchronized void f(defpackage.uj r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zc3.f(uj):void");
-    }
-
-    public final synchronized void g(uj ujVar, int i2) {
-        boolean z;
-        this.d.getClass();
-        if (i2 == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Iterator it = this.c.values().iterator();
-        while (it.hasNext()) {
-            yc3 yc3Var = (yc3) it.next();
-            if (yc3Var.a(ujVar)) {
-                it.remove();
-                boolean equals = yc3Var.a.equals(this.f);
-                if (equals) {
-                    a(yc3Var);
+                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
+                    vc9 vc9Var = (vc9) arrayList.get(size3);
+                    View view = vc9Var.a;
+                    ViewPropertyAnimator animate = view.animate();
+                    fd3Var.y.add(vc9Var);
+                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(fd3Var.h()).setStartDelay((vc9Var.b() - i2) * fd3Var.D).setInterpolator(fd3Var.h);
+                    animate.setUpdateListener(new xc3(fd3Var, vc9Var, (byte) 1));
+                    animate.setListener(new ad3(fd3Var, vc9Var, view, animate)).start();
                 }
-                if (yc3Var.e) {
-                    if (z && equals) {
-                        boolean z2 = yc3Var.f;
-                    }
-                    this.d.p(ujVar, yc3Var.a);
-                }
-            }
+                arrayList.clear();
+                fd3Var.t.remove(arrayList);
+                return;
         }
-        e(ujVar);
     }
 }

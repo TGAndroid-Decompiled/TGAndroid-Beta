@@ -1,25 +1,22 @@
 package defpackage;
+public final class st9 {
+    public static final st9 a;
+    public static final st9 b;
+    public static final st9[] c;
 
-import org.telegram.messenger.voip.Instance;
-public final class st9 implements Instance.OnStateUpdatedListener {
-    public final ut9 a;
-
-    public st9(ut9 ut9Var) {
-        this.a = ut9Var;
+    static {
+        ?? r0 = new Enum("FRONT", 0);
+        a = r0;
+        ?? r1 = new Enum("BACK", 1);
+        b = r1;
+        c = new st9[]{r0, r1};
     }
 
-    @Override
-    public final void onStateUpdated(int i, boolean z) {
-        ed4.b("[LivePlayer] connectionState = " + i);
-        ut9 ut9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
-        }
-        if (ut9Var.G == z2) {
-            return;
-        }
-        ut9Var.G = z2;
-        hl.d3(new dc6(ut9Var, (byte) 3));
+    public static st9 valueOf(String str) {
+        return (st9) Enum.valueOf(st9.class, str);
+    }
+
+    public static st9[] values() {
+        return (st9[]) c.clone();
     }
 }

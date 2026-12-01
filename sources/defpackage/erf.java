@@ -1,29 +1,42 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class erf extends oof {
-    public final ked h;
-
-    public erf(ked kedVar) {
-        super((byte) 3);
-        this.h = kedVar;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class erf extends s25 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        if (queryLocalInterface instanceof rme) {
+            return (rme) queryLocalInterface;
+        }
+        return new rme(iBinder);
     }
 
     @Override
-    public final Object get(int i) {
-        ked kedVar = this.h;
-        icf.a(i, kedVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = kedVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final ga4[] f() {
+        return ood.b;
     }
 
     @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

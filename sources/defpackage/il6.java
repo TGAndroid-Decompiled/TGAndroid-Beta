@@ -1,50 +1,63 @@
 package defpackage;
+public final class il6 extends wq4 {
+    public final byte f;
 
-import android.os.Looper;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class il6 {
-    public static final ng5 a;
+    public il6(zwb zwbVar, byte b) {
+        super(zwbVar);
+        this.f = b;
+    }
 
-    static {
-        Object obj;
-        int i = zkb.a;
-        try {
-            System.getProperty("kotlinx.coroutines.fast.service.loader");
-        } catch (SecurityException unused) {
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                zwb zwbVar = this.e;
+                int e = zwbVar.e(i, i2, z);
+                if (e == -1) {
+                    return zwbVar.a(z);
+                }
+                return e;
+            default:
+                return super.e(i, i2, z);
         }
-        try {
-            Iterator it = Arrays.asList(new Object()).iterator();
-            it.getClass();
-            Iterator it2 = dca.a(new ut2(new eca(it, (byte) 1))).iterator();
-            if (!it2.hasNext()) {
-                obj = null;
-            } else {
-                Object next = it2.next();
-                if (it2.hasNext()) {
-                    ((dk) next).getClass();
-                    do {
-                        ((dk) it2.next()).getClass();
-                    } while (it2.hasNext());
-                    obj = next;
-                } else {
-                    obj = next;
+    }
+
+    @Override
+    public final wwb f(int i, wwb wwbVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, wwbVar, z);
+                wwbVar.f = true;
+                return wwbVar;
+            default:
+                return super.f(i, wwbVar, z);
+        }
+    }
+
+    @Override
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                zwb zwbVar = this.e;
+                int k = zwbVar.k(i, i2, z);
+                if (k == -1) {
+                    return zwbVar.c(z);
                 }
-            }
-            if (((dk) obj) != null) {
-                Looper mainLooper = Looper.getMainLooper();
-                if (mainLooper != null) {
-                    a = new ng5(og5.a(mainLooper), false);
-                    return;
-                } else {
-                    llb.g("The main looper is not available");
-                    return;
-                }
-            }
-            llb.g("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
+                return k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override
+    public final ywb m(int i, ywb ywbVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, ywbVar, j);
+                ywbVar.j = true;
+                return ywbVar;
+            default:
+                return super.m(i, ywbVar, j);
         }
     }
 }

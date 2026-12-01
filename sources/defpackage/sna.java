@@ -1,87 +1,100 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
+import android.view.View;
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.a;
-public final class sna implements Runnable {
-    public final byte a;
-    public final FrameLayout b;
-    public final double c;
-    public final double d;
+public abstract class sna extends vma {
+    public final HashSet k3;
+    public final ArrayList l3;
+    public final ArrayList m3;
+    public final ArrayList n3;
+    public TextPaint o3;
+    public StaticLayout p3;
+    public float q3;
+    public float r3;
+    public igc s3;
+    public int t3;
+    public final ArrayList u3;
 
-    public sna(FrameLayout frameLayout, double d, double d2, byte b) {
-        this.a = b;
-        this.b = frameLayout;
-        this.c = d;
-        this.d = d2;
+    public sna(Context context) {
+        super(context, null);
+        this.k3 = new HashSet();
+        this.l3 = new ArrayList();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.u3 = new ArrayList();
+    }
+
+    public abstract boolean G1();
+
+    public boolean H1() {
+        return true;
+    }
+
+    public boolean I1() {
+        return true;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                tna tnaVar = (tna) this.b;
-                double d = this.c;
-                double d2 = this.d;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, xd6.D0().y).getFromLocation(d, d2, 1);
-                    if (fromLocation.isEmpty()) {
-                        String c = rf6.c(d2, d);
-                        tnaVar.L = c;
-                        if (c == null) {
-                            tnaVar.L = "";
-                        } else {
-                            tnaVar.L = "🌊 " + ((Object) tnaVar.L);
-                        }
-                    } else {
-                        Address address = fromLocation.get(0);
-                        StringBuilder sb = new StringBuilder();
-                        HashSet hashSet = new HashSet();
-                        hashSet.add(address.getSubAdminArea());
-                        hashSet.add(address.getAdminArea());
-                        hashSet.add(address.getLocality());
-                        hashSet.add(address.getCountryName());
-                        Iterator it = hashSet.iterator();
-                        while (it.hasNext()) {
-                            String str = (String) it.next();
-                            if (!TextUtils.isEmpty(str)) {
-                                if (sb.length() > 0) {
-                                    sb.append(", ");
-                                }
-                                sb.append(str);
-                            }
-                        }
-                        tnaVar.L = sb.toString();
-                        String b = rf6.b(address.getCountryCode());
-                        if (b != null && bw3.g(b) != null) {
-                            tnaVar.L = b + " " + ((Object) tnaVar.L);
-                        }
-                    }
-                } catch (Exception unused) {
-                }
-                hl.d3(new sna(tnaVar, d, d2, (byte) 1));
-                return;
-            case 1:
-                tna tnaVar2 = (tna) this.b;
-                double d3 = this.c;
-                double d4 = this.d;
-                tnaVar2.I = d3;
-                tnaVar2.J = d4;
-                tnaVar2.H = false;
-                CharSequence charSequence = tnaVar2.L;
-                xpa xpaVar = tnaVar2.d;
-                CharSequence m = bw3.m(charSequence, xpaVar.getPaint().getFontMetricsInt(), false, null, 0);
-                tnaVar2.L = m;
-                xpaVar.l(m, false);
-                return;
-            default:
-                ((x42) this.b).g0(this.c, this.d);
-                return;
+    public void dispatchDraw(android.graphics.Canvas r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sna.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ya9 movingAdapter = getMovingAdapter();
+        if (I1() && getAdapter() == movingAdapter && G1() && (view instanceof foa)) {
+            return true;
         }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public int getAnimateToColumnsCount() {
+        return 3;
+    }
+
+    public float getChangeColumnsProgress() {
+        return 0.0f;
+    }
+
+    public int getColumnsCount() {
+        return 3;
+    }
+
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
+    }
+
+    public ya9 getMovingAdapter() {
+        return null;
+    }
+
+    public int getPinchCenterPosition() {
+        return 0;
+    }
+
+    public ya9 getSupportingAdapter() {
+        return null;
+    }
+
+    public vma getSupportingListView() {
+        return null;
+    }
+
+    public void F1(foa foaVar) {
+    }
+
+    public sna(Context context, vsb vsbVar) {
+        super(context, vsbVar);
+        this.k3 = new HashSet();
+        this.l3 = new ArrayList();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.u3 = new ArrayList();
     }
 }

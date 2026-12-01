@@ -1,35 +1,100 @@
 package defpackage;
 
 import android.content.Context;
-public final class wi extends kt7 {
-    public final int[] z0;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class wi extends sf9 {
+    public final mg j1;
 
-    public wi(Context context, trb trbVar, int[] iArr) {
-        super(context, trbVar);
-        this.z0 = iArr;
-    }
-
-    @Override
-    public final CharSequence d(int i) {
-        int i2 = this.z0[i];
-        if (i2 == 0) {
-            return xd6.M0(2131748053, null);
+    public wi(Context context, int i, d73 d73Var, mg mgVar) {
+        super(1, d73Var, context, true);
+        int i2;
+        this.j1 = mgVar;
+        this.u0 = false;
+        this.t0 = false;
+        ScrollView scrollView = new ScrollView(context);
+        scrollView.setFillViewport(true);
+        this.N = scrollView;
+        FrameLayout frameLayout = new FrameLayout(context);
+        scrollView.addView(frameLayout, rxe.x(-1, -2, 51));
+        ?? imageView = new ImageView(context);
+        imageView.f(2131624180, 120, 120, null);
+        imageView.d();
+        frameLayout.addView((View) imageView, rxe.d(160, 160.0f, 49, 17.0f, 14.0f, 17.0f, 0.0f));
+        TextView textView = new TextView(context);
+        vo8.v(textView, 1, 24.0f);
+        xtb.X(textView, zsb.j5, d73Var);
+        if (i == 0) {
+            textView.setText(ue6.M0(2131745910, null));
+        } else if (i == 6) {
+            textView.setText(ue6.M0(2131745912, null));
+        } else if (i == 1) {
+            textView.setText(ue6.M0(2131745909, null));
+        } else if (i == 2) {
+            textView.setText(ue6.M0(2131745913, null));
+        } else if (i == 5) {
+            textView.setText(ue6.M0(2131745911, null));
+        } else if (i == 100) {
+            textView.setText(ue6.M0(2131745949, null));
         }
-        if (i2 < 60) {
-            return xd6.G(i2, "Minutes", new Object[0]);
+        TextView l = vo8.l(frameLayout, textView, rxe.d(-2, -2.0f, 49, 17.0f, 197.0f, 17.0f, 0.0f), context);
+        l.setTextSize(1, 14.0f);
+        xtb.X(l, zsb.r5, d73Var);
+        jm9.p(l, 1, null, 2131745936);
+        frameLayout.addView(l, rxe.d(-2, -2.0f, 49, 30.0f, 235.0f, 30.0f, 44.0f));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.i1 = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 18.0f);
+        xtb.D(editTextBoldCursor, zsb.H6, d73Var);
+        int i3 = zsb.G6;
+        xtb.X(editTextBoldCursor, i3, d73Var);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        xtb.F(editTextBoldCursor, zsb.k6, zsb.l6, zsb.p7, d73Var);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setSingleLine(true);
+        if (ue6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
         }
-        if (i2 < 1440) {
-            return xd6.G(i2 / 60, "Hours", new Object[0]);
-        }
-        if (i2 < 10080) {
-            return xd6.G(i2 / 1440, "Days", new Object[0]);
-        }
-        if (i2 < 44640) {
-            return xd6.G(i2 / 10080, "Weeks", new Object[0]);
-        }
-        if (i2 < 525600) {
-            return xd6.G(i2 / 44640, "Months", new Object[0]);
-        }
-        return xd6.G(i2 / 525600, "Years", new Object[0]);
+        editTextBoldCursor.setGravity(i2);
+        editTextBoldCursor.setInputType(180224);
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setHint(ue6.M0(2131745937, null));
+        xtb.l(editTextBoldCursor, 30, i3, d73Var);
+        editTextBoldCursor.setCursorSize(gl.M(20.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 20));
+        frameLayout.addView(editTextBoldCursor, rxe.d(-1, 36.0f, 51, 17.0f, 305.0f, 17.0f, 0.0f));
+        ?? frameLayout2 = new FrameLayout(context);
+        View view = new View(context);
+        frameLayout2.a = view;
+        view.setBackground(rsb.f(zsb.Fi, 8.0f));
+        frameLayout2.addView(view, rxe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView2 = new TextView(context);
+        frameLayout2.b = textView2;
+        textView2.setLines(1);
+        textView2.setSingleLine(true);
+        textView2.setGravity(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        textView2.setGravity(17);
+        xtb.X(textView2, zsb.Ji, d73Var);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(gl.o());
+        frameLayout2.addView(textView2, rxe.e(-2, -2, 17));
+        this.h1 = frameLayout2;
+        frameLayout2.setBackground(null);
+        frameLayout2.setText(ue6.M0(2131745927, null));
+        c4f.a(frameLayout2);
+        view.setOnClickListener(new w0(this, i, (byte) 21));
+        frameLayout.addView((View) frameLayout2, rxe.d(-1, 50.0f, 51, 0.0f, 357.0f, 0.0f, 0.0f));
+        this.O0 = true;
     }
 }

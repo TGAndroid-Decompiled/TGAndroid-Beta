@@ -1,62 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-public final class su9 implements e15, kl0 {
-    public final RenderNode a;
-    public final pi9 b;
-    public boolean c;
+import java.util.ArrayList;
+public final class su9 implements cw9 {
+    public final tu9 a;
 
-    public su9(pi9 pi9Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = pi9Var;
-        float max = Math.max(0.0f, ((((hl.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
-    }
-
-    public final void a(int i, int i2) {
-        if (!this.c && i > 0 && i2 > 0 && n05.f().a) {
-            int i3 = (i + 4) / 5;
-            int i4 = (i2 + 4) / 5;
-            this.a.setPosition(0, 0, i3, i4);
-            this.c = true;
-            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-            try {
-                beginRecording.scale(0.2f, 0.2f);
-                this.b.l(beginRecording);
-            } finally {
-                this.a.endRecording();
-                this.c = false;
-            }
-        }
+    public su9(tu9 tu9Var) {
+        this.a = tu9Var;
     }
 
     @Override
-    public final jl0 b() {
-        return new ru9(this);
+    public final void onRejoinRequested() {
+        gl.d3(new r89(this, (byte) 24));
     }
 
     @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (n05.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
-        } else {
-            canvas.drawColor(-14933463);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void c(jl0 jl0Var) {
+    public final void onStreamChannels(ArrayList arrayList) {
+        gl.d3(new fq9(this, arrayList, (byte) 12));
     }
 }

@@ -1,37 +1,69 @@
 package defpackage;
-public final class j53 implements Runnable {
-    public final byte a;
-    public final p53 b;
 
-    public j53(p53 p53Var, byte b) {
+import android.graphics.drawable.Drawable;
+public final class j53 implements Drawable.Callback {
+    public final byte a;
+    public final k53 b;
+
+    public j53(k53 k53Var, byte b) {
         this.a = b;
-        this.b = p53Var;
+        this.b = k53Var;
     }
 
     @Override
-    public final void run() {
+    public final void invalidateDrawable(Drawable drawable) {
         byte b = this.a;
-        p53 p53Var = this.b;
+        k53 k53Var = this.b;
         switch (b) {
             case 0:
-                p53Var.a.invalidate();
+                if (k53Var.c < 1.0f) {
+                    k53Var.invalidateSelf();
+                    return;
+                }
                 return;
             default:
-                st stVar = p53Var.c;
-                if (stVar.getParent() != null) {
-                    if (p53Var.d) {
-                        hl.C2(stVar);
-                    } else {
-                        try {
-                            p53Var.b.removeView(stVar);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    hk8 hk8Var = p53Var.q;
-                    if (hk8Var != null) {
-                        hk8Var.run();
-                        return;
-                    }
+                if (k53Var.c > 0.0f) {
+                    k53Var.invalidateSelf();
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        byte b = this.a;
+        k53 k53Var = this.b;
+        switch (b) {
+            case 0:
+                if (k53Var.c < 1.0f) {
+                    k53Var.scheduleSelf(runnable, j);
+                    return;
+                }
+                return;
+            default:
+                if (k53Var.c > 0.0f) {
+                    k53Var.scheduleSelf(runnable, j);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        byte b = this.a;
+        k53 k53Var = this.b;
+        switch (b) {
+            case 0:
+                if (k53Var.c < 1.0f) {
+                    k53Var.unscheduleSelf(runnable);
+                    return;
+                }
+                return;
+            default:
+                if (k53Var.c > 0.0f) {
+                    k53Var.unscheduleSelf(runnable);
                     return;
                 }
                 return;

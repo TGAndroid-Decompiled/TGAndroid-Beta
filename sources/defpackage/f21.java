@@ -1,49 +1,39 @@
 package defpackage;
+public final class f21 extends tm4 {
+    public final byte a;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class f21 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-
-    public f21(g21 g21Var, k89 k89Var, boolean z, int i, int i2) {
-        this.e = g21Var;
-        this.f = k89Var;
-        this.d = z;
-        this.b = i;
-        this.c = i2;
+    public f21(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f21.run():void");
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((l21) obj).inOutOffset;
+            case 1:
+                return ((nm6) obj).O;
+            default:
+                return ((nm6) obj).N;
+        }
     }
 
-    public f21(cv1 cv1Var, int i, int i2, boolean z, w79 w79Var) {
-        this.e = cv1Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.f = w79Var;
-    }
-
-    public f21(kba kbaVar, TLRPC.Message message, int i, int i2, boolean z) {
-        this.e = kbaVar;
-        this.f = message;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-    }
-
-    public f21(TLObject tLObject, int i, boolean z, int i2, String str) {
-        this.e = tLObject;
-        this.b = i;
-        this.d = z;
-        this.c = i2;
-        this.f = str;
+    @Override
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                l21.b((l21) obj, f);
+                return;
+            case 1:
+                nm6 nm6Var = (nm6) obj;
+                nm6Var.O = f;
+                nm6Var.invalidate();
+                return;
+            default:
+                nm6 nm6Var2 = (nm6) obj;
+                nm6Var2.N = f;
+                nm6Var2.invalidate();
+                return;
+        }
     }
 }

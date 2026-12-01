@@ -1,10 +1,6 @@
 package defpackage;
-public final class ik0 {
-    public final byte[] a;
-    public final byte[] b;
+public interface ik0 {
+    bb6 G(qw6 qw6Var);
 
-    public ik0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
-    }
+    bb6 O(byte[] bArr);
 }

@@ -1,35 +1,46 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-public final class nfe extends hbf implements Serializable {
-    public final MessageDigest a;
-    public final int b;
-    public final boolean c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nfe extends c4 {
+    public static final Parcelable.Creator<nfe> CREATOR = new w8e((byte) 5);
+    public final int a;
+    public final String b;
+    public final byte[] c;
     public final String d;
 
-    public nfe() {
-        boolean z;
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            this.a = messageDigest;
-            this.b = messageDigest.getDigestLength();
-            this.d = "Hashing.sha256()";
-            try {
-                messageDigest.clone();
-                z = true;
-            } catch (CloneNotSupportedException unused) {
-                z = false;
-            }
-            this.c = z;
-        } catch (NoSuchAlgorithmException e) {
-            j17.c(e);
-            throw null;
-        }
+    public nfe(int i, String str, String str2, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = bArr;
+        this.d = str2;
     }
 
     public final String toString() {
-        return this.d;
+        Object valueOf;
+        byte[] bArr = this.c;
+        if (bArr == null) {
+            valueOf = "null";
+        } else {
+            valueOf = Integer.valueOf(bArr.length);
+        }
+        String obj = valueOf.toString();
+        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
+        sb.append(this.a);
+        sb.append(",");
+        sb.append(this.b);
+        sb.append(", size=");
+        return m00.k(sb, obj, "]");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u3f.l(parcel, 3, this.b);
+        u3f.c(parcel, 4, this.c);
+        u3f.l(parcel, 5, this.d);
+        u3f.s(parcel, r);
     }
 }

@@ -1,15 +1,13 @@
 package defpackage;
-public final class pnc implements Runnable {
-    public final yqb a;
+public final class pnc extends fd3 {
+    public final tnc F;
 
-    public pnc(yqb yqbVar) {
-        this.a = yqbVar;
+    public pnc(tnc tncVar) {
+        this.F = tncVar;
     }
 
     @Override
-    public final void run() {
-        synchronized (this.a.c) {
-            this.a.d = null;
-        }
+    public final void P(vc9 vc9Var) {
+        this.F.invalidate();
     }
 }

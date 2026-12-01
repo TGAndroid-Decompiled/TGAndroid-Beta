@@ -1,40 +1,40 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum ay implements Parcelable {
-    PLATFORM("platform"),
-    CROSS_PLATFORM("cross-platform");
-    
-    public static final Parcelable.Creator<ay> CREATOR = new had((byte) 26);
-    public final String a;
+import android.os.Build;
+public final class ay extends l8d {
+    public final byte J;
+    public final Object K;
 
-    ay(String str) {
-        this.a = str;
+    public ay(Object obj, Runnable runnable, byte b) {
+        super(runnable);
+        this.J = b;
+        this.K = obj;
     }
 
-    public static ay a(String str) {
-        ay[] values;
-        for (ay ayVar : values()) {
-            if (str.equals(ayVar.a)) {
-                return ayVar;
-            }
+    @Override
+    public final b8d b(b8d b8dVar) {
+        r7d n7dVar;
+        byte b = this.J;
+        Object obj = this.K;
+        switch (b) {
+            case 0:
+                if (b8dVar != null && !((jy) obj).i(b8dVar)) {
+                    int i = Build.VERSION.SDK_INT;
+                    if (i >= 34) {
+                        n7dVar = new q7d(b8dVar);
+                    } else if (i >= 30) {
+                        n7dVar = new p7d(b8dVar);
+                    } else if (i >= 29) {
+                        n7dVar = new o7d(b8dVar);
+                    } else {
+                        n7dVar = new n7d(b8dVar);
+                    }
+                    n7dVar.c(8, kt5.e);
+                    return n7dVar.b();
+                }
+                return b8dVar;
+            default:
+                return ((ov1) obj).P6(b8dVar);
         }
-        throw new Exception(uv6.o("Attachment ", str, " not supported"));
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

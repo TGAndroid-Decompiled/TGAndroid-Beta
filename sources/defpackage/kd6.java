@@ -1,29 +1,16 @@
 package defpackage;
-public final class kd6 implements Runnable {
-    public final byte a;
-    public final ou5 b;
-    public final td6 c;
+public final class kd6 {
+    public final uk8 a;
+    public final zwb b;
+    public final y27 c;
+    public final long d;
+    public final float e;
 
-    public kd6(ou5 ou5Var, td6 td6Var, byte b) {
-        this.a = b;
-        this.b = ou5Var;
-        this.c = td6Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        td6 td6Var = this.c;
-        ou5 ou5Var = this.b;
-        switch (b) {
-            case 0:
-                ou5Var.run();
-                td6Var.a();
-                return;
-            default:
-                ou5Var.run();
-                td6Var.a();
-                return;
-        }
+    public kd6(uk8 uk8Var, zwb zwbVar, y27 y27Var, long j, float f, boolean z, long j2) {
+        this.a = uk8Var;
+        this.b = zwbVar;
+        this.c = y27Var;
+        this.d = j;
+        this.e = f;
     }
 }

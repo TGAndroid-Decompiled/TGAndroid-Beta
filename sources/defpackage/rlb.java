@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class rlb {
+public interface rlb {
+    Object n();
 }

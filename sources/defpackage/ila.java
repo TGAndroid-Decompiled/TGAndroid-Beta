@@ -1,32 +1,13 @@
 package defpackage;
+public final class ila extends hh8 {
+    public final coa a;
 
-import android.content.Context;
-public final class ila extends vma {
-    public final yma H;
-
-    public ila(yma ymaVar, Context context) {
-        super(ymaVar, context, 0, false);
-        this.H = ymaVar;
+    public ila(coa coaVar) {
+        this.a = coaVar;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        yma ymaVar = this.H;
-        tla P = ymaVar.P(8);
-        if (P != null && P.n.getVisibility() == 0) {
-            ymaVar.g0.f();
-        }
-        if (P != null) {
-            pka pkaVar = P.w;
-            s9b s9bVar = this.s;
-            if (s9bVar != null && (s9bVar.k() || (ymaVar.d0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            pkaVar.e(z, true);
-        }
+    public final defpackage.oh8 M(defpackage.z77 r18, org.telegram.tgnet.TLRPC.FileLocation r19, int r20, boolean r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ila.M(z77, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):oh8");
     }
 }

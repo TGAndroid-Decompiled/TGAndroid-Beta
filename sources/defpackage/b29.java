@@ -1,22 +1,27 @@
 package defpackage;
 
-import android.graphics.PointF;
-public final class b29 {
-    public final String a;
-    public final PointF[] b;
-    public final float c;
-    public final float d;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class b29 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public b29(String str, PointF[] pointFArr) {
-        this.a = str;
-        this.b = pointFArr;
-        float f = 0.0f;
-        float f2 = 0.0f;
-        for (PointF pointF : pointFArr) {
-            f += pointF.x;
-            f2 += pointF.y;
-        }
-        this.c = f / pointFArr.length;
-        this.d = f2 / pointFArr.length;
+    public b29(Context context, TL_stars.StarsTransaction starsTransaction) {
+        this.a = (byte) 22;
+        this.b = context;
+        this.c = starsTransaction;
+    }
+
+    @Override
+    public final void onClick(android.view.View r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b29.onClick(android.view.View):void");
+    }
+
+    public b29(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 }

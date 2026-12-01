@@ -1,10 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-public abstract class yy8 {
-    public static PackageInfo a(PackageManager packageManager, Context context) {
-        return packageManager.getPackageInfo(context.getPackageName(), PackageManager.PackageInfoFlags.of(0L));
-    }
+import android.graphics.Canvas;
+public interface yy8 {
+    void a(float f);
+
+    void b(float f);
+
+    void c(a38 a38Var, Canvas canvas);
+
+    void d(int i, int i2);
 }

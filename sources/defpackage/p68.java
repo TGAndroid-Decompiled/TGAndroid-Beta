@@ -1,39 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-public final class p68 extends r68 {
-    public int H;
-    public final n78 I;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
+public final class p68 implements f78 {
+    public final p a;
 
-    public p68(n78 n78Var, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.I = n78Var;
-        this.H = 0;
+    public p68(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final void a() {
-        n78 n78Var = this.I;
-        if (n78Var.getParentActivity() != null) {
-            hl.l3(n78Var.getParentActivity(), n78Var.isLightStatusBar());
-        }
-        int actionBarButtonColor = getActionBarButtonColor();
-        if (this.H != actionBarButtonColor) {
-            ImageView imageView = n78Var.K;
-            if (imageView != null) {
-                this.H = actionBarButtonColor;
-                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-            ImageView imageView2 = n78Var.L;
-            if (imageView2 != null) {
-                this.H = actionBarButtonColor;
-                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-        }
-        n78Var.J0();
-        n78Var.C0();
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
+    }
+
+    @Override
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tL_payments_validateRequestedInfo;
+        pVar.G0(tL_payments_validateRequestedInfo.info);
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void a(TL_account.Password password) {
     }
 }

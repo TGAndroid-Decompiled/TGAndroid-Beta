@@ -1,373 +1,240 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.os.Build;
-import android.util.Property;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class t6a extends ScrollView implements qrb {
-    public final mm E;
-    public final LinearGradient F;
-    public final Paint G;
-    public final Matrix H;
-    public boolean I;
-    public int J;
-    public float K;
-    public final trb a;
-    public final l7 b;
-    public final int c;
-    public final s6a d;
-    public final ArrayList e;
-    public bf5 f;
-    public boolean h;
-    public ngc n;
-    public int r;
-    public final mm s;
-    public final LinearGradient w;
-    public final Paint x;
-    public final Matrix y;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class t6a extends zy0 {
+    public TLRPC.Chat O1;
+    public final TLRPC.User P1;
+    public final yd Q1;
+    public TLObject R1;
+    public final FrameLayout S1;
+    public final l6a T1;
+    public final n6a U1;
+    public final s6a V1;
+    public final s6a W1;
+    public final s6a X1;
+    public final o51 Y1;
+    public lec Z1;
+    public Context a2;
 
-    public t6a(Context context, trb trbVar) {
-        super(context);
-        int i;
-        this.e = new ArrayList();
-        v43 v43Var = v43.h;
-        this.s = new mm(this, 0L, 300L, v43Var);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode);
-        this.w = linearGradient;
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.y = new Matrix();
-        this.E = new mm(this, 0L, 300L, v43Var);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode);
-        this.F = linearGradient2;
-        Paint paint2 = new Paint(1);
-        this.G = paint2;
-        this.H = new Matrix();
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.a = trbVar;
-        setVerticalScrollBarEnabled(false);
-        int w0 = xrb.w0(null, xrb.d6, false);
-        this.r = w0;
-        hl.v3(this, w0);
-        s6a s6aVar = new s6a(this, context);
-        this.d = s6aVar;
-        addView(s6aVar, rwe.c(-2.0f, -1));
-        l7 l7Var = new l7((byte) 6, context, this);
-        this.b = l7Var;
-        if (Build.VERSION.SDK_INT >= 25) {
-            l7Var.setRevealOnFocusHint(false);
+    public t6a(Activity activity, TLRPC.Chat chat, TLRPC.User user, yd ydVar, vsb vsbVar) {
+        super(2, vsbVar, (Context) activity, true);
+        this.A1 = gl.M(12.0f);
+        this.O0 = true;
+        this.O1 = chat;
+        this.P1 = user;
+        this.R1 = user;
+        this.Q1 = ydVar;
+        yfc.h(this.a).f();
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.S1 = frameLayout;
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        int M = gl.M(20.0f);
+        int i = zsb.O5;
+        ShapeDrawable b0 = zsb.b0(M, zsb.v0(i, this.H0));
+        ttb M2 = xtb.M(i);
+        frameLayout2.setBackground(b0);
+        xtb.j(frameLayout2, b0, M2, null, vsbVar);
+        ImageView imageView = new ImageView(activity);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131232756);
+        int i2 = zsb.P5;
+        xtb.s(imageView, i2, vsbVar, PorterDuff.Mode.SRC_IN);
+        frameLayout2.addView(imageView, rxe.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
+        ?? editTextBoldCursor = new EditTextBoldCursor(activity);
+        this.T1 = editTextBoldCursor;
+        xtb.X(editTextBoldCursor, zsb.R5, vsbVar);
+        xtb.D(editTextBoldCursor, i2, vsbVar);
+        editTextBoldCursor.setTextSize(1, 15.0f);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setGravity(112);
+        editTextBoldCursor.setClipToPadding(true);
+        editTextBoldCursor.setPadding(gl.M(46.0f), 0, gl.M(16.0f), 0);
+        editTextBoldCursor.setTranslationY(-gl.M(0.66f));
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | 524288);
+        editTextBoldCursor.setImeOptions(33554435);
+        editTextBoldCursor.setTextIsSelectable(false);
+        editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 23));
+        editTextBoldCursor.addTextChangedListener(new m6a(this));
+        editTextBoldCursor.setHint(ue6.M0(2131745477, null));
+        frameLayout2.addView((View) editTextBoldCursor, rxe.e(-1, -1, 119));
+        frameLayout.addView(frameLayout2, rxe.d(-1, 40.0f, 23, 11.0f, 0.0f, 11.0f, 0.0f));
+        ViewGroup viewGroup = this.b;
+        int max = Math.max(0, viewGroup.indexOfChild(this.k1));
+        float f = this.s0 / gl.p;
+        viewGroup.addView(frameLayout, max, rxe.d(-1, 64.0f, 55, f, 0.0f, f, 0.0f));
+        ?? frameLayout3 = new FrameLayout(activity);
+        this.U1 = frameLayout3;
+        ne0 ne0Var = new ne0(activity);
+        ne0Var.setImageDrawable(new o69(2131624317, gl.M(130.0f), gl.M(130.0f)));
+        frameLayout3.addView(ne0Var, rxe.e(130, 130, 17));
+        s6a s6aVar = new s6a(this.a, chat.id, new TLRPC.TL_channelParticipantsAdmins());
+        s6aVar.e.add(new j0a(this, (byte) 12));
+        this.V1 = s6aVar;
+        s6a s6aVar2 = new s6a(this.a, chat.id, new TLRPC.TL_channelParticipantsRecent());
+        s6aVar2.e.add(new j0a(this, (byte) 12));
+        this.W1 = s6aVar2;
+        s6a s6aVar3 = new s6a(this.a, chat.id, new TLRPC.TL_channelParticipantsSearch());
+        s6aVar3.e.add(new j0a(this, (byte) 12));
+        this.X1 = s6aVar3;
+        qb9 qb9Var = this.j1;
+        int i3 = this.s0;
+        qb9Var.setPadding(i3, 0, i3, gl.M(68.0f));
+        this.j1.setClipToPadding(false);
+        this.j1.setOnItemClickListener(new h89(this, (byte) 4));
+        o6a o6aVar = new o6a(this);
+        o6aVar.m = false;
+        o6aVar.C = false;
+        o6aVar.o(q53.h);
+        o6aVar.n(350L);
+        this.j1.setItemAnimator(o6aVar);
+        this.j1.addOnLayoutChangeListener(new p6a(this));
+        this.j1.j(new q6a(this));
+        this.b.addView(new r6a(this, getContext()), rxe.e(-1, 68, 87));
+        o51 o51Var = new o51(vsbVar, getContext(), true);
+        o51Var.setRoundRadius(24);
+        this.Y1 = o51Var;
+        o51Var.setColor(zsb.v0(zsb.r7, this.H0));
+        U0(false);
+        ViewGroup viewGroup2 = this.b;
+        float f2 = (this.s0 / gl.p) + 10.0f;
+        viewGroup2.addView(o51Var, rxe.d(-1, 48.0f, 87, f2, 10.0f, f2, 10.0f));
+        o51Var.setOnClickListener(new ds8(this, (byte) 20));
+        lec lecVar = this.Z1;
+        if (lecVar != null) {
+            lecVar.O(false);
         }
-        l7Var.setTextSize(1, 16.0f);
-        vsb.l(l7Var, 34, xrb.Oi, trbVar);
-        vsb.X(l7Var, xrb.G6, trbVar);
-        int i2 = xrb.Pi;
-        vsb.l(l7Var, 30, i2, trbVar);
-        vsb.l(l7Var, 36, i2, trbVar);
-        l7Var.setCursorWidth(1.5f);
-        l7Var.setInputType(l7Var.getInputType() | 176);
-        l7Var.setSingleLine(true);
-        l7Var.setBackgroundDrawable(null);
-        l7Var.setVerticalScrollBarEnabled(false);
-        l7Var.setHorizontalScrollBarEnabled(false);
-        l7Var.setTextIsSelectable(false);
-        l7Var.setPadding(0, 0, 0, 0);
-        l7Var.setImeOptions(268435462);
-        if (xd6.a0) {
-            i = 5;
+        s6aVar.b();
+        s6aVar2.b();
+    }
+
+    @Override
+    public final pb9 B0(qb9 qb9Var) {
+        lec lecVar = new lec(qb9Var, getContext(), this.a, 0, false, new ym8(this, (byte) 17), this.H0);
+        this.Z1 = lecVar;
+        return lecVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return ue6.M0(2131754195, null);
+    }
+
+    public final void T0(TLRPC.User user, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity) {
+        TLRPC.InputCheckPasswordSRP tL_inputCheckPasswordEmpty;
+        if (getContext() != null) {
+            this.a2 = getContext();
+        }
+        if (this.a2 != null) {
+            if (tL_inputCheckPasswordSRP != null && !ae2.T(this.O1)) {
+                e S = LaunchActivity.S();
+                if (S == null) {
+                    return;
+                }
+                fg7.s1(this.a).R(this.a2, this.O1.id, S, new nt(this, user, tL_inputCheckPasswordSRP, twoStepVerificationActivity, (byte) 21), null);
+                return;
+            }
+            TLRPC.TL_channels_editCreator tL_channels_editCreator = new TLRPC.TL_channels_editCreator();
+            if (ae2.T(this.O1)) {
+                TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
+                tL_channels_editCreator.channel = tL_inputChannel;
+                TLRPC.Chat chat = this.O1;
+                tL_inputChannel.channel_id = chat.id;
+                tL_inputChannel.access_hash = chat.access_hash;
+            } else {
+                tL_channels_editCreator.channel = new TLRPC.TL_inputChannelEmpty();
+            }
+            if (tL_inputCheckPasswordSRP != null) {
+                tL_inputCheckPasswordEmpty = tL_inputCheckPasswordSRP;
+            } else {
+                tL_inputCheckPasswordEmpty = new TLRPC.TL_inputCheckPasswordEmpty();
+            }
+            tL_channels_editCreator.password = tL_inputCheckPasswordEmpty;
+            tL_channels_editCreator.user_id = fg7.s1(this.a).q1(user);
+            ConnectionsManager.getInstance(this.a).sendRequest(tL_channels_editCreator, new tn0(this, tL_inputCheckPasswordSRP, user, twoStepVerificationActivity, tL_channels_editCreator, (byte) 16));
+        }
+    }
+
+    public final void U0(boolean z) {
+        int i;
+        int M;
+        String str;
+        if (ae2.V(this.O1)) {
+            i = 2131748749;
         } else {
-            i = 3;
+            i = 2131748740;
         }
-        l7Var.setGravity(i | 16);
-        s6aVar.addView(l7Var);
-        l7Var.setHintText(xd6.M0(2131745556, null));
-        this.c = (int) l7Var.getPaint().measureText(xd6.M0(2131745556, null));
-        l7Var.addTextChangedListener(new xj6(this, (byte) 12));
+        float M2 = gl.M(32.0f);
+        o51 o51Var = this.Y1;
+        if (o51Var.getWidth() > 0) {
+            M = o51Var.getWidth();
+        } else {
+            M = gl.q.x - gl.M(20.0f);
+        }
+        float max = Math.max(M2, (M - gl.M(16.0f)) - o51Var.getTextPaint().measureText(ue6.M0(i, null)));
+        TLObject tLObject = this.R1;
+        if (tLObject instanceof TLRPC.User) {
+            str = lgc.l((TLRPC.User) tLObject);
+        } else if (tLObject instanceof TLRPC.Chat) {
+            str = ((TLRPC.Chat) tLObject).title;
+        } else {
+            str = "";
+        }
+        o51Var.i(ue6.a0(null, null, i, TextUtils.ellipsize(str, o51Var.getTextPaint(), max, TextUtils.TruncateAt.MIDDLE)), z, true);
     }
 
-    public final void a(View view, HashSet hashSet, Runnable runnable) {
-        if (!this.e.contains(view)) {
-            return;
-        }
-        bf5 bf5Var = (bf5) view;
-        if (bf5Var.E) {
-            this.f = null;
-            s6a s6aVar = this.d;
-            t6a t6aVar = (t6a) s6aVar.n;
-            t6aVar.I = true;
-            t6aVar.e.remove(bf5Var);
-            bf5Var.setOnClickListener(null);
-            s6aVar.c();
-            s6aVar.c = false;
-            AnimatorSet animatorSet = new AnimatorSet();
-            s6aVar.b = animatorSet;
-            animatorSet.addListener(new fh8((Object) s6aVar, (Object) bf5Var, (byte) 15));
-            ArrayList arrayList = s6aVar.h;
-            arrayList.clear();
-            arrayList.add(bf5Var);
-            ArrayList arrayList2 = s6aVar.d;
-            arrayList2.clear();
-            s6aVar.e.clear();
-            arrayList2.add(bf5Var);
-            ArrayList arrayList3 = s6aVar.f;
-            arrayList3.clear();
-            arrayList3.add(ObjectAnimator.ofFloat(bf5Var, View.SCALE_X, 1.0f, 0.01f));
-            arrayList3.add(ObjectAnimator.ofFloat(bf5Var, View.SCALE_Y, 1.0f, 0.01f));
-            arrayList3.add(ObjectAnimator.ofFloat(bf5Var, View.ALPHA, 1.0f, 0.0f));
-            s6aVar.requestLayout();
-            hashSet.remove(Long.valueOf(bf5Var.getUid()));
-            runnable.run();
-            return;
-        }
-        bf5 bf5Var2 = this.f;
-        if (bf5Var2 != null) {
-            bf5Var2.a();
-            this.f = null;
-        }
-        this.f = bf5Var;
-        bf5Var.b();
-    }
-
-    public final void b(boolean z, HashSet hashSet, Runnable runnable, ArrayList arrayList) {
-        ArrayList arrayList2;
-        int i;
-        Property property;
-        Property property2;
-        Property property3;
-        Object M0;
-        ef7 ef7Var;
-        TLRPC.TL_help_country tL_help_country;
-        ArrayList arrayList3 = arrayList;
-        ef7 s1 = ef7.s1(wec.t0);
-        ArrayList arrayList4 = new ArrayList();
-        ArrayList arrayList5 = new ArrayList();
-        int i2 = 0;
+    public final void V0() {
+        float f = -gl.M(64.0f);
+        int i = 0;
         while (true) {
-            arrayList2 = this.e;
-            if (i2 >= arrayList2.size()) {
+            qb9 qb9Var = this.j1;
+            if (i >= qb9Var.getChildCount()) {
                 break;
             }
-            bf5 bf5Var = (bf5) arrayList2.get(i2);
-            if (!hashSet.contains(Long.valueOf(bf5Var.getUid()))) {
-                arrayList4.add(bf5Var);
+            View childAt = qb9Var.getChildAt(i);
+            if (childAt.getId() == 3) {
+                f = childAt.getY();
+                break;
             }
-            i2++;
+            i++;
         }
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Long l = (Long) it.next();
-            long longValue = l.longValue();
-            int i3 = 0;
-            while (true) {
-                if (i3 < arrayList2.size()) {
-                    if (((bf5) arrayList2.get(i3)).getUid() == longValue) {
-                        ef7Var = s1;
-                        break;
-                    }
-                    i3++;
-                } else {
-                    if (longValue >= 0) {
-                        M0 = s1.X1(l);
-                    } else {
-                        M0 = s1.M0(Long.valueOf(-longValue));
-                    }
-                    if (arrayList3 != null) {
-                        int size = arrayList3.size();
-                        int i4 = 0;
-                        while (i4 < size) {
-                            Object obj = arrayList3.get(i4);
-                            i4++;
-                            TLRPC.TL_help_country tL_help_country2 = (TLRPC.TL_help_country) obj;
-                            ef7Var = s1;
-                            if (tL_help_country2.default_name.hashCode() == longValue) {
-                                tL_help_country = tL_help_country2;
-                                break;
-                            } else {
-                                arrayList3 = arrayList;
-                                s1 = ef7Var;
-                            }
-                        }
-                    }
-                    ef7Var = s1;
-                    tL_help_country = M0;
-                    if (tL_help_country != null) {
-                        bf5 bf5Var2 = new bf5(getContext(), tL_help_country, null, true, this.a);
-                        bf5Var2.setOnClickListener(new dy4(this, hashSet, runnable, (byte) 20));
-                        arrayList5.add(bf5Var2);
-                    }
-                }
-            }
-            arrayList3 = arrayList;
-            s1 = ef7Var;
-        }
-        if (!arrayList4.isEmpty() || !arrayList5.isEmpty()) {
-            s6a s6aVar = this.d;
-            ArrayList arrayList6 = s6aVar.e;
-            ArrayList arrayList7 = s6aVar.d;
-            ArrayList arrayList8 = s6aVar.f;
-            t6a t6aVar = (t6a) s6aVar.n;
-            t6aVar.I = true;
-            ArrayList arrayList9 = t6aVar.e;
-            arrayList9.removeAll(arrayList4);
-            arrayList9.addAll(arrayList5);
-            ArrayList arrayList10 = s6aVar.h;
-            arrayList10.clear();
-            arrayList10.addAll(arrayList4);
-            for (int i5 = 0; i5 < arrayList4.size(); i5++) {
-                ((bf5) arrayList4.get(i5)).setOnClickListener(null);
-            }
-            s6aVar.c();
-            if (z) {
-                s6aVar.c = false;
-                AnimatorSet animatorSet = new AnimatorSet();
-                s6aVar.b = animatorSet;
-                animatorSet.addListener(new r6a(s6aVar, arrayList4, (byte) 0));
-                arrayList8.clear();
-                arrayList7.clear();
-                arrayList6.clear();
-                int i6 = 0;
-                while (true) {
-                    int size2 = arrayList4.size();
-                    property = View.ALPHA;
-                    property2 = View.SCALE_Y;
-                    property3 = View.SCALE_X;
-                    if (i6 >= size2) {
-                        break;
-                    }
-                    bf5 bf5Var3 = (bf5) arrayList4.get(i6);
-                    arrayList6.add(bf5Var3);
-                    arrayList8.add(ObjectAnimator.ofFloat(bf5Var3, property3, 1.0f, 0.01f));
-                    arrayList8.add(ObjectAnimator.ofFloat(bf5Var3, property2, 1.0f, 0.01f));
-                    arrayList8.add(ObjectAnimator.ofFloat(bf5Var3, property, 1.0f, 0.0f));
-                    i6++;
-                }
-                for (int i7 = 0; i7 < arrayList5.size(); i7++) {
-                    bf5 bf5Var4 = (bf5) arrayList5.get(i7);
-                    arrayList7.add(bf5Var4);
-                    arrayList8.add(ObjectAnimator.ofFloat(bf5Var4, property3, 0.01f, 1.0f));
-                    arrayList8.add(ObjectAnimator.ofFloat(bf5Var4, property2, 0.01f, 1.0f));
-                    arrayList8.add(ObjectAnimator.ofFloat(bf5Var4, property, 0.0f, 1.0f));
-                }
-                i = 0;
-            } else {
-                for (int i8 = 0; i8 < arrayList4.size(); i8++) {
-                    s6aVar.removeView((View) arrayList4.get(i8));
-                }
-                arrayList10.clear();
-                s6aVar.b = null;
-                i = 0;
-                s6aVar.c = false;
-                t6aVar.b.setAllowDrawCursor(true);
-            }
-            for (int i9 = i; i9 < arrayList5.size(); i9++) {
-                s6aVar.addView((View) arrayList5.get(i9));
-            }
-            s6aVar.requestLayout();
-        }
-        this.b.setOnKeyListener(new q6a(this, hashSet, runnable));
+        this.S1.setTranslationY(f);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int scrollY;
-        float scrollY2 = getScrollY();
-        canvas.saveLayerAlpha(0.0f, scrollY2, getWidth(), getHeight() + scrollY, 255, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        float d = this.s.d(canScrollVertically(-1));
-        Matrix matrix = this.y;
-        matrix.reset();
-        matrix.postTranslate(0.0f, scrollY2);
-        this.w.setLocalMatrix(matrix);
-        Paint paint = this.x;
-        paint.setAlpha((int) (d * 255.0f));
-        canvas.drawRect(0.0f, scrollY2, getWidth(), hl.M(8.0f) + scrollY, paint);
-        float d2 = this.E.d(canScrollVertically(1));
-        Matrix matrix2 = this.H;
-        matrix2.reset();
-        matrix2.postTranslate(0.0f, (getHeight() + scrollY) - hl.M(8.0f));
-        this.F.setLocalMatrix(matrix2);
-        Paint paint2 = this.G;
-        paint2.setAlpha((int) (d2 * 255.0f));
-        canvas.drawRect(0.0f, (getHeight() + scrollY) - hl.M(8.0f), getWidth(), getHeight() + scrollY, paint2);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public EditTextBoldCursor getEditText() {
-        return this.b;
+    public final void dismiss() {
+        super.dismiss();
+        this.V1.a();
+        this.W1.a();
+        this.X1.a();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(150.0f), Integer.MIN_VALUE));
-    }
-
-    @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.I) {
-            this.I = false;
-            return false;
-        }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = jl9.v(20.0f, this.J, rect.top);
-        rect.bottom = jl9.v(50.0f, this.J, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    public void setContainerHeight(float f) {
-        this.K = f;
-        s6a s6aVar = this.d;
-        if (s6aVar != null) {
-            s6aVar.requestLayout();
-        }
-    }
-
-    public void setOnSearchTextChange(ngc ngcVar) {
-        this.n = ngcVar;
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.h = true;
-        this.b.setText(charSequence);
-        this.h = false;
-    }
-
-    @Override
-    public final void updateColors() {
+    public final void l0() {
         try {
-            int w0 = xrb.w0(null, xrb.d6, false);
-            int i = this.r;
-            if (i != 0 && w0 != i) {
-                this.r = w0;
-                hl.v3(this, w0);
+            super.l0();
+            o51 o51Var = this.Y1;
+            if (o51Var != null) {
+                o51Var.setColor(zsb.v0(zsb.r7, this.H0));
             }
         } catch (Exception e) {
-            ed4.g(e, true);
+            zd4.g(e, true);
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

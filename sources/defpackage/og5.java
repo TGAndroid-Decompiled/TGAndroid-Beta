@@ -1,35 +1,58 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
-public abstract class og5 {
-    private static volatile Choreographer choreographer;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class og5 implements Runnable {
+    public final byte a;
+    public final qg5 b;
+    public final String c;
+    public final int d;
 
-    static {
-        Object xh9Var;
-        try {
-            xh9Var = new ng5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            xh9Var = new xh9(th);
-        }
-        if (xh9Var instanceof xh9) {
-            xh9Var = null;
-        }
-        ng5 ng5Var = (ng5) xh9Var;
+    public og5(qg5 qg5Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = qg5Var;
+        this.c = str;
+        this.d = i;
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-            invoke.getClass();
-            return (Handler) invoke;
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (NoSuchMethodException unused) {
-            return new Handler(looper);
+    @Override
+    public final void run() {
+        long j;
+        ArrayList arrayList = null;
+        switch (this.a) {
+            case 0:
+                qg5 qg5Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                if (qg5Var.e != null) {
+                    qg5Var.e = null;
+                    gl.d3(new og5(qg5Var, str, i, (byte) 1));
+                    return;
+                }
+                return;
+            default:
+                qg5 qg5Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                qg5Var2.e = null;
+                if (!ae2.T(qg5Var2.x.L1) && qg5Var2.x.M1 != null) {
+                    arrayList = new ArrayList(qg5Var2.x.M1.participants.participants);
+                }
+                ArrayList arrayList2 = arrayList;
+                if (arrayList2 != null) {
+                    Utilities.g.c(new ks6(qg5Var2, str2, i2, arrayList2, (byte) 27));
+                } else {
+                    qg5Var2.h = false;
+                }
+                i0a i0aVar = qg5Var2.d;
+                boolean w = ae2.w(3, qg5Var2.x.L1);
+                if (ae2.T(qg5Var2.x.L1)) {
+                    j = qg5Var2.x.L1.id;
+                } else {
+                    j = 0;
+                }
+                i0aVar.g(str2, w, false, true, false, j, false, 2, i2);
+                return;
         }
     }
 }

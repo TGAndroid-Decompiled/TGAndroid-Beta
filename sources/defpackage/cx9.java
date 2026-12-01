@@ -1,42 +1,62 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class cx9 implements Runnable {
-    public final byte a;
-    public final ex9 b;
+import java.util.Iterator;
+public final class cx9 extends dx9 implements Iterator {
+    public bx9 a;
+    public boolean b = true;
+    public final ex9 c;
 
-    public cx9(ex9 ex9Var, byte b) {
-        this.a = b;
-        this.b = ex9Var;
+    public cx9(ex9 ex9Var) {
+        this.c = ex9Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ex9 ex9Var = this.b;
-        switch (b) {
-            case 0:
-                ex9Var.o = false;
-                ex9Var.l = false;
-                return;
-            case 1:
-                ex9Var.o = false;
-                return;
-            case 2:
-                ex9Var.k();
-                return;
-            case 3:
-                ex9Var.g(false);
-                return;
-            default:
-                if (!ex9Var.o) {
-                    ex9Var.o = true;
-                    ArrayList arrayList = new ArrayList(ex9Var.j);
-                    uh7 a0 = uh7.a0(ex9Var.a);
-                    a0.a.c(new oq9(ex9Var, a0, arrayList, (byte) 7));
-                    return;
-                }
-                return;
+    public final void a(bx9 bx9Var) {
+        boolean z;
+        bx9 bx9Var2 = this.a;
+        if (bx9Var == bx9Var2) {
+            bx9 bx9Var3 = bx9Var2.d;
+            this.a = bx9Var3;
+            if (bx9Var3 == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.b = z;
         }
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b) {
+            if (this.c.a != null) {
+                return true;
+            }
+            return false;
+        }
+        bx9 bx9Var = this.a;
+        if (bx9Var != null && bx9Var.c != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        bx9 bx9Var;
+        if (this.b) {
+            this.b = false;
+            bx9 bx9Var2 = this.c.a;
+            this.a = bx9Var2;
+            return bx9Var2;
+        }
+        bx9 bx9Var3 = this.a;
+        if (bx9Var3 != null) {
+            bx9Var = bx9Var3.c;
+        } else {
+            bx9Var = null;
+        }
+        this.a = bx9Var;
+        return bx9Var;
     }
 }

@@ -1,35 +1,71 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class a78 extends kb9 {
-    public final boolean a;
-    public final g78 b;
+import android.app.Activity;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.webkit.WebView;
+import org.telegram.ui.p;
+public final class a78 extends WebView {
+    public final byte a = 1;
+    public final Object b;
 
-    public a78(g78 g78Var, int i) {
-        this.b = g78Var;
-        this.a = i;
+    public a78(p pVar, Context context) {
+        super(context);
+        this.b = pVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        v0b v0bVar;
-        g78 g78Var = this.b;
-        g78Var.h();
-        if (g78Var.L != null) {
-            if (g78Var.K != null && g78Var.b()) {
-                g78Var.K.o(false);
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                gl.u((Activity) this.b, true);
+                super.onAttachedToWindow();
                 return;
-            }
-            return;
+            default:
+                super.onAttachedToWindow();
+                return;
         }
-        n78 n78Var = g78Var.q0;
-        if (this.a) {
-            v0bVar = n78Var.c;
-        } else {
-            v0bVar = n78Var.b;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                gl.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
         }
-        if (v0bVar != null && g78Var.b()) {
-            v0bVar.a();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    public a78(Activity activity, Activity activity2) {
+        super(activity);
+        this.b = activity2;
     }
 }

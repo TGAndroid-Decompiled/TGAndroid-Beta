@@ -1,153 +1,42 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ProfileActivity;
-public final class qs8 implements ll4, fd, qu7, os8, ha9, d94, dza, ne5, mh7 {
+public final class qs8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final ProfileActivity b;
+    public final us8 b;
 
-    public qs8(ProfileActivity profileActivity, byte b) {
+    public qs8(us8 us8Var, byte b) {
         this.a = b;
-        this.b = profileActivity;
+        this.b = us8Var;
     }
 
     @Override
-    public final void A(boolean z) {
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.J1 = (byte) 0;
-        lq7 notificationCenter = profileActivity.getNotificationCenter();
-        int i = lq7.s;
-        notificationCenter.n(profileActivity, i);
-        profileActivity.getNotificationCenter().k(i, new Object[0]);
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(lq7.J2, Long.valueOf(-profileActivity.F2.id), null, profileActivity.F2, Boolean.valueOf(z));
-    }
-
-    @Override
-    public final void B(int i, float f, float f2, e94 e94Var) {
-        RectF rectF = ProfileActivity.Z6;
-        this.b.I3();
-    }
-
-    @Override
-    public final a7d O(View view, a7d a7dVar) {
-        RectF rectF = ProfileActivity.Z6;
-        int i = a7dVar.a.f(519).d;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.P6 = i;
-        FrameLayout frameLayout = profileActivity.y5;
-        if (frameLayout != null) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
-            int i2 = profileActivity.P6 + profileActivity.O6;
-            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                marginLayoutParams.bottomMargin = i2;
-                profileActivity.y5.setLayoutParams(marginLayoutParams);
-            }
-        }
-        if (profileActivity.O != null) {
-            profileActivity.y1();
-            wja wjaVar = profileActivity.O.b0;
-            if (wjaVar != null) {
-                wjaVar.setButtonOffset(profileActivity.P6 + profileActivity.O6);
-            }
-        }
-        return a7d.b;
-    }
-
-    @Override
-    public final boolean d(int i, View view) {
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.b;
-        uv8 uv8Var = profileActivity.e;
-        if (uv8Var.x || uv8Var.w.isEmpty()) {
-            return false;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
-        String M0 = xd6.M0(2131752013, null);
-        id idVar = alertDialog$Builder.a;
-        idVar.S = M0;
-        idVar.U = xd6.M0(2131752018, null);
-        alertDialog$Builder.j(xd6.M0(2131752056, null), new qs8(profileActivity, (byte) 1));
-        alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-        profileActivity.showDialog(idVar);
-        TextView textView = (TextView) idVar.c(-1);
-        if (textView != null) {
-            vsb.X(textView, xrb.q7, null);
-        }
-        return true;
-    }
-
-    @Override
-    public final void g(int i, ArrayList arrayList) {
-        TLRPC.ChatParticipants chatParticipants;
-        RectF rectF = ProfileActivity.Z6;
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList2 = new ArrayList();
-        ProfileActivity profileActivity = this.b;
-        TLRPC.ChatFull chatFull = profileActivity.v2;
-        if (chatFull != null && (chatParticipants = chatFull.participants) != null && chatParticipants.participants != null) {
-            for (int i2 = 0; i2 < profileActivity.v2.participants.participants.size(); i2++) {
-                hashSet.add(Long.valueOf(profileActivity.v2.participants.participants.get(i2).user_id));
-            }
-        }
-        profileActivity.getMessagesController().l(profileActivity.F2, profileActivity, arrayList, i, new gw(arrayList2, (byte) 13), new gw(profileActivity, (byte) 14), new h98(profileActivity, arrayList2, hashSet, (byte) 13));
-    }
-
-    @Override
-    public final boolean run() {
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.b;
-        if (profileActivity.E2 == null && !profileActivity.p2()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void u(id idVar, int i) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ProfileActivity profileActivity = this.b;
+        us8 us8Var = this.b;
         switch (b) {
-            case 1:
-                RectF rectF = ProfileActivity.Z6;
-                uv8 uv8Var = profileActivity.e;
-                uv8Var.w.clear();
-                ef7.e1().edit().remove("settingsSearchRecent2").commit();
-                uv8Var.f();
+            case 0:
+                super.onAnimationEnd(animator);
+                if (us8Var.getParent() != null) {
+                    ((ViewGroup) us8Var.getParent()).removeView(us8Var);
+                    return;
+                }
                 return;
-            case 2:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.getClass();
-                qia.k = null;
-                qia.l = null;
-                qia.x();
-                profileActivity.getConnectionsManager().switchBackend(true);
+            case 1:
+                if (us8Var.getParent() != null) {
+                    ((ViewGroup) us8Var.getParent()).removeView(us8Var);
+                    return;
+                }
                 return;
             default:
-                RectF rectF3 = ProfileActivity.Z6;
-                profileActivity.getMessagesController().u(profileActivity.e1);
-                if (e31.a(profileActivity)) {
-                    e31.d(profileActivity, true).j();
+                super.onAnimationEnd(animator);
+                if (us8Var.getParent() != null) {
+                    ((ViewGroup) us8Var.getParent()).removeView(us8Var);
                     return;
                 }
                 return;
         }
-    }
-
-    @Override
-    public final void f(TLRPC.User user) {
-    }
-
-    @Override
-    public final void X(float f, int i) {
     }
 }

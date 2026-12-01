@@ -1,68 +1,28 @@
 package defpackage;
 
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-public abstract class nv1 extends LinearLayout {
-    public ImageView a;
-    public TextView b;
-    public Space c;
-    public boolean d;
+import android.app.Activity;
+import org.telegram.ui.Components.NumberTextView;
+public final class nv1 extends ara {
+    public boolean N0;
+    public final ov1 O0;
 
-    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = imageView;
-            addView(imageView, layoutParams);
-        }
+    public nv1(ov1 ov1Var, Activity activity) {
+        super(activity);
+        this.O0 = ov1Var;
+        this.N0 = true;
     }
 
-    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
-        if (this.c == null) {
-            this.c = space;
-            addView(space, layoutParams);
-        }
-    }
-
-    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = textView;
-            addView(textView, layoutParams);
-        }
-    }
-
-    public abstract void d();
-
-    public ImageView getImageView() {
-        return this.a;
-    }
-
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    public void setEditButton(boolean z) {
-        this.d = z;
-    }
-
-    public void setOnlyIconMode(boolean z) {
-        int i;
-        TextView textView = this.b;
-        int i2 = 0;
-        if (textView != null) {
-            if (z) {
-                i = 8;
-            } else {
-                i = 0;
+    @Override
+    public final void d(int i) {
+        super.d(i);
+        if (this.N0 && getVisibility() == 0) {
+            int M = gl.M(4.0f) + getTextWidth();
+            ov1 ov1Var = this.O0;
+            ov1Var.V2 = M;
+            NumberTextView numberTextView = ov1Var.U2;
+            if (numberTextView != null) {
+                numberTextView.setTranslationX(M);
             }
-            textView.setVisibility(i);
-        }
-        Space space = this.c;
-        if (space != null) {
-            if (z) {
-                i2 = 8;
-            }
-            space.setVisibility(i2);
         }
     }
 }

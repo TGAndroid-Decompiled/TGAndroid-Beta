@@ -1,44 +1,55 @@
 package defpackage;
+public final class qj8 extends ql6 {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
-public final class qj8 implements Handler.Callback {
-    public final wz6 a;
-    public final o15 b;
-    public l63 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = egc.q(this);
-    public final qr c = new qr((byte) 1);
-
-    public qj8(l63 l63Var, o15 o15Var, wz6 wz6Var) {
-        this.f = l63Var;
-        this.b = o15Var;
-        this.a = wz6Var;
+    public qj8(int i, int i2, int i3, int i4, int i5, int i6) {
+        super(i5, i6);
+        if (i5 + i3 <= i && i6 + i4 <= i2) {
+            this.c = i;
+            this.d = i2;
+            this.e = i3;
+            this.f = i4;
+            return;
+        }
+        te6.j("Crop rectangle does not fit within image data.");
+        throw null;
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
-            }
-            oj8 oj8Var = (oj8) message.obj;
-            long j = oj8Var.a;
-            long j2 = oj8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            } else if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-            }
+    public final byte[] a() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i == i3 && i2 == this.d) {
+            return null;
         }
-        return true;
+        int i4 = i * i2;
+        byte[] bArr = new byte[i4];
+        int i5 = (this.f * i3) + this.e;
+        if (i != i3) {
+            if (i2 <= 0) {
+                return bArr;
+            }
+            System.arraycopy(null, i5, bArr, 0, i);
+            throw null;
+        }
+        System.arraycopy(null, i5, bArr, 0, i4);
+        throw null;
+    }
+
+    @Override
+    public final byte[] b(int i, byte[] bArr) {
+        if (i >= 0 && i < this.b) {
+            int i2 = this.a;
+            if (bArr == null || bArr.length < i2) {
+                bArr = new byte[i2];
+            }
+            System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
+            throw null;
+        }
+        throw new IllegalArgumentException(jm9.j(i, "Requested row is outside the image: "));
     }
 }

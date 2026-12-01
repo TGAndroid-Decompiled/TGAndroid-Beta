@@ -1,53 +1,36 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
-public final class yg4 implements ga9, ha9 {
-    public final ih4 a;
+public final class yg4 extends hn {
+    public final Paint s;
+    public final zg4 w;
 
-    public yg4(ih4 ih4Var) {
-        this.a = ih4Var;
+    public yg4(zg4 zg4Var, Context context) {
+        super(context, false, true, true);
+        this.w = zg4Var;
+        this.s = new Paint(1);
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        ih4 ih4Var = this.a;
-        if (ih4Var.K.b() && !ih4Var.n && ih4Var.K.f((gh4) view)) {
-            ih4Var.G.h1(true);
-            return true;
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        zg4 zg4Var = this.w;
+        int a = zg4Var.x.a(zg4Var.w, false);
+        setTextColor(a);
+        if (zsb.I.o()) {
+            f = 0.2f;
+        } else {
+            f = 0.1f;
         }
-        return false;
-    }
-
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        dh4 dh4Var;
-        ih4 ih4Var = this.a;
-        if (ih4Var.K.b()) {
-            gh4 gh4Var = (gh4) view;
-            if (ih4Var.n) {
-                if (i != 0) {
-                    int M = hl.M(6.0f);
-                    RectF rectF = gh4Var.f;
-                    float f3 = M;
-                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
-                        ih4Var.K.j(gh4Var.b.a);
-                    }
-                }
-            } else if (i == ih4Var.L && (dh4Var = ih4Var.K) != null) {
-                dh4Var.e();
-            } else {
-                ih4Var.i(gh4Var.b, i);
-            }
-        }
-    }
-
-    @Override
-    public final boolean r(View view) {
-        return false;
-    }
-
-    @Override
-    public final void m(View view, float f, float f2) {
+        int p1 = zsb.p1(f, a);
+        Paint paint = this.s;
+        paint.setColor(p1);
+        RectF rectF = gl.P;
+        rectF.set((getWidth() - getDrawable().c()) - gl.O(9.32f), (getHeight() - gl.O(14.66f)) / 2.0f, getWidth(), (gl.O(14.66f) + getHeight()) / 2.0f);
+        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint);
+        super.dispatchDraw(canvas);
     }
 }

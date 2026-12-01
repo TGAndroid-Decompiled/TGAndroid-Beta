@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_aicompose;
-public final class m implements ngc {
+public final class m implements phc {
     public final byte a;
     public final b1 b;
     public final a1 c;
@@ -20,17 +20,17 @@ public final class m implements ngc {
         switch (b) {
             case 0:
                 Integer num = (Integer) obj;
-                if (b1Var.p2 != null) {
+                if (b1Var.l2 != null) {
                     a1Var.c(0, true);
-                    b1Var.r1(null);
+                    b1Var.l1(null);
                     return;
                 }
                 return;
             default:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                if (b1Var.p2 != aiComposeTone) {
+                if (b1Var.l2 != aiComposeTone) {
                     a1Var.d(aiComposeTone, true);
-                    b1Var.r1(aiComposeTone);
+                    b1Var.l1(aiComposeTone);
                     return;
                 }
                 return;

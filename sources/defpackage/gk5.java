@@ -1,64 +1,303 @@
 package defpackage;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.Charset;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import j$.util.Objects;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public abstract class gk5 {
-    public static final Map a;
-    public static final Pattern b;
+public final class gk5 extends ch0 {
+    public final oc3 i;
+    public final l25 j;
+    public final ck7 k;
+    public final ws3 l;
+    public final ncf m;
+    public final boolean n;
+    public final boolean o;
+    public final sc3 p;
+    public final long q;
+    public cw6 r;
+    public v7c s;
+    public iw6 t;
 
     static {
-        HashMap hashMap = new HashMap();
-        try {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(gk5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
-            while (true) {
-                String readLine = bufferedReader.readLine();
-                if (readLine != null) {
-                    if (readLine.length() != 0) {
-                        int indexOf = readLine.indexOf("=");
-                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
-                    }
-                } else {
-                    bufferedReader.close();
-                    hashMap.put("NewLine", "\n");
-                    a = hashMap;
-                    b = Pattern.compile("^&#[Xx]?");
-                    return;
-                }
-            }
-        } catch (IOException e) {
-            js3.f("Failed reading data for HTML named character references", e);
-        }
+        jw6.a("media3.exoplayer.hls");
     }
 
-    public static String a(String str) {
-        int i;
-        Matcher matcher = b.matcher(str);
-        if (matcher.find()) {
-            if (matcher.end() == 2) {
-                i = 10;
+    public gk5(iw6 iw6Var, l25 l25Var, oc3 oc3Var, ck7 ck7Var, ws3 ws3Var, ncf ncfVar, sc3 sc3Var, long j, boolean z, int i) {
+        this.t = iw6Var;
+        this.r = iw6Var.c;
+        this.j = l25Var;
+        this.i = oc3Var;
+        this.k = ck7Var;
+        this.l = ws3Var;
+        this.m = ncfVar;
+        this.p = sc3Var;
+        this.q = j;
+        this.n = z;
+        this.o = i;
+    }
+
+    public static ak5 u(or5 or5Var, long j) {
+        ak5 ak5Var = null;
+        for (int i = 0; i < or5Var.size(); i++) {
+            ak5 ak5Var2 = (ak5) or5Var.get(i);
+            if (ak5Var2.e > j) {
+                break;
+            }
+            if (ak5Var2.x) {
+                ak5Var = ak5Var2;
+            }
+        }
+        return ak5Var;
+    }
+
+    @Override
+    public final boolean a(iw6 iw6Var) {
+        iw6 i = i();
+        dw6 dw6Var = i.b;
+        dw6Var.getClass();
+        dw6 dw6Var2 = iw6Var.b;
+        if (dw6Var2 != null && dw6Var2.a.equals(dw6Var.a) && dw6Var2.e.equals(dw6Var.e) && Objects.equals(dw6Var2.c, dw6Var.c) && i.c.equals(iw6Var.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final bx6 c(y27 y27Var, u07 u07Var, long j) {
+        jp b = b(y27Var);
+        ts3 ts3Var = new ts3(this.d.c, 0, y27Var);
+        v7c v7cVar = this.s;
+        uk8 uk8Var = this.g;
+        uk8Var.getClass();
+        return new wj5(this.i, this.p, this.j, v7cVar, this.l, ts3Var, this.m, b, u07Var, this.k, this.n, this.o ? 1 : 0, uk8Var);
+    }
+
+    @Override
+    public final synchronized iw6 i() {
+        return this.t;
+    }
+
+    @Override
+    public final void k() {
+        sc3 sc3Var = this.p;
+        u07 u07Var = sc3Var.h;
+        if (u07Var != null) {
+            u07Var.g();
+        }
+        m28 m28Var = sc3Var.x;
+        if (m28Var == null) {
+            Uri uri = sc3Var.I;
+            if (uri != null) {
+                sc3Var.i(uri);
+                return;
+            }
+            return;
+        }
+        throw m28Var;
+    }
+
+    @Override
+    public final void m(v7c v7cVar) {
+        boolean z;
+        this.s = v7cVar;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        uk8 uk8Var = this.g;
+        uk8Var.getClass();
+        ws3 ws3Var = this.l;
+        ws3Var.w(myLooper, uk8Var);
+        ws3Var.a();
+        jp b = b(null);
+        dw6 dw6Var = i().b;
+        dw6Var.getClass();
+        Uri uri = dw6Var.a;
+        rb3 rb3Var = this.h;
+        rb3Var.getClass();
+        Handler q = ghc.q(null);
+        sc3 sc3Var = this.p;
+        sc3Var.n = q;
+        sc3Var.f = b;
+        sc3Var.r = this;
+        sc3Var.s = rb3Var;
+        Map map = Collections.EMPTY_MAP;
+        u1f.l(uri, "The uri must be set.");
+        o28 o28Var = new o28(((l83) sc3Var.a.a).createDataSource(), new t83(uri, 1, null, map, 0L, -1L, null, 1), 4, sc3Var.b.f());
+        if (sc3Var.h == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u1f.p(z);
+        u07 u07Var = new u07("DefaultHlsPlaylistTracker:MultivariantPlaylist");
+        sc3Var.h = u07Var;
+        u07Var.x0(o28Var, sc3Var, sc3Var.c.v3(o28Var.c));
+    }
+
+    @Override
+    public final void q() {
+        sc3 sc3Var = this.p;
+        HashMap hashMap = sc3Var.d;
+        sc3Var.I = null;
+        sc3Var.J = null;
+        sc3Var.w = null;
+        uj5 uj5Var = sc3Var.y;
+        if (uj5Var != null) {
+            uj5Var.f();
+        }
+        sc3Var.E = null;
+        sc3Var.F = null;
+        sc3Var.G = null;
+        sc3Var.H = null;
+        sc3Var.x = null;
+        sc3Var.M = -9223372036854775807L;
+        sc3Var.h.g0(null);
+        sc3Var.h = null;
+        for (rc3 rc3Var : hashMap.values()) {
+            for (qc3 qc3Var : rc3Var.b.values()) {
+                qc3Var.c.g0(null);
+            }
+        }
+        sc3Var.n.removeCallbacksAndMessages(null);
+        sc3Var.n = null;
+        sc3Var.s = null;
+        hashMap.clear();
+        this.l.release();
+    }
+
+    @Override
+    public final synchronized void t(iw6 iw6Var) {
+        this.t = iw6Var;
+    }
+
+    public final void v(fk5 fk5Var) {
+        long j;
+        long j2;
+        long j3;
+        cra craVar;
+        long j4;
+        long j5;
+        long j6;
+        long j7;
+        boolean z;
+        float f;
+        long j8;
+        long j9;
+        boolean z2 = fk5Var.p;
+        boolean z3 = fk5Var.g;
+        or5 or5Var = fk5Var.r;
+        long j10 = fk5Var.u;
+        long j11 = fk5Var.e;
+        byte b = fk5Var.d;
+        long j12 = fk5Var.h;
+        if (z2) {
+            j = ghc.i0(j12);
+        } else {
+            j = -9223372036854775807L;
+        }
+        if (b != 2 && b != 1) {
+            j2 = -9223372036854775807L;
+        } else {
+            j2 = j;
+        }
+        sc3 sc3Var = this.p;
+        sc3Var.w.getClass();
+        ncf ncfVar = new ncf((byte) 20);
+        if (sc3Var.L) {
+            ek5 ek5Var = fk5Var.v;
+            long j13 = ek5Var.c;
+            long j14 = ek5Var.d;
+            long j15 = j12 - sc3Var.M;
+            boolean z4 = fk5Var.o;
+            if (z4) {
+                j4 = j15 + j10;
             } else {
-                i = 16;
+                j4 = -9223372036854775807L;
             }
-            try {
-                int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), i);
-                if (parseInt == 0) {
-                    return "�";
+            if (fk5Var.p) {
+                j5 = ghc.T(ghc.E(this.q)) - (j12 + j10);
+            } else {
+                j5 = 0;
+            }
+            long j16 = this.r.a;
+            if (j16 != -9223372036854775807L) {
+                j7 = ghc.T(j16);
+            } else {
+                if (j11 != -9223372036854775807L) {
+                    j6 = j10 - j11;
+                } else if (j14 != -9223372036854775807L && fk5Var.n != -9223372036854775807L) {
+                    j6 = j14;
+                } else if (j13 != -9223372036854775807L) {
+                    j6 = j13;
+                } else {
+                    j6 = 3 * fk5Var.m;
                 }
-                return new String(Character.toChars(parseInt));
-            } catch (IllegalArgumentException unused) {
-                return "�";
+                j7 = j6 + j5;
             }
+            long j17 = j10 + j5;
+            long j18 = ghc.j(j7, j5, j17);
+            cw6 cw6Var = i().c;
+            boolean z5 = false;
+            if (cw6Var.d == -3.4028235E38f && cw6Var.e == -3.4028235E38f && j13 == -9223372036854775807L && j14 == -9223372036854775807L) {
+                z = true;
+            } else {
+                z = false;
+            }
+            bw6 a = this.r.a();
+            a.a = ghc.i0(j18);
+            float f2 = 1.0f;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = this.r.d;
+            }
+            a.d = f;
+            if (!z) {
+                f2 = this.r.e;
+            }
+            a.e = f2;
+            cw6 cw6Var2 = new cw6(a);
+            this.r = cw6Var2;
+            if (j11 == -9223372036854775807L) {
+                j11 = j17 - ghc.T(cw6Var2.a);
+            }
+            if (z3) {
+                j9 = j11;
+            } else {
+                ak5 u = u(fk5Var.s, j11);
+                if (u != null) {
+                    j8 = u.e;
+                } else if (or5Var.isEmpty()) {
+                    j9 = 0;
+                } else {
+                    ck5 ck5Var = (ck5) or5Var.get(ghc.d(or5Var, Long.valueOf(j11), true));
+                    ak5 u2 = u(ck5Var.y, j11);
+                    if (u2 != null) {
+                        j8 = u2.e;
+                    } else {
+                        j8 = ck5Var.e;
+                    }
+                }
+                j9 = j8;
+            }
+            if (b == 2 && fk5Var.f) {
+                z5 = true;
+            }
+            craVar = new cra(j2, j, j4, fk5Var.u, j15, j9, true, !z4, z5, ncfVar, i(), this.r);
+        } else {
+            if (j11 != -9223372036854775807L && !or5Var.isEmpty()) {
+                if (!z3 && j11 != j10) {
+                    j11 = ((ck5) or5Var.get(ghc.d(or5Var, Long.valueOf(j11), true))).e;
+                }
+                j3 = j11;
+            } else {
+                j3 = 0;
+            }
+            long j19 = fk5Var.u;
+            craVar = new cra(j2, j, j19, j19, 0L, j3, true, false, true, ncfVar, i(), null);
         }
-        String str2 = (String) a.get(ls2.m(1, 1, str));
-        if (str2 != null) {
-            return str2;
-        }
-        return str;
+        n(craVar);
     }
 }

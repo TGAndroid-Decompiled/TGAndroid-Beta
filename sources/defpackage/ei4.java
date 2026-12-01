@@ -1,233 +1,247 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.text.TextUtils;
-import android.util.Property;
+import android.util.SparseIntArray;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ei4 extends nx0 implements hq7 {
-    public static final int w1 = 0;
-    public int l1;
-    public final fu m1;
-    public final s20 n1;
-    public final TextView o1;
-    public AnimatorSet p1;
-    public final View q1;
-    public int r1;
-    public boolean s1;
-    public hu2 t1;
-    public final ArrayList u1;
-    public final ArrayList v1;
+import org.telegram.ui.FiltersSetupActivity;
+public final class ei4 extends kx5 {
+    public final byte e;
+    public final Runnable f;
+    public final Object g;
 
-    public ei4(gk3 gk3Var, ArrayList arrayList) {
-        super(gk3Var.getParentActivity(), false);
-        J();
-        this.v1 = arrayList;
-        this.u1 = new ArrayList(gk3Var.getMessagesController().G0);
-        int i = 0;
-        while (i < this.u1.size()) {
-            if (((ke7) this.u1.get(i)).d()) {
-                this.u1.remove(i);
-                i--;
-            }
-            i++;
-        }
-        Activity parentActivity = gk3Var.getParentActivity();
-        xa2 xa2Var = new xa2(this, parentActivity);
-        this.b = xa2Var;
-        xa2Var.setWillNotDraw(false);
-        ViewGroup viewGroup = this.b;
-        int i2 = this.u0;
-        viewGroup.setPadding(i2, 0, i2, 0);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, hl.f1(), 51);
-        layoutParams.topMargin = hl.M(48.0f);
-        View view = new View(parentActivity);
-        this.q1 = view;
-        vsb.h(xrb.V5, null, view);
-        view.setAlpha(0.0f);
-        view.setVisibility(4);
-        view.setTag(1);
-        this.b.addView(view, layoutParams);
-        fu fuVar = new fu((byte) 20, parentActivity, this);
-        this.m1 = fuVar;
-        fuVar.setTag(14);
-        getContext();
-        fuVar.setLayoutManager(new e76(1, false));
-        s20 s20Var = new s20(this, parentActivity, (byte) 5);
-        this.n1 = s20Var;
-        fuVar.setAdapter(s20Var);
-        fuVar.setVerticalScrollBarEnabled(false);
-        fuVar.setPadding(hl.M(10.0f), 0, hl.M(10.0f), 0);
-        fuVar.setClipToPadding(false);
-        vsb.l(fuVar, 21, xrb.A5, null);
-        fuVar.setOnScrollListener(new dp2(this, (byte) 12));
-        fuVar.setOnItemClickListener(new di4(this, (byte) 0));
-        this.b.addView(fuVar, rwe.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(parentActivity);
-        this.o1 = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        vsb.X(textView, xrb.j5, null);
-        textView.setTextSize(1, 20.0f);
-        vsb.G(textView, xrb.k5, null);
-        vsb.C(textView, xrb.l5, null);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setPadding(hl.M(24.0f), 0, hl.M(24.0f), 0);
-        textView.setGravity(16);
-        textView.setText(xd6.M0(2131750750, null));
-        textView.setTypeface(hl.o());
-        this.b.addView(textView, rwe.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
-        lq7.e().b(this, lq7.l4);
-    }
-
-    public static ArrayList E0(e eVar, ke7 ke7Var, ArrayList arrayList, boolean z, boolean z2) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            long longValue = ((Long) arrayList.get(i)).longValue();
-            if (ig3.B(longValue)) {
-                TLRPC.EncryptedChat a1 = eVar.getMessagesController().a1(Integer.valueOf((int) (longValue & 4294967295L)));
-                if (a1 != null) {
-                    longValue = a1.user_id;
-                    if (arrayList2.contains(Long.valueOf(longValue))) {
-                        continue;
-                    }
-                } else {
-                    continue;
-                }
-            }
-            if (ke7Var != null) {
-                if (z) {
-                    if (ke7Var.h.contains(Long.valueOf(longValue))) {
-                        continue;
-                    }
-                } else if (ke7Var.i.contains(Long.valueOf(longValue))) {
-                    continue;
-                }
-            }
-            arrayList2.add(Long.valueOf(longValue));
-            if (z2) {
-                break;
-            }
-        }
-        return arrayList2;
+    public ei4(fi4 fi4Var) {
+        this.e = (byte) 0;
+        this.g = fi4Var;
+        this.f = new zw3(this, (byte) 25);
     }
 
     @Override
-    public final boolean D() {
-        return false;
-    }
-
-    public final void F0(boolean z) {
-        Integer num;
-        float f;
-        View view = this.q1;
-        Object tag = view.getTag();
-        if (z) {
-            if (tag != null) {
-                num = null;
-            } else {
+    public final void a(RecyclerView recyclerView, vc9 vc9Var) {
+        switch (this.e) {
+            case 0:
+                super.a(recyclerView, vc9Var);
+                View view = vc9Var.a;
+                view.setPressed(false);
+                view.setBackground(null);
+                view.setTag(2131296421, null);
                 return;
-            }
-        } else if (tag == null) {
-            num = 1;
-        } else {
-            return;
-        }
-        view.setTag(num);
-        if (z) {
-            view.setVisibility(0);
-        }
-        AnimatorSet animatorSet = this.p1;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.p1 = animatorSet2;
-        Property property = View.ALPHA;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, property, f));
-        this.p1.setDuration(150L);
-        this.p1.addListener(new jg4((byte) 1, this, z));
-        this.p1.start();
-    }
-
-    public final void G0() {
-        fu fuVar = this.m1;
-        int childCount = fuVar.getChildCount();
-        View view = this.q1;
-        TextView textView = this.o1;
-        if (childCount <= 0) {
-            int paddingTop = fuVar.getPaddingTop();
-            this.r1 = paddingTop;
-            fuVar.setTopGlowOffset(paddingTop);
-            textView.setTranslationY(this.r1);
-            view.setTranslationY(this.r1);
-            this.b.invalidate();
-            return;
-        }
-        int i = 0;
-        View childAt = fuVar.getChildAt(0);
-        ba9 ba9Var = (ba9) fuVar.H(childAt);
-        int top = childAt.getTop();
-        if (top >= 0 && ba9Var != null && ba9Var.b() == 0) {
-            F0(false);
-            i = top;
-        } else {
-            F0(true);
-        }
-        if (this.r1 != i) {
-            this.r1 = i;
-            fuVar.setTopGlowOffset(i);
-            textView.setTranslationY(this.r1);
-            view.setTranslationY(this.r1);
-            this.b.invalidate();
+            default:
+                super.a(recyclerView, vc9Var);
+                View view2 = vc9Var.a;
+                view2.setPressed(false);
+                view2.setTag(2131296421, null);
+                if (view2 instanceof ej4) {
+                    ((ej4) view2).setDragging(false);
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.l4) {
-            hl.e0(this.m1, new bm0((byte) 11));
+    public final int f(RecyclerView recyclerView, vc9 vc9Var) {
+        switch (this.e) {
+            case 0:
+                fi4 fi4Var = (fi4) this.g;
+                if (fg7.s1(yfc.t0).M3() && (!fi4Var.n || (vc9Var.b() == 0 && ((bi4) fi4Var.h.get(0)).e && !yfc.h(yfc.t0).p()))) {
+                    return kx5.m(0, 0);
+                }
+                return kx5.m(12, 0);
+            default:
+                if (vc9Var.f != 2) {
+                    return kx5.m(0, 0);
+                }
+                return kx5.m(3, 0);
         }
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        lq7.e().n(this, lq7.l4);
+    public final boolean l() {
+        switch (this.e) {
+            case 0:
+                return ((fi4) this.g).n;
+            default:
+                return true;
+        }
     }
 
     @Override
-    public final void q0() {
-        super.q0();
-        fu fuVar = this.m1;
-        if (fuVar != null) {
-            try {
-                int v0 = xrb.v0(xrb.Fi, this.J0);
-                if (v0 != this.l1) {
-                    this.l1 = v0;
-                    for (int i = 0; i < fuVar.getChildCount(); i++) {
-                        View childAt = fuVar.getChildAt(i);
-                        if ((childAt instanceof hx0) && ((hx0) childAt).getTextView() != null) {
-                            ((hx0) childAt).getTextView().setEmojiColor(v0);
+    public final boolean o(RecyclerView recyclerView, vc9 vc9Var, vc9 vc9Var2) {
+        lf7 lf7Var;
+        lf7 lf7Var2;
+        byte b = this.e;
+        Object obj = this.g;
+        switch (b) {
+            case 0:
+                if (fg7.s1(yfc.t0).M3() && ((vc9Var.b() == 0 || vc9Var2.b() == 0) && !yfc.h(yfc.t0).p())) {
+                    return false;
+                }
+                c30 c30Var = ((fi4) obj).J;
+                int b2 = vc9Var.b();
+                int b3 = vc9Var2.b();
+                fi4 fi4Var = (fi4) c30Var.e;
+                ArrayList arrayList = fi4Var.h;
+                SparseIntArray sparseIntArray = fi4Var.m0;
+                int size = arrayList.size();
+                if (b2 >= 0 && b3 >= 0 && b2 < size && b3 < size) {
+                    ArrayList T0 = fg7.s1(yfc.t0).T0();
+                    lf7 lf7Var3 = (lf7) T0.get(b2);
+                    lf7 lf7Var4 = (lf7) T0.get(b3);
+                    int i = lf7Var3.f;
+                    lf7Var3.f = lf7Var4.f;
+                    lf7Var4.f = i;
+                    T0.set(b2, lf7Var4);
+                    T0.set(b3, lf7Var3);
+                    bi4 bi4Var = (bi4) arrayList.get(b2);
+                    bi4 bi4Var2 = (bi4) arrayList.get(b3);
+                    int i2 = bi4Var.a;
+                    bi4Var.a = bi4Var2.a;
+                    bi4Var2.a = i2;
+                    int i3 = sparseIntArray.get(b2);
+                    sparseIntArray.put(b2, sparseIntArray.get(b3));
+                    sparseIntArray.put(b3, i3);
+                    fi4Var.K.s(bi4Var2.a, bi4Var.a);
+                    int i4 = fi4Var.L;
+                    if (i4 == b2) {
+                        fi4Var.L = b3;
+                        fi4Var.M = bi4Var.a;
+                    } else if (i4 == b3) {
+                        fi4Var.L = b2;
+                        fi4Var.M = bi4Var2.a;
+                    }
+                    int i5 = fi4Var.s0;
+                    if (i5 == b2) {
+                        fi4Var.s0 = b3;
+                        fi4Var.t0 = bi4Var.a;
+                    } else if (i5 == b3) {
+                        fi4Var.s0 = b2;
+                        fi4Var.t0 = bi4Var2.a;
+                    }
+                    arrayList.set(b2, bi4Var2);
+                    arrayList.set(b3, bi4Var);
+                    fi4Var.o();
+                    fi4Var.E = true;
+                    fi4Var.G.setItemAnimator(fi4Var.u0);
+                    c30Var.j(b2, b3);
+                }
+                return true;
+            default:
+                if (vc9Var.f != vc9Var2.f) {
+                    return false;
+                }
+                ij4 ij4Var = ((FiltersSetupActivity) obj).b;
+                int b4 = vc9Var.b();
+                int b5 = vc9Var2.b();
+                FiltersSetupActivity filtersSetupActivity = ij4Var.e;
+                int i6 = filtersSetupActivity.r;
+                ArrayList arrayList2 = filtersSetupActivity.n;
+                if (b4 >= i6 && b5 >= i6) {
+                    gj4 gj4Var = (gj4) arrayList2.get(b4);
+                    gj4 gj4Var2 = (gj4) arrayList2.get(b5);
+                    if (gj4Var != null && gj4Var2 != null && (lf7Var = gj4Var.d) != null && (lf7Var2 = gj4Var2.d) != null) {
+                        int i7 = lf7Var.f;
+                        lf7Var.f = lf7Var2.f;
+                        lf7Var2.f = i7;
+                        ArrayList arrayList3 = filtersSetupActivity.getMessagesController().G0;
+                        try {
+                            arrayList3.set(b4 - filtersSetupActivity.r, gj4Var2.d);
+                            arrayList3.set(b5 - filtersSetupActivity.r, gj4Var.d);
+                        } catch (Exception unused) {
                         }
+                        filtersSetupActivity.e = true;
+                        filtersSetupActivity.f0(true);
                     }
                 }
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
+                return true;
         }
+    }
+
+    @Override
+    public final void p(RecyclerView recyclerView, vc9 vc9Var, vc9 vc9Var2, int i, int i2, int i3) {
+        switch (this.e) {
+            case 1:
+                return;
+            default:
+                super.p(recyclerView, vc9Var, vc9Var2, i, i2, i3);
+                return;
+        }
+    }
+
+    @Override
+    public final void q(vc9 vc9Var, int i) {
+        byte b = this.e;
+        Boolean bool = null;
+        Object obj = this.g;
+        boolean z = false;
+        Runnable runnable = this.f;
+        switch (b) {
+            case 0:
+                zw3 zw3Var = (zw3) runnable;
+                fi4 fi4Var = (fi4) obj;
+                if (i != 0) {
+                    fi4Var.G.M0(false);
+                    vc9Var.a.setPressed(true);
+                    xtb.h(fi4Var.d0, fi4Var.a, vc9Var.a);
+                } else {
+                    gl.r(zw3Var);
+                    gl.e3(zw3Var, 320L);
+                }
+                if (vc9Var != null) {
+                    View view = vc9Var.a;
+                    if (i == 2) {
+                        bool = Boolean.TRUE;
+                    }
+                    view.setTag(2131296421, bool);
+                    return;
+                }
+                return;
+            default:
+                lj4 lj4Var = (lj4) runnable;
+                if (i != 0) {
+                    ((FiltersSetupActivity) obj).a.M0(false);
+                    vc9Var.a.setPressed(true);
+                } else {
+                    gl.r(lj4Var);
+                    gl.e3(lj4Var, 320L);
+                }
+                if (vc9Var != null) {
+                    View view2 = vc9Var.a;
+                    if (i == 2) {
+                        bool = Boolean.TRUE;
+                    }
+                    view2.setTag(2131296421, bool);
+                    if (view2 instanceof ej4) {
+                        ej4 ej4Var = (ej4) view2;
+                        if (i == 2) {
+                            z = true;
+                        }
+                        ej4Var.setDragging(z);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void r(vc9 vc9Var) {
+        byte b = this.e;
+    }
+
+    public ei4(FiltersSetupActivity filtersSetupActivity) {
+        this.e = (byte) 1;
+        this.g = filtersSetupActivity;
+        this.f = new lj4(this, (byte) 0);
+    }
+
+    private final void v(vc9 vc9Var) {
+    }
+
+    private final void w(vc9 vc9Var) {
+    }
+
+    private final void u(RecyclerView recyclerView, vc9 vc9Var, vc9 vc9Var2, int i, int i2, int i3) {
     }
 }

@@ -1,99 +1,127 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import org.telegram.utils.twidget.z;
-import org.webrtc.RenderSynchronizer;
-public final class ls4 implements Choreographer.FrameCallback {
-    public final byte a;
-    public final Object b;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class ls4 extends nmc {
+    public static final jge h = new Object();
+    public final boolean e;
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
+    public boolean f = false;
+    public boolean g = false;
 
-    public ls4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ls4(boolean z) {
+        this.e = z;
     }
 
     @Override
-    public final void doFrame(long j) {
-        boolean z;
-        boolean z2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                os4 os4Var = (os4) obj;
-                if (os4Var.G.get()) {
-                    long j2 = os4Var.b;
-                    if (j2 == 0) {
-                        os4Var.b = j;
-                    } else {
-                        int i = ((j - j2) > 1000000000L ? 1 : ((j - j2) == 1000000000L ? 0 : -1));
-                        int i2 = os4Var.a;
-                        if (i >= 0) {
-                            os4Var.c = i2;
-                            os4Var.f = os4Var.e.getAndSet(0);
-                            os4Var.a = 0;
-                            os4Var.b = j;
-                        } else {
-                            os4Var.a = i2 + 1;
-                        }
-                    }
-                    Choreographer.getInstance().postFrameCallback(os4Var.d);
-                    return;
-                }
-                return;
-            case 1:
-                sm6 sm6Var = (sm6) obj;
-                sm6Var.j = false;
-                sm6Var.c();
-                return;
-            case 2:
-                ((Runnable) obj).run();
-                return;
-            case 3:
-                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
-                return;
-            case 4:
-                jta jtaVar = (jta) obj;
-                Rect rect = jtaVar.m;
-                long currentTimeMillis = System.currentTimeMillis();
-                if (currentTimeMillis - jtaVar.h > 32 && !jtaVar.j && !rect.isEmpty()) {
-                    jtaVar.h = currentTimeMillis;
-                    jtaVar.j = true;
-                    jtaVar.o.set(rect);
-                    jtaVar.a.postRunnable(new ita(jtaVar, (jtaVar.d + 1) % 2, (byte) 0));
-                }
-                rect.set(0, 0, 0, 0);
-                jtaVar.l = false;
-                return;
-            default:
-                z zVar = (z) obj;
-                zVar.J = false;
-                long j3 = zVar.v;
-                if (!zVar.A && j3 != 0 && zVar.o.compareAndSet(false, true)) {
-                    if (zVar.L && (zVar.r.getAndSet(false) | zVar.q.get())) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (zVar.L && zVar.p.getAndSet(false)) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (z2) {
-                        zVar.c0 = j;
-                    }
-                    zVar.Z = SystemClock.uptimeMillis();
-                    if (!zVar.a0) {
-                        zVar.a0 = true;
-                        zVar.a.postDelayed(zVar.b0, 5000L);
-                    }
-                    zVar.c.j(j3, ((float) (j - zVar.m)) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
-                    return;
-                }
-                return;
+    public final void b() {
+        if (is4.K(3)) {
+            Log.d("FragmentManager", "onCleared called for " + this);
         }
+        this.f = true;
+    }
+
+    public final void c(fr4 fr4Var, boolean z) {
+        if (is4.K(3)) {
+            Log.d("FragmentManager", "Clearing non-config state for " + fr4Var);
+        }
+        e(fr4Var.e, z);
+    }
+
+    public final void d(String str, boolean z) {
+        if (is4.K(3)) {
+            Log.d("FragmentManager", "Clearing non-config state for saved state of Fragment " + str);
+        }
+        e(str, z);
+    }
+
+    public final void e(String str, boolean z) {
+        HashMap hashMap = this.c;
+        ls4 ls4Var = (ls4) hashMap.get(str);
+        if (ls4Var != null) {
+            if (z) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.addAll(ls4Var.c.keySet());
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ls4Var.d((String) obj, true);
+                }
+            }
+            ls4Var.b();
+            hashMap.remove(str);
+        }
+        HashMap hashMap2 = this.d;
+        rmc rmcVar = (rmc) hashMap2.get(str);
+        if (rmcVar != null) {
+            rmcVar.a();
+            hashMap2.remove(str);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ls4.class == obj.getClass()) {
+                ls4 ls4Var = (ls4) obj;
+                if (this.b.equals(ls4Var.b) && this.c.equals(ls4Var.c) && this.d.equals(ls4Var.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final void f(fr4 fr4Var) {
+        if (this.g) {
+            if (is4.K(2)) {
+                Log.v("FragmentManager", "Ignoring removeRetainedFragment as the state is already saved");
+            }
+        } else if (this.b.remove(fr4Var.e) != null && is4.K(2)) {
+            Log.v("FragmentManager", "Updating retained Fragments: Removed " + fr4Var);
+        }
+    }
+
+    public final int hashCode() {
+        int hashCode = this.c.hashCode();
+        return this.d.hashCode() + ((hashCode + (this.b.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentManagerViewModel{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append("} Fragments (");
+        Iterator it = this.b.values().iterator();
+        while (it.hasNext()) {
+            sb.append(it.next());
+            if (it.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        sb.append(") Child Non Config (");
+        Iterator it2 = this.c.keySet().iterator();
+        while (it2.hasNext()) {
+            sb.append((String) it2.next());
+            if (it2.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        sb.append(") ViewModelStores (");
+        Iterator it3 = this.d.keySet().iterator();
+        while (it3.hasNext()) {
+            sb.append((String) it3.next());
+            if (it3.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

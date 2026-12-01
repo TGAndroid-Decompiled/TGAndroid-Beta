@@ -1,29 +1,31 @@
 package defpackage;
 
-import android.view.View;
-public final class lj6 implements View.OnClickListener {
-    public final byte a = 0;
-    public final oj6 b;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class lj6 implements Runnable {
+    public final byte a;
+    public final mj6 b;
 
-    public lj6(oj6 oj6Var) {
-        this.b = oj6Var;
+    public lj6(mj6 mj6Var, byte b) {
+        this.a = b;
+        this.b = mj6Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        oj6 oj6Var = this.b;
+        mj6 mj6Var = this.b;
         switch (b) {
             case 0:
-                oj6Var.a();
+                r69 r69Var = mj6Var.h;
+                r69Var.getAnimatedDrawable().I(0, false, false);
+                r69Var.d();
+                EditTextBoldCursor editTextBoldCursor = mj6Var.b;
+                editTextBoldCursor.requestFocus();
+                gl.F3(editTextBoldCursor);
                 return;
             default:
-                oj6Var.a();
+                mj6Var.b.requestFocus();
                 return;
         }
-    }
-
-    public lj6(oj6 oj6Var, zh4 zh4Var) {
-        this.b = oj6Var;
     }
 }

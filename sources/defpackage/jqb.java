@@ -1,332 +1,372 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.OvershootInterpolator;
+import j$.util.Objects;
 import java.util.ArrayList;
-public final class jqb extends View {
-    public final Paint a;
-    public float b;
-    public float c;
-    public long d;
-    Path e;
-    public final ArrayList f;
-    public float h;
-    public float n;
-    public final kqb r;
+public final class jqb extends wo5 {
+    public final String b;
+    public final or5 c;
 
-    public jqb(kqb kqbVar, Context context) {
-        super(context);
-        this.r = kqbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.d = 0L;
-        this.e = new Path();
-        this.f = new ArrayList();
-        paint.setStyle(Paint.Style.FILL);
+    public jqb(String str, String str2, zd9 zd9Var) {
+        super(str);
+        u1f.f(!zd9Var.isEmpty());
+        this.b = str2;
+        or5 q = or5.q(zd9Var);
+        this.c = q;
+        String str3 = (String) q.get(0);
     }
 
-    public final void a(RectF rectF) {
-        if (rectF.isEmpty()) {
-            return;
+    public static ArrayList d(String str) {
+        ArrayList arrayList = new ArrayList();
+        try {
+            if (str.length() >= 10) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
+                return arrayList;
+            } else if (str.length() >= 7) {
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
+                return arrayList;
+            } else {
+                if (str.length() >= 4) {
+                    arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
+                }
+                return arrayList;
+            }
+        } catch (NumberFormatException unused) {
+            return new ArrayList();
         }
-        this.f.add(new Rect((int) Math.floor(rectF.left), (int) Math.floor(rectF.top), (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom)));
     }
 
-    public final boolean b(MotionEvent motionEvent) {
-        kqb kqbVar = this.r;
-        if (kqbVar.w() && !kqbVar.i) {
-            int action = motionEvent.getAction();
-            if (action != 0) {
-                if (action == 1 && System.currentTimeMillis() - this.d < 200 && vxe.b((int) this.b, (int) this.c, (int) motionEvent.getX(), (int) motionEvent.getY()) < kqbVar.m) {
-                    kqbVar.J(motionEvent.getRawX(), motionEvent.getRawY());
-                    kqbVar.t();
-                    kqbVar.e(false);
+    @Override
+    public final void b(ow6 ow6Var) {
+        char c;
+        String str = this.a;
+        switch (str.hashCode()) {
+            case 82815:
+                if (str.equals("TAL")) {
+                    c = 0;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 82878:
+                if (str.equals("TCM")) {
+                    c = 1;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 82897:
+                if (str.equals("TDA")) {
+                    c = 2;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83253:
+                if (str.equals("TP1")) {
+                    c = 3;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83254:
+                if (str.equals("TP2")) {
+                    c = 4;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83255:
+                if (str.equals("TP3")) {
+                    c = 5;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83341:
+                if (str.equals("TRK")) {
+                    c = 6;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83378:
+                if (str.equals("TT2")) {
+                    c = 7;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83536:
+                if (str.equals("TXT")) {
+                    c = '\b';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 83552:
+                if (str.equals("TYE")) {
+                    c = '\t';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2567331:
+                if (str.equals("TALB")) {
+                    c = '\n';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569357:
+                if (str.equals("TCOM")) {
+                    c = 11;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569358:
+                if (str.equals("TCON")) {
+                    c = '\f';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2569891:
+                if (str.equals("TDAT")) {
+                    c = '\r';
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2570401:
+                if (str.equals("TDRC")) {
+                    c = 14;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2570410:
+                if (str.equals("TDRL")) {
+                    c = 15;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2571565:
+                if (str.equals("TEXT")) {
+                    c = 16;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2575251:
+                if (str.equals("TIT2")) {
+                    c = 17;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581512:
+                if (str.equals("TPE1")) {
+                    c = 18;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581513:
+                if (str.equals("TPE2")) {
+                    c = 19;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581514:
+                if (str.equals("TPE3")) {
+                    c = 20;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2581856:
+                if (str.equals("TPOS")) {
+                    c = 21;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2583398:
+                if (str.equals("TRCK")) {
+                    c = 22;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2584864:
+                if (str.equals("TSST")) {
+                    c = 23;
+                    break;
+                }
+                c = 65535;
+                break;
+            case 2590194:
+                if (str.equals("TYER")) {
+                    c = 24;
+                    break;
+                }
+                c = 65535;
+                break;
+            default:
+                c = 65535;
+                break;
+        }
+        Integer num = null;
+        or5 or5Var = this.c;
+        try {
+            switch (c) {
+                case 0:
+                case '\n':
+                    ow6Var.c = (CharSequence) or5Var.get(0);
+                    return;
+                case 1:
+                case 11:
+                    ow6Var.A = (CharSequence) or5Var.get(0);
+                    return;
+                case 2:
+                case '\r':
+                    String str2 = (String) or5Var.get(0);
+                    int parseInt = Integer.parseInt(str2.substring(2, 4));
+                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
+                    ow6Var.u = Integer.valueOf(parseInt);
+                    ow6Var.v = Integer.valueOf(parseInt2);
+                    return;
+                case 3:
+                case 18:
+                    ow6Var.b = (CharSequence) or5Var.get(0);
+                    return;
+                case 4:
+                case 19:
+                    ow6Var.d = (CharSequence) or5Var.get(0);
+                    return;
+                case 5:
+                case 20:
+                    ow6Var.B = (CharSequence) or5Var.get(0);
+                    return;
+                case 6:
+                case 22:
+                    String str3 = ghc.a;
+                    String[] split = ((String) or5Var.get(0)).split("/", -1);
+                    int parseInt3 = Integer.parseInt(split[0]);
+                    if (split.length > 1) {
+                        num = Integer.valueOf(Integer.parseInt(split[1]));
+                    }
+                    ow6Var.o = Integer.valueOf(parseInt3);
+                    ow6Var.p = num;
+                    return;
+                case 7:
+                case 17:
+                    ow6Var.a = (CharSequence) or5Var.get(0);
+                    return;
+                case '\b':
+                case 16:
+                    ow6Var.z = (CharSequence) or5Var.get(0);
+                    return;
+                case '\t':
+                case 24:
+                    ow6Var.t = Integer.valueOf(Integer.parseInt((String) or5Var.get(0)));
+                    return;
+                case '\f':
+                    Integer f = sve.f((String) or5Var.get(0));
+                    if (f == null) {
+                        ow6Var.F = (CharSequence) or5Var.get(0);
+                        return;
+                    }
+                    String a = xo5.a(f.intValue());
+                    if (a != null) {
+                        ow6Var.F = a;
+                        return;
+                    }
+                    return;
+                case 14:
+                    ArrayList d = d((String) or5Var.get(0));
+                    int size = d.size();
+                    if (size != 1) {
+                        if (size != 2) {
+                            if (size == 3) {
+                                ow6Var.v = (Integer) d.get(2);
+                            } else {
+                                return;
+                            }
+                        }
+                        ow6Var.u = (Integer) d.get(1);
+                    }
+                    ow6Var.t = (Integer) d.get(0);
+                    return;
+                case 15:
+                    ArrayList d2 = d((String) or5Var.get(0));
+                    int size2 = d2.size();
+                    if (size2 != 1) {
+                        if (size2 != 2) {
+                            if (size2 == 3) {
+                                ow6Var.y = (Integer) d2.get(2);
+                            } else {
+                                return;
+                            }
+                        }
+                        ow6Var.x = (Integer) d2.get(1);
+                    }
+                    ow6Var.w = (Integer) d2.get(0);
+                    return;
+                case 21:
+                    String str4 = ghc.a;
+                    String[] split2 = ((String) or5Var.get(0)).split("/", -1);
+                    int parseInt4 = Integer.parseInt(split2[0]);
+                    if (split2.length > 1) {
+                        num = Integer.valueOf(Integer.parseInt(split2[1]));
+                    }
+                    ow6Var.D = Integer.valueOf(parseInt4);
+                    ow6Var.E = num;
+                    return;
+                case 23:
+                    ow6Var.C = (CharSequence) or5Var.get(0);
+                    return;
+                default:
+                    return;
+            }
+        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && jqb.class == obj.getClass()) {
+                jqb jqbVar = (jqb) obj;
+                if (this.a.equals(jqbVar.a) && Objects.equals(this.b, jqbVar.b) && this.c.equals(jqbVar.c)) {
                     return true;
                 }
-            } else {
-                this.b = motionEvent.getX();
-                this.c = motionEvent.getY();
-                this.d = System.currentTimeMillis();
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
-    public final void c() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            ArrayList arrayList = this.f;
-            if (!arrayList.isEmpty()) {
-                arrayList.clear();
-                setSystemGestureExclusionRects(arrayList);
-            }
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        ViewGroup viewGroup;
-        super.invalidate();
-        kqb kqbVar = this.r;
-        if (kqbVar.i0 && (viewGroup = kqbVar.F) != null) {
-            viewGroup.invalidate();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        qbb qbbVar;
+    public final int hashCode() {
         int i;
-        char c;
-        int i2;
-        float f;
-        float f2;
-        int i3;
-        boolean isRtlCharAt;
-        a77 a77Var;
-        boolean isRtlCharAt2;
-        kqb kqbVar = this.r;
-        qbb qbbVar2 = kqbVar.m0;
-        OvershootInterpolator overshootInterpolator = kqbVar.c0;
-        RectF rectF = kqbVar.S;
-        RectF rectF2 = kqbVar.T;
-        mj2 mj2Var = kqbVar.a0;
-        if (kqbVar.w()) {
-            int M = hl.M(22.0f);
-            int i4 = kqbVar.x;
-            kqbVar.M();
-            fqb fqbVar = kqbVar.W;
-            Paint paint = this.a;
-            if (fqbVar != null) {
-                canvas.save();
-                int[] k = kqbVar.k();
-                f = 2.0f;
-                float f3 = k[1] + kqbVar.b;
-                c = 1;
-                float f4 = k[0] + kqbVar.a;
-                canvas.translate(f4, f3);
-                fqb fqbVar2 = kqbVar.W;
-                f2 = 8.0f;
-                if (fqbVar2 instanceof fc2) {
-                    a77Var = ((fc2) fqbVar2).getMessageObject();
-                } else {
-                    a77Var = null;
-                }
-                if (a77Var != null && a77Var.O3()) {
-                    paint.setColor(kqbVar.s(xrb.Nc));
-                } else {
-                    paint.setColor(kqbVar.s(xrb.mg));
-                }
-                int length = kqbVar.r(kqbVar.W, false).length();
-                int i5 = kqbVar.v;
-                if (i5 >= 0 && i5 <= length) {
-                    kqbVar.h(i5, mj2Var, false);
-                    Layout layout = (Layout) mj2Var.d;
-                    if (layout != null) {
-                        i2 = 0;
-                        int i6 = kqbVar.v - mj2Var.a;
-                        int length2 = layout.getText().length();
-                        if (i6 > length2) {
-                            i6 = length2;
-                        }
-                        int lineForOffset = layout.getLineForOffset(i6);
-                        float primaryHorizontal = layout.getPrimaryHorizontal(i6);
-                        qbbVar = qbbVar2;
-                        int lineBottom = (int) (layout.getLineBottom(lineForOffset) + mj2Var.b);
-                        float f5 = primaryHorizontal + mj2Var.c;
-                        Rect rect = (Rect) mj2Var.e;
-                        if (rect != null) {
-                            f5 = rect.right - kqbVar.a;
-                            lineBottom = rect.bottom - kqbVar.b;
-                            isRtlCharAt2 = false;
-                        } else {
-                            isRtlCharAt2 = layout.isRtlCharAt(kqbVar.v);
-                        }
-                        float f6 = lineBottom;
-                        float f7 = f3 + f6;
-                        if (f7 > kqbVar.d0 + i4 && f7 < kqbVar.F.getMeasuredHeight()) {
-                            if (!isRtlCharAt2) {
-                                canvas.save();
-                                canvas.translate(f5, f6);
-                                float interpolation = overshootInterpolator.getInterpolation(kqbVar.V);
-                                float f8 = M;
-                                float f9 = f8 / 2.0f;
-                                canvas.scale(interpolation, interpolation, f9, f9);
-                                this.e.reset();
-                                Path path = this.e;
-                                i = i4;
-                                Path.Direction direction = Path.Direction.CCW;
-                                path.addCircle(f9, f9, f9, direction);
-                                this.e.addRect(0.0f, 0.0f, f9, f9, direction);
-                                canvas.drawPath(this.e, paint);
-                                canvas.restore();
-                                float f10 = f4 + f5;
-                                rectF2.set(f10, f7 - f8, f10 + f8, f7 + f8);
-                                rectF2.inset(-hl.M(8.0f), -hl.M(8.0f));
-                                i3 = 1;
-                                canvas.restore();
-                            } else {
-                                i = i4;
-                                canvas.save();
-                                float f11 = M;
-                                canvas.translate(f5 - f11, f6);
-                                float interpolation2 = overshootInterpolator.getInterpolation(kqbVar.V);
-                                float f12 = f11 / 2.0f;
-                                canvas.scale(interpolation2, interpolation2, f12, f12);
-                                this.e.reset();
-                                Path path2 = this.e;
-                                Path.Direction direction2 = Path.Direction.CCW;
-                                path2.addCircle(f12, f12, f12, direction2);
-                                this.e.addRect(f12, 0.0f, f11, f12, direction2);
-                                canvas.drawPath(this.e, paint);
-                                canvas.restore();
-                                float f13 = f4 + f5;
-                                rectF2.set(f13 - f11, f7 - f11, f13, f7 + f11);
-                                rectF2.inset(-hl.M(8.0f), -hl.M(8.0f));
-                            }
-                        } else {
-                            i = i4;
-                            rectF2.setEmpty();
-                        }
-                        i3 = i2;
-                        canvas.restore();
-                    }
-                }
-                qbbVar = qbbVar2;
-                i = i4;
-                i2 = 0;
-                i3 = i2;
-                canvas.restore();
-            } else {
-                qbbVar = qbbVar2;
-                i = i4;
-                c = 1;
-                i2 = 0;
-                f = 2.0f;
-                f2 = 8.0f;
-                i3 = 0;
-            }
-            kqbVar.N();
-            if (kqbVar.W != null) {
-                canvas.save();
-                int[] k2 = kqbVar.k();
-                float f14 = k2[c] + kqbVar.b;
-                float f15 = k2[i2] + kqbVar.a;
-                canvas.translate(f15, f14);
-                boolean z = i2;
-                int length3 = kqbVar.r(kqbVar.W, z).length();
-                int i7 = kqbVar.u;
-                if (i7 >= 0 && i7 <= length3) {
-                    kqbVar.h(i7, mj2Var, z);
-                    Layout layout2 = (Layout) mj2Var.d;
-                    if (layout2 != null) {
-                        int i8 = kqbVar.u - mj2Var.a;
-                        int lineForOffset2 = layout2.getLineForOffset(i8);
-                        float primaryHorizontal2 = layout2.getPrimaryHorizontal(i8);
-                        int lineBottom2 = (int) (layout2.getLineBottom(lineForOffset2) + mj2Var.b);
-                        float f16 = primaryHorizontal2 + mj2Var.c;
-                        Rect rect2 = (Rect) mj2Var.e;
-                        if (rect2 != null) {
-                            f16 = rect2.left - kqbVar.a;
-                            lineBottom2 = rect2.bottom - kqbVar.b;
-                            isRtlCharAt = false;
-                        } else {
-                            isRtlCharAt = layout2.isRtlCharAt(kqbVar.u);
-                        }
-                        float f17 = lineBottom2;
-                        float f18 = f14 + f17;
-                        if (f18 > i + kqbVar.d0 && f18 < kqbVar.F.getMeasuredHeight()) {
-                            if (!isRtlCharAt) {
-                                canvas.save();
-                                float f19 = M;
-                                canvas.translate(f16 - f19, f17);
-                                float interpolation3 = overshootInterpolator.getInterpolation(kqbVar.V);
-                                float f20 = f19 / f;
-                                canvas.scale(interpolation3, interpolation3, f20, f20);
-                                this.e.reset();
-                                Path path3 = this.e;
-                                Path.Direction direction3 = Path.Direction.CCW;
-                                path3.addCircle(f20, f20, f20, direction3);
-                                this.e.addRect(f20, 0.0f, f19, f20, direction3);
-                                canvas.drawPath(this.e, paint);
-                                canvas.restore();
-                                float f21 = f15 + f16;
-                                rectF.set(f21 - f19, f18 - f19, f21, f18 + f19);
-                                rectF.inset(-hl.M(f2), -hl.M(f2));
-                                i3++;
-                            } else {
-                                canvas.save();
-                                canvas.translate(f16, f17);
-                                float interpolation4 = overshootInterpolator.getInterpolation(kqbVar.V);
-                                float f22 = M;
-                                float f23 = f22 / f;
-                                canvas.scale(interpolation4, interpolation4, f23, f23);
-                                this.e.reset();
-                                Path path4 = this.e;
-                                Path.Direction direction4 = Path.Direction.CCW;
-                                path4.addCircle(f23, f23, f23, direction4);
-                                this.e.addRect(0.0f, 0.0f, f23, f23, direction4);
-                                canvas.drawPath(this.e, paint);
-                                canvas.restore();
-                                float f24 = f15 + f16;
-                                rectF.set(f24, f18 - f22, f24 + f22, f18 + f22);
-                                rectF.inset(-hl.M(f2), -hl.M(f2));
-                            }
-                        } else {
-                            if (f18 > 0.0f && f18 - kqbVar.l() < kqbVar.F.getMeasuredHeight()) {
-                                i3++;
-                            }
-                            rectF.setEmpty();
-                        }
-                    }
-                }
-                canvas.restore();
-            }
-            if (Build.VERSION.SDK_INT >= 29) {
-                ArrayList arrayList = this.f;
-                arrayList.clear();
-                a(rectF);
-                a(rectF2);
-                setSystemGestureExclusionRects(arrayList);
-            }
-            if (i3 != 0 && kqbVar.i) {
-                if (!kqbVar.j) {
-                    kqbVar.M();
-                }
-                kqbVar.T(kqbVar.b0);
-                if (kqbVar.I != kqbVar.H || kqbVar.L != kqbVar.K) {
-                    invalidate();
-                }
-            }
-            if (!kqbVar.Q) {
-                hl.r(qbbVar);
-                hl.d3(qbbVar);
-            }
-            dm4 dm4Var = kqbVar.Y;
-            if (dm4Var != null) {
-                dm4Var.invalidateContentRect();
-                dm4 dm4Var2 = kqbVar.Y;
-                if (dm4Var2 != null) {
-                    dm4Var2.c();
-                }
-            }
-            if (kqbVar.k) {
-                invalidate();
-            }
+        int j = et2.j(527, 31, this.a);
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
         }
+        return this.c.hashCode() + ((j + i) * 31);
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jqb.onTouchEvent(android.view.MotionEvent):boolean");
+    public final String toString() {
+        return this.a + ": description=" + this.b + ": values=" + this.c;
     }
 }

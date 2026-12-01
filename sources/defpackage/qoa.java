@@ -1,98 +1,99 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
 import android.util.Log;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class qoa extends v15 {
-    public final boolean F;
-    public final ie4 G;
-    public final Bundle H;
-    public final Integer I;
+public final class qoa extends xkb implements gu4 {
+    public final byte a;
+    public boolean b;
+    public final uoa c;
 
-    public qoa(Context context, Looper looper, ie4 ie4Var, Bundle bundle, b25 b25Var, c25 c25Var) {
-        super(44, ie4Var, b25Var, c25Var, context, looper);
-        this.F = true;
-        this.G = ie4Var;
-        this.H = bundle;
-        this.I = (Integer) ie4Var.h;
+    public qoa(uoa uoaVar, dy2 dy2Var, byte b) {
+        super(2, dy2Var);
+        this.a = b;
+        this.c = uoaVar;
     }
 
-    public final void B(fad fadVar) {
-        GoogleSignInAccount googleSignInAccount;
-        try {
-            this.G.getClass();
-            Account account = new Account("<<default account>>", "com.google");
-            if ("<<default account>>".equals(account.name)) {
-                googleSignInAccount = x8b.a(this.h).b();
-            } else {
-                googleSignInAccount = null;
-            }
-            Integer num = this.I;
-            r0f.h(num);
-            pcd pcdVar = new pcd(2, account, num.intValue(), googleSignInAccount);
-            xbd xbdVar = (xbd) k();
-            ccd ccdVar = new ccd(1, pcdVar);
-            Parcel c = xbdVar.c();
-            kbd.b(c, ccdVar);
-            kbd.c(c, fadVar);
-            xbdVar.d(c, 12);
-        } catch (RemoteException e) {
-            Log.w("SignInClientImpl", "Remote service probably died when signIn is called");
-            try {
-                fadVar.U(new icd(1, new gt2(8, null, null), null));
-            } catch (RemoteException unused) {
-                Log.wtf("SignInClientImpl", "ISignInCallbacks#onSignInComplete should be executed from the same process, unexpected RemoteException.", e);
-            }
+    @Override
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        byte b = this.a;
+        uoa uoaVar = this.c;
+        switch (b) {
+            case 0:
+                return new qoa(uoaVar, dy2Var, (byte) 0);
+            default:
+                return new qoa(uoaVar, dy2Var, (byte) 1);
         }
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        gec gecVar = gec.a;
+        yy2 yy2Var = (yy2) obj;
+        dy2 dy2Var = (dy2) obj2;
+        switch (b) {
+            case 0:
+                return ((qoa) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
+            default:
+                return ((qoa) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.signin.internal.ISignInService");
-        if (queryLocalInterface instanceof xbd) {
-            return (xbd) queryLocalInterface;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        gec gecVar = gec.a;
+        Object obj2 = zy2.a;
+        uoa uoaVar = this.c;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        i3f.b(obj);
+                        return gecVar;
+                    }
+                    nmb.g("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                i3f.b(obj);
+                t07 t07Var = new t07(uoaVar.e.getData(), new poa(uoaVar, null), false, (byte) 29);
+                f93 f93Var = new f93(uoaVar, (byte) 2);
+                this.b = true;
+                if (t07Var.k(f93Var, this) == obj2) {
+                    return obj2;
+                }
+                return gecVar;
+            default:
+                boolean z2 = this.b;
+                try {
+                    if (z2) {
+                        if (z2) {
+                            i3f.b(obj);
+                        } else {
+                            nmb.g("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                    } else {
+                        i3f.b(obj);
+                        u83 u83Var = uoaVar.e;
+                        soa soaVar = new soa(uoaVar, null, (byte) 0);
+                        this.b = true;
+                        if (u83Var.a(soaVar, this) == obj2) {
+                            gecVar = obj2;
+                        }
+                    }
+                    return gecVar;
+                } catch (Exception e) {
+                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
+                    iea ieaVar = uoaVar.h;
+                    if (ieaVar != null) {
+                        uoaVar.d.getClass();
+                        uoaVar.h = iea.a(ieaVar, null, rwb.a(), null, 5);
+                        return gecVar;
+                    }
+                    uu5.e("localSessionData");
+                    throw null;
+                }
         }
-        return new k8d(iBinder, "com.google.android.gms.signin.internal.ISignInService", (byte) 1);
-    }
-
-    @Override
-    public final Bundle h() {
-        ie4 ie4Var = this.G;
-        boolean equals = this.h.getPackageName().equals((String) ie4Var.a);
-        Bundle bundle = this.H;
-        if (!equals) {
-            bundle.putString("com.google.android.gms.signin.internal.realClientPackageName", (String) ie4Var.a);
-        }
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.signin.internal.ISignInService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.signin.service.START";
-    }
-
-    @Override
-    public final boolean w() {
-        return this.F;
     }
 }

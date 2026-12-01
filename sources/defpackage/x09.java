@@ -1,72 +1,59 @@
 package defpackage;
+public abstract class x09 extends ga1 implements h06 {
+    public final boolean a;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-public final class x09 implements hq7 {
-    public static final x09 c;
-    public static final List d;
-    public boolean a;
-    public hk8 b;
-
-    static {
-        ?? obj = new Object();
-        obj.b = new hk8(obj, (byte) 20);
-        c = obj;
-        d = Arrays.asList(5, 10, 15, 30, 60);
-    }
-
-    public final void a() {
-        this.a = false;
-        if (qia.W0) {
-            ArrayList arrayList = new ArrayList(qia.v1);
-            Collections.sort(arrayList, new xo7((byte) 12));
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                pia piaVar = (pia) obj;
-                if (piaVar != qia.x1 && !piaVar.c && piaVar.d) {
-                    SharedPreferences.Editor edit = ef7.e1().edit();
-                    edit.putBoolean("proxy_enabled", true);
-                    piaVar.a.i(edit);
-                    edit.apply();
-                    qia.x1 = piaVar;
-                    lq7.e().k(lq7.D4, new Object[0]);
-                    lq7.e().k(lq7.F4, new Object[0]);
-                    ConnectionsManager.setProxySettings(true, qia.x1.a);
-                    return;
-                }
-            }
-        }
+    public x09(java.lang.Object r9, java.lang.Class r10, java.lang.String r11, java.lang.String r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x09.<init>(java.lang.Object, java.lang.Class, java.lang.String, java.lang.String, int):void");
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        hk8 hk8Var = this.b;
-        if (i == lq7.E4) {
-            boolean z = qia.a;
-            if (ef7.e1().getBoolean("proxy_enabled", false) && qia.x1 != null && qia.W0 && qia.v1.size() > 1 && this.a) {
-                a();
+    public final h06 getReflected() {
+        if (!this.a) {
+            e06 compute = compute();
+            if (compute != this) {
+                return (h06) compute;
             }
-        } else if (i == lq7.D4) {
-            hl.r(hk8Var);
-        } else if (i == lq7.T1 && i2 == wec.t0) {
-            boolean z2 = qia.a;
-            if (((ef7.e1().getBoolean("proxy_enabled", false) && qia.x1 != null) || qia.W0) && qia.v1.size() > 1) {
-                if (ConnectionsManager.getInstance(i2).getConnectionState() == 4) {
-                    if (!this.a) {
-                        hl.e3(hk8Var, ((Integer) d.get(qia.X0)).intValue() * 1000);
-                        return;
-                    }
-                    return;
-                }
-                hl.r(hk8Var);
-            }
+            throw new Error("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
         }
+        hic.f("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
+        return null;
+    }
+
+    @Override
+    public final e06 compute() {
+        if (this.a) {
+            return this;
+        }
+        return super.compute();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof x09) {
+            x09 x09Var = (x09) obj;
+            if (getOwner().equals(x09Var.getOwner()) && getName().equals(x09Var.getName()) && getSignature().equals(x09Var.getSignature()) && uu5.a(getBoundReceiver(), x09Var.getBoundReceiver())) {
+                return true;
+            }
+            return false;
+        } else if (!(obj instanceof h06)) {
+            return false;
+        } else {
+            return obj.equals(compute());
+        }
+    }
+
+    public final int hashCode() {
+        int hashCode = getName().hashCode();
+        return getSignature().hashCode() + ((hashCode + (getOwner().hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        e06 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        return "property " + getName() + " (Kotlin reflection is not available)";
     }
 }

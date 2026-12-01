@@ -1,7 +1,8 @@
 package defpackage;
-public final class c7d extends b7d {
-    @Override
-    public final void b() {
-        g(16);
+
+import android.view.Window;
+public abstract class c7d {
+    public static void a(Window.Callback callback, boolean z) {
+        callback.onPointerCaptureChanged(z);
     }
 }

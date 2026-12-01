@@ -1,27 +1,31 @@
 package defpackage;
-public final class cs5 implements Runnable {
-    public final byte a;
-    public final es5 b;
-    public final o48 c;
 
-    public cs5(es5 es5Var, o48 o48Var, byte b) {
-        this.a = b;
-        this.b = es5Var;
-        this.c = o48Var;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class cs5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public r69 c;
+    public LinearLayout d;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        o48 o48Var = this.c;
-        es5 es5Var = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new cs5(es5Var, o48Var, (byte) 1));
-                return;
-            default:
-                es5Var.i = o48Var.a;
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), 1073741824));
+    }
+
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        xtb.q(textView);
+        textView.setTextColor(i);
     }
 }

@@ -1,84 +1,45 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.RandomAccess;
-public final class dv4 extends AbstractList implements List, RandomAccess {
-    public final Object[] a;
-    public final ou4[] b;
-    public final zh4 c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class dv4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final gv4 b;
 
-    public dv4(List list, ou4[] ou4VarArr, zh4 zh4Var) {
-        this.a = list.toArray();
-        this.b = ou4VarArr;
-        this.c = zh4Var;
+    public dv4(gv4 gv4Var, byte b) {
+        this.a = b;
+        this.b = gv4Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        gv4 gv4Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                gv4Var.b.d = 0.0f;
+                gv4Var.e0 = null;
+                gv4Var.j(gv4Var.M);
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                gv4Var.b.d = 0.0f;
+                gv4Var.e0 = null;
+                gv4Var.j(gv4Var.M);
+                return;
+            case 2:
+                super.onAnimationEnd(animator);
+                gv4Var.b.d = 0.0f;
+                gv4Var.e0 = null;
+                gv4Var.j(gv4Var.M);
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                gv4Var.b.d = 0.0f;
+                gv4Var.e0 = null;
+                gv4Var.j(gv4Var.M);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final Object get(int i) {
-        Object[] objArr = this.a;
-        if (i < objArr.length) {
-            return objArr[i];
-        }
-        return this.c.M(this.b[i - objArr.length]);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        int binarySearch;
-        int i = 0;
-        while (true) {
-            Object[] objArr = this.a;
-            if (i < objArr.length) {
-                if (objArr[i] == obj) {
-                    return i;
-                }
-                i++;
-            } else if (obj instanceof uq6) {
-                ou4 O = this.c.O((uq6) obj);
-                ou4[] ou4VarArr = this.b;
-                if (O != null && (binarySearch = Arrays.binarySearch(ou4VarArr, O, ou4.k)) >= 0 && ou4VarArr[binarySearch] == O) {
-                    return objArr.length + binarySearch;
-                }
-                if (O != null) {
-                    for (int i2 = 0; i2 < ou4VarArr.length; i2++) {
-                        if (ou4VarArr[i2].a == O.a) {
-                            return objArr.length + i2;
-                        }
-                    }
-                    return -1;
-                }
-                return -1;
-            } else {
-                return -1;
-            }
-        }
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
-    }
-
-    @Override
-    public final int size() {
-        return this.a.length + this.b.length;
-    }
-
-    @Override
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
-        sb.append(this.a.length);
-        sb.append(" + ");
-        return jl9.k(sb, this.b.length, "]");
     }
 }

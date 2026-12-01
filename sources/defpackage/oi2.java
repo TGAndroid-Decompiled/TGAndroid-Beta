@@ -1,95 +1,51 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class oi2 implements cmc {
-    public final byte a;
-    public int b;
-    public final View c;
+import java.io.IOException;
+import java.io.InputStream;
+public final class oi2 extends InputStream {
+    public final n83 a;
+    public final byte[] b = new byte[1];
+    public long c;
 
-    public oi2(View view, byte b) {
-        this.a = b;
-        this.c = view;
-    }
-
-    @Override
-    public final void a(int i) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                nv8 nv8Var = (nv8) this.c;
-                ProfileActivity profileActivity = nv8Var.n;
-                int k = profileActivity.o0.E0.k(i);
-                if (this.b != k) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                nv8Var.a(z);
-                this.b = k;
-                if (profileActivity.r0 != null) {
-                    if (profileActivity.T0.y()) {
-                        hl.e3(new hk8(nv8Var, (byte) 11), 500L);
-                        return;
-                    } else {
-                        nv8Var.c();
-                        return;
-                    }
-                }
-                return;
+    public oi2(n83 n83Var, t83 t83Var) {
+        this.a = n83Var;
+        try {
+            this.c = n83Var.open(t83Var);
+        } catch (IOException e) {
+            nmb.h(e);
+            throw null;
         }
     }
 
     @Override
-    public final void b(float f, int i, int i2) {
-        n05 n05Var;
-        byte b = this.a;
-        View view = this.c;
-        switch (b) {
-            case 0:
-                if (i == ((tw8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    return;
-                }
-                return;
-            default:
-                n05Var = ((e) ((nv8) view).n).glassEngine;
-                n05Var.g();
-                return;
-        }
+    public final int available() {
+        return (int) this.c;
     }
 
     @Override
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                return;
-            default:
-                return;
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override
+    public final int read() {
+        n83 n83Var = this.a;
+        byte[] bArr = this.b;
+        int read = n83Var.read(bArr, 0, 1);
+        this.c--;
+        if (read == -1) {
+            return -1;
         }
+        return bArr[0] & 255;
     }
 
-    public final void d() {
-        tw8 tw8Var = (tw8) this.c;
-        if (tw8Var.x0 != null) {
-            int currentItem = tw8Var.getCurrentItem();
-            int k = tw8Var.x0.k(currentItem) + tw8Var.x0.j();
-            if (currentItem != k) {
-                tw8Var.x(k, false);
-            }
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
         }
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
+        int read = this.a.read(bArr, i, i2);
+        this.c -= read;
+        return read;
     }
 }

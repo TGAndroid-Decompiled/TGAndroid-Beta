@@ -1,31 +1,19 @@
 package defpackage;
+public final class t60 implements dv7 {
+    public static final t60 a = new Object();
+    public static final pc4 b = pc4.c("processName");
+    public static final pc4 c = pc4.c("pid");
+    public static final pc4 d = pc4.c("importance");
+    public static final pc4 e = pc4.c("defaultProcess");
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Set;
-public abstract class t60 {
-    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
-
-    public static void a(File file, ArrayList arrayList) {
-        File[] listFiles;
-        if (file != null && (listFiles = file.listFiles()) != null) {
-            for (File file2 : listFiles) {
-                if (file2.isDirectory()) {
-                    a(file2, arrayList);
-                } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
-                    arrayList.add(new s60(file2));
-                }
-            }
-        }
-    }
-
-    public static void b(File file) {
-        String absolutePath;
-        if (file == null || (absolutePath = file.getAbsolutePath()) == null) {
-            return;
-        }
-        a.remove(absolutePath);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        u03 u03Var = (u03) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.a(b, ((n90) u03Var).a);
+        n90 n90Var = (n90) u03Var;
+        ev7Var.e(c, n90Var.b);
+        ev7Var.e(d, n90Var.c);
+        ev7Var.d(e, n90Var.d);
     }
 }

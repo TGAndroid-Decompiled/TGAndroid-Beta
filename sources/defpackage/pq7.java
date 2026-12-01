@@ -1,12 +1,6 @@
 package defpackage;
-
-import android.app.Notification;
-import android.app.PendingIntent;
-public abstract class pq7 {
-    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
-        if (bool.booleanValue()) {
-            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
-        }
-        return mediaStyle;
+public final class pq7 extends mx4 {
+    public pq7(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
     }
 }

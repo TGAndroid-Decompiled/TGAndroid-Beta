@@ -1,21 +1,15 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public final class pxd {
-    public static final yrd b = new yrd((byte) 1);
-    public final dyd a;
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+public final class pxd extends PhantomReference {
+    public final Set a;
+    public final rv b;
 
-    public pxd() {
-        vzd vzdVar;
-        try {
-            vzdVar = (vzd) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            vzdVar = b;
-        }
-        vzd[] vzdVarArr = {yrd.b, vzdVar};
-        ?? obj = new Object();
-        obj.a = vzdVarArr;
-        Charset charset = ksd.a;
-        this.a = obj;
+    public pxd(rj2 rj2Var, ReferenceQueue referenceQueue, Set set, rv rvVar) {
+        super(rj2Var, referenceQueue);
+        this.a = set;
+        this.b = rvVar;
     }
 }

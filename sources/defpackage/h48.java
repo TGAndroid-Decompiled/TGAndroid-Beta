@@ -1,38 +1,54 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class h48 implements zac {
-    public final byte a;
-    public final int b;
-    public final ogc c;
-    public final nu0 d;
-    public final m48 e;
-    public final igc f;
-    public final boolean h;
-    public final boolean n;
-    public final o34 r;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class h48 implements TextWatcher {
+    public boolean a;
+    public final EditTextBoldCursor b;
+    public final String c;
+    public final h58 d;
 
-    public h48(int i, ogc ogcVar, nu0 nu0Var, m48 m48Var, igc igcVar, boolean z, boolean z2, o34 o34Var, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = ogcVar;
-        this.d = nu0Var;
-        this.e = m48Var;
-        this.f = igcVar;
-        this.h = z;
-        this.n = z2;
-        this.r = o34Var;
+    public h48(h58 h58Var, EditTextBoldCursor editTextBoldCursor, String str) {
+        this.d = h58Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
     }
 
     @Override
-    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        switch (this.a) {
-            case 0:
-                n48.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
-                return;
-            default:
-                n48.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
-                return;
+    public final void afterTextChanged(Editable editable) {
+        if (this.a) {
+            return;
         }
+        boolean z = true;
+        this.a = true;
+        int i = 0;
+        while (true) {
+            if (i < editable.length()) {
+                char charAt = editable.charAt(i);
+                if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && !((charAt >= '0' && charAt <= '9') || charAt == '-' || charAt == ' '))) {
+                    break;
+                }
+                i++;
+            } else {
+                z = false;
+                break;
+            }
+        }
+        this.a = false;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        if (z) {
+            editTextBoldCursor.setErrorText(ue6.M0(2131747168, null));
+        } else {
+            this.d.O0(editTextBoldCursor, this.c, editable, false);
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

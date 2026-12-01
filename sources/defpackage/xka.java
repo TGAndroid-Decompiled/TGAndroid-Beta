@@ -1,44 +1,107 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.util.SparseArray;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class xka implements sy9 {
-    public final yma a;
+public final class xka extends vr0 {
+    public final coa H;
 
-    public xka(yma ymaVar) {
-        this.a = ymaVar;
+    public xka(coa coaVar, Context context, e eVar, long j) {
+        super(context, eVar, j);
+        this.H = coaVar;
     }
 
     @Override
-    public final boolean T0(int i, View view) {
-        TLRPC.UserFull userFull;
-        TLRPC.ProfileTab profileTab;
-        yma ymaVar = this.a;
-        e eVar = ymaVar.y1;
-        if (eVar != null) {
-            boolean m0 = ymaVar.m0();
-            if (yma.Y(i, m0) != null) {
-                if (m0) {
-                    if (gd2.w(5, eVar.getMessagesController().M0(Long.valueOf(ymaVar.g1.id)))) {
-                        profileTab = ymaVar.g1.main_tab;
-                        if (profileTab != null || (i != yma.Z(profileTab) && ymaVar.V1 != i)) {
-                            jw5 K = jw5.K(eVar, view);
-                            K.Z(xrb.b0(hl.M(24.0f), xrb.w0(null, xrb.d6, false)));
-                            K.b(2131232800, xd6.M0(2131746341, null), new e74(this, m0, i, (byte) 4), false);
-                            K.c0();
-                            return true;
+    public final boolean c(z77 z77Var) {
+        char c;
+        coa coaVar = this.H;
+        SparseArray[] sparseArrayArr = coaVar.c1;
+        if (z77.B0(z77Var.k) == coaVar.m1) {
+            c = 0;
+        } else {
+            c = 1;
+        }
+        if (sparseArrayArr[c].indexOfKey(z77Var.e1()) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean e(z77 z77Var) {
+        char c;
+        int i;
+        int i2;
+        coa coaVar = this.H;
+        ArrayList arrayList = coaVar.Q0;
+        SparseArray[] sparseArrayArr = coaVar.c1;
+        if (z77Var != null) {
+            if (z77.B0(z77Var.k) == coaVar.m1) {
+                c = 0;
+            } else {
+                c = 1;
+            }
+            if (sparseArrayArr[c].indexOfKey(z77Var.e1()) < 0) {
+                if (sparseArrayArr[1].size() + sparseArrayArr[0].size() < 100) {
+                    sparseArrayArr[c].put(z77Var.e1(), z77Var);
+                    if (!z77Var.s(null, false)) {
+                        coaVar.d1++;
+                    }
+                    if (!coaVar.F1) {
+                        gl.u1(coaVar.y1.getParentActivity().getCurrentFocus());
+                        r7 r7Var = coaVar.o0;
+                        int i3 = 8;
+                        if (coaVar.d1 == 0) {
+                            i = 0;
+                        } else {
+                            i = 8;
                         }
+                        r7Var.setVisibility(i);
+                        r7 r7Var2 = coaVar.x0;
+                        if (r7Var2 != null) {
+                            if (coaVar.getClosestTab() != 8 && coaVar.getClosestTab() != 13) {
+                                i2 = 0;
+                            } else {
+                                i2 = 8;
+                            }
+                            r7Var2.setVisibility(i2);
+                        }
+                        r7 r7Var3 = coaVar.y0;
+                        if (r7Var3 != null) {
+                            r7Var3.setVisibility(8);
+                        }
+                        r7 r7Var4 = coaVar.z0;
+                        if (r7Var4 != null) {
+                            r7Var4.setVisibility(8);
+                        }
+                        r7 r7Var5 = coaVar.w0;
+                        if (r7Var5 != null) {
+                            if (coaVar.getClosestTab() != 8 && coaVar.getClosestTab() != 13) {
+                                i3 = 0;
+                            }
+                            r7Var5.setVisibility(i3);
+                        }
+                        coaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), false);
+                        AnimatorSet animatorSet = new AnimatorSet();
+                        ArrayList arrayList2 = new ArrayList();
+                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                            View view = (View) arrayList.get(i4);
+                            gl.y(view);
+                            arrayList2.add(ObjectAnimator.ofFloat(view, View.SCALE_Y, 0.1f, 1.0f));
+                        }
+                        animatorSet.playTogether(arrayList2);
+                        animatorSet.setDuration(250L);
+                        animatorSet.start();
+                        coaVar.e1 = false;
+                        coaVar.l1(true);
+                    } else {
+                        coaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
                     }
-                } else if (ymaVar.m1 == eVar.getUserConfig().e() && (userFull = ymaVar.h1) != null) {
-                    profileTab = userFull.main_tab;
-                    if (profileTab != null) {
-                    }
-                    jw5 K2 = jw5.K(eVar, view);
-                    K2.Z(xrb.b0(hl.M(24.0f), xrb.w0(null, xrb.d6, false)));
-                    K2.b(2131232800, xd6.M0(2131746341, null), new e74(this, m0, i, (byte) 4), false);
-                    K2.c0();
+                    j();
                     return true;
                 }
             }
@@ -47,125 +110,84 @@ public final class xka implements sy9 {
     }
 
     @Override
-    public final void a(float f) {
-        tla tlaVar;
+    public final boolean g(z77 z77Var) {
+        char c;
         int i;
         int i2;
-        tla tlaVar2;
-        yma ymaVar = this.a;
-        r7 r7Var = ymaVar.q0;
-        tla[] tlaVarArr = ymaVar.n0;
-        int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        if (i3 != 0 || tlaVarArr[1].getVisibility() == 0) {
-            if (ymaVar.k1) {
-                tlaVarArr[0].setTranslationX((-f) * tlaVar2.getMeasuredWidth());
-                tlaVarArr[1].setTranslationX(tlaVarArr[0].getMeasuredWidth() - (tlaVarArr[0].getMeasuredWidth() * f));
+        coa coaVar = this.H;
+        ArrayList arrayList = coaVar.Q0;
+        SparseArray[] sparseArrayArr = coaVar.c1;
+        if (z77Var != null) {
+            if (z77.B0(z77Var.k) == coaVar.m1) {
+                c = 0;
             } else {
-                tlaVarArr[0].setTranslationX(tlaVar.getMeasuredWidth() * f);
-                tlaVarArr[1].setTranslationX((tlaVarArr[0].getMeasuredWidth() * f) - tlaVarArr[0].getMeasuredWidth());
+                c = 1;
             }
-            ymaVar.T0(ymaVar.getTabProgress());
-            float U = ymaVar.U(f);
-            ymaVar.s0 = U;
-            ImageView imageView = ymaVar.u0;
-            int i4 = 4;
-            if (U != 0.0f && ymaVar.q() && !ymaVar.k0()) {
-                i = 0;
-            } else {
-                i = 4;
-            }
-            imageView.setVisibility(i);
-            if (r7Var != null && !ymaVar.q()) {
-                if (ymaVar.s0()) {
-                    i2 = 8;
-                } else {
-                    i2 = 4;
+            if (sparseArrayArr[c].indexOfKey(z77Var.e1()) >= 0) {
+                sparseArrayArr[c].remove(z77Var.e1());
+                if (!z77Var.s(null, false)) {
+                    coaVar.d1--;
                 }
-                ymaVar.setSearchItemVisibility(i2);
-                ymaVar.r0 = 0.0f;
-            } else {
-                ymaVar.r0 = ymaVar.V(f);
-                ymaVar.L1();
-            }
-            ymaVar.G1(false);
-            if (i3 == 0) {
-                tla tlaVar3 = tlaVarArr[0];
-                tlaVarArr[0] = tlaVarArr[1];
-                tlaVarArr[1] = tlaVar3;
-                tlaVar3.setVisibility(8);
-                if (r7Var != null && ymaVar.A0 == 2) {
-                    if (ymaVar.s0()) {
-                        i4 = 8;
+                if (sparseArrayArr[0].size() == 0 && sparseArrayArr[1].size() == 0) {
+                    gl.u1(coaVar.y1.getParentActivity().getCurrentFocus());
+                    sparseArrayArr[0].clear();
+                    sparseArrayArr[1].clear();
+                    r7 r7Var = coaVar.o0;
+                    int i3 = 8;
+                    if (coaVar.d1 == 0) {
+                        i = 0;
+                    } else {
+                        i = 8;
                     }
-                    ymaVar.setSearchItemVisibility(i4);
-                }
-                ymaVar.A0 = (byte) 0;
-                ymaVar.q1();
-            }
-        }
-    }
-
-    @Override
-    public final void c(int i, boolean z) {
-        yma ymaVar = this.a;
-        tla[] tlaVarArr = ymaVar.n0;
-        if (tlaVarArr[0].F == i) {
-            return;
-        }
-        zja zjaVar = ymaVar.c0;
-        if (zjaVar != null && i == 8) {
-            zjaVar.b.g(1.0f, 0);
-        }
-        tla tlaVar = tlaVarArr[1];
-        tlaVar.F = i;
-        tlaVar.setVisibility(0);
-        ymaVar.g0();
-        ymaVar.z1(true);
-        ymaVar.k1 = z;
-        ymaVar.S0();
-        ymaVar.j(!ymaVar.p0(i));
-        ymaVar.G1(true);
-    }
-
-    @Override
-    public final void e() {
-        int a;
-        int K0;
-        yma ymaVar = this.a;
-        tla[] tlaVarArr = ymaVar.n0;
-        int i = tlaVarArr[0].F;
-        if (i != 0) {
-            if (i != 1 && i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            a = hl.M(58.0f);
+                    r7Var.setVisibility(i);
+                    r7 r7Var2 = coaVar.x0;
+                    if (r7Var2 != null) {
+                        if (coaVar.getClosestTab() != 8 && coaVar.getClosestTab() != 13) {
+                            i2 = 0;
                         } else {
-                            a = hl.M(60.0f);
+                            i2 = 8;
                         }
+                        r7Var2.setVisibility(i2);
                     }
+                    r7 r7Var3 = coaVar.y0;
+                    if (r7Var3 != null) {
+                        r7Var3.setVisibility(8);
+                    }
+                    r7 r7Var4 = coaVar.z0;
+                    if (r7Var4 != null) {
+                        r7Var4.setVisibility(8);
+                    }
+                    r7 r7Var5 = coaVar.w0;
+                    if (r7Var5 != null) {
+                        if (coaVar.getClosestTab() != 8 && coaVar.getClosestTab() != 13) {
+                            i3 = 0;
+                        }
+                        r7Var5.setVisibility(i3);
+                    }
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                        View view = (View) arrayList.get(i4);
+                        gl.y(view);
+                        arrayList2.add(ObjectAnimator.ofFloat(view, View.SCALE_Y, 1.0f, 0.1f));
+                    }
+                    animatorSet.playTogether(arrayList2);
+                    animatorSet.setDuration(250L);
+                    animatorSet.start();
+                    coaVar.e1 = false;
+                    gl.e3(new j0a(this, (byte) 26), 20L);
                 } else {
-                    a = hl.M(100.0f);
+                    coaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
                 }
+                j();
+                return true;
             }
-            a = hl.M(56.0f);
-        } else {
-            a = dna.a(1);
         }
-        tla tlaVar = tlaVarArr[0];
-        int i2 = tlaVar.F;
-        bka bkaVar = tlaVar.x;
-        if (i2 == 0) {
-            K0 = (bkaVar.K0() / ymaVar.p1[0]) * a;
-        } else {
-            K0 = bkaVar.K0() * a;
-        }
-        if (K0 >= tlaVarArr[0].h.getMeasuredHeight() * 1.2f) {
-            my6 my6Var = tlaVarArr[0].E;
-            my6Var.b = 1;
-            my6Var.k(0, 0, false, false);
-            return;
-        }
-        tlaVarArr[0].h.B0(0);
+        return false;
+    }
+
+    @Override
+    public final int getStartedTrackingX() {
+        return this.H.C1;
     }
 }

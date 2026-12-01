@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class elf {
+
+import java.util.RandomAccess;
+public final class elf extends m3 implements RandomAccess {
 }

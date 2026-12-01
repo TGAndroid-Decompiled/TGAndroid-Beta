@@ -1,20 +1,39 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class foc implements RendererCommon.RendererEvents {
-    public final noc a;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Log;
+import android.view.View;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+public abstract class foc {
+    public static final Method a;
+    public static final boolean b;
 
-    public foc(noc nocVar) {
-        this.a = nocVar;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 27) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+        try {
+            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
+            a = declaredMethod;
+            if (!declaredMethod.isAccessible()) {
+                declaredMethod.setAccessible(true);
+            }
+        } catch (NoSuchMethodException unused) {
+            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
+        }
     }
 
-    @Override
-    public final void onFirstFrameRendered() {
-        hl.d3(new y1c(this, (byte) 27));
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        hl.d3(new jwa((byte) 12));
+    public static boolean a(View view) {
+        WeakHashMap weakHashMap = imc.a;
+        if (view.getLayoutDirection() == 1) {
+            return true;
+        }
+        return false;
     }
 }

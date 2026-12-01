@@ -1,17 +1,8 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class oe2 extends nub {
-    public final byte m2;
-
-    public oe2(Object obj, Bitmap bitmap, boolean z, byte b) {
-        super(obj, bitmap, z);
-        this.m2 = b;
-    }
-
+import android.content.DialogInterface;
+public final class oe2 implements DialogInterface.OnClickListener {
     @Override
-    public final boolean V0() {
-        byte b = this.m2;
-        return true;
+    public final void onClick(DialogInterface dialogInterface, int i) {
     }
 }

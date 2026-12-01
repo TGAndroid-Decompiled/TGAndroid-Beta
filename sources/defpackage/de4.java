@@ -1,16 +1,23 @@
 package defpackage;
+public final class de4 implements Runnable {
+    public final fe4 a;
+    public final long b;
+    public final int c;
+    public final byte d;
+    public final String e;
+    public final boolean f;
 
-import java.util.LinkedHashSet;
-public final class de4 {
-    public static final LinkedHashSet d = new LinkedHashSet();
-    public static final Object e = new Object();
-    public final lca a;
-    public final ws4 b;
-    public final us4 c;
+    public de4(fe4 fe4Var, long j, int i, int i2, String str, int i3) {
+        this.a = fe4Var;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = str;
+        this.f = i3;
+    }
 
-    public de4(lca lcaVar, ws4 ws4Var, us4 us4Var) {
-        this.a = lcaVar;
-        this.b = ws4Var;
-        this.c = us4Var;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.de4.run():void");
     }
 }

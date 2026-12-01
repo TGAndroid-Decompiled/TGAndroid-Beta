@@ -1,98 +1,26 @@
 package defpackage;
 
-import android.view.View;
+import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public interface az1 {
-    void B(float f, int i);
+public final class az1 extends ov1 {
+    public boolean Nd;
+    public final TLRPC.User Od;
+    public final TLRPC.User Pd;
+    public final long Qd;
 
-    void B1();
+    public az1(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
+        super(bundle);
+        this.Od = user;
+        this.Pd = user2;
+        this.Qd = j;
+    }
 
-    void C();
-
-    void C1(int i);
-
-    void D(boolean z);
-
-    void D1();
-
-    int E0();
-
-    void E1(boolean z);
-
-    TL_stories.StoryItem F0();
-
-    boolean H0(long j);
-
-    void H1(int i, int i2, int i3, long j, long j2, boolean z);
-
-    void J();
-
-    boolean L0();
-
-    void O1();
-
-    void P1();
-
-    ru1 R();
-
-    void R0(CharSequence charSequence, boolean z, boolean z2);
-
-    void S0();
-
-    void S1();
-
-    boolean T0();
-
-    void V();
-
-    void W0();
-
-    void X0();
-
-    void Z0();
-
-    void a();
-
-    void b1(View view, CharSequence charSequence, boolean z);
-
-    void d1(CharSequence charSequence);
-
-    void e();
-
-    boolean e0();
-
-    boolean e1();
-
-    void f0();
-
-    boolean g();
-
-    void g1();
-
-    void i0();
-
-    int j();
-
-    TLRPC.Peer l();
-
-    void m0();
-
-    void n();
-
-    void o(float f);
-
-    void o1();
-
-    void p(boolean z);
-
-    void s();
-
-    void w();
-
-    void x(CharSequence charSequence, boolean z, int i, int i2, long j);
-
-    TLRPC.TL_channels_sendAsPeers y();
-
-    void z0(int i);
+    @Override
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.Nd) {
+            this.Nd = true;
+            p31.b0(this).I(2131623990, ue6.a0(null, null, 2131751696, lgc.r(this.Od)), gl.O2(ue6.a0(null, null, 2131751697, lgc.r(this.Pd)), -1, 0, new ht(this, this.Qd, (byte) 6), null)).j();
+        }
+    }
 }

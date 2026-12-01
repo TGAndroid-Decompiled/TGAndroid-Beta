@@ -1,27 +1,26 @@
 package defpackage;
+
+import org.telegram.ui.StickersActivity;
 public final class v8b implements Runnable {
-    public final w8b a;
+    public final byte a;
+    public final StickersActivity b;
 
-    public v8b(w8b w8bVar) {
-        this.a = w8bVar;
-    }
-
-    public final void a() {
-        w8b w8bVar = this.a;
-        if (w8bVar.R) {
-            return;
-        }
-        w8bVar.R = true;
-        w8bVar.J.clear();
-        w8bVar.K.clear();
-        w8bVar.G.clear();
-        w8bVar.F.clear();
-        w8bVar.H.clear();
-        w8bVar.I.clear();
+    public v8b(StickersActivity stickersActivity, byte b) {
+        this.a = b;
+        this.b = stickersActivity;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v8b.run():void");
+        byte b = this.a;
+        StickersActivity stickersActivity = this.b;
+        switch (b) {
+            case 0:
+                stickersActivity.o0();
+                return;
+            default:
+                stickersActivity.n--;
+                return;
+        }
     }
 }

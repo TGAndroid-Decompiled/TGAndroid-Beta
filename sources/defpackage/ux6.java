@@ -1,71 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import java.util.HashMap;
-public abstract class ux6 extends ub9 {
-    public oy6 v;
-    public final ImageButton w;
-    public final MediaRouteVolumeSlider x;
-    public final cy6 y;
+import android.view.animation.Animation;
+import androidx.mediarouter.app.OverlayListView;
+import java.util.ArrayList;
+public final class ux6 implements Animation.AnimationListener {
+    public final byte a;
+    public final ey6 b;
 
-    public ux6(cy6 cy6Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
-        super(view);
-        int color;
-        int color2;
-        this.y = cy6Var;
-        this.w = imageButton;
-        this.x = mediaRouteVolumeSlider;
-        Context context = cy6Var.E;
-        Drawable a = svd.a(context, 2131232002);
-        if (hye.h(context)) {
-            a.setTint(context.getColor(2131099765));
-        }
-        imageButton.setImageDrawable(a);
-        if (hye.h(context)) {
-            color = context.getColor(2131099757);
-            color2 = context.getColor(2131099755);
-        } else {
-            color = context.getColor(2131099756);
-            color2 = context.getColor(2131099754);
-        }
-        mediaRouteVolumeSlider.a(color, color2);
+    public ux6(ey6 ey6Var, byte b) {
+        this.a = b;
+        this.b = ey6Var;
     }
 
-    public final void t(oy6 oy6Var) {
-        boolean z;
-        this.v = oy6Var;
-        int i = oy6Var.p;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void onAnimationEnd(Animation animation) {
+        switch (this.a) {
+            case 0:
+                this.b.j(true);
+                return;
+            default:
+                return;
         }
-        ImageButton imageButton = this.w;
-        imageButton.setActivated(z);
-        imageButton.setOnClickListener(new g6(this, (byte) 10));
-        oy6 oy6Var2 = this.v;
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
-        mediaRouteVolumeSlider.setTag(oy6Var2);
-        mediaRouteVolumeSlider.setMax(oy6Var.q);
-        mediaRouteVolumeSlider.setProgress(i);
-        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
     }
 
-    public final void u(boolean z) {
-        ImageButton imageButton = this.w;
-        if (imageButton.isActivated() == z) {
-            return;
+    @Override
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                ey6 ey6Var = this.b;
+                OverlayListView overlayListView = ey6Var.V;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    qy7 qy7Var = (qy7) obj;
+                    if (!qy7Var.j) {
+                        qy7Var.i = overlayListView.getDrawingTime();
+                        qy7Var.j = true;
+                    }
+                }
+                ey6Var.V.postDelayed(ey6Var.F0, ey6Var.y0);
+                return;
         }
-        imageButton.setActivated(z);
-        HashMap hashMap = this.y.O;
-        if (z) {
-            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
-        } else {
-            hashMap.remove(this.v.c);
-        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

@@ -1,49 +1,84 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class kx0 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final lx0 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class kx0 extends View {
+    public final Paint a;
+    public float b;
+    public int c;
+    public int d;
+    public final RectF e;
+    public final enc f;
+    public final int h;
+    public int n;
+    public int r;
 
-    public kx0(lx0 lx0Var, byte b) {
-        this.a = b;
-        this.b = lx0Var;
+    public kx0(Context context, enc encVar, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.e = new RectF();
+        this.n = -1;
+        this.r = -1;
+        this.f = encVar;
+        this.h = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lx0 lx0Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = lx0Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    lx0Var.h = null;
-                }
-                lq7.e().k(100, 512);
-                return;
-            case 1:
-                lx0Var.E = 0.0f;
-                nx0 nx0Var = lx0Var.H;
-                nx0Var.b.setTranslationX(0.0f);
-                nx0Var.c.invalidate();
-                return;
-            case 2:
-                nx0 nx0Var2 = lx0Var.H;
-                nx0Var2.O0 = true;
-                nx0Var2.b.setTranslationX(lx0Var.getMeasuredWidth());
-                nx0Var2.dismiss();
-                nx0Var2.c.invalidate();
-                return;
-            default:
-                nx0 nx0Var3 = lx0Var.H;
-                nx0Var3.b.setTranslationY(0.0f);
-                nx0Var3.f0();
-                nx0Var3.o0(nx0Var3.b.getTranslationY());
-                lx0Var.invalidate();
-                return;
+    public final void onDraw(Canvas canvas) {
+        int i;
+        RectF rectF;
+        int M;
+        gl.M(5.0f);
+        int i2 = this.n;
+        Paint paint = this.a;
+        if (i2 >= 0) {
+            paint.setColor((zsb.w0(null, i2, false) & 16777215) | (-1275068416));
+        } else {
+            if (zsb.B0().o()) {
+                i = -11184811;
+            } else {
+                i = -4473925;
+            }
+            paint.setColor(i);
         }
+        this.d = this.f.getCurrentItem();
+        int i3 = 0;
+        while (true) {
+            int i4 = this.h;
+            rectF = this.e;
+            if (i3 >= i4) {
+                break;
+            }
+            if (i3 != this.d) {
+                rectF.set(gl.M(11.0f) * i3, 0.0f, gl.M(5.0f) + M, gl.M(5.0f));
+                canvas.drawRoundRect(rectF, gl.M(2.5f), gl.M(2.5f), paint);
+            }
+            i3++;
+        }
+        int i5 = this.r;
+        if (i5 >= 0) {
+            paint.setColor(zsb.w0(null, i5, false));
+        } else {
+            paint.setColor(-14509328);
+        }
+        int M2 = gl.M(11.0f) * this.d;
+        if (this.b != 0.0f) {
+            if (this.c >= this.d) {
+                rectF.set(M2, 0.0f, (gl.M(11.0f) * this.b) + gl.M(5.0f) + M2, gl.M(5.0f));
+            } else {
+                rectF.set(rw6.B(1.0f, this.b, gl.M(11.0f), M2), 0.0f, gl.M(5.0f) + M2, gl.M(5.0f));
+            }
+        } else {
+            rectF.set(M2, 0.0f, gl.M(5.0f) + M2, gl.M(5.0f));
+        }
+        canvas.drawRoundRect(rectF, gl.M(2.5f), gl.M(2.5f), paint);
+    }
+
+    public void setCurrentPage(int i) {
+        this.d = i;
+        invalidate();
     }
 }

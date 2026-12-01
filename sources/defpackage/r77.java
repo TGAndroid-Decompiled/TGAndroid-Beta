@@ -1,56 +1,33 @@
 package defpackage;
-public final class r77 extends jb2 {
-    public int W;
-    public Runnable X;
-    public final v77 Y;
+public final class r77 {
+    public byte a;
+    public byte b;
+    public byte c;
+    public byte d;
+    public int e;
+    public float f;
+    public float g;
+    public boolean h;
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public float[] m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
 
-    public r77(v77 v77Var, fu fuVar, trb trbVar) {
-        super(null, fuVar, trbVar);
-        this.Y = v77Var;
-        this.W = -1;
-    }
-
-    @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            hl.r(runnable);
-        }
-        q77 q77Var = new q77(this, (byte) 0);
-        this.X = q77Var;
-        hl.d3(q77Var);
-        v77 v77Var = this.Y;
-        if (v77Var.W) {
-            v77Var.W = false;
-            hl.d3(new q77(this, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void V() {
-        b87 b87Var = this.Y.d0;
-        hl.r(b87Var.E);
-        b87Var.E.run();
-        if (this.W == -1) {
-            this.W = lq7.f(b87Var.x).p(null, this.W, false);
-        }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            hl.r(runnable);
-            this.X = null;
-        }
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            hl.r(runnable);
-        }
-        q77 q77Var = new q77(this, (byte) 2);
-        this.X = q77Var;
-        hl.d3(q77Var);
+    public final void a(float f, int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = (byte) i;
+        this.b = (byte) i2;
+        this.c = (byte) i3;
+        this.d = (byte) i4;
+        this.e = i5;
+        this.i = i5;
+        this.f = f;
+        this.l = (byte) i6;
     }
 }

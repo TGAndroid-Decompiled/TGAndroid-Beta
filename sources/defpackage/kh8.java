@@ -1,10 +1,32 @@
 package defpackage;
 
-import android.view.TextureView;
+import java.io.File;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 public interface kh8 {
-    TextureView R();
+    boolean a(int i);
 
-    void b0(a77 a77Var);
+    File b(int i);
 
-    void n(a77 a77Var);
+    String c(int i);
+
+    TLObject d(int i);
+
+    boolean e(int i);
+
+    TLRPC.PhotoSize f(TLObject tLObject, int[] iArr);
+
+    Object g();
+
+    TL_iv.PageBlock get(int i);
+
+    List getAll();
+
+    void h(TL_iv.PageBlock pageBlock);
+
+    CharSequence i(int i);
+
+    int j();
 }

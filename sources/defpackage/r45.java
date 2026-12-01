@@ -1,13 +1,13 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_wallet;
-public final class r45 implements AutoCloseable {
-    public TL_wallet.sendTransfer a;
-    public u45 b;
-    public byte[] c;
+import org.telegram.ui.Wallet.c;
+public final class r45 {
+    public final c a;
+    public final TL_wallet.walletTransaction b;
 
-    @Override
-    public final void close() {
-        this.b.close();
+    public r45(c cVar, TL_wallet.walletTransaction wallettransaction) {
+        this.a = cVar;
+        this.b = wallettransaction;
     }
 }

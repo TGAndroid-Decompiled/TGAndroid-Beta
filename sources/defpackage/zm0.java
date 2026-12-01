@@ -1,23 +1,31 @@
 package defpackage;
+
+import android.text.SpannableStringBuilder;
 public final class zm0 implements Runnable {
     public final byte a;
-    public final dn0 b;
+    public final SpannableStringBuilder b;
 
-    public zm0(dn0 dn0Var, byte b) {
+    public zm0(SpannableStringBuilder spannableStringBuilder, byte b) {
         this.a = b;
-        this.b = dn0Var;
+        this.b = spannableStringBuilder;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        dn0 dn0Var = this.b;
+        SpannableStringBuilder spannableStringBuilder = this.b;
         switch (b) {
             case 0:
-                dn0Var.dismiss();
+                p31 Y = p31.Y();
+                if (Y != null) {
+                    Y.Q(2131624029, 30, spannableStringBuilder).j();
+                    return;
+                }
                 return;
             default:
-                dn0Var.onBackPressed();
+                h31 I = zw7.h().I(2131623990, ue6.M0(2131749519, null), spannableStringBuilder);
+                I.u = true;
+                I.j();
                 return;
         }
     }

@@ -1,34 +1,70 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class lua implements TextWatcher {
-    public boolean a;
-    public final int b;
-    public final EditTextBoldCursor c;
-    public final nx7 d;
-    public final int[] e;
-    public final TextView f;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+public final class lua extends GestureDetector.SimpleOnGestureListener {
+    public final View a;
+    public final ArrayList b;
+    public final mua c;
+    public final yk0 d;
 
-    public lua(int i, EditTextBoldCursor editTextBoldCursor, nx7 nx7Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = nx7Var;
-        this.e = iArr;
-        this.f = textView;
+    public lua(yk0 yk0Var, View view, ArrayList arrayList, mua muaVar) {
+        this.d = yk0Var;
+        this.a = view;
+        this.b = arrayList;
+        this.c = muaVar;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lua.afterTextChanged(android.text.Editable):void");
+    public final boolean onDown(MotionEvent motionEvent) {
+        View view = this.a;
+        int scrollY = view.getScrollY() + ((int) motionEvent.getY());
+        int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
+        int paddingTop = scrollY - view.getPaddingTop();
+        yk0 yk0Var = this.d;
+        int i = x - yk0Var.b;
+        int i2 = paddingTop - yk0Var.c;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            if (((iua) obj).getBounds().contains(i, i2)) {
+                yk0Var.a = true;
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        yk0 yk0Var = this.d;
+        if (yk0Var.a) {
+            View view = this.a;
+            view.playSoundEffect(0);
+            yk0Var.a = false;
+            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
+            int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
+            int paddingTop = scrollY - view.getPaddingTop();
+            int i = x - yk0Var.b;
+            int i2 = paddingTop - yk0Var.c;
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                iua iuaVar = (iua) obj;
+                if (iuaVar.getBounds().contains(i, i2)) {
+                    this.c.e(iuaVar, i, i2);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

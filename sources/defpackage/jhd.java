@@ -1,50 +1,48 @@
 package defpackage;
+public final class jhd implements qid {
+    public final byte a;
 
-import j$.util.Objects;
-public final class jhd extends zfd {
-    public static final jhd w = new jhd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public jhd(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+    public jhd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object get(int i) {
-        xdf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final Class annotationType() {
+        return qid.class;
     }
 
     @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof qid) {
+                qid qidVar = (qid) obj;
+                if (this.a == qidVar.zza() && kid.a.equals(qidVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final int q() {
-        return this.s;
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (kid.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final int s() {
-        return 0;
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + kid.a + ')';
     }
 
     @Override
-    public final int size() {
-        return this.s;
+    public final int zza() {
+        return this.a;
     }
 
     @Override
-    public final Object[] v() {
-        return this.r;
+    public final kid zzb() {
+        return kid.a;
     }
 }

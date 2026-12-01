@@ -1,29 +1,48 @@
 package defpackage;
+public final class opf extends khf {
+    public static final opf r = new opf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import java.util.AbstractMap;
-public final class opf extends lgf {
-    public final aqf h;
-
-    public opf(aqf aqfVar) {
+    public opf(int i, Object[] objArr) {
         super((byte) 2);
-        this.h = aqfVar;
+        this.h = objArr;
+        this.n = i;
     }
 
     @Override
     public final Object get(int i) {
-        aqf aqfVar = this.h;
-        abf.a(i, aqfVar.r ? 1 : 0);
-        Object[] objArr = aqfVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
+        acf.a(i, this.n);
+        Object obj = this.h[i];
         obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
     }
 
     @Override
     public final int size() {
-        return this.h.r ? 1 : 0;
+        return this.n;
     }
 }

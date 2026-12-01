@@ -1,21 +1,21 @@
 package defpackage;
-public final class g64 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
+public final class g64 extends i64 {
+    public final jb1 c;
+    public final k64 d;
 
-    public g64(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
+    public g64(k64 k64Var, long j, jb1 jb1Var) {
+        super(j);
+        this.d = k64Var;
+        this.c = jb1Var;
     }
 
-    public g64(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    @Override
+    public final void run() {
+        this.c.C(this.d);
+    }
+
+    @Override
+    public final String toString() {
+        return super.toString() + this.c;
     }
 }

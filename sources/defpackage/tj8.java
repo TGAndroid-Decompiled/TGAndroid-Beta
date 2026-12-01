@@ -1,25 +1,20 @@
 package defpackage;
-public final class tj8 {
-    public static final String a;
-    public static final String b;
 
-    static {
-        String str = egc.a;
-        a = "0";
-        b = "1";
+import android.media.MediaRouter;
+public final class tj8 extends dz6 {
+    public final MediaRouter.RouteInfo a;
+
+    public tj8(MediaRouter.RouteInfo routeInfo) {
+        this.a = routeInfo;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof tj8)) {
-            return false;
-        }
-        throw null;
+    @Override
+    public final void f(int i) {
+        this.a.requestSetVolume(i);
     }
 
-    public final int hashCode() {
-        throw null;
+    @Override
+    public final void i(int i) {
+        this.a.requestUpdateVolume(i);
     }
 }

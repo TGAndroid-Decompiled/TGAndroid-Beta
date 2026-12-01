@@ -1,17 +1,36 @@
 package defpackage;
-public final class tge implements cu7 {
-    public static final tge a = new Object();
 
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
+import java.util.Iterator;
+public final class tge extends wee {
+    public final transient fhe s;
+    public final transient zge w;
+
+    public tge(fhe fheVar, zge zgeVar) {
+        super((byte) 5);
+        this.s = fheVar;
+        this.w = zgeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.s.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.w.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.w.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.s.h;
     }
 }

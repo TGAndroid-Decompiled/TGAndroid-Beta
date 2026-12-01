@@ -1,38 +1,31 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class tlc implements View.OnAttachStateChangeListener {
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        slc a;
-        ulc ulcVar = (ulc) view.getTag(2131296699);
-        if (ulcVar != null && (a = g7f.a(view, ulcVar)) != null) {
-            ArrayList arrayList = ulcVar.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((gc9) a.a.b).add((e05) obj);
-            }
-        }
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
+public final class tlc implements NativeLifecycleLock.NativePointerRunnable {
+    public final byte a;
+    public final VideoTrack b;
+    public final VideoSink c;
+
+    public tlc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        slc slcVar;
-        ulc ulcVar = (ulc) view.getTag(2131296699);
-        if (ulcVar != null && (slcVar = ulcVar.b) != null) {
-            ArrayList arrayList = ulcVar.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((gc9) slcVar.a.b).remove((e05) obj);
-            }
-            ulcVar.b = null;
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                VideoTrack.f(videoTrack, videoSink, j);
+                return;
+            default:
+                VideoTrack.g(videoTrack, videoSink, j);
+                return;
         }
     }
 }

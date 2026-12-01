@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class a5 extends zud {
+public abstract class a5 extends zvd {
 }

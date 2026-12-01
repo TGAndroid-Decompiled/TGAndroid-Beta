@@ -1,92 +1,58 @@
 package defpackage;
+public abstract class fhc {
+    public static final dhc a;
 
-import android.graphics.Bitmap;
-import android.media.AudioRecordingConfiguration;
-import java.io.InputStream;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class fhc implements Vector.TLDeserializer, fd, yj0, zzc {
-    public final byte a;
-
-    public fhc(byte b) {
-        this.a = b;
+    static {
+        dhc dhcVar;
+        if (dfc.e && dfc.d && !wj.a()) {
+            dhcVar = new dhc((byte) 1);
+        } else {
+            dhcVar = new dhc((byte) 0);
+        }
+        a = dhcVar;
     }
 
-    public static AudioRecordingConfiguration c(Object obj) {
-        return (AudioRecordingConfiguration) obj;
-    }
-
-    public static void d() {
-        throw new ClassCastException();
-    }
-
-    public static void e(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    public static void f(String str) {
-        throw new UnsupportedOperationException(str);
-    }
-
-    public static void g(String str, Throwable th) {
-        throw new RuntimeException(str, th);
-    }
-
-    public static void h(StringBuilder sb, Object obj) {
-        sb.append(obj);
-        throw new IllegalStateException(sb.toString());
-    }
-
-    @Override
-    public final Object a(Bitmap bitmap) {
+    public static int a(String str) {
+        int length = str.length();
         int i = 0;
-        switch (this.a) {
-            case 6:
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    Bitmap E = Utilities.E(Math.max(bitmap.getWidth() / 90.0f, bitmap.getHeight() / 120.0f), bitmap);
-                    E.setHasAlpha(false);
-                    return E;
-                }
-                return null;
-            case 7:
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    int height = bitmap.getHeight();
-                    i = Utilities.averageBitmapColor(bitmap, 0, (height * 9) / 10, bitmap.getWidth(), height);
-                    break;
-                }
-                break;
-            default:
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    i = Utilities.averageBitmapColor(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight() / 10);
-                    break;
-                }
-                break;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
         }
-        return Integer.valueOf(i);
-    }
-
-    @Override
-    public final InputStream b() {
-        return a.b.getResources().openRawResource(2131623998);
-    }
-
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.Int.TLDeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final void u(id idVar, int i) {
-        switch (this.a) {
-            case 5:
-                idVar.dismiss();
-                return;
-            default:
-                idVar.dismiss();
-                return;
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new ehc(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
+            }
         }
+        if (i2 >= length) {
+            return i2;
+        }
+        p5d.i(i2 + 4294967296L);
+        return 0;
     }
 }

@@ -1,85 +1,45 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.ui.LaunchActivity;
-public final class m28 extends Dialog {
-    public final FrameLayout a;
-    public final l28 b;
+import java.io.IOException;
+public class m28 extends IOException {
+    public final boolean a;
+    public final byte b;
 
-    public m28(LaunchActivity launchActivity) {
-        super(launchActivity, 2131755352);
-        hl.T(getWindow());
-        FrameLayout frameLayout = new FrameLayout(launchActivity);
-        this.a = frameLayout;
-        xr7 xr7Var = new xr7((byte) 21);
-        WeakHashMap weakHashMap = hlc.a;
-        zkc.i(frameLayout, xr7Var);
-        l28 l28Var = new l28(this, launchActivity);
-        this.b = l28Var;
-        frameLayout.addView(l28Var, rwe.e(-1, -1, 119));
+    public m28(String str, Exception exc, boolean z, int i) {
+        super(str, exc);
+        this.a = z;
+        this.b = i;
     }
 
-    public static void a(m28 m28Var) {
-        super.dismiss();
+    public static m28 a(String str, Exception exc) {
+        return new m28(str, exc, true, 1);
+    }
+
+    public static m28 b(String str, Exception exc) {
+        return new m28(str, exc, true, 4);
+    }
+
+    public static m28 c(String str) {
+        return new m28(str, null, true, 8);
+    }
+
+    public static m28 d(String str) {
+        return new m28(str, null, false, 1);
     }
 
     @Override
-    public final void dismiss() {
-        LaunchActivity launchActivity;
-        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-            launchActivity.moveTaskToBack(true);
+    public String getMessage() {
+        String str;
+        String message = super.getMessage();
+        if (message != null) {
+            str = message.concat(" ");
+        } else {
+            str = "";
         }
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        LaunchActivity launchActivity;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-                launchActivity.moveTaskToBack(true);
-            }
-            return true;
-        }
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public final void onBackPressed() {
-        LaunchActivity launchActivity;
-        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-            launchActivity.moveTaskToBack(true);
-        }
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(2131755178);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        FrameLayout frameLayout = this.a;
-        setContentView(frameLayout, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = 119;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.flags = i;
-        attributes.softInputMode = 16;
-        boolean z = g11.a;
-        attributes.flags = i | 8192;
-        hl.g2();
-        attributes.flags |= -2013198976;
-        window.setAttributes(attributes);
-        frameLayout.setSystemUiVisibility(256);
-        hl.j3(this, false);
+        StringBuilder sb = new StringBuilder(str);
+        sb.append("{contentIsMalformed=");
+        sb.append(this.a);
+        sb.append(", dataType=");
+        return jm9.k(sb, this.b, "}");
     }
 }

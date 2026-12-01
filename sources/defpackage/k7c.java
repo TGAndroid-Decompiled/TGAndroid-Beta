@@ -1,76 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-public final class k7c extends in {
-    public final Paint s;
-    public final s86 w;
-    public final m7c x;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+public final class k7c {
+    public final HashSet a = new HashSet();
+    public final HashMap b = new HashMap();
 
-    public k7c(m7c m7cVar, Context context) {
-        super(context, false, false, false);
-        this.x = m7cVar;
-        this.s = new Paint(1);
-        this.w = new s86();
+    public static String c(int i, String str) {
+        if (str.length() <= (i << 1) + 1) {
+            return str;
+        }
+        return str.substring(0, i) + "…" + str.substring(str.length() - i);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (xd6.a0) {
-            rectF = hl.P;
-            rectF.set(getWidth() - d(), (getHeight() - hl.M(18.0f)) / 2.0f, getWidth(), (hl.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = hl.P;
-            rectF.set(0.0f, (getHeight() - hl.M(18.0f)) / 2.0f, d(), (hl.M(18.0f) + getHeight()) / 2.0f);
+    public final String a(String str) {
+        if (str == null) {
+            return null;
         }
-        p7c p7cVar = this.x.n;
-        int i = xrb.Gj;
-        String[] strArr = p7c.R1;
-        int p1 = xrb.p1(0.1175f, xrb.v0(i, p7cVar.J0));
-        Paint paint = this.s;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF, hl.M(4.0f), hl.M(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
+        String str2 = (String) this.b.get(str);
+        if (str2 == null) {
+            return str;
         }
-        super.onDraw(canvas);
+        return str2;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        p7c p7cVar = this.x.n;
-        int action = motionEvent.getAction();
-        s86 s86Var = this.w;
-        if (action == 0) {
-            String[] strArr = p7c.R1;
-            w86 w86Var = new w86(null, p7cVar.J0, motionEvent.getX(), motionEvent.getY(), 0);
-            w86Var.d(xrb.p1(0.1175f, xrb.v0(xrb.Gj, p7cVar.J0)));
-            l86 b = w86Var.b();
-            if (xd6.a0) {
-                rectF = hl.P;
-                rectF.set(getWidth() - d(), (getHeight() - hl.M(18.0f)) / 2.0f, getWidth(), (hl.M(18.0f) + getHeight()) / 2.0f);
+    public final void b(int i, ArrayList arrayList) {
+        HashMap hashMap = new HashMap();
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            String str = (String) obj;
+            String c = c(i, str);
+            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                hashMap.put(c, arrayList2);
+            }
+            arrayList2.add(str);
+        }
+        for (ArrayList arrayList3 : hashMap.values()) {
+            if (arrayList3.size() == 1) {
+                String str2 = (String) arrayList3.get(0);
+                this.b.put(str2, c(i, str2));
             } else {
-                rectF = hl.P;
-                rectF.set(0.0f, (getHeight() - hl.M(18.0f)) / 2.0f, d(), (hl.M(18.0f) + getHeight()) / 2.0f);
+                b(i + 1, arrayList3);
             }
-            b.addRect(rectF, Path.Direction.CW);
-            s86Var.a(w86Var, null);
-            invalidate();
-            return true;
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (motionEvent.getAction() == 1) {
-                performClick();
-            }
-            s86Var.e(true);
-            invalidate();
-        }
-        return super.onTouchEvent(motionEvent);
     }
 }

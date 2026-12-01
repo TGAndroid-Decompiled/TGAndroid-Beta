@@ -1,67 +1,73 @@
 package defpackage;
 
-import android.location.Location;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class ve5 implements ga9, ze6 {
-    public final ze5 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.ProfileActivity;
+public final class ve5 extends RadialProgressView {
+    public final byte O = 2;
+    public final Paint P;
+    public final Object Q;
 
-    public ve5(ze5 ze5Var) {
-        this.a = ze5Var;
+    public ve5(ze5 ze5Var, Context context) {
+        super(context, null);
+        this.Q = ze5Var;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
     }
 
     @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        ze5 ze5Var = this.a;
-        Location location = ze5Var.V;
-        location.setLatitude(messageMedia.geo.lat);
-        location.setLongitude(messageMedia.geo._long);
-        ze5Var.U = messageMedia.address;
-    }
-
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        boolean z = view instanceof oqb;
-        ze5 ze5Var = this.a;
-        if (z) {
-            if (hl.I1(ze5Var)) {
-                df6 df6Var = new df6(4);
-                df6Var.m0 = 0L;
-                df6Var.M0 = new ve5(ze5Var);
-                ze5Var.presentFragment(df6Var);
-            } else {
+    public final void onDraw(Canvas canvas) {
+        byte b = this.O;
+        Object obj = this.Q;
+        Paint paint = this.P;
+        switch (b) {
+            case 0:
+                ze5 ze5Var = (ze5) obj;
+                ne0 ne0Var = ze5Var.b;
+                if (ne0Var.getImageReceiver().E() && ne0Var.getAlpha() > 0.0f) {
+                    paint.setAlpha((int) (ne0Var.getAlpha() * ne0Var.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                ze5Var.y.setProgressColor(yn2.o(-1, (int) (ne0Var.getAlpha() * ne0Var.getImageReceiver().i1 * 255.0f)));
+                super.onDraw(canvas);
                 return;
-            }
-        }
-        if ((view instanceof pob) && ze5Var.Q != 5) {
-            m8 m8Var = ze5Var.x;
-            if (m8Var == null || !m8Var.isShowing()) {
-                a70 a70Var = new a70(ze5Var.getParentActivity(), null, new yj3(ze5Var, (byte) 10), true, 1, null);
-                a70Var.u(ze5Var.X);
-                m8 m8Var2 = new m8((ActionBarPopupWindow$ActionBarPopupWindowLayout) a70Var.b, -2, -2);
-                ze5Var.x = m8Var2;
-                m8Var2.e = true;
-                m8Var2.c = (short) 220;
-                m8Var2.setOutsideTouchable(true);
-                ze5Var.x.setClippingEnabled(true);
-                ze5Var.x.setAnimationStyle(2131755192);
-                ze5Var.x.setFocusable(true);
-                ((ActionBarPopupWindow$ActionBarPopupWindowLayout) a70Var.b).measure(View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(hl.M(1000.0f), Integer.MIN_VALUE));
-                ze5Var.x.setInputMethodMode(2);
-                ze5Var.x.getContentView().setFocusableInTouchMode(true);
-                ze5Var.x.showAtLocation(ze5Var.getFragmentView(), 0, (int) (view.getX() + f), (int) ((((ActionBarPopupWindow$ActionBarPopupWindowLayout) a70Var.b).getMeasuredHeight() / 2.0f) + view.getY() + f2));
-                ze5Var.x.b();
-            }
+            case 1:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                xu8 xu8Var = profileActivity.f0;
+                if (xu8Var != null && xu8Var.getImageReceiver().E()) {
+                    paint.setAlpha((int) (profileActivity.f0.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
+                return;
+            default:
+                nga ngaVar = (nga) obj;
+                ne0 ne0Var2 = ngaVar.H;
+                if (ne0Var2 != null && ne0Var2.getImageReceiver().E()) {
+                    paint.setAlpha((int) (ngaVar.H.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
+                return;
         }
     }
 
-    @Override
-    public final boolean r(View view) {
-        return false;
+    public ve5(nga ngaVar, Context context) {
+        super(context, null);
+        this.Q = ngaVar;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
     }
 
-    @Override
-    public final void m(View view, float f, float f2) {
+    public ve5(ProfileActivity profileActivity, Context context) {
+        super(context, null);
+        this.Q = profileActivity;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
     }
 }

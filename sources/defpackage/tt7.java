@@ -1,17 +1,26 @@
 package defpackage;
 
-import android.view.View;
-public final class tt7 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
+import android.widget.ImageView;
+public final class tt7 extends spb {
+    public ImageView a0;
 
-    public tt7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = i3 - i;
+        if (ue6.a0) {
+            M = gl.M(17.0f);
+        } else {
+            M = i5 - gl.M(41.0f);
+        }
+        int D = vo8.D(24.0f, i4 - i2, 2);
+        this.a0.layout(M, D, gl.M(24.0f) + M, gl.M(24.0f) + D);
     }
 
     @Override
-    public final void onClick(android.view.View r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tt7.onClick(android.view.View):void");
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a0.measure(i, i2);
     }
 }

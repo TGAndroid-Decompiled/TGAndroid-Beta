@@ -1,98 +1,123 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class cfc extends LinearLayout implements qrb {
-    public final trb a;
-    public final ImageView b;
-    public final LinearLayout c;
-    public final TextView d;
-    public final TextView e;
-    public final ImageView f;
-    public boolean h;
-    public boolean n;
-    public int r;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
+public abstract class cfc {
+    public final Unsafe a;
 
-    public cfc(Context context, trb trbVar) {
-        super(context);
-        setOrientation(0);
-        this.a = trbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        addView(imageView, rwe.t(40, 40, 19, 12, 0, 12, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.c = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, hl.M(10.0f), 0, hl.M(10.0f));
-        addView(linearLayout, rwe.q(0, -2, 1.0f, 23, 0, 0, 32, 0));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = tn8.m(linearLayout, textView, rwe.t(-1, -2, 7, 0, 0, 0, 0), context);
-        this.e = m;
-        m.setTextSize(1, 13.0f);
-        linearLayout.addView(m, rwe.s(-1, -2, 7, 0.0f, 4.33f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.f = imageView2;
-        imageView2.setScaleType(scaleType);
-        addView(imageView2, rwe.t(40, 40, 21, 12, 0, 12, 0));
+    public double A(Object obj, long j) {
+        return this.a.getDouble(obj, j);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public byte B(long j, Object obj) {
+        return this.a.getByte(obj, j);
     }
 
-    @Override
-    public final void updateColors() {
-        int i;
-        int i2;
-        int i3;
-        if (this.n) {
-            i = xrb.q7;
-        } else if (this.h) {
-            i = xrb.n6;
-        } else {
-            i = xrb.G6;
-        }
-        trb trbVar = this.a;
-        int v0 = xrb.v0(i, trbVar);
-        int i4 = this.r;
-        ImageView imageView = this.f;
-        ImageView imageView2 = this.b;
-        if (v0 != i4 || imageView2.getColorFilter() == null || imageView.getColorFilter() == null) {
-            this.r = v0;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            imageView2.setColorFilter(new PorterDuffColorFilter(v0, mode));
-            imageView.setColorFilter(new PorterDuffColorFilter(v0, mode));
-        }
-        if (this.n) {
-            i2 = xrb.p7;
-        } else if (this.h) {
-            i2 = xrb.n6;
-        } else {
-            i2 = xrb.G6;
-        }
-        this.d.setTextColor(xrb.v0(i2, trbVar));
-        if (this.n) {
-            i3 = xrb.p7;
-        } else if (this.h) {
-            i3 = xrb.n6;
-        } else {
-            i3 = xrb.y6;
-        }
-        this.e.setTextColor(xrb.v0(i3, trbVar));
+    public boolean a(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public double b(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public float c(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public void d(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public void e(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void f(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void g(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public boolean h() {
+        Unsafe unsafe = this.a;
+        if (unsafe == null) {
+            return false;
+        }
+        try {
+            Class<?> cls = unsafe.getClass();
+            cls.getMethod("objectFieldOffset", Field.class);
+            cls.getMethod("arrayBaseOffset", Class.class);
+            cls.getMethod("arrayIndexScale", Class.class);
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getInt", Object.class, cls2);
+            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
+            cls.getMethod("getLong", Object.class, cls2);
+            cls.getMethod("putLong", Object.class, cls2, cls2);
+            cls.getMethod("getObject", Object.class, cls2);
+            cls.getMethod("putObject", Object.class, cls2, Object.class);
+            return true;
+        } catch (Throwable th) {
+            dfc.i(th);
+            return false;
+        }
+    }
+
+    public abstract boolean i();
+
+    public byte j(long j, Object obj) {
+        return this.a.getByte(obj, j);
+    }
+
+    public abstract double k(Object obj, long j);
+
+    public void l(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public abstract float p(Object obj, long j);
+
+    public boolean q(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float r(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public abstract void s(Object obj, long j, boolean z);
+
+    public double t(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public abstract void u(Object obj, long j, byte b);
+
+    public abstract void v(Object obj, long j, double d);
+
+    public abstract void w(Object obj, long j, float f);
+
+    public abstract boolean x(Object obj, long j);
+
+    public boolean y(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public float z(long j, Object obj) {
+        return this.a.getFloat(obj, j);
     }
 }

@@ -1,25 +1,44 @@
 package defpackage;
 
+import android.graphics.RectF;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class ku8 extends gg8 {
+public final class ku8 implements mi7, ev2 {
     public final ProfileActivity a;
+    public final TLRPC.User b;
 
-    public ku8(ProfileActivity profileActivity) {
+    public ku8(ProfileActivity profileActivity, TLRPC.User user) {
         this.a = profileActivity;
+        this.b = user;
     }
 
     @Override
-    public final void F() {
-        this.a.f0.getImageReceiver().v0(true, true);
+    public final void a() {
+        RectF rectF = ProfileActivity.Z6;
+        this.a.G2(this.b);
     }
 
     @Override
-    public final defpackage.ng8 M(defpackage.a77 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku8.M(a77, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ng8");
-    }
-
-    @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.r0.p(str, str2, z);
+    public final void i(boolean z) {
+        e eVar;
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (fragmentStack != null && fragmentStack.size() >= 2) {
+                eVar = (e) pp1.m(2, fragmentStack);
+            } else {
+                eVar = null;
+            }
+            if (eVar instanceof ov1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+            }
+        }
+        profileActivity.N1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(kr7.J2, Long.valueOf(profileActivity.i1), this.b, profileActivity.F2, Boolean.valueOf(z));
     }
 }

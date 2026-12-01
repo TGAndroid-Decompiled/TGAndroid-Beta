@@ -1,46 +1,37 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class ik1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
+import java.util.Arrays;
+public final class ik1 extends wo5 {
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final String[] e;
+    public final wo5[] f;
 
-    public ik1(char c, char c2) {
-        boolean z;
-        this.a = c2;
-        if (xt5.b(c, c2) <= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = z;
-        this.c = z ? c : c2;
+    public ik1(String str, boolean z, boolean z2, String[] strArr, wo5[] wo5VarArr) {
+        super("CTOC");
+        this.b = str;
+        this.c = z;
+        this.d = z2;
+        this.e = strArr;
+        this.f = wo5VarArr;
     }
 
-    @Override
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override
-    public final Object next() {
-        int i = this.c;
-        if (i == this.a) {
-            if (this.b) {
-                this.b = false;
-            } else {
-                d85.m();
-                return null;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ik1.class == obj.getClass()) {
+                ik1 ik1Var = (ik1) obj;
+                if (this.c == ik1Var.c && this.d == ik1Var.d && this.b.equals(ik1Var.b) && Arrays.equals(this.e, ik1Var.e) && Arrays.equals(this.f, ik1Var.f)) {
+                    return true;
+                }
+                return false;
             }
-        } else {
-            this.c = i + 1;
+            return false;
         }
-        return Character.valueOf((char) i);
+        return true;
     }
 
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final int hashCode() {
+        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
     }
 }

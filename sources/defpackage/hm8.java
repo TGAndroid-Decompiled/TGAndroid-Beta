@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class hm8 extends g3f {
+
+import org.telegram.tgnet.TLRPC;
+public interface hm8 {
+    void a(TLRPC.MessageMedia messageMedia);
 }

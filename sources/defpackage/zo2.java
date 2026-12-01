@@ -1,54 +1,40 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class zo2 implements TextWatcher {
-    public final byte a;
-    public final hp2 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class zo2 extends FrameLayout implements ssb {
+    public final ne0 a;
 
-    public zo2(hp2 hp2Var, byte b) {
-        this.a = b;
-        this.b = hp2Var;
+    public zo2(Context context) {
+        super(context);
+        ne0 ne0Var = new ne0(context);
+        this.a = ne0Var;
+        ne0Var.setRoundRadius(gl.M(20.0f));
+        addView(ne0Var, rxe.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        hp2 hp2Var = this.b;
-        switch (b) {
-            case 0:
-                String obj = editable.toString();
-                boolean isEmpty = TextUtils.isEmpty(hp2Var.L1);
-                hp2Var.L1 = obj;
-                hp2Var.z1.h(0L, hp2Var.o1, 0L, 0L, null, false, obj, isEmpty);
-                return;
-            default:
-                hp2Var.M1 = editable.toString();
-                hp2Var.A1.g3.O(true);
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = zsb.R0;
+        ne0 ne0Var = this.a;
+        is3.a(canvas, drawable, (ne0Var.getWidth() / 2.0f) + ne0Var.getLeft(), (ne0Var.getHeight() / 2.0f) + ne0Var.getTop(), ne0Var.getHeight());
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(136.0f), 1073741824));
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void updateColors() {
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

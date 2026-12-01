@@ -1,18 +1,35 @@
 package defpackage;
-
-import android.view.ViewGroup;
-public final class d1c extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
-
-    public d1c(d1c d1cVar) {
-        super((ViewGroup.MarginLayoutParams) d1cVar);
-        this.a = 0;
-        this.a = d1cVar.a;
+public enum d1c extends s1c {
+    public d1c() {
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
-    public d1c(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override
+    public final void c(czb czbVar, wk1 wk1Var) {
+        tyb tybVar = czbVar.m;
+        char d = wk1Var.d();
+        if (d != 0) {
+            if (d != '\'') {
+                nzb nzbVar = s1c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        tybVar.f.append(d);
+                        return;
+                    }
+                    czbVar.l(this);
+                    czbVar.j();
+                    czbVar.c = nzbVar;
+                    return;
+                }
+                czbVar.m(this);
+                czbVar.j();
+                czbVar.c = nzbVar;
+                return;
+            }
+            czbVar.c = s1c.w0;
+            return;
+        }
+        czbVar.m(this);
+        tybVar.f.append((char) 65533);
     }
 }

@@ -1,25 +1,33 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public interface p20 {
-    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class p20 implements Runnable {
+    public final byte a;
+    public final r20 b;
+    public final String c;
 
-    boolean a();
+    public p20(r20 r20Var, String str, byte b) {
+        this.a = b;
+        this.b = r20Var;
+        this.c = str;
+    }
 
-    ByteBuffer b();
-
-    void c(n20 n20Var);
-
-    void d(ByteBuffer byteBuffer);
-
-    l20 e(l20 l20Var);
-
-    void f();
-
-    long g(long j);
-
-    boolean isActive();
-
-    void reset();
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                r20 r20Var = this.b;
+                String str = this.c;
+                r20Var.f = null;
+                gl.d3(new p20(r20Var, str, (byte) 1));
+                return;
+            default:
+                r20 r20Var2 = this.b;
+                String str2 = this.c;
+                r20Var2.getClass();
+                Utilities.g.c(new q20(r20Var2, str2, new ArrayList(r20Var2.n.m2)));
+                return;
+        }
+    }
 }

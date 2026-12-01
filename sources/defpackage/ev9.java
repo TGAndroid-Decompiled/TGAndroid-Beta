@@ -1,11 +1,11 @@
 package defpackage;
-public final class ev9 extends bq4 {
+
+import java.util.function.IntSupplier;
+public final class ev9 implements IntSupplier {
+    public final int a;
+
     @Override
-    public final void g(np4 np4Var) {
-        mp4 a = np4Var.a();
-        a.Q = 0;
-        a.R = 0;
-        a.t = 8192;
-        super.g(new np4(a));
+    public final int getAsInt() {
+        return this.a;
     }
 }

@@ -1,20 +1,19 @@
 package defpackage;
-public interface vda {
-    void c(oca ocaVar, int i);
 
-    void d(oca ocaVar);
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class vda implements View.OnLongClickListener {
+    public final TLRPC.TL_authorization a;
+    public final zda b;
 
-    void e(oca ocaVar, int i);
+    public vda(zda zdaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = zdaVar;
+        this.a = tL_authorization;
+    }
 
-    void h(oca ocaVar);
-
-    void j(oca ocaVar, boolean z);
-
-    void l(oca ocaVar, int i);
-
-    void m(oca ocaVar, int i);
-
-    void p(oca ocaVar, String str);
-
-    void q(oca ocaVar, String str);
+    @Override
+    public final boolean onLongClick(View view) {
+        this.b.y0(this.a.country);
+        return true;
+    }
 }

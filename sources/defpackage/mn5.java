@@ -1,33 +1,58 @@
 package defpackage;
 
 import android.os.IBinder;
-import android.os.IInterface;
-public interface mn5 extends IInterface {
-    void A(long j, boolean z);
+import android.os.Parcel;
+import android.support.v4.media.session.PlaybackStateCompat;
+public final class mn5 implements on5 {
+    public IBinder a;
 
-    void D(long j, float f);
+    @Override
+    public final void C(kn5 kn5Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            obtain.writeStrongInterface(kn5Var);
+            this.a.transact(4, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 
-    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, on5 on5Var);
+    @Override
+    public final void F(kn5 kn5Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            obtain.writeStrongInterface(kn5Var);
+            this.a.transact(3, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 
-    void H(long j);
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 
-    void K(long j, int i, float f, float f2, int i2);
-
-    void L();
-
-    void M(long j, byte[] bArr);
-
-    void k(long j, float f, boolean z, boolean z2, boolean z3);
-
-    void l(long j, long j2, int i, byte[] bArr);
-
-    void r(long j);
-
-    void s(long j, byte[] bArr);
-
-    void u(long j, byte[] bArr);
-
-    void v(IBinder iBinder);
-
-    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
+    @Override
+    public final PlaybackStateCompat h() {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            this.a.transact(28, obtain, obtain2, 0);
+            obtain2.readException();
+            return (PlaybackStateCompat) yue.a(obtain2, PlaybackStateCompat.CREATOR);
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 }

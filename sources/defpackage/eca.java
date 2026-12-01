@@ -1,26 +1,19 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class eca implements yba {
-    public final byte a;
-    public final Object b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class eca implements RequestDelegate {
+    public final TLRPC.TL_stickers_createStickerSet a;
+    public final fca b;
 
-    public eca(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public eca(fca fcaVar, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet) {
+        this.b = fcaVar;
+        this.a = tL_stickers_createStickerSet;
     }
 
     @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ?? obj2 = new Object();
-                obj2.c = ((sx5) obj).create(obj2, obj2);
-                return obj2;
-            default:
-                return (Iterator) obj;
-        }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        gl.d3(new au8(this, tL_error, this.a, tLObject));
     }
 }

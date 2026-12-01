@@ -1,69 +1,51 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewConfiguration;
-public abstract class xp4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public wp4 e;
-    public wp4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
+import java.util.ArrayList;
+public final class xp4 implements su2 {
+    public final byte a;
+    public final Object b;
 
-    public xp4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
-    }
-
-    public final void a() {
-        wp4 wp4Var = this.f;
-        View view = this.d;
-        if (wp4Var != null) {
-            view.removeCallbacks(wp4Var);
-        }
-        wp4 wp4Var2 = this.e;
-        if (wp4Var2 != null) {
-            view.removeCallbacks(wp4Var2);
-        }
-    }
-
-    public abstract hoa b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        hoa b = b();
-        if (b != null && b.a()) {
-            b.dismiss();
-            return true;
-        }
-        return true;
+    public xp4(pu2 pu2Var, qu2 qu2Var) {
+        this.a = (byte) 3;
+        this.b = qu2Var;
     }
 
     @Override
-    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp4.onTouch(android.view.View, android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        wp4 wp4Var = this.e;
-        if (wp4Var != null) {
-            this.d.removeCallbacks(wp4Var);
+    public final void accept(Object obj) {
+        switch (this.a) {
+            case 0:
+                yp4 yp4Var = (yp4) obj;
+                if (yp4Var == null) {
+                    yp4Var = new yp4(-3);
+                }
+                ((t07) this.b).O(yp4Var);
+                return;
+            case 1:
+                yp4 yp4Var2 = (yp4) obj;
+                synchronized (zp4.c) {
+                    rqa rqaVar = zp4.d;
+                    ArrayList arrayList = (ArrayList) rqaVar.get((String) this.b);
+                    if (arrayList != null) {
+                        rqaVar.remove((String) this.b);
+                        for (int i = 0; i < arrayList.size(); i++) {
+                            ((su2) arrayList.get(i)).accept(yp4Var2);
+                        }
+                        return;
+                    }
+                    return;
+                }
+            case 2:
+                ArrayList arrayList2 = new ArrayList();
+                ((mi0) ((ng0) this.b).b).b((ri0) obj, arrayList2);
+                return;
+            default:
+                ((qu2) this.b).d((ri0) obj);
+                return;
         }
     }
 
-    @Override
-    public final void onViewAttachedToWindow(View view) {
+    public xp4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

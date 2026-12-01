@@ -1,58 +1,37 @@
 package defpackage;
-public final class yfd extends igd {
-    public final transient igd r;
 
-    public yfd(igd igdVar) {
+import java.util.Iterator;
+public final class yfd extends nrf {
+    public final transient kgd h;
+    public final transient agd n;
+
+    public yfd(kgd kgdVar, agd agdVar) {
         super((byte) 3);
-        this.r = igdVar;
+        this.h = kgdVar;
+        this.n = agdVar;
     }
 
     @Override
     public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override
-    public final Object get(int i) {
-        igd igdVar = this.r;
-        mdf.a(i, igdVar.size());
-        return igdVar.get((igdVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        igd igdVar = this.r;
-        int lastIndexOf = igdVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        return (igdVar.size() - 1) - lastIndexOf;
+        return false;
     }
 
     @Override
-    public final int lastIndexOf(Object obj) {
-        igd igdVar = this.r;
-        int indexOf = igdVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
-        }
-        return (igdVar.size() - 1) - indexOf;
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final igd y() {
-        return this.r;
-    }
-
-    @Override
-    public final igd subList(int i, int i2) {
-        igd igdVar = this.r;
-        mdf.b(i, i2, igdVar.size());
-        return igdVar.subList(igdVar.size() - i2, igdVar.size() - i).y();
+        this.h.getClass();
+        return 1;
     }
 }

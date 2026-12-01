@@ -1,49 +1,42 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class cz6 {
-    public final w07 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final bz6 e;
-    public final Bundle f;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executor;
+public abstract class cz6 extends dz6 {
+    public final Object a = new Object();
+    public Executor b;
+    public eo3 c;
+    public hy6 d;
+    public ArrayList e;
 
-    public cz6(w07 w07Var, int i, int i2, boolean z, bz6 bz6Var, Bundle bundle) {
-        this.a = w07Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = bz6Var;
-        this.f = bundle;
+    public String j() {
+        return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof cz6)) {
-            return false;
+    public String k() {
+        return null;
+    }
+
+    public final void l(hy6 hy6Var, ArrayList arrayList) {
+        if (hy6Var != null) {
+            synchronized (this.a) {
+                Executor executor = this.b;
+                if (executor != null) {
+                    executor.execute(new az6(this, this.c, hy6Var, arrayList, (byte) 1));
+                } else {
+                    this.d = hy6Var;
+                    this.e = new ArrayList(arrayList);
+                }
+            }
+            return;
         }
-        if (this == obj) {
-            return true;
-        }
-        cz6 cz6Var = (cz6) obj;
-        bz6 bz6Var = cz6Var.e;
-        bz6 bz6Var2 = this.e;
-        if (bz6Var2 == null && bz6Var == null) {
-            return this.a.equals(cz6Var.a);
-        }
-        return Objects.equals(bz6Var2, bz6Var);
+        p5d.j("groupRoute must not be null");
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.e, this.a);
-    }
+    public abstract void m(String str);
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
-        w07 w07Var = this.a;
-        sb.append(w07Var.a.a);
-        sb.append(", uid=");
-        return jl9.k(sb, w07Var.a.c, "}");
-    }
+    public abstract void n(String str);
+
+    public abstract void o(List list);
 }

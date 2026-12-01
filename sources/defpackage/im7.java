@@ -1,41 +1,61 @@
 package defpackage;
-public final class im7 implements va1, rsc {
-    public final xa1 a;
-    public final jm7 b;
 
-    public im7(jm7 jm7Var, xa1 xa1Var) {
-        this.b = jm7Var;
-        this.a = xa1Var;
+import android.os.ParcelFileDescriptor;
+import androidx.datastore.core.NativeSharedCounter;
+import java.io.File;
+import java.io.IOException;
+public final class im7 extends c26 implements qt4 {
+    public final byte b;
+    public final lm7 c;
+
+    public im7(lm7 lm7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = lm7Var;
     }
 
     @Override
-    public final void a(z2a z2aVar, int i) {
-        this.a.a(z2aVar, i);
-    }
-
-    @Override
-    public final sy5 b(Object obj, mt4 mt4Var) {
-        jm7 jm7Var = this.b;
-        wa1 wa1Var = new wa1(jm7Var, this);
-        sy5 E = this.a.E((edc) obj, wa1Var);
-        if (E != null) {
-            jm7.h.set(jm7Var, null);
+    public final Object invoke() {
+        ParcelFileDescriptor parcelFileDescriptor;
+        byte b = this.b;
+        lm7 lm7Var = this.c;
+        switch (b) {
+            case 0:
+                System.loadLibrary("datastore_shared_counter");
+                String str = lm7Var.e;
+                File file = new File(lm7Var.b.getAbsolutePath() + str);
+                lm7.f(file);
+                try {
+                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
+                    try {
+                        int fd = parcelFileDescriptor.getFd();
+                        NativeSharedCounter nativeSharedCounter = tja.b;
+                        if (nativeSharedCounter.nativeTruncateFile(fd) == 0) {
+                            long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
+                            if (nativeCreateSharedCounter >= 0) {
+                                tja tjaVar = new tja(nativeCreateSharedCounter);
+                                parcelFileDescriptor.close();
+                                return tjaVar;
+                            }
+                            throw new IOException("Failed to mmap counter file");
+                        }
+                        throw new IOException("Failed to truncate counter file");
+                    } catch (Throwable th) {
+                        th = th;
+                        if (parcelFileDescriptor != null) {
+                            parcelFileDescriptor.close();
+                        }
+                        throw th;
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    parcelFileDescriptor = null;
+                }
+            default:
+                String str2 = lm7Var.d;
+                File file2 = new File(lm7Var.b.getAbsolutePath() + str2);
+                lm7.f(file2);
+                return file2;
         }
-        return E;
-    }
-
-    @Override
-    public final void e(Object obj) {
-        this.a.e(obj);
-    }
-
-    @Override
-    public final xx2 getContext() {
-        return this.a.e;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
     }
 }

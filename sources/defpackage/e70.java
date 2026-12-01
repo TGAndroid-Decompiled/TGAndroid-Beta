@@ -1,10 +1,10 @@
 package defpackage;
-public final class e70 implements cu7 {
-    public static final e70 a = new Object();
-    public static final ub4 b = new ub4("storageMetrics", b00.n(b00.m(c09.class, new vx(1))));
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class e70 implements RequestDelegate {
     @Override
-    public final void a(Object obj, Object obj2) {
-        ((du7) obj2).a(b, ((t15) obj).a);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

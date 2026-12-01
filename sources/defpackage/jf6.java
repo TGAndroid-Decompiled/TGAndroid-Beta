@@ -1,41 +1,62 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class jf6 implements RequestDelegate {
+public final class jf6 implements Runnable {
     public final byte a;
-    public final rf6 b;
+    public final ag6 b;
 
-    public jf6(rf6 rf6Var, byte b) {
+    public jf6(ag6 ag6Var, byte b) {
         this.a = b;
-        this.b = rf6Var;
+        this.b = ag6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        rf6 rf6Var = this.b;
+        ag6 ag6Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error == null) {
-                    rf6Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                ag6Var.t0();
                 return;
             case 1:
-                if (tL_error == null) {
-                    rf6Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                sm5 sm5Var = ag6Var.G;
+                if (sm5Var != null) {
+                    ag6Var.F.h(sm5Var);
+                    ag6Var.G = null;
                     return;
                 }
                 return;
-            default:
-                if (tLObject instanceof TLRPC.TL_messages_affectedMessages) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    rf6Var.getMessagesController().W3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
-                    return;
+            case 2:
+                ag6Var.w0();
+                return;
+            case 3:
+                ag6Var.getLocationController().o(0, ag6Var.m0, true);
+                ag6Var.y = false;
+                return;
+            case 4:
+                m35 m35Var = ag6Var.F;
+                if (m35Var != null) {
+                    m35Var.n(gl.M(70.0f), 0, gl.M(70.0f), ag6Var.n0());
                 }
-                rf6Var.getClass();
+                if (!ag6Var.O.getRadiusSet()) {
+                    double d = ag6Var.M;
+                    int i = (d > 0.0d ? 1 : (d == 0.0d ? 0 : -1));
+                    jl4 jl4Var = ag6Var.L;
+                    if (i > 0) {
+                        jl4Var.C(d);
+                    } else if (jl4Var != null) {
+                        jl4Var.z();
+                        ag6Var.L = null;
+                    }
+                }
+                ag6Var.O = null;
+                return;
+            case 5:
+                ag6Var.C0();
+                return;
+            case 6:
+                ag6Var.C0();
+                return;
+            default:
+                gl.d3(new jf6(ag6Var, (byte) 1));
                 return;
         }
     }

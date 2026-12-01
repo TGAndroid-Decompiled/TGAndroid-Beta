@@ -1,47 +1,95 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class hj2 extends FrameLayout {
-    public final View a;
-    public final TextView b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class hj2 implements cnc {
+    public final byte a;
+    public int b;
+    public final View c;
 
-    public hj2(Activity activity) {
-        super(activity);
-        View view = new View(activity);
-        this.a = view;
-        int M = hl.M(4.0f);
-        int i = xrb.Fi;
-        int w0 = xrb.w0(null, i, false);
-        int i2 = xrb.Hi;
-        int w02 = xrb.w0(null, i2, false);
-        Drawable i0 = xrb.i0(M, M, M, M, w0, w02, w02);
-        rsb M2 = vsb.M(i);
-        rsb M3 = vsb.M(i2);
-        view.setBackground(i0);
-        vsb.j(view, i0, M2, M3, null);
-        addView(view, rwe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(17);
-        se4.x(textView, xrb.Ji, null, 1, 14.0f);
-        addView(textView, rwe.e(-2, -2, 17));
+    public hj2(View view, byte b) {
+        this.a = b;
+        this.c = view;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(80.0f), 1073741824));
+    public final void a(int i) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                nw8 nw8Var = (nw8) this.c;
+                ProfileActivity profileActivity = nw8Var.n;
+                int k = profileActivity.o0.E0.k(i);
+                if (this.b != k) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                nw8Var.a(z);
+                this.b = k;
+                if (profileActivity.r0 != null) {
+                    if (profileActivity.T0.y()) {
+                        gl.e3(new xi8(nw8Var, (byte) 15), 500L);
+                        return;
+                    } else {
+                        nw8Var.c();
+                        return;
+                    }
+                }
+                return;
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void b(float f, int i, int i2) {
+        j15 j15Var;
+        byte b = this.a;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                if (i == ((tx8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                    d();
+                    return;
+                }
+                return;
+            default:
+                j15Var = ((e) ((nw8) view).n).glassEngine;
+                j15Var.g();
+                return;
+        }
+    }
+
+    @Override
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    d();
+                }
+                this.b = i;
+                return;
+            default:
+                return;
+        }
+    }
+
+    public final void d() {
+        tx8 tx8Var = (tx8) this.c;
+        if (tx8Var.x0 != null) {
+            int currentItem = tx8Var.getCurrentItem();
+            int k = tx8Var.x0.k(currentItem) + tx8Var.x0.j();
+            if (currentItem != k) {
+                tx8Var.x(k, false);
+            }
+        }
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(int i) {
     }
 }

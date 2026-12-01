@@ -1,29 +1,25 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class ia4 implements va4, rp5 {
-    public final ra4 a;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class ia4 extends bdc {
+    public static final int b = 0;
 
-    public ia4(ra4 ra4Var) {
-        this.a = ra4Var;
+    static {
+        bdc.h(new bdc());
     }
 
     @Override
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (z && !z2) {
-            ra4 ra4Var = this.a;
-            if (ra4Var.S >= 1.0f) {
-                ra4Var.post(new ha4(ra4Var, (byte) 1));
-            }
-        }
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        ja4 ja4Var = (ja4) view;
+        ja4Var.a((TLRPC.StickerSetCovered) cdcVar.H, z, cdcVar.u, false);
+        ja4Var.f.a(cdcVar.u, false);
+        ja4Var.setAddOnClickListener(cdcVar.E);
     }
 
     @Override
-    public final void t(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void G(int i, Drawable drawable) {
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        return new ja4(context, vsbVar);
     }
 }

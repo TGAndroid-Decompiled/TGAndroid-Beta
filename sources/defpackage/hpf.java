@@ -1,11 +1,7 @@
 package defpackage;
-public abstract class hpf {
-    public static final int a = 0;
 
-    static {
-        try {
-            gpf gpfVar = (gpf) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-    }
+import java.util.List;
+import java.util.RandomAccess;
+public interface hpf extends List, RandomAccess {
+    hpf zzg(int i);
 }

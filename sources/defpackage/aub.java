@@ -1,26 +1,35 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class aub extends dia {
-    public final cub U2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.s;
+public final class aub extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ThemeEditorView b;
 
-    public aub(cub cubVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.U2 = cubVar;
+    public aub(ThemeEditorView themeEditorView, byte b) {
+        this.a = b;
+        this.b = themeEditorView;
     }
 
     @Override
-    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        int m = ik6Var.m();
-        nub nubVar = this.U2.a;
-        if (m == 1) {
-            nubVar.n0.m(((TLRPC.Dialog) ik6Var.n(0)).id, Integer.valueOf(i), 61);
-        } else {
-            nubVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(ik6Var.m()), null, null);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ThemeEditorView themeEditorView = this.b;
+        switch (b) {
+            case 0:
+                s sVar = themeEditorView.c;
+                if (sVar != null) {
+                    sVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
+                    return;
+                }
+                return;
+            default:
+                zsb.v1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
+                return;
         }
     }
 }

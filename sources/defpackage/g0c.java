@@ -1,35 +1,67 @@
 package defpackage;
-public enum g0c extends p0c {
+public enum g0c extends s1c {
     public g0c() {
-        super("DoctypeSystemIdentifier_doubleQuoted", 62);
+        super("BeforeAttributeValue", 36);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        qxb qxbVar = zxbVar.m;
-        char d = kk1Var.d();
+    public final void c(czb czbVar, wk1 wk1Var) {
+        char d = wk1Var.d();
+        k0c k0cVar = s1c.d0;
         if (d != 0) {
-            if (d != '\"') {
-                kyb kybVar = p0c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        qxbVar.g.append(d);
-                        return;
+            if (d != ' ') {
+                if (d != '\"') {
+                    if (d != '`') {
+                        nzb nzbVar = s1c.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                if (d != '&') {
+                                    if (d != '\'') {
+                                        switch (d) {
+                                            case '<':
+                                            case '=':
+                                                break;
+                                            case '>':
+                                                czbVar.m(this);
+                                                czbVar.k();
+                                                czbVar.c = nzbVar;
+                                                return;
+                                            default:
+                                                wk1Var.q();
+                                                czbVar.c = k0cVar;
+                                                return;
+                                        }
+                                    } else {
+                                        czbVar.c = s1c.c0;
+                                        return;
+                                    }
+                                } else {
+                                    wk1Var.q();
+                                    czbVar.c = k0cVar;
+                                    return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            czbVar.l(this);
+                            czbVar.k();
+                            czbVar.c = nzbVar;
+                            return;
+                        }
                     }
-                    zxbVar.l(this);
-                    zxbVar.j();
-                    zxbVar.c = kybVar;
+                    czbVar.m(this);
+                    czbVar.i.v(d);
+                    czbVar.c = k0cVar;
                     return;
                 }
-                zxbVar.m(this);
-                zxbVar.j();
-                zxbVar.c = kybVar;
+                czbVar.c = s1c.b0;
                 return;
             }
-            zxbVar.c = p0c.C0;
             return;
         }
-        zxbVar.m(this);
-        qxbVar.g.append((char) 65533);
+        czbVar.m(this);
+        czbVar.i.v((char) 65533);
+        czbVar.c = k0cVar;
     }
 }

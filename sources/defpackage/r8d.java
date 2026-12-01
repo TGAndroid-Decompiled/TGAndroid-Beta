@@ -1,83 +1,44 @@
 package defpackage;
+public final class r8d {
+    public static final r8d a;
+    public static final r8d b;
+    public static final r8d c;
+    public static final r8d d;
+    public static final r8d e;
+    public static final r8d f;
+    public static final r8d h;
+    public static final r8d n;
+    public static final r8d r;
+    public static final r8d[] s;
 
-import java.util.ListIterator;
-public final class r8d extends tdc implements ListIterator {
-    public final int b;
-    public int c;
-    public final t8d d;
-
-    public r8d(t8d t8dVar, int i) {
-        super((byte) 1);
-        int size = t8dVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = t8dVar;
-            return;
-        }
-        js3.g(c8f.c(i, size, "index"));
-        throw null;
+    static {
+        ?? r0 = new Enum("INT", 0);
+        a = r0;
+        ?? r1 = new Enum("LONG", 1);
+        b = r1;
+        ?? r3 = new Enum("FLOAT", 2);
+        c = r3;
+        ?? r5 = new Enum("DOUBLE", 3);
+        d = r5;
+        ?? r7 = new Enum("BOOLEAN", 4);
+        e = r7;
+        ?? r9 = new Enum("STRING", 5);
+        f = r9;
+        z51 z51Var = z51.c;
+        ?? r11 = new Enum("BYTE_STRING", 6);
+        h = r11;
+        ?? r13 = new Enum("ENUM", 7);
+        n = r13;
+        ?? r15 = new Enum("MESSAGE", 8);
+        r = r15;
+        s = new r8d[]{r0, r1, r3, r5, r7, r9, r11, r13, r15};
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    public static r8d valueOf(String str) {
+        return (r8d) Enum.valueOf(r8d.class, str);
     }
 
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        d85.m();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        d85.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public static r8d[] values() {
+        return (r8d[]) s.clone();
     }
 }

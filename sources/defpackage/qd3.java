@@ -1,16 +1,36 @@
 package defpackage;
-public final class qd3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
 
-    public qd3(np4 np4Var, int i) {
-        this.a = (np4Var.e & 1) != 0;
-        this.b = uv6.c(i, false);
+import java.math.BigInteger;
+public final class qd3 implements q3a {
+    public final rd3 a;
+
+    public qd3(rd3 rd3Var) {
+        this.a = rd3Var;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        qd3 qd3Var = (qd3) obj;
-        return zp2.a.c(this.b, qd3Var.b).c(this.a, qd3Var.a).e();
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final p3a e(long j) {
+        rd3 rd3Var = this.a;
+        long j2 = rd3Var.b;
+        BigInteger valueOf = BigInteger.valueOf((rd3Var.d.i * j) / 1000000);
+        long j3 = rd3Var.c;
+        s3a s3aVar = new s3a(j, ghc.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(rd3Var.f)).longValue() + j2) - 30000, rd3Var.b, j3 - 1));
+        return new p3a(s3aVar, s3aVar);
+    }
+
+    @Override
+    public final long h() {
+        rd3 rd3Var = this.a;
+        return (rd3Var.f * 1000000) / rd3Var.d.i;
     }
 }

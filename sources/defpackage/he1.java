@@ -1,115 +1,67 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.View;
-public final class he1 {
-    public final Paint a;
-    public LinearGradient b;
-    public final Paint c;
-    public LinearGradient d;
-    public final int e;
-    public int f;
-    public float g;
-    public long h;
-    public final Matrix i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public float m;
-    public float n;
-    public xjc o;
-    public hk8 p;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import java.net.MalformedURLException;
+import java.net.URL;
+public final class he1 implements dac {
+    public final th4 a;
+    public final ConnectivityManager b;
+    public final Context c;
+    public final URL d;
+    public final rk2 e;
+    public final rk2 f;
 
-    public he1(int i, int i2, int i3) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.i = new Matrix();
-        this.j = true;
-        this.k = true;
-        this.l = false;
-        this.m = 1.2f;
-        this.n = 1.0f;
-        int M = hl.M(i3);
-        this.e = M;
-        float f = M;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fn2.o(-1, i), 0}, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fn2.o(-1, i2), 0}, (float[]) null, tileMode);
-        paint.setShader(this.b);
-        paint2.setShader(this.d);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(hl.M(2.0f));
+    public he1(Context context, rk2 rk2Var, rk2 rk2Var2) {
+        wz5 wz5Var = new wz5();
+        r50 r50Var = r50.a;
+        wz5Var.a(lh0.class, r50Var);
+        wz5Var.a(i80.class, r50Var);
+        y50 y50Var = y50.a;
+        wz5Var.a(kh6.class, y50Var);
+        wz5Var.a(na0.class, y50Var);
+        s50 s50Var = s50.a;
+        wz5Var.a(jk2.class, s50Var);
+        wz5Var.a(j80.class, s50Var);
+        q50 q50Var = q50.a;
+        wz5Var.a(bk.class, q50Var);
+        wz5Var.a(g80.class, q50Var);
+        x50 x50Var = x50.a;
+        wz5Var.a(hh6.class, x50Var);
+        wz5Var.a(ma0.class, x50Var);
+        t50 t50Var = t50.a;
+        wz5Var.a(er2.class, t50Var);
+        wz5Var.a(k80.class, t50Var);
+        w50 w50Var = w50.a;
+        wz5Var.a(j94.class, w50Var);
+        wz5Var.a(fa0.class, w50Var);
+        v50 v50Var = v50.a;
+        wz5Var.a(i94.class, v50Var);
+        wz5Var.a(ea0.class, v50Var);
+        z50 z50Var = z50.a;
+        wz5Var.a(so7.class, z50Var);
+        wz5Var.a(pa0.class, z50Var);
+        u50 u50Var = u50.a;
+        wz5Var.a(l84.class, u50Var);
+        wz5Var.a(da0.class, u50Var);
+        wz5Var.d = true;
+        this.a = new th4(wz5Var, (byte) 12);
+        this.c = context;
+        this.b = (ConnectivityManager) context.getSystemService("connectivity");
+        this.d = b(c61.c);
+        this.e = rk2Var2;
+        this.f = rk2Var;
     }
 
-    public final void a(float f, Canvas canvas, RectF rectF, View view) {
-        c(view);
-        canvas.drawRoundRect(rectF, f, f, this.a);
-        if (this.k) {
-            boolean z = this.l;
-            Paint paint = this.c;
-            if (z) {
-                rectF.inset(paint.getStrokeWidth() / 2.0f, paint.getStrokeWidth() / 2.0f);
-            }
-            canvas.drawRoundRect(rectF, f, f, paint);
+    public static URL b(String str) {
+        try {
+            return new URL(str);
+        } catch (MalformedURLException e) {
+            throw new IllegalArgumentException(m00.i("Invalid url: ", str), e);
         }
     }
 
-    public final void b(int i, int i2) {
-        float f = this.e;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fn2.o(i, i2), 0}, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fn2.o(i, 204), 0}, (float[]) null, tileMode);
-        this.a.setShader(this.b);
-        this.c.setShader(this.d);
-    }
-
-    public final void c(View view) {
-        if (this.j || this.g < 1.0f) {
-            if (view != null) {
-                view.invalidate();
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = this.h;
-            if (j != 0) {
-                long j2 = currentTimeMillis - j;
-                if (j2 > 10) {
-                    float f = ((((float) j2) / 1200.0f) * this.n) + this.g;
-                    this.g = f;
-                    if (f > this.m) {
-                        this.g = 0.0f;
-                        hk8 hk8Var = this.p;
-                        if (hk8Var != null) {
-                            hk8Var.run();
-                        }
-                    }
-                    this.h = currentTimeMillis;
-                }
-            } else {
-                this.h = currentTimeMillis;
-            }
-        }
-        int i = this.f;
-        int i2 = this.e;
-        float f2 = ((i + (i2 << 1)) * this.g) - i2;
-        Matrix matrix = this.i;
-        matrix.reset();
-        matrix.setTranslate(f2, 0.0f);
-        this.b.setLocalMatrix(matrix);
-        this.d.setLocalMatrix(matrix);
-    }
-
-    public he1(int i, int i2) {
-        this(i, i2, 160);
-    }
-
-    public he1() {
-        this(64, 204, 160);
+    public final defpackage.ba0 a(defpackage.ba0 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.he1.a(ba0):ba0");
     }
 }

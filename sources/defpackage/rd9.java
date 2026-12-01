@@ -1,23 +1,27 @@
 package defpackage;
 
-import android.net.Uri;
-import java.net.URL;
-public final class rd9 {
-    public final sr a;
-    public final xx2 b;
-
-    public rd9(sr srVar, xx2 xx2Var) {
-        srVar.getClass();
-        xx2Var.getClass();
-        this.a = srVar;
-        this.b = xx2Var;
+import android.os.Handler;
+import android.os.Looper;
+public class rd9 extends Handler {
+    public rd9(Looper looper, byte b) {
+        super(looper);
+        switch (b) {
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            default:
+                Looper.getMainLooper();
+                return;
+        }
     }
 
-    public final URL a() {
-        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
-        sr srVar = this.a;
-        Uri.Builder appendPath2 = appendPath.appendPath(srVar.a).appendPath("settings");
-        yj yjVar = srVar.b;
-        return new URL(appendPath2.appendQueryParameter("build_version", yjVar.c).appendQueryParameter("display_version", yjVar.b).build().toString());
+    public rd9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

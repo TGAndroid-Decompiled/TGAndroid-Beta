@@ -1,41 +1,41 @@
 package defpackage;
 
-import android.view.MenuItem;
-import java.lang.reflect.Method;
-public final class ojb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final byte a = 0;
-    public Object b;
-    public Object c;
+import java.util.List;
+public abstract class ojb extends ab3 implements hjb {
+    public hjb a;
+    public long b;
 
-    public ojb(t47 t47Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = t47Var;
-        this.b = onMenuItemClickListener;
+    @Override
+    public final void clear() {
+        super.clear();
+        this.a = null;
     }
 
     @Override
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        switch (this.a) {
-            case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    llb.h(e);
-                }
-                return z;
-            default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((t47) this.c).f(menuItem));
-        }
+    public final int h(long j) {
+        hjb hjbVar = this.a;
+        hjbVar.getClass();
+        return hjbVar.h(j - this.b);
     }
 
-    public ojb() {
+    @Override
+    public final long u(int i) {
+        hjb hjbVar = this.a;
+        hjbVar.getClass();
+        return hjbVar.u(i) + this.b;
+    }
+
+    @Override
+    public final List w(long j) {
+        hjb hjbVar = this.a;
+        hjbVar.getClass();
+        return hjbVar.w(j - this.b);
+    }
+
+    @Override
+    public final int y() {
+        hjb hjbVar = this.a;
+        hjbVar.getClass();
+        return hjbVar.y();
     }
 }

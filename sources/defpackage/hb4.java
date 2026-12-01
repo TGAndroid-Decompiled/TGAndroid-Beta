@@ -1,45 +1,54 @@
 package defpackage;
-public final class hb4 {
-    public final Long a;
-    public final int b;
-    public final String c;
 
-    public hb4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+import android.content.Context;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class hb4 extends bdc {
+    public static final int b = 0;
+
+    static {
+        bdc.h(new bdc());
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof hb4) && obj.toString().equals(toString())) {
+    @Override
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        jb4 jb4Var;
+        mb4 mb4Var = (mb4) view;
+        mb4Var.Q = z;
+        if (qecVar instanceof jb4) {
+            jb4Var = (jb4) qecVar;
+        } else {
+            jb4Var = null;
+        }
+        mb4Var.setHost(jb4Var);
+        if (mb4Var.h0 != 0.0f) {
+            mb4Var.h0 = 0.0f;
+            mb4Var.invalidate();
+        }
+        mb4Var.setScrimHidden(false);
+        mb4Var.o((z77) cdcVar.H, (ArrayList) cdcVar.I);
+        mb4Var.invalidate();
+    }
+
+    @Override
+    public final boolean c(cdc cdcVar, cdc cdcVar2) {
+        if (cdcVar.H == cdcVar2.H && Objects.equals(cdcVar.I, cdcVar2.I) && cdcVar.j == cdcVar2.j) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return toString().hashCode();
+    @Override
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        return new mb4(i, vsbVar, context);
     }
 
-    public final String toString() {
-        String l;
-        StringBuilder sb = new StringBuilder();
-        String str = "-";
-        Long l2 = this.a;
-        if (l2 == null) {
-            l = "-";
-        } else {
-            l = l2.toString();
+    @Override
+    public final boolean e(cdc cdcVar, cdc cdcVar2) {
+        if (cdcVar.d == cdcVar2.d && cdcVar.C == cdcVar2.C) {
+            return true;
         }
-        sb.append(l);
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str2 = this.c;
-        if (str2 != null) {
-            str = str2;
-        }
-        sb.append(str);
-        return sb.toString();
+        return false;
     }
 }

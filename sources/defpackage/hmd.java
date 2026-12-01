@@ -1,8 +1,42 @@
 package defpackage;
-public abstract class hmd {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
+public final class hmd implements ch1 {
+    public final zid a;
 
-    public static defpackage.pra a(defpackage.q84 r23, boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hmd.a(q84, boolean):pra");
+    public hmd(zid zidVar) {
+        this.a = zidVar;
+    }
+
+    @Override
+    public final void a(vod vodVar) {
+        t1f.i(vodVar, "channel must not be null");
+    }
+
+    @Override
+    public final void b(vod vodVar) {
+        t1f.i(vodVar, "channel must not be null");
+    }
+
+    @Override
+    public final void c(vod vodVar) {
+        t1f.i(vodVar, "channel must not be null");
+    }
+
+    @Override
+    public final void d(vod vodVar) {
+        t1f.i(vodVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && hmd.class == obj.getClass() && this.a == ((hmd) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -1,65 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-public final class u29 implements Runnable {
-    public final byte a;
-    public final x29 b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+public final class u29 extends Drawable {
+    private Path a = new Path();
+    public final Paint b = new Paint(1);
+    public float c;
 
-    public u29(x29 x29Var, byte b) {
-        this.a = b;
-        this.b = x29Var;
+    public u29() {
+        a();
+    }
+
+    public final void a() {
+        int M = gl.M(18.0f);
+        this.a.reset();
+        float f = M >> 1;
+        this.a.moveTo(f, gl.O(4.98f));
+        this.a.lineTo(gl.O(4.95f), gl.O(9.0f));
+        this.a.lineTo(M - gl.O(4.95f), gl.O(9.0f));
+        this.a.lineTo(f, gl.O(4.98f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(gl.O(1.0f));
+        this.c = gl.p;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        x29 x29Var = this.b;
-        switch (b) {
-            case 0:
-                x29Var.g();
-                x29Var.a.z(x29Var);
-                return;
-            case 1:
-                af0 af0Var = x29Var.j0;
-                if (af0Var != null) {
-                    af0Var.d();
-                    x29Var.j0 = null;
-                }
-                Bitmap bitmap = x29Var.l0;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    x29Var.l0 = null;
-                }
-                x29Var.g0.quitSafely();
-                return;
-            case 2:
-                try {
-                    Context context = a.b;
-                    ?? obj = new Object();
-                    obj.a = 256;
-                    x29Var.j0 = new af0(new rkd(context, (g1f) obj));
-                } catch (Throwable th) {
-                    ed4.g(th, true);
-                }
-                x29Var.k0 = new h44((byte) 27);
-                return;
-            default:
-                if (!x29Var.W && !x29Var.V && x29Var.b == null && CameraView.isCameraAllowed()) {
-                    CameraController.getInstance().initCamera(null);
-                    CameraView cameraView = new CameraView(x29Var.getContext(), false);
-                    cameraView.setUseMaxPreview(true);
-                    cameraView.setOptimizeForBarcode(true);
-                    cameraView.setAlpha(0.0f);
-                    cameraView.setDelegate(new rb8(x29Var, cameraView, (byte) 17));
-                    x29Var.b = cameraView;
-                    x29Var.addView(cameraView, 0, rwe.c(-1.0f, -1));
-                    return;
-                }
-                return;
+    public final void draw(Canvas canvas) {
+        if (this.c != gl.p) {
+            a();
         }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        Path path = this.a;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.drawRect(gl.O(7.56f), gl.O(8.0f), gl.M(18.0f) - gl.O(7.56f), gl.O(11.1f), paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,51 +1,32 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class n7c extends View {
+public final class n7c implements Runnable {
     public final byte a;
+    public final z77 b;
+    public final long c;
+    public final String d;
 
-    public n7c(Context context, byte b) {
-        super(context);
+    public n7c(z77 z77Var, long j, String str, byte b) {
         this.a = b;
+        this.b = z77Var;
+        this.c = j;
+        this.d = str;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.a) {
-            case 1:
-                if (xd6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = hl.M(20.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (xd6.a0) {
-                    i = hl.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xrb.j0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        long j = this.c;
+        z77 z77Var = this.b;
+        switch (b) {
             case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (hl.q.y * 0.4f), 1073741824));
+                kr7 f = kr7.f(z77Var.K1);
+                Long valueOf = Long.valueOf(j);
+                Boolean bool = Boolean.TRUE;
+                f.k(116, z77Var, valueOf, str, bool, bool);
                 return;
             default:
-                super.onMeasure(i, i2);
+                u7c.h(z77Var, j, str);
                 return;
         }
     }

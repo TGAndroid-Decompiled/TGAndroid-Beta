@@ -1,57 +1,78 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
+import java.io.InputStream;
 public abstract class hve {
-    public static final Class a(ti2 ti2Var) {
-        Class a = ti2Var.a();
-        if (a.isPrimitive()) {
-            String name = a.getName();
-            switch (name.hashCode()) {
-                case -1325958191:
-                    if (name.equals("double")) {
-                        return Double.class;
-                    }
+    public static Icon a(IconCompat iconCompat, Context context) {
+        Icon createWithBitmap;
+        switch (iconCompat.a) {
+            case -1:
+                return (Icon) iconCompat.b;
+            case 0:
+            default:
+                te6.j("Unknown type");
+                return null;
+            case 1:
+                createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
+                break;
+            case 2:
+                createWithBitmap = Icon.createWithResource(iconCompat.h(), iconCompat.e);
+                break;
+            case 3:
+                createWithBitmap = Icon.createWithData((byte[]) iconCompat.b, iconCompat.e, iconCompat.f);
+                break;
+            case 4:
+                createWithBitmap = Icon.createWithContentUri((String) iconCompat.b);
+                break;
+            case 5:
+                int i = Build.VERSION.SDK_INT;
+                Object obj = iconCompat.b;
+                if (i >= 26) {
+                    createWithBitmap = t00.b((Bitmap) obj);
                     break;
-                case 104431:
-                    if (name.equals("int")) {
-                        return Integer.class;
-                    }
+                } else {
+                    createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
                     break;
-                case 3039496:
-                    if (name.equals("byte")) {
-                        return Byte.class;
-                    }
+                }
+            case 6:
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 30) {
+                    createWithBitmap = jpa.d(iconCompat.j());
                     break;
-                case 3052374:
-                    if (name.equals("char")) {
-                        return Character.class;
+                } else if (context != null) {
+                    InputStream k = iconCompat.k(context);
+                    if (k != null) {
+                        if (i2 >= 26) {
+                            createWithBitmap = t00.b(BitmapFactory.decodeStream(k));
+                            break;
+                        } else {
+                            createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
+                            break;
+                        }
+                    } else {
+                        a95.n(iconCompat.j(), "Cannot load adaptive icon from uri: ");
+                        return null;
                     }
-                    break;
-                case 3327612:
-                    if (name.equals("long")) {
-                        return Long.class;
-                    }
-                    break;
-                case 3625364:
-                    if (name.equals("void")) {
-                        return Void.class;
-                    }
-                    break;
-                case 64711720:
-                    if (name.equals("boolean")) {
-                        return Boolean.class;
-                    }
-                    break;
-                case 97526364:
-                    if (name.equals("float")) {
-                        return Float.class;
-                    }
-                    break;
-                case 109413500:
-                    if (name.equals("short")) {
-                        return Short.class;
-                    }
-                    break;
-            }
+                } else {
+                    x22.d(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
+                    return null;
+                }
         }
-        return a;
+        ColorStateList colorStateList = iconCompat.g;
+        if (colorStateList != null) {
+            createWithBitmap.setTintList(colorStateList);
+        }
+        PorterDuff.Mode mode = iconCompat.h;
+        if (mode != IconCompat.k) {
+            createWithBitmap.setTintMode(mode);
+        }
+        return createWithBitmap;
     }
 }

@@ -1,19 +1,38 @@
 package defpackage;
 
 import android.view.View;
-public final class qca implements View.OnClickListener {
-    public final yca a;
+import android.view.ViewPropertyAnimator;
+import androidx.recyclerview.widget.RecyclerView;
+public final class qca extends lc9 {
+    public final xx1 a;
 
-    public qca(yca ycaVar) {
-        this.a = ycaVar;
+    public qca(xx1 xx1Var) {
+        this.a = xx1Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        s59 s59Var = this.a.n1;
-        if (!s59Var.b() && s59Var.getAnimatedDrawable() != null) {
-            s59Var.getAnimatedDrawable().H(40);
-            s59Var.d();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        float f;
+        xx1 xx1Var = this.a;
+        View view = xx1Var.u;
+        if (xx1Var.w.H0() != 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        Boolean bool = xx1Var.x;
+        if (bool != null && z == bool.booleanValue()) {
+            return;
+        }
+        view.animate().cancel();
+        ViewPropertyAnimator animate = view.animate();
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        animate.alpha(f).setDuration(150L).start();
+        xx1Var.x = Boolean.valueOf(z);
     }
 }

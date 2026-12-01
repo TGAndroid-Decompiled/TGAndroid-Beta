@@ -1,32 +1,30 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class y4c extends kb9 {
-    public final byte a;
-    public final j5c b;
+import org.telegram.tgnet.TLRPC;
+public final class y4c extends ja {
+    public final TLRPC.TL_forumTopic c;
 
-    public y4c(j5c j5cVar, byte b) {
-        this.a = b;
-        this.b = j5cVar;
+    public y4c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        j5c j5cVar = this.b;
-        switch (b) {
-            case 0:
-                if (j5cVar.i()) {
-                    j5cVar.j();
-                    return;
-                }
-                return;
-            default:
-                if (j5cVar.i()) {
-                    j5cVar.j();
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || y4c.class != obj.getClass()) {
+            return false;
+        }
+        y4c y4cVar = (y4c) obj;
+        if (this.a != y4cVar.a) {
+            return false;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        if (tL_forumTopic2 == null || (tL_forumTopic = y4cVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
+            return true;
+        }
+        return false;
     }
 }

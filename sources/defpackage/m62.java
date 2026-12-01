@@ -1,34 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class m62 implements w42, fd {
-    public final byte a;
-    public final ngc b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class m62 extends b86 {
+    public final lr0 r;
 
-    public m62(ngc ngcVar, byte b) {
-        this.a = b;
-        this.b = ngcVar;
+    public m62(lr0 lr0Var, Context context) {
+        super(context);
+        this.r = lr0Var;
     }
 
     @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new rk8(messageMedia));
+    public final int k(int i, View view) {
+        int topScrollOffset;
+        int k = super.k(i, view);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
+        int paddingTop = chatAttachAlertPhotoLayout.Q.getPaddingTop();
+        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+        return k - (paddingTop - topScrollOffset);
     }
 
     @Override
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        ngc ngcVar = this.b;
-        switch (b) {
-            case 1:
-                if (ngcVar != null) {
-                    ngcVar.a(Boolean.FALSE);
-                    return;
-                }
-                return;
-            default:
-                ngcVar.a(idVar.g(i, true, true));
-                return;
-        }
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

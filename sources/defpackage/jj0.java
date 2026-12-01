@@ -1,3 +1,8 @@
 package defpackage;
-public final class jj0 extends mxd {
+
+import android.hardware.biometrics.BiometricPrompt;
+public abstract class jj0 {
+    public static void a(BiometricPrompt.Builder builder, int i) {
+        builder.setAllowedAuthenticators(i);
+    }
 }

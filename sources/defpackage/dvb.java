@@ -1,73 +1,47 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class dvb extends mx5 {
-    public static final long h = ex.a.objectFieldOffset(dvb.class.getDeclaredField("_state$volatile"));
-    private volatile int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public rp3 f;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import org.telegram.messenger.Utilities;
+public final class dvb extends hh8 {
+    public final rr6 a;
+    public final evb b;
 
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
+    public dvb(evb evbVar, rr6 rr6Var) {
+        this.b = evbVar;
+        this.a = rr6Var;
     }
 
     @Override
-    public final boolean k() {
-        return true;
+    public final void L(int i, pjc pjcVar, boolean z, int i2, int i3, boolean z2) {
+        pvb pvbVar = this.b.a;
+        rr6 rr6Var = this.a;
+        if (rr6Var.h != null) {
+            File A = ud4.A(4);
+            File file = new File(A, Utilities.b.nextInt() + ".jpg");
+            Point c1 = gl.c1();
+            Bitmap G = hq5.G(rr6Var.h, null, (float) c1.x, (float) c1.y, true);
+            try {
+                G.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            }
+            File file2 = new File(rr6Var.h);
+            pvbVar.D1 = new m1d(file2, file2, "");
+            pvbVar.E1 = G;
+            pvbVar.d2 = 0;
+            pvbVar.z0.requestLayout();
+            pvbVar.f1(false);
+            pvbVar.y1 = null;
+            pvbVar.m1();
+        }
     }
 
     @Override
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 1 && intVolatile != 2 && intVolatile != 3) {
-                    n(intVolatile);
-                    throw null;
-                }
-                return;
-            }
-            dvb dvbVar = this;
-            if (unsafe.compareAndSwapInt(dvbVar, h, intVolatile, 2)) {
-                dvbVar.e.interrupt();
-                unsafe.putIntVolatile(dvbVar, j, 3);
-                return;
-            }
-            this = dvbVar;
-        }
-    }
-
-    public final void m() {
-        dvb dvbVar;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
-                        return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                dvbVar = this;
-            } else {
-                dvbVar = this;
-                if (unsafe.compareAndSwapInt(dvbVar, j, intVolatile, 1)) {
-                    rp3 rp3Var = dvbVar.f;
-                    if (rp3Var != null) {
-                        rp3Var.dispose();
-                        return;
-                    }
-                    return;
-                }
-            }
-            this = dvbVar;
-        }
+    public final boolean y() {
+        return false;
     }
 }

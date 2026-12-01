@@ -1,58 +1,31 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class zk4 {
-    public long a;
-    public long b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public final boolean[] g = new boolean[15];
-    public int h;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class zk4 implements OnSuccessListener, OnFailureListener {
+    public final dl3 a;
 
-    public final boolean a() {
-        if (this.d > 15 && this.h == 0) {
-            return true;
-        }
-        return false;
+    public zk4(dl3 dl3Var) {
+        this.a = dl3Var;
     }
 
-    public final void b(long j) {
-        long j2 = this.d;
-        if (j2 == 0) {
-            this.a = j;
-        } else if (j2 == 1) {
-            long j3 = j - this.a;
-            this.b = j3;
-            this.f = j3;
-            this.e = 1L;
-        } else {
-            long j4 = j - this.c;
-            int i = (int) (j2 % 15);
-            int i2 = (Math.abs(j4 - this.b) > 1000000L ? 1 : (Math.abs(j4 - this.b) == 1000000L ? 0 : -1));
-            boolean[] zArr = this.g;
-            if (i2 <= 0) {
-                this.e++;
-                this.f += j4;
-                if (zArr[i]) {
-                    zArr[i] = false;
-                    this.h--;
-                }
-            } else if (!zArr[i]) {
-                zArr[i] = true;
-                this.h++;
+    @Override
+    public final void onFailure(Exception exc) {
+        zd4.g(exc, true);
+        this.a.a(Collections.EMPTY_LIST);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        ArrayList arrayList = new ArrayList();
+        for (wic wicVar : (List) obj) {
+            if (wicVar.c == 1) {
+                arrayList.add(wicVar);
             }
         }
-        this.d++;
-        this.c = j;
-    }
-
-    public final void c() {
-        this.d = 0L;
-        this.e = 0L;
-        this.f = 0L;
-        this.h = 0;
-        Arrays.fill(this.g, false);
+        this.a.a(arrayList);
     }
 }

@@ -1,34 +1,29 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Set;
-public final class cbd implements fg0 {
-    public final v15 a;
-    public final ho b;
-    public zk5 c;
-    public Set d;
-    public boolean e;
-    public final e25 f;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class cbd extends yad {
+    public final TaskCompletionSource h;
+    public final yad n;
+    public final n9d r;
 
-    public cbd(e25 e25Var, v15 v15Var, ho hoVar) {
-        Objects.requireNonNull(e25Var);
-        this.f = e25Var;
-        this.c = null;
-        this.d = null;
-        this.e = false;
-        this.a = v15Var;
-        this.b = hoVar;
+    public cbd(n9d n9dVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, yad yadVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = yadVar;
+        this.r = n9dVar;
     }
 
     @Override
-    public final void a(gt2 gt2Var) {
-        this.f.y.post(new avd((Object) this, (Object) gt2Var, false, (byte) 12));
-    }
-
-    public final void b(gt2 gt2Var) {
-        abd abdVar = (abd) this.f.s.get(this.b);
-        if (abdVar != null) {
-            abdVar.k(gt2Var);
+    public final void b() {
+        synchronized (this.r.f) {
+            n9d n9dVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            n9dVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new thb(n9dVar, taskCompletionSource, false, (byte) 8));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            n9d.b(this.r, this.n);
         }
     }
 }

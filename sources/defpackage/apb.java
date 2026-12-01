@@ -1,198 +1,197 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public class apb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public boolean d;
-    public boolean e;
+import android.os.Handler;
+import java.nio.ByteBuffer;
+public final class apb extends of0 {
+    public final br9 i;
 
-    public apb(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        vsb.X(textView, xrb.G6, null);
-        tn8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (xd6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        if (xd6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, rwe.d(-2, -2.0f, i2 | 48, 21.0f, 10.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        vsb.X(textView2, xrb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        if (xd6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView2.setGravity(i3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        if (xd6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        addView(textView2, rwe.d(-2, -2.0f, i4 | 48, 21.0f, 35.0f, 21.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        vsb.s(imageView, xrb.m6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setVisibility(8);
-        addView(imageView, rwe.d(52, 52.0f, (xd6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
-    }
-
-    public final void a(String str, String str2, boolean z) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.d = z;
-        this.c.setVisibility(8);
-        setWillNotDraw(!z);
-    }
-
-    public final void b(int i, String str, String str2, boolean z) {
-        int M;
-        int i2;
-        int M2;
-        int i3;
-        int i4;
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        if (xd6.a0) {
-            M = 0;
-        } else {
-            M = hl.M(50.0f);
-        }
-        if (xd6.a0) {
-            i2 = hl.M(50.0f);
-        } else {
-            i2 = 0;
-        }
-        textView.setPadding(M, 0, i2, 0);
-        if (xd6.a0) {
-            M2 = 0;
-        } else {
-            M2 = hl.M(50.0f);
-        }
-        if (xd6.a0) {
-            i3 = hl.M(50.0f);
-        } else {
-            i3 = 0;
-        }
-        if (this.e) {
-            i4 = hl.M(12.0f);
-        } else {
-            i4 = 0;
-        }
-        textView2.setPadding(M2, 0, i3, i4);
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    public TextView getTextView() {
-        return this.a;
-    }
-
-    public TextView getValueTextView() {
-        return this.b;
+    public apb(br9 br9Var) {
+        this.i = br9Var;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
+    public final void d(ByteBuffer byteBuffer) {
         float f;
-        float M;
-        int i;
-        if (this.d && xrb.j0 != null) {
-            boolean z = xd6.a0;
-            float f2 = 20.0f;
-            ImageView imageView = this.c;
-            if (z) {
-                M = 0.0f;
-            } else {
-                if (imageView.getVisibility() == 0) {
-                    f = 71.0f;
-                } else {
-                    f = 20.0f;
-                }
-                M = hl.M(f);
-            }
-            float f3 = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (xd6.a0) {
-                if (imageView.getVisibility() == 0) {
-                    f2 = 71.0f;
-                }
-                i = hl.M(f2);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xrb.j0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (!this.e) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(64.0f) + (this.d ? 1 : 0), 1073741824));
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
-        }
-    }
-
-    public void setMultilineDetail(boolean z) {
-        this.e = z;
-        TextView textView = this.b;
-        if (z) {
-            textView.setLines(0);
-            textView.setMaxLines(0);
-            textView.setSingleLine(false);
-            textView.setPadding(0, 0, 0, hl.M(12.0f));
+        float f2;
+        float[] fArr;
+        int remaining = byteBuffer.remaining();
+        if (remaining == 0) {
             return;
         }
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setPadding(0, 0, 0, 0);
+        String str = ghc.a;
+        ByteBuffer order = byteBuffer.asReadOnlyBuffer().order(byteBuffer.order());
+        br9 br9Var = this.i;
+        float[] fArr2 = (float[]) br9Var.d;
+        br4 br4Var = (br4) br9Var.c;
+        ByteBuffer byteBuffer2 = (ByteBuffer) br9Var.e;
+        lkc lkcVar = (lkc) br9Var.f;
+        fkc fkcVar = lkcVar.L;
+        Handler handler = lkcVar.b0;
+        if (fkcVar != null) {
+            if (order != z20.a && lkcVar.J) {
+                if (fkcVar.r()) {
+                    int limit = order.limit();
+                    int i = 0;
+                    if (limit > 8192) {
+                        handler.removeCallbacksAndMessages(null);
+                        lkcVar.L.s(false, null);
+                    } else {
+                        byteBuffer2.put(order);
+                        int i2 = br9Var.a + limit;
+                        br9Var.a = i2;
+                        if (i2 >= 1024) {
+                            byteBuffer2.position(0);
+                            for (int i3 = 0; i3 < 1024; i3++) {
+                                fArr2[i3] = byteBuffer2.getShort() / 32768.0f;
+                            }
+                            byteBuffer2.rewind();
+                            br9Var.a = 0;
+                            float f3 = 0.0f;
+                            if (fArr2.length != 1024) {
+                                f = 0.0f;
+                                f2 = 1.0f;
+                            } else {
+                                for (int i4 = 0; i4 < 1024; i4++) {
+                                    br4Var.a[i4] = fArr2[((int[]) br4Var.h)[i4]];
+                                    ((float[]) br4Var.c)[i4] = 0.0f;
+                                }
+                                int i5 = 1;
+                                while (i5 < br4Var.a.length) {
+                                    float f4 = ((float[]) br4Var.g)[i5];
+                                    float f5 = ((float[]) br4Var.f)[i5];
+                                    float f6 = f3;
+                                    int i6 = i;
+                                    float f7 = 1.0f;
+                                    while (i6 < i5) {
+                                        float f8 = f3;
+                                        int i7 = i6;
+                                        while (true) {
+                                            float[] fArr3 = br4Var.a;
+                                            if (i7 < fArr3.length) {
+                                                int i8 = i7 + i5;
+                                                float f9 = fArr3[i8];
+                                                float[] fArr4 = (float[]) br4Var.c;
+                                                float f10 = fArr4[i8];
+                                                float f11 = (f7 * f9) - (f6 * f10);
+                                                float f12 = (f9 * f6) + (f10 * f7);
+                                                fArr3[i8] = fArr3[i7] - f11;
+                                                fArr4[i8] = fArr4[i7] - f12;
+                                                fArr3[i7] = fArr3[i7] + f11;
+                                                fArr4[i7] = fArr4[i7] + f12;
+                                                i7 += i5 << 1;
+                                            }
+                                        }
+                                        f6 = (f6 * f4) + (f7 * f5);
+                                        i6++;
+                                        f7 = (f7 * f4) - (f6 * f5);
+                                        f3 = f8;
+                                    }
+                                    i5 <<= 1;
+                                    i = 0;
+                                }
+                                f = f3;
+                                f2 = 1.0f;
+                                int i9 = 0;
+                                while (true) {
+                                    fArr = (float[]) br4Var.d;
+                                    if (i9 >= fArr.length) {
+                                        break;
+                                    }
+                                    float f13 = br4Var.a[i9];
+                                    float f14 = ((float[]) br4Var.c)[i9];
+                                    fArr[i9] = (float) Math.sqrt((f14 * f14) + (f13 * f13));
+                                    i9++;
+                                }
+                                if (br4Var.b == 1) {
+                                    int length = fArr.length / ((float[]) br4Var.e).length;
+                                    for (int i10 = 0; i10 < ((float[]) br4Var.e).length; i10++) {
+                                        float f15 = f;
+                                        int i11 = 0;
+                                        while (i11 < length) {
+                                            int i12 = (i10 * length) + i11;
+                                            float[] fArr5 = (float[]) br4Var.d;
+                                            if (i12 < fArr5.length) {
+                                                f15 += fArr5[i12];
+                                                i11++;
+                                            }
+                                        }
+                                        ((float[]) br4Var.e)[i10] = f15 / (i11 + 1);
+                                    }
+                                }
+                            }
+                            float f16 = f;
+                            for (int i13 = 0; i13 < 1024; i13++) {
+                                float f17 = br4Var.a[i13];
+                                float f18 = ((float[]) br4Var.c)[i13];
+                                float sqrt = ((float) Math.sqrt((f18 * f18) + (f17 * f17))) / 30.0f;
+                                if (sqrt > f2) {
+                                    sqrt = f2;
+                                } else if (sqrt < f) {
+                                    sqrt = f;
+                                }
+                                f16 += sqrt * sqrt;
+                            }
+                            float sqrt2 = (float) Math.sqrt(f16 / 1024.0f);
+                            float[] fArr6 = new float[7];
+                            fArr6[6] = sqrt2;
+                            int i14 = 0;
+                            if (sqrt2 < 0.4f) {
+                                while (i14 < 7) {
+                                    fArr6[i14] = f;
+                                    i14++;
+                                }
+                            } else {
+                                while (i14 < 6) {
+                                    int i15 = 170 * i14;
+                                    float f19 = br4Var.a[i15];
+                                    float f20 = ((float[]) br4Var.c)[i15];
+                                    float sqrt3 = (float) (Math.sqrt((f20 * f20) + (f19 * f19)) / 30.0d);
+                                    fArr6[i14] = sqrt3;
+                                    if (sqrt3 > f2) {
+                                        fArr6[i14] = f2;
+                                    } else if (sqrt3 < f) {
+                                        fArr6[i14] = f;
+                                    }
+                                    i14++;
+                                }
+                            }
+                            if (System.currentTimeMillis() - br9Var.b >= 64) {
+                                br9Var.b = System.currentTimeMillis();
+                                handler.postDelayed(new ubc(br9Var, fArr6, (byte) 19), 130L);
+                            }
+                        }
+                    }
+                }
+            } else {
+                handler.postDelayed(new cxb(br9Var, (byte) 24), 80L);
+            }
+        }
+        l(remaining).put(byteBuffer).flip();
     }
 
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void i() {
+        m();
+    }
+
+    @Override
+    public final void j() {
+        m();
+    }
+
+    @Override
+    public final void k() {
+        m();
+    }
+
+    public final void m() {
+        if (isActive()) {
+            int i = this.b.a;
+        }
+    }
+
+    @Override
+    public final v20 h(v20 v20Var) {
+        return v20Var;
     }
 }

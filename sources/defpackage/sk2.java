@@ -1,9 +1,16 @@
 package defpackage;
-public final class sk2 {
-    public final String a;
-    public iq8 b;
 
-    public sk2(String str) {
-        this.a = str;
+import java.util.regex.Pattern;
+public final class sk2 extends vs5 {
+    public static final Pattern e = lo6.n;
+
+    @Override
+    public final defpackage.em6 b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sk2.b():em6");
+    }
+
+    @Override
+    public final char c() {
+        return ']';
     }
 }

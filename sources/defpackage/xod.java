@@ -1,54 +1,18 @@
 package defpackage;
+public abstract class xod {
+    public static final ga4 a;
+    public static final ga4 b;
+    public static final ga4[] c;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class xod extends imd {
-    public final transient ngd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public xod(ngd ngdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = ngdVar;
-        this.n = objArr;
-        this.r = true;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        vld vldVar = this.f;
-        if (vldVar == null) {
-            vldVar = new sod(this);
-            this.f = vldVar;
-        }
-        return vldVar.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        vld vldVar = this.f;
-        if (vldVar == null) {
-            vldVar = new sod(this);
-            this.f = vldVar;
-        }
-        return vldVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    static {
+        ga4 ga4Var = new ga4("GET_CREDENTIAL", 1L);
+        a = ga4Var;
+        ga4 ga4Var2 = new ga4("CREDENTIAL_REGISTRY", 1L);
+        ga4 ga4Var3 = new ga4("CLEAR_REGISTRY", 2L);
+        ga4 ga4Var4 = new ga4("CLEAR_CREATION_OPTIONS", 1L);
+        ga4 ga4Var5 = new ga4("CLEAR_CREDENTIAL_STATE", 1L);
+        ga4 ga4Var6 = new ga4("CREATE_CREDENTIAL", 3L);
+        b = ga4Var6;
+        c = new ga4[]{ga4Var, ga4Var2, ga4Var3, ga4Var4, ga4Var5, ga4Var6, new ga4("REGISTER_CREATION_OPTIONS", 1L), new ga4("REGISTER_EXPORT", 1L), new ga4("IMPORT_CREDENTIALS", 1L), new ga4("SIGNAL_CREDENTIAL_STATE", 1L), new ga4("CLEAR_EXPORT", 1L), new ga4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new ga4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new ga4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
     }
 }

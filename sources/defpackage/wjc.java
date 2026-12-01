@@ -1,23 +1,65 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public final class wjc extends jn2 {
-    public final xjc E;
+import android.util.Range;
+public final class wjc {
+    public long a;
+    public long b;
+    public double c;
+    public Range d;
 
-    public wjc(xjc xjcVar, Drawable drawable, Drawable drawable2) {
-        super(drawable, drawable2);
-        this.E = xjcVar;
+    public wjc() {
+        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
+        this.d = range;
+        this.c = ((Double) range.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        xjc xjcVar = this.E;
-        boolean z = xjcVar.d;
-        float f = xjcVar.N;
-        if (z) {
-            super.setBounds(i, (int) (i2 - f), i3, i4);
+    public final void a(long j, long j2) {
+        boolean z;
+        double doubleValue;
+        long j3;
+        boolean z2 = false;
+        if (j != -9223372036854775807L) {
+            z = true;
         } else {
-            super.setBounds(i, i2, i3, (int) (i4 + f));
+            z = false;
         }
+        u1f.f(z);
+        if (j2 != -9223372036854775807L) {
+            z2 = true;
+        }
+        u1f.f(z2);
+        long j4 = this.a;
+        if (j4 != -9223372036854775807L) {
+            if (this.b != -9223372036854775807L && j != j4) {
+                doubleValue = (j2 - j3) / (j - j4);
+                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+                this.a = j;
+                this.b = j2;
+            }
+        }
+        doubleValue = ((Double) this.d.getUpper()).doubleValue();
+        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final void b() {
+        this.c = ((Double) this.d.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+    }
+
+    public final void c(float f) {
+        boolean z;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u1f.f(z);
+        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
+        b();
     }
 }

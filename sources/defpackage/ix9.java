@@ -1,6 +1,4 @@
 package defpackage;
-
-import java.util.LinkedHashMap;
-public final class ix9 extends mlc {
-    public final LinkedHashMap b = new LinkedHashMap();
+public abstract class ix9 {
+    public static final yn a = new yn("SafetyNet.API", new ru5((byte) 21), new Object());
 }

@@ -1,19 +1,30 @@
 package defpackage;
-public final class b09 {
-    public static final b09 a;
-    public static final b09[] b;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new b09[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+public final class b09 implements Runnable {
+    public final byte a;
+    public final e b;
+    public final TL_wallet.card c;
+
+    public b09(e eVar, TL_wallet.card cardVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = cardVar;
     }
 
-    public static b09 valueOf(String str) {
-        return (b09) Enum.valueOf(b09.class, str);
-    }
-
-    public static b09[] values() {
-        return (b09[]) b.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TL_wallet.card cardVar = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new kzc(eVar.getCurrentAccount(), cardVar.address));
+                return;
+            default:
+                eVar.presentFragment(new kzc(eVar.getCurrentAccount(), cardVar.address));
+                return;
+        }
     }
 }

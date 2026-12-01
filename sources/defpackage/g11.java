@@ -1,101 +1,98 @@
 package defpackage;
 
-import android.os.Build;
-import j$.util.Objects;
-import java.lang.Thread;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-public abstract class g11 {
-    public static boolean a = true;
-    public static final boolean b;
-    public static final String c;
-    public static final byte d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static String h;
-    public static final boolean i;
-    public static final boolean j;
-    public static Boolean k;
+import java.util.Arrays;
+import java.util.List;
+public final class g11 extends h11 {
+    public static final List c = Arrays.asList(new g11((byte) 2), new g11((byte) 3), new g11((byte) 4), new g11((byte) 1), new g11((byte) 0));
+    public final byte b;
 
-    static {
-        boolean z;
-        if (Build.VERSION.SDK_INT <= 29) {
-            z = true;
-        } else {
-            z = false;
+    public g11(byte b) {
+        this.b = b;
+    }
+
+    public static g11 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (g11) list.get(i);
         }
-        b = z;
-        c = "13.4.1";
-        d = (byte) 4;
-        e = "014b35b6184100b085b0d0572f9b5103";
-        f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
-        g = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
-        h = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
-        i = true;
-        j = true;
-        if (a.b != null) {
-            a.b.getSharedPreferences("systemConfig", 0);
-            a = true;
-            final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
-            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
-                @Override
-                public final void uncaughtException(Thread thread, Throwable th) {
-                    ed4.i(th, false);
-                    Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
-                    if (uncaughtExceptionHandler != null) {
-                        uncaughtExceptionHandler.uncaughtException(thread, th);
-                    }
-                }
-            });
+        a95.j("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
+    }
+
+    @Override
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        switch (this.b) {
+            case 0:
+                return 2131232538;
+            case 1:
+                return 2131232261;
+            case 2:
+                return 2131232539;
+            case 3:
+                return 2131232544;
+            default:
+                return 2131232546;
         }
     }
 
-    public static boolean a() {
-        boolean z;
-        Boolean bool = k;
-        if (bool == null) {
-            if (a.b != null && "org.telegram.messenger.beta".equals(a.b.getPackageName())) {
-                z = true;
-            } else {
-                z = false;
+    @Override
+    public final String h(int i) {
+        if (i != 0 && i != 1) {
+            if (i != 2) {
+                return null;
             }
-            bool = Boolean.valueOf(z);
-            k = bool;
+            return "brush";
         }
-        return bool.booleanValue();
+        return "shape";
     }
 
-    public static boolean b() {
-        ls8 ls8Var;
-        if (!di0.n) {
-            a.t();
-            a();
-            a.q();
-            if (di0.h().j() && (ls8Var = di0.l) != null) {
-                ArrayList arrayList = ls8Var.h;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    ArrayList arrayList2 = ((ks8) obj).b.a;
-                    int size2 = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size2) {
-                        Object obj2 = arrayList2.get(i3);
-                        i3++;
-                        js8 js8Var = (js8) obj2;
-                        for (String str : ef7.s1(wec.t0).l4.J3.f) {
-                            if (Objects.equals(js8Var.c, str)) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-            }
-            return false;
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return 2131232538;
+            case 1:
+                return 2131232262;
+            case 2:
+                return 2131232540;
+            case 3:
+                return 2131232545;
+            default:
+                return 2131232547;
         }
-        return true;
+    }
+
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return ue6.M0(2131747395, null);
+            case 1:
+                return ue6.M0(2131747393, null);
+            case 2:
+                return ue6.M0(2131747392, null);
+            case 3:
+                return ue6.M0(2131747381, null);
+            default:
+                return ue6.M0(2131747380, null);
+        }
+    }
+
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
+        }
     }
 }

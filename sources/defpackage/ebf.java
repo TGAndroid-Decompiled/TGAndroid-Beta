@@ -1,13 +1,6 @@
 package defpackage;
-public abstract class ebf {
-    public final byte a = 1;
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((ulf) this).b.toString();
-            default:
-                return super.toString();
-        }
+public final class ebf extends IllegalArgumentException {
+    public ebf(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ebf.<init>(int, int):void");
     }
 }

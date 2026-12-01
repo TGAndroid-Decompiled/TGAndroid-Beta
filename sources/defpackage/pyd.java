@@ -1,35 +1,35 @@
 package defpackage;
-public final class pyd extends jbe {
-    private static final pyd zzb;
-    private int zzd;
-    private tzd zze;
-    private tzd zzf;
-    private int zzg;
 
-    static {
-        ?? jbeVar = new jbe();
-        zzb = jbeVar;
-        jbe.k(pyd.class, jbeVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.location.LocationRequest;
+public final class pyd extends c4 {
+    public static final Parcelable.Creator<pyd> CREATOR = new oqd((byte) 28);
+    public final LocationRequest a;
+
+    public pyd(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pyd.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof pyd) {
+            return o0f.a(this.a, ((pyd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new l9e(zzb);
-                }
-                return new jbe();
-            }
-            return new bke(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", e0e.b});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.k(parcel, 1, this.a, i);
+        u3f.s(parcel, r);
     }
 }

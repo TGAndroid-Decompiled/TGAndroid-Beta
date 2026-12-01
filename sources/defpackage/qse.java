@@ -1,5 +1,17 @@
 package defpackage;
-public abstract class qse {
-    public static int a = 22336;
-    public static q55 b;
+public final class qse implements dv7 {
+    public static final qse a = new Object();
+
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

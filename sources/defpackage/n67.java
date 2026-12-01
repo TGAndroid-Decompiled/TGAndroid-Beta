@@ -1,85 +1,168 @@
 package defpackage;
 
-import java.util.Arrays;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
 import java.util.List;
-import java.util.Map;
-public abstract class n67 {
-    public static final char[] a;
+public final class n67 implements qx9 {
+    public final p09 a;
+    public final p09 b;
+    public final jl4 c = new jl4((byte) 3, false);
+    public final ya3 d = new ya3(1, 0);
+    public final LongSparseArray e = new LongSparseArray();
+    public final int f;
+    public byte[] h;
+    public long n;
+    public boolean r;
+    public boolean s;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
-    }
-
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
+    public n67(p09 p09Var, p09 p09Var2, jq4 jq4Var) {
+        int i;
+        this.a = p09Var;
+        this.b = p09Var2;
+        int i2 = jq4Var.v;
+        if (i2 != -1) {
+            i = i2 + 2;
         } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                o51 o51Var = o51.c;
-                sb.append(q4f.a(new o51(((String) obj).getBytes(st5.a))));
-                sb.append('\"');
-            } else if (obj instanceof o51) {
-                sb.append(": \"");
-                sb.append(q4f.a((o51) obj));
-                sb.append('\"');
-            } else if (obj instanceof bw4) {
-                sb.append(" {");
-                c((bw4) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
+            i = 18;
+        }
+        this.f = i;
+        this.n = -9223372036854775807L;
+    }
+
+    @Override
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final void g() {
+        this.a.g();
+        if (!this.r) {
+            this.b.g();
         }
     }
 
-    public static void c(defpackage.bw4 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n67.c(bw4, java.lang.StringBuilder, int):void");
+    @Override
+    public final boolean i() {
+        return this.a.i();
+    }
+
+    @Override
+    public final int m(long j) {
+        return this.a.m(j);
+    }
+
+    @Override
+    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
+        byte[] bArr;
+        boolean z;
+        int i2;
+        int i3;
+        int p = this.a.p(jl4Var, ya3Var, i);
+        if (p == -4 && !ya3Var.isEndOfStream() && (i & 4) == 0) {
+            boolean z2 = true;
+            if ((i & 1) == 0 && !this.r) {
+                long j = ya3Var.e;
+                boolean z3 = this.s;
+                byte[] bArr2 = null;
+                LongSparseArray longSparseArray = this.e;
+                if (!z3) {
+                    while (true) {
+                        ya3 ya3Var2 = this.d;
+                        ya3Var2.clear();
+                        p09 p09Var = this.b;
+                        jl4 jl4Var2 = this.c;
+                        int p2 = p09Var.p(jl4Var2, ya3Var2, 0);
+                        if (p2 == -3) {
+                            break;
+                        } else if (p2 != -5) {
+                            if (ya3Var2.isEndOfStream()) {
+                                this.s = z2;
+                                break;
+                            }
+                            long j2 = ya3Var2.e;
+                            long j3 = this.n;
+                            if (j3 != -9223372036854775807L && j2 < j3) {
+                                this.r = z2;
+                                longSparseArray.clear();
+                                this.h = bArr2;
+                            }
+                            this.n = j2;
+                            ByteBuffer byteBuffer = ya3Var2.c;
+                            if (!this.r && byteBuffer != null) {
+                                ya3Var2.c();
+                                jq4 jq4Var = (jq4) jl4Var2.c;
+                                if (jq4Var != null) {
+                                    List list = jq4Var.w;
+                                    z = z2;
+                                    i2 = 0;
+                                    for (int i4 = 0; i4 < list.size(); i4++) {
+                                        i2 += ((byte[]) list.get(i4)).length;
+                                    }
+                                } else {
+                                    z = z2;
+                                    i2 = 0;
+                                }
+                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
+                                if (jq4Var != null) {
+                                    List list2 = jq4Var.w;
+                                    i3 = 0;
+                                    for (int i5 = 0; i5 < list2.size(); i5++) {
+                                        byte[] bArr4 = (byte[]) list2.get(i5);
+                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+                                        i3 += bArr4.length;
+                                    }
+                                } else {
+                                    i3 = 0;
+                                }
+                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
+                                longSparseArray.put(j2, bArr3);
+                                while (longSparseArray.size() > this.f) {
+                                    longSparseArray.removeAt(0);
+                                }
+                            } else {
+                                z = z2;
+                            }
+                            if (j2 > j) {
+                                break;
+                            }
+                            z2 = z;
+                            bArr2 = null;
+                        }
+                    }
+                }
+                long j4 = ya3Var.e;
+                int size = longSparseArray.size() - 1;
+                while (true) {
+                    if (size >= 0) {
+                        if (longSparseArray.keyAt(size) <= j4) {
+                            bArr = (byte[]) longSparseArray.valueAt(size);
+                            break;
+                        }
+                        size--;
+                    } else {
+                        bArr = null;
+                        break;
+                    }
+                }
+                if (bArr != null) {
+                    this.h = bArr;
+                }
+                byte[] bArr5 = this.h;
+                if (bArr5 != null) {
+                    int length = bArr5.length;
+                    ByteBuffer byteBuffer2 = ya3Var.f;
+                    if (byteBuffer2 != null && byteBuffer2.capacity() >= length) {
+                        ya3Var.f.clear();
+                    } else {
+                        ya3Var.f = ByteBuffer.allocate(length);
+                    }
+                    ya3Var.f.put(bArr5);
+                    ya3Var.addFlag(268435456);
+                    return p;
+                }
+            }
+        }
+        return p;
     }
 }

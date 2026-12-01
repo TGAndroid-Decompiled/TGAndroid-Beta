@@ -1,81 +1,109 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-public final class x6a implements GestureDetector.OnGestureListener {
-    public final s7a a;
+import org.telegram.tgnet.TLObject;
+public final class x6a implements Runnable {
+    public final byte a = 1;
+    public final a8 b;
+    public final a8 c;
+    public final a8 d;
+    public final a8 e;
+    public final a8 f;
+    public final boolean h;
+    public final a8 n;
+    public final a8 r;
+    public final Object s;
 
-    public x6a(s7a s7aVar) {
-        this.a = s7aVar;
+    public x6a(a8 a8Var, w1b w1bVar, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
+        this.b = a8Var;
+        this.s = w1bVar;
+        this.c = a8Var2;
+        this.d = a8Var3;
+        this.e = a8Var4;
+        this.f = a8Var5;
+        this.h = z;
+        this.n = a8Var6;
+        this.r = a8Var7;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        s7a s7aVar = this.a;
-        s7aVar.d.abortAnimation();
-        ValueAnimator valueAnimator = s7aVar.N;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            s7aVar.N.cancel();
-            s7aVar.N = null;
-        }
-        s7aVar.M = false;
-        s7aVar.P.x = false;
-        return true;
-    }
-
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        s7a s7aVar = this.a;
-        s7aVar.d.fling((int) s7aVar.e, 0, (int) (-f), 0, (int) s7aVar.f, (int) s7aVar.h, 0, 0);
-        s7aVar.invalidate();
-        return false;
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        s7a s7aVar = this.a;
-        float f3 = s7aVar.e + f;
-        s7aVar.e = f3;
-        float f4 = s7aVar.f;
-        if (f3 < f4) {
-            s7aVar.e = f4;
-            f3 = f4;
-        }
-        float f5 = s7aVar.h;
-        if (f3 > f5) {
-            s7aVar.e = f5;
-        }
-        s7aVar.invalidate();
-        return false;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        s7a s7aVar = this.a;
-        ArrayList arrayList = s7aVar.H;
-        for (int i = 0; i < arrayList.size(); i++) {
-            y6a y6aVar = (y6a) arrayList.get(i);
-            if (((y6a) arrayList.get(i)).a.Q0.contains(motionEvent.getX(), motionEvent.getY())) {
-                int i2 = s7aVar.L;
-                int i3 = y6aVar.b;
-                if (i2 != i3) {
-                    s7aVar.c(i3, true, false);
+    public final void run() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        byte b = this.a;
+        a8 a8Var = this.r;
+        a8 a8Var2 = this.n;
+        boolean z = this.h;
+        a8 a8Var3 = this.f;
+        a8 a8Var4 = this.e;
+        a8 a8Var5 = this.d;
+        a8 a8Var6 = this.c;
+        Object obj = this.s;
+        a8 a8Var7 = this.b;
+        switch (b) {
+            case 0:
+                w1b w1bVar = ((y6a) obj).c.P1;
+                if (w1bVar.e) {
+                    i = 2131750148;
                 } else {
-                    s7aVar.O.k(false);
+                    i = 2131750149;
                 }
-            }
+                String M0 = ue6.M0(i, null);
+                if (w1bVar.e) {
+                    i2 = 2131231897;
+                } else {
+                    i2 = 2131231895;
+                }
+                a8Var7.j(M0, i2, null);
+                a8Var6.setChecked(TLObject.hasFlag(w1bVar.g, 1));
+                a8Var5.setChecked(TLObject.hasFlag(w1bVar.g, 2));
+                a8Var4.setChecked(TLObject.hasFlag(w1bVar.g, 4));
+                a8Var3.setChecked(TLObject.hasFlag(w1bVar.g, 8));
+                if (z) {
+                    a8Var2.setChecked(TLObject.hasFlag(w1bVar.g, 256));
+                    a8Var.setChecked(TLObject.hasFlag(w1bVar.g, 512));
+                    return;
+                }
+                return;
+            default:
+                w1b w1bVar2 = (w1b) obj;
+                if (a8Var7 != null) {
+                    if (w1bVar2.e) {
+                        i3 = 2131750148;
+                    } else {
+                        i3 = 2131750149;
+                    }
+                    String M02 = ue6.M0(i3, null);
+                    if (w1bVar2.e) {
+                        i4 = 2131231897;
+                    } else {
+                        i4 = 2131231895;
+                    }
+                    a8Var7.j(M02, i4, null);
+                }
+                a8Var6.setChecked(TLObject.hasFlag(w1bVar2.g, 1));
+                a8Var5.setChecked(TLObject.hasFlag(w1bVar2.g, 2));
+                a8Var4.setChecked(TLObject.hasFlag(w1bVar2.g, 4));
+                a8Var3.setChecked(TLObject.hasFlag(w1bVar2.g, 8));
+                if (z) {
+                    a8Var2.setChecked(TLObject.hasFlag(w1bVar2.g, 256));
+                    a8Var.setChecked(TLObject.hasFlag(w1bVar2.g, 512));
+                    return;
+                }
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override
-    public final void onShowPress(MotionEvent motionEvent) {
+    public x6a(y6a y6aVar, a8 a8Var, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
+        this.s = y6aVar;
+        this.b = a8Var;
+        this.c = a8Var2;
+        this.d = a8Var3;
+        this.e = a8Var4;
+        this.f = a8Var5;
+        this.h = z;
+        this.n = a8Var6;
+        this.r = a8Var7;
     }
 }

@@ -1,28 +1,75 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
 public final class xc7 implements Runnable {
     public final byte a;
-    public final qe7 b;
-    public final TLRPC.TL_error c;
+    public final fg7 b;
+    public final SparseArray c;
 
-    public xc7(qe7 qe7Var, TLRPC.TL_error tL_error, byte b) {
+    public xc7(fg7 fg7Var, SparseArray sparseArray, byte b) {
         this.a = b;
-        this.b = qe7Var;
-        this.c = tL_error;
+        this.b = fg7Var;
+        this.c = sparseArray;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        qe7 qe7Var = this.b;
+        SparseArray sparseArray = this.c;
+        fg7 fg7Var = this.b;
+        char c = 2;
         switch (b) {
             case 0:
-                qe7Var.b(tL_error);
+                int i = 0;
+                while (i < sparseArray.size()) {
+                    int keyAt = sparseArray.keyAt(i);
+                    long[] jArr = (long[]) sparseArray.valueAt(i);
+                    fg7Var.getSendMessagesHelper().c0((int) jArr[1]);
+                    kr7 notificationCenter = fg7Var.getNotificationCenter();
+                    Integer valueOf = Integer.valueOf((int) jArr[1]);
+                    Integer valueOf2 = Integer.valueOf(keyAt);
+                    Long valueOf3 = Long.valueOf(jArr[0]);
+                    Boolean bool = Boolean.FALSE;
+                    char c2 = c;
+                    Object[] objArr = new Object[7];
+                    objArr[0] = valueOf;
+                    objArr[1] = valueOf2;
+                    objArr[c2] = null;
+                    objArr[3] = valueOf3;
+                    objArr[4] = 0L;
+                    objArr[5] = -1;
+                    objArr[6] = bool;
+                    notificationCenter.k(21, objArr);
+                    kr7 notificationCenter2 = fg7Var.getNotificationCenter();
+                    Integer valueOf4 = Integer.valueOf((int) jArr[1]);
+                    Integer valueOf5 = Integer.valueOf(keyAt);
+                    Long valueOf6 = Long.valueOf(jArr[0]);
+                    Object[] objArr2 = new Object[7];
+                    objArr2[0] = valueOf4;
+                    objArr2[1] = valueOf5;
+                    objArr2[c2] = null;
+                    objArr2[3] = valueOf6;
+                    objArr2[4] = 0L;
+                    objArr2[5] = -1;
+                    objArr2[6] = bool;
+                    notificationCenter2.k(22, objArr2);
+                    i++;
+                    c = c2;
+                }
                 return;
             default:
-                qe7Var.b(tL_error);
+                for (int i2 = 0; i2 < sparseArray.size(); i2++) {
+                    int keyAt2 = sparseArray.keyAt(i2);
+                    long[] jArr2 = (long[]) sparseArray.valueAt(i2);
+                    fg7Var.getSendMessagesHelper().c0((int) jArr2[1]);
+                    kr7 notificationCenter3 = fg7Var.getNotificationCenter();
+                    Integer valueOf7 = Integer.valueOf((int) jArr2[1]);
+                    Integer valueOf8 = Integer.valueOf(keyAt2);
+                    Long valueOf9 = Long.valueOf(jArr2[0]);
+                    Boolean bool2 = Boolean.FALSE;
+                    notificationCenter3.k(21, valueOf7, valueOf8, null, valueOf9, 0L, -1, bool2);
+                    fg7Var.getNotificationCenter().k(22, Integer.valueOf((int) jArr2[1]), Integer.valueOf(keyAt2), null, Long.valueOf(jArr2[0]), 0L, -1, bool2);
+                }
                 return;
         }
     }

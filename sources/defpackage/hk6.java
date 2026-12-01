@@ -1,20 +1,29 @@
 package defpackage;
-public final class hk6 implements lz5 {
-    public static final hk6 a = new Object();
-    public static final bq8 b = new bq8("kotlin.Long", aq8.e);
 
-    @Override
-    public final void b(c30 c30Var, Object obj) {
-        c30Var.e(((Number) obj).longValue());
+import android.view.View;
+public final class hk6 implements View.OnClickListener {
+    public final byte a = 0;
+    public final kk6 b;
+
+    public hk6(kk6 kk6Var) {
+        this.b = kk6Var;
     }
 
     @Override
-    public final Object c(npf npfVar) {
-        return Long.valueOf(npfVar.g());
+    public final void onClick(View view) {
+        byte b = this.a;
+        kk6 kk6Var = this.b;
+        switch (b) {
+            case 0:
+                kk6Var.a();
+                return;
+            default:
+                kk6Var.a();
+                return;
+        }
     }
 
-    @Override
-    public final hca d() {
-        return b;
+    public hk6(kk6 kk6Var, sq3 sq3Var) {
+        this.b = kk6Var;
     }
 }

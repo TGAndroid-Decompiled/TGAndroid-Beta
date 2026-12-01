@@ -1,80 +1,56 @@
 package defpackage;
 
-import j$.util.Collection;
-import java.util.Arrays;
-public abstract class cr5 extends mq5 implements Collection, java.util.Collection {
-    public static final int d = 0;
-    public transient yc9 b;
-    public transient er5 c;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class cr5 implements bb6 {
+    public static final cr5 b = new cr5(null);
+    public static final l56 c = new l56(cr5.class, (byte) 0);
+    public final Object a;
+
+    public cr5(Object obj) {
+        this.a = obj;
+    }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof cr5) {
-                cr5 cr5Var = (cr5) obj;
-                ed9 ed9Var = (ed9) this;
-                if (ed9Var.size() == cr5Var.size() && o().size() == cr5Var.o().size()) {
-                    for (yt7 yt7Var : cr5Var.o()) {
-                        if (ed9Var.e.b(yt7Var.a) != yt7Var.a()) {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void b(Runnable runnable, Executor executor) {
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            Logger a = c.a();
+            Level level = Level.SEVERE;
+            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
         }
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override
+    public final boolean isDone() {
         return true;
     }
 
-    @Override
-    public final sq5 h() {
-        yc9 yc9Var = this.b;
-        if (yc9Var == null) {
-            sq5 h = super.h();
-            this.b = (yc9) h;
-            return h;
-        }
-        return yc9Var;
-    }
-
-    @Override
-    public final int hashCode() {
-        return i3f.c(o());
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        tdc n = o().n();
-        while (n.hasNext()) {
-            yt7 yt7Var = (yt7) n.next();
-            Arrays.fill(objArr, i, yt7Var.a() + i, yt7Var.a);
-            i += yt7Var.a();
-        }
-        return i;
-    }
-
-    @Override
-    public final tdc iterator() {
-        return new zq5(o().n());
-    }
-
-    public final er5 o() {
-        er5 er5Var = this.c;
-        if (er5Var == null) {
-            if (isEmpty()) {
-                er5Var = fd9.s;
-            } else {
-                er5Var = new br5(this, (byte) 0);
-            }
-            this.c = er5Var;
-        }
-        return er5Var;
-    }
-
-    @Override
     public final String toString() {
-        return o().toString();
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
+    }
+
+    @Override
+    public final Object get() {
+        return this.a;
     }
 }

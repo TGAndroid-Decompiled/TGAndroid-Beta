@@ -1,47 +1,48 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class uhc extends c4 {
-    public static final Parcelable.Creator<uhc> CREATOR = new rz6((byte) 23);
-    public final int a;
-    public final String b;
-    public final int c;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
+public abstract class uhc {
+    public static final ExecutorService a;
 
-    public uhc(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
+    static {
+        ce3 ce3Var = new ce3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), ce3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new x64(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new vxb(countDownLatch, (byte) 9));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
+        } else {
+            countDownLatch.await(4000L, timeUnit);
         }
-        if (!(obj instanceof uhc)) {
-            return false;
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else if (!task.isCanceled()) {
+            if (task.isComplete()) {
+                ska.k(task.getException());
+                return;
+            }
+            throw new TimeoutException();
+        } else {
+            throw new CancellationException("Task is already canceled");
         }
-        uhc uhcVar = (uhc) obj;
-        if (this.a == uhcVar.a && xt5.a(this.b, uhcVar.b) && this.c == uhcVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ls2.j(this.a * 31, 31, this.b) + this.c;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u2f.l(parcel, 2, this.b);
-        u2f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        u2f.s(parcel, r);
     }
 }

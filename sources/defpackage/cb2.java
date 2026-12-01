@@ -1,33 +1,32 @@
 package defpackage;
+public final class cb2 implements Runnable {
+    public final byte a;
+    public final pb2 b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class cb2 extends AnimatorListenerAdapter {
-    public final fc2 a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final jb2 f;
-
-    public cb2(jb2 jb2Var, fc2 fc2Var, float f, float f2, float f3, float f4) {
-        this.f = jb2Var;
-        this.a = fc2Var;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public cb2(pb2 pb2Var, byte b) {
+        this.a = b;
+        this.b = pb2Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        fc2 fc2Var = this.a;
-        fc2Var.getTransitionParams().e();
-        fc2Var.getPhotoImage().i0(this.b, this.c, this.d, this.e);
-        ga2 ga2Var = this.f.P;
-        if (ga2Var != null) {
-            ga2Var.h.setAlpha(1.0f);
+    public final void run() {
+        byte b = this.a;
+        pb2 pb2Var = this.b;
+        switch (b) {
+            case 0:
+                hd hdVar = pb2Var.r;
+                if (hdVar != null) {
+                    hdVar.setOnCancelListener(new os0(pb2Var, (byte) 7));
+                    pb2Var.showDialog(pb2Var.r);
+                    return;
+                }
+                return;
+            case 1:
+                pb2Var.getMessagesController().e3(0, pb2Var.F, true);
+                return;
+            default:
+                pb2Var.getMessagesController().e3(0, pb2Var.F, true);
+                return;
         }
-        fc2Var.invalidate();
     }
 }

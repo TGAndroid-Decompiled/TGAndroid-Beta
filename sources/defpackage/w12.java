@@ -1,21 +1,39 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class w12 implements lgc, mgc {
-    public final c22 a;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class w12 {
+    public final byte a;
+    public final x12 b;
 
-    @Override
-    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
-        this.a.P(accVar, view);
-        return Boolean.TRUE;
+    public w12(x12 x12Var, byte b) {
+        this.a = b;
+        this.b = x12Var;
     }
 
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.P((acc) obj, (View) obj2);
+    public final void a(Canvas canvas, RectF rectF) {
+        byte b = this.a;
+        x12 x12Var = this.b;
+        switch (b) {
+            case 0:
+                x12Var.g(canvas, rectF);
+                return;
+            case 1:
+                qb9 qb9Var = (qb9) x12Var.y;
+                int width = qb9Var.getWidth();
+                int height = qb9Var.getHeight();
+                if ((qb9Var.getParent() instanceof ViewGroup) && ((ViewGroup) qb9Var.getParent()).getClipChildren()) {
+                    canvas.clipRect(0, 0, width, height);
+                }
+                if (qb9Var.getClipToPadding()) {
+                    canvas.clipRect(qb9Var.getPaddingLeft(), qb9Var.getPaddingTop(), width - qb9Var.getPaddingRight(), height - qb9Var.getPaddingBottom());
+                }
+                qb9Var.e(canvas, rectF);
+                return;
+            default:
+                x12Var.f(canvas, rectF);
+                return;
+        }
     }
 }

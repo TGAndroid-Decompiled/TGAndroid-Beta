@@ -1,86 +1,26 @@
 package defpackage;
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
-public class lj7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+import android.util.SparseArray;
+public final class lj7 {
+    public final SparseArray a;
+    public yy3 b;
 
-    public lj7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public lj7(int i) {
+        this.a = new SparseArray(i);
     }
 
-    public final da6 a(Callable callable) {
-        return (da6) super.submit(callable);
-    }
-
-    @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public void close() {
-        a3.f(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new fac(Executors.callable(runnable, obj));
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return (da6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        return super.toString() + "[" + this.a + "]";
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return (da6) super.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return (da6) super.submit(callable);
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new fac(callable);
+    public final void a(yy3 yy3Var, int i, int i2) {
+        int a = yy3Var.a(i);
+        SparseArray sparseArray = this.a;
+        lj7 lj7Var = (lj7) sparseArray.get(a);
+        if (lj7Var == null) {
+            lj7Var = new lj7(1);
+            sparseArray.put(yy3Var.a(i), lj7Var);
+        }
+        if (i2 > i) {
+            lj7Var.a(yy3Var, i + 1, i2);
+        } else {
+            lj7Var.b = yy3Var;
+        }
     }
 }

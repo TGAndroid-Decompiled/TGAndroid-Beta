@@ -1,56 +1,46 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-public final class im9 extends HorizontalScrollView {
+public final class im9 implements Runnable {
     public final byte a;
-    public final FrameLayout b;
+    public final en9 b;
+    public final xk0 c;
 
-    public im9(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
+    public im9(en9 en9Var, xk0 xk0Var, byte b) {
         this.a = b;
-        this.b = frameLayout;
+        this.b = en9Var;
+        this.c = xk0Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        xk0 xk0Var = this.c;
+        en9 en9Var = this.b;
+        switch (b) {
             case 0:
-                int mode = View.MeasureSpec.getMode(i);
-                if (mode == 1073741824) {
-                    super.onMeasure(i, i2);
+                View I1 = en9Var.I1(xk0Var);
+                if (I1 instanceof ar9) {
+                    ar9 ar9Var = (ar9) I1;
+                    ar9Var.A();
+                    ar9Var.getEditText().setSelection(0);
                     return;
                 }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-                int measuredWidth = getMeasuredWidth();
-                int i3 = ((jm9) this.b).L;
-                if (mode == Integer.MIN_VALUE) {
-                    i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-                }
-                setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
                 return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        ypb textSelectionHelper;
-        switch (this.a) {
             case 1:
-                super.onScrollChanged(i, i2, i3, i4);
-                ml9 ml9Var = ((np9) this.b).F;
-                if (ml9Var != null && (textSelectionHelper = ml9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
-                    textSelectionHelper.v();
-                }
-                invalidate();
+                en9Var.f3(xk0Var);
+                return;
+            case 2:
+                en9Var.f3(xk0Var);
+                return;
+            case 3:
+                en9Var.g3(xk0Var);
+                return;
+            case 4:
+                en9Var.f3(xk0Var);
                 return;
             default:
-                super.onScrollChanged(i, i2, i3, i4);
+                en9Var.f3(xk0Var);
                 return;
         }
     }

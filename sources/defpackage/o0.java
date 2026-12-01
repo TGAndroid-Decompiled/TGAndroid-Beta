@@ -17,10 +17,10 @@ public final class o0 implements TextWatcher {
         s0 s0Var = this.b;
         switch (b) {
             case 0:
-                s0Var.a1();
+                s0Var.U0();
                 return;
             default:
-                s0Var.a1();
+                s0Var.U0();
                 return;
         }
     }

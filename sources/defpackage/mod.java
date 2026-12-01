@@ -1,17 +1,5 @@
 package defpackage;
-public final class mod implements cu7 {
-    public static final mod a = new Object();
-
-    static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class mod {
+    public static final ga4 a = new ga4("is_user_verifying_platform_authenticator_available_for_credential", 1);
+    public static final ga4 b = new ga4("is_user_verifying_platform_authenticator_available", 1);
 }

@@ -1,70 +1,83 @@
 package defpackage;
 
-import android.util.Pair;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.regex.Pattern;
-public abstract class bl2 {
-    public static final byte[] a = {0, 0, 0, 1};
-    public static final String[] b = {"", "A", "B", "C"};
-    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
-    public static final byte[] d = {-75, 0, -112, 0, 1};
+import android.content.Context;
+import android.view.KeyEvent;
+public final class bl2 extends rl2 {
+    public final int i2;
+    public final int j2;
+    public final dl2 k2;
 
-    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        char c2;
-        String str = b[i];
-        Integer valueOf = Integer.valueOf(i2);
-        Integer valueOf2 = Integer.valueOf(i3);
-        if (z) {
-            c2 = 'H';
-        } else {
-            c2 = 'L';
-        }
-        Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
-        String str2 = egc.a;
-        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
-        int length = iArr.length;
-        while (length > 0 && iArr[length - 1] == 0) {
-            length--;
-        }
-        for (int i5 = 0; i5 < length; i5++) {
-            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
-        }
-        return sb.toString();
+    public bl2(dl2 dl2Var, Context context, int i, int i2) {
+        super(context);
+        this.k2 = dl2Var;
+        this.i2 = i;
+        this.j2 = i2;
+        this.Q1 = 1.0f;
+        this.R1 = new qua(this, rl2.e2);
+        this.S1 = new qua(this, rl2.f2);
+        this.T1 = new qua(this, rl2.g2);
+        this.U1 = new qua(this, rl2.h2);
+        this.V1 = true;
+        this.W1 = 1.0f;
+        this.X1 = 1.0f;
+        this.d2 = false;
+        setBackground(null);
+        xtb.X(this, zsb.G6, null);
+        setMovementMethod(null);
+        addTextChangedListener(new b7(this, (byte) 14));
     }
 
-    public static Pair b(np4 np4Var) {
-        boolean z;
-        al2 d2 = d(np4Var);
-        if (d2 != null && (z = d2.c)) {
-            u0f.p(z);
-            Integer valueOf = Integer.valueOf(d2.a);
-            u0f.p(z);
-            return new Pair(valueOf, Integer.valueOf(d2.b));
-        }
-        return null;
-    }
-
-    public static defpackage.al2 c(java.lang.String r12, java.lang.String[] r13, defpackage.lm2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bl2.c(java.lang.String, java.lang.String[], lm2):al2");
-    }
-
-    public static defpackage.al2 d(defpackage.np4 r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bl2.d(np4):al2");
-    }
-
-    public static boolean e(np4 np4Var) {
-        if (Objects.equals(np4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : np4Var.w) {
-                int length = bArr.length;
-                byte[] bArr2 = d;
-                if (length >= bArr2.length) {
-                    for (int i = 0; i < bArr2.length; i++) {
-                        if (bArr[i] == bArr2[i]) {
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() != 4) {
+            int keyCode = keyEvent.getKeyCode();
+            dl2 dl2Var = this.k2;
+            int length = dl2Var.f.length;
+            int i = this.i2;
+            if (i < length) {
+                if (keyEvent.getAction() == 1) {
+                    if (keyCode == 67) {
+                        int length2 = dl2Var.f[i].length();
+                        rl2[] rl2VarArr = dl2Var.f;
+                        if (length2 == 1) {
+                            rl2VarArr[i].E();
+                            dl2Var.f[i].setText("");
+                            return true;
+                        } else if (rl2VarArr[i].length() == 0 && i > 0) {
+                            int i2 = i - 1;
+                            rl2 rl2Var = dl2Var.f[i2];
+                            rl2Var.setSelection(rl2Var.length());
+                            for (int i3 = 0; i3 < i; i3++) {
+                                rl2[] rl2VarArr2 = dl2Var.f;
+                                if (i3 == i2) {
+                                    rl2VarArr2[i2].requestFocus();
+                                } else {
+                                    rl2VarArr2[i3].clearFocus();
+                                }
+                            }
+                            dl2Var.f[i2].E();
+                            dl2Var.f[i2].setText("");
+                            return true;
                         }
+                    }
+                    if (keyCode >= 7 && keyCode <= 16) {
+                        String num = Integer.toString(keyCode - 7);
+                        if (dl2Var.f[i].getText() != null && num.equals(dl2Var.f[i].getText().toString())) {
+                            if (i >= this.j2 - 1) {
+                                dl2Var.a();
+                                return true;
+                            }
+                            dl2Var.f[i + 1].requestFocus();
+                            return true;
+                        }
+                        if (dl2Var.f[i].length() > 0) {
+                            dl2Var.f[i].E();
+                        }
+                        dl2Var.f[i].setText(num);
                     }
                     return true;
                 }
+                return isFocused();
             }
         }
         return false;

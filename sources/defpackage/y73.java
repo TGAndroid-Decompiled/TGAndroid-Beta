@@ -1,19 +1,20 @@
 package defpackage;
+public enum y73 implements nu7 {
+    COLLECTION_UNKNOWN(0),
+    COLLECTION_SDK_NOT_INSTALLED(1),
+    COLLECTION_ENABLED(2),
+    COLLECTION_DISABLED(3),
+    COLLECTION_DISABLED_REMOTE(4),
+    COLLECTION_SAMPLED(5);
+    
+    public final byte a;
 
-import android.net.Uri;
-import java.util.Map;
-public final class y73 {
-    public Uri a;
-    public byte b;
-    public byte[] c;
-    public Map d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+    y73(int i) {
+        this.a = i;
+    }
 
-    public final z73 a() {
-        u0f.l(this.a, "The uri must be set.");
-        return new z73(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

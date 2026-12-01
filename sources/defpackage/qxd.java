@@ -1,35 +1,13 @@
 package defpackage;
+public final class qxd {
+    public final p3e a;
+    public final w64 b;
+    public final eef c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.location.LocationRequest;
-public final class qxd extends c4 {
-    public static final Parcelable.Creator<qxd> CREATOR = new opd((byte) 28);
-    public final LocationRequest a;
-
-    public qxd(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qxd.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof qxd) {
-            return nze.a(this.a, ((qxd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.k(parcel, 1, this.a, i);
-        u2f.s(parcel, r);
+    public qxd(p3e p3eVar, w64 w64Var) {
+        eef c = qff.c();
+        this.a = p3eVar;
+        this.b = w64Var;
+        this.c = c;
     }
 }

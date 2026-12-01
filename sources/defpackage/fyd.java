@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class fyd implements ix0 {
-    @Override
-    public boolean x() {
-        return true;
+public final class fyd implements dv7 {
+    public static final fyd a = new Object();
+
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)));
     }
 
     @Override
-    public void w() {
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

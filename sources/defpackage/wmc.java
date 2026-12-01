@@ -1,16 +1,23 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class wmc {
-    public final ViewGroup a;
-    public final vmc b;
-    public final RectF c = new RectF();
-    public boolean d;
-    public boolean e;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class wmc extends ViewOutlineProvider {
+    public final int a;
+    public final float b;
 
-    public wmc(ViewGroup viewGroup, vmc vmcVar) {
-        this.a = viewGroup;
-        this.b = vmcVar;
+    public wmc(int i, float f) {
+        this.a = i;
+        this.b = f;
+    }
+
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        int width = view.getWidth();
+        int i = this.a;
+        float f = this.b;
+        int i2 = this.a;
+        outline.setRoundRect(i2, i2, width - i, view.getHeight() - i, f);
     }
 }

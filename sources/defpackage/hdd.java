@@ -1,3 +1,16 @@
 package defpackage;
-public final class hdd extends k8d {
+
+import android.os.Build;
+public abstract class hdd {
+    public static final int a;
+
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
+        }
+        a = i;
+    }
 }

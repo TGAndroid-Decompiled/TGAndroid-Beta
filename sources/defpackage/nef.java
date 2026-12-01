@@ -1,90 +1,47 @@
 package defpackage;
-
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-public final class nef implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final dcf e;
-    public ComponentName f;
-    public final pif h;
-
-    public nef(pif pifVar, dcf dcfVar) {
-        this.h = pifVar;
-        this.e = dcfVar;
-    }
-
-    public final gt2 a(String str) {
-        try {
-            Intent a = hgd.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(nqd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                pif pifVar = this.h;
-                o15 o15Var = pifVar.d;
-                Context context = pifVar.b;
-                dcf dcfVar = this.e;
-                boolean L = o15Var.L(context, str, a, this, 4225);
-                this.c = L;
-                if (L) {
-                    pifVar.c.sendMessageDelayed(pifVar.c.obtainMessage(1, dcfVar), pifVar.f);
-                    return gt2.f;
-                }
-                this.b = (byte) 2;
-                try {
-                    pifVar.d.K(pifVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new gt2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
-            }
-        } catch (wfd e) {
-            return e.a;
+public abstract class nef {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-    }
-
-    @Override
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        pif pifVar = this.h;
-        synchronized (pifVar.a) {
-            pifVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            for (ServiceConnection serviceConnection : this.a.values()) {
-                serviceConnection.onServiceConnected(componentName, iBinder);
+        if (i >= 0) {
+            if (i2 < 0) {
+                p5d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+                return;
             }
-            this.b = (byte) 1;
+            a = jgf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = jgf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        pif pifVar = this.h;
-        synchronized (pifVar.a) {
-            pifVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            for (ServiceConnection serviceConnection : this.a.values()) {
-                serviceConnection.onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
         }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = jgf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return jgf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return jgf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        p5d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+        return null;
     }
 }

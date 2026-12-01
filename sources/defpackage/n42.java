@@ -1,66 +1,101 @@
 package defpackage;
 
-import android.location.Location;
-import android.view.View;
-public final class n42 implements Runnable {
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+public final class n42 implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
-    public final x42 b;
+    public final z77 b;
+    public final boolean c;
+    public final ViewGroup d;
+    public final pb9 e;
 
-    public n42(x42 x42Var, byte b) {
+    public n42(pb9 pb9Var, ViewGroup viewGroup, z77 z77Var, boolean z, byte b) {
         this.a = b;
-        this.b = x42Var;
+        this.e = pb9Var;
+        this.d = viewGroup;
+        this.b = z77Var;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
-        Location location;
+    public final boolean onPreDraw() {
         byte b = this.a;
-        x42 x42Var = this.b;
+        pb9 pb9Var = this.e;
+        ViewGroup viewGroup = this.d;
+        z77 z77Var = this.b;
+        boolean z = this.c;
         switch (b) {
             case 0:
-            case 3:
-                x42Var.O();
-                return;
+                uja ujaVar = (uja) viewGroup;
+                ujaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                o42 o42Var = (o42) pb9Var;
+                ri4 ri4Var = o42Var.I;
+                p42 p42Var = o42Var.Y;
+                if (p42Var.d.h2.N()) {
+                    int e1 = z77Var.e1();
+                    ri4Var.a = z77.B0(z77Var.k);
+                    ri4Var.b = e1;
+                    ujaVar.b(p42Var.i0.containsKey(ri4Var), z);
+                } else {
+                    ujaVar.b(false, z);
+                }
+                return true;
             case 1:
-                x42Var.c0();
-                return;
+                tg3 tg3Var = (tg3) viewGroup;
+                tg3Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                zi4 zi4Var = ((si4) pb9Var).c;
+                if (zi4Var.p0.j0()) {
+                    ri4 ri4Var2 = zi4Var.T;
+                    int e12 = z77Var.e1();
+                    ri4Var2.a = z77.B0(z77Var.k);
+                    ri4Var2.b = e12;
+                    tg3Var.d0(zi4Var.p0.f(zi4Var.T), z);
+                } else {
+                    tg3Var.d0(false, z);
+                }
+                return true;
             case 2:
-                double[] dArr = x42Var.b.x4;
-                x42Var.g0(dArr[0], dArr[1]);
-                return;
-            case 4:
-                x42Var.getClass();
-                hl.d3(new n42(x42Var, (byte) 7));
-                return;
-            case 5:
-                ef6 ef6Var = x42Var.L;
-                if (x42Var.l0) {
-                    x42Var.l0 = false;
-                    return;
+                uja ujaVar2 = (uja) viewGroup;
+                ujaVar2.getViewTreeObserver().removeOnPreDrawListener(this);
+                zi4 zi4Var2 = ((ui4) pb9Var).w;
+                if (zi4Var2.p0.j0()) {
+                    ri4 ri4Var3 = zi4Var2.T;
+                    int e13 = z77Var.e1();
+                    ri4Var3.a = z77.B0(z77Var.k);
+                    ri4Var3.b = e13;
+                    ujaVar2.b(zi4Var2.p0.f(zi4Var2.T), z);
+                } else {
+                    ujaVar2.b(false, z);
                 }
-                p25 p25Var = x42Var.E;
-                if (p25Var != null && (location = x42Var.j0) != null) {
-                    location.setLatitude(((dm5) p25Var.d().b).a);
-                    x42Var.j0.setLongitude(((dm5) x42Var.E.d().b).b);
+                return true;
+            case 3:
+                qja qjaVar = (qja) viewGroup;
+                qjaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                zi4 zi4Var3 = ((ui4) pb9Var).w;
+                if (zi4Var3.p0.j0()) {
+                    ri4 ri4Var4 = zi4Var3.T;
+                    int e14 = z77Var.e1();
+                    ri4Var4.a = z77.B0(z77Var.k);
+                    ri4Var4.b = e14;
+                    qjaVar.e(zi4Var3.p0.f(zi4Var3.T), z);
+                } else {
+                    qjaVar.e(false, z);
                 }
-                ef6Var.L(x42Var.j0);
-                ef6Var.H();
-                return;
-            case 6:
-                View view = x42Var.J;
-                if (view.getTag() == null) {
-                    view.animate().alpha(0.0f).setDuration(180L).start();
-                    return;
-                }
-                return;
-            case 7:
-                View view2 = x42Var.J;
-                view2.setTag(1);
-                view2.animate().alpha(0.0f).setDuration(180L).start();
-                return;
+                return true;
             default:
-                x42Var.g0(0.0d, 0.0d);
-                return;
+                xja xjaVar = (xja) viewGroup;
+                xjaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                zi4 zi4Var4 = ((wi4) pb9Var).w;
+                if (zi4Var4.p0.j0()) {
+                    ri4 ri4Var5 = zi4Var4.T;
+                    int e15 = z77Var.e1();
+                    ri4Var5.a = z77.B0(z77Var.k);
+                    ri4Var5.b = e15;
+                    xjaVar.f(zi4Var4.p0.f(zi4Var4.T), z);
+                } else {
+                    xjaVar.f(false, z);
+                }
+                return true;
         }
     }
 }

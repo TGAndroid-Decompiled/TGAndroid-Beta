@@ -1,71 +1,16 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-import org.telegram.ui.p;
-public final class z58 extends WebView {
-    public final byte a = 1;
-    public final Object b;
-
-    public z58(p pVar, Context context) {
-        super(context);
-        this.b = pVar;
-    }
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class z58 extends c4 {
+    public static final Parcelable.Creator<z58> CREATOR = new bqf((byte) 16);
+    public PendingIntent a;
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                hl.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                hl.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    public z58(Activity activity, Activity activity2) {
-        super(activity);
-        this.b = activity2;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.k(parcel, 1, this.a, i);
+        u3f.s(parcel, r);
     }
 }

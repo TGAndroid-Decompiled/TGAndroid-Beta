@@ -1,3 +1,21 @@
 package defpackage;
-public final class sdd extends k8d {
+
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
+public final class sdd implements xa8 {
+    public final BasePendingResult a;
+    public final mob b;
+
+    public sdd(mob mobVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(mobVar);
+        this.b = mobVar;
+    }
+
+    @Override
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
+    }
 }

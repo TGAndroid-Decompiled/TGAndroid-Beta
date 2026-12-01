@@ -1,8 +1,56 @@
 package defpackage;
 
+import android.os.SystemClock;
 import org.telegram.tgnet.TLRPC;
-public interface wd2 {
-    void a(TLRPC.User user);
+public final class wd2 implements Runnable {
+    public final yd2 a;
 
-    void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str);
+    public wd2(yd2 yd2Var) {
+        this.a = yd2Var;
+    }
+
+    @Override
+    public final void run() {
+        int i;
+        yd2 yd2Var = this.a;
+        fl6 fl6Var = yd2Var.P;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int i2 = 0;
+        boolean z = false;
+        while (i2 < fl6Var.m()) {
+            long j = fl6Var.j(i2);
+            if (uptimeMillis - ((TLRPC.GroupCallParticipant) fl6Var.f(j)).lastSpeakTime >= 500) {
+                fl6Var.l(j);
+                int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                k5 k5Var = yd2Var.C;
+                String str = null;
+                if (i3 > 0) {
+                    TLRPC.User X1 = fg7.s1(k5Var.a).X1(Long.valueOf(j));
+                    StringBuilder o = vo8.o(j, "remove from speaking ", " ");
+                    if (X1 != null) {
+                        str = X1.first_name;
+                    }
+                    et2.w(o, str, "GroupCall");
+                    i = i2;
+                } else {
+                    i = i2;
+                    TLRPC.Chat M0 = fg7.s1(k5Var.a).M0(Long.valueOf(-j));
+                    StringBuilder o2 = vo8.o(j, "remove from speaking ", " ");
+                    if (M0 != null) {
+                        str = M0.title;
+                    }
+                    et2.w(o2, str, "GroupCall");
+                }
+                i2 = i - 1;
+                z = true;
+            }
+            i2++;
+        }
+        if (fl6Var.m() > 0) {
+            gl.e3(yd2Var.Q, 550L);
+        }
+        if (z) {
+            kr7.f(yd2Var.C.a).k(kr7.x2, Long.valueOf(yd2Var.c), Long.valueOf(yd2Var.b.id), Boolean.FALSE);
+        }
+    }
 }

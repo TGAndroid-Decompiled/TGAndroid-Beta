@@ -1,37 +1,23 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
-public final class ykc implements View.OnApplyWindowInsetsListener {
-    public a7d a = null;
-    public final View b;
-    public final qu7 c;
+import android.graphics.drawable.Drawable;
+public final class ykc extends co2 {
+    public final zkc E;
 
-    public ykc(View view, qu7 qu7Var) {
-        this.b = view;
-        this.c = qu7Var;
+    public ykc(zkc zkcVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.E = zkcVar;
     }
 
     @Override
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        a7d h = a7d.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        qu7 qu7Var = this.c;
-        if (i < 30) {
-            zkc.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return qu7Var.O(view, h).g();
-            }
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        zkc zkcVar = this.E;
+        boolean z = zkcVar.d;
+        float f = zkcVar.N;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
-        this.a = h;
-        a7d O = qu7Var.O(view, h);
-        if (i >= 30) {
-            return O.g();
-        }
-        WeakHashMap weakHashMap = hlc.a;
-        xkc.c(view);
-        return O.g();
     }
 }

@@ -1,26 +1,34 @@
 package defpackage;
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
-public final class un7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final jw2 a;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class un7 implements Iterable {
+    public final HashMap a = new HashMap();
+    public final ArrayList b = new ArrayList();
 
-    public un7(jw2 jw2Var) {
-        this.a = jw2Var;
+    public un7(HashMap hashMap) {
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    this.a.put(split[0], split[1]);
+                }
+            }
+        }
     }
 
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        boolean z;
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        int i = 5;
-        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
-            z = false;
-        } else {
-            z = true;
+    public final void h() {
+        Iterator it = this.b.iterator();
+        if (!it.hasNext()) {
+            return;
         }
-        if (z) {
-            i = 10;
-        }
-        this.a.i(i);
+        throw rw6.l(it);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.a.keySet().iterator();
     }
 }

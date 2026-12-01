@@ -1,94 +1,51 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class x2c implements wc2 {
-    public final TLRPC.TL_forumTopic a;
-    public final r3c b;
+public final class x2c extends e6a {
+    public boolean f2;
+    public final y2c g2;
 
-    public x2c(r3c r3cVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = r3cVar;
-        this.a = tL_forumTopic;
+    public x2c(y2c y2cVar, y2c y2cVar2, Activity activity) {
+        super(y2cVar2, activity, false, null, 3, null);
+        this.g2 = y2cVar;
+        this.f2 = true;
     }
 
     @Override
-    public final void dismiss() {
-        this.b.finishPreviewFragment();
-    }
-
-    @Override
-    public final void m() {
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
         int i;
         int i2;
-        r3c r3cVar = this.b;
-        r3cVar.finishPreviewFragment();
-        ef7 messagesController = r3cVar.getMessagesController();
-        long j = r3cVar.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        boolean p2 = messagesController.p2(-j, tL_forumTopic.id, null);
-        r3cVar.getNotificationsController().G(-j, tL_forumTopic.id, !p2);
-        if (e31.a(r3cVar)) {
-            if (!p2) {
-                i = 3;
-                i2 = Integer.MAX_VALUE;
+        long j;
+        y2c y2cVar = this.g2;
+        i = ((e) y2cVar).currentAccount;
+        boolean z = false;
+        if (!TextUtils.isEmpty(yfc.h(i).f0)) {
+            nv6 mediaDataController = y2cVar.getMediaDataController();
+            i2 = ((e) y2cVar).currentAccount;
+            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(yfc.h(i2).f0);
+            if (o0 == null) {
+                j = 0;
             } else {
-                i = 4;
-                i2 = 0;
+                j = o0.set.id;
             }
-            e31.z(r3cVar, i, i2, r3cVar.getResourceProvider()).j();
-        }
-    }
-
-    @Override
-    public final void n() {
-        this.b.finishPreviewFragment();
-        hl.e3(new pcb(this, this.a, (byte) 20), 500L);
-    }
-
-    @Override
-    public final void q() {
-        int i;
-        r3c r3cVar = this.b;
-        i = ((e) r3cVar).currentAccount;
-        SharedPreferences sharedPreferences = ef7.s1(i).X3;
-        StringBuilder sb = new StringBuilder("sound_enabled_");
-        long j = r3cVar.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        sb.append(ls7.p(-j, tL_forumTopic.id, false));
-        boolean z = sharedPreferences.getBoolean(sb.toString(), true);
-        boolean z2 = !z ? 1 : 0;
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putBoolean("sound_enabled_" + ls7.p(-j, tL_forumTopic.id, false), z2).apply();
-        r3cVar.finishPreviewFragment();
-        if (e31.a(r3cVar)) {
-            e31.S(z ? 1 : 0, r3cVar.getResourceProvider(), r3cVar).j();
-        }
-    }
-
-    @Override
-    public final void r(int i) {
-        r3c r3cVar = this.b;
-        long j = r3cVar.a;
-        r3cVar.finishPreviewFragment();
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (i == 0) {
-            if (r3cVar.getMessagesController().p2(-j, tL_forumTopic.id, null)) {
-                r3cVar.getNotificationsController().G(-j, tL_forumTopic.id, false);
+            if (j == nv6.r0(document)) {
+                z = true;
             }
-            if (e31.a(r3cVar)) {
-                e31.z(r3cVar, 4, i, r3cVar.getResourceProvider()).j();
-                return;
-            }
-            return;
         }
-        r3cVar.getNotificationsController().H(-j, i, tL_forumTopic.id);
-        if (e31.a(r3cVar)) {
-            e31.z(r3cVar, 5, i, r3cVar.getResourceProvider()).j();
-        }
+        y2cVar.f0(l, z);
     }
 
     @Override
-    public final void l() {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.f2) {
+            this.f2 = false;
+            this.g2.f.r(null);
+        }
     }
 }

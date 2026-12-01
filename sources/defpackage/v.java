@@ -14,16 +14,16 @@ public final class v implements TextWatcher {
         int i;
         a1 a1Var;
         b1 b1Var = this.a;
-        a1 a1Var2 = b1Var.t2;
+        a1 a1Var2 = b1Var.p2;
         if (a1Var2 != null) {
             i = a1Var2.getSelectedTab();
         } else {
             i = 0;
         }
-        if (i == 1 && (a1Var = b1Var.u2) != null && (a1Var.getSelectedTone() instanceof u0)) {
-            b1Var.b1();
-            b1Var.v1();
-            b1Var.u1(true);
+        if (i == 1 && (a1Var = b1Var.q2) != null && (a1Var.getSelectedTone() instanceof u0)) {
+            b1Var.V0();
+            b1Var.p1();
+            b1Var.o1(true);
         }
     }
 

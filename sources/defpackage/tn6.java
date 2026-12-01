@@ -1,20 +1,15 @@
 package defpackage;
-public final class tn6 extends xvb {
-    public final lv6 e;
+public final class tn6 implements cu4 {
+    public final th4 a;
+    public final Object b;
 
-    public tn6(lv6 lv6Var) {
-        this.e = lv6Var;
+    public tn6(th4 th4Var, Object obj) {
+        this.a = th4Var;
+        this.b = obj;
     }
 
     @Override
-    public final wvb m(int i, wvb wvbVar, long j) {
-        wvbVar.b(wvb.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
-        wvbVar.j = true;
-        return wvbVar;
-    }
-
-    @Override
-    public final int o() {
-        return 1;
+    public final Object apply(Object obj) {
+        return ((cu4) this.a.b).apply(obj);
     }
 }

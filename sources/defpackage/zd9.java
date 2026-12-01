@@ -1,39 +1,54 @@
 package defpackage;
-public final class zd9 implements Runnable {
-    public final byte a;
-    public final ae9 b;
 
-    public zd9(ae9 ae9Var, byte b) {
-        this.a = b;
-        this.b = ae9Var;
+import j$.util.Objects;
+public final class zd9 extends or5 {
+    public static final zd9 e = new zd9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public zd9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ae9 ae9Var = this.b;
-        switch (b) {
-            case 0:
-                ce9 ce9Var = ae9Var.b.d;
-                if (ce9Var != null) {
-                    ce9Var.postRunnable(ce9Var.x);
-                    return;
-                }
-                return;
-            case 1:
-                ce9 ce9Var2 = ae9Var.b.d;
-                if (ce9Var2 != null) {
-                    ce9Var2.postRunnable(ce9Var2.x);
-                    return;
-                }
-                return;
-            default:
-                ee9 ee9Var = ae9Var.b;
-                ce9 ce9Var3 = ee9Var.d;
-                ce9Var3.getClass();
-                ce9Var3.postRunnable(new be9(ce9Var3, (byte) 1));
-                ee9Var.d = null;
-                return;
-        }
+    public final Object get(int i) {
+        u1f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override
+    public final int k() {
+        return this.d;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

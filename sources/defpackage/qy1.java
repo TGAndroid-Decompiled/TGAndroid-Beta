@@ -1,55 +1,61 @@
 package defpackage;
 
+import android.view.KeyEvent;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qy1 implements hj, fd {
-    public final String a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+public final class qy1 implements View.OnKeyListener {
+    public final byte a;
+    public final ny4 b;
 
-    public qy1(ty1 ty1Var, View view, Object obj, String str, Object obj2, uq6 uq6Var, boolean z) {
-        this.c = ty1Var;
-        this.d = view;
-        this.e = obj;
-        this.a = str;
-        this.f = obj2;
-        this.h = uq6Var;
-        this.b = z;
+    public qy1(ny4 ny4Var, byte b) {
+        this.a = b;
+        this.b = ny4Var;
     }
 
     @Override
-    public final void u(id idVar, int i) {
-        lg2 lg2Var = (lg2) this.c;
-        TLObject tLObject = (TLObject) this.e;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
-        lg2Var.getClass();
-        long j = ((TLRPC.User) this.d).id;
-        int i2 = 1;
-        if (lg2Var.e1 == 1) {
-            i2 = 0;
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        ny4 ny4Var = this.b;
+        switch (b) {
+            case 0:
+                if (i != 4) {
+                    return false;
+                }
+                if (keyEvent.getAction() == 1 && !ny4Var.d()) {
+                    ny4Var.c(null);
+                }
+                return true;
+            case 1:
+                if (i != 4) {
+                    return false;
+                }
+                if (keyEvent.getAction() == 1 && !ny4Var.d()) {
+                    ny4Var.c(null);
+                }
+                return true;
+            case 2:
+                if (i != 4) {
+                    return false;
+                }
+                if (keyEvent.getAction() == 1 && !ny4Var.d()) {
+                    ny4Var.c(null);
+                }
+                return true;
+            case 3:
+                if (i != 4) {
+                    return false;
+                }
+                if (keyEvent.getAction() == 1) {
+                    ny4Var.c(null);
+                }
+                return true;
+            default:
+                if (i != 4) {
+                    return false;
+                }
+                if (keyEvent.getAction() == 1) {
+                    ny4Var.c(null);
+                }
+                return true;
         }
-        lg2Var.w0(j, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, i2, false);
-    }
-
-    @Override
-    public final void y(int i, int i2, boolean z) {
-        boolean z2 = this.b;
-        ((ty1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (uq6) this.h, z2);
-    }
-
-    public qy1(lg2 lg2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
-        this.c = lg2Var;
-        this.d = user;
-        this.e = tLObject;
-        this.f = tL_chatAdminRights;
-        this.h = tL_chatBannedRights;
-        this.a = str;
-        this.b = z;
     }
 }

@@ -1,58 +1,57 @@
 package defpackage;
-public abstract class dgc {
-    public static final bgc a;
+
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class dgc extends bdc {
+    public static final int b = 0;
 
     static {
-        bgc bgcVar;
-        if (bec.e && bec.d && !xj.a()) {
-            bgcVar = new bgc((byte) 1);
-        } else {
-            bgcVar = new bgc((byte) 0);
-        }
-        a = bgcVar;
+        bdc.h(new bdc());
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    @Override
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        float f;
+        egc egcVar = (egc) view;
+        int i = cdcVar.k;
+        CharSequence charSequence = cdcVar.m;
+        CharSequence charSequence2 = cdcVar.n;
+        boolean z2 = cdcVar.r;
+        boolean z3 = cdcVar.s;
+        int i2 = cdcVar.A;
+        TextView textView = egcVar.e;
+        egcVar.h = z2;
+        egcVar.n = z3;
+        egcVar.b.setImageResource(i);
+        ImageView imageView = egcVar.f;
+        int i3 = 8;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
+        } else {
+            imageView.setVisibility(8);
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new cgc(i, length2);
-                            }
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
+        egcVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        if (!TextUtils.isEmpty(charSequence2)) {
+            i3 = 0;
         }
-        if (i2 >= length) {
-            return i2;
+        textView.setVisibility(i3);
+        if (TextUtils.isEmpty(charSequence2)) {
+            f = 15.0f;
+        } else {
+            f = 10.0f;
         }
-        p4d.i(i2 + 4294967296L);
-        return 0;
+        int M = gl.M(f);
+        egcVar.c.setPadding(0, M, 0, M);
+        egcVar.updateColors();
+    }
+
+    @Override
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        return new egc(context, vsbVar);
     }
 }

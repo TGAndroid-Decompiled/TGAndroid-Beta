@@ -1,27 +1,50 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ue0 extends c4 {
-    public static final Parcelable.Creator<ue0> CREATOR = new xqe((byte) 2);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
+public final class ue0 extends vs5 {
+    public final byte e;
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.l(parcel, 4, this.c);
-        u2f.l(parcel, 5, this.d);
-        u2f.l(parcel, 6, this.e);
-        u2f.l(parcel, 7, this.f);
-        u2f.l(parcel, 8, this.h);
-        u2f.s(parcel, r);
+    public final em6 b() {
+        switch (this.e) {
+            case 0:
+                int i = this.d + 1;
+                this.d = i;
+                lo6 lo6Var = this.a;
+                lo6Var.g = i;
+                if (lo6Var.d() == '[') {
+                    this.d++;
+                    qpb e = e("![");
+                    lo6 lo6Var2 = this.a;
+                    mz0 mz0Var = lo6Var2.i;
+                    mz0 mz0Var2 = new mz0(e, i, mz0Var, lo6Var2.h, true);
+                    if (mz0Var != null) {
+                        mz0Var.d = true;
+                    }
+                    lo6Var2.i = mz0Var2;
+                    return e;
+                }
+                return null;
+            default:
+                int i2 = this.d;
+                this.d = i2 + 1;
+                qpb e2 = e("[");
+                lo6 lo6Var3 = this.a;
+                mz0 mz0Var3 = lo6Var3.i;
+                mz0 mz0Var4 = new mz0(e2, i2, mz0Var3, lo6Var3.h, false);
+                if (mz0Var3 != null) {
+                    mz0Var3.d = true;
+                }
+                lo6Var3.i = mz0Var4;
+                return e2;
+        }
+    }
+
+    @Override
+    public final char c() {
+        switch (this.e) {
+            case 0:
+                return '!';
+            default:
+                return '[';
+        }
     }
 }

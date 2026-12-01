@@ -1,13 +1,36 @@
 package defpackage;
-public final class ovc {
-    public boolean a;
+
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class ovc extends FrameLayout {
+    public View a;
     public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public long h;
-    public long i;
-    public long j;
+    public int c;
+    public final rs1 d;
+    public final zvc e;
+
+    public ovc(zvc zvcVar, Context context) {
+        super(context);
+        this.e = zvcVar;
+        this.d = new rs1(this, (byte) 9);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.a1();
+    }
 }

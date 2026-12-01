@@ -1,31 +1,29 @@
 package defpackage;
 public final class hm3 implements Runnable {
     public final byte a;
-    public final lm3 b;
+    public final y1a b;
     public final int c;
+    public final String d;
+    public final String e;
 
-    public hm3(lm3 lm3Var, int i, byte b) {
-        this.a = b;
-        this.b = lm3Var;
+    public hm3(y1a y1aVar, int i, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = y1aVar;
         this.c = i;
+        this.d = str;
+        this.e = str2;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
-            case 0:
-                lm3 lm3Var = this.b;
-                lm3Var.postOnAnimation(new hm3(lm3Var, this.c, (byte) 1));
-                return;
-            default:
-                lm3 lm3Var2 = this.b;
-                int i = this.c;
-                if (lm3Var2.e && !lm3Var2.r && i == lm3Var2.F) {
-                    lm3Var2.y = true;
-                    lm3Var2.requestRender();
-                    return;
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hm3.run():void");
+    }
+
+    public hm3(y1a y1aVar, String str, int i, String str2, byte b) {
+        this.a = b;
+        this.b = y1aVar;
+        this.d = str;
+        this.c = i;
+        this.e = str2;
     }
 }

@@ -1,14 +1,20 @@
 package defpackage;
 public final class pf9 {
-    public final boolean a;
-    public final CharSequence b;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final boolean e;
 
-    public pf9(int i, CharSequence charSequence) {
-        this.b = charSequence;
-        this.a = i;
+    public pf9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
     }
 
-    public static pf9 a(CharSequence charSequence) {
-        return new pf9(0, charSequence);
+    public pf9(float f, float f2, float f3, float f4, int i) {
+        this(f, f2, f3, f4);
+        this.e = true;
     }
 }

@@ -1,22 +1,14 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-public final class qnc implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final rnc c;
+import android.text.TextPaint;
+public final class qnc {
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public qnc(rnc rncVar, boolean z) {
-        this.c = rncVar;
-        this.b = z;
-    }
-
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
-    }
-
-    @Override
-    public final synchronized void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qnc.run():void");
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(kj5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

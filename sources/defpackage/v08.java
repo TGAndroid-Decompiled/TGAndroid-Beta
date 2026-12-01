@@ -1,47 +1,93 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class v08 implements Serializable {
-    public final Object a;
-    public final Object b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+public final class v08 implements v89 {
+    public im0 a;
+    private final Path b = new Path();
+    public final im0 c;
+    public final Paint d;
+    public final i18 e;
 
-    public v08(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public v08(i18 i18Var, im0 im0Var, Paint paint) {
+        this.e = i18Var;
+        this.c = im0Var;
+        this.d = paint;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void j(View view, k99 k99Var, boolean z, boolean z2) {
+        i18 i18Var = this.e;
+        g89 g89Var = i18Var.Q1;
+        if (g89Var == null) {
+            return;
         }
-        if (!(obj instanceof v08)) {
-            return false;
-        }
-        v08 v08Var = (v08) obj;
-        if (xt5.a(this.a, v08Var.a) && xt5.a(this.b, v08Var.b)) {
-            return true;
-        }
+        g89Var.s(k99Var, true);
+        i18Var.N0(false);
+    }
+
+    @Override
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final boolean l() {
         return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
+    @Override
+    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint;
+        em0 em0Var;
+        im0 im0Var = this.c;
+        Paint paint2 = this.d;
+        i18 i18Var = this.e;
+        if (!z && (em0Var = i18Var.U1) != null && em0Var.c()) {
+            if (z) {
+                im0Var = this.a;
+            }
+            this.b.rewind();
+            this.b.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            im0Var.b(canvas, true);
+            paint2.setAlpha((int) (i * 0.4f));
+            canvas.drawPaint(paint2);
+            canvas.restore();
+            return;
+        }
+        if (z) {
+            im0 im0Var2 = this.a;
+            if (im0Var2 == null) {
+                im0Var2 = new im0(i18Var.U1, i18Var.P1.getReactionsWindow().c, 0, false);
+                this.a = im0Var2;
+            }
+            float f4 = -f2;
+            float f5 = -f3;
+            im0Var2.e(f4, f5, i18Var.getMeasuredWidth() + f4, i18Var.getMeasuredHeight() + f5);
+            paint = this.a.h;
         } else {
-            hashCode = obj.hashCode();
+            float f6 = -f2;
+            float f7 = -f3;
+            im0Var.e(f6, f7, i18Var.getMeasuredWidth() + f6, i18Var.getMeasuredHeight() + f7);
+            paint = im0Var.h;
         }
-        int i2 = hashCode * 31;
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return i2 + i;
+        paint.setAlpha(i);
+        paint2.setAlpha((int) (i * 0.4f));
+        canvas.drawRoundRect(rectF, f, f, paint);
+        canvas.drawRoundRect(rectF, f, f, paint2);
     }
 
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
+    @Override
+    public final boolean t() {
+        return true;
+    }
+
+    @Override
+    public final void r() {
     }
 }

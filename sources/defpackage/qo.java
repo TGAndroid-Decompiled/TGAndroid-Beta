@@ -1,51 +1,73 @@
 package defpackage;
 
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.PopupWindow;
 import java.util.WeakHashMap;
-public final class qo implements Runnable {
+public final class qo extends doc {
     public final byte a;
-    public final bp b;
+    public final Object b;
 
-    public qo(bp bpVar, byte b) {
+    public qo(Object obj, byte b) {
         this.a = b;
-        this.b = bpVar;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        ViewGroup viewGroup;
+    public final void b() {
         byte b = this.a;
-        bp bpVar = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if ((bpVar.j0 & 1) != 0) {
-                    bpVar.j(0);
+                ((po) obj).b.E.setVisibility(0);
+                return;
+            case 1:
+                ap apVar = (ap) obj;
+                apVar.E.setVisibility(0);
+                if (apVar.E.getParent() instanceof View) {
+                    WeakHashMap weakHashMap = imc.a;
+                    ylc.c((View) apVar.E.getParent());
+                    return;
                 }
-                if ((bpVar.j0 & 4096) != 0) {
-                    bpVar.j(108);
-                }
-                bpVar.i0 = false;
-                bpVar.j0 = 0;
                 return;
             default:
-                bpVar.F.showAtLocation(bpVar.E, 55, 0, 0);
-                ymc ymcVar = bpVar.H;
-                if (ymcVar != null) {
-                    ymcVar.b();
+                return;
+        }
+    }
+
+    @Override
+    public final void c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ap apVar = ((po) obj).b;
+                apVar.E.setAlpha(1.0f);
+                apVar.H.d(null);
+                apVar.H = null;
+                return;
+            case 1:
+                ap apVar2 = (ap) obj;
+                apVar2.E.setAlpha(1.0f);
+                apVar2.H.d(null);
+                apVar2.H = null;
+                return;
+            default:
+                ap apVar3 = (ap) ((ni2) obj).c;
+                apVar3.E.setVisibility(8);
+                PopupWindow popupWindow = apVar3.F;
+                if (popupWindow != null) {
+                    popupWindow.dismiss();
+                } else if (apVar3.E.getParent() instanceof View) {
+                    WeakHashMap weakHashMap = imc.a;
+                    ylc.c((View) apVar3.E.getParent());
                 }
-                if (bpVar.J && (viewGroup = bpVar.K) != null) {
-                    WeakHashMap weakHashMap = hlc.a;
-                    if (viewGroup.isLaidOut()) {
-                        bpVar.E.setAlpha(0.0f);
-                        ymc a = hlc.a(bpVar.E);
-                        a.a(1.0f);
-                        bpVar.H = a;
-                        a.d(new ro(this, (byte) 0));
-                        return;
-                    }
-                }
-                bpVar.E.setAlpha(1.0f);
-                bpVar.E.setVisibility(0);
+                apVar3.E.e();
+                apVar3.H.d(null);
+                apVar3.H = null;
+                ViewGroup viewGroup = apVar3.K;
+                WeakHashMap weakHashMap2 = imc.a;
+                ylc.c(viewGroup);
                 return;
         }
     }

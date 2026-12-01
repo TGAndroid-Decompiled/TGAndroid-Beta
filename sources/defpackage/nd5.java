@@ -1,46 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class nd5 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class nd5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final od5 b;
+    public final rd5 b;
 
-    public nd5(od5 od5Var, byte b) {
+    public nd5(rd5 rd5Var, byte b) {
         this.a = b;
-        this.b = od5Var;
+        this.b = rd5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        od5 od5Var = this.b;
+        rd5 rd5Var = this.b;
         switch (b) {
             case 0:
-                od5Var.O0 = null;
-                od5Var.E.F = false;
-                mc5 mc5Var = od5Var.F;
-                if (mc5Var != null) {
-                    if (mc5Var.getParent() != null) {
-                        od5Var.removeView(od5Var.F);
-                        od5Var.F.e();
-                    }
-                    od5Var.F = null;
+                rd5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rd5Var.i();
+                pd5 pd5Var = rd5Var.a;
+                if (pd5Var.getParent() != null) {
+                    rd5Var.n.updateViewLayout(pd5Var, rd5Var.s);
                     return;
                 }
                 return;
-            case 1:
-                super.onAnimationEnd(animator);
-                od5Var.K0 = null;
-                od5Var.J0 = 0.0f;
-                od5Var.invalidate();
-                return;
             default:
-                od5Var.C0 = null;
-                od5Var.z0 = 1.0f;
-                od5Var.s0 = 0.0f;
-                od5Var.t0 = 0.0f;
-                od5Var.invalidate();
+                rd5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pd5 pd5Var2 = rd5Var.a;
+                if (pd5Var2.getParent() != null) {
+                    rd5Var.n.updateViewLayout(pd5Var2, rd5Var.s);
+                    return;
+                }
                 return;
         }
     }

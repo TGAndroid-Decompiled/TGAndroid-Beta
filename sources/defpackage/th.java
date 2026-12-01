@@ -1,9 +1,21 @@
 package defpackage;
 
-import android.widget.TextView;
-public final class th extends TextView {
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class th extends FrameLayout {
+    public final vh2[] a;
+
+    public th(Activity activity, vh2[] vh2VarArr) {
+        super(activity);
+        this.a = vh2VarArr;
+    }
+
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        vh2[] vh2VarArr = this.a;
+        if (vh2VarArr[0] != null) {
+            setMeasuredDimension(getMeasuredWidth(), vh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+        }
     }
 }

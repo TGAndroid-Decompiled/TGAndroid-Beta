@@ -1,91 +1,74 @@
 package defpackage;
 
-import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import javax.net.SocketFactory;
-public final class tra extends Thread {
-    public final nca a;
-    public final SocketFactory b;
-    public final InetSocketAddress c;
-    public final short d;
-    public final ed e;
-    public final ed f;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.View;
+public abstract class tra extends sra {
+    public Activity m0;
+    public final Rect n0;
+    public int o0;
+    public boolean p0;
 
-    public tra(nca ncaVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, ed edVar, ed edVar2) {
-        this.a = ncaVar;
-        this.b = socketFactory;
-        this.c = inetSocketAddress;
-        this.d = i;
-        this.e = edVar;
-        this.f = edVar2;
-    }
-
-    public final void a(Exception exc) {
-        boolean z;
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                return;
-            }
-            this.a.H(exc);
-            ((CountDownLatch) this.f.c).countDown();
-        }
-    }
-
-    public final void b(Socket socket) {
-        boolean z;
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                return;
-            }
-            this.a.J(this, socket);
-            ((CountDownLatch) this.f.c).countDown();
-        }
+    public tra(Context context, Activity activity) {
+        super(context, null);
+        this.n0 = new Rect();
+        setActivity(activity);
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        Socket socket = null;
-        try {
-            ed edVar = this.e;
-            if (edVar != null) {
-                ((CountDownLatch) edVar.c).await(edVar.b, TimeUnit.MILLISECONDS);
+    public int Q() {
+        View rootView = getRootView();
+        Rect rect = this.n0;
+        getWindowVisibleDisplayFrame(rect);
+        int i = 0;
+        if (this.p0) {
+            int height = rootView.getHeight();
+            if (rect.top != 0) {
+                i = gl.m;
             }
-            nca ncaVar = this.a;
-            synchronized (ncaVar) {
-                if (((Socket) ncaVar.c) != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            if (!z) {
-                socket = this.b.createSocket();
-                int i = rv9.a;
-                socket.connect(this.c, this.d);
-                b(socket);
-            }
-        } catch (Exception e) {
-            a(e);
-            if (socket != null) {
-                try {
-                    socket.close();
-                } catch (IOException unused) {
-                }
-            }
+            return ((height - i) - gl.p1(rootView)) - (rect.bottom - rect.top);
         }
+        int height2 = (this.m0.getWindow().getDecorView().getHeight() - gl.p1(rootView)) - rootView.getBottom();
+        if (height2 <= Math.max(gl.M(10.0f), gl.m)) {
+            return 0;
+        }
+        return height2;
+    }
+
+    @Override
+    public void R() {
+        boolean z;
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.o0 = Q();
+        Point point = gl.q;
+        if (point.x > point.y) {
+            z = true;
+        } else {
+            z = false;
+        }
+        post(new x78((byte) 16, this, z));
+    }
+
+    @Override
+    public int getKeyboardHeight() {
+        return this.o0;
+    }
+
+    @Override
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        R();
+    }
+
+    public void setActivity(Activity activity) {
+        this.m0 = activity;
+    }
+
+    public void setWithoutWindow(boolean z) {
+        this.p0 = z;
     }
 }

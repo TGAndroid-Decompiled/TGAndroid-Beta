@@ -1,44 +1,229 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.os.Bundle;
+import android.view.View;
 import android.widget.FrameLayout;
-public final class kj6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final oj6 b;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.Locale;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+public final class kj6 extends yra {
+    public Boolean E;
+    public int F;
+    public int G;
+    public final xk6 H;
+    public final r69 a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
+    public final TextView f;
+    public lv3 h;
+    public Bundle n;
+    public String r;
+    public String s;
+    public String w;
+    public int x;
+    public int y;
 
-    public kj6(oj6 oj6Var, byte b) {
-        this.a = b;
-        this.b = oj6Var;
+    public kj6(xk6 xk6Var, Context context) {
+        super(context);
+        int i;
+        this.H = xk6Var;
+        setOrientation(1);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        FrameLayout frameLayout = new FrameLayout(context);
+        ?? imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setAutoRepeat(true);
+        imageView.f(2131624186, 120, 120, null);
+        frameLayout.addView((View) imageView, rxe.e(120, 120, 1));
+        Point point = gl.q;
+        if (point.x > point.y && !gl.P1()) {
+            i = 8;
+        } else {
+            i = 0;
+        }
+        frameLayout.setVisibility(i);
+        linearLayout.addView(frameLayout, rxe.e(-1, -2, 1));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 18.0f);
+        textView.setTypeface(gl.o());
+        textView.setText(ue6.M0(2131745836, null));
+        textView.setGravity(17);
+        textView.setLineSpacing(gl.M(2.0f), 1.0f);
+        linearLayout.addView(textView, rxe.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        textView2.setLineSpacing(gl.M(2.0f), 1.0f);
+        linearLayout.addView(textView2, rxe.t(-2, -2, 1, 12, 8, 12, 0));
+        addView(linearLayout, rxe.l(1.0f, -1, 0));
+        TextView textView3 = new TextView(context);
+        this.f = textView3;
+        jm9.p(textView3, 1, "ResetAccountStatus", 2131745832);
+        textView3.setTextSize(1, 14.0f);
+        textView3.setLineSpacing(gl.M(2.0f), 1.0f);
+        addView(textView3, rxe.t(-2, -2, 49, 0, 24, 0, 0));
+        TextView textView4 = new TextView(context);
+        this.e = textView4;
+        textView4.setGravity(1);
+        textView4.setTextSize(1, 20.0f);
+        textView4.setTypeface(gl.o());
+        textView4.setLineSpacing(gl.M(2.0f), 1.0f);
+        addView(textView4, rxe.t(-2, -2, 1, 0, 8, 0, 0));
+        TextView textView5 = new TextView(context);
+        this.d = textView5;
+        textView5.setGravity(17);
+        textView5.setText(ue6.M0(2131745836, null));
+        textView5.setTypeface(gl.o());
+        textView5.setTextSize(1, 15.0f);
+        textView5.setLineSpacing(gl.M(2.0f), 1.0f);
+        textView5.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
+        textView5.setTextColor(-1);
+        addView(textView5, rxe.t(-1, 50, 1, 16, 32, 16, 48));
+        textView5.setOnClickListener(new sd5(this, (byte) 22));
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        oj6 oj6Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oj6Var.d.setAlpha(floatValue);
-                oj6Var.e.setAlpha(floatValue);
-                oj6Var.f.setProgress(floatValue);
-                FrameLayout frameLayout = oj6Var.x;
-                frameLayout.setAlpha(floatValue);
-                float f = (floatValue * 0.5f) + 0.5f;
-                frameLayout.setScaleX(f);
-                frameLayout.setScaleY(f);
-                return;
-            default:
-                oj6Var.getClass();
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oj6Var.f.setProgress(floatValue2);
-                oj6Var.d.setAlpha(floatValue2);
-                oj6Var.e.setAlpha(floatValue2);
-                FrameLayout frameLayout2 = oj6Var.x;
-                frameLayout2.setAlpha(floatValue2);
-                float f2 = (floatValue2 * 0.5f) + 0.5f;
-                frameLayout2.setScaleX(f2);
-                frameLayout2.setScaleY(f2);
-                return;
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final boolean c(boolean z) {
+        this.H.x1(true, true);
+        gl.r(this.h);
+        this.h = null;
+        this.n = null;
+        return true;
+    }
+
+    @Override
+    public String getHeaderName() {
+        return ue6.M0(2131745836, "ResetAccount");
+    }
+
+    @Override
+    public final void k(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("resetview_params");
+        this.n = bundle2;
+        if (bundle2 != null) {
+            m(bundle2, true);
         }
+    }
+
+    @Override
+    public final void l(Bundle bundle) {
+        Bundle bundle2 = this.n;
+        if (bundle2 != null) {
+            bundle.putBundle("resetview_params", bundle2);
+        }
+    }
+
+    @Override
+    public final void m(Bundle bundle, boolean z) {
+        if (bundle == null) {
+            return;
+        }
+        this.n = bundle;
+        this.r = bundle.getString("phoneFormated");
+        this.s = bundle.getString("phoneHash");
+        this.w = bundle.getString("code");
+        this.x = bundle.getInt("startTime");
+        this.y = bundle.getInt("waitTime");
+        lb8 f = lb8.f();
+        jm9.q("ResetAccountInfo", null, 2131745833, new Object[]{ue6.a(f.e("+" + this.r))}, this.c);
+        n();
+        lv3 lv3Var = new lv3(this, (byte) 25);
+        this.h = lv3Var;
+        gl.e3(lv3Var, 1000L);
+    }
+
+    public final void n() {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        int i4 = this.y;
+        i = ((e) this.H).currentAccount;
+        int currentTime = i4 - (ConnectionsManager.getInstance(i).getCurrentTime() - this.x);
+        int i5 = 0;
+        int max = Math.max(0, currentTime);
+        int i6 = max / 86400;
+        int round = Math.round(max / 86400.0f);
+        int i7 = max / 3600;
+        int i8 = (max / 60) % 60;
+        int i9 = max % 60;
+        TextView textView = this.e;
+        if (i6 >= 2) {
+            textView.setText(ue6.G(round, "Days", new Object[0]));
+        } else {
+            textView.setText(String.format(Locale.getDefault(), "%02d:%02d:%02d", Integer.valueOf(i7), Integer.valueOf(i8), Integer.valueOf(i9)));
+        }
+        if (max == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Boolean bool = this.E;
+        if (bool != null && bool.booleanValue() == z) {
+            return;
+        }
+        r69 r69Var = this.a;
+        if (!z) {
+            r69Var.setAutoRepeat(true);
+            if (!r69Var.b()) {
+                r69Var.d();
+            }
+        } else {
+            r69Var.getAnimatedDrawable().F(0);
+        }
+        if (z) {
+            i2 = 4;
+        } else {
+            i2 = 0;
+        }
+        textView.setVisibility(i2);
+        if (z) {
+            i3 = 4;
+        } else {
+            i3 = 0;
+        }
+        this.f.setVisibility(i3);
+        if (!z) {
+            i5 = 4;
+        }
+        this.d.setVisibility(i5);
+        this.E = Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = zsb.G6;
+        this.b.setTextColor(zsb.w0(null, i, false));
+        this.c.setTextColor(zsb.w0(null, i, false));
+        this.f.setTextColor(zsb.w0(null, i, false));
+        this.e.setTextColor(zsb.w0(null, i, false));
+        int w0 = zsb.w0(null, zsb.Ni, false);
+        int w02 = zsb.w0(null, zsb.Q9, false);
+        TextView textView = this.d;
+        if (textView.getBackground() == null) {
+            int M = gl.M(6.0f);
+            textView.setBackground(zsb.i0(M, M, M, M, w0, w02, w02));
+        } else if (w0 != this.F || w02 != this.G) {
+            zsb.F1(textView.getBackground(), w0, false);
+            zsb.F1(textView.getBackground(), w02, true);
+        }
+        this.F = w0;
+        this.G = w02;
     }
 }

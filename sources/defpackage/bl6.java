@@ -1,3 +1,5 @@
 package defpackage;
-public final class bl6 extends Exception {
+
+import java.util.RandomAccess;
+public abstract class bl6 extends t3 implements RandomAccess {
 }

@@ -1,93 +1,39 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Random;
-import java.util.TimeZone;
-public final class ge0 {
-    public int a;
-    public boolean b;
-    public final Serializable c;
-    public final Serializable d;
-    public final Object e;
-    public Object f;
+import android.graphics.drawable.GradientDrawable;
+public abstract class ge0 {
+    public static final int[] a;
 
-    public ge0(kj2 kj2Var, byte[] bArr) {
-        this.f = kj2Var;
-        this.a = kj2Var.e;
-        this.c = kj2Var.d;
-        this.d = kj2Var.f;
-        ?? obj = new Object();
-        obj.a = 0L;
-        obj.b = 0L;
-        obj.c = 0;
-        if (eme.a == null) {
-            synchronized (qee.a) {
-                if (eme.a == null) {
-                    eme.a = new eme[0];
-                }
-            }
+    static {
+        int[] iArr = new int[GradientDrawable.Orientation.values().length];
+        a = iArr;
+        try {
+            iArr[GradientDrawable.Orientation.TOP_BOTTOM.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        obj.d = eme.a;
-        byte[] bArr2 = uqd.b;
-        obj.e = bArr2;
-        obj.f = bArr2;
-        obj.h = "";
-        obj.n = "";
-        obj.r = "";
-        obj.s = 180000L;
-        obj.w = bArr2;
-        obj.x = "";
-        obj.y = uqd.a;
-        obj.E = false;
-        this.e = obj;
-        this.b = false;
-        obj.E = oed.a(kj2Var.a);
-        kj2Var.h.getClass();
-        obj.a = System.currentTimeMillis();
-        kj2Var.h.getClass();
-        obj.b = SystemClock.elapsedRealtime();
-        obj.s = TimeZone.getDefault().getOffset(obj.a) / 1000;
-        obj.f = bArr;
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge0.a():void");
-    }
-
-    public final Object b() {
-        ArrayList arrayList = (ArrayList) this.d;
-        if (((ArrayList) this.c).isEmpty()) {
-            return null;
+        try {
+            a[GradientDrawable.Orientation.TR_BL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        Object obj = this.f;
-        if (this.a >= arrayList.size()) {
-            if (this.b) {
-                Collections.shuffle(arrayList, (Random) this.e);
-                this.a = 0;
-            } else {
-                this.a = 0;
-            }
+        try {
+            a[GradientDrawable.Orientation.RIGHT_LEFT.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-        int i = this.a;
-        this.a = i + 1;
-        this.f = arrayList.get(i);
-        return obj;
-    }
-
-    public ge0(ArrayList arrayList) {
-        this.b = true;
-        ArrayList arrayList2 = new ArrayList(arrayList == null ? new ArrayList() : arrayList);
-        this.c = arrayList2;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        this.d = arrayList3;
-        this.a = 0;
-        Random random = new Random();
-        this.e = random;
-        Collections.shuffle(arrayList3, random);
-        this.a = 0;
-        b();
+        try {
+            a[GradientDrawable.Orientation.BR_TL.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[GradientDrawable.Orientation.BOTTOM_TOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[GradientDrawable.Orientation.BL_TR.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[GradientDrawable.Orientation.LEFT_RIGHT.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

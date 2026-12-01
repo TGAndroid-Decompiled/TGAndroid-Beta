@@ -1,226 +1,245 @@
 package defpackage;
 
-import android.os.Looper;
-import java.lang.ref.WeakReference;
-import java.lang.reflect.Constructor;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicReference;
-public final class p56 extends f56 {
-    public j94 a;
-    public e56 b;
-    public final WeakReference c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public final ArrayList g;
-    public final e4b h;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Bundle;
+public abstract class p56 {
+    public static final int a = 0;
 
-    public p56(n56 n56Var) {
-        new AtomicReference(null);
-        this.a = new j94();
-        e56 e56Var = e56.b;
-        this.b = e56Var;
-        this.g = new ArrayList();
-        this.c = new WeakReference(n56Var);
-        this.h = new e4b(e56Var);
+    static {
+        as5.s("android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.DURATION", "android.media.metadata.ALBUM", "android.media.metadata.AUTHOR", "android.media.metadata.WRITER", "android.media.metadata.COMPOSER", "android.media.metadata.COMPILATION", "android.media.metadata.DATE", "android.media.metadata.YEAR", "android.media.metadata.GENRE", "android.media.metadata.TRACK_NUMBER", "android.media.metadata.NUM_TRACKS", "android.media.metadata.DISC_NUMBER", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.ART", "android.media.metadata.ART_URI", "android.media.metadata.ALBUM_ART", "android.media.metadata.ALBUM_ART_URI", "android.media.metadata.USER_RATING", "android.media.metadata.RATING", "android.media.metadata.DISPLAY_TITLE", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION", "android.media.metadata.DISPLAY_ICON", "android.media.metadata.DISPLAY_ICON_URI", "android.media.metadata.MEDIA_ID", "android.media.metadata.MEDIA_URI", "android.media.metadata.BT_FOLDER_TYPE", "android.media.metadata.ADVERTISEMENT", "android.media.metadata.DOWNLOAD_STATUS", "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
     }
 
-    @Override
-    public final void a(m56 m56Var) {
-        k56 nc3Var;
-        Object obj;
-        n56 n56Var;
-        d56 d56Var;
-        d("addObserver");
-        e56 e56Var = this.b;
-        e56 e56Var2 = e56.a;
-        if (e56Var != e56Var2) {
-            e56Var2 = e56.b;
+    public static long a(int i) {
+        switch (i) {
+            case 0:
+                return 0L;
+            case 1:
+                return 1L;
+            case 2:
+                return 2L;
+            case 3:
+                return 3L;
+            case 4:
+                return 4L;
+            case 5:
+                return 5L;
+            case 6:
+                return 6L;
+            default:
+                te6.j(jm9.j(i, "Unrecognized FolderType: "));
+                return 0L;
         }
-        ?? obj2 = new Object();
-        HashMap hashMap = q56.a;
-        boolean z = m56Var instanceof k56;
-        boolean z2 = m56Var instanceof tx3;
-        boolean z3 = false;
-        if (z && z2) {
-            nc3Var = new nc3((tx3) m56Var, (k56) m56Var, (byte) 0);
-        } else if (z2) {
-            nc3Var = new nc3((tx3) m56Var, null, (byte) 0);
-        } else if (z) {
-            nc3Var = (k56) m56Var;
-        } else {
-            Class<?> cls = m56Var.getClass();
-            if (q56.b(cls) == 2) {
-                Object obj3 = q56.b.get(cls);
-                obj3.getClass();
-                List list = (List) obj3;
-                if (list.size() != 1) {
-                    int size = list.size();
-                    xv4[] xv4VarArr = new xv4[size];
-                    if (size <= 0) {
-                        nc3Var = new n99(xv4VarArr, (byte) 1);
-                    } else {
-                        q56.a((Constructor) list.get(0), m56Var);
-                        throw null;
+    }
+
+    public static tw6 b(qw6 qw6Var, String str, Uri uri, long j, Bitmap bitmap) {
+        Long l;
+        sw6 sw6Var = new sw6();
+        sw6Var.k("android.media.metadata.MEDIA_ID", str);
+        CharSequence charSequence = qw6Var.a;
+        Bundle bundle = qw6Var.K;
+        Integer num = qw6Var.q;
+        Uri uri2 = qw6Var.n;
+        if (charSequence != null) {
+            sw6Var.l(charSequence, "android.media.metadata.TITLE");
+        }
+        CharSequence charSequence2 = qw6Var.e;
+        if (charSequence2 != null) {
+            sw6Var.l(charSequence2, "android.media.metadata.DISPLAY_TITLE");
+        }
+        CharSequence charSequence3 = qw6Var.f;
+        if (charSequence3 != null) {
+            sw6Var.l(charSequence3, "android.media.metadata.DISPLAY_SUBTITLE");
+        }
+        CharSequence charSequence4 = qw6Var.g;
+        if (charSequence4 != null) {
+            sw6Var.l(charSequence4, "android.media.metadata.DISPLAY_DESCRIPTION");
+        }
+        CharSequence charSequence5 = qw6Var.b;
+        if (charSequence5 != null) {
+            sw6Var.l(charSequence5, "android.media.metadata.ARTIST");
+        }
+        CharSequence charSequence6 = qw6Var.c;
+        if (charSequence6 != null) {
+            sw6Var.l(charSequence6, "android.media.metadata.ALBUM");
+        }
+        CharSequence charSequence7 = qw6Var.d;
+        if (charSequence7 != null) {
+            sw6Var.l(charSequence7, "android.media.metadata.ALBUM_ARTIST");
+        }
+        Integer num2 = qw6Var.u;
+        if (num2 != null) {
+            sw6Var.i(num2.intValue(), "android.media.metadata.YEAR");
+        }
+        CharSequence charSequence8 = qw6Var.A;
+        if (charSequence8 != null) {
+            sw6Var.l(charSequence8, "android.media.metadata.WRITER");
+        }
+        CharSequence charSequence9 = qw6Var.B;
+        if (charSequence9 != null) {
+            sw6Var.l(charSequence9, "android.media.metadata.COMPOSER");
+        }
+        if (uri != null) {
+            sw6Var.k("android.media.metadata.MEDIA_URI", uri.toString());
+        }
+        if (uri2 != null) {
+            sw6Var.k("android.media.metadata.DISPLAY_ICON_URI", uri2.toString());
+            sw6Var.k("android.media.metadata.ALBUM_ART_URI", uri2.toString());
+            sw6Var.k("android.media.metadata.ART_URI", uri2.toString());
+        }
+        if (bitmap != null) {
+            sw6Var.h("android.media.metadata.DISPLAY_ICON", bitmap);
+            sw6Var.h("android.media.metadata.ALBUM_ART", bitmap);
+        }
+        if (num != null && num.intValue() != -1) {
+            sw6Var.i(a(num.intValue()), "android.media.metadata.BT_FOLDER_TYPE");
+        }
+        if (j == -9223372036854775807L && (l = qw6Var.h) != null) {
+            j = l.longValue();
+        }
+        if (j == -9223372036854775807L) {
+            j = -1;
+        }
+        sw6Var.i(j, "android.media.metadata.DURATION");
+        h79 d = d(qw6Var.i);
+        if (d != null) {
+            sw6Var.j("android.media.metadata.USER_RATING", d);
+        }
+        h79 d2 = d(qw6Var.j);
+        if (d2 != null) {
+            sw6Var.j("android.media.metadata.RATING", d2);
+        }
+        Integer num3 = qw6Var.J;
+        if (num3 != null) {
+            sw6Var.i(num3.intValue(), "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
+        }
+        if (bundle != null) {
+            for (String str2 : bundle.keySet()) {
+                Object obj = bundle.get(str2);
+                if (obj != null && !(obj instanceof CharSequence)) {
+                    if ((obj instanceof Byte) || (obj instanceof Short) || (obj instanceof Integer) || (obj instanceof Long)) {
+                        sw6Var.i(((Number) obj).longValue(), str2);
                     }
                 } else {
-                    q56.a((Constructor) list.get(0), m56Var);
-                    throw null;
+                    sw6Var.l((CharSequence) obj, str2);
                 }
-            } else {
-                nc3Var = new nc3(m56Var);
             }
         }
-        obj2.b = nc3Var;
-        obj2.a = e56Var2;
-        j94 j94Var = this.a;
-        cw9 h = j94Var.h(m56Var);
-        if (h != null) {
-            obj = h.b;
-        } else {
-            HashMap hashMap2 = j94Var.e;
-            cw9 cw9Var = new cw9(m56Var, obj2);
-            j94Var.d++;
-            cw9 cw9Var2 = j94Var.b;
-            if (cw9Var2 == null) {
-                j94Var.a = cw9Var;
-                j94Var.b = cw9Var;
-            } else {
-                cw9Var2.c = cw9Var;
-                cw9Var.d = cw9Var2;
-                j94Var.b = cw9Var;
-            }
-            hashMap2.put(m56Var, cw9Var);
-            obj = null;
-        }
-        if (((o56) obj) != null || (n56Var = (n56) this.c.get()) == null) {
-            return;
-        }
-        if (this.d != 0 || this.e) {
-            z3 = true;
-        }
-        e56 c = c(m56Var);
-        this.d++;
-        while (obj2.a.compareTo(c) < 0 && this.a.e.containsKey(m56Var)) {
-            e56 e56Var3 = obj2.a;
-            ArrayList arrayList = this.g;
-            arrayList.add(e56Var3);
-            b56 b56Var = d56.Companion;
-            e56 e56Var4 = obj2.a;
-            b56Var.getClass();
-            e56Var4.getClass();
-            int ordinal = e56Var4.ordinal();
-            if (ordinal != 1) {
-                if (ordinal != 2) {
-                    if (ordinal != 3) {
-                        d56Var = null;
-                    } else {
-                        d56Var = d56.ON_RESUME;
+        return new tw6(sw6Var.a);
+    }
+
+    public static f79 c(h79 h79Var) {
+        if (h79Var != null) {
+            float f = h79Var.b;
+            int i = h79Var.a;
+            boolean z = true;
+            switch (i) {
+                case 1:
+                    if (h79Var.b()) {
+                        if (i != 1 || f != 1.0f) {
+                            z = false;
+                        }
+                        return new ui5(z);
                     }
-                } else {
-                    d56Var = d56.ON_START;
+                    return new ui5();
+                case 2:
+                    if (h79Var.b()) {
+                        if (i != 2 || f != 1.0f) {
+                            z = false;
+                        }
+                        return new jwb(z);
+                    }
+                    return new jwb();
+                case 3:
+                    if (h79Var.b()) {
+                        return new b0b(3, h79Var.a());
+                    }
+                    return new b0b(3);
+                case 4:
+                    if (h79Var.b()) {
+                        return new b0b(4, h79Var.a());
+                    }
+                    return new b0b(4);
+                case 5:
+                    if (h79Var.b()) {
+                        return new b0b(5, h79Var.a());
+                    }
+                    return new b0b(5);
+                case 6:
+                    if (h79Var.b()) {
+                        return new ab8((i == 6 && h79Var.b()) ? -1.0f : -1.0f);
+                    }
+                    return new ab8();
+                default:
+                    return null;
+            }
+        }
+        return null;
+    }
+
+    public static h79 d(f79 f79Var) {
+        if (f79Var != null) {
+            int e = e(f79Var);
+            if (!f79Var.b()) {
+                switch (e) {
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                        return new h79(e, -1.0f);
+                    default:
+                        return null;
                 }
-            } else {
-                d56Var = d56.ON_CREATE;
             }
-            if (d56Var != null) {
-                obj2.a(n56Var, d56Var);
-                arrayList.remove(arrayList.size() - 1);
-                c = c(m56Var);
-            } else {
-                d85.n(obj2.a, "no event up from ");
-                return;
+            float f = 0.0f;
+            switch (e) {
+                case 1:
+                    if (((ui5) f79Var).c) {
+                        f = 1.0f;
+                    }
+                    return new h79(1, f);
+                case 2:
+                    if (((jwb) f79Var).c) {
+                        f = 1.0f;
+                    }
+                    return new h79(2, f);
+                case 3:
+                case 4:
+                case 5:
+                    return h79.d(((b0b) f79Var).c, e);
+                case 6:
+                    return h79.c(((ab8) f79Var).b);
             }
         }
-        if (!z3) {
-            g();
-        }
-        this.d--;
+        return null;
     }
 
-    @Override
-    public final void b(m56 m56Var) {
-        m56Var.getClass();
-        d("removeObserver");
-        this.a.i(m56Var);
-    }
-
-    public final e56 c(m56 m56Var) {
-        cw9 cw9Var;
-        e56 e56Var;
-        HashMap hashMap = this.a.e;
-        e56 e56Var2 = null;
-        if (hashMap.containsKey(m56Var)) {
-            cw9Var = ((cw9) hashMap.get(m56Var)).d;
-        } else {
-            cw9Var = null;
+    public static int e(f79 f79Var) {
+        if (f79Var instanceof ui5) {
+            return 1;
         }
-        if (cw9Var != null) {
-            e56Var = ((o56) cw9Var.b).a;
-        } else {
-            e56Var = null;
+        if (f79Var instanceof jwb) {
+            return 2;
         }
-        ArrayList arrayList = this.g;
-        if (!arrayList.isEmpty()) {
-            e56Var2 = (e56) b00.g(1, arrayList);
-        }
-        e56 e56Var3 = this.b;
-        if (e56Var == null || e56Var.compareTo(e56Var3) >= 0) {
-            e56Var = e56Var3;
-        }
-        if (e56Var2 != null && e56Var2.compareTo(e56Var) < 0) {
-            return e56Var2;
-        }
-        return e56Var;
-    }
-
-    public final void d(String str) {
-        xr.a().getClass();
-        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
-            return;
-        }
-        throw new IllegalStateException(uv6.o("Method ", str, " must be called on the main thread").toString());
-    }
-
-    public final void e(d56 d56Var) {
-        d56Var.getClass();
-        d("handleLifecycleEvent");
-        f(d56Var.a());
-    }
-
-    public final void f(e56 e56Var) {
-        e56 e56Var2 = this.b;
-        if (e56Var2 != e56Var) {
-            e56 e56Var3 = e56.b;
-            e56 e56Var4 = e56.a;
-            if (e56Var2 == e56Var3 && e56Var == e56Var4) {
-                StringBuilder sb = new StringBuilder("State must be at least CREATED to move to ");
-                sb.append(e56Var);
-                sb.append(", but was ");
-                sb.append(this.b);
-                Object obj = this.c.get();
-                sb.append(" in component ");
-                sb.append(obj);
-                throw new IllegalStateException(sb.toString().toString());
-            }
-            this.b = e56Var;
-            if (!this.e && this.d == 0) {
-                this.e = true;
-                g();
-                this.e = false;
-                if (this.b == e56Var4) {
-                    this.a = new j94();
-                    return;
+        if (f79Var instanceof b0b) {
+            int i = ((b0b) f79Var).b;
+            int i2 = 3;
+            if (i != 3) {
+                i2 = 4;
+                if (i != 4) {
+                    i2 = 5;
+                    if (i != 5) {
+                        return 0;
+                    }
                 }
-                return;
             }
-            this.f = true;
+            return i2;
+        } else if (f79Var instanceof ab8) {
+            return 6;
+        } else {
+            return 0;
         }
-    }
-
-    public final void g() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p56.g():void");
     }
 }

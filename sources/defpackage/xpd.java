@@ -1,32 +1,54 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class xpd {
-    public static final int a = 0;
+import java.util.Iterator;
+import java.util.Map;
+public final class xpd extends jnd {
+    public final transient nhd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    static {
-        xpd.class.getClassLoader();
+    public xpd(nhd nhdVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = nhdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        return false;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+    @Override
+    public final int h(Object[] objArr) {
+        vmd vmdVar = this.f;
+        if (vmdVar == null) {
+            vmdVar = new tpd(this);
+            this.f = vmdVar;
         }
-        throw new BadParcelableException(jl9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        return vmdVar.h(objArr);
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        parcel.writeStrongBinder(iInterface.asBinder());
+    @Override
+    public final Iterator iterator() {
+        vmd vmdVar = this.f;
+        if (vmdVar == null) {
+            vmdVar = new tpd(this);
+            this.f = vmdVar;
+        }
+        return vmdVar.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

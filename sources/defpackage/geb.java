@@ -1,41 +1,52 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class geb implements ValueAnimator.AnimatorUpdateListener {
+public final class geb implements Runnable {
     public final byte a;
-    public final qfb b;
+    public final qeb b;
 
-    public geb(qfb qfbVar, byte b) {
+    public geb(qeb qebVar, byte b) {
         this.a = b;
-        this.b = qfbVar;
+        this.b = qebVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        qfb qfbVar = this.b;
+        qeb qebVar = this.b;
         switch (b) {
             case 0:
-                qfbVar.N0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                qebVar.V = false;
                 return;
             case 1:
-                qfbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                veb vebVar = qebVar.a0;
+                h31.h(vebVar.c);
+                super/*yx0*/.dismiss();
                 return;
             case 2:
-                qfbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                qebVar.w.setLoading(false);
+                veb vebVar2 = qebVar.a0;
+                vebVar2.A0();
+                vebVar2.h1.E(0);
                 return;
             case 3:
-                qfbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                veb vebVar3 = qebVar.a0;
+                vebVar3.C1 = 6;
+                vebVar3.h1.E(1);
                 return;
             case 4:
-                qfbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                qebVar.n.g(2);
+                qebVar.f.forceLayout();
+                qebVar.k();
                 return;
             default:
-                qfbVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qfbVar.m();
-                qfbVar.r.invalidate();
-                qfbVar.n.invalidate();
-                return;
+                int i = qebVar.a;
+                veb vebVar4 = qebVar.a0;
+                if (i == 0) {
+                    vebVar4.dismiss();
+                    return;
+                } else {
+                    vebVar4.onBackPressed();
+                    return;
+                }
         }
     }
 }

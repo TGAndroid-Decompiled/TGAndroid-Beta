@@ -1,40 +1,52 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class nf6 implements Runnable {
+import androidx.recyclerview.widget.RecyclerView;
+public final class nf6 extends lc9 {
     public final byte a;
-    public final rf6 b;
-    public final ArrayList c;
+    public final ag6 b;
 
-    public nf6(rf6 rf6Var, ArrayList arrayList, byte b) {
+    public nf6(ag6 ag6Var, byte b) {
         this.a = b;
-        this.b = rf6Var;
-        this.c = arrayList;
+        this.b = ag6Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(RecyclerView recyclerView, int i) {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        rf6 rf6Var = this.b;
+        boolean z = true;
+        ag6 ag6Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList2 = rf6Var.b;
-                arrayList2.addAll(arrayList);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    qf6 qf6Var = (qf6) arrayList2.get(i);
-                    rf6Var.a.k(qf6Var.a, qf6Var);
+                if (i == 1 && ag6Var.u0 && ag6Var.v0) {
+                    gl.u1(ag6Var.getParentActivity().getCurrentFocus());
+                    return;
                 }
-                hl.d3(new nf6(rf6Var, arrayList, (byte) 1));
                 return;
             default:
-                rf6Var.J.addAll(arrayList);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    qf6 qf6Var2 = (qf6) arrayList.get(i2);
-                    rf6Var.K.k(qf6Var2.a, qf6Var2);
+                if (i == 0) {
+                    z = false;
                 }
-                rf6.q();
-                lq7.e().k(284, new Object[0]);
+                ag6Var.N = z;
+                if (!z && ag6Var.I != null) {
+                    ag6Var.I = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ag6 ag6Var = this.b;
+                ag6Var.M0(false);
+                if (ag6Var.I != null) {
+                    ag6Var.K += i2;
+                    return;
+                }
+                return;
+            default:
                 return;
         }
     }

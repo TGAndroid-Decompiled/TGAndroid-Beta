@@ -1,164 +1,187 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.AbstractList;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public final class wze extends une implements l0f, RandomAccess {
-    public final ArrayList b;
-
-    static {
-        new wze(10).a = false;
-    }
-
-    public wze(int i) {
-        this(new ArrayList(i));
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        h();
-        if (collection instanceof l0f) {
-            collection = ((l0f) collection).zzd();
-        }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
-    }
-
-    @Override
-    public final void clear() {
-        h();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final Object d(int i) {
-        return this.b.get(i);
-    }
-
-    @Override
-    public final void e(yre yreVar) {
-        h();
-        this.b.add(yreVar);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final Object get(int i) {
-        String str;
-        ArrayList arrayList = this.b;
-        Object obj = arrayList.get(i);
-        if (obj instanceof String) {
-            return (String) obj;
-        }
-        if (obj instanceof yre) {
-            yre yreVar = (yre) obj;
-            Charset charset = nxe.a;
-            if (yreVar.i() == 0) {
-                str = "";
+import java.util.Arrays;
+public abstract class wze {
+    public static qk7 a(float[] fArr, float[] fArr2, float f, float f2, int[] iArr, float f3) {
+        int[][] iArr2;
+        float f4;
+        float f5;
+        int[][] iArr3;
+        int i;
+        int i2;
+        float f6;
+        float f7;
+        float f8;
+        int length = fArr.length;
+        ?? obj = new Object();
+        float f9 = 0.0f;
+        if (length == 0) {
+            if (f3 > 0.0f) {
+                f8 = f3;
             } else {
-                str = new String(yreVar.b, yreVar.m(), yreVar.i(), charset);
+                f8 = 1.0f;
             }
-            int m = yreVar.m();
-            byte[] bArr = yreVar.b;
-            if (w9f.a.c(m, yreVar.i() + m, bArr)) {
-                arrayList.set(i, str);
+            obj.a = Math.max(f, Math.min(f2, f8));
+            obj.b = new float[0];
+            obj.c = new int[0];
+            obj.e = new int[0];
+            return obj;
+        }
+        obj.f = Float.MAX_VALUE;
+        Integer[] numArr = new Integer[length];
+        for (int i3 = 0; i3 < length; i3++) {
+            numArr[i3] = Integer.valueOf(i3);
+        }
+        if (iArr != null) {
+            Arrays.sort(numArr, new vz0(iArr, (byte) 6));
+        }
+        int[] iArr4 = new int[length];
+        for (int i4 = 0; i4 < length; i4++) {
+            iArr4[i4] = numArr[i4].intValue();
+        }
+        int i5 = 1;
+        if (length <= 1) {
+            iArr2 = new int[][]{iArr4};
+        } else {
+            Integer[] numArr2 = new Integer[length];
+            for (int i6 = 0; i6 < length; i6++) {
+                numArr2[i6] = Integer.valueOf(iArr4[i6]);
             }
-            return str;
-        }
-        byte[] bArr2 = (byte[]) obj;
-        String str2 = new String(bArr2, nxe.a);
-        if (w9f.a.c(0, bArr2.length, bArr2)) {
-            arrayList.set(i, str2);
-        }
-        return str2;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
-        }
-        if (remove instanceof yre) {
-            yre yreVar = (yre) remove;
-            Charset charset = nxe.a;
-            if (yreVar.i() == 0) {
-                return "";
+            Arrays.sort(numArr2, new in3(fArr, (byte) 3));
+            int[] iArr5 = new int[length];
+            int[] iArr6 = new int[length];
+            for (int i7 = 0; i7 < length; i7++) {
+                iArr5[i7] = numArr2[i7].intValue();
+                iArr6[(length - 1) - i7] = numArr2[i7].intValue();
             }
-            return new String(yreVar.b, yreVar.m(), yreVar.i(), charset);
-        }
-        return new String((byte[]) remove, nxe.a);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
-        }
-        if (obj2 instanceof yre) {
-            yre yreVar = (yre) obj2;
-            Charset charset = nxe.a;
-            if (yreVar.i() == 0) {
-                return "";
+            if (Arrays.equals(iArr5, iArr4)) {
+                iArr2 = new int[][]{iArr4, iArr6};
+            } else {
+                iArr2 = Arrays.equals(iArr6, iArr4) ? new int[][]{iArr4, iArr5} : new int[][]{iArr4, iArr5, iArr6};
             }
-            return new String(yreVar.b, yreVar.m(), yreVar.i(), charset);
         }
-        return new String((byte[]) obj2, nxe.a);
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
-    }
-
-    @Override
-    public final rye zza(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new wze(arrayList2);
+        int[][] iArr7 = iArr2;
+        if (length <= 8) {
+            int i8 = length - 1;
+            int i9 = 1 << i8;
+            iArr3 = new int[i9];
+            int i10 = 0;
+            while (i10 < i9) {
+                int[] iArr8 = new int[Integer.bitCount(i10) + 1];
+                float f10 = f9;
+                int i11 = 0;
+                int i12 = 1;
+                for (int i13 = 0; i13 < i8; i13++) {
+                    if ((i10 & (1 << i13)) != 0) {
+                        iArr8[i11] = i12;
+                        i12 = 1;
+                        i11++;
+                    } else {
+                        i12++;
+                    }
+                }
+                iArr8[i11] = i12;
+                iArr3[i10] = iArr8;
+                i10++;
+                f9 = f10;
+            }
+            f4 = f9;
+            f5 = 1.0f;
+        } else {
+            f4 = 0.0f;
+            ArrayList arrayList = new ArrayList();
+            int i14 = 1;
+            while (i14 <= length) {
+                int i15 = length / i14;
+                int i16 = length % i14;
+                int[] iArr9 = new int[i14];
+                int[] iArr10 = new int[i14];
+                int i17 = 0;
+                while (i17 < i14) {
+                    if (i17 < i16) {
+                        i = i5;
+                    } else {
+                        i = 0;
+                    }
+                    iArr9[i17] = i15 + i;
+                    if (i17 >= i14 - i16) {
+                        i2 = 1;
+                    } else {
+                        i2 = 0;
+                    }
+                    iArr10[i17] = i2 + i15;
+                    i17++;
+                    i5 = 1;
+                }
+                arrayList.add(iArr9);
+                if (i16 != 0) {
+                    arrayList.add(iArr10);
+                }
+                i14++;
+                i5 = 1;
+            }
+            f5 = 1.0f;
+            iArr3 = (int[][]) arrayList.toArray(new int[0]);
         }
-        vd8.d();
-        return null;
-    }
-
-    @Override
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    @Override
-    public final l0f zze() {
-        if (this.a) {
-            return new a9f(this);
+        float[] fArr3 = new float[length];
+        for (int i18 = 0; i18 < length; i18++) {
+            float f11 = fArr[i18];
+            if (f11 > f4) {
+                f7 = f5 / f11;
+            } else {
+                f7 = f4;
+            }
+            fArr3[i18] = f7;
         }
-        return this;
-    }
-
-    public wze(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
+        float[] fArr4 = new float[length];
+        for (int i19 = 0; i19 < length; i19++) {
+            fArr4[i19] = fArr2[i19];
+        }
+        pk7 pk7Var = new pk7(fArr, fArr4, f, f2, f3);
+        float f12 = f5 / f2;
+        float f13 = f5 / f;
+        if (f3 > f4) {
+            f6 = f5 / f3;
+        } else {
+            f6 = f4;
+        }
+        pk7 pk7Var2 = new pk7(fArr3, fArr4, f12, f13, f6);
+        int length2 = iArr7.length;
+        int i20 = 0;
+        qk7 qk7Var = obj;
+        while (i20 < length2) {
+            int[] iArr11 = iArr7[i20];
+            int i21 = 0;
+            for (int i22 = 0; i22 < iArr11.length; i22++) {
+                if (iArr11[i22] != iArr4[i22]) {
+                    i21++;
+                }
+            }
+            float f14 = i21 * 0.05f;
+            int length3 = iArr3.length;
+            int i23 = 0;
+            qk7 qk7Var2 = qk7Var;
+            while (i23 < length3) {
+                int[] iArr12 = iArr3[i23];
+                pk7 pk7Var3 = pk7Var;
+                int[] iArr13 = iArr11;
+                float f15 = f14;
+                qk7 qk7Var3 = qk7Var2;
+                pk7Var3.a(iArr13, iArr12, f15, qk7Var3, false);
+                if (iArr12.length > 1) {
+                    pk7Var2.a(iArr13, iArr12, f15, qk7Var3, true);
+                }
+                i23++;
+                qk7Var2 = qk7Var3;
+                pk7Var = pk7Var3;
+                iArr11 = iArr13;
+                f14 = f15;
+            }
+            i20++;
+            pk7Var = pk7Var;
+            qk7Var = qk7Var2;
+        }
+        return qk7Var;
     }
 }

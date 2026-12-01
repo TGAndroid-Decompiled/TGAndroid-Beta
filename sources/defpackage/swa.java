@@ -1,76 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.tl.TL_stars;
 public final class swa implements Runnable {
-    public final byte a = 0;
-    public final sya b;
-    public final TLRPC.TL_error c;
-    public final TwoStepVerificationActivity d;
-    public final TLObject e;
-    public final boolean f;
+    public final byte a;
+    public final x1b b;
+    public final TL_stars.TL_starGiftUnique c;
 
-    public swa(sya syaVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
-        this.b = syaVar;
-        this.e = tLObject;
-        this.d = twoStepVerificationActivity;
-        this.f = z;
-        this.c = tL_error;
+    public swa(x1b x1bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = x1bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
     public final void run() {
-        String str;
         byte b = this.a;
-        boolean z = this.f;
-        TLObject tLObject = this.e;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        sya syaVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        x1b x1bVar = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof TL_account.tmpPassword) {
-                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
-                    wec.h(syaVar.a).y = tmppassword;
-                    wec.h(syaVar.a).u(false);
-                    syaVar.D1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
+                if (x1bVar instanceof wh9) {
+                    ((wh9) x1bVar).q(tL_starGiftUnique);
                     return;
                 }
-                syaVar.Q1(tL_error, twoStepVerificationActivity, z);
                 return;
             default:
-                if (tL_error == null && twoStepVerificationActivity != null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    twoStepVerificationActivity.J = password;
-                    TwoStepVerificationActivity.e0(password);
-                    TLRPC.TL_inputCheckPasswordSRP d0 = twoStepVerificationActivity.d0();
-                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
-                    gettmppassword.password = d0;
-                    gettmppassword.period = 600;
-                    ConnectionsManager.getInstance(syaVar.a).sendRequest(gettmppassword, new mwa(syaVar, twoStepVerificationActivity, z, (byte) 0));
+                if (x1bVar instanceof wh9) {
+                    ((wh9) x1bVar).q(tL_starGiftUnique);
                     return;
                 }
-                if (twoStepVerificationActivity != null) {
-                    twoStepVerificationActivity.s0();
-                }
-                if (tL_error != null) {
-                    str = tL_error.text;
-                } else {
-                    str = "NULL_ERROR";
-                }
-                e31.c0(str);
                 return;
         }
-    }
-
-    public swa(sya syaVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
-        this.b = syaVar;
-        this.c = tL_error;
-        this.d = twoStepVerificationActivity;
-        this.e = tLObject;
-        this.f = z;
     }
 }

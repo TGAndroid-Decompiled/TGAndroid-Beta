@@ -1,67 +1,68 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class rja implements Runnable {
-    public final byte a;
-    public final id[] b;
-    public final int c;
-    public final int d;
+import android.text.TextUtils;
+import org.telegram.tgnet.SerializedData;
+public final class rja {
+    public y19 a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
 
-    public rja(id[] idVarArr, int i, int i2, byte b) {
-        this.a = b;
-        this.b = idVarArr;
-        this.c = i;
-        this.d = i2;
+    public rja(y19 y19Var) {
+        this.a = y19Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        id[] idVarArr = this.b;
-        switch (b) {
-            case 0:
-                id idVar = idVarArr[0];
-                if (idVar != null) {
-                    idVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
-                        }
-                    });
-                    idVarArr[0].show();
-                    return;
-                }
-                return;
-            default:
-                id idVar2 = idVarArr[0];
-                if (idVar2 != null) {
-                    idVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
-                        }
-                    });
-                    idVarArr[0].show();
-                    return;
-                }
-                return;
+    public static rja a(int i, SerializedData serializedData) {
+        long j;
+        long j2;
+        q96 a = y19.a();
+        boolean z = false;
+        String readString = serializedData.readString(false);
+        String str = "";
+        if (readString == null) {
+            readString = "";
         }
+        a.c = readString;
+        a.b = serializedData.readInt32(false);
+        String readString2 = serializedData.readString(false);
+        if (readString2 == null) {
+            readString2 = "";
+        }
+        a.d = readString2;
+        String readString3 = serializedData.readString(false);
+        if (readString3 == null) {
+            readString3 = "";
+        }
+        a.e = readString3;
+        String readString4 = serializedData.readString(false);
+        if (readString4 != null) {
+            str = readString4;
+        }
+        a.f = str;
+        int i2 = 2;
+        if (i >= 2) {
+            j = serializedData.readInt64(false);
+            j2 = serializedData.readInt64(false);
+        } else {
+            j = 0;
+            j2 = 0;
+        }
+        if (i >= 3) {
+            a.o(y19.f(serializedData.readInt32(false)));
+        } else {
+            if (TextUtils.isEmpty(readString4)) {
+                i2 = 1;
+            }
+            a.o(i2);
+        }
+        rja rjaVar = new rja(a.c());
+        rjaVar.e = j2;
+        rjaVar.b = j;
+        if (j > 0) {
+            z = true;
+        }
+        rjaVar.d = z;
+        return rjaVar;
     }
 }

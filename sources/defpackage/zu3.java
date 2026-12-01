@@ -1,55 +1,144 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
-public final class zu3 implements DialogInterface.OnClickListener {
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Field;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class zu3 extends ActionMode.Callback2 {
     public final byte a;
-    public final int b;
+    public final ActionMode.Callback b;
     public final Object c;
 
-    public zu3(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public zu3(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
+        this.b = callback;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
         byte b = this.a;
-        int i2 = this.b;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((cv3) this.c).onActionItemClicked(actionMode, menuItem);
+            default:
+                ((cv3) callback).onActionItemClicked(actionMode, menuItem);
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((cv3) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((cv3) callback).onCreateActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
         Object obj = this.c;
         switch (b) {
             case 0:
-                ev3 ev3Var = (ev3) ((vz6) obj).c;
-                if (i == 0) {
-                    ev3Var.e.remove(i2 - ev3Var.n);
-                    ev3Var.d0();
-                    dv3 dv3Var = ev3Var.f;
-                    if (dv3Var != null) {
-                        dv3Var.a();
-                        return;
-                    }
-                    return;
-                }
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.F1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.Z0 = null;
                 return;
             case 1:
-                ((NotificationsSettingsActivity) obj).B0(i2, i);
+                ((cv3) obj).onDestroyActionMode(actionMode);
                 return;
             default:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                themeActivity.getClass();
-                SharedPreferences.Editor edit = ef7.e1().edit();
-                edit.putInt("sortContactsBy", i);
-                edit.commit();
-                f0 f0Var = themeActivity.a;
-                if (f0Var != null) {
-                    f0Var.g(i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
+        int i;
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            case 1:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            default:
+                nrb nrbVar = (nrb) this.c;
+                if (nrbVar.w()) {
+                    nrbVar.N();
+                    int[] k = nrbVar.k();
+                    int i2 = 1;
+                    if (nrbVar.W != null) {
+                        int[] A = nrbVar.A(nrbVar.u);
+                        i = A[0] + nrbVar.a;
+                        int M = (((-nrbVar.l()) / 2) + ((A[1] + nrbVar.b) + k[1])) - gl.M(4.0f);
+                        if (M >= 1) {
+                            i2 = M;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = nrbVar.F.getWidth();
+                    nrbVar.M();
+                    if (nrbVar.W != null) {
+                        width = nrbVar.A(nrbVar.v)[0] + nrbVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
                     return;
                 }
                 return;
         }
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
+            case 1:
+                return ((ActionMode.Callback) ((cv3) this.c).b).onPrepareActionMode(actionMode, menu);
+            default:
+                ((cv3) callback).onPrepareActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    public zu3(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
     }
 }

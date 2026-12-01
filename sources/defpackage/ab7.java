@@ -1,81 +1,62 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.tgnet.TLRPC;
 public final class ab7 implements Runnable {
-    public final byte a;
-    public final ef7 b;
-    public final ik6 c;
+    public final byte a = 2;
+    public final fg7 b;
+    public final ArrayList c;
+    public final long d;
+    public final long e;
 
-    public ab7(ef7 ef7Var, ik6 ik6Var, byte b) {
-        this.a = b;
-        this.b = ef7Var;
-        this.c = ik6Var;
+    public ab7(fg7 fg7Var, long j, long j2, ArrayList arrayList) {
+        this.b = fg7Var;
+        this.d = j;
+        this.e = j2;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
-        TLRPC.Message message;
-        switch (this.a) {
+        byte b = this.a;
+        fg7 fg7Var = this.b;
+        switch (b) {
             case 0:
-                ef7 ef7Var = this.b;
-                ik6 ik6Var = this.c;
-                ls7 notificationsController = ef7Var.getNotificationsController();
-                notificationsController.getClass();
-                if (ik6Var.m() != 0) {
-                    for (int i = 0; i < ik6Var.m(); i++) {
-                        ArrayList arrayList = (ArrayList) ik6Var.n(i);
-                        if (arrayList != null) {
-                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                a77 a77Var = (a77) arrayList.get(i2);
-                                if (a77Var != null && (message = a77Var.k) != null) {
-                                    TLRPC.MessageAction messageAction = message.action;
-                                    if (messageAction instanceof TLRPC.TL_messageActionConferenceCall) {
-                                        TLRPC.TL_messageActionConferenceCall tL_messageActionConferenceCall = (TLRPC.TL_messageActionConferenceCall) messageAction;
-                                        if (tL_messageActionConferenceCall.active || tL_messageActionConferenceCall.missed) {
-                                            VoIPGroupNotification.hide(a.b, notificationsController.currentAccount, a77Var.e1());
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    new ArrayList(0);
-                    ls7.l0.c(new co7(notificationsController, ik6Var, (byte) 13));
-                }
-                p2c p2cVar = ef7Var.h4;
-                p2cVar.getClass();
-                HashSet hashSet = new HashSet();
-                for (int i3 = 0; i3 < ik6Var.m(); i3++) {
-                    ArrayList arrayList2 = (ArrayList) ik6Var.n(i3);
-                    for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) p2cVar.e.f(p2c.p(((a77) arrayList2.get(i4)).e1(), -a77.B0(((a77) arrayList2.get(i4)).k)));
-                        if (tL_forumTopic != null) {
-                            tL_forumTopic.topMessage = ((a77) arrayList2.get(i4)).k;
-                            hashSet.add(Long.valueOf(-a77.B0(((a77) arrayList2.get(i4)).k)));
-                        }
-                    }
-                }
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    p2cVar.y(((Long) it.next()).longValue(), true);
-                }
+                long j = this.d;
+                ArrayList arrayList = this.c;
+                fg7Var.getMessagesStorage().T1(j, -j, arrayList, fg7Var.getMessagesStorage().P0(j, arrayList, false, true, 5, (int) this.e));
                 return;
             case 1:
-                hl.d3(new ab7(this.b, this.c, (byte) 0));
+                fg7 fg7Var2 = this.b;
+                ArrayList arrayList2 = this.c;
+                long j2 = this.d;
+                gl.d3(new za7(fg7Var2, arrayList2, j2, (byte) 1));
+                ui7 messagesStorage = fg7Var2.getMessagesStorage();
+                long j3 = this.e;
+                messagesStorage.F(arrayList2, j3);
+                fg7Var2.getMessagesStorage().T1(j3, j2, arrayList2, fg7Var2.getMessagesStorage().P0(j3, arrayList2, false, true, 0, 0));
                 return;
             default:
-                ef7 ef7Var2 = this.b;
-                ik6 ik6Var2 = this.c;
-                for (int i5 = 0; i5 < ik6Var2.m(); i5++) {
-                    ef7Var2.z5(0, ik6Var2.j(i5), (ArrayList) ik6Var2.n(i5));
-                }
-                ef7Var2.getNotificationCenter().k(3, new Object[0]);
+                s3c s3cVar = fg7Var.getMessagesController().h4;
+                long j4 = this.d;
+                long j5 = this.e;
+                s3cVar.B(0, j4, j5, false);
+                fg7Var.getMessagesStorage().j2(0, j4, j5, false);
+                fg7Var.getNotificationCenter().k(306, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
                 return;
         }
+    }
+
+    public ab7(fg7 fg7Var, long j, ArrayList arrayList, long j2) {
+        this.b = fg7Var;
+        this.d = j;
+        this.c = arrayList;
+        this.e = j2;
+    }
+
+    public ab7(fg7 fg7Var, ArrayList arrayList, long j, long j2) {
+        this.b = fg7Var;
+        this.c = arrayList;
+        this.d = j;
+        this.e = j2;
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class vn implements wn {
+public interface vn {
+    public static final un g = new Object();
 }

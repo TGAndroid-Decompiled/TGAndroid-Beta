@@ -1,3 +1,11 @@
 package defpackage;
-public interface kn5 {
+
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
+public interface kn5 extends IInterface {
+    void N(PlaybackStateCompat playbackStateCompat);
+
+    void g(int i);
+
+    void i(int i);
 }

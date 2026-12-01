@@ -1,8 +1,17 @@
 package defpackage;
+public final class qud implements dv7 {
+    public static final qud a = new Object();
 
-import java.util.Comparator;
-public abstract class qud implements Comparator {
-    public qud a() {
-        return new ovd(this);
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

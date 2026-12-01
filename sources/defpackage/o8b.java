@@ -1,54 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.util.ArrayList;
-public final class o8b implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ep b;
-    public final int c;
-
-    public o8b(ep epVar, int i, byte b) {
-        this.a = b;
-        this.b = epVar;
-        this.c = i;
-    }
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class o8b extends LinearLayout {
+    public TextView a;
+    public boolean b;
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.c;
-        ep epVar = this.b;
-        switch (b) {
-            case 0:
-                Float f = (Float) valueAnimator.getAnimatedValue();
-                f.getClass();
-                ((ArrayList) epVar.d).set(i, f);
-                return;
-            case 1:
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                f2.getClass();
-                ((ArrayList) epVar.e).set(i, f2);
-                return;
-            case 2:
-                Float f3 = (Float) valueAnimator.getAnimatedValue();
-                f3.getClass();
-                ((ArrayList) epVar.f).set(i, f3);
-                return;
-            case 3:
-                Float f4 = (Float) valueAnimator.getAnimatedValue();
-                f4.getClass();
-                ((ArrayList) epVar.d).set(i, f4);
-                return;
-            case 4:
-                Float f5 = (Float) valueAnimator.getAnimatedValue();
-                f5.getClass();
-                ((ArrayList) epVar.e).set(i, f5);
-                return;
-            default:
-                Float f6 = (Float) valueAnimator.getAnimatedValue();
-                f6.getClass();
-                ((ArrayList) epVar.f).set(i, f6);
-                return;
+    public final void onMeasure(int i, int i2) {
+        View view;
+        int measuredHeight;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - gl.M(24.0f))) {
+            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
         }
+    }
+
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.a.setOnClickListener(onClickListener);
+    }
+
+    public void setIsLast(boolean z) {
+        this.b = z;
+        requestLayout();
     }
 }

@@ -1,46 +1,17 @@
 package defpackage;
+public final class e80 implements dv7 {
+    public static final e80 a = new Object();
+    public static final pc4 b = pc4.c("eventType");
+    public static final pc4 c = pc4.c("sessionData");
+    public static final pc4 d = pc4.c("applicationInfo");
 
-import java.util.List;
-public final class e80 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public long g;
-    public String h;
-    public List i;
-    public byte j;
-
-    public final f80 a() {
-        String str;
-        if (this.j == 63 && (str = this.b) != null) {
-            return new f80(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((this.j & 1) == 0) {
-            sb.append(" pid");
-        }
-        if (this.b == null) {
-            sb.append(" processName");
-        }
-        if ((this.j & 2) == 0) {
-            sb.append(" reasonCode");
-        }
-        if ((this.j & 4) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.j & 8) == 0) {
-            sb.append(" pss");
-        }
-        if ((this.j & 16) == 0) {
-            sb.append(" rss");
-        }
-        if ((this.j & 32) == 0) {
-            sb.append(" timestamp");
-        }
-        llb.g(ls2.n("Missing required properties:", sb));
-        return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        oea oeaVar = (oea) obj;
+        ev7 ev7Var = (ev7) obj2;
+        oeaVar.getClass();
+        ev7Var.a(b, p64.SESSION_START);
+        ev7Var.a(c, oeaVar.a);
+        ev7Var.a(d, oeaVar.b);
     }
 }

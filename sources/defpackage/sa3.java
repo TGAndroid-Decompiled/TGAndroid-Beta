@@ -1,4 +1,6 @@
 package defpackage;
-public final class sa3 {
-    public final va3 a;
+public interface sa3 {
+    void a();
+
+    void b();
 }

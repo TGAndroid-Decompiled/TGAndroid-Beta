@@ -1,100 +1,217 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.content.SharedPreferences;
 import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-public final class mm0 extends View {
-    public final hn a;
-    public float b;
-    public ValueAnimator c;
-    public int d;
-    public final Paint e;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class mm0 implements phc {
+    public final byte a;
 
-    public mm0(Context context) {
-        super(context);
-        this.b = 1.0f;
-        hn hnVar = new hn(false, false, true);
-        this.a = hnVar;
-        hnVar.n(0.3f, 250L, v43.h);
-        hnVar.setCallback(this);
-        hnVar.w(hl.M(11.5f));
-        hnVar.x(hl.o());
-        hnVar.u(-1);
-        hnVar.t("", true, true);
-        hnVar.b = 17;
-        Paint paint = new Paint(1);
-        this.e = paint;
-        paint.setColor(-6915073);
-        setVisibility(8);
+    public mm0(ki1 ki1Var) {
+        this.a = (byte) 3;
     }
 
-    public final void a(int i, boolean z) {
-        if (!on0.k()) {
-            i = 0;
-        }
-        if (i > 0) {
-            setVisibility(0);
-        }
-        hn hnVar = this.a;
-        if (z) {
-            hnVar.a();
-            if (i != this.d && i > 0) {
-                ValueAnimator valueAnimator = this.c;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.c = null;
+    @Override
+    public final void a(Object obj) {
+        z77 messageObject;
+        z77 messageObject2;
+        int i;
+        switch (this.a) {
+            case 0:
+                View view = (View) obj;
+                if (view instanceof bb) {
+                    ((bb) view).setChecked(false);
+                    return;
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.c = ofFloat;
-                ofFloat.addUpdateListener(new g0(this, (byte) 15));
-                this.c.addListener(new h0(this, (byte) 20));
-                b00.o(2.0f, this.c);
-                this.c.setDuration(200L);
-                this.c.start();
-            }
-        }
-        this.d = i;
-        int length = hnVar.i.length();
-        hnVar.t("x" + i, z, true);
-        int length2 = hnVar.i.length();
-        invalidate();
-        if (length != length2) {
-            requestLayout();
+                return;
+            case 1:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                return;
+            case 2:
+                Boolean bool = (Boolean) obj;
+                return;
+            case 3:
+                ki1.e1((View) obj);
+                return;
+            case 4:
+                View view2 = (View) obj;
+                if ((view2 instanceof yc2) && (messageObject = ((yc2) view2).getMessageObject()) != null) {
+                    messageObject.M1 = true;
+                    return;
+                }
+                return;
+            case 5:
+                View view3 = (View) obj;
+                if ((view3 instanceof yc2) && (messageObject2 = ((yc2) view3).getMessageObject()) != null) {
+                    messageObject2.M1 = true;
+                    messageObject2.H = true;
+                    return;
+                }
+                return;
+            case 6:
+                View view4 = (View) obj;
+                if (view4 instanceof j59) {
+                    ((j59) view4).c.invalidate();
+                    return;
+                }
+                return;
+            case 7:
+                View view5 = (View) obj;
+                view5.setAlpha(1.0f);
+                view5.setTranslationX(0.0f);
+                view5.setTranslationY(0.0f);
+                return;
+            case 8:
+                ((View) obj).setTranslationY(0.0f);
+                return;
+            case 9:
+                ((th3) ((View) obj)).invalidate();
+                return;
+            case 10:
+                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
+                return;
+            case 11:
+                View view6 = (View) obj;
+                if (view6 instanceof sx0) {
+                    ((sx0) view6).getTextView().invalidate();
+                    return;
+                } else {
+                    view6.invalidate();
+                    return;
+                }
+            case 12:
+                ((View) obj).invalidate();
+                return;
+            case 13:
+                ((j85) obj).a();
+                return;
+            case 14:
+                ((j85) obj).b();
+                return;
+            case 15:
+                ((Boolean) obj).getClass();
+                return;
+            case 16:
+                View view7 = (View) obj;
+                if (view7 instanceof bb) {
+                    ((bb) view7).setChecked(false);
+                    return;
+                }
+                return;
+            case 17:
+                Integer num = (Integer) obj;
+                return;
+            case 18:
+                View view8 = (View) obj;
+                if (view8 instanceof j47) {
+                    j47 j47Var = (j47) view8;
+                    j47Var.b.invalidate();
+                    j47Var.c.invalidate();
+                    return;
+                } else if (view8 instanceof j59) {
+                    ((j59) view8).c.invalidate();
+                    return;
+                } else {
+                    view8.invalidate();
+                    return;
+                }
+            case 19:
+                Long l = (Long) obj;
+                if (l != null && l.longValue() != Long.MAX_VALUE) {
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        S.presentFragment(ProfileActivity.P2(l.longValue()));
+                        return;
+                    }
+                    return;
+                }
+                gl.d3(new wj6((byte) 7));
+                return;
+            case 20:
+                SurfaceTexture surfaceTexture2 = (SurfaceTexture) obj;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return;
+            case 21:
+                SurfaceTexture surfaceTexture3 = (SurfaceTexture) obj;
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                if (surfaceTexture3 != null) {
+                    surfaceTexture3.release();
+                    return;
+                }
+                return;
+            case 22:
+                Boolean bool2 = (Boolean) obj;
+                RectF rectF = ProfileActivity.Z6;
+                return;
+            case 23:
+                View view9 = (View) obj;
+                if (view9 instanceof j59) {
+                    ((j59) view9).d.a(false, true);
+                    return;
+                }
+                return;
+            case 24:
+                HashSet hashSet = (HashSet) obj;
+                String str = ue6.D0().B.f;
+                hashSet.addAll(wi9.b0());
+                SharedPreferences.Editor edit = fg7.e1().edit();
+                if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
+                    edit.remove("translate_button_restricted_languages");
+                } else {
+                    edit.putStringSet("translate_button_restricted_languages", hashSet);
+                }
+                edit.putInt("translate_button_restricted_languages_version", 2).apply();
+                wi9.s = false;
+                for (int i2 = 0; i2 < 4; i2++) {
+                    try {
+                        fg7.s1(i2).j4.f();
+                    } catch (Exception unused) {
+                    }
+                }
+                return;
+            case 25:
+                kr7 e = kr7.e();
+                if (((Boolean) obj).booleanValue()) {
+                    i = 99;
+                } else {
+                    i = 100;
+                }
+                e.k(i, 4);
+                return;
+            case 26:
+                View view10 = (View) obj;
+                view10.setScaleX(1.0f);
+                view10.setScaleY(1.0f);
+                return;
+            case 27:
+                String str2 = (String) obj;
+                return;
+            case 28:
+                View view11 = (View) obj;
+                if (view11 instanceof u7b) {
+                    ((u7b) view11).a(true);
+                    return;
+                }
+                return;
+            default:
+                View view12 = (View) obj;
+                if (view12 instanceof u7b) {
+                    ((u7b) view12).c(true);
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(hl.M(3.0f), hl.M(3.0f));
-        Rect rect = hl.Q;
-        int M = hl.M(8.0f);
-        hn hnVar = this.a;
-        rect.set(0, 0, M + ((int) hnVar.c()), hl.M(20.0f));
-        RectF rectF = hl.P;
-        rectF.set(rect);
-        if (this.b != 1.0f) {
-            canvas.save();
-            float f = this.b;
-            canvas.scale(f, f, rect.centerX(), rect.centerY());
-        }
-        canvas.drawRoundRect(rectF, hl.M(10.0f), hl.M(10.0f), this.e);
-        rect.set(0, 0, (int) rectF.width(), hl.M(19.0f));
-        hnVar.setBounds(rect);
-        hnVar.draw(canvas);
-        if (this.b != 1.0f) {
-            canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + hl.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(26.0f), 1073741824));
+    public mm0(byte b) {
+        this.a = b;
     }
 }

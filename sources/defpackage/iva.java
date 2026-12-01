@@ -1,47 +1,86 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class iva implements igc {
-    public final byte a;
-    public final sya b;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
+public final class iva implements vf3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public iva(sya syaVar, byte b) {
-        this.a = b;
-        this.b = syaVar;
+    public iva(char c) {
+        this.a = c;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                boolean booleanValue = ((Boolean) obj3).booleanValue();
-                this.b.v2((View) obj2, (CharSequence) obj, booleanValue);
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) obj;
-                ggc ggcVar = (ggc) obj2;
-                Runnable runnable = (Runnable) obj3;
-                sya syaVar = this.b;
-                ch9 ch9Var = syaVar.R2;
-                if (ch9Var != null) {
-                    ch9Var.b();
-                    syaVar.R2 = null;
+    public final void a(qpb qpbVar, qpb qpbVar2, int i) {
+        vf3 vf3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (it.hasNext()) {
+                vf3Var = (vf3) it.next();
+                if (vf3Var.c() <= i) {
+                    break;
                 }
-                TL_stars.craftStarGift craftstargift = new TL_stars.craftStarGift();
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj4 = arrayList.get(i);
-                    i++;
-                    TL_stars.TL_inputSavedStarGiftSlug tL_inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
-                    tL_inputSavedStarGiftSlug.slug = ((TL_stars.StarGift) obj4).slug;
-                    craftstargift.stargift.add(tL_inputSavedStarGiftSlug);
-                }
-                ConnectionsManager.getInstance(syaVar.a).sendRequestTyped(craftstargift, new ic((byte) 0), new nu0(syaVar, ggcVar, arrayList, runnable, (byte) 15));
-                return;
+            } else {
+                vf3Var = (vf3) linkedList.getFirst();
+                break;
+            }
         }
+        vf3Var.a(qpbVar, qpbVar2, i);
+    }
+
+    @Override
+    public final char b() {
+        return this.a;
+    }
+
+    @Override
+    public final int c() {
+        return this.b;
+    }
+
+    @Override
+    public final int d(uf3 uf3Var, uf3 uf3Var2) {
+        vf3 vf3Var;
+        int i = uf3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (it.hasNext()) {
+                vf3Var = (vf3) it.next();
+                if (vf3Var.c() <= i) {
+                    break;
+                }
+            } else {
+                vf3Var = (vf3) linkedList.getFirst();
+                break;
+            }
+        }
+        return vf3Var.d(uf3Var, uf3Var2);
+    }
+
+    @Override
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(vf3 vf3Var) {
+        int c = vf3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((vf3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(vf3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(vf3Var);
+        this.b = c;
     }
 }

@@ -1,36 +1,52 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class i85 implements ggc {
-    public final byte a;
-    public final lb5 b;
+public final class i85 implements j85 {
+    public final boolean[] a;
+    public final v5d b;
 
-    public i85(lb5 lb5Var, byte b) {
-        this.a = b;
-        this.b = lb5Var;
+    public i85(boolean[] zArr, v5d v5dVar) {
+        this.a = zArr;
+        this.b = v5dVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        lb5 lb5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        switch (b) {
-            case 0:
-                if (updates != null) {
-                    ef7.s1(lb5Var.n1.a).Y3(updates, false);
-                } else {
-                    lb5Var.getClass();
-                }
-                hl.d3(new z75(lb5Var, (byte) 8));
-                return;
-            default:
-                if (updates != null) {
-                    ef7.s1(lb5Var.n1.a).Y3(updates, false);
-                    return;
-                }
-                return;
+    public final void a() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        this.b.a();
+    }
+
+    @Override
+    public final void b() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.b();
+    }
+
+    public final void c() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        v5d v5dVar = this.b;
+        v5dVar.b.b(4, null, v5dVar.c);
+    }
+
+    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        v5d v5dVar = this.b;
+        a6d.x(v5dVar.a, v5dVar.b, v5dVar.c, widgetQueryType, v5dVar.d);
     }
 }

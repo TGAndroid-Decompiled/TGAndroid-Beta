@@ -1,37 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class zv0 implements ngc {
-    public final byte a;
-    public final xw0 b;
+import org.json.JSONObject;
+public final class zv0 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-    public zv0(xw0 xw0Var, byte b) {
-        this.a = b;
-        this.b = xw0Var;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        xw0 xw0Var = this.b;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) obj;
-                pw0 pw0Var = xw0Var.E;
-                if (pw0Var != null) {
-                    if (bool.booleanValue()) {
-                        pw0Var.Q = System.currentTimeMillis();
-                        pw0Var.v("main_button_pressed", null);
-                        return;
-                    }
-                    pw0Var.Q = System.currentTimeMillis();
-                    pw0Var.v("secondary_button_pressed", null);
+    public zv0(JSONObject jSONObject) {
+        this.c = -1;
+        this.a = jSONObject.getString("id");
+        String string = jSONObject.getString("type");
+        switch (string.hashCode()) {
+            case -1829997182:
+                if (string.equals("destructive")) {
+                    this.c = zsb.q7;
+                    break;
+                }
+                break;
+            case -1367724422:
+                if (string.equals("cancel")) {
+                    this.b = ue6.M0(2131752562, null);
                     return;
                 }
-                return;
-            default:
-                hl.d3(new z20(xw0Var, (TLRPC.UserFull) obj, (byte) 20));
-                return;
+                break;
+            case 3548:
+                if (string.equals("ok")) {
+                    this.b = ue6.M0(2131747550, null);
+                    return;
+                }
+                break;
+            case 94756344:
+                if (string.equals("close")) {
+                    this.b = ue6.M0(2131751998, null);
+                    return;
+                }
+                break;
+            case 1544803905:
+                string.equals("default");
+                break;
         }
+        this.b = jSONObject.getString("text");
     }
 }

@@ -1,6 +1,8 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class el {
     public String a;
-    public int b;
-    public int c;
+    public ArrayList b;
+    public StringBuilder c;
 }

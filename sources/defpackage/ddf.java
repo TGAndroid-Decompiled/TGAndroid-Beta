@@ -1,4 +1,6 @@
 package defpackage;
-public interface ddf {
-    void a(qx qxVar);
+
+import android.database.Cursor;
+public final class ddf {
+    public Cursor a;
 }

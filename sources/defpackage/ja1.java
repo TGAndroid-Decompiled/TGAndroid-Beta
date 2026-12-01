@@ -1,56 +1,54 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class ja1 extends nx0 {
-    public final ia1 l1;
-    public final zm5[] m1;
-    public final ma1 n1;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+public final class ja1 implements bb6 {
+    public final WeakReference a;
+    public final ia1 b = new ia1(this);
 
-    public ja1(Activity activity, zm5[] zm5VarArr, int i, ma1 ma1Var) {
-        super(activity, false);
-        this.m1 = zm5VarArr;
-        this.n1 = ma1Var;
-        zm5VarArr[0].setFragmentStack(new ArrayList());
-        ia1 ia1Var = new ia1(this, i);
-        this.l1 = ia1Var;
-        ia1Var.E = true;
-        ((ActionBarLayout) zm5VarArr[0]).b(-1, ia1Var);
-        ((ActionBarLayout) zm5VarArr[0]).e0();
-        ViewGroup view = zm5VarArr[0].getView();
-        int i2 = this.u0;
-        view.setPadding(i2, 0, i2, 0);
-        ia1Var.O = ma1Var;
-        if (ma1Var.e0() != null) {
-            ia1Var.c.setText(ma1Var.e0());
+    public ja1(ha1 ha1Var) {
+        this.a = new WeakReference(ha1Var);
+    }
+
+    @Override
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        ha1 ha1Var = (ha1) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && ha1Var != null) {
+            ha1Var.a = null;
+            ha1Var.b = null;
+            ha1Var.c.k(null);
         }
-        this.b = zm5VarArr[0].getView();
-        this.w0 = false;
-        setOnDismissListener(new o1(this, (byte) 10));
+        return cancel;
     }
 
     @Override
-    public final boolean D() {
-        return false;
+    public final Object get() {
+        return this.b.get();
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.m1[0] = null;
-        this.n1.onDismiss();
+    public final boolean isCancelled() {
+        return this.b.a instanceof u3;
     }
 
     @Override
-    public final void onBackPressed() {
-        zm5[] zm5VarArr = this.m1;
-        zm5 zm5Var = zm5VarArr[0];
-        if (zm5Var != null && zm5Var.getFragmentStack().size() > 1) {
-            ((ActionBarLayout) zm5VarArr[0]).G();
-        } else {
-            super.onBackPressed();
-        }
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

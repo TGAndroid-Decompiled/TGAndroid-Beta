@@ -1,10 +1,9 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class cc9 implements Serializable {
-    public int a;
-
-    public final String toString() {
-        return String.valueOf(this.a);
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public class cc9 {
+    public EdgeEffect a(RecyclerView recyclerView, int i) {
+        return new EdgeEffect(recyclerView.getContext());
     }
 }

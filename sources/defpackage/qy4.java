@@ -1,51 +1,62 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class qy4 extends zbc {
-    public static final int b = 0;
+public final class qy4 extends sra {
+    public final vy4 m0;
 
-    static {
-        zbc.h(new zbc());
+    public qy4(vy4 vy4Var, Context context) {
+        super(context, null);
+        this.m0 = vy4Var;
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        int i;
-        w6a w6aVar = (w6a) view;
-        jn2 jn2Var = accVar.l;
-        CharSequence charSequence = accVar.m;
-        CharSequence charSequence2 = accVar.n;
-        w6aVar.x.setVisibility(8);
-        w6aVar.I = null;
-        w6aVar.J = null;
-        de0 de0Var = w6aVar.c;
-        de0Var.setRoundRadius(hl.M(20.0f));
-        de0Var.setImageDrawable(jn2Var);
-        ff0 ff0Var = w6aVar.d;
-        ff0Var.k(charSequence);
-        boolean[] zArr = w6aVar.s;
-        zArr[0] = false;
-        w6aVar.setSubtitle(charSequence2);
-        xpa xpaVar = w6aVar.e;
-        if (zArr[0]) {
-            i = xrb.n5;
-        } else {
-            i = xrb.r5;
-        }
-        vsb.W(xpaVar, i, w6aVar.a);
-        yg2 yg2Var = w6aVar.w;
-        if (yg2Var != null) {
-            yg2Var.setAlpha(1.0f);
-        }
-        ff0Var.i(null);
-        w6aVar.setDivider(z);
+    public final boolean O() {
+        return false;
     }
 
     @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        w6a w6aVar = new w6a(context, false, false, trbVar, false);
-        w6aVar.setCellBackgroundVisible(false);
-        return w6aVar;
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final void T(Drawable drawable) {
+        if (drawable instanceof sk7) {
+            ((sk7) drawable).o();
+        }
+        vy4 vy4Var = this.m0;
+        vy4Var.j1.a = vy4Var.i1.c(drawable);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
+            vy4 vy4Var = this.m0;
+            b25 b25Var = vy4Var.j1.a;
+            if (b25Var instanceof c25) {
+                ((c25) b25Var).b(getWidth(), getHeight());
+            }
+            vy4Var.j1.e(0.0f, 0.0f, getWidth(), getHeight(), canvas);
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final Drawable getNewDrawable() {
+        Drawable drawable = this.m0.t1;
+        if (drawable != null) {
+            return drawable;
+        }
+        return super.getNewDrawable();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.m0.y0();
     }
 }

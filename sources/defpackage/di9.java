@@ -1,29 +1,46 @@
 package defpackage;
+public final class di9 implements gr7 {
+    public final int a;
+    public final w1b b;
+    public final wh9 c;
+    public bi9 d;
+    public boolean e;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public class di9 implements Parcelable {
-    public static final Parcelable.Creator<di9> CREATOR = new rz6((byte) 18);
-    public fn5 a;
-
-    @Override
-    public final int describeContents() {
-        return 0;
+    public di9(int i, long j) {
+        this.a = i;
+        w1b w1bVar = new w1b(i, 0L, false);
+        this.b = w1bVar;
+        w1bVar.p = j;
+        wh9 wh9Var = new wh9(i, j, new ul7(this, (byte) 28));
+        wh9Var.y = true;
+        this.c = wh9Var;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        synchronized (this) {
-            fn5 fn5Var = this.a;
-            if (fn5Var == null) {
-                fn5Var = new ci9(this);
-                this.a = fn5Var;
-            }
-            parcel.writeStrongBinder(fn5Var.asBinder());
+    public final void a() {
+        if (this.e) {
+            return;
         }
+        kr7.f(this.a).b(this, kr7.H3);
+        this.b.a();
+        this.c.o(false);
+        this.e = true;
     }
 
-    public void a(int i, Bundle bundle) {
+    public final void b() {
+        if (!this.e) {
+            return;
+        }
+        kr7.f(this.a).n(this, kr7.H3);
+        this.b.f();
+        this.c.i();
+        this.e = false;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        bi9 bi9Var;
+        if (i == kr7.H3 && objArr[1] == this.b && (bi9Var = this.d) != null) {
+            bi9Var.run();
+        }
     }
 }

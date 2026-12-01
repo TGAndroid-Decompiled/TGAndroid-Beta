@@ -1,45 +1,111 @@
 package defpackage;
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class uta {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+public final class uta extends Drawable implements Drawable.Callback {
+    public final gn a;
+    public final Paint b;
 
-    static {
-        String str = egc.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    public uta() {
+        gn gnVar = new gn(false, true, true);
+        this.a = gnVar;
+        gnVar.setCallback(this);
+        gnVar.n(0.3f, 165L, q53.h);
+        gnVar.b = 1;
+        gnVar.x(gl.o());
+        gnVar.w(gl.M(10.0f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        TextPaint textPaint = gnVar.a;
+        textPaint.setStyle(style);
+        textPaint.setStrokeWidth(gl.O(0.6f));
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                xjd.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else if (find2) {
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
-        } else {
-            return null;
+    public static String a(float f) {
+        float round = Math.round(f * 10.0f) / 10.0f;
+        long j = round;
+        if (round == ((float) j)) {
+            return String.valueOf(j);
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
+        return String.valueOf(round);
+    }
+
+    public final void b(boolean z, float f) {
+        String concat = a(f).concat("X");
+        gn gnVar = this.a;
+        if (z && TextUtils.equals(gnVar.i, concat)) {
+            return;
+        }
+        gnVar.a();
+        gnVar.t(concat, z, true);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        gn gnVar = this.a;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setStrokeWidth(gl.O(1.6f));
+            RectF rectF = gl.P;
+            float M = ((gl.M(24.0f) - gnVar.c()) / 2.0f) - gl.O(3.0f);
+            float O = gl.O(0.2f) + ((gl.M(24.0f) - gnVar.e) / 2.0f);
+            float c = gnVar.c();
+            rectF.set(M, O, gl.O(3.0f) + ((c + gl.M(24.0f)) / 2.0f), (gl.M(24.0f) + gnVar.e) / 2.0f);
+            canvas.drawRoundRect(rectF, gl.O(3.0f), gl.O(3.0f), paint);
+        }
+        gnVar.a.setStrokeWidth(gl.O(0.3f));
+        gnVar.setBounds(0, (int) ((gl.M(24.0f) - gnVar.e) / 2.0f), gl.M(24.0f), (int) ((gl.M(24.0f) + gnVar.e) / 2.0f));
+        gnVar.draw(canvas);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.C = i;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setAlpha(i);
+        }
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

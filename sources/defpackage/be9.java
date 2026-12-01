@@ -1,42 +1,54 @@
 package defpackage;
 
-import android.os.Looper;
-public final class be9 implements Runnable {
-    public final byte a;
-    public final ce9 b;
+import java.util.Map;
+public final class be9 extends as5 {
+    public final transient sr5 d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
 
-    public be9(ce9 ce9Var, byte b) {
-        this.a = b;
-        this.b = ce9Var;
+    public be9(sr5 sr5Var, Object[] objArr, int i, int i2) {
+        this.d = sr5Var;
+        this.e = objArr;
+        this.f = i;
+        this.h = i2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ce9 ce9Var = this.b;
-        switch (b) {
-            case 0:
-                wk7 wk7Var = ce9Var.x;
-                be9 be9Var = ce9Var.s;
-                if (be9Var != null) {
-                    ce9Var.cancelRunnable(be9Var);
-                    ce9Var.s = null;
-                }
-                ce9Var.cancelRunnable(wk7Var);
-                ce9Var.postRunnable(wk7Var);
-                return;
-            case 1:
-                ce9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            default:
-                ce9Var.s = null;
-                ce9Var.x.run();
-                return;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.d.get(key))) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final vec iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override
+    public final or5 r() {
+        return new ae9(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

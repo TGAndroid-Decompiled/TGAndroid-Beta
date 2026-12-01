@@ -1,28 +1,15 @@
 package defpackage;
+public final class sj3 extends u5a {
+    public final yk3 e;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class sj3 extends tr4 {
-    public final byte L;
-
-    public sj3(Context context, trb trbVar, byte b) {
-        super(context, trbVar);
-        this.L = b;
+    public sj3(yk3 yk3Var, rj3 rj3Var) {
+        super(rj3Var);
+        this.e = yk3Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.L) {
-            case 0:
-                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.e.N0 = null;
     }
 }

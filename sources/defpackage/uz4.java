@@ -1,69 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
-public final class uz4 extends tec {
-    public final ny2 c0;
-    public TL_stories.PrepaidGiveaway d0;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class uz4 implements phc {
+    public final byte a;
+    public final e b;
 
-    public uz4(Context context) {
-        super(context, 0, 0, false);
-        this.c0 = new ny2(context);
-    }
-
-    public TL_stories.PrepaidGiveaway getPrepaidGiveaway() {
-        return this.d0;
+    public uz4(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.T) {
-            if (xd6.a0) {
-                M = 0.0f;
-            } else {
-                M = hl.M(70.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (xd6.a0) {
-                i = hl.M(70.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xrb.j0);
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ?? obj2 = new Object();
+                obj2.a = true;
+                eVar.showAsSheet((e) obj, obj2);
+                return;
+            default:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.P2(l.longValue()), true);
+                        return;
+                    } else {
+                        gl.d3(new wj6((byte) 17));
+                        return;
+                    }
+                }
+                return;
         }
-    }
-
-    public void setImage(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        this.d0 = prepaidGiveaway;
-        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
-        ny2 ny2Var = this.c0;
-        rb0 rb0Var = this.F;
-        if (z) {
-            rb0Var.f(26);
-            String valueOf = String.valueOf(((TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway).stars / 500);
-            ny2Var.c = valueOf;
-            ny2Var.e = ny2Var.b.measureText(valueOf);
-            ny2Var.invalidateSelf();
-        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            rb0Var.f(16);
-            int i = ((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months;
-            if (i == 12) {
-                rb0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                rb0Var.h(-10703110, -12481584);
-            } else {
-                rb0Var.h(-6631068, -11945404);
-            }
-            String valueOf2 = String.valueOf(on0.h() * prepaidGiveaway.quantity);
-            ny2Var.c = valueOf2;
-            ny2Var.e = ny2Var.b.measureText(valueOf2);
-            ny2Var.invalidateSelf();
-        }
-        this.b.i(ny2Var);
     }
 }

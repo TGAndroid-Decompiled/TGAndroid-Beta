@@ -1,203 +1,271 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.content.Intent;
+import android.util.Property;
+import android.view.TextureView;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class ow3 extends View {
-    public jn2 a;
-    public boolean b;
-    public final int c;
-    public wl d;
-    public final pw3 e;
-    public ImageReceiver f;
-    public long h;
-    public final op5[] n;
-    public ImageReceiver r;
-    public final w41 s;
-    public boolean w;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashMap;
+import org.telegram.messenger.BringAppForegroundService;
+import org.telegram.messenger.a;
+public final class ow3 implements t3d {
+    public final rw3 a;
 
-    public ow3(Context context, pw3 pw3Var) {
-        super(context);
-        this.c = wec.t0;
-        this.n = new op5[2];
-        this.s = new w41(this);
-        setPadding(hl.M(2.0f), hl.M(2.0f), hl.M(2.0f), hl.M(2.0f));
-        this.e = pw3Var;
-    }
-
-    public final void a(TLRPC.Document document, boolean z) {
-        long j;
-        int i;
-        long j2 = this.h;
-        if (document == null) {
-            j = 0;
-        } else {
-            j = document.id;
-        }
-        if (j2 != j) {
-            wl wlVar = this.d;
-            if (wlVar != null) {
-                wlVar.o(this);
-            }
-            if (document != null) {
-                int i2 = 1;
-                this.b = true;
-                this.h = document.id;
-                int i3 = lx3.C1;
-                if (!z) {
-                    i2 = 16388;
-                }
-                if (oa6.e(i2)) {
-                    i = 3;
-                } else {
-                    i = 13;
-                }
-                wl l = wl.l(this.c, i, document);
-                this.d = l;
-                if (this.w) {
-                    l.b(this);
-                    return;
-                }
-                return;
-            }
-            this.b = false;
-            this.h = 0L;
-            this.d = null;
-        }
-    }
-
-    public float getScale() {
-        return this.s.a(0.15f);
+    public ow3(rw3 rw3Var) {
+        this.a = rw3Var;
     }
 
     @Override
-    public final void invalidate() {
-        this.e.invalidate();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.w = true;
-        wl wlVar = this.d;
-        if (wlVar != null) {
-            wlVar.b(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.I();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.w = false;
-        wl wlVar = this.d;
-        if (wlVar != null) {
-            wlVar.o(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.K();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.i0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.f.h(canvas, null);
-            return;
-        }
-        wl wlVar = this.d;
-        if (wlVar != null) {
-            wlVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.d.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
-    }
-
-    public void setDrawable(Drawable drawable) {
-        wl wlVar = this.d;
-        if (wlVar != null) {
-            wlVar.o(this);
-        }
-        this.d = null;
-        this.h = 0L;
-        this.b = false;
-        if (this.f == null) {
-            ImageReceiver imageReceiver = new ImageReceiver(null);
-            this.f = imageReceiver;
-            imageReceiver.m0(7);
-            ImageReceiver imageReceiver2 = this.f;
-            imageReceiver2.S0 = true;
-            if (this.w) {
-                imageReceiver2.I();
-            }
-        }
-        this.f.g0(drawable);
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.s.c(z);
-    }
-
-    public void setSticker(TLRPC.Document document) {
-        View view;
-        String str;
-        this.b = false;
-        if (document != null) {
-            long j = this.h;
-            long j2 = document.id;
-            if (j != j2) {
-                this.h = j2;
-                if (this.f == null) {
-                    ImageReceiver imageReceiver = new ImageReceiver(null);
-                    this.f = imageReceiver;
-                    imageReceiver.m0(7);
-                    ImageReceiver imageReceiver2 = this.f;
-                    imageReceiver2.S0 = true;
-                    if (this.w) {
-                        imageReceiver2.I();
+    public final void a(boolean z, p3d p3dVar, float f, boolean z2) {
+        if (z) {
+            rw3 rw3Var = this.a;
+            if (rw3Var.o1 != null) {
+                try {
+                    rw3Var.b.setSystemUiVisibility(0);
+                    rw3 rw3Var2 = this.a;
+                    int i = rw3Var2.B1;
+                    if (i != -2) {
+                        rw3Var2.o1.setRequestedOrientation(i);
                     }
+                } catch (Exception e) {
+                    zd4.g(e, true);
                 }
-                ImageReceiver imageReceiver3 = this.f;
-                if (!this.b) {
-                    view = this;
-                } else {
-                    view = this.e;
-                }
-                imageReceiver3.p0(view);
-                TLRPC.PhotoSize x = zc4.x(document.thumbs, 90, false, null, false);
-                if ("video/webm".equals(document.mime_type)) {
-                    str = "80_80_g";
-                } else {
-                    str = "80_80";
-                }
-                if (!oa6.e(1)) {
-                    str = str.concat("_firstframe");
-                }
-                this.f.Z(mp5.b(document), str, mp5.c(x, document), "80_80", null, 0L, null, document, 0);
+            }
+            if (this.a.k1.getVisibility() == 0) {
+                ViewGroup viewGroup = this.a.b;
+                viewGroup.setTranslationY(gl.M(10.0f) + viewGroup.getMeasuredHeight());
+                this.a.Y.setAlpha(0);
+            }
+            this.a.setOnShowListener(null);
+            rw3 rw3Var3 = this.a;
+            if (z2) {
+                TextureView textureView = rw3Var3.i1.getTextureView();
+                View controlsView = this.a.i1.getControlsView();
+                ImageView textureImageView = this.a.i1.getTextureImageView();
+                na9 B0 = this.a.B0(true, f);
+                float width = B0.c / textureView.getWidth();
+                AnimatorSet animatorSet = new AnimatorSet();
+                Property property = View.SCALE_X;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, property, width);
+                Property property2 = View.SCALE_Y;
+                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textureImageView, property2, width);
+                Property property3 = View.TRANSLATION_X;
+                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textureImageView, property3, B0.a);
+                Property property4 = View.TRANSLATION_Y;
+                ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(textureImageView, property4, B0.b);
+                ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(textureView, property, width);
+                ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(textureView, property2, width);
+                ObjectAnimator ofFloat7 = ObjectAnimator.ofFloat(textureView, property3, B0.a);
+                ObjectAnimator ofFloat8 = ObjectAnimator.ofFloat(textureView, property4, B0.b);
+                ViewGroup viewGroup2 = this.a.b;
+                ObjectAnimator ofFloat9 = ObjectAnimator.ofFloat(viewGroup2, property4, gl.M(10.0f) + viewGroup2.getMeasuredHeight());
+                ObjectAnimator ofInt = ObjectAnimator.ofInt(this.a.Y, rn.d, 0);
+                FrameLayout frameLayout = this.a.k1;
+                Property property5 = View.ALPHA;
+                animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ofFloat6, ofFloat7, ofFloat8, ofFloat9, ofInt, ObjectAnimator.ofFloat(frameLayout, property5, 0.0f), ObjectAnimator.ofFloat(controlsView, property5, 0.0f));
+                animatorSet.setInterpolator(new DecelerateInterpolator());
+                animatorSet.setDuration(250L);
+                animatorSet.addListener(new v5(this, p3dVar, (byte) 19));
+                animatorSet.start();
                 return;
             }
+            if (rw3Var3.k1.getVisibility() == 0) {
+                this.a.k1.setAlpha(1.0f);
+                this.a.k1.setVisibility(4);
+            }
+            p3dVar.run();
+            this.a.F();
             return;
         }
-        ImageReceiver imageReceiver4 = this.f;
-        if (imageReceiver4 != null) {
-            this.h = 0L;
-            imageReceiver4.f();
+        if (a.x) {
+            try {
+                this.a.o1.startService(new Intent(a.b, BringAppForegroundService.class));
+            } catch (Throwable th) {
+                zd4.g(th, true);
+            }
         }
+        rw3 rw3Var4 = this.a;
+        if (z2) {
+            rw3Var4.setOnShowListener(rw3Var4.H1);
+            na9 B02 = this.a.B0(false, f);
+            TextureView textureView2 = this.a.i1.getTextureView();
+            ImageView textureImageView2 = this.a.i1.getTextureImageView();
+            float f2 = B02.c / textureView2.getLayoutParams().width;
+            textureImageView2.setScaleX(f2);
+            textureImageView2.setScaleY(f2);
+            textureImageView2.setTranslationX(B02.a);
+            textureImageView2.setTranslationY(B02.b);
+            textureView2.setScaleX(f2);
+            textureView2.setScaleY(f2);
+            textureView2.setTranslationX(B02.a);
+            textureView2.setTranslationY(B02.b);
+        } else {
+            rw3Var4.y0();
+        }
+        rw3 rw3Var5 = this.a;
+        rw3Var5.d0 = true;
+        rw3Var5.show();
+        if (z2) {
+            rw3 rw3Var6 = this.a;
+            rw3Var6.F1 = 4;
+            rw3Var6.Y.setAlpha(1);
+            ViewGroup viewGroup3 = this.a.b;
+            viewGroup3.setTranslationY(gl.M(10.0f) + viewGroup3.getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
+        rw3 rw3Var = this.a;
+        Activity activity = rw3Var.o1;
+        FrameLayout frameLayout = rw3Var.k1;
+        if (z) {
+            frameLayout.setVisibility(0);
+            frameLayout.setAlpha(1.0f);
+            frameLayout.addView(rw3Var.i1.getAspectRatioView());
+            rw3Var.D1 = false;
+            rw3Var.C1 = z2;
+            if (activity != null) {
+                try {
+                    rw3Var.B1 = activity.getRequestedOrientation();
+                    if (z2) {
+                        if (((WindowManager) activity.getSystemService("window")).getDefaultDisplay().getRotation() == 3) {
+                            activity.setRequestedOrientation(8);
+                        } else {
+                            activity.setRequestedOrientation(0);
+                        }
+                    }
+                    rw3Var.b.setSystemUiVisibility(1028);
+                    return null;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    return null;
+                }
+            }
+            return null;
+        }
+        frameLayout.setVisibility(4);
+        rw3Var.C1 = false;
+        if (activity != null) {
+            try {
+                rw3Var.b.setSystemUiVisibility(0);
+                activity.setRequestedOrientation(rw3Var.B1);
+                return null;
+            } catch (Exception e2) {
+                zd4.g(e2, true);
+                return null;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final void c() {
+        rw3 rw3Var = this.a;
+        if (rw3Var.i1.f()) {
+            rw3Var.F();
+        }
+    }
+
+    @Override
+    public final void e() {
+        rw3 rw3Var = this.a;
+        nw3 nw3Var = rw3Var.h1;
+        nw3Var.setVisibility(0);
+        rw3Var.p1.setVisibility(0);
+        rw3Var.q1.setVisibility(4);
+        nw3Var.setKeepScreenOn(true);
+        w3d w3dVar = rw3Var.i1;
+        w3dVar.setVisibility(4);
+        w3dVar.getControlsView().setVisibility(4);
+        w3dVar.getTextureView().setVisibility(4);
+        if (w3dVar.getTextureImageView() != null) {
+            w3dVar.getTextureImageView().setVisibility(4);
+        }
+        rw3Var.i1.g(null, null, null, null, false);
+        HashMap hashMap = new HashMap();
+        hashMap.put("Referer", "messenger.telegram.org");
+        try {
+            nw3Var.loadUrl(rw3Var.A1, hashMap);
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
+        rw3 rw3Var = this.a;
+        w3d w3dVar = rw3Var.i1;
+        int[] iArr = rw3Var.u1;
+        if (z) {
+            view.setTranslationY(0.0f);
+            TextureView textureView = new TextureView(rw3Var.o1);
+            rw3Var.E0(textureView, i, i2);
+            return textureView;
+        } else if (z2) {
+            rw3Var.E1 = true;
+            w3dVar.getAspectRatioView().getLocationInWindow(iArr);
+            iArr[0] = iArr[0] - rw3Var.M();
+            iArr[1] = (int) (iArr[1] - rw3Var.b.getTranslationY());
+            TextureView textureView2 = w3dVar.getTextureView();
+            ImageView textureImageView = w3dVar.getTextureImageView();
+            AnimatorSet animatorSet = new AnimatorSet();
+            Property property = View.SCALE_X;
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, property, 1.0f);
+            Property property2 = View.SCALE_Y;
+            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textureImageView, property2, 1.0f);
+            Property property3 = View.TRANSLATION_X;
+            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textureImageView, property3, iArr[0]);
+            Property property4 = View.TRANSLATION_Y;
+            animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ObjectAnimator.ofFloat(textureImageView, property4, iArr[1]), ObjectAnimator.ofFloat(textureView2, property, 1.0f), ObjectAnimator.ofFloat(textureView2, property2, 1.0f), ObjectAnimator.ofFloat(textureView2, property3, iArr[0]), ObjectAnimator.ofFloat(textureView2, property4, iArr[1]), ObjectAnimator.ofFloat(rw3Var.b, property4, 0.0f), ObjectAnimator.ofInt(rw3Var.Y, rn.d, 51));
+            animatorSet.setInterpolator(new DecelerateInterpolator());
+            animatorSet.setDuration(250L);
+            animatorSet.addListener(new rh2(this, (byte) 17));
+            animatorSet.start();
+            return null;
+        } else {
+            rw3Var.b.setTranslationY(0.0f);
+            return null;
+        }
+    }
+
+    @Override
+    public final void g(w3d w3dVar, boolean z) {
+        Activity activity = this.a.o1;
+        if (z) {
+            try {
+                activity.getWindow().addFlags(128);
+                return;
+            } catch (Exception e) {
+                zd4.g(e, true);
+                return;
+            }
+        }
+        try {
+            activity.getWindow().clearFlags(128);
+        } catch (Exception e2) {
+            zd4.g(e2, true);
+        }
+    }
+
+    @Override
+    public final ViewGroup h() {
+        return this.a.c;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final void d(float f) {
     }
 }

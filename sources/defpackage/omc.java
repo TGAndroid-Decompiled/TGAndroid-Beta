@@ -1,16 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-public final class omc extends f76 {
-    public final yf2 r;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+public final class omc {
+    public final pi5 a = new pi5((byte) 27);
+    public final LinkedHashMap b = new LinkedHashMap();
+    public final LinkedHashSet c = new LinkedHashSet();
+    public volatile boolean d;
 
-    public omc(yf2 yf2Var, Context context) {
-        super(context);
-        this.r = yf2Var;
-    }
-
-    @Override
-    public final void g(android.view.View r6, defpackage.pb9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.omc.g(android.view.View, pb9):void");
+    public static void a(AutoCloseable autoCloseable) {
+        if (autoCloseable != null) {
+            try {
+                ksb.x(autoCloseable);
+            } catch (Exception e) {
+                nmb.h(e);
+            }
+        }
     }
 }

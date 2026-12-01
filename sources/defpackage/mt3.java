@@ -1,12 +1,11 @@
 package defpackage;
-public interface mt3 {
-    char charAt(int i);
 
-    int h(int i);
-
-    boolean i(int i);
-
-    int length();
-
-    CharSequence subSequence(int i, int i2);
+import androidx.car.app.model.DurationSpan;
+import j$.time.Duration;
+import j$.util.Objects;
+public abstract class mt3 {
+    public static DurationSpan a(Duration duration) {
+        Objects.requireNonNull(duration);
+        return new DurationSpan(duration.getSeconds());
+    }
 }

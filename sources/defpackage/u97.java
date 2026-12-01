@@ -1,530 +1,448 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Pair;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RLottieNative;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.o;
-public final class u97 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class u97 extends sra {
+    public final int[] m0;
+    public final int[] n0;
+    public int o0;
+    public final int[] p0;
+    public final un3 q0;
+    public final Paint r0;
+    public final vsb s0;
+    public final z97 t0;
 
-    public u97(int i, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
+    public u97(z97 z97Var, Context context, vsb vsbVar) {
+        super(context, null);
+        this.t0 = z97Var;
+        this.s0 = vsbVar;
+        this.m0 = new int[2];
+        this.n0 = new int[2];
+        this.o0 = 0;
+        this.p0 = new int[2];
+        this.q0 = new un3((byte) 8);
+        q53 q53Var = q53.f;
+        this.r0 = new Paint(1);
     }
 
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u97.a():void");
-    }
-
-    private final void b() {
-        boolean z;
-        boolean z2;
-        LaunchActivity launchActivity = (LaunchActivity) this.c;
-        TLObject tLObject = (TLObject) this.d;
-        Uri uri = (Uri) this.e;
-        int i = this.b;
-        id idVar = (id) this.f;
-        String str = LaunchActivity.C1;
-        if (!launchActivity.isFinishing()) {
-            if (tLObject != null && launchActivity.p0 != null) {
-                TLRPC.TL_messages_historyImportParsed tL_messages_historyImportParsed = (TLRPC.TL_messages_historyImportParsed) tLObject;
-                Bundle l = ls2.l("onlySelect", true);
-                l.putString("importTitle", tL_messages_historyImportParsed.title);
-                l.putBoolean("allowSwitchAccount", true);
-                if (tL_messages_historyImportParsed.pm) {
-                    l.putInt("dialogsType", 12);
-                } else if (tL_messages_historyImportParsed.group) {
-                    l.putInt("dialogsType", 11);
-                } else {
-                    String uri2 = uri.toString();
-                    Iterator it = ef7.s1(i).l4.O3.f.iterator();
-                    while (true) {
-                        if (it.hasNext()) {
-                            if (uri2.contains((String) it.next())) {
-                                l.putInt("dialogsType", 12);
-                                z = true;
-                                break;
-                            }
-                        } else {
-                            z = false;
-                            break;
-                        }
-                    }
-                    if (!z) {
-                        Iterator it2 = ef7.s1(i).l4.N3.f.iterator();
-                        while (true) {
-                            if (!it2.hasNext()) {
-                                break;
-                            } else if (uri2.contains((String) it2.next())) {
-                                l.putInt("dialogsType", 11);
-                                z = true;
-                                break;
-                            }
-                        }
-                        if (!z) {
-                            l.putInt("dialogsType", 13);
-                        }
-                    }
-                }
-                if (SecretMediaViewer.e() && SecretMediaViewer.d().s) {
-                    SecretMediaViewer.d().c(false, false);
-                } else if (PhotoViewer.C0() && PhotoViewer.r0().V0()) {
-                    PhotoViewer.r0().z(false, true);
-                } else if (o.F() && o.u().W) {
-                    o.u().l(false, true);
-                }
-                qfb.w();
-                lb5 lb5Var = lb5.s5;
-                if (lb5Var != null) {
-                    lb5Var.dismiss();
-                }
-                vu9 vu9Var = vu9.Q0;
-                if (vu9Var != null) {
-                    vu9Var.dismiss();
-                }
-                if (hl.P1()) {
-                    launchActivity.p0.W(true, true);
-                    launchActivity.r0.W(true, true);
-                }
-                gk3 gk3Var = new gk3(l);
-                gk3Var.E2 = launchActivity;
-                if (!hl.P1() ? !(launchActivity.p0.getFragmentStack().size() <= 1 || !(launchActivity.p0.getFragmentStack().get(launchActivity.p0.getFragmentStack().size() - 1) instanceof ol6)) : !(launchActivity.q0.getFragmentStack().isEmpty() || !(launchActivity.q0.getFragmentStack().get(launchActivity.q0.getFragmentStack().size() - 1) instanceof ol6))) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                ((ActionBarLayout) launchActivity.N()).U(gk3Var, z2, false);
-            } else {
-                ArrayList arrayList = launchActivity.X;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    launchActivity.X = arrayList;
-                }
-                arrayList.add(0, launchActivity.Y);
-                launchActivity.Y = null;
-                launchActivity.j0(true);
-            }
-            try {
-                idVar.dismiss();
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-        }
-    }
-
-    private final void c() {
-        LaunchActivity launchActivity = (LaunchActivity) this.c;
-        qi5 qi5Var = (qi5) this.d;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
-        TLRPC.Updates updates = (TLRPC.Updates) this.f;
-        String str = LaunchActivity.C1;
-        ArrayList arrayList = launchActivity.e0;
-        if (!launchActivity.isFinishing()) {
-            try {
-                qi5Var.run();
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-            if (tL_error == null) {
-                if (launchActivity.p0 != null && updates != null && !updates.chats.isEmpty()) {
-                    TLRPC.Chat chat = updates.chats.get(0);
-                    chat.left = false;
-                    chat.kicked = false;
-                    int i = this.b;
-                    ef7.s1(i).j4(updates.users, false);
-                    ef7.s1(i).c4(updates.chats, false);
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", chat.id);
-                    if (arrayList.isEmpty() || ef7.s1(i).C(bundle, (e) b00.g(1, arrayList), null, null)) {
-                        cv1 cv1Var = new cv1(bundle);
-                        lq7.f(i).k(lq7.s, new Object[0]);
-                        ((ActionBarLayout) launchActivity.N()).U(cv1Var, false, true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-            String M0 = xd6.M0(2131689472, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                idVar.U = xd6.M0(2131750639, null);
-            } else if (tL_error.text.equals("USERS_TOO_MUCH")) {
-                idVar.U = xd6.M0(2131748822, null);
-            } else {
-                idVar.U = xd6.M0(2131748821, null);
-            }
-            alertDialog$Builder.j(xd6.M0(2131747550, null), null);
-            launchActivity.F0(alertDialog$Builder);
-        }
-    }
-
-    private final void d() {
-        e31 b0;
-        ArrayList<TLRPC.User> arrayList;
-        ArrayList<TLRPC.Chat> arrayList2;
-        TLObject tLObject = (TLObject) this.d;
-        String str = (String) this.e;
-        qi5 qi5Var = (qi5) this.f;
-        String str2 = LaunchActivity.C1;
-        e eVar = (e) b00.g(1, ((LaunchActivity) this.c).e0);
-        try {
-            if (tLObject instanceof TL_chatlists.chatlist_ChatlistInvite) {
-                TL_chatlists.chatlist_ChatlistInvite chatlist_chatlistinvite = (TL_chatlists.chatlist_ChatlistInvite) tLObject;
-                boolean z = chatlist_chatlistinvite instanceof TL_chatlists.TL_chatlists_chatlistInvite;
-                if (z) {
-                    TL_chatlists.TL_chatlists_chatlistInvite tL_chatlists_chatlistInvite = (TL_chatlists.TL_chatlists_chatlistInvite) chatlist_chatlistinvite;
-                    arrayList2 = tL_chatlists_chatlistInvite.chats;
-                    arrayList = tL_chatlists_chatlistInvite.users;
-                } else if (chatlist_chatlistinvite instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) {
-                    TL_chatlists.TL_chatlists_chatlistInviteAlready tL_chatlists_chatlistInviteAlready = (TL_chatlists.TL_chatlists_chatlistInviteAlready) chatlist_chatlistinvite;
-                    arrayList2 = tL_chatlists_chatlistInviteAlready.chats;
-                    arrayList = tL_chatlists_chatlistInviteAlready.users;
-                } else {
-                    arrayList = null;
-                    arrayList2 = null;
-                }
-                int i = this.b;
-                int i2 = 0;
-                ef7.s1(i).c4(arrayList2, false);
-                ef7.s1(i).j4(arrayList, false);
-                if (z && ((TL_chatlists.TL_chatlists_chatlistInvite) chatlist_chatlistinvite).peers.isEmpty()) {
-                    b0 = e31.b0(eVar);
-                } else {
-                    ?? oy0Var = new oy0(eVar, false);
-                    oy0Var.T1 = -1;
-                    oy0Var.X1 = "";
-                    oy0Var.Y1 = new ArrayList();
-                    oy0Var.a2 = "";
-                    oy0Var.c2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    oy0Var.d2 = arrayList3;
-                    oy0Var.u2 = -1;
-                    oy0Var.x2 = -5;
-                    oy0Var.S1 = str;
-                    oy0Var.U1 = chatlist_chatlistinvite;
-                    arrayList3.clear();
-                    if (z) {
-                        TL_chatlists.TL_chatlists_chatlistInvite tL_chatlists_chatlistInvite2 = (TL_chatlists.TL_chatlists_chatlistInvite) chatlist_chatlistinvite;
-                        TLRPC.TL_textWithEntities tL_textWithEntities = tL_chatlists_chatlistInvite2.title;
-                        oy0Var.X1 = tL_textWithEntities.text;
-                        oy0Var.Y1 = tL_textWithEntities.entities;
-                        oy0Var.Z1 = tL_chatlists_chatlistInvite2.title_noanimate;
-                        oy0Var.b2 = tL_chatlists_chatlistInvite2.peers;
-                    } else if (chatlist_chatlistinvite instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) {
-                        TL_chatlists.TL_chatlists_chatlistInviteAlready tL_chatlists_chatlistInviteAlready2 = (TL_chatlists.TL_chatlists_chatlistInviteAlready) chatlist_chatlistinvite;
-                        oy0Var.b2 = tL_chatlists_chatlistInviteAlready2.missing_peers;
-                        oy0Var.e2 = tL_chatlists_chatlistInviteAlready2.already_peers;
-                        oy0Var.T1 = tL_chatlists_chatlistInviteAlready2.filter_id;
-                        ArrayList arrayList4 = eVar.getMessagesController().G0;
-                        if (arrayList4 != null) {
-                            while (true) {
-                                if (i2 >= arrayList4.size()) {
-                                    break;
-                                }
-                                ke7 ke7Var = (ke7) arrayList4.get(i2);
-                                if (ke7Var.a == oy0Var.T1) {
-                                    oy0Var.X1 = ke7Var.b;
-                                    oy0Var.Y1 = ke7Var.c;
-                                    oy0Var.Z1 = ke7Var.n;
-                                    break;
-                                }
-                                i2++;
-                            }
-                        }
-                    }
-                    oy0Var.b1();
-                    eVar.showDialog(oy0Var);
-                    qi5Var.run();
-                    return;
-                }
-            } else {
-                b0 = e31.b0(eVar);
-            }
-            qi5Var.run();
-            return;
-        } catch (Exception e) {
-            ed4.g(e, true);
-            return;
-        }
-        irb.y(null, 2131747932, b0, null);
-    }
-
-    private final void e() {
-        ((k86) this.c).v((String) this.d, this.b + 1, (String) this.e, (String) this.f);
-    }
-
-    private final void f() {
-        jj6 jj6Var = (jj6) this.c;
-        String str = (String) this.d;
-        String str2 = (String) this.e;
-        String str3 = (String) this.f;
-        ArrayList arrayList = new ArrayList();
-        ?? obj = new Object();
-        obj.b = "inapp";
-        obj.a = str;
-        arrayList.add(obj.a());
-        ed4.b("LoginBilling querying \"" + str + "\" product");
-        di0.h().o(arrayList, new eg(jj6Var, str, str2, str3, this.b));
-    }
-
-    private final void g() {
-        Pair pair = (Pair) this.d;
-        ((k27) this.c).b.i.O(((Integer) pair.first).intValue(), (a27) pair.second, (rc6) this.e, (pv6) this.f, this.b);
-    }
-
-    private final void h() {
-        ((View) this.d).removeOnAttachStateChangeListener((eq7) this.e);
-        ((lq7) this.c).n((dq7) this.f, this.b);
-    }
-
-    private final void i() {
-        cz9 cz9Var = (cz9) this.c;
-        ArrayList arrayList = (ArrayList) this.d;
-        ArrayList arrayList2 = (ArrayList) this.e;
-        ArrayList arrayList3 = (ArrayList) this.f;
-        if (this.b == cz9Var.F) {
-            cz9Var.d = arrayList;
-            cz9Var.e = arrayList2;
-            cz9Var.I = arrayList3;
-            cz9Var.f.f(arrayList, null);
-            cz9Var.E = false;
-            cz9Var.f();
-            cz9Var.F();
-        }
-    }
-
-    private final void j() {
-        boolean[] zArr = (boolean[]) this.d;
-        ngc ngcVar = (ngc) this.e;
-        TL_account.updateEmojiStatus updateemojistatus = (TL_account.updateEmojiStatus) this.f;
-        if (!(((TLObject) this.c) instanceof TLRPC.TL_boolTrue)) {
-            if (!zArr[0]) {
-                zArr[0] = true;
-                ngcVar.a("SERVER_ERROR");
-                return;
-            }
-            return;
-        }
-        int i = this.b;
-        TLRPC.User f = wec.h(i).f();
-        if (f != null) {
-            f.emoji_status = updateemojistatus.emoji_status;
-            lq7.f(i).k(lq7.p5, f);
-            ef7.s1(i).x5(f.id, f.emoji_status);
-        }
-        if (!zArr[0]) {
-            zArr[0] = true;
-            ngcVar.a(null);
-        }
-    }
-
-    private final void k() {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        final Canvas canvas2;
+        ?? r10;
+        int[] iArr;
+        char c;
+        q97 q97Var;
+        yc2 yc2Var;
+        float textX;
+        float textY;
+        char c2;
+        TextPaint textPaint;
+        float f;
+        float height;
+        float f2;
+        float f3;
+        float f4;
+        final float f5;
         int i;
+        float f6;
+        float f7;
         int i2;
-        gra graVar = (gra) this.c;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.d;
-        a77 a77Var = (a77) this.e;
-        fc2 fc2Var = (fc2) this.f;
-        int[] iArr = graVar.e;
-        RLottieNative[] rLottieNativeArr = graVar.g1;
-        if (graVar.X0) {
-            hl.d3(new era(graVar, (byte) 2));
-            return;
-        }
-        boolean z = false;
-        int i3 = 0;
-        while (true) {
-            int length = rLottieNativeArr.length;
-            i = this.b;
-            if (i3 >= length) {
-                break;
-            }
-            if (rLottieNativeArr[i3] == null) {
-                if (i3 == 0) {
-                    i2 = 1;
-                } else if (i3 == 1) {
-                    i2 = 8;
-                } else if (i3 == 2) {
-                    i2 = 14;
-                } else if (i3 == 3) {
-                    i2 = 20;
+        char c3;
+        float f8;
+        boolean z;
+        z97 z97Var = this.t0;
+        int[] iArr2 = z97Var.r0;
+        Paint paint = z97Var.T;
+        float[] fArr = z97Var.s0;
+        Rect rect = z97Var.y0;
+        v97 v97Var = z97Var.K;
+        if (z97Var.w && (yc2Var = z97Var.Q) != null && yc2Var.getCurrentPosition() == null) {
+            if (z97Var.x) {
+                iy1 iy1Var = z97Var.S;
+                if (iy1Var != null) {
+                    iy1Var.setAlpha(0.0f);
                 } else {
-                    i2 = 2;
+                    wj4 wj4Var = z97Var.m0;
+                    if (wj4Var != null) {
+                        wj4Var.I(true);
+                    }
                 }
-                if (i2 < tL_messages_stickerSet.documents.size()) {
-                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i2);
-                    zc4.H(wec.t0);
-                    String w2 = hl.w2(zc4.K(document, null, true, true), 0);
-                    if (TextUtils.isEmpty(w2)) {
-                        hl.d3(new fra(document, i, a77Var, fc2Var, tL_messages_stickerSet, (byte) 1));
+                z97Var.x = false;
+            }
+            if (z97Var.Q.getMessageObject() != null && z97Var.Q.getMessageObject().D == 15) {
+                textX = z97Var.Q.getPhotoImage().L0;
+                textY = z97Var.Q.getPhotoImage().M0;
+            } else {
+                textX = z97Var.Q.getTextX();
+                textY = z97Var.Q.getTextY();
+            }
+            float x = z97Var.Q.getX() + v97Var.getX() + textX;
+            float y = z97Var.Q.getY() + v97Var.getY() + textY;
+            float f9 = textX;
+            if (z97Var.Q.getMessageObject() != null) {
+                z77 messageObject = z97Var.Q.getMessageObject();
+                c2 = 3;
+                if (messageObject.P1 >= 1 && messageObject.k != null && !messageObject.u2()) {
+                    int i3 = messageObject.P1;
+                    int i4 = messageObject.Q1;
+                    if (i3 == i4) {
                         z = true;
                     } else {
-                        rLottieNativeArr[i3] = RLottieNative.b(w2, iArr, null, null);
-                        graVar.h1[i3] = iArr[0];
+                        z = false;
                     }
+                    switch (Math.max(i3, i4)) {
+                        case 0:
+                        case 1:
+                        case 2:
+                            TextPaint[] textPaintArr = zsb.y2;
+                            if (z) {
+                                textPaint = textPaintArr[0];
+                                break;
+                            } else {
+                                textPaint = textPaintArr[2];
+                                break;
+                            }
+                        case 3:
+                            TextPaint[] textPaintArr2 = zsb.y2;
+                            if (z) {
+                                textPaint = textPaintArr2[1];
+                                break;
+                            } else {
+                                textPaint = textPaintArr2[3];
+                                break;
+                            }
+                        case 4:
+                            TextPaint[] textPaintArr3 = zsb.y2;
+                            if (z) {
+                                textPaint = textPaintArr3[2];
+                                break;
+                            } else {
+                                textPaint = textPaintArr3[4];
+                                break;
+                            }
+                        case 5:
+                            TextPaint[] textPaintArr4 = zsb.y2;
+                            if (z) {
+                                textPaint = textPaintArr4[3];
+                                break;
+                            } else {
+                                textPaint = textPaintArr4[5];
+                                break;
+                            }
+                        case 6:
+                            TextPaint[] textPaintArr5 = zsb.y2;
+                            if (z) {
+                                textPaint = textPaintArr5[4];
+                                break;
+                            } else {
+                                textPaint = textPaintArr5[5];
+                                break;
+                            }
+                        default:
+                            textPaint = zsb.y2[5];
+                            break;
+                    }
+                } else {
+                    textPaint = zsb.o2;
                 }
-            }
-            i3++;
-        }
-        if (z) {
-            hl.d3(new era(graVar, (byte) 3));
-        } else {
-            hl.d3(new o69(graVar, i, fc2Var, (byte) 11));
-        }
-    }
-
-    private final void l() {
-        TLObject tLObject = (TLObject) this.e;
-        String str = (String) this.f;
-        ((d51) this.c).setLoading(false);
-        nx0 nx0Var = ((nx0[]) this.d)[0];
-        if (nx0Var != null) {
-            nx0Var.dismiss();
-        }
-        e1b.v(this.b, false).P();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            e31.b0(S).V(Collections.singletonList(tLObject), xd6.M0(2131744628, null), hl.T2(xd6.a0(null, null, 2131744627, str)), null).k(false);
-        }
-    }
-
-    private final void m() {
-        int i;
-        int i2;
-        g7b g7bVar = (g7b) this.c;
-        int i3 = this.b;
-        List list = (List) this.d;
-        ArrayList arrayList = (ArrayList) this.e;
-        ld8 ld8Var = (ld8) this.f;
-        if (g7bVar.J != null && !g7bVar.E) {
-            Matrix matrix = new Matrix();
-            matrix.postScale(1.0f / g7bVar.J.getWidth(), 1.0f / g7bVar.J.getHeight());
-            matrix.postTranslate(-0.5f, -0.5f);
-            matrix.postRotate(i3);
-            matrix.postTranslate(0.5f, 0.5f);
-            int i4 = (i3 / 90) % 2;
-            Bitmap bitmap = g7bVar.J;
-            if (i4 != 0) {
-                matrix.postScale(bitmap.getHeight(), g7bVar.J.getWidth());
             } else {
-                matrix.postScale(bitmap.getWidth(), g7bVar.J.getHeight());
+                c2 = 3;
+                textPaint = zsb.o2;
             }
-            if (list.isEmpty()) {
-                d7b d7bVar = new d7b(g7bVar);
-                d7bVar.h.set(0.0f, 0.0f, g7bVar.J.getWidth(), g7bVar.J.getHeight());
-                d7bVar.i.set(d7bVar.h);
-                matrix.mapRect(d7bVar.i);
-                d7bVar.c = i3;
-                Bitmap e = g7bVar.e(0, 0, g7bVar.J, false);
-                d7bVar.d = e;
-                if (e == null) {
-                    ed4.g(new RuntimeException("createSmoothEdgesSegmentedImage failed on empty image"), true);
-                    return;
+            float textSize = textPaint.getTextSize();
+            iy1 iy1Var2 = z97Var.S;
+            if (iy1Var2 != null) {
+                int[] iArr3 = this.m0;
+                iy1Var2.getLocationOnScreen(iArr3);
+                float paddingLeft = z97Var.S.getPaddingLeft() + iArr3[0];
+                int i5 = iArr3[1];
+                float textSize2 = z97Var.S.getTextSize();
+                int i6 = iArr3[1];
+                float f10 = i6;
+                height = z97Var.S.getMeasuredHeight() + i6;
+                float S1 = gl.S1(paddingLeft, x, z97Var.E);
+                float S12 = gl.S1((z97Var.S.getPaddingTop() + i5) - z97Var.S.getScrollY(), y, z97Var.E);
+                float S13 = gl.S1(textSize2, textSize, z97Var.E);
+                f = textY;
+                f3 = S12;
+                f4 = f10;
+                f5 = S13;
+                f2 = S1;
+            } else {
+                wj4 wj4Var2 = z97Var.m0;
+                if (wj4Var2 != null) {
+                    float[] fArr2 = (float[]) wj4Var2.b;
+                    if (((boolean[]) wj4Var2.c)[0] && wj4Var2.a) {
+                        f = textY;
+                        i = 4;
+                    } else {
+                        osc oscVar = (osc) ((px) wj4Var2.d).d;
+                        oscVar.getLocationOnScreen(oscVar.I3);
+                        int[] iArr4 = oscVar.I3;
+                        f = textY;
+                        fArr2[0] = iArr4[0] + oscVar.e3;
+                        float f11 = iArr4[1];
+                        fArr2[1] = oscVar.f3 + f11;
+                        RectF rectF = oscVar.j0;
+                        fArr2[2] = rectF.top + f11;
+                        fArr2[c2] = f11 + rectF.bottom;
+                        wj4Var2.a = true;
+                        i = 4;
+                    }
+                    System.arraycopy(fArr2, 0, fArr, 0, i);
+                    float textSize3 = ((osc) ((px) z97Var.m0.d).d).d.getTextSize();
+                    f4 = fArr[2];
+                    float f12 = fArr[c2];
+                    float S14 = gl.S1(fArr[0], x, z97Var.E);
+                    float S15 = gl.S1(fArr[1], y, z97Var.E);
+                    height = f12;
+                    f2 = S14;
+                    f3 = S15;
+                    f5 = gl.S1(textSize3, textSize, z97Var.E);
+                } else {
+                    f = textY;
+                    height = getHeight();
+                    f2 = x;
+                    f3 = y;
+                    f4 = 0.0f;
+                    f5 = textSize;
                 }
-                d7bVar.f = d7bVar.g();
-                g7b.d(d7bVar, g7bVar.U, g7bVar.V);
-                g7bVar.P = d7bVar.j;
-                g7bVar.Q = d7bVar.k;
-                arrayList.add(d7bVar);
-                hl.d3(new cwa(g7bVar, arrayList, ld8Var, d7bVar, (byte) 5));
-                g7bVar.F = d7bVar;
-                g7bVar.E = true;
-                g7bVar.y = false;
-                return;
             }
-            for (int i5 = 0; i5 < list.size(); i5++) {
-                f7b f7bVar = (f7b) list.get(i5);
-                d7b d7bVar2 = new d7b(g7bVar);
-                d7bVar2.h.set(f7bVar.b, f7bVar.c, i + f7bVar.d, i2 + f7bVar.e);
-                d7bVar2.i.set(d7bVar2.h);
-                matrix.mapRect(d7bVar2.i);
-                d7bVar2.c = i3;
-                Bitmap e2 = g7bVar.e(f7bVar.b, f7bVar.c, f7bVar.a, false);
-                d7bVar2.d = e2;
-                if (e2 != null) {
-                    d7bVar2.f = d7bVar2.g();
-                    g7b.d(d7bVar2, g7bVar.U, g7bVar.V);
-                    g7bVar.P = d7bVar2.j;
-                    g7bVar.Q = d7bVar2.k;
-                    arrayList.add(d7bVar2);
+            float f13 = z97Var.E;
+            if (z97Var.v0 != null) {
+                f4 = z97Var.w0;
+            }
+            float S16 = gl.S1(f4, ((1.0f - v97Var.getScaleY()) * v97Var.getHeight()) + v97Var.getY(), z97Var.E);
+            if (v97Var.canScrollVertically(-1)) {
+                f6 = 1.0f;
+            } else {
+                f6 = 0.0f;
+            }
+            float S17 = gl.S1(0.0f, f6, z97Var.E);
+            if (z97Var.v0 != null) {
+                height = z97Var.x0;
+            }
+            float S18 = gl.S1(height, v97Var.getY() + v97Var.getHeight(), z97Var.E);
+            if (v97Var.canScrollVertically(1)) {
+                f7 = 1.0f;
+            } else {
+                f7 = 0.0f;
+            }
+            float S19 = gl.S1(0.0f, f7, z97Var.E);
+            iArr = iArr2;
+            float f14 = f;
+            canvas.saveLayerAlpha(0.0f, S16 + 1.0f, getWidth(), S18 - 1.0f, 255, 31);
+            if (z97Var.S != null) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - f13) * 255.0f), 31);
+                canvas2.translate(f2, f3);
+                canvas2.translate((-z97Var.S.getX()) - z97Var.S.getPaddingLeft(), ((-z97Var.S.getY()) - z97Var.S.getPaddingTop()) + z97Var.S.getScrollY());
+                float alpha = z97Var.S.getAlpha();
+                z97Var.S.setAlpha(1.0f);
+                if (z97Var.E < 0.001f) {
+                    if (z97Var.V != null) {
+                        canvas2.save();
+                        canvas2.translate(0.0f, z97Var.S.getY());
+                        f8 = alpha;
+                        canvas2.saveLayerAlpha(z97Var.S.getX() + z97Var.S.getPaddingLeft(), 0.0f, ((z97Var.S.getX() + z97Var.S.getPaddingLeft()) + z97Var.S.getWidth()) - z97Var.S.getPaddingRight(), z97Var.S.getHeight(), (int) jm9.e(z97Var.E, 0.1f, 1.0f, 255.0f), 31);
+                        z97Var.V.a(canvas2);
+                        canvas2.restore();
+                        canvas2.restore();
+                    } else {
+                        f8 = alpha;
+                        paint.setColor(zsb.v0(zsb.Je, this.s0));
+                        paint.setAlpha((int) jm9.e(z97Var.E, 0.1f, 1.0f, paint.getAlpha()));
+                        canvas2.drawRect(z97Var.S.getPaddingLeft(), z97Var.S.getY(), ((z97Var.S.getX() + z97Var.S.getPaddingLeft()) + z97Var.S.getWidth()) - z97Var.S.getPaddingRight(), z97Var.S.getY() + z97Var.S.getHeight(), paint);
+                    }
+                } else {
+                    f8 = alpha;
+                }
+                c cVar = z97Var.U;
+                if (cVar != null) {
+                    cVar.a(canvas2, new hhc() {
+                        @Override
+                        public final Object run() {
+                            Canvas canvas3 = canvas2;
+                            canvas3.save();
+                            z97 z97Var2 = u97.this.t0;
+                            canvas3.translate(z97Var2.S.getX(), z97Var2.S.getY() - z97Var2.S.getScrollY());
+                            float textSize4 = f5 / z97Var2.S.getTextSize();
+                            canvas3.scale(textSize4, textSize4, z97Var2.S.getPaddingLeft(), z97Var2.S.getPaddingTop());
+                            z97Var2.S.draw(canvas3);
+                            canvas3.restore();
+                            return Boolean.TRUE;
+                        }
+                    });
+                }
+                z97Var.S.setAlpha(f8);
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
+                if (z97Var.m0 != null) {
+                    canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - f13) * 255.0f), 31);
+                    canvas2.translate(f2, f3);
+                    float textSize4 = f5 / ((osc) ((px) z97Var.m0.d).d).d.getTextSize();
+                    canvas2.scale(textSize4, textSize4);
+                    wj4 wj4Var3 = z97Var.m0;
+                    if (!((boolean[]) wj4Var3.c)[0]) {
+                        osc oscVar2 = (osc) ((px) wj4Var3.d).d;
+                        StaticLayout staticLayout = oscVar2.Q0;
+                        TextPaint textPaint2 = oscVar2.d;
+                        if (staticLayout != null) {
+                            int alpha2 = textPaint2.getAlpha();
+                            textPaint2.setAlpha(255);
+                            oscVar2.Q0.draw(canvas2);
+                            textPaint2.setAlpha(alpha2);
+                        }
+                    }
+                    canvas2.restore();
                 }
             }
-            g7bVar.F = null;
-            g7bVar.E = true;
-            g7bVar.y = false;
-            hl.d3(new u0b(g7bVar, arrayList, (byte) 4));
+            r10 = 1;
+            z97Var.Q.getTransitionParams().y0 = true;
+            yc2 yc2Var2 = z97Var.v0;
+            if (yc2Var2 == null) {
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f13 * 255.0f), 31);
+                canvas2.translate(f2, f3);
+                canvas2.translate(-f9, -f14);
+                float S110 = gl.S1(1.0f, v97Var.getScaleX(), z97Var.E);
+                canvas2.scale(S110, S110, (-z97Var.Q.getX()) + v97Var.getWidth(), (-z97Var.Q.getY()) + v97Var.getHeight());
+                float f15 = f5 / textSize;
+                canvas2.scale(f15, f15, f9, f14);
+                if (z97Var.Q.L0()) {
+                    canvas2.save();
+                    canvas2.translate(0.0f, z97Var.Q.getPaddingTop());
+                    z97Var.Q.M0(canvas2, true, false);
+                    canvas2.restore();
+                }
+                z97Var.Q.draw(canvas2);
+                canvas2.restore();
+            } else {
+                int[] iArr5 = this.n0;
+                yc2Var2.getLocationInWindow(iArr5);
+                if (z97Var.v0.getParent() instanceof View) {
+                    i2 = (int) ((View) z97Var.v0.getParent()).getTranslationY();
+                } else {
+                    i2 = 0;
+                }
+                int i7 = this.o0;
+                int[] iArr6 = this.p0;
+                if (i7 > i2 && iArr6[1] - iArr5[1] > i7) {
+                    c3 = 0;
+                } else {
+                    c3 = 0;
+                    iArr6[0] = iArr5[0];
+                    iArr6[1] = iArr5[1];
+                }
+                this.o0 = i2;
+                float S111 = gl.S1(z97Var.Q.getX() + v97Var.getX(), iArr6[c3], 1.0f - z97Var.E);
+                float S112 = gl.S1(z97Var.Q.getY() + v97Var.getY(), iArr6[1], 1.0f - z97Var.E);
+                canvas2.save();
+                canvas2.translate(S111, S112);
+                float S113 = gl.S1(1.0f, v97Var.getScaleX(), z97Var.E);
+                canvas2.scale(S113, S113, (-z97Var.Q.getX()) + v97Var.getWidth(), (-z97Var.Q.getY()) + v97Var.getHeight());
+                z97Var.Q.getTransitionParams().L1 = 1.0f - z97Var.E;
+                z97Var.Q.getTransitionParams().h0 = rect.left * z97Var.E;
+                z97Var.Q.getTransitionParams().k0 = rect.top * z97Var.E;
+                z97Var.Q.getTransitionParams().i0 = rect.right * z97Var.E;
+                fd2 transitionParams = z97Var.Q.getTransitionParams();
+                float f16 = z97Var.E;
+                transitionParams.j0 = rect.bottom * f16;
+                z97Var.Q.setTimeAlpha(1.0f - f16);
+                if (z97Var.Q.L0()) {
+                    canvas2.saveLayerAlpha(0.0f, 0.0f, z97Var.v0.getWidth(), z97Var.v0.getHeight(), (int) (z97Var.E * 255.0f), 31);
+                    canvas2.translate(0.0f, z97Var.Q.getPaddingTop());
+                    z97Var.Q.M0(canvas2, true, false);
+                    canvas2.restore();
+                    canvas2.saveLayerAlpha(0.0f, 0.0f, z97Var.v0.getWidth(), z97Var.v0.getHeight(), (int) ((1.0f - z97Var.E) * 255.0f), 31);
+                    canvas2.translate(0.0f, z97Var.v0.getPaddingTop());
+                    z97Var.v0.M0(canvas2, true, false);
+                    canvas2.restore();
+                }
+                z97Var.Q.draw(canvas2);
+                if (z97Var.Q.getTransitionParams().x0) {
+                    z97Var.Q.h1(canvas2, 1.0f);
+                    z97Var.Q.A1(1.0f - z97Var.E, canvas2, true);
+                }
+                canvas2.restore();
+            }
+            canvas2.save();
+            RectF rectF2 = gl.P;
+            rectF2.set(0.0f, S16, getWidth(), gl.M(14.0f) + S16);
+            un3 un3Var = this.q0;
+            un3Var.s(canvas2, rectF2, 1, S17);
+            rectF2.set(0.0f, S18 - gl.M(14.0f), getWidth(), S18);
+            un3Var.s(canvas2, rectF2, 3, S19);
+            canvas2.restore();
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+            r10 = 1;
+            iArr = iArr2;
+        }
+        if (z97Var.w) {
+            if (z97Var.y) {
+                z97Var.o(r10, 1.0f);
+                c = 0;
+                z97Var.y = false;
+            } else {
+                c = 0;
+            }
+            canvas2.save();
+            int i8 = iArr[c];
+            int width = z97Var.X.getWidth();
+            z97Var.X.getHeight();
+            canvas2.translate(gl.S1(gl.M(6.0f) + (i8 - (width - q97Var.m())), z97Var.X.getX(), z97Var.E), gl.S1(iArr[r10], z97Var.X.getY(), z97Var.E));
+            if (z97Var.s && z97Var.r) {
+                canvas2.saveLayerAlpha(0.0f, 0.0f, z97Var.X.getWidth(), z97Var.X.getHeight(), (int) (z97Var.E * 255.0f), 31);
+            }
+            z97Var.X.draw(canvas2);
+            if (z97Var.s && z97Var.r) {
+                canvas2.restore();
+            }
+            canvas2.restore();
+        }
+        super.dispatchDraw(canvas);
+        if (z97Var.l0 != null) {
+            if (z97Var.J == null) {
+                z97Var.J = new tl(gl.M(24.0f), 23, this, false);
+            }
+            Rect rect2 = gl.Q;
+            rect2.set((int) ((z97Var.l0.right - gl.M(12.0f)) - gl.M(24.0f)), (int) ((z97Var.l0.bottom - gl.M(12.0f)) - gl.M(24.0f)), (int) (z97Var.l0.right - gl.M(12.0f)), (int) (z97Var.l0.bottom - gl.M(12.0f)));
+            RectF rectF3 = gl.P;
+            rectF3.set(rect2);
+            rectF3.inset(-gl.M(12.0f), -gl.M(6.0f));
+            float height2 = rectF3.height() / 2.0f;
+            Paint paint2 = this.r0;
+            paint2.setColor(503316480);
+            paint2.setAlpha((int) (z97Var.J.e() * 30.0f * z97Var.E));
+            canvas2.drawRoundRect(rectF3, height2, height2, paint2);
+            z97Var.J.setBounds(rect2);
+            tl tlVar = z97Var.J;
+            tlVar.w = (int) (z97Var.E * 255.0f);
+            tlVar.draw(canvas2);
         }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u97.run():void");
-    }
-
-    public u97(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public u97(Object obj, Object obj2, int i, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
-        this.e = obj3;
-        this.f = obj4;
-    }
-
-    public u97(Object obj, Object obj2, Object obj3, int i, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = i;
-        this.f = obj4;
-    }
-
-    public u97(Object obj, Object obj2, Object obj3, Object obj4, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.b = i;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        z97 z97Var = this.t0;
+        if (z97Var.w) {
+            if (view != z97Var.X) {
+                yc2 yc2Var = z97Var.Q;
+                if (view == yc2Var && yc2Var != null && yc2Var.getCurrentPosition() == null) {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+        return super.drawChild(canvas, view, j);
     }
 }

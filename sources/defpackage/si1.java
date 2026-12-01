@@ -1,38 +1,67 @@
 package defpackage;
 
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class si1 implements Runnable {
-    public final byte a;
-    public final kj1 b;
-    public final q5b c;
-    public final TwoStepVerificationActivity d;
+import android.content.Context;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class si1 extends RadialProgressView {
+    public final byte O;
+    public final Object P;
 
-    public si1(kj1 kj1Var, q5b q5bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = kj1Var;
-        this.c = q5bVar;
-        this.d = twoStepVerificationActivity;
+    public si1(xq5 xq5Var, Context context, byte b) {
+        super(context, null);
+        this.O = b;
+        this.P = xq5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        q5b q5bVar = this.c;
-        kj1 kj1Var = this.b;
-        switch (b) {
-            case 0:
-                kj1Var.A0.setLoading(false);
-                q5bVar.presentFragment(twoStepVerificationActivity);
-                return;
-            case 1:
-                kj1Var.G0.setLoading(false);
-                q5bVar.presentFragment(twoStepVerificationActivity);
+    public final void invalidate() {
+        switch (this.O) {
+            case 3:
+                super.invalidate();
+                jh8 jh8Var = ((PhotoViewer) this.P).f0;
+                if (jh8Var != null) {
+                    jh8Var.invalidate();
+                    return;
+                }
                 return;
             default:
-                kj1Var.G0.setLoading(false);
-                q5bVar.presentFragment(twoStepVerificationActivity);
+                super.invalidate();
                 return;
         }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        byte b = this.O;
+        Object obj = this.P;
+        switch (b) {
+            case 0:
+                super.setAlpha(f);
+                ((ui1) obj).h.invalidate();
+                return;
+            case 1:
+                super.setAlpha(f);
+                ((xf5) obj).e.invalidate();
+                return;
+            case 2:
+                super.setAlpha(f);
+                ((jj6) obj).h.invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                jh8 jh8Var = ((PhotoViewer) obj).f0;
+                if (jh8Var != null) {
+                    jh8Var.invalidate();
+                    return;
+                }
+                return;
+        }
+    }
+
+    public si1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, vsb vsbVar) {
+        super(contextThemeWrapper, vsbVar);
+        this.O = (byte) 3;
+        this.P = photoViewer;
     }
 }

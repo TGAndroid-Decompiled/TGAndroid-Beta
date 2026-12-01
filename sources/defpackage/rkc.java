@@ -1,30 +1,25 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoTrack;
-public final class rkc implements NativeLifecycleLock.NativePointerRunnable {
+import org.telegram.messenger.video.VideoPlayerRewinder;
+public final class rkc implements Runnable {
     public final byte a;
-    public final VideoTrack b;
-    public final VideoSink c;
+    public final VideoPlayerRewinder b;
 
-    public rkc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+    public rkc(VideoPlayerRewinder videoPlayerRewinder, byte b) {
         this.a = b;
-        this.b = videoTrack;
-        this.c = videoSink;
+        this.b = videoPlayerRewinder;
     }
 
     @Override
-    public final void run(long j) {
+    public final void run() {
         byte b = this.a;
-        VideoSink videoSink = this.c;
-        VideoTrack videoTrack = this.b;
+        VideoPlayerRewinder videoPlayerRewinder = this.b;
         switch (b) {
             case 0:
-                VideoTrack.f(videoTrack, videoSink, j);
+                VideoPlayerRewinder.a(videoPlayerRewinder);
                 return;
             default:
-                VideoTrack.g(videoTrack, videoSink, j);
+                VideoPlayerRewinder.b(videoPlayerRewinder);
                 return;
         }
     }

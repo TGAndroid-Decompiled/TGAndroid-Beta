@@ -1,72 +1,81 @@
 package defpackage;
 
 import java.io.File;
-import java.util.ArrayList;
-public final class jr3 implements ngc {
-    public final byte a;
-    public final nr3 b;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+import org.telegram.tgnet.TLRPC;
+public final class jr3 implements gr7 {
+    public final int a;
+    public final File b;
+    public z77 c;
+    public final hr3 d;
+    public final ir3 e;
+    public final gr3 f;
 
-    public jr3(nr3 nr3Var, byte b) {
-        this.a = b;
-        this.b = nr3Var;
+    public jr3(int i, zcb zcbVar, File file, hr3 hr3Var, ir3 ir3Var, gr3 gr3Var) {
+        this.a = i;
+        this.b = file;
+        this.d = hr3Var;
+        this.e = ir3Var;
+        this.f = gr3Var;
+        if (this.c != null) {
+            return;
+        }
+        kr7.f(i).a(this, kr7.a2);
+        kr7.f(i).a(this, kr7.b2);
+        kr7.f(i).a(this, kr7.c2);
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = 1;
+        tL_message.attachPath = file.getAbsolutePath();
+        this.c = new z77(i, tL_message, null, false, false);
+        zcbVar.s(new dl3(this, (byte) 4));
+    }
+
+    public final void a(boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        int i = this.a;
+        kr7.f(i).n(this, kr7.a2);
+        kr7.f(i).n(this, kr7.b2);
+        kr7.f(i).n(this, kr7.c2);
+        if (z) {
+            MediaController.z().d(this.c);
+        }
+        this.c = null;
     }
 
     @Override
-    public final void a(Object obj) {
-        File file;
-        File file2;
-        byte b = this.a;
-        nr3 nr3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                long currentTimeMillis = System.currentTimeMillis();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    zbb a = ((mr3) arrayList.get(i)).a();
-                    if ((!a.v() && ((file = a.L) == null || !file.exists())) || currentTimeMillis - a.d > 604800000) {
-                        arrayList3.add(a);
-                    } else {
-                        arrayList4.add(a);
-                        arrayList2.add(Long.valueOf(a.b));
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == kr7.a2) {
+            z77 z77Var = (z77) objArr[0];
+        } else if (i == kr7.b2) {
+            if (((z77) objArr[0]) == this.c) {
+                String str = (String) objArr[1];
+                ((Long) objArr[2]).getClass();
+                long longValue = ((Long) objArr[3]).longValue();
+                Float f = (Float) objArr[4];
+                f.getClass();
+                this.e.a(f);
+                if (longValue > 0) {
+                    this.d.run();
+                    VideoEncodingService videoEncodingService = VideoEncodingService.e;
+                    if (videoEncodingService != null) {
+                        videoEncodingService.stopSelf();
                     }
+                    a(false);
                 }
-                nr3Var.c(arrayList3);
-                nr3Var.f = false;
-                nr3Var.e = true;
-                z9b O1 = ef7.s1(nr3Var.a).O1();
-                int size = arrayList4.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList4.get(i2);
-                    i2++;
-                    y9b y9bVar = new y9b(O1, (zbb) obj2);
-                    O1.c(y9bVar.K, y9bVar, O1.b, false);
+            }
+        } else if (i == kr7.c2 && ((z77) objArr[0]) == this.c) {
+            a(false);
+            try {
+                File file = this.b;
+                if (file != null) {
+                    file.delete();
                 }
-                lq7.f(O1.a).k(328, new Object[0]);
-                return;
-            default:
-                ArrayList arrayList5 = (ArrayList) obj;
-                nr3Var.getClass();
-                long currentTimeMillis2 = System.currentTimeMillis();
-                ArrayList arrayList6 = new ArrayList();
-                ArrayList arrayList7 = new ArrayList();
-                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                    zbb a2 = ((mr3) arrayList5.get(i3)).a();
-                    if ((!a2.v() && ((file2 = a2.L) == null || !file2.exists())) || (!a2.g ? currentTimeMillis2 - a2.d > 604800000 : currentTimeMillis2 > a2.J)) {
-                        arrayList7.add(a2);
-                    } else {
-                        nr3Var.b.add(a2);
-                        arrayList6.add(Long.valueOf(a2.b));
-                    }
-                }
-                nr3Var.c(arrayList7);
-                nr3Var.d = false;
-                nr3Var.c = true;
-                lq7.f(nr3Var.a).k(331, new Object[0]);
-                return;
+            } catch (Exception unused) {
+            }
+            this.f.run();
         }
     }
 }

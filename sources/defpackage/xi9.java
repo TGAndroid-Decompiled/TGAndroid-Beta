@@ -1,60 +1,33 @@
 package defpackage;
+public abstract class xi9 extends ag0 implements qu4 {
+    public final byte a;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class xi9 implements iqb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final zi9 d;
-
-    public xi9(zi9 zi9Var, Layout layout, int i, int i2) {
-        this.d = zi9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public xi9(int i, dy2 dy2Var) {
+        super(dy2Var);
+        if (dy2Var != null && dy2Var.getContext() != c44.a) {
+            te6.j("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        } else {
+            this.a = i;
+        }
     }
 
     @Override
-    public final Layout a() {
+    public final int getArity() {
         return this.a;
     }
 
     @Override
-    public final Rect c() {
-        return null;
+    public final qy2 getContext() {
+        return c44.a;
     }
 
     @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        mk0 X0 = this.d.c.X0();
-        if (X0 != null && (pageBlock = X0.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
-            return cq9.r(richText, null, true);
+    public final String toString() {
+        if (getCompletion() == null) {
+            id9.a.getClass();
+            return jd9.a(this);
         }
-        return "";
-    }
-
-    @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
+        return super.toString();
     }
 }

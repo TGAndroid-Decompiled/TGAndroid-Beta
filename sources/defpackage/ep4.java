@@ -1,3 +1,7 @@
 package defpackage;
-public interface ep4 {
+public abstract class ep4 extends u2 implements p2 {
+    @Override
+    public final boolean isCancelled() {
+        return this.a instanceof i2;
+    }
 }

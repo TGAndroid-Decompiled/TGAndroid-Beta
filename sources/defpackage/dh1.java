@@ -1,25 +1,34 @@
 package defpackage;
-public final class dh1 implements Runnable {
-    public final byte a;
-    public final yh1 b;
 
-    public dh1(yh1 yh1Var, byte b) {
-        this.a = b;
-        this.b = yh1Var;
+import android.content.Context;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+public final class dh1 implements eb9 {
+    public final byte a = 0;
+    public final long b;
+    public final Context c;
+    public final KeyEvent.Callback d;
+    public final Object e;
+    public final Object f;
+
+    public dh1(hh1 hh1Var, Context context, long j, vsb vsbVar, s6b s6bVar) {
+        this.d = hh1Var;
+        this.c = context;
+        this.b = j;
+        this.e = vsbVar;
+        this.f = s6bVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        yh1 yh1Var = this.b;
-        switch (b) {
-            case 0:
-                yh1Var.getClass();
-                ls2.u(null, 2131752217, e31.b0(yh1Var), 2131624000, 36);
-                return;
-            default:
-                yh1Var.X0();
-                return;
-        }
+    public final void c(int r21, android.view.View r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dh1.c(int, android.view.View):void");
+    }
+
+    public dh1(mw5 mw5Var, long j, e eVar, fl6 fl6Var, Context context) {
+        this.d = mw5Var;
+        this.b = j;
+        this.e = eVar;
+        this.f = fl6Var;
+        this.c = context;
     }
 }

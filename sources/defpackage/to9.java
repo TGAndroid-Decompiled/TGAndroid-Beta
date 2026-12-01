@@ -1,159 +1,451 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import org.telegram.tgnet.TLObject;
-public final class to9 extends MetricAffectingSpan {
-    public final wo9 a;
-    public final int b;
-    public final boolean c;
-    public boolean d;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class to9 {
+    public static final Paint C;
+    public final int B;
+    public final vp9 a;
+    public final boolean b;
+    public final TL_keyboard.PageButton c;
+    public int d;
     public int e;
+    public final boolean f;
+    public final boolean h;
+    public final Drawable i;
+    public final int j;
+    public final int k;
+    public final int l;
+    public final PorterDuffColorFilter m;
+    public PorterDuffColorFilter n;
+    public int o;
+    public final wp9 p;
+    public final boolean q;
+    public final boolean r;
+    public final boolean s;
+    public final Runnable t;
+    public boolean u;
+    public float v;
+    public ValueAnimator w;
+    public ae6 x;
+    public boolean y;
+    public final Paint g = new Paint(1);
+    public final RectF z = new RectF();
+    public final RectF A = new RectF();
 
-    public to9(wo9 wo9Var, int i, boolean z) {
-        this.a = wo9Var;
-        this.b = i;
-        this.c = z;
+    static {
+        PorterDuffXfermode porterDuffXfermode = new PorterDuffXfermode(PorterDuff.Mode.SRC_OUT);
+        Paint paint = new Paint();
+        C = paint;
+        paint.setXfermode(porterDuffXfermode);
     }
 
-    public final void a(TextPaint textPaint) {
+    public to9(defpackage.wp9 r17, int r18, android.text.SpannableStringBuilder r19, org.telegram.tgnet.tl.TL_keyboard.PageButton r20, org.telegram.tgnet.tl.TL_keyboard.InlineButtonType r21, org.telegram.tgnet.tl.TL_keyboard.RichButtonStyle r22, boolean r23, boolean r24, boolean r25, boolean r26, boolean r27, java.lang.Boolean r28, java.lang.Runnable r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.to9.<init>(wp9, int, android.text.SpannableStringBuilder, org.telegram.tgnet.tl.TL_keyboard$PageButton, org.telegram.tgnet.tl.TL_keyboard$InlineButtonType, org.telegram.tgnet.tl.TL_keyboard$RichButtonStyle, boolean, boolean, boolean, boolean, boolean, java.lang.Boolean, java.lang.Runnable):void");
+    }
+
+    public final void a(View view) {
+        this.a.k(view);
+    }
+
+    public final void b(Canvas canvas) {
+        float f;
         boolean z;
-        Typeface typeface;
-        int M;
         int i;
-        int v0;
         int i2;
         int i3;
-        int i4 = this.b;
-        int i5 = i4 & 15;
-        if (i5 == 8) {
-            typeface = Typeface.MONOSPACE;
-        } else if (i5 == 11) {
-            typeface = hl.o();
-        } else if (i5 >= 1 && i5 <= 6) {
-            if (TLObject.hasFlag(i4, 32)) {
-                typeface = hl.o1("fonts/rmediumitalic.ttf");
-            } else {
-                typeface = hl.o();
+        int i4;
+        boolean z2;
+        Canvas canvas2;
+        int i5;
+        float f2;
+        int i6;
+        int i7;
+        float f3;
+        float f4;
+        PorterDuffColorFilter porterDuffColorFilter;
+        if (this.u) {
+            float f5 = this.v;
+            if (f5 != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / gl.r) / 100.0f) + f5;
+                this.v = min;
+                this.v = Utilities.i(min, 1.0f, 0.0f);
+                this.t.run();
             }
-        } else if (TLObject.hasFlag(i4, 256)) {
-            typeface = Typeface.MONOSPACE;
+        }
+        boolean z3 = this.f;
+        if (z3) {
+            f = 0.09f;
         } else {
-            boolean hasFlag = TLObject.hasFlag(i4, 16);
-            if (!TLObject.hasFlag(i4, 32) && i5 != 12) {
-                z = false;
-            } else {
-                z = true;
-            }
-            if (hasFlag) {
-                if (z) {
-                    typeface = hl.o1("fonts/rmediumitalic.ttf");
-                } else {
-                    typeface = hl.o();
-                }
-            } else if (z) {
-                typeface = hl.o1("fonts/ritalic.ttf");
-            } else {
-                typeface = null;
-            }
+            f = 0.04f;
         }
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
+        float f6 = ((1.0f - this.v) * f) + (1.0f - f);
+        canvas.save();
+        if (f6 != 1.0f) {
+            canvas.scale(f6, f6, this.e / 2.0f, d() / 2.0f);
         }
-        int i6 = qia.S0;
-        if (i5 == 14 && this.d) {
-            M = hl.M(i6);
+        boolean z4 = this.h;
+        boolean z5 = true;
+        boolean z6 = this.s;
+        if (z4 && !z6) {
+            z = true;
         } else {
-            switch (i5) {
-                case 1:
-                    M = hl.M(i6 + 4);
-                    break;
-                case 2:
-                    M = hl.M(i6 + 2);
-                    break;
-                case 3:
-                    M = hl.M(i6 + 1);
-                    break;
-                case 4:
-                case 5:
-                case 6:
-                    M = hl.M(i6);
-                    break;
-                case 7:
-                case 13:
-                    M = hl.M(i6 - 2);
-                    break;
-                case 8:
-                    int i7 = i6 - 2;
-                    M = hl.M(Math.max(Math.min(10, i7), i7 - this.e));
-                    break;
-                case 9:
-                case 11:
-                case 12:
-                    M = hl.M(i6 - 2);
-                    break;
-                case 10:
-                    M = hl.M(i6 - 2);
-                    break;
-                case 14:
-                    M = hl.M(Math.max(8, i6 - 2));
-                    break;
-                case 15:
-                    M = hl.M(i6 - 2);
-                    break;
-                default:
-                    M = hl.M(i6);
-                    break;
+            z = false;
+        }
+        int i8 = this.j;
+        int i9 = this.k;
+        if (z) {
+            canvas.saveLayer(0.0f, 0.0f, this.e, d(), null);
+            i4 = i8;
+            i3 = i9;
+        } else {
+            if (this.u) {
+                i = i9;
+                i2 = i;
+            } else {
+                i = i8;
+                i2 = i9;
             }
+            Paint paint = this.g;
+            paint.setColor(i);
+            if (!z6) {
+                i3 = i2;
+                i4 = i8;
+                canvas.drawRoundRect(0.0f, 0.0f, this.e, d(), d() / 2.0f, d() / 2.0f, paint);
+            } else {
+                i3 = i2;
+                i4 = i8;
+            }
+            c(canvas);
         }
-        if (TLObject.hasFlag(i4, 6144)) {
-            M -= hl.M(4.0f);
+        canvas.save();
+        int j = j();
+        int k = k();
+        if (l() > Math.max(1, k() - j())) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        textPaint.setTextSize(M);
-        if (!this.c) {
-            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i4, 64)), 16, TLObject.hasFlag(i4, 128)));
-            if (i5 != 8) {
-                wo9 wo9Var = this.a;
-                if (i5 == 11) {
-                    if (wo9Var.D()) {
-                        i3 = xrb.Tb;
-                    } else {
-                        i3 = xrb.Nd;
-                    }
-                    v0 = xrb.v0(i3, wo9Var.D);
-                } else if (i5 == 10) {
-                    if (wo9Var.D()) {
-                        i2 = xrb.Wc;
-                    } else {
-                        i2 = xrb.Vc;
-                    }
-                    v0 = xrb.p1(0.5f, xrb.v0(i2, wo9Var.D));
-                } else {
-                    if (wo9Var.D()) {
-                        i = xrb.Wc;
-                    } else {
-                        i = xrb.Vc;
-                    }
-                    v0 = xrb.v0(i, wo9Var.D);
+        if (z2) {
+            canvas2 = canvas;
+            canvas2.saveLayer(j, -gl.M(10.0f), k, gl.M(10.0f) + d(), null);
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.clipRect(j, -gl.M(10.0f), k, gl.M(10.0f) + d());
+        canvas2.save();
+        vp9 vp9Var = this.a;
+        StaticLayout staticLayout = vp9Var.b;
+        ArrayList arrayList = vp9Var.x;
+        StaticLayout staticLayout2 = vp9Var.b;
+        int i10 = vp9Var.f;
+        if (staticLayout != null && staticLayout.getLineCount() > 0) {
+            i5 = staticLayout.getLineBaseline(0);
+        } else {
+            i5 = -1;
+        }
+        if (vp9Var.s <= 0) {
+            z5 = false;
+        }
+        if (z5) {
+            canvas2.translate(m() - i10, (d() - staticLayout2.getHeight()) / 2.0f);
+        } else if (i5 > 0) {
+            if (z3) {
+                canvas2.translate(m() - i10, (-i5) + ((d() * 43) / 56));
+            } else {
+                canvas2.translate(m() - i10, (-i5) + ((d() * 65) / 102));
+            }
+        } else {
+            canvas2.translate(m() - i10, ((d() - staticLayout2.getHeight()) / 2.0f) - gl.M(1.0f));
+        }
+        vp9Var.d(canvas2, vp9Var.T);
+        wp9 wp9Var = this.p;
+        if (wp9Var.E()) {
+            if (z5) {
+                f4 = 0.0f;
+            } else if (z6) {
+                f4 = 0.66f;
+            } else {
+                f4 = 2.0f;
+            }
+            canvas2.translate(0.0f, gl.M(f4));
+            StaticLayout staticLayout3 = vp9Var.b;
+            if (z6) {
+                int i11 = staticLayout3.getPaint().linkColor;
+                if (this.o != i11 || (porterDuffColorFilter = this.n) == null) {
+                    this.o = i11;
+                    porterDuffColorFilter = new PorterDuffColorFilter(i11, PorterDuff.Mode.SRC_IN);
+                    this.n = porterDuffColorFilter;
                 }
-                textPaint.setColor(v0);
+                f2 = 2.0f;
+                i6 = k;
+                gm.drawAnimatedEmojis(canvas2, vp9Var.b, vp9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
+                canvas2 = canvas;
+            } else {
+                f2 = 2.0f;
+                i6 = k;
+                canvas2 = canvas;
+                gm.drawAnimatedEmojis(canvas2, staticLayout3, vp9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f, this.m);
             }
+        } else {
+            f2 = 2.0f;
+            i6 = k;
         }
-        if (TLObject.hasFlag(i4, 4096)) {
-            textPaint.baselineShift -= hl.M(6.0f);
-        } else if (TLObject.hasFlag(i4, 2048)) {
-            textPaint.baselineShift = hl.M(2.0f) + textPaint.baselineShift;
+        canvas2.restore();
+        if (z2) {
+            RectF rectF = this.A;
+            rectF.set(i6 - gl.M(8.0f), 0.0f, i6, d());
+            wp9Var.z.s(canvas2, rectF, 2, 1.0f);
+            canvas2.restore();
+        }
+        canvas2.restore();
+        Drawable drawable = this.i;
+        if (drawable != null) {
+            float M = this.e - gl.M(12.33f);
+            if (z3) {
+                f3 = 9.33f;
+            } else {
+                f3 = 11.66f;
+            }
+            is3.d(drawable, M, gl.M(f3), 17);
+            drawable.draw(canvas2);
+        }
+        if (z) {
+            if (this.u) {
+                i7 = i3;
+            } else {
+                i7 = i4;
+            }
+            Paint paint2 = C;
+            paint2.setColor(i7);
+            canvas2.drawRoundRect(0.0f, 0.0f, this.e, d(), d() / f2, d() / f2, paint2);
+            canvas.restore();
+            c(canvas);
+        }
+        canvas.restore();
+    }
+
+    public final void c(Canvas canvas) {
+        boolean z;
+        yc2 yc2Var;
+        TL_keyboard.PageButton pageButton = this.c;
+        if (pageButton != null && (yc2Var = this.p.E) != null && yc2Var.P0(pageButton)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        boolean z2 = this.y;
+        Runnable runnable = this.t;
+        if (z2 != z) {
+            this.y = z;
+            ae6 ae6Var = this.x;
+            if (z) {
+                if (ae6Var == null) {
+                    ae6 ae6Var2 = new ae6();
+                    this.x = ae6Var2;
+                    ae6Var2.D = true;
+                    ae6Var2.x.setStrokeWidth(gl.O(1.25f));
+                } else {
+                    ae6Var.b = -1L;
+                    ae6Var.c = -1L;
+                }
+            } else if (ae6Var != null) {
+                ae6Var.a();
+            }
+            runnable.run();
+        }
+        ae6 ae6Var3 = this.x;
+        if (ae6Var3 != null) {
+            if (z || ae6Var3.d()) {
+                float strokeWidth = this.x.x.getStrokeWidth();
+                RectF rectF = this.z;
+                rectF.set(0.0f, 0.0f, this.e, d());
+                float f = strokeWidth / 2.0f;
+                rectF.inset(f, f);
+                this.x.h((d() / 2.0f) - f);
+                this.x.e(rectF);
+                ae6 ae6Var4 = this.x;
+                int i = this.l;
+                ae6Var4.g(zsb.p1(0.07f, i), zsb.p1(0.175f, i), zsb.p1(0.175f, i), zsb.p1(0.42f, i));
+                this.x.setAlpha(255);
+                this.x.draw(canvas);
+                runnable.run();
+            }
         }
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
+    public final int d() {
+        float f;
+        boolean z = this.f;
+        wp9 wp9Var = this.p;
+        if (z) {
+            f = wp9Var.M * 1.166666f;
+        } else {
+            f = wp9Var.M + 18;
+        }
+        return gl.M(f);
     }
 
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
+    public final int e() {
+        if (this.i != null) {
+            return (gl.M(11.66f) / 2) + gl.M(12.33f);
+        }
+        return 0;
+    }
+
+    public final int f() {
+        return Math.min(i(), e() + d());
+    }
+
+    public final int g() {
+        float f;
+        if (this.s) {
+            return 0;
+        }
+        boolean z = this.q;
+        boolean z2 = this.f;
+        if (z && z2) {
+            return gl.M(4.0f);
+        }
+        if (z2) {
+            return gl.M(7.0f);
+        }
+        if (this.i != null) {
+            f = 26.0f;
+        } else {
+            f = 20.0f;
+        }
+        return gl.M(f);
+    }
+
+    public final int h() {
+        float f;
+        int i = 0;
+        if (this.s) {
+            return 0;
+        }
+        boolean z = this.r;
+        Drawable drawable = this.i;
+        boolean z2 = this.f;
+        if (z && z2) {
+            if (drawable != null) {
+                i = 14;
+            }
+            return gl.M(i + 4);
+        } else if (z2) {
+            if (drawable != null) {
+                i = 14;
+            }
+            return gl.M(i + 7);
+        } else {
+            if (drawable != null) {
+                f = 26.0f;
+            } else {
+                f = 20.0f;
+            }
+            return gl.M(f);
+        }
+    }
+
+    public final int i() {
+        int g = g() + l();
+        return Math.min(this.B, h() + g);
+    }
+
+    public final int j() {
+        if (this.s) {
+            return 0;
+        }
+        if (this.f) {
+            return g();
+        }
+        return gl.M(8.0f);
+    }
+
+    public final int k() {
+        int max;
+        if (this.s) {
+            return this.e;
+        }
+        int i = this.e;
+        if (this.f) {
+            max = h();
+        } else {
+            max = Math.max(gl.M(8.0f), e());
+        }
+        return i - max;
+    }
+
+    public final int l() {
+        vp9 vp9Var = this.a;
+        return vp9Var.h - vp9Var.f;
+    }
+
+    public final float m() {
+        if (this.f) {
+            return g();
+        }
+        if (l() > Math.max(1, k() - j())) {
+            return j();
+        }
+        int i = this.e;
+        if (this.i == null) {
+            return (i - l()) / 2.0f;
+        }
+        return Math.max(Math.min((i - l()) / 2.0f, (this.e - e()) - l()), gl.M(8.0f));
+    }
+
+    public final void n(boolean z) {
+        float f;
+        long j;
+        if (this.u != z) {
+            this.u = z;
+            this.t.run();
+            if (z) {
+                ValueAnimator valueAnimator = this.w;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    this.w.cancel();
+                    this.w = null;
+                    return;
+                }
+                return;
+            }
+            float f2 = this.v;
+            if (f2 != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, 0.0f);
+                this.w = ofFloat;
+                ofFloat.addUpdateListener(new t79(this, (byte) 7));
+                this.w.addListener(new va9(this, (byte) 1));
+                ValueAnimator valueAnimator2 = this.w;
+                boolean z2 = this.f;
+                if (z2) {
+                    f = 3.5f;
+                } else {
+                    f = 2.0f;
+                }
+                valueAnimator2.setInterpolator(new OvershootInterpolator(f));
+                ValueAnimator valueAnimator3 = this.w;
+                if (z2) {
+                    j = 420;
+                } else {
+                    j = 350;
+                }
+                valueAnimator3.setDuration(j);
+                this.w.start();
+            }
+        }
     }
 }

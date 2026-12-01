@@ -1,31 +1,14 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class e22 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final o22 b;
-
-    public e22(o22 o22Var, byte b) {
-        this.a = b;
-        this.b = o22Var;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        o22 o22Var = this.b;
-        switch (b) {
-            case 0:
-                o22Var.J.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                pw0 pw0Var = o22Var.n;
-                if (pw0Var.getWebView() != null) {
-                    pw0Var.getWebView().setScrollY(intValue);
-                    return;
-                }
-                return;
-        }
-    }
+public final class e22 {
+    public CharSequence a;
+    public s52 b;
+    public CharSequence c;
+    public Runnable d;
+    public byte e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
 }

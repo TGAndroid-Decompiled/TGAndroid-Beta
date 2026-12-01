@@ -1,93 +1,73 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.PointF;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ProfileActivity;
-public final class klc implements bl5 {
-    public final ViewGroup c;
-    public final je5 d;
-    public final ViewGroup e;
-    public boolean h;
-    public final RectF a = new RectF();
-    public final PointF b = new PointF();
-    public final RectF f = new RectF();
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
+import java.util.ArrayList;
+public final class klc extends AsyncTask {
+    public int a = 0;
+    public final Paint b = new Paint(3);
+    public final nlc c;
 
-    public klc(ViewGroup viewGroup, ViewGroup viewGroup2, je5 je5Var) {
-        this.c = viewGroup;
-        this.d = je5Var;
-        this.e = viewGroup2;
+    public klc(nlc nlcVar) {
+        this.c = nlcVar;
     }
 
     @Override
-    public final void a(oib oibVar, RectF rectF) {
-        ViewGroup viewGroup = this.c;
-        ViewGroup viewGroup2 = this.e;
-        PointF pointF = this.b;
-        if (!xmc.b(viewGroup, viewGroup2, pointF)) {
-            oibVar.b = true;
-        } else if ((viewGroup instanceof bl5) && !this.h) {
-            oibVar.c(pointF.x);
-            oibVar.c(pointF.y);
-            RectF rectF2 = this.f;
-            rectF2.set(rectF);
-            rectF.offset(-pointF.x, -pointF.y);
-            ((bl5) viewGroup).a(oibVar, rectF);
-            rectF.set(rectF2);
-        } else {
-            oibVar.b = true;
-        }
-    }
-
-    @Override
-    public final void f(Canvas canvas, RectF rectF) {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        ViewGroup viewGroup = this.c;
-        ViewGroup viewGroup2 = this.e;
-        PointF pointF = this.b;
-        if (!xmc.b(viewGroup, viewGroup2, pointF)) {
-            return;
-        }
-        canvas.save();
-        canvas.clipRect(rectF);
-        canvas.translate(pointF.x, pointF.y);
-        if ((viewGroup instanceof bl5) && !this.h) {
-            RectF rectF2 = this.f;
-            rectF2.set(rectF);
-            rectF.offset(-pointF.x, -pointF.y);
-            ((bl5) viewGroup).f(canvas, rectF);
-            rectF.set(rectF2);
-        } else {
-            for (int i = 0; i < viewGroup.getChildCount(); i++) {
-                View childAt = viewGroup.getChildAt(i);
-                RectF rectF3 = this.a;
-                if (xmc.c(childAt, viewGroup2, rectF3) && rectF3.intersect(rectF)) {
-                    je5 je5Var = this.d;
-                    byte b = je5Var.a;
-                    Object obj = je5Var.b;
-                    switch (b) {
-                        case 0:
-                            ((ra9) obj).drawChild(canvas, childAt, uptimeMillis);
-                            continue;
-                        case 1:
-                            ProfileActivity profileActivity = (ProfileActivity) obj;
-                            RectF rectF4 = ProfileActivity.Z6;
-                            if (childAt != profileActivity.O) {
-                                profileActivity.a.drawChild(canvas, childAt, uptimeMillis);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        default:
-                            ((c3c) obj).drawChild(canvas, childAt, uptimeMillis);
-                            continue;
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        nlc nlcVar = this.c;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = nlcVar.E.getFrameAtTime(nlcVar.I * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime != null) {
+                        Bitmap createBitmap = Bitmap.createBitmap(nlcVar.J, nlcVar.K, frameAtTime.getConfig());
+                        Canvas canvas = new Canvas(createBitmap);
+                        float max = Math.max(nlcVar.J / frameAtTime.getWidth(), nlcVar.K / frameAtTime.getHeight());
+                        int width = (int) (frameAtTime.getWidth() * max);
+                        int height = (int) (frameAtTime.getHeight() * max);
+                        Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
+                        int i = nlcVar.J;
+                        int i2 = nlcVar.K;
+                        canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
+                        frameAtTime.recycle();
+                        return createBitmap;
                     }
+                    return frameAtTime;
                 }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                zd4.g(e, true);
+                return bitmap;
             }
         }
-        canvas.restore();
+        return null;
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (!isCancelled()) {
+            nlc nlcVar = this.c;
+            ArrayList arrayList = nlcVar.G;
+            ?? obj2 = new Object();
+            obj2.a = bitmap;
+            arrayList.add(obj2);
+            nlcVar.invalidate();
+            int i = this.a;
+            if (i < nlcVar.L) {
+                nlcVar.d(i + 1);
+            }
+        }
     }
 }

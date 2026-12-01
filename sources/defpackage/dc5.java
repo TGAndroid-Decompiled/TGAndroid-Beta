@@ -1,30 +1,60 @@
 package defpackage;
 
-import android.graphics.RenderNode;
-import android.view.View;
-import android.view.ViewGroup;
-public final class dc5 extends zb5 {
-    public final gc5 h;
+import android.content.Context;
+import org.telegram.ui.LaunchActivity;
+public final class dc5 extends qc5 {
+    public final byte h = 0;
+    public final pb9 n;
 
-    public dc5(gc5 gc5Var) {
-        this.h = gc5Var;
-        this.e = -1;
+    public dc5(se5 se5Var, Context context) {
+        super(context, true);
+        this.n = se5Var;
     }
 
     @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        yb5 yb5Var = new yb5(viewGroup.getContext());
-        yb5Var.setPadding(hl.M(22.0f), 0, hl.M(22.0f), 0);
-        xb5 xb5Var = new xb5(yb5Var);
-        gc5 gc5Var = this.h;
-        View view = gc5Var.X0;
-        RenderNode renderNode = gc5Var.V0;
-        float f = gc5Var.W0;
-        yb5 yb5Var2 = xb5Var.v;
-        yb5Var2.H = view;
-        yb5Var2.F = renderNode;
-        yb5Var2.G = f;
-        yb5Var2.setDelegate(gc5Var.Z0);
-        return xb5Var;
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        pb9 pb9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onAttachedToWindow();
+                jc5 jc5Var = ((ec5) pb9Var).N;
+                if (jc5Var.F1.getVisibility() == 0 && jc5Var.B4) {
+                    jc5Var.z0(this, true);
+                    return;
+                }
+                return;
+            default:
+                super.onAttachedToWindow();
+                se5 se5Var = (se5) pb9Var;
+                if (se5Var.r && getParticipant() != null) {
+                    se5Var.E(this, true);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        pb9 pb9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                jc5 jc5Var = ((ec5) pb9Var).N;
+                jc5 jc5Var2 = jc5.o5;
+                jc5Var.z0(this, false);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                ((se5) pb9Var).E(this, false);
+                return;
+        }
+    }
+
+    public dc5(ec5 ec5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = ec5Var;
     }
 }

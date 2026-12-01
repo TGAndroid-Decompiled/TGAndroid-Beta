@@ -1,30 +1,25 @@
 package defpackage;
+public final class d15 implements Runnable {
+    public int a;
+    public int b;
+    public final e3a c;
+    public final j15 d;
 
-import j$.util.Objects;
-public final class d15 {
-    public final boolean a;
-    public final boolean b;
-
-    public d15(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
+    public d15(j15 j15Var, e3a e3aVar) {
+        this.d = j15Var;
+        this.c = e3aVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof d15)) {
-            return false;
-        }
-        d15 d15Var = (d15) obj;
-        if (this.a == d15Var.a && this.b == d15Var.b) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
+    @Override
+    public final void run() {
+        e3a e3aVar = this.c;
+        int scrollX = e3aVar.getScrollX();
+        int scrollY = e3aVar.getScrollY();
+        j15 j15Var = this.d;
+        j15Var.k = (scrollX - this.a) + j15Var.k;
+        j15Var.l = (scrollY - this.b) + j15Var.l;
+        this.a = scrollX;
+        this.b = scrollY;
+        j15Var.g++;
     }
 }

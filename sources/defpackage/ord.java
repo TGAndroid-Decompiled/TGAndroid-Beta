@@ -1,17 +1,16 @@
 package defpackage;
-public final class ord implements cu7 {
-    public static final ord a = new Object();
 
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ord implements g3e, IInterface {
+    public final IBinder a;
+
+    public ord(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

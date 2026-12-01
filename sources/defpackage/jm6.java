@@ -1,30 +1,61 @@
 package defpackage;
-public final class jm6 implements o76 {
-    public final p76 a;
-    public final km6 b;
 
-    public jm6(km6 km6Var, p76 p76Var) {
-        this.b = km6Var;
-        this.a = p76Var;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public final class jm6 extends ReplacementSpan {
+    public final String a;
+    public final boolean b;
+    public final TextPaint c;
+    public final Paint d;
+    public final float e;
+    public final lm6 f;
+
+    public jm6(lm6 lm6Var, int i, boolean z) {
+        this.f = lm6Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.d = new Paint(1);
+        String valueOf = String.valueOf(i);
+        this.a = valueOf;
+        this.b = z;
+        textPaint.setTextSize(gl.O(11.0f));
+        textPaint.setTypeface(gl.o());
+        this.e = Math.max(gl.M(7.333f), textPaint.measureText(valueOf)) + gl.M(10.0f);
     }
 
     @Override
-    public final void e() {
-        this.b.d.j0();
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float M = f + gl.M(5.0f);
+        float M2 = ((i3 + i5) / 2.0f) + gl.M(1.0f);
+        float M3 = gl.M(17.333f) / 2.0f;
+        if (this.b) {
+            i6 = zsb.Fi;
+        } else {
+            i6 = zsb.U9;
+        }
+        lm6 lm6Var = this.f;
+        int themedColor = lm6Var.getThemedColor(i6);
+        Paint paint2 = this.d;
+        paint2.setColor(themedColor);
+        int themedColor2 = lm6Var.getThemedColor(zsb.s8);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(themedColor2);
+        RectF rectF = gl.P;
+        float f2 = this.e;
+        rectF.set(M, M2 - M3, M + f2, M2 + M3);
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        float B = et2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
+        String str = this.a;
+        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, B, textPaint);
     }
 
     @Override
-    public final void h() {
-        lm6 lm6Var = this.b.d;
-        lm6Var.m0 = new ev5(this.a.getContext(), lm6Var.e, lm6Var.d, lm6Var.l0, lm6Var, lm6Var.n, true, lm6Var.h);
-        lm6Var.m0.show();
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void i() {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) Math.ceil(gl.M(5.0f) + this.e);
     }
 }

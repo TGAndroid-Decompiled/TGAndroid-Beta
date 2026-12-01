@@ -1,27 +1,12 @@
 package defpackage;
+public final class dq6 {
+    public final op6 a;
+    public final int b;
+    public final gq6 c;
 
-import java.io.File;
-public final class dq6 extends File {
-    public final byte a;
-
-    public dq6(File file, String str, byte b) {
-        super(file, str);
-        this.a = b;
-    }
-
-    @Override
-    public final boolean delete() {
-        switch (this.a) {
-            case 0:
-                if (g11.a) {
-                    ed4.d("delete voice file (trimmed)");
-                }
-                return super.delete();
-            default:
-                if (g11.a) {
-                    ed4.d("delete voice file (from resume)");
-                }
-                return super.delete();
-        }
+    public dq6(gq6 gq6Var, op6 op6Var, int i, long j) {
+        this.c = gq6Var;
+        this.a = op6Var;
+        this.b = i;
     }
 }

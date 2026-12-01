@@ -1,207 +1,1094 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.graphics.PointF;
+import android.text.TextUtils;
 import android.view.View;
-public final class k08 extends View {
-    public final mm E;
-    public ee9 F;
-    public float G;
-    public float H;
-    public fkb I;
-    public Runnable J;
-    public boolean K;
-    public j08 L;
-    public final Paint a;
-    public final Paint b;
-    private Path c;
-    public final bj4 d;
-    public final RectF e;
-    public boolean f;
-    public boolean h;
-    public float n;
-    public float r;
-    public long s;
-    public boolean w;
-    public final mm x;
-    public final mm y;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class k08 implements Runnable {
+    public final byte a;
+    public final i18 b;
+    public final o54 c;
 
-    public k08(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new Path();
-        this.e = new RectF();
-        this.w = true;
-        this.x = new mm(this);
-        this.y = new mm(this);
-        this.E = new mm(this);
-        this.I = new fkb(1.0f, 0.016773745f, -1);
-        this.K = true;
-        this.d = new bj4(context, new i08(this));
-        paint2.setColor(-1);
-        paint2.setShadowLayer(hl.M(4.0f), 0.0f, hl.M(2.0f), 1342177280);
-        paint.setColor(1090519039);
-        paint.setShadowLayer(hl.M(3.0f), 0.0f, hl.M(1.0f), 637534208);
-    }
-
-    public final void a(float f, float f2, float f3, Canvas canvas, boolean z) {
-        if (z) {
-            RectF rectF = hl.P;
-            rectF.set((f - f3) - hl.M(6.0f), (f2 - f3) - hl.M(6.0f), f + f3 + hl.M(6.0f), f2 + f3 + hl.M(6.0f));
-            canvas.saveLayerAlpha(rectF, (int) (this.r * 255.0f), 31);
-        }
-        canvas.drawCircle(f, f2, f3, this.b);
-        if (z) {
-            canvas.restore();
-        }
-    }
-
-    public final void b(float f, float f2) {
-        this.G = f;
-        this.H = f2;
-        invalidate();
+    public k08(i18 i18Var, o54 o54Var, byte b) {
+        this.a = b;
+        this.b = i18Var;
+        this.c = o54Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.s);
-        this.s = System.currentTimeMillis();
-        j08 j08Var = this.L;
-        if (j08Var != null) {
-            f = j08Var.get();
-        } else {
-            f = this.I.c;
+    public final void run() {
+        int i;
+        int i2;
+        int i3;
+        byte b = this.a;
+        final o54 o54Var = this.c;
+        final i18 i18Var = this.b;
+        switch (b) {
+            case 0:
+                i18Var.B0(o54Var);
+                return;
+            default:
+                d18 d18Var = i18Var.H0;
+                t08 t08Var = i18Var.E1;
+                un5 un5Var = i18Var.w1;
+                LinearLayout linearLayout = new LinearLayout(i18Var.getContext());
+                linearLayout.setOrientation(0);
+                boolean z = o54Var instanceof j77;
+                if (!z) {
+                    TextView textView = new TextView(i18Var.getContext());
+                    xtb.X(textView, zsb.E8, un5Var);
+                    textView.setGravity(16);
+                    textView.setLines(1);
+                    textView.setSingleLine();
+                    textView.setEllipsize(TextUtils.TruncateAt.END);
+                    textView.setTypeface(gl.o());
+                    textView.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
+                    textView.setTextSize(1, 14.0f);
+                    textView.setTag(0);
+                    textView.setText(ue6.M0(2131747391, "PaintDelete"));
+                    textView.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public final void onClick(View view) {
+                            sqb sqbVar;
+                            byte b2 = r3;
+                            o54 o54Var2 = o54Var;
+                            i18 i18Var2 = i18Var;
+                            switch (b2) {
+                                case 0:
+                                    if (o54Var2 instanceof fu9) {
+                                        hgb hgbVar = ((vfb) i18Var2).u2.d1;
+                                        if (hgbVar != null) {
+                                            hgbVar.B();
+                                        }
+                                    } else {
+                                        i18Var2.B0(o54Var2);
+                                    }
+                                    m8 m8Var = i18Var2.x1;
+                                    if (m8Var != null && m8Var.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    try {
+                                        ((sqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
+                                    } catch (Exception e) {
+                                        zd4.g(e, true);
+                                    }
+                                    m8 m8Var2 = i18Var2.x1;
+                                    if (m8Var2 != null && m8Var2.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 2:
+                                    i18Var2.C0(o54Var2, true);
+                                    i18Var2.o0();
+                                    m8 m8Var3 = i18Var2.x1;
+                                    if (m8Var3 != null && m8Var3.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 3:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.K0((zg6) o54Var2, new td7(i18Var2, o54Var2, (byte) 5));
+                                    m8 m8Var4 = i18Var2.x1;
+                                    if (m8Var4 != null && m8Var4.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 4:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.J0((w96) o54Var2);
+                                    m8 m8Var5 = i18Var2.x1;
+                                    if (m8Var5 != null && m8Var5.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 5:
+                                    if (o54Var2 instanceof t8b) {
+                                        ((t8b) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof g89) {
+                                        ((g89) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof fu9) {
+                                        fu9 fu9Var = (fu9) o54Var2;
+                                        fu9Var.t0 = !fu9Var.t0;
+                                        fu9Var.invalidate();
+                                    } else {
+                                        ((ce8) o54Var2).r(true);
+                                    }
+                                    m8 m8Var6 = i18Var2.x1;
+                                    if (m8Var6 != null && m8Var6.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 6:
+                                    o54Var2.bringToFront();
+                                    m8 m8Var7 = i18Var2.x1;
+                                    if (m8Var7 != null && m8Var7.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    d18 d18Var2 = i18Var2.H0;
+                                    if (o54Var2 != null) {
+                                        PointF P0 = i18Var2.P0(o54Var2);
+                                        if (o54Var2 instanceof t8b) {
+                                            o54 t8bVar = new t8b(i18Var2.getContext(), (t8b) o54Var2, P0);
+                                            t8bVar.setDelegate(i18Var2);
+                                            d18Var2.addView(t8bVar);
+                                            i18Var2.c0();
+                                            sqbVar = t8bVar;
+                                        } else if (o54Var2 instanceof sqb) {
+                                            sqb sqbVar2 = new sqb(i18Var2.getContext(), (sqb) o54Var2, P0);
+                                            sqbVar2.setDelegate(i18Var2);
+                                            sqbVar2.setMaxWidth(i18Var2.H1 - gl.M(32.0f));
+                                            d18Var2.addView(sqbVar2, rxe.c(-2.0f, -2));
+                                            i18Var2.c0();
+                                            sqbVar = sqbVar2;
+                                        }
+                                        i18Var2.A0(sqbVar);
+                                        i18Var2.C0(null, true);
+                                        i18Var2.a0(sqbVar);
+                                    }
+                                    m8 m8Var8 = i18Var2.x1;
+                                    if (m8Var8 != null && m8Var8.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    linearLayout.addView(textView, rxe.o(-2, 44));
+                }
+                if (o54Var instanceof sqb) {
+                    TextView textView2 = new TextView(i18Var.getContext());
+                    xtb.X(textView2, zsb.E8, un5Var);
+                    textView2.setGravity(16);
+                    textView2.setLines(1);
+                    textView2.setSingleLine();
+                    textView2.setEllipsize(TextUtils.TruncateAt.END);
+                    textView2.setTypeface(gl.o());
+                    textView2.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
+                    textView2.setTextSize(1, 14.0f);
+                    if ((t08Var.c() && !t08Var.d) || i18Var.n2 > 0) {
+                        textView2.setTag(3);
+                        textView2.setText(ue6.M0(2131747154, null));
+                        textView2.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public final void onClick(View view) {
+                                sqb sqbVar;
+                                byte b2 = r3;
+                                o54 o54Var2 = o54Var;
+                                i18 i18Var2 = i18Var;
+                                switch (b2) {
+                                    case 0:
+                                        if (o54Var2 instanceof fu9) {
+                                            hgb hgbVar = ((vfb) i18Var2).u2.d1;
+                                            if (hgbVar != null) {
+                                                hgbVar.B();
+                                            }
+                                        } else {
+                                            i18Var2.B0(o54Var2);
+                                        }
+                                        m8 m8Var = i18Var2.x1;
+                                        if (m8Var != null && m8Var.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 1:
+                                        try {
+                                            ((sqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
+                                        } catch (Exception e) {
+                                            zd4.g(e, true);
+                                        }
+                                        m8 m8Var2 = i18Var2.x1;
+                                        if (m8Var2 != null && m8Var2.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 2:
+                                        i18Var2.C0(o54Var2, true);
+                                        i18Var2.o0();
+                                        m8 m8Var3 = i18Var2.x1;
+                                        if (m8Var3 != null && m8Var3.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 3:
+                                        i18Var2.C0(null, true);
+                                        i18Var2.K0((zg6) o54Var2, new td7(i18Var2, o54Var2, (byte) 5));
+                                        m8 m8Var4 = i18Var2.x1;
+                                        if (m8Var4 != null && m8Var4.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 4:
+                                        i18Var2.C0(null, true);
+                                        i18Var2.J0((w96) o54Var2);
+                                        m8 m8Var5 = i18Var2.x1;
+                                        if (m8Var5 != null && m8Var5.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 5:
+                                        if (o54Var2 instanceof t8b) {
+                                            ((t8b) o54Var2).r(true);
+                                        } else if (o54Var2 instanceof g89) {
+                                            ((g89) o54Var2).r(true);
+                                        } else if (o54Var2 instanceof fu9) {
+                                            fu9 fu9Var = (fu9) o54Var2;
+                                            fu9Var.t0 = !fu9Var.t0;
+                                            fu9Var.invalidate();
+                                        } else {
+                                            ((ce8) o54Var2).r(true);
+                                        }
+                                        m8 m8Var6 = i18Var2.x1;
+                                        if (m8Var6 != null && m8Var6.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 6:
+                                        o54Var2.bringToFront();
+                                        m8 m8Var7 = i18Var2.x1;
+                                        if (m8Var7 != null && m8Var7.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        d18 d18Var2 = i18Var2.H0;
+                                        if (o54Var2 != null) {
+                                            PointF P0 = i18Var2.P0(o54Var2);
+                                            if (o54Var2 instanceof t8b) {
+                                                o54 t8bVar = new t8b(i18Var2.getContext(), (t8b) o54Var2, P0);
+                                                t8bVar.setDelegate(i18Var2);
+                                                d18Var2.addView(t8bVar);
+                                                i18Var2.c0();
+                                                sqbVar = t8bVar;
+                                            } else if (o54Var2 instanceof sqb) {
+                                                sqb sqbVar2 = new sqb(i18Var2.getContext(), (sqb) o54Var2, P0);
+                                                sqbVar2.setDelegate(i18Var2);
+                                                sqbVar2.setMaxWidth(i18Var2.H1 - gl.M(32.0f));
+                                                d18Var2.addView(sqbVar2, rxe.c(-2.0f, -2));
+                                                i18Var2.c0();
+                                                sqbVar = sqbVar2;
+                                            }
+                                            i18Var2.A0(sqbVar);
+                                            i18Var2.C0(null, true);
+                                            i18Var2.a0(sqbVar);
+                                        }
+                                        m8 m8Var8 = i18Var2.x1;
+                                        if (m8Var8 != null && m8Var8.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                    } else {
+                        textView2.setTag(1);
+                        textView2.setText(ue6.M0(2131747389, null));
+                        textView2.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public final void onClick(View view) {
+                                sqb sqbVar;
+                                byte b2 = r3;
+                                o54 o54Var2 = o54Var;
+                                i18 i18Var2 = i18Var;
+                                switch (b2) {
+                                    case 0:
+                                        if (o54Var2 instanceof fu9) {
+                                            hgb hgbVar = ((vfb) i18Var2).u2.d1;
+                                            if (hgbVar != null) {
+                                                hgbVar.B();
+                                            }
+                                        } else {
+                                            i18Var2.B0(o54Var2);
+                                        }
+                                        m8 m8Var = i18Var2.x1;
+                                        if (m8Var != null && m8Var.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 1:
+                                        try {
+                                            ((sqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
+                                        } catch (Exception e) {
+                                            zd4.g(e, true);
+                                        }
+                                        m8 m8Var2 = i18Var2.x1;
+                                        if (m8Var2 != null && m8Var2.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 2:
+                                        i18Var2.C0(o54Var2, true);
+                                        i18Var2.o0();
+                                        m8 m8Var3 = i18Var2.x1;
+                                        if (m8Var3 != null && m8Var3.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 3:
+                                        i18Var2.C0(null, true);
+                                        i18Var2.K0((zg6) o54Var2, new td7(i18Var2, o54Var2, (byte) 5));
+                                        m8 m8Var4 = i18Var2.x1;
+                                        if (m8Var4 != null && m8Var4.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 4:
+                                        i18Var2.C0(null, true);
+                                        i18Var2.J0((w96) o54Var2);
+                                        m8 m8Var5 = i18Var2.x1;
+                                        if (m8Var5 != null && m8Var5.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 5:
+                                        if (o54Var2 instanceof t8b) {
+                                            ((t8b) o54Var2).r(true);
+                                        } else if (o54Var2 instanceof g89) {
+                                            ((g89) o54Var2).r(true);
+                                        } else if (o54Var2 instanceof fu9) {
+                                            fu9 fu9Var = (fu9) o54Var2;
+                                            fu9Var.t0 = !fu9Var.t0;
+                                            fu9Var.invalidate();
+                                        } else {
+                                            ((ce8) o54Var2).r(true);
+                                        }
+                                        m8 m8Var6 = i18Var2.x1;
+                                        if (m8Var6 != null && m8Var6.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    case 6:
+                                        o54Var2.bringToFront();
+                                        m8 m8Var7 = i18Var2.x1;
+                                        if (m8Var7 != null && m8Var7.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        d18 d18Var2 = i18Var2.H0;
+                                        if (o54Var2 != null) {
+                                            PointF P0 = i18Var2.P0(o54Var2);
+                                            if (o54Var2 instanceof t8b) {
+                                                o54 t8bVar = new t8b(i18Var2.getContext(), (t8b) o54Var2, P0);
+                                                t8bVar.setDelegate(i18Var2);
+                                                d18Var2.addView(t8bVar);
+                                                i18Var2.c0();
+                                                sqbVar = t8bVar;
+                                            } else if (o54Var2 instanceof sqb) {
+                                                sqb sqbVar2 = new sqb(i18Var2.getContext(), (sqb) o54Var2, P0);
+                                                sqbVar2.setDelegate(i18Var2);
+                                                sqbVar2.setMaxWidth(i18Var2.H1 - gl.M(32.0f));
+                                                d18Var2.addView(sqbVar2, rxe.c(-2.0f, -2));
+                                                i18Var2.c0();
+                                                sqbVar = sqbVar2;
+                                            }
+                                            i18Var2.A0(sqbVar);
+                                            i18Var2.C0(null, true);
+                                            i18Var2.a0(sqbVar);
+                                        }
+                                        m8 m8Var8 = i18Var2.x1;
+                                        if (m8Var8 != null && m8Var8.isShowing()) {
+                                            i18Var2.x1.d(true);
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                    }
+                    linearLayout.addView(textView2, rxe.o(-2, 44));
+                } else if (o54Var instanceof zg6) {
+                    TextView d0 = i18Var.d0(1, ue6.M0(2131747389, null));
+                    d0.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public final void onClick(View view) {
+                            sqb sqbVar;
+                            byte b2 = r3;
+                            o54 o54Var2 = o54Var;
+                            i18 i18Var2 = i18Var;
+                            switch (b2) {
+                                case 0:
+                                    if (o54Var2 instanceof fu9) {
+                                        hgb hgbVar = ((vfb) i18Var2).u2.d1;
+                                        if (hgbVar != null) {
+                                            hgbVar.B();
+                                        }
+                                    } else {
+                                        i18Var2.B0(o54Var2);
+                                    }
+                                    m8 m8Var = i18Var2.x1;
+                                    if (m8Var != null && m8Var.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    try {
+                                        ((sqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
+                                    } catch (Exception e) {
+                                        zd4.g(e, true);
+                                    }
+                                    m8 m8Var2 = i18Var2.x1;
+                                    if (m8Var2 != null && m8Var2.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 2:
+                                    i18Var2.C0(o54Var2, true);
+                                    i18Var2.o0();
+                                    m8 m8Var3 = i18Var2.x1;
+                                    if (m8Var3 != null && m8Var3.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 3:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.K0((zg6) o54Var2, new td7(i18Var2, o54Var2, (byte) 5));
+                                    m8 m8Var4 = i18Var2.x1;
+                                    if (m8Var4 != null && m8Var4.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 4:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.J0((w96) o54Var2);
+                                    m8 m8Var5 = i18Var2.x1;
+                                    if (m8Var5 != null && m8Var5.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 5:
+                                    if (o54Var2 instanceof t8b) {
+                                        ((t8b) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof g89) {
+                                        ((g89) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof fu9) {
+                                        fu9 fu9Var = (fu9) o54Var2;
+                                        fu9Var.t0 = !fu9Var.t0;
+                                        fu9Var.invalidate();
+                                    } else {
+                                        ((ce8) o54Var2).r(true);
+                                    }
+                                    m8 m8Var6 = i18Var2.x1;
+                                    if (m8Var6 != null && m8Var6.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 6:
+                                    o54Var2.bringToFront();
+                                    m8 m8Var7 = i18Var2.x1;
+                                    if (m8Var7 != null && m8Var7.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    d18 d18Var2 = i18Var2.H0;
+                                    if (o54Var2 != null) {
+                                        PointF P0 = i18Var2.P0(o54Var2);
+                                        if (o54Var2 instanceof t8b) {
+                                            o54 t8bVar = new t8b(i18Var2.getContext(), (t8b) o54Var2, P0);
+                                            t8bVar.setDelegate(i18Var2);
+                                            d18Var2.addView(t8bVar);
+                                            i18Var2.c0();
+                                            sqbVar = t8bVar;
+                                        } else if (o54Var2 instanceof sqb) {
+                                            sqb sqbVar2 = new sqb(i18Var2.getContext(), (sqb) o54Var2, P0);
+                                            sqbVar2.setDelegate(i18Var2);
+                                            sqbVar2.setMaxWidth(i18Var2.H1 - gl.M(32.0f));
+                                            d18Var2.addView(sqbVar2, rxe.c(-2.0f, -2));
+                                            i18Var2.c0();
+                                            sqbVar = sqbVar2;
+                                        }
+                                        i18Var2.A0(sqbVar);
+                                        i18Var2.C0(null, true);
+                                        i18Var2.a0(sqbVar);
+                                    }
+                                    m8 m8Var8 = i18Var2.x1;
+                                    if (m8Var8 != null && m8Var8.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    linearLayout.addView(d0, rxe.o(-2, 44));
+                } else if (o54Var instanceof w96) {
+                    TextView d02 = i18Var.d0(1, ue6.M0(2131747389, null));
+                    d02.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public final void onClick(View view) {
+                            sqb sqbVar;
+                            byte b2 = r3;
+                            o54 o54Var2 = o54Var;
+                            i18 i18Var2 = i18Var;
+                            switch (b2) {
+                                case 0:
+                                    if (o54Var2 instanceof fu9) {
+                                        hgb hgbVar = ((vfb) i18Var2).u2.d1;
+                                        if (hgbVar != null) {
+                                            hgbVar.B();
+                                        }
+                                    } else {
+                                        i18Var2.B0(o54Var2);
+                                    }
+                                    m8 m8Var = i18Var2.x1;
+                                    if (m8Var != null && m8Var.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    try {
+                                        ((sqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
+                                    } catch (Exception e) {
+                                        zd4.g(e, true);
+                                    }
+                                    m8 m8Var2 = i18Var2.x1;
+                                    if (m8Var2 != null && m8Var2.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 2:
+                                    i18Var2.C0(o54Var2, true);
+                                    i18Var2.o0();
+                                    m8 m8Var3 = i18Var2.x1;
+                                    if (m8Var3 != null && m8Var3.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 3:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.K0((zg6) o54Var2, new td7(i18Var2, o54Var2, (byte) 5));
+                                    m8 m8Var4 = i18Var2.x1;
+                                    if (m8Var4 != null && m8Var4.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 4:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.J0((w96) o54Var2);
+                                    m8 m8Var5 = i18Var2.x1;
+                                    if (m8Var5 != null && m8Var5.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 5:
+                                    if (o54Var2 instanceof t8b) {
+                                        ((t8b) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof g89) {
+                                        ((g89) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof fu9) {
+                                        fu9 fu9Var = (fu9) o54Var2;
+                                        fu9Var.t0 = !fu9Var.t0;
+                                        fu9Var.invalidate();
+                                    } else {
+                                        ((ce8) o54Var2).r(true);
+                                    }
+                                    m8 m8Var6 = i18Var2.x1;
+                                    if (m8Var6 != null && m8Var6.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 6:
+                                    o54Var2.bringToFront();
+                                    m8 m8Var7 = i18Var2.x1;
+                                    if (m8Var7 != null && m8Var7.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    d18 d18Var2 = i18Var2.H0;
+                                    if (o54Var2 != null) {
+                                        PointF P0 = i18Var2.P0(o54Var2);
+                                        if (o54Var2 instanceof t8b) {
+                                            o54 t8bVar = new t8b(i18Var2.getContext(), (t8b) o54Var2, P0);
+                                            t8bVar.setDelegate(i18Var2);
+                                            d18Var2.addView(t8bVar);
+                                            i18Var2.c0();
+                                            sqbVar = t8bVar;
+                                        } else if (o54Var2 instanceof sqb) {
+                                            sqb sqbVar2 = new sqb(i18Var2.getContext(), (sqb) o54Var2, P0);
+                                            sqbVar2.setDelegate(i18Var2);
+                                            sqbVar2.setMaxWidth(i18Var2.H1 - gl.M(32.0f));
+                                            d18Var2.addView(sqbVar2, rxe.c(-2.0f, -2));
+                                            i18Var2.c0();
+                                            sqbVar = sqbVar2;
+                                        }
+                                        i18Var2.A0(sqbVar);
+                                        i18Var2.C0(null, true);
+                                        i18Var2.a0(sqbVar);
+                                    }
+                                    m8 m8Var8 = i18Var2.x1;
+                                    if (m8Var8 != null && m8Var8.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    linearLayout.addView(d02, rxe.o(-2, 44));
+                }
+                if ((o54Var instanceof t8b) || (o54Var instanceof fu9) || (o54Var instanceof ce8) || (o54Var instanceof g89)) {
+                    TextView d03 = i18Var.d0(4, ue6.M0(2131750642, null));
+                    d03.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public final void onClick(View view) {
+                            sqb sqbVar;
+                            byte b2 = r3;
+                            o54 o54Var2 = o54Var;
+                            i18 i18Var2 = i18Var;
+                            switch (b2) {
+                                case 0:
+                                    if (o54Var2 instanceof fu9) {
+                                        hgb hgbVar = ((vfb) i18Var2).u2.d1;
+                                        if (hgbVar != null) {
+                                            hgbVar.B();
+                                        }
+                                    } else {
+                                        i18Var2.B0(o54Var2);
+                                    }
+                                    m8 m8Var = i18Var2.x1;
+                                    if (m8Var != null && m8Var.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    try {
+                                        ((sqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
+                                    } catch (Exception e) {
+                                        zd4.g(e, true);
+                                    }
+                                    m8 m8Var2 = i18Var2.x1;
+                                    if (m8Var2 != null && m8Var2.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 2:
+                                    i18Var2.C0(o54Var2, true);
+                                    i18Var2.o0();
+                                    m8 m8Var3 = i18Var2.x1;
+                                    if (m8Var3 != null && m8Var3.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 3:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.K0((zg6) o54Var2, new td7(i18Var2, o54Var2, (byte) 5));
+                                    m8 m8Var4 = i18Var2.x1;
+                                    if (m8Var4 != null && m8Var4.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 4:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.J0((w96) o54Var2);
+                                    m8 m8Var5 = i18Var2.x1;
+                                    if (m8Var5 != null && m8Var5.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 5:
+                                    if (o54Var2 instanceof t8b) {
+                                        ((t8b) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof g89) {
+                                        ((g89) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof fu9) {
+                                        fu9 fu9Var = (fu9) o54Var2;
+                                        fu9Var.t0 = !fu9Var.t0;
+                                        fu9Var.invalidate();
+                                    } else {
+                                        ((ce8) o54Var2).r(true);
+                                    }
+                                    m8 m8Var6 = i18Var2.x1;
+                                    if (m8Var6 != null && m8Var6.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 6:
+                                    o54Var2.bringToFront();
+                                    m8 m8Var7 = i18Var2.x1;
+                                    if (m8Var7 != null && m8Var7.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    d18 d18Var2 = i18Var2.H0;
+                                    if (o54Var2 != null) {
+                                        PointF P0 = i18Var2.P0(o54Var2);
+                                        if (o54Var2 instanceof t8b) {
+                                            o54 t8bVar = new t8b(i18Var2.getContext(), (t8b) o54Var2, P0);
+                                            t8bVar.setDelegate(i18Var2);
+                                            d18Var2.addView(t8bVar);
+                                            i18Var2.c0();
+                                            sqbVar = t8bVar;
+                                        } else if (o54Var2 instanceof sqb) {
+                                            sqb sqbVar2 = new sqb(i18Var2.getContext(), (sqb) o54Var2, P0);
+                                            sqbVar2.setDelegate(i18Var2);
+                                            sqbVar2.setMaxWidth(i18Var2.H1 - gl.M(32.0f));
+                                            d18Var2.addView(sqbVar2, rxe.c(-2.0f, -2));
+                                            i18Var2.c0();
+                                            sqbVar = sqbVar2;
+                                        }
+                                        i18Var2.A0(sqbVar);
+                                        i18Var2.C0(null, true);
+                                        i18Var2.a0(sqbVar);
+                                    }
+                                    m8 m8Var8 = i18Var2.x1;
+                                    if (m8Var8 != null && m8Var8.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    linearLayout.addView(d03, rxe.o(-2, 44));
+                }
+                boolean z2 = o54Var instanceof ce8;
+                if (d18Var.indexOfChild(o54Var) != d18Var.getChildCount() - 1 && !(o54Var instanceof g89)) {
+                    TextView textView3 = new TextView(i18Var.getContext());
+                    xtb.X(textView3, zsb.E8, un5Var);
+                    textView3.setLines(1);
+                    textView3.setSingleLine();
+                    textView3.setEllipsize(TextUtils.TruncateAt.END);
+                    textView3.setGravity(16);
+                    textView3.setTypeface(gl.o());
+                    textView3.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
+                    textView3.setTextSize(1, 14.0f);
+                    textView3.setTag(2);
+                    textView3.setText(ue6.M0(2131747394, null));
+                    textView3.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public final void onClick(View view) {
+                            sqb sqbVar;
+                            byte b2 = r3;
+                            o54 o54Var2 = o54Var;
+                            i18 i18Var2 = i18Var;
+                            switch (b2) {
+                                case 0:
+                                    if (o54Var2 instanceof fu9) {
+                                        hgb hgbVar = ((vfb) i18Var2).u2.d1;
+                                        if (hgbVar != null) {
+                                            hgbVar.B();
+                                        }
+                                    } else {
+                                        i18Var2.B0(o54Var2);
+                                    }
+                                    m8 m8Var = i18Var2.x1;
+                                    if (m8Var != null && m8Var.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    try {
+                                        ((sqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
+                                    } catch (Exception e) {
+                                        zd4.g(e, true);
+                                    }
+                                    m8 m8Var2 = i18Var2.x1;
+                                    if (m8Var2 != null && m8Var2.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 2:
+                                    i18Var2.C0(o54Var2, true);
+                                    i18Var2.o0();
+                                    m8 m8Var3 = i18Var2.x1;
+                                    if (m8Var3 != null && m8Var3.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 3:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.K0((zg6) o54Var2, new td7(i18Var2, o54Var2, (byte) 5));
+                                    m8 m8Var4 = i18Var2.x1;
+                                    if (m8Var4 != null && m8Var4.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 4:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.J0((w96) o54Var2);
+                                    m8 m8Var5 = i18Var2.x1;
+                                    if (m8Var5 != null && m8Var5.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 5:
+                                    if (o54Var2 instanceof t8b) {
+                                        ((t8b) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof g89) {
+                                        ((g89) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof fu9) {
+                                        fu9 fu9Var = (fu9) o54Var2;
+                                        fu9Var.t0 = !fu9Var.t0;
+                                        fu9Var.invalidate();
+                                    } else {
+                                        ((ce8) o54Var2).r(true);
+                                    }
+                                    m8 m8Var6 = i18Var2.x1;
+                                    if (m8Var6 != null && m8Var6.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 6:
+                                    o54Var2.bringToFront();
+                                    m8 m8Var7 = i18Var2.x1;
+                                    if (m8Var7 != null && m8Var7.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    d18 d18Var2 = i18Var2.H0;
+                                    if (o54Var2 != null) {
+                                        PointF P0 = i18Var2.P0(o54Var2);
+                                        if (o54Var2 instanceof t8b) {
+                                            o54 t8bVar = new t8b(i18Var2.getContext(), (t8b) o54Var2, P0);
+                                            t8bVar.setDelegate(i18Var2);
+                                            d18Var2.addView(t8bVar);
+                                            i18Var2.c0();
+                                            sqbVar = t8bVar;
+                                        } else if (o54Var2 instanceof sqb) {
+                                            sqb sqbVar2 = new sqb(i18Var2.getContext(), (sqb) o54Var2, P0);
+                                            sqbVar2.setDelegate(i18Var2);
+                                            sqbVar2.setMaxWidth(i18Var2.H1 - gl.M(32.0f));
+                                            d18Var2.addView(sqbVar2, rxe.c(-2.0f, -2));
+                                            i18Var2.c0();
+                                            sqbVar = sqbVar2;
+                                        }
+                                        i18Var2.A0(sqbVar);
+                                        i18Var2.C0(null, true);
+                                        i18Var2.a0(sqbVar);
+                                    }
+                                    m8 m8Var8 = i18Var2.x1;
+                                    if (m8Var8 != null && m8Var8.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    linearLayout.addView(textView3, rxe.o(-2, 44));
+                } else if (!(o54Var instanceof yc1) && !z2 && !z && !(o54Var instanceof fu9) && !(o54Var instanceof zg6) && !(o54Var instanceof j2d) && !(o54Var instanceof w96) && !(o54Var instanceof g89)) {
+                    TextView textView4 = new TextView(i18Var.getContext());
+                    xtb.X(textView4, zsb.E8, un5Var);
+                    textView4.setLines(1);
+                    textView4.setSingleLine();
+                    textView4.setEllipsize(TextUtils.TruncateAt.END);
+                    textView4.setGravity(16);
+                    textView4.setTypeface(gl.o());
+                    textView4.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
+                    textView4.setTextSize(1, 14.0f);
+                    textView4.setTag(2);
+                    textView4.setText(ue6.M0(2131747390, "PaintDuplicate"));
+                    textView4.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public final void onClick(View view) {
+                            sqb sqbVar;
+                            byte b2 = r3;
+                            o54 o54Var2 = o54Var;
+                            i18 i18Var2 = i18Var;
+                            switch (b2) {
+                                case 0:
+                                    if (o54Var2 instanceof fu9) {
+                                        hgb hgbVar = ((vfb) i18Var2).u2.d1;
+                                        if (hgbVar != null) {
+                                            hgbVar.B();
+                                        }
+                                    } else {
+                                        i18Var2.B0(o54Var2);
+                                    }
+                                    m8 m8Var = i18Var2.x1;
+                                    if (m8Var != null && m8Var.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    try {
+                                        ((sqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
+                                    } catch (Exception e) {
+                                        zd4.g(e, true);
+                                    }
+                                    m8 m8Var2 = i18Var2.x1;
+                                    if (m8Var2 != null && m8Var2.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 2:
+                                    i18Var2.C0(o54Var2, true);
+                                    i18Var2.o0();
+                                    m8 m8Var3 = i18Var2.x1;
+                                    if (m8Var3 != null && m8Var3.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 3:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.K0((zg6) o54Var2, new td7(i18Var2, o54Var2, (byte) 5));
+                                    m8 m8Var4 = i18Var2.x1;
+                                    if (m8Var4 != null && m8Var4.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 4:
+                                    i18Var2.C0(null, true);
+                                    i18Var2.J0((w96) o54Var2);
+                                    m8 m8Var5 = i18Var2.x1;
+                                    if (m8Var5 != null && m8Var5.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 5:
+                                    if (o54Var2 instanceof t8b) {
+                                        ((t8b) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof g89) {
+                                        ((g89) o54Var2).r(true);
+                                    } else if (o54Var2 instanceof fu9) {
+                                        fu9 fu9Var = (fu9) o54Var2;
+                                        fu9Var.t0 = !fu9Var.t0;
+                                        fu9Var.invalidate();
+                                    } else {
+                                        ((ce8) o54Var2).r(true);
+                                    }
+                                    m8 m8Var6 = i18Var2.x1;
+                                    if (m8Var6 != null && m8Var6.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                case 6:
+                                    o54Var2.bringToFront();
+                                    m8 m8Var7 = i18Var2.x1;
+                                    if (m8Var7 != null && m8Var7.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    d18 d18Var2 = i18Var2.H0;
+                                    if (o54Var2 != null) {
+                                        PointF P0 = i18Var2.P0(o54Var2);
+                                        if (o54Var2 instanceof t8b) {
+                                            o54 t8bVar = new t8b(i18Var2.getContext(), (t8b) o54Var2, P0);
+                                            t8bVar.setDelegate(i18Var2);
+                                            d18Var2.addView(t8bVar);
+                                            i18Var2.c0();
+                                            sqbVar = t8bVar;
+                                        } else if (o54Var2 instanceof sqb) {
+                                            sqb sqbVar2 = new sqb(i18Var2.getContext(), (sqb) o54Var2, P0);
+                                            sqbVar2.setDelegate(i18Var2);
+                                            sqbVar2.setMaxWidth(i18Var2.H1 - gl.M(32.0f));
+                                            d18Var2.addView(sqbVar2, rxe.c(-2.0f, -2));
+                                            i18Var2.c0();
+                                            sqbVar = sqbVar2;
+                                        }
+                                        i18Var2.A0(sqbVar);
+                                        i18Var2.C0(null, true);
+                                        i18Var2.a0(sqbVar);
+                                    }
+                                    m8 m8Var8 = i18Var2.x1;
+                                    if (m8Var8 != null && m8Var8.isShowing()) {
+                                        i18Var2.x1.d(true);
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    linearLayout.addView(textView4, rxe.o(-2, 44));
+                }
+                for (int i4 = 0; i4 < linearLayout.getChildCount(); i4++) {
+                    View childAt = linearLayout.getChildAt(i4);
+                    int i5 = zsb.i6;
+                    int v0 = zsb.v0(i5, un5Var);
+                    int i6 = 8;
+                    if (i4 == 0) {
+                        i = 8;
+                    } else {
+                        i = 0;
+                    }
+                    if (i4 == linearLayout.getChildCount() - 1) {
+                        i2 = 8;
+                    } else {
+                        i2 = 0;
+                    }
+                    if (i4 == linearLayout.getChildCount() - 1) {
+                        i3 = 8;
+                    } else {
+                        i3 = 0;
+                    }
+                    if (i4 != 0) {
+                        i6 = 0;
+                    }
+                    xtb.R(childAt, zsb.a0(v0, i, i2, i3, i6), null, xtb.M(i5), un5Var);
+                }
+                i18Var.y1.addView(linearLayout);
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) linearLayout.getLayoutParams();
+                layoutParams.width = -2;
+                layoutParams.height = -2;
+                linearLayout.setLayoutParams(layoutParams);
+                return;
         }
-        float e = this.x.e(false, f);
-        float e2 = this.y.e(false, this.G);
-        float e3 = this.E.e(false, this.H);
-        boolean z = this.h;
-        float f2 = this.n;
-        if (z) {
-            if (f2 != 1.0f) {
-                this.n = uv6.A((float) min, 200.0f, f2, 1.0f);
-                invalidate();
-            }
-        } else if (f2 != 0.0f) {
-            this.n = dp1.x((float) min, 200.0f, f2, 0.0f);
-            invalidate();
-        }
-        boolean z2 = this.f;
-        float f3 = this.r;
-        if (z2) {
-            if (f3 != 1.0f) {
-                this.r = uv6.A((float) min, 200.0f, f3, 1.0f);
-                invalidate();
-            }
-        } else if (f3 != 0.0f) {
-            this.r = dp1.x((float) min, 200.0f, f3, 0.0f);
-            invalidate();
-        }
-        RectF rectF = this.e;
-        float height = rectF.height();
-        int M = hl.M(16.0f);
-        int M2 = hl.M(3.0f);
-        int M3 = hl.M(3.0f);
-        this.c.rewind();
-        this.c.moveTo(0.0f, 0.0f);
-        RectF rectF2 = hl.P;
-        int i = -M3;
-        int i2 = -M;
-        rectF2.set(hl.V1(this.r, i, i2), 0.0f, hl.V1(this.r, M3, M), hl.V1(this.r, M3, M) << 1);
-        this.c.arcTo(rectF2, -90.0f, 90.0f);
-        this.c.lineTo(hl.V1(this.r, M3, M2), height);
-        rectF2.set(hl.V1(this.r, i, -M2), height - (M2 << 1), hl.V1(this.r, M3, M2), height);
-        this.c.arcTo(rectF2, 0.0f, 180.0f);
-        float f4 = M;
-        this.c.lineTo(hl.V1(this.r, i, i2), f4);
-        rectF2.set(hl.V1(this.r, i, i2), 0.0f, hl.V1(this.r, M3, M), M << 1);
-        this.c.arcTo(rectF2, -180.0f, 90.0f);
-        this.c.close();
-        if (this.n != 0.0f) {
-            rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.saveLayerAlpha(rectF2, (int) ((1.0f - this.n) * 255.0f), 31);
-        }
-        canvas.save();
-        v43 v43Var = v43.f;
-        canvas.translate(v43Var.getInterpolation(this.r) * hl.M(32.0f), rectF.top);
-        canvas.drawPath(this.c, this.a);
-        canvas.restore();
-        float f5 = (e - e2) / (e3 - e2);
-        float f6 = M2 * 1.5f;
-        a(v43Var.getInterpolation(this.r) * hl.M(32.0f), xxe.a(se4.A(1.0f, f5, rectF.height(), rectF.top), rectF.top + f4, rectF.bottom - Math.min(f6, f4)), hl.S1(hl.M(12.0f), hl.S1(Math.min(f6, f4), f4, f5), this.r), canvas, false);
-        if (this.K && this.r != 0.0f && this.w && this.F != null) {
-            ee9 ee9Var = this.F;
-            float f7 = ee9Var.c.g.a;
-            a(getWidth() / 2.0f, getHeight() / 2.0f, ee9Var.getCurrentBrush().g() * b00.x(f7, 0.043945312f, e, 0.00390625f * f7) * this.F.getCurrentBrush().f(), canvas, true);
-        }
-        if (this.n != 0.0f) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int height = (int) (getHeight() * 0.3f);
-        this.e.set(0.0f, (getHeight() - height) / 2.0f, hl.M(32.0f), (getHeight() + height) / 2.0f);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean onTouchEvent = ((GestureDetector) this.d.b).onTouchEvent(motionEvent);
-        if (motionEvent.getActionMasked() != 1 && motionEvent.getActionMasked() != 3) {
-            return onTouchEvent;
-        }
-        this.f = false;
-        invalidate();
-        return onTouchEvent;
-    }
-
-    public void setBrushWeight(float f) {
-        this.I.c = f;
-        invalidate();
-    }
-
-    public void setColorSwatch(fkb fkbVar) {
-        this.I = fkbVar;
-        invalidate();
-    }
-
-    public void setDrawCenter(boolean z) {
-        this.K = z;
-        invalidate();
-    }
-
-    public void setOnUpdate(Runnable runnable) {
-        this.J = runnable;
-    }
-
-    public void setRenderView(ee9 ee9Var) {
-        this.F = ee9Var;
-    }
-
-    public void setShowPreview(boolean z) {
-        this.w = z;
-        invalidate();
-    }
-
-    public void setValueOverride(j08 j08Var) {
-        this.L = j08Var;
-        invalidate();
-    }
-
-    public void setViewHidden(boolean z) {
-        this.h = z;
-        invalidate();
     }
 }

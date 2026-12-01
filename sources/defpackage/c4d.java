@@ -1,16 +1,21 @@
 package defpackage;
 
-import java.util.Set;
-public final class c4d {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Set d;
+import j$.util.function.IntUnaryOperator$CC;
+import java.util.function.IntUnaryOperator;
+public final class c4d implements IntUnaryOperator {
+    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
+    }
 
-    public c4d(String str, int i, String str2, Set set) {
-        this.b = i;
-        this.a = str;
-        this.c = str2;
-        this.d = set;
+    @Override
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
+    }
+
+    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
     }
 }

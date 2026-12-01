@@ -1,62 +1,83 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class rk6 extends c4 {
-    public static final Parcelable.Creator<rk6> CREATOR = new i9f((byte) 20);
-    public ArrayList E;
-    public String F;
-    public String G;
-    public ArrayList H;
-    public boolean I;
-    public ArrayList J;
-    public ArrayList K;
-    public ArrayList L;
-    public pk6 M;
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public String s;
-    public int w;
-    public ArrayList x;
-    public mvb y;
+import android.content.SharedPreferences;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.concurrent.CancellationException;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+public final class rk6 implements nz2, OnSuccessListener, OnFailureListener {
+    public final wk6 a;
+
+    public rk6(wk6 wk6Var) {
+        this.a = wk6Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.l(parcel, 4, this.c);
-        u2f.l(parcel, 5, this.d);
-        u2f.l(parcel, 6, this.e);
-        u2f.l(parcel, 7, this.f);
-        u2f.l(parcel, 8, this.h);
-        u2f.l(parcel, 9, this.n);
-        u2f.l(parcel, 10, this.r);
-        u2f.l(parcel, 11, this.s);
-        int i2 = this.w;
-        u2f.q(parcel, 12, 4);
-        parcel.writeInt(i2);
-        u2f.p(parcel, 13, this.x);
-        u2f.k(parcel, 14, this.y, i);
-        u2f.p(parcel, 15, this.E);
-        u2f.l(parcel, 16, this.F);
-        u2f.l(parcel, 17, this.G);
-        u2f.p(parcel, 18, this.H);
-        boolean z = this.I;
-        u2f.q(parcel, 19, 4);
-        parcel.writeInt(z ? 1 : 0);
-        u2f.p(parcel, 20, this.J);
-        u2f.p(parcel, 21, this.K);
-        u2f.p(parcel, 22, this.L);
-        u2f.k(parcel, 23, this.M, i);
-        u2f.s(parcel, r);
+    public final void l(kz2 kz2Var) {
+        wk6 wk6Var = this.a;
+        wk6Var.L = true;
+        String str = kz2Var.c;
+        wk6Var.a.setText(str);
+        wk6Var.u(str, kz2Var);
+        wk6Var.G = kz2Var;
+        wk6Var.F = (byte) 0;
+        wk6Var.L = false;
+        SharedPreferences.Editor edit = fg7.e1().edit();
+        edit.putString("phone_code_last_matched_" + kz2Var.c, kz2Var.d).apply();
+        gl.e3(new lk6(wk6Var, (byte) 4), 300L);
+        tk6 tk6Var = wk6Var.b;
+        tk6Var.requestFocus();
+        tk6Var.setSelection(tk6Var.length());
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        int i;
+        wk6 wk6Var = this.a;
+        xk6 xk6Var = wk6Var.h0;
+        if (!wk6Var.a0) {
+            if (exc instanceof ConnectionsManager.RequestException) {
+                String message = exc.getMessage();
+                if (message != null) {
+                    if (message.contains("SESSION_PASSWORD_NEEDED")) {
+                        TL_account.getPassword getpassword = new TL_account.getPassword();
+                        i = ((e) xk6Var).currentAccount;
+                        ConnectionsManager.getInstance(i).sendRequest(getpassword, new qk6(wk6Var, (byte) 1), 10);
+                        return;
+                    }
+                    boolean z = r11.a;
+                    new p31(xk6Var.a0, null).f0(message, false);
+                }
+            } else if (!(exc instanceof CancellationException)) {
+                zd4.g(exc, true);
+            }
+            if (wk6Var.o()) {
+                wk6Var.t(false);
+            }
+        }
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
+        wk6 wk6Var = this.a;
+        xk6 xk6Var = wk6Var.h0;
+        if (wk6Var.a0) {
+            return;
+        }
+        if (auth_authorization instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+            TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) auth_authorization).terms_of_service;
+            if (tL_help_termsOfService != null) {
+                xk6Var.s0 = tL_help_termsOfService;
+            }
+            xk6Var.I1(5, true, et2.l("fromFirebasePhoneNumberVerification", true), false);
+        } else if (auth_authorization instanceof TLRPC.TL_auth_authorization) {
+            xk6Var.B1((TLRPC.TL_auth_authorization) auth_authorization, false);
+        } else {
+            wk6Var.t(false);
+        }
     }
 }

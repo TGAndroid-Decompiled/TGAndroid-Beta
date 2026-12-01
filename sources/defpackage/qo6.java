@@ -1,50 +1,20 @@
 package defpackage;
+public final class qo6 extends zwb {
+    public final iw6 e;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public interface qo6 {
-    void a(int i, r43 r43Var, long j, int i2);
+    public qo6(iw6 iw6Var) {
+        this.e = iw6Var;
+    }
 
-    void b(int i, int i2, int i3, long j);
+    @Override
+    public final ywb m(int i, ywb ywbVar, long j) {
+        ywbVar.b(ywb.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        ywbVar.j = true;
+        return ywbVar;
+    }
 
-    void c(int i);
-
-    void d();
-
-    void e(int i, long j);
-
-    int f();
-
-    void flush();
-
-    int g(MediaCodec.BufferInfo bufferInfo);
-
-    ByteBuffer getInputBuffer(int i);
-
-    ByteBuffer getOutputBuffer(int i);
-
-    MediaFormat getOutputFormat();
-
-    boolean h(h44 h44Var);
-
-    void i(gvb gvbVar);
-
-    void j(int i);
-
-    void k(Surface surface);
-
-    void l(ArrayList arrayList);
-
-    void m(ip6 ip6Var, Handler handler);
-
-    void n(ArrayList arrayList);
-
-    void release();
-
-    void setParameters(Bundle bundle);
+    @Override
+    public final int o() {
+        return 1;
+    }
 }

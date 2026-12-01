@@ -1,17 +1,52 @@
 package defpackage;
-public final class hk2 extends hl6 {
-    public final byte g;
-    public String h;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hk2 extends c4 {
+    public static final Parcelable.Creator<hk2> CREATOR = new p07((byte) 28);
+    public final int a;
+    public final String b;
+
+    public hk2(int i, String str) {
+        this.a = i;
+        this.b = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof hk2)) {
+            return false;
+        }
+        hk2 hk2Var = (hk2) obj;
+        if (hk2Var.a == this.a && o0f.a(hk2Var.b, this.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        String str = this.b;
+        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(":");
+        sb.append(str);
+        return sb.toString();
+    }
 
     @Override
-    public final void a(yud yudVar) {
-        switch (this.g) {
-            case 0:
-                yudVar.c(this);
-                return;
-            default:
-                yudVar.q(this);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u3f.l(parcel, 2, this.b);
+        u3f.s(parcel, r);
     }
 }

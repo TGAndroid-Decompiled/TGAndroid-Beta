@@ -1,50 +1,72 @@
 package defpackage;
 
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
-public final class xn3 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
+import android.media.AudioRecord;
+import java.util.Arrays;
+public final class xn3 {
+    public final Object a = new Object();
+    public byte[] b = new byte[320000];
+    public int c;
+    public boolean d;
+    public AudioRecord e;
+    public Thread f;
+    public volatile dp3 g;
+    public double h;
+    public int i;
 
-    public xn3(yn3 yn3Var, boolean z, float[] fArr, long j, int i) {
-        this.e = yn3Var;
-        this.d = z;
-        this.f = fArr;
-        this.c = j;
-        this.b = i;
+    public final void a(int i, byte[] bArr) {
+        synchronized (this.a) {
+            int i2 = this.c + i;
+            if (i2 > 19200000) {
+                return;
+            }
+            byte[] bArr2 = this.b;
+            if (i2 > bArr2.length) {
+                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
+                this.b = bArr2;
+            }
+            System.arraycopy(bArr, 0, bArr2, this.c, i);
+            this.c += i;
+            this.a.notifyAll();
+        }
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn3.run():void");
+    public final byte[] b(int i, int i2) {
+        byte[] copyOfRange;
+        synchronized (this.a) {
+            int max = Math.max(0, Math.min(i, this.c));
+            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
+        }
+        return copyOfRange;
     }
 
-    public xn3(uh7 uh7Var, long j, List list, boolean z, int i) {
-        this.e = uh7Var;
-        this.c = j;
-        this.f = list;
-        this.d = z;
-        this.b = i;
+    public final int c() {
+        int i;
+        synchronized (this.a) {
+            i = this.c;
+        }
+        return i;
     }
 
-    public xn3(uh7 uh7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = uh7Var;
-        this.d = z;
-        this.f = str;
-        this.c = j;
-        this.b = i;
-    }
-
-    public xn3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.f = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public final void d() {
+        synchronized (this.a) {
+            this.d = true;
+            this.a.notifyAll();
+        }
+        AudioRecord audioRecord = this.e;
+        if (audioRecord != null) {
+            try {
+                audioRecord.stop();
+            } catch (Exception unused) {
+            }
+            try {
+                Thread thread = this.f;
+                if (thread != null) {
+                    thread.join(300L);
+                }
+            } catch (InterruptedException unused2) {
+            }
+            this.e.release();
+            this.e = null;
+        }
     }
 }

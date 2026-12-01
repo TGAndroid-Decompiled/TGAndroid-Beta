@@ -1,17 +1,38 @@
 package defpackage;
 
-import android.os.Bundle;
-public abstract class l13 {
-    public final Bundle a;
-    public final Bundle b;
-    public final j5 c;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+public final class l13 implements Executor {
+    public final ExecutorService a;
+    public final Object b = new Object();
+    public Task c = Tasks.forResult(null);
 
-    public l13(Bundle bundle, Bundle bundle2, j5 j5Var) {
-        this.a = bundle;
-        this.b = bundle2;
-        this.c = j5Var;
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
-        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+    public l13(ExecutorService executorService) {
+        this.a = executorService;
+    }
+
+    public final Task a(Runnable runnable) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new sd(runnable, (byte) 6));
+            this.c = continueWithTask;
+        }
+        return continueWithTask;
+    }
+
+    public final Task b(zz2 zz2Var) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new ku2(zz2Var, (byte) 5));
+            this.c = continueWithTask;
+        }
+        return continueWithTask;
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

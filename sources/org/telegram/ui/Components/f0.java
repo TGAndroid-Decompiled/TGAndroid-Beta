@@ -17,9 +17,9 @@ public final class f0 extends EditTextBoldCursor {
         float rawX = obtain.getRawX();
         float rawY = obtain.getRawY();
         ThemeEditorView.EditorAlert editorAlert = this.N1.c;
-        int i = ThemeEditorView.EditorAlert.G1;
+        int i = ThemeEditorView.EditorAlert.C1;
         obtain.setLocation(rawX, rawY - editorAlert.b.getTranslationY());
-        editorAlert.m1.dispatchTouchEvent(obtain);
+        editorAlert.i1.dispatchTouchEvent(obtain);
         obtain.recycle();
         return super.dispatchTouchEvent(motionEvent);
     }

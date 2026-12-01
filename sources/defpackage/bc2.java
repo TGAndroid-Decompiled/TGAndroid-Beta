@@ -1,13 +1,21 @@
 package defpackage;
-
-import android.graphics.RectF;
-import android.text.StaticLayout;
-public final class bc2 {
-    public byte a;
-    public float b;
-    public float c;
-    public StaticLayout d;
-    public final RectF e = new RectF();
-    public w41 f;
-    public hf0 g;
+public final class bc2 extends ed3 {
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public int s;
+    public int t;
+    public int u;
+    public int v;
+    public boolean w;
 }

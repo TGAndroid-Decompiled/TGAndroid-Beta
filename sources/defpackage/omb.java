@@ -1,19 +1,46 @@
 package defpackage;
+public final class omb implements ppa, y94 {
+    public final byte a;
+    public final smb b;
 
-import android.graphics.Canvas;
-import android.view.View;
-public interface omb extends iqb {
-    int b();
+    public omb(smb smbVar, byte b) {
+        this.a = b;
+        this.b = smbVar;
+    }
 
-    void d(Canvas canvas, View view);
+    @Override
+    public final void D(float f, int i) {
+        byte b = this.a;
+    }
 
-    void h(View view);
+    @Override
+    public final int b() {
+        return this.b.b0;
+    }
 
-    void i(int i);
+    @Override
+    public final void v(int i, float f, float f2, z94 z94Var) {
+        byte b = this.a;
+        smb smbVar = this.b;
+        switch (b) {
+            case 1:
+                smbVar.G0();
+                return;
+            case 2:
+                smbVar.G0();
+                return;
+            default:
+                smbVar.X.setAlpha(f);
+                return;
+        }
+    }
 
-    void j(int i);
+    private final void a(float f, int i) {
+    }
 
-    void k(View view);
+    private final void c(float f, int i) {
+    }
 
-    void l(int i);
+    private final void d(float f, int i) {
+    }
 }

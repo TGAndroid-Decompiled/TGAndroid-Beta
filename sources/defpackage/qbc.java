@@ -1,41 +1,93 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class qbc {
-    public static final j6f a;
-    public static final sk6 b;
+import android.text.Layout;
+public final class qbc {
+    public String a;
+    public int b;
+    public boolean c;
+    public int d;
+    public boolean e;
+    public float k;
+    public String l;
+    public Layout.Alignment o;
+    public Layout.Alignment p;
+    public fqb r;
+    public String t;
+    public String u;
+    public String v;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public int j = -1;
+    public int m = -1;
+    public int n = -1;
+    public int q = -1;
+    public float s = Float.MAX_VALUE;
 
-    static {
-        h5f.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new j6f();
-        } else if (i >= 28) {
-            a = new tbc();
-        } else if (i >= 26) {
-            a = new tbc();
-        } else {
-            if (i >= 24) {
-                if (sbc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-                } else {
-                    a = new j6f();
-                }
+    public final void a(qbc qbcVar) {
+        int i;
+        Layout.Alignment alignment;
+        Layout.Alignment alignment2;
+        String str;
+        if (qbcVar != null) {
+            if (!this.c && qbcVar.c) {
+                this.b = qbcVar.b;
+                this.c = true;
             }
-            a = new j6f();
+            if (this.h == -1) {
+                this.h = qbcVar.h;
+            }
+            if (this.i == -1) {
+                this.i = qbcVar.i;
+            }
+            if (this.a == null && (str = qbcVar.a) != null) {
+                this.a = str;
+            }
+            if (this.f == -1) {
+                this.f = qbcVar.f;
+            }
+            if (this.g == -1) {
+                this.g = qbcVar.g;
+            }
+            if (this.n == -1) {
+                this.n = qbcVar.n;
+            }
+            if (this.o == null && (alignment2 = qbcVar.o) != null) {
+                this.o = alignment2;
+            }
+            if (this.p == null && (alignment = qbcVar.p) != null) {
+                this.p = alignment;
+            }
+            if (this.q == -1) {
+                this.q = qbcVar.q;
+            }
+            if (this.j == -1) {
+                this.j = qbcVar.j;
+                this.k = qbcVar.k;
+            }
+            if (this.r == null) {
+                this.r = qbcVar.r;
+            }
+            if (this.s == Float.MAX_VALUE) {
+                this.s = qbcVar.s;
+            }
+            if (this.t == null) {
+                this.t = qbcVar.t;
+            }
+            if (this.u == null) {
+                this.u = qbcVar.u;
+            }
+            if (this.v == null) {
+                this.v = qbcVar.v;
+            }
+            if (!this.e && qbcVar.e) {
+                this.d = qbcVar.d;
+                this.e = true;
+            }
+            if (this.m == -1 && (i = qbcVar.m) != -1) {
+                this.m = i;
+            }
         }
-        b = new sk6(16);
-        Trace.endSection();
-    }
-
-    public static android.graphics.Typeface a(android.content.Context r12, defpackage.ep4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.iq r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qbc.a(android.content.Context, ep4, android.content.res.Resources, int, java.lang.String, int, int, iq):android.graphics.Typeface");
-    }
-
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

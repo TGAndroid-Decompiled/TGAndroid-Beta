@@ -1,208 +1,161 @@
 package defpackage;
 
-import android.media.MediaCrypto;
-import android.media.MediaCryptoException;
-import android.media.MediaDrm;
-import android.os.Build;
-import j$.util.Objects;
-import java.nio.charset.StandardCharsets;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.UUID;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class ss4 implements o64 {
-    public static final oj4 d = new oj4((byte) 17);
-    public final UUID a;
-    public final MediaDrm b;
-    public int c;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class ss4 extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
+    public final ArrayList c;
+    public zf5 d;
+    public final ArrayList e;
+    public int f;
+    public int h;
+    public int n;
+    public final ts4 r;
 
-    public ss4(UUID uuid) {
-        UUID uuid2;
-        uuid.getClass();
-        u0f.e("Use C.CLEARKEY_UUID instead", !p51.c.equals(uuid));
-        this.a = uuid;
-        MediaDrm mediaDrm = new MediaDrm((Build.VERSION.SDK_INT >= 27 || !uuid.equals(p51.d)) ? uuid : uuid2);
-        this.b = mediaDrm;
-        this.c = 1;
-        if (p51.e.equals(uuid)) {
-            HashSet hashSet = mv6.a;
-            if ("ASUS_Z00AD".equals(Build.MODEL)) {
-                mediaDrm.setPropertyString("securityLevel", "L3");
+    public ss4(ts4 ts4Var, Context context) {
+        super(context);
+        this.r = ts4Var;
+        this.c = new ArrayList();
+        this.e = new ArrayList();
+        this.f = -1;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        int D;
+        byte b;
+        int i3;
+        byte b2;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - gl.M(26.0f);
+        int M2 = gl.M(10.0f);
+        int M3 = gl.M(10.0f);
+        byte b3 = 0;
+        if (!this.b) {
+            this.n = 0;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i4 >= childCount) {
+                break;
             }
-        }
-    }
-
-    @Override
-    public final Map b(byte[] bArr) {
-        return this.b.queryKeyStatus(bArr);
-    }
-
-    @Override
-    public final n64 d() {
-        MediaDrm.ProvisionRequest provisionRequest = this.b.getProvisionRequest();
-        return new n64(provisionRequest.getDefaultUrl(), provisionRequest.getData());
-    }
-
-    @Override
-    public final qs4 g(byte[] bArr) {
-        int i = Build.VERSION.SDK_INT;
-        UUID uuid = this.a;
-        if (i < 27 && Objects.equals(uuid, p51.d)) {
-            uuid = p51.c;
-        }
-        return new qs4(uuid, bArr);
-    }
-
-    @Override
-    public final byte[] h() {
-        return this.b.openSession();
-    }
-
-    @Override
-    public final void i(byte[] bArr, byte[] bArr2) {
-        this.b.restoreKeys(bArr, bArr2);
-    }
-
-    @Override
-    public final void k(byte[] bArr) {
-        this.b.closeSession(bArr);
-    }
-
-    @Override
-    public final byte[] l(byte[] bArr, byte[] bArr2) {
-        if (p51.d.equals(this.a) && Build.VERSION.SDK_INT < 27) {
-            try {
-                JSONObject jSONObject = new JSONObject(egc.r(bArr2));
-                StringBuilder sb = new StringBuilder("{\"keys\":[");
-                JSONArray jSONArray = jSONObject.getJSONArray("keys");
-                for (int i = 0; i < jSONArray.length(); i++) {
-                    if (i != 0) {
-                        sb.append(",");
-                    }
-                    JSONObject jSONObject2 = jSONArray.getJSONObject(i);
-                    sb.append("{\"k\":\"");
-                    sb.append(jSONObject2.getString("k").replace('-', '+').replace('_', '/'));
-                    sb.append("\",\"kid\":\"");
-                    sb.append(jSONObject2.getString("kid").replace('-', '+').replace('_', '/'));
-                    sb.append("\",\"kty\":\"");
-                    sb.append(jSONObject2.getString("kty"));
-                    sb.append("\"}");
-                }
-                sb.append("]}");
-                bArr2 = sb.toString().getBytes(StandardCharsets.UTF_8);
-            } catch (JSONException e) {
-                xjd.d("ClearKeyUtil", "Failed to adjust response data: ".concat(egc.r(bArr2)), e);
-            }
-        }
-        return this.b.provideKeyResponse(bArr, bArr2);
-    }
-
-    @Override
-    public final void m(final o15 o15Var) {
-        this.b.setOnEventListener(new MediaDrm.OnEventListener(this) {
-            @Override
-            public final void onEvent(MediaDrm mediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
-                d1 d1Var = ((ib3) o15Var.a).N;
-                d1Var.getClass();
-                d1Var.obtainMessage(i, bArr).sendToTarget();
-            }
-        });
-    }
-
-    @Override
-    public final void o(byte[] bArr) {
-        this.b.provideProvisionResponse(bArr);
-    }
-
-    @Override
-    public final synchronized void release() {
-        int i = this.c - 1;
-        this.c = i;
-        if (i == 0) {
-            this.b.release();
-        }
-    }
-
-    @Override
-    public final defpackage.m64 s(byte[] r18, java.util.List r19, int r20, java.util.HashMap r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ss4.s(byte[], java.util.List, int, java.util.HashMap):m64");
-    }
-
-    @Override
-    public final int t() {
-        return 2;
-    }
-
-    @Override
-    public final void u(byte[] bArr, sj8 sj8Var) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            try {
-                yz.x(this.b, bArr, sj8Var);
-            } catch (UnsupportedOperationException unused) {
-                xjd.f("FrameworkMediaDrm", "setLogSessionId failed.");
-            }
-        }
-    }
-
-    @Override
-    public final boolean w(String str, byte[] bArr) {
-        MediaCrypto mediaCrypto;
-        UUID uuid;
-        boolean equals;
-        int i = Build.VERSION.SDK_INT;
-        UUID uuid2 = this.a;
-        if (i >= 31) {
-            boolean equals2 = uuid2.equals(p51.e);
-            MediaDrm mediaDrm = this.b;
-            if (equals2) {
-                if (i < 37) {
-                    String propertyString = mediaDrm.getPropertyString("version");
-                    if (propertyString.startsWith("v5.") || propertyString.startsWith("14.") || propertyString.startsWith("15.") || propertyString.startsWith("16.0")) {
-                        equals = false;
-                    }
-                }
-                equals = true;
+            View childAt = getChildAt(i4);
+            if (!(childAt instanceof zf5)) {
+                b2 = b3;
             } else {
-                equals = uuid2.equals(p51.d);
-            }
-            if (equals) {
-                return yz.q(mediaDrm, str, mediaDrm.getSecurityLevel(bArr));
-            }
-        }
-        MediaCrypto mediaCrypto2 = null;
-        try {
-            try {
-                if (i < 27 && Objects.equals(uuid2, p51.d)) {
-                    uuid = p51.c;
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), 1073741824));
+                ArrayList arrayList2 = this.e;
+                boolean contains = arrayList2.contains(childAt);
+                if (!contains) {
+                    b2 = b3;
+                    if (childAt.getMeasuredWidth() + i5 > M) {
+                        M2 = jm9.v(8.0f, childAt.getMeasuredHeight(), M2);
+                        i5 = b2;
+                    }
                 } else {
-                    uuid = uuid2;
+                    b2 = b3;
                 }
-                mediaCrypto = new MediaCrypto(uuid, bArr);
-            } catch (Throwable th) {
-                th = th;
+                if (childAt.getMeasuredWidth() + i6 > M) {
+                    M3 = jm9.v(8.0f, childAt.getMeasuredHeight(), M3);
+                    i6 = b2;
+                }
+                int M4 = gl.M(13.0f) + i5;
+                if (!this.b) {
+                    if (contains) {
+                        childAt.setTranslationX(gl.M(13.0f) + i6);
+                        childAt.setTranslationY(M3);
+                    } else if (!arrayList2.isEmpty()) {
+                        float f = M4;
+                        if (childAt.getTranslationX() != f) {
+                            float[] fArr = new float[1];
+                            fArr[b2] = f;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, View.TRANSLATION_X, fArr));
+                        }
+                        float f2 = M2;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr2 = new float[1];
+                            fArr2[b2] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, View.TRANSLATION_Y, fArr2));
+                        }
+                        this.n = Math.max(this.n, M2);
+                    } else {
+                        childAt.setTranslationX(M4);
+                        childAt.setTranslationY(M2);
+                        this.n = Math.max(this.n, M2);
+                    }
+                }
+                if (!contains) {
+                    i5 = jm9.v(9.0f, childAt.getMeasuredWidth(), i5);
+                }
+                i6 = jm9.v(9.0f, childAt.getMeasuredWidth(), i6);
             }
-        } catch (MediaCryptoException unused) {
+            i4++;
+            b3 = b2;
         }
-        try {
-            boolean requiresSecureDecoderComponent = mediaCrypto.requiresSecureDecoderComponent(str);
-            mediaCrypto.release();
-            return requiresSecureDecoderComponent;
-        } catch (MediaCryptoException unused2) {
-            mediaCrypto2 = mediaCrypto;
-            boolean z = !uuid2.equals(p51.d);
-            if (mediaCrypto2 != null) {
-                mediaCrypto2.release();
+        byte b4 = b3;
+        if (gl.P1()) {
+            D = gl.M(372.0f) / 3;
+        } else {
+            Point point = gl.q;
+            D = vo8.D(158.0f, Math.min(point.x, point.y), 3);
+        }
+        if (M - i5 < D) {
+            M2 += gl.M(40.0f);
+        }
+        if (M - i6 < D) {
+            M3 += gl.M(40.0f);
+        }
+        boolean z = this.b;
+        ts4 ts4Var = this.r;
+        if (!z) {
+            int M5 = gl.M(42.0f) + M3;
+            ts4Var.n = M2;
+            if (this.a != null) {
+                this.h = gl.M(42.0f) + M2;
+                this.a.playTogether(arrayList);
+                b = b4;
+                this.a.addListener(new rs4(this, b));
+                this.f = kr7.f(ts4Var.a).p(null, this.f, true);
+                this.a.start();
+                this.b = true;
+            } else {
+                b = b4;
+                this.h = M5;
             }
-            return z;
-        } catch (Throwable th2) {
-            th = th2;
-            mediaCrypto2 = mediaCrypto;
-            if (mediaCrypto2 != null) {
-                mediaCrypto2.release();
-            }
-            throw th;
+        } else {
+            b = b4;
+        }
+        int i7 = this.n;
+        if (i7 > 0) {
+            i3 = gl.M(40.0f) + i7;
+        } else {
+            i3 = b;
+        }
+        ts4Var.e = i3;
+        setMeasuredDimension(size, this.h);
+        qs4 qs4Var = ts4Var.f;
+        if (qs4Var != null) {
+            qs4Var.a(ts4Var.e);
         }
     }
 }

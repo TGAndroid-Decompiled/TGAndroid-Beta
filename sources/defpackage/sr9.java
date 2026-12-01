@@ -1,19 +1,29 @@
 package defpackage;
-public final class sr9 {
-    public long a = Long.MIN_VALUE;
-    public long b = Long.MIN_VALUE;
-    public long c = Long.MIN_VALUE;
-    public long d;
 
-    public sr9(long j) {
-        this.d = j;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class sr9 extends ViewOutlineProvider {
+    public final byte a = 1;
+    public float b;
+
+    public sr9(int i) {
+        this.b = i;
     }
 
-    public final long a() {
-        long j = this.c;
-        if (j == Long.MIN_VALUE) {
-            return 0L;
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        switch (this.a) {
+            case 0:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), gl.O(this.b));
+                return;
+            default:
+                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
+                return;
         }
-        return Math.max(1L, this.d) + j;
+    }
+
+    public sr9(float f) {
+        this.b = f;
     }
 }

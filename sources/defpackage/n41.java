@@ -1,21 +1,9 @@
 package defpackage;
-
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_account;
-public final class n41 {
-    public TL_account.TL_businessChatLink a;
-
-    public final boolean equals(Object obj) {
-        TL_account.TL_businessChatLink tL_businessChatLink = this.a;
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && n41.class == obj.getClass()) {
-            TL_account.TL_businessChatLink tL_businessChatLink2 = ((n41) obj).a;
-            if (tL_businessChatLink.views == tL_businessChatLink2.views && TextUtils.equals(tL_businessChatLink.link, tL_businessChatLink2.link) && TextUtils.equals(tL_businessChatLink.title, tL_businessChatLink2.title) && TextUtils.equals(tL_businessChatLink.message, tL_businessChatLink2.message) && qu6.M(tL_businessChatLink.entities, tL_businessChatLink2.entities)) {
-                return true;
-            }
-        }
-        return false;
+public final class n41 extends ab2 {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        setPivotX(getMeasuredWidth() / 2.0f);
+        setPivotY(getMeasuredHeight());
     }
 }

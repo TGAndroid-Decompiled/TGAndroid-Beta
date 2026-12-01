@@ -1,17 +1,8 @@
 package defpackage;
-public final class rqd implements cu7 {
-    public static final rqd a = new Object();
+public abstract class rqd {
+    public static final int a = 0;
 
     static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        rqd.class.getClassLoader();
     }
 }

@@ -1,9 +1,13 @@
 package defpackage;
-public abstract class exe {
-    public static final void a(int i) {
-        if (i >= 1) {
-            return;
-        }
-        qja.h(jl9.j(i, "Expected positive parallelism level, but got "));
+public final class exe {
+    public final byte a;
+    public final Object b;
+
+    public exe(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    private final void a(int i) {
     }
 }

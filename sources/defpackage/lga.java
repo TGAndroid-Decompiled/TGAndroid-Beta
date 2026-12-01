@@ -1,33 +1,57 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class lga {
-    public final vc a;
-    public final long b;
-    public final float c;
-    public final float d;
-    public final float e;
-
-    public lga(View view) {
-        vc vcVar = new vc(view, (byte) 6);
-        this.b = System.currentTimeMillis();
-        this.a = vcVar;
-        e8d e8dVar = Utilities.c;
-        this.c = hl.S1(5.0f, 9.0f, Utilities.l(e8dVar.nextFloat()));
-        this.d = hl.S1(2.5f, 5.0f, Utilities.l(e8dVar.nextFloat()));
-        this.e = hl.S1(2.5f, 5.2f, Utilities.l(e8dVar.nextFloat()));
+public final class lga extends bdc {
+    static {
+        bdc.h(new bdc());
     }
 
-    public final void a(Canvas canvas, float f) {
-        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
-        canvas.translate(0.0f, 0.0f);
-        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
-        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * hl.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * hl.M(0.5f) * f);
-        canvas.translate(-0.0f, -0.0f);
-        if (f > 0.0f) {
-            this.a.run();
+    public static cdc i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
+        cdc K = cdc.K(lga.class);
+        K.m = str;
+        K.n = charSequence;
+        K.o = str2;
+        K.E = onClickListener;
+        K.p = charSequence2;
+        K.F = onClickListener2;
+        return K;
+    }
+
+    @Override
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        mga mgaVar = (mga) view;
+        CharSequence charSequence = cdcVar.m;
+        CharSequence charSequence2 = cdcVar.n;
+        CharSequence charSequence3 = cdcVar.o;
+        View.OnClickListener onClickListener = cdcVar.E;
+        CharSequence charSequence4 = cdcVar.p;
+        View.OnClickListener onClickListener2 = cdcVar.F;
+        o51 o51Var = mgaVar.e;
+        t96 t96Var = mgaVar.b;
+        int i = 0;
+        t96Var.setText(yw3.m(charSequence, t96Var.getPaint().getFontMetricsInt(), false, null, 0));
+        t96 t96Var2 = mgaVar.c;
+        t96Var2.setText(yw3.m(charSequence2, t96Var2.getPaint().getFontMetricsInt(), false, null, 0));
+        o51 o51Var2 = mgaVar.d;
+        if (TextUtils.isEmpty(charSequence3)) {
+            i = 8;
         }
+        o51Var2.setVisibility(i);
+        o51Var2.setText(charSequence3);
+        o51Var2.setOnClickListener(onClickListener);
+        o51Var.setText(charSequence4);
+        o51Var.setOnClickListener(onClickListener2);
+    }
+
+    @Override
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        return new mga(context, vsbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

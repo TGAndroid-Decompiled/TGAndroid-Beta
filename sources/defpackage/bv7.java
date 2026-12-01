@@ -1,4 +1,3 @@
 package defpackage;
-public interface bv7 {
-    boolean isParkedOnly();
+public abstract class bv7 extends dg0 {
 }

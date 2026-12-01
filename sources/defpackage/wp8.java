@@ -1,128 +1,73 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class wp8 extends FrameLayout {
-    public final int a;
-    public int b;
-    public final c81 c;
-    public final FrameLayout d;
-    public final cbb e;
-    public boolean f;
-    public boolean h;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.b0;
+public final class wp8 extends lp8 {
+    public final byte r = 1;
+    public final pb9 s;
 
-    public wp8(Activity activity, int i, j63 j63Var) {
-        super(activity);
-        this.b = 1;
-        this.f = false;
-        this.h = false;
-        this.a = i;
-        TLRPC.User f = wec.h(i).f();
-        c81 c81Var = new c81(this, getContext());
-        this.c = c81Var;
-        q98 q98Var = new q98(getContext(), null);
-        mb0 mb0Var = q98Var.a;
-        mb0Var.getAvatarDrawable().q(f);
-        mb0Var.g(f, mb0Var.getAvatarDrawable());
-        String r = jfc.r(f);
-        ff0 ff0Var = q98Var.b;
-        ff0Var.l(bw3.m(r, ff0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
-        q98Var.b(xd6.M0(2131745717, null), false);
-        c81Var.addView(q98Var, rwe.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231275).mutate());
-        imageView.setPadding(hl.M(8.0f), hl.M(8.0f), hl.M(8.0f), hl.M(8.0f));
-        c81Var.addView(imageView, rwe.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
-        addView(c81Var, rwe.c(-2.0f, -1));
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.d = frameLayout;
-        cbb cbbVar = new cbb(getContext(), j63Var);
-        this.e = cbbVar;
-        cbbVar.s0 = true;
-        cbbVar.setTranslationY(hl.M(8.0f));
-        frameLayout.addView(cbbVar, rwe.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
-        ImageView imageView2 = new ImageView(activity);
-        imageView2.setImageResource(2131232371);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        frameLayout.addView(imageView2, rwe.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        frameLayout2.setBackground(xrb.b0(hl.M(22.0f), fn2.o(-16777216, 122)));
-        TextView textView = new TextView(activity);
-        textView.setTextSize(1, 18.0f);
-        textView.setTextColor(1694498815);
-        textView.setText(xd6.M0(2131745974, null));
-        frameLayout2.addView(textView, rwe.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
-        ImageView imageView3 = new ImageView(activity);
-        imageView3.setImageResource(2131231501);
-        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        frameLayout2.addView(imageView3, rwe.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
-        frameLayout.addView(frameLayout2, rwe.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
-        addView(frameLayout, rwe.c(-1.0f, -1));
-        c81Var.setAlpha(0.0f);
-        frameLayout.setAlpha(0.0f);
-        setImportantForAccessibility(4);
+    public wp8(b0 b0Var, Context context) {
+        super(context, null);
+        this.s = b0Var;
     }
 
-    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
-        View view;
-        float f;
-        if (z) {
-            if (this.f != z2) {
-                this.f = z2;
-                view = this.c;
-            } else {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        vsb vsbVar;
+        boolean o;
+        vsb vsbVar2;
+        byte b = this.r;
+        pb9 pb9Var = this.s;
+        ImageView imageView = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = gl.P;
+                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+                xp8 xp8Var = (xp8) ((zx0) pb9Var).d;
+                xp8Var.g2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, xp8Var.V1);
+                canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), xp8Var.g2.f);
+                super.dispatchDraw(canvas);
                 return;
-            }
-        } else if (this.h != z2) {
-            this.h = z2;
-            view = this.d;
-        } else {
-            return;
-        }
-        view.clearAnimation();
-        ViewPropertyAnimator animate = view.animate();
-        float f2 = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 0.5f;
-            } else {
-                f = 0.2f;
-            }
-        } else {
-            f = 0.0f;
-        }
-        animate.alpha(f).start();
-        if (frameLayout != null) {
-            frameLayout.clearAnimation();
-            ViewPropertyAnimator animate2 = frameLayout.animate();
-            if (!z2) {
-                f2 = 1.0f;
-            }
-            animate2.alpha(f2).start();
+            default:
+                float M = gl.M(10.0f);
+                RectF rectF2 = gl.P;
+                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+                PremiumPreviewFragment premiumPreviewFragment = ((b0) pb9Var).c;
+                premiumPreviewFragment.T.reset();
+                premiumPreviewFragment.T.postScale(1.0f, premiumPreviewFragment.O / 100.0f, 0.0f, 0.0f);
+                premiumPreviewFragment.T.postTranslate(0.0f, -this.f.e);
+                premiumPreviewFragment.S.setLocalMatrix(premiumPreviewFragment.T);
+                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
+                vsbVar = ((e) premiumPreviewFragment).resourceProvider;
+                if (vsbVar != null) {
+                    vsbVar2 = ((e) premiumPreviewFragment).resourceProvider;
+                    o = vsbVar2.b();
+                } else {
+                    o = zsb.I.o();
+                }
+                if (o) {
+                    float M2 = gl.M(1.0f);
+                    premiumPreviewFragment.R.setStrokeWidth(M2);
+                    canvas.save();
+                    canvas.translate(rectF2.left, rectF2.top);
+                    rectF2.offset(-rectF2.left, -rectF2.top);
+                    float f = M2 / 2.0f;
+                    rectF2.inset(f, f);
+                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.R);
+                    canvas.restore();
+                }
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
-    public final void b(CharSequence charSequence) {
-        this.e.b0.b(hm.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public wp8(zx0 zx0Var, Context context, vsb vsbVar) {
+        super(context, vsbVar);
+        this.s = zx0Var;
     }
 }

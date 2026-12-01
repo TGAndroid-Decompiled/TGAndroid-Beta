@@ -2,111 +2,108 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class i77 extends FrameLayout implements qrb {
-    public final trb a;
-    public final hn b;
-    public final hn c;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class i77 extends n54 {
+    public final Paint n;
+    private Path r;
 
-    public i77(Context context, trb trbVar) {
-        super(context);
-        this.a = trbVar;
-        hn hnVar = new hn(true, true, true);
-        this.b = hnVar;
-        v43 v43Var = v43.h;
-        hnVar.n(0.3f, 430L, v43Var);
-        hnVar.x(hl.o());
-        hnVar.u(xrb.v0(xrb.A8, trbVar));
-        hnVar.w(hl.M(18.0f));
-        hnVar.q(!xd6.a0);
-        hnVar.setCallback(this);
-        Point point = hl.q;
-        hnVar.N = point.x;
-        hn hnVar2 = new hn(true, true, true);
-        this.c = hnVar2;
-        hnVar2.n(0.3f, 430L, v43Var);
-        hnVar2.u(xrb.v0(xrb.B8, trbVar));
-        hnVar2.w(hl.M(14.0f));
-        hnVar2.q(!xd6.a0);
-        hnVar2.setCallback(this);
-        hnVar2.N = point.x;
+    public i77(j77 j77Var, Context context) {
+        super(j77Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    public final void a(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (z && !xd6.a0) {
-            z2 = true;
+    @Override
+    public final int a(float f, float f2) {
+        float M = gl.M(19.5f);
+        float M2 = gl.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float measuredHeight = getMeasuredHeight() - f3;
+        float f4 = (measuredHeight / 2.0f) + M2;
+        if (f > M2 - M && f2 > f4 - M && f < M2 + M && f2 < f4 + M) {
+            return 1;
+        }
+        float f5 = M2 + measuredWidth;
+        if (f > f5 - M && f2 > f4 - M && f < f5 + M && f2 < f4 + M) {
+            return 2;
+        }
+        if (f > M2 && f < measuredWidth && f2 > M2 && f2 < measuredHeight) {
+            return 3;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
         } else {
-            z2 = false;
+            canvas2 = canvas;
         }
-        this.c.t(charSequence, z2, true);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.A8));
-        hashSet.add(Integer.valueOf(xrb.B8));
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (z && !xd6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.b.t(charSequence, z2, true);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = hl.M(29.0f);
-        int M2 = hl.M(18.83f);
-        hn hnVar = this.c;
-        int paddingLeft = getPaddingLeft();
-        int M3 = r0 - hl.M(32.0f);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        int M4 = hl.M(32.0f) + r0;
-        hn hnVar2 = this.b;
-        hnVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
-        hnVar2.draw(canvas);
-        hnVar.setBounds(getPaddingLeft(), r0 - hl.M(32.0f), getMeasuredWidth() - getPaddingRight(), hl.M(32.0f) + r0);
-        hnVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(56.0f), 1073741824));
-        setPadding(hl.M(18.0f), 0, hl.M(18.0f), 0);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            hn hnVar = this.b;
-            trb trbVar = this.a;
-            if (hnVar != null) {
-                hnVar.u(xrb.v0(xrb.A8, trbVar));
-            }
-            hn hnVar2 = this.c;
-            if (hnVar2 != null) {
-                hnVar2.u(xrb.v0(xrb.B8, trbVar));
-            }
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+        float O = gl.O(5.66f);
+        float M = gl.M(2.0f) + O + gl.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = gl.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = gl.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (gl.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + gl.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

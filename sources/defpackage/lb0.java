@@ -1,39 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class lb0 extends View {
-    public jb0 a;
-    public final mm b;
-    public boolean c;
-    public boolean d;
-    public final g35 e;
-    public Drawable f;
-    public Drawable h;
-    public boolean n;
-    public Paint r;
-    public Paint s;
-    public boolean w;
-    public final ob0 x;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class lb0 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final yb0 b;
 
-    public lb0(ob0 ob0Var, Context context) {
-        super(context);
-        this.x = ob0Var;
-        mm mmVar = new mm(400L, hl.H);
-        this.b = mmVar;
-        this.e = new g35();
-        mmVar.a = this;
+    public lb0(yb0 yb0Var, byte b) {
+        this.a = b;
+        this.b = yb0Var;
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb0.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(48.0f), 1073741824));
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        byte b = this.a;
+        yb0 yb0Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                yb0Var.f = false;
+                return;
+            default:
+                if (yb0Var.G) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                yb0Var.m0(false, f);
+                yb0Var.G = false;
+                return;
+        }
     }
 }

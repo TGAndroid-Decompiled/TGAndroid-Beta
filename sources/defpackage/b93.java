@@ -1,28 +1,65 @@
 package defpackage;
-public final class b93 {
-    public static final o03 b = new Object();
-    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
-    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
-    public static final ru2 e = new ru2((byte) 16);
-    public final if9 a;
 
-    public b93(if9 if9Var) {
-        this.a = if9Var;
+import android.util.Log;
+public final class b93 extends xkb implements gu4 {
+    public final byte a;
+    public Object b;
+
+    public b93(fea feaVar, dy2 dy2Var) {
+        super(2, dy2Var);
+        this.a = (byte) 2;
+        this.b = feaVar;
     }
 
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length >= 0 && length <= 1) {
-            StringBuilder sb = new StringBuilder(str2.length() + str.length());
-            for (int i = 0; i < str.length(); i++) {
-                sb.append(str.charAt(i));
-                if (str2.length() > i) {
-                    sb.append(str2.charAt(i));
-                }
-            }
-            return sb.toString();
+    @Override
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        switch (this.a) {
+            case 0:
+                b93 b93Var = new b93(2, dy2Var, (byte) 0);
+                b93Var.b = obj;
+                return b93Var;
+            case 1:
+                b93 b93Var2 = new b93(2, dy2Var, (byte) 1);
+                b93Var2.b = obj;
+                return b93Var2;
+            default:
+                return new b93((fea) this.b, dy2Var);
         }
-        wd6.i("Invalid input received");
-        return null;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        gec gecVar = gec.a;
+        switch (b) {
+            case 0:
+                return ((b93) create((d5b) obj, (dy2) obj2)).invokeSuspend(gecVar);
+            case 1:
+                ((b93) create((String) obj, (dy2) obj2)).invokeSuspend(gecVar);
+                return gecVar;
+            default:
+                return ((b93) create((fea) obj, (dy2) obj2)).invokeSuspend(gecVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        switch (this.a) {
+            case 0:
+                i3f.b(obj);
+                return Boolean.valueOf(!(((d5b) this.b) instanceof tj4));
+            case 1:
+                i3f.b(obj);
+                Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
+                return gec.a;
+            default:
+                i3f.b(obj);
+                return (fea) this.b;
+        }
+    }
+
+    public b93(int i, dy2 dy2Var, byte b) {
+        super(i, dy2Var);
+        this.a = b;
     }
 }

@@ -13,10 +13,10 @@ public class AutoMessageHeardReceiver extends BroadcastReceiver {
         final long longExtra = intent.getLongExtra("dialog_id", 0L);
         final int intExtra = intent.getIntExtra("max_id", 0);
         final int intExtra2 = intent.getIntExtra("currentAccount", 0);
-        if (longExtra != 0 && intExtra != 0 && wec.q(intExtra2)) {
+        if (longExtra != 0 && intExtra != 0 && yfc.q(intExtra2)) {
             final k5 a2 = k5.a(intExtra2);
-            if (ig3.D(longExtra)) {
-                if (ef7.s1(a2.a).X1(Long.valueOf(longExtra)) == null) {
+            if (bh3.D(longExtra)) {
+                if (fg7.s1(a2.a).X1(Long.valueOf(longExtra)) == null) {
                     Utilities.e.c(new Runnable() {
                         @Override
                         public final void run() {
@@ -24,23 +24,23 @@ public class AutoMessageHeardReceiver extends BroadcastReceiver {
                                 case 0:
                                     int i = AutoMessageHeardReceiver.a;
                                     k5 k5Var = a2;
-                                    uh7 a0 = uh7.a0(k5Var.a);
+                                    ui7 a0 = ui7.a0(k5Var.a);
                                     long j = longExtra;
-                                    hl.d3(new c70(k5Var, a0.j0(j), intExtra2, j, intExtra, (byte) 0));
+                                    gl.d3(new m70(k5Var, a0.j0(j), intExtra2, j, intExtra, (byte) 0));
                                     return;
                                 default:
                                     int i2 = AutoMessageHeardReceiver.a;
                                     k5 k5Var2 = a2;
-                                    uh7 a02 = uh7.a0(k5Var2.a);
+                                    ui7 a02 = ui7.a0(k5Var2.a);
                                     long j2 = longExtra;
-                                    hl.d3(new c70(k5Var2, a02.Q(-j2), intExtra2, j2, intExtra, (byte) 1));
+                                    gl.d3(new m70(k5Var2, a02.Q(-j2), intExtra2, j2, intExtra, (byte) 1));
                                     return;
                             }
                         }
                     });
                     return;
                 }
-            } else if (ig3.y(longExtra) && ef7.s1(a2.a).M0(Long.valueOf(-longExtra)) == null) {
+            } else if (bh3.y(longExtra) && fg7.s1(a2.a).M0(Long.valueOf(-longExtra)) == null) {
                 Utilities.e.c(new Runnable() {
                     @Override
                     public final void run() {
@@ -48,24 +48,24 @@ public class AutoMessageHeardReceiver extends BroadcastReceiver {
                             case 0:
                                 int i = AutoMessageHeardReceiver.a;
                                 k5 k5Var = a2;
-                                uh7 a0 = uh7.a0(k5Var.a);
+                                ui7 a0 = ui7.a0(k5Var.a);
                                 long j = longExtra;
-                                hl.d3(new c70(k5Var, a0.j0(j), intExtra2, j, intExtra, (byte) 0));
+                                gl.d3(new m70(k5Var, a0.j0(j), intExtra2, j, intExtra, (byte) 0));
                                 return;
                             default:
                                 int i2 = AutoMessageHeardReceiver.a;
                                 k5 k5Var2 = a2;
-                                uh7 a02 = uh7.a0(k5Var2.a);
+                                ui7 a02 = ui7.a0(k5Var2.a);
                                 long j2 = longExtra;
-                                hl.d3(new c70(k5Var2, a02.Q(-j2), intExtra2, j2, intExtra, (byte) 1));
+                                gl.d3(new m70(k5Var2, a02.Q(-j2), intExtra2, j2, intExtra, (byte) 1));
                                 return;
                         }
                     }
                 });
                 return;
             }
-            ef7.s1(intExtra2).r3(longExtra, intExtra, intExtra, 0, false, 0L, 0, true, 0);
-            ef7.s1(intExtra2).B3(longExtra, 0L);
+            fg7.s1(intExtra2).r3(longExtra, intExtra, intExtra, 0, false, 0L, 0, true, 0);
+            fg7.s1(intExtra2).B3(longExtra, 0L);
         }
     }
 }

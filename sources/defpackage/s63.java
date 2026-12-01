@@ -1,151 +1,153 @@
 package defpackage;
 
-import java.util.List;
-public final class s63 extends xvb {
-    public final long e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final l63 l;
-    public final lv6 m;
-    public final fv6 n;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Paint;
+import android.os.Build;
+import android.text.InputFilter;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.GestureDetector;
+import android.view.Menu;
+import android.view.MotionEvent;
+import java.util.HashSet;
+public abstract class s63 extends fv3 implements ssb {
+    public final vsb f2;
+    public final sq3 g2;
+    public Runnable h2;
+    public int i2;
 
-    public s63(long j, long j2, long j3, int i, long j4, long j5, long j6, l63 l63Var, lv6 lv6Var, fv6 fv6Var) {
-        boolean z;
-        boolean z2 = l63Var.d;
-        if (fv6Var != null) {
-            z = true;
-        } else {
-            z = false;
+    public s63(int i, vsb vsbVar, Context context) {
+        super(context, vsbVar);
+        this.f2 = vsbVar;
+        this.g2 = new sq3(getContext(), new GestureDetector.SimpleOnGestureListener());
+        setBackground(null);
+        setIncludeFontPadding(true);
+        setShowSoftInputOnFocus(false);
+        setSingleLine(false);
+        setMaxLines(50);
+        this.i2 = i;
+        setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
+        setTextSize(1, 22.0f);
+        setGravity(80);
+        setPadding(gl.M(18.0f), gl.M(4.0f), gl.M(18.0f), gl.M(12.0f));
+        xtb.X(this, zsb.Le, vsbVar);
+        xtb.G(this, zsb.Yc, vsbVar);
+        xtb.C(this, zsb.lg, vsbVar);
+        int i2 = zsb.Me;
+        xtb.l(this, 34, i2, vsbVar);
+        xtb.D(this, i2, vsbVar);
+        xtb.l(this, 30, zsb.Ne, vsbVar);
+        xtb.l(this, 36, zsb.mg, vsbVar);
+        if (Build.VERSION.SDK_INT >= 28) {
+            setFallbackLineSpacing(false);
         }
-        u0f.p(z2 == z);
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = i;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = l63Var;
-        this.m = lv6Var;
-        this.n = fv6Var;
+        setOnFocusChangeListener(new ft0((r92) this, (byte) 4));
+        setTextIsSelectable(true);
+        setLongClickable(false);
+        setFocusableInTouchMode(false);
     }
 
-    @Override
-    public final int b(Object obj) {
-        int intValue;
-        if (!(obj instanceof Integer) || (intValue = ((Integer) obj).intValue() - this.h) < 0 || intValue >= h()) {
-            return -1;
+    public final void J() {
+        setLongClickable(false);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(getText());
+        if (((pa[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), pa.class)).length == 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x");
+            pa paVar = new pa(this.f2);
+            ValueAnimator ofInt = ValueAnimator.ofInt(paVar.f, 255);
+            ofInt.addUpdateListener(new oa(paVar, this, (byte) 0));
+            ofInt.setDuration(200L);
+            ofInt.start();
+            spannableStringBuilder2.setSpan(paVar, 0, spannableStringBuilder2.length(), 33);
+            setText(getText().append((CharSequence) spannableStringBuilder2));
         }
-        return intValue;
     }
 
-    @Override
-    public final uvb f(int i, uvb uvbVar, boolean z) {
-        String str;
-        Integer num;
-        u0f.j(i, h());
-        l63 l63Var = this.l;
-        if (z) {
-            str = l63Var.b(i).a;
-            num = Integer.valueOf(this.h + i);
-        } else {
-            str = null;
-            num = null;
-        }
-        long d = l63Var.d(i);
-        long T = egc.T(l63Var.b(i).b - l63Var.b(0).b) - this.i;
-        ea eaVar = ea.c;
-        uvbVar.h(str, num, 0, d, T, false);
-        return uvbVar;
-    }
-
-    @Override
-    public final int h() {
-        return this.l.l.size();
-    }
-
-    @Override
-    public final Object l(int i) {
-        u0f.j(i, h());
-        return Integer.valueOf(this.h + i);
-    }
-
-    @Override
-    public final wvb m(int i, wvb wvbVar, long j) {
-        boolean z;
-        long j2;
-        boolean z2;
-        boolean z3;
-        long j3;
-        v63 b;
-        u0f.j(i, 1);
-        l63 l63Var = this.l;
-        boolean z4 = l63Var.d;
-        long j4 = this.k;
-        if (z4 && l63Var.e != -9223372036854775807L && l63Var.b == -9223372036854775807L) {
-            long j5 = 0;
-            if (j > 0) {
-                j4 += j;
-                if (j4 > this.j) {
-                    z = true;
-                    z2 = false;
-                    j4 = -9223372036854775807L;
-                    j2 = -9223372036854775807L;
-                    Object obj = wvb.p;
-                    if (!l63Var.d && l63Var.e != j2 && l63Var.b == j2) {
-                        z3 = z;
-                    } else {
-                        z3 = z2;
-                    }
-                    wvbVar.b(obj, this.m, l63Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-                    return wvbVar;
-                }
+    public final void K(boolean z) {
+        pa[] paVarArr;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(getText());
+        for (pa paVar : (pa[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), pa.class)) {
+            fw2 fw2Var = new fw2(this, paVar, (byte) 22);
+            if (z) {
+                setCursorVisible(false);
+                ValueAnimator ofInt = ValueAnimator.ofInt(paVar.f, 0);
+                ofInt.addUpdateListener(new oa(paVar, this, (byte) 1));
+                ofInt.addListener(new h0(fw2Var, (byte) 4));
+                ofInt.setDuration(200L);
+                ofInt.start();
+            } else {
+                fw2Var.run();
             }
-            long j6 = this.i + j4;
-            long d = l63Var.d(0);
-            int i2 = 0;
-            while (i2 < l63Var.l.size() - 1 && j6 >= d) {
-                j6 -= d;
-                i2++;
-                d = l63Var.d(i2);
-            }
-            aa8 b2 = l63Var.b(i2);
-            List list = b2.c;
-            z = true;
-            int size = list.size();
-            j2 = -9223372036854775807L;
-            int i3 = 0;
-            while (true) {
-                if (i3 < size) {
-                    j3 = j5;
-                    if (((fa) list.get(i3)).b == 2) {
-                        break;
-                    }
-                    i3++;
-                    j5 = j3;
-                } else {
-                    j3 = j5;
-                    i3 = -1;
-                    break;
-                }
-            }
-            if (i3 != -1 && (b = ((lf9) ((fa) b2.c.get(i3)).c.get(0)).b()) != null && b.W(d) != j3) {
-                j4 = (b.f(b.G(j6, d)) + j4) - j6;
-            }
-        } else {
-            z = true;
-            j2 = -9223372036854775807L;
         }
-        z2 = false;
-        Object obj2 = wvb.p;
-        if (!l63Var.d) {
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (((GestureDetector) this.g2.a).onTouchEvent(motionEvent) && !isLongClickable()) {
+            return false;
         }
-        z3 = z2;
-        wvbVar.b(obj2, this.m, l63Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-        return wvbVar;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public int getEditTextSelectionEnd() {
+        int selectionEnd = getSelectionEnd();
+        if (selectionEnd < 0) {
+            return 0;
+        }
+        return selectionEnd;
+    }
+
+    public int getEditTextSelectionStart() {
+        int selectionStart = getSelectionStart();
+        if (selectionStart < 0) {
+            return 0;
+        }
+        return selectionStart;
+    }
+
+    public Paint.FontMetricsInt getFontMetricsInt() {
+        return getPaint().getFontMetricsInt();
+    }
+
+    @Override
+    public final void o(ActionMode actionMode, Menu menu) {
+        menu.clear();
+        menu.add(2131296496, 2131296496, 0, ue6.M0(2131751555, null));
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (hasSelection() && ((pa[]) getText().getSpans(i, i2, pa.class)).length != 0) {
+            setSelection(i, i2 - 1);
+        }
+    }
+
+    public void setMaxLength(int i) {
+        if (this.i2 != i) {
+            this.i2 = i;
+            setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
+        }
+    }
+
+    public void setOnFocused(Runnable runnable) {
+        this.h2 = runnable;
+    }
+
+    @Override
+    public final void updateColors() {
+        vsb vsbVar = this.f2;
+        try {
+            setHintColor(zsb.v0(zsb.Me, vsbVar));
+            setCursorColor(zsb.v0(zsb.Ne, vsbVar));
+            setHandlesColor(zsb.v0(zsb.mg, vsbVar));
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,40 +1,64 @@
 package defpackage;
+
+import java.util.HashMap;
 public final class aa0 {
-    public final String a;
-    public final String b;
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e = new wwb();
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
+    public Object j;
 
-    public aa0(String str, String str2) {
-        this.a = str;
-        if (str2 != null) {
-            this.b = str2;
+    public aa0(y74 y74Var, t74 t74Var, ulb ulbVar, int i, int i2, int i3, int i4) {
+        this.a = y74Var;
+        this.c = t74Var;
+        this.d = ulbVar;
+        this.f = ulbVar.a(y74Var.t, new wp3(this, (byte) 2));
+        this.g = new uib(this, i);
+        this.h = new vib(this, i2);
+        this.i = new wib(this, i3);
+        this.j = new xib(this, i4);
+        l30 l30Var = new l30(this, (byte) 3);
+        this.b = l30Var;
+        y74Var.m.a(l30Var);
+    }
+
+    public final void a(String str, String str2) {
+        HashMap hashMap = (HashMap) this.h;
+        if (hashMap != null) {
+            hashMap.put(str, str2);
         } else {
-            p4d.j("Null version");
-            throw null;
+            nmb.g("Property \"autoMetadata\" has not been set");
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof aa0) {
-                aa0 aa0Var = (aa0) obj;
-                if (this.a.equals(aa0Var.a) && this.b.equals(aa0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final ba0 b() {
+        String str;
+        if (((String) this.a) == null) {
+            str = " transportName";
+        } else {
+            str = "";
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
-        sb.append(this.a);
-        sb.append(", version=");
-        return b00.k(sb, this.b, "}");
+        if (((r44) this.e) == null) {
+            str = str.concat(" encodedPayload");
+        }
+        if (((Long) this.f) == null) {
+            str = str.concat(" eventMillis");
+        }
+        if (((Long) this.g) == null) {
+            str = str.concat(" uptimeMillis");
+        }
+        if (((HashMap) this.h) == null) {
+            str = str.concat(" autoMetadata");
+        }
+        if (str.isEmpty()) {
+            return new ba0((String) this.a, (Integer) this.c, (r44) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+        }
+        nmb.g("Missing required properties:".concat(str));
+        return null;
     }
 }

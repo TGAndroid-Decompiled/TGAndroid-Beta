@@ -1,26 +1,21 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class lab extends ImageReceiver {
-    public final Runnable[] K1;
-    public final pv0 L1;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lab implements RequestDelegate {
+    public final long a;
+    public final phc b;
+    public final abb c;
 
-    public lab(Runnable[] runnableArr, pv0 pv0Var) {
-        super(null);
-        this.K1 = runnableArr;
-        this.L1 = pv0Var;
+    public lab(abb abbVar, long j, phc phcVar) {
+        this.c = abbVar;
+        this.a = j;
+        this.b = phcVar;
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean h0 = super.h0(drawable, str, i, z, i2);
-        Runnable runnable = this.K1[0];
-        if (runnable != null) {
-            hl.r(runnable);
-            ((u0b) this.L1.d).run();
-        }
-        hl.d3(new lqa(this, (byte) 27));
-        return h0;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        gl.d3(new m59(this, tLObject, this.a, this.b, (byte) 12));
     }
 }

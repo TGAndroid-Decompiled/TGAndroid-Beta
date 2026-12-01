@@ -1,85 +1,124 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public class fg6 {
-    public static final long a = ex.a.objectFieldOffset(fg6.class.getDeclaredField("_cur$volatile"));
-    private volatile Object _cur$volatile = new hg6(8, false);
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public final class fg6 implements Runnable {
+    public final byte a;
+    public final og6 b;
 
-    public final boolean a(Runnable runnable) {
-        fg6 fg6Var;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = a;
-            hg6 hg6Var = (hg6) unsafe.getObjectVolatile(this, j);
-            int a2 = hg6Var.a(runnable);
-            if (a2 == 0) {
-                return true;
-            }
-            if (a2 != 1) {
-                if (a2 != 2) {
-                    fg6Var = this;
-                } else {
-                    return false;
-                }
-            } else {
-                hg6 c = hg6Var.c();
-                while (true) {
-                    Unsafe unsafe2 = ex.a;
-                    fg6Var = this;
-                    if (!unsafe2.compareAndSwapObject(fg6Var, a, hg6Var, c) && unsafe2.getObjectVolatile(fg6Var, j) == hg6Var) {
-                        this = fg6Var;
+    public fg6(og6 og6Var, byte b) {
+        this.a = b;
+        this.b = og6Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        og6 og6Var = this.b;
+        switch (b) {
+            case 0:
+                og6 og6Var2 = this.b;
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                try {
+                    ArrayList arrayList4 = new ArrayList();
+                    ArrayList arrayList5 = new ArrayList();
+                    SQLiteCursor queryFinalized = og6Var2.getMessagesStorage().b.queryFinalized("SELECT uid, mid, date, period, message, proximity FROM sharing_locations WHERE 1", new Object[0]);
+                    while (queryFinalized.next()) {
+                        ?? obj = new Object();
+                        obj.a = queryFinalized.longValue(0);
+                        obj.b = queryFinalized.intValue(1);
+                        obj.c = queryFinalized.intValue(2);
+                        obj.d = queryFinalized.intValue(3);
+                        obj.f = queryFinalized.intValue(5);
+                        obj.e = og6Var2.currentAccount;
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(4);
+                        if (byteBufferValue != null) {
+                            z77 z77Var = new z77(og6Var2.currentAccount, TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false), false, false);
+                            obj.h = z77Var;
+                            ui7.d(z77Var.k, arrayList4, arrayList5, null);
+                            byteBufferValue.reuse();
+                        }
+                        arrayList.add(obj);
+                        boolean y = bh3.y(obj.a);
+                        long j = obj.a;
+                        if (y) {
+                            if (!arrayList5.contains(Long.valueOf(-j))) {
+                                arrayList5.add(Long.valueOf(-obj.a));
+                            }
+                        } else if (bh3.D(j) && !arrayList4.contains(Long.valueOf(obj.a))) {
+                            arrayList4.add(Long.valueOf(obj.a));
+                        }
                     }
+                    queryFinalized.dispose();
+                    if (!arrayList5.isEmpty()) {
+                        og6Var2.getMessagesStorage().R(TextUtils.join(",", arrayList5), arrayList3);
+                    }
+                    og6Var2.getMessagesStorage().m0(arrayList4, arrayList2, false);
+                } catch (Exception e) {
+                    zd4.g(e, true);
                 }
-            }
-            this = fg6Var;
-        }
-    }
-
-    public final void b() {
-        fg6 fg6Var;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = a;
-            hg6 hg6Var = (hg6) unsafe.getObjectVolatile(this, j);
-            if (hg6Var.b()) {
+                if (!arrayList.isEmpty()) {
+                    gl.d3(new e95(og6Var2, arrayList2, arrayList3, arrayList, (byte) 14));
+                    return;
+                }
                 return;
-            }
-            hg6 c = hg6Var.c();
-            while (true) {
-                fg6Var = this;
-                if (!ex.a.compareAndSwapObject(fg6Var, a, hg6Var, c) && ex.a.getObjectVolatile(fg6Var, j) == hg6Var) {
-                    this = fg6Var;
+            case 1:
+                og6Var.J.clear();
+                og6Var.K.b();
+                og6.s();
+                kr7.e().k(284, new Object[0]);
+                return;
+            case 2:
+                og6Var.I = 0L;
+                og6Var.G.clear();
+                og6Var.a.b();
+                og6Var.b.clear();
+                og6Var.s = null;
+                og6Var.r(true);
+                return;
+            case 3:
+                og6Var.L = Boolean.FALSE;
+                try {
+                    ((sbd) ((li4) og6Var.N).b).d();
+                    og6Var.p();
+                    return;
+                } catch (Throwable unused) {
+                    return;
                 }
-            }
-            this = fg6Var;
-        }
-    }
-
-    public final int c() {
-        hg6 hg6Var = (hg6) ex.a.getObjectVolatile(this, a);
-        hg6Var.getClass();
-        long longVolatile = ex.a.getLongVolatile(hg6Var, hg6.g);
-        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
-    }
-
-    public final Object d() {
-        fg6 fg6Var;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = a;
-            hg6 hg6Var = (hg6) unsafe.getObjectVolatile(this, j);
-            Object d = hg6Var.d();
-            if (d != hg6.e) {
-                return d;
-            }
-            hg6 c = hg6Var.c();
-            while (true) {
-                fg6Var = this;
-                if (!ex.a.compareAndSwapObject(fg6Var, a, hg6Var, c) && ex.a.getObjectVolatile(fg6Var, j) == hg6Var) {
-                    this = fg6Var;
+            case 4:
+                og6 f = og6.f(og6Var.getAccountInstance().a);
+                og6Var.getNotificationCenter().a(f, 1);
+                og6Var.getNotificationCenter().a(f, 7);
+                og6Var.getNotificationCenter().a(f, 50);
+                return;
+            case 5:
+                ArrayList arrayList6 = og6Var.b;
+                for (int i = 0; i < arrayList6.size(); i++) {
+                    ng6 ng6Var = (ng6) arrayList6.get(i);
+                    TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
+                    tL_messages_editMessage.peer = og6Var.getMessagesController().j1(ng6Var.a);
+                    tL_messages_editMessage.id = ng6Var.b;
+                    tL_messages_editMessage.flags |= 16384;
+                    TLRPC.TL_inputMediaGeoLive tL_inputMediaGeoLive = new TLRPC.TL_inputMediaGeoLive();
+                    tL_messages_editMessage.media = tL_inputMediaGeoLive;
+                    tL_inputMediaGeoLive.stopped = true;
+                    tL_inputMediaGeoLive.geo_point = new TLRPC.TL_inputGeoPointEmpty();
+                    og6Var.getConnectionsManager().sendRequest(tL_messages_editMessage, new gg6(og6Var, (byte) 0));
                 }
-            }
-            this = fg6Var;
+                arrayList6.clear();
+                og6Var.a.b();
+                og6Var.l(null, 2);
+                og6Var.r(true);
+                gl.d3(new fg6(og6Var, (byte) 1));
+                return;
+            default:
+                og6Var.a(true);
+                return;
         }
     }
 }

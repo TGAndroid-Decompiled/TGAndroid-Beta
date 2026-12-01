@@ -1,0 +1,13 @@
+package defpackage;
+public final class b41 implements cu4 {
+    public final byte a;
+
+    public b41(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final java.lang.Object apply(java.lang.Object r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b41.apply(java.lang.Object):java.lang.Object");
+    }
+}

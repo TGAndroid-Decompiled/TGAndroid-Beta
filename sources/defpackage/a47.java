@@ -1,103 +1,50 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class a47 extends b84 {
-    public final jqa X;
-    public final h47 Y;
+import org.telegram.tgnet.tl.TL_stars;
+public final class a47 implements RequestDelegate {
+    public final byte a = 0;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public a47(h47 h47Var) {
-        super(100, false);
-        this.Y = h47Var;
-        this.X = new Object();
+    public a47(i47 i47Var, boolean z, z37 z37Var, String str, boolean z2) {
+        this.d = i47Var;
+        this.b = z;
+        this.e = z37Var;
+        this.f = str;
+        this.c = z2;
     }
 
     @Override
-    public final jqa B1(int i) {
-        h47 h47Var;
-        TLRPC.PhotoSize x;
-        float f;
-        x37 x37Var = this.Y.f;
-        jqa jqaVar = this.X;
-        int i2 = 0;
-        jqaVar.c = false;
-        if (i == 0) {
-            jqaVar.a = this.m;
-            jqaVar.b = h47Var.e.h;
-            jqaVar.c = true;
-            return jqaVar;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                i47 i47Var = (i47) obj3;
+                i47Var.getClass();
+                gl.d3(new hu6(i47Var, this.b, (z37) obj2, (String) obj, tL_error, tLObject, this.c));
+                return;
+            default:
+                tza tzaVar = (tza) obj3;
+                tzaVar.getClass();
+                gl.d3(new hu6(tzaVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
+                return;
         }
-        int i3 = i - 1;
-        if (x37Var.I() == null && x37Var.V == null) {
-            i = i3;
-        }
-        jqaVar.a = 0.0f;
-        jqaVar.b = 0.0f;
-        Object J = x37Var.J(i);
-        if (J instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) J;
-            TLRPC.Document document = botInlineResult.document;
-            if (document != null) {
-                TLRPC.PhotoSize x2 = zc4.x(document.thumbs, 90, false, null, false);
-                float f2 = 100.0f;
-                if (x2 != null) {
-                    f = x2.w;
-                } else {
-                    f = 100.0f;
-                }
-                jqaVar.a = f;
-                if (x2 != null) {
-                    f2 = x2.h;
-                }
-                jqaVar.b = f2;
-                while (i2 < botInlineResult.document.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute = botInlineResult.document.attributes.get(i2);
-                    if (!(documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                        i2++;
-                    } else {
-                        jqaVar.a = documentAttribute.w;
-                        jqaVar.b = documentAttribute.h;
-                        return jqaVar;
-                    }
-                }
-            } else if (botInlineResult.content != null) {
-                while (i2 < botInlineResult.content.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute2 = botInlineResult.content.attributes.get(i2);
-                    if (!(documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
-                        i2++;
-                    } else {
-                        jqaVar.a = documentAttribute2.w;
-                        jqaVar.b = documentAttribute2.h;
-                        return jqaVar;
-                    }
-                }
-            } else if (botInlineResult.thumb != null) {
-                while (i2 < botInlineResult.thumb.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute3 = botInlineResult.thumb.attributes.get(i2);
-                    if (!(documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
-                        i2++;
-                    } else {
-                        jqaVar.a = documentAttribute3.w;
-                        jqaVar.b = documentAttribute3.h;
-                        return jqaVar;
-                    }
-                }
-            } else {
-                TLRPC.Photo photo = botInlineResult.photo;
-                if (photo != null && (x = zc4.x(photo.sizes, hl.Z0(false), false, null, false)) != null) {
-                    jqaVar.a = x.w;
-                    jqaVar.b = x.h;
-                }
-            }
-        }
-        return jqaVar;
     }
 
-    @Override
-    public final int z() {
-        x37 x37Var = this.Y.f;
-        if (x37Var.I() == null && x37Var.V == null) {
-            return A();
-        }
-        return A() - 1;
+    public a47(tza tzaVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
+        this.d = tzaVar;
+        this.b = z;
+        this.e = document;
+        this.c = z2;
+        this.f = savestargift;
     }
 }

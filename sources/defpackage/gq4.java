@@ -1,24 +1,31 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class gq4 {
-    public final jq4 a;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public class gq4 extends CharacterStyle implements UpdateAppearance {
+    public int a;
+    public int b;
+    public float c;
+    public final vsb d;
 
-    public gq4(jq4 jq4Var) {
-        this.a = jq4Var;
+    public gq4(int i, vsb vsbVar) {
+        this.c = 1.0f;
+        this.b = i;
+        this.d = vsbVar;
     }
 
-    public final void a() {
-        Bundle bundle;
-        jq4 jq4Var = this.a;
-        jq4Var.h0.f();
-        amd.b(jq4Var);
-        Bundle bundle2 = jq4Var.b;
-        if (bundle2 != null) {
-            bundle = bundle2.getBundle("registryState");
-        } else {
-            bundle = null;
+    @Override
+    public void updateDrawState(TextPaint textPaint) {
+        this.a = zsb.p1(this.c, zsb.v0(this.b, this.d));
+        int color = textPaint.getColor();
+        int i = this.a;
+        if (color != i) {
+            textPaint.setColor(i);
         }
-        jq4Var.h0.g(bundle);
+    }
+
+    public gq4(int i) {
+        this(i, null);
     }
 }

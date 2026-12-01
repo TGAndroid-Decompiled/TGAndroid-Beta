@@ -1,55 +1,73 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class e96 implements Comparable {
-    public final Object a;
-    public int b;
-    public final ygc c;
-    public final ygc d;
-    public final zgc e;
-    public final ygc f;
-    public boolean h = false;
-
-    public e96(int i, Object obj, boolean z) {
-        float f;
-        this.a = obj;
-        this.b = i;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = new ygc(f);
-        this.c = new ygc(i);
-        this.e = new zgc();
-        this.f = new ygc(0.0f);
-        a(false);
-    }
-
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof zgc) {
-            ((zgc) obj).c(z);
-        }
-    }
-
-    public final RectF b() {
-        zgc zgcVar = this.e;
-        RectF rectF = zgcVar.e;
-        rectF.set(zgcVar.a.a, zgcVar.b.a, zgcVar.c.a, zgcVar.d.a);
-        return rectF;
-    }
-
-    public final float c() {
-        return xxe.a(this.d.a, 0.0f, 1.0f);
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.LaunchActivity;
+public final class e96 extends rf5 {
+    public e96(i96 i96Var, Bundle bundle) {
+        super(bundle);
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((e96) obj).b);
+    public final void q0(HashSet hashSet) {
+        if (hashSet.size() == 1) {
+            TLRPC.User X1 = getMessagesController().X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = getMessagesController().Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = getMessagesController().o1(X1.id);
+                getConnectionsManager().sendRequest(tL_users_getFullUser, new vx3(this, X1, (byte) 17));
+                return;
+            }
+            aqc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, getAccountInstance());
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(createconferencecall, new vx3(this, hashSet, (byte) 18));
+        }
+        finishFragment();
+    }
+
+    public final void y0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
+        int i = 0;
+        if (tLObject instanceof TLRPC.Updates) {
+            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+            fg7.s1(this.currentAccount).j4(updates.users, false);
+            fg7.s1(this.currentAccount).c4(updates.chats, false);
+            ArrayList z0 = fg7.z0(updates, TL_update.TL_updateGroupCall.class);
+            int size = z0.size();
+            TLRPC.GroupCall groupCall = null;
+            while (i < size) {
+                Object obj = z0.get(i);
+                i++;
+                groupCall = ((TL_update.TL_updateGroupCall) obj).call;
+            }
+            if (LaunchActivity.H1 != null && groupCall != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+                tL_inputGroupCall.id = groupCall.id;
+                tL_inputGroupCall.access_hash = groupCall.access_hash;
+                aqc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
+            }
+        } else if (tLObject instanceof TL_phone.groupCall) {
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            fg7.s1(this.currentAccount).j4(groupcall.users, false);
+            fg7.s1(this.currentAccount).c4(groupcall.chats, false);
+            if (LaunchActivity.H1 != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
+                TLRPC.GroupCall groupCall2 = groupcall.call;
+                tL_inputGroupCall2.id = groupCall2.id;
+                tL_inputGroupCall2.access_hash = groupCall2.access_hash;
+                aqc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
+            }
+        } else if (tL_error != null) {
+            i96.d().g0(tL_error, false);
+        }
     }
 }

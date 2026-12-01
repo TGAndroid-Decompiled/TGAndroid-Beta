@@ -1,35 +1,27 @@
 package defpackage;
 
-import org.telegram.ui.PhotoViewer;
-public final class ff8 extends xl4 {
-    public final bj4 e;
-    public final PhotoViewer f;
+import android.net.Uri;
+public final class ff8 implements phc {
+    public final byte a;
+    public final of8 b;
 
-    public ff8(PhotoViewer photoViewer, bj4 bj4Var) {
-        super(false);
-        this.f = photoViewer;
-        this.e = bj4Var;
+    public ff8(of8 of8Var, byte b) {
+        this.a = b;
+        this.b = of8Var;
     }
 
     @Override
-    public final CharSequence d() {
-        PhotoViewer photoViewer = this.f;
-        int[] iArr = photoViewer.m3;
-        String str = xd6.G(iArr[0], "Minutes", new Object[0]) + ' ' + xd6.G(iArr[1], "Seconds", new Object[0]);
-        int[] iArr2 = photoViewer.n3;
-        return xd6.a0("AccDescrPlayerDuration", null, 2131754801, str, xd6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + xd6.G(iArr2[1], "Seconds", new Object[0]));
-    }
-
-    @Override
-    public final float k() {
-        return this.f.q3.c();
-    }
-
-    @Override
-    public final void l(float f) {
-        this.e.g(f);
-        PhotoViewer photoViewer = this.f;
-        photoViewer.q3.h(false, f);
-        photoViewer.r3.invalidate();
+    public final void a(Object obj) {
+        byte b = this.a;
+        of8 of8Var = this.b;
+        Uri uri = (Uri) obj;
+        switch (b) {
+            case 0:
+                new p31(of8Var.b.f0, null).m(o31.r, 1, -115203550, -1, null).j();
+                return;
+            default:
+                new p31(of8Var.b.f0, null).m(o31.r, 1, -115203550, -1, null).j();
+                return;
+        }
     }
 }

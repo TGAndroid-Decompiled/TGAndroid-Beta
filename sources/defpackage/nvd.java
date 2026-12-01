@@ -1,11 +1,21 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public abstract class nvd {
-    public static ao a(Status status) {
-        if (status.c != null) {
-            return new ao(status);
-        }
-        return new ao(status);
+import java.io.Serializable;
+public enum nvd {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(lnd.class, lnd.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
+
+    nvd(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

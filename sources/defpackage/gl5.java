@@ -1,17 +1,22 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public enum gl5 {
-    ISO_8859_1(Charset.forName("ISO-8859-1"), 1),
-    UTF_16(Charset.forName("UTF-16"), 2),
-    UTF_16BE(Charset.forName("UTF-16BE"), 2),
-    UTF_8(Charset.forName("UTF-8"), 1);
-    
-    public final Charset a;
-    public final byte b;
+import java.util.regex.Pattern;
+public final class gl5 extends vs5 {
+    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
 
-    gl5(Charset charset, int i) {
-        this.a = charset;
-        this.b = i;
+    @Override
+    public final em6 b() {
+        String a = a(e);
+        if (a != null) {
+            al2 al2Var = new al2((byte) 1);
+            al2Var.h = a;
+            return al2Var;
+        }
+        return null;
+    }
+
+    @Override
+    public final char c() {
+        return '<';
     }
 }

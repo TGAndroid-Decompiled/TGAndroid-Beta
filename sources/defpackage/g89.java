@@ -1,127 +1,196 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class g89 {
-    public static g89 B;
-    public static g89 C;
-    public static int D;
-    public static long E;
-    public boolean A;
-    public final int a;
-    public final e89 b;
-    public final e89 c;
-    public final e89 d;
-    public final FrameLayout e;
-    public final g89 f;
-    public float g;
-    public float h;
-    public final d89 i;
-    public WindowManager k;
-    public boolean l;
-    public float m;
-    public final int n;
-    public final long o;
-    public final k89 p;
-    public float q;
-    public float r;
-    public boolean s;
-    public final u79 t;
-    public boolean u;
-    public final View v;
-    public boolean w;
-    public long y;
-    public boolean z;
-    public final int[] j = new int[2];
-    public final ArrayList x = new ArrayList();
+import android.view.ViewGroup;
+import j$.util.Objects;
+public final class g89 extends o54 {
+    public boolean A0;
+    public float B0;
+    public mra s0;
+    public yeb t0;
+    public yeb u0;
+    public d89 v0;
+    public d89 w0;
+    public k99 x0;
+    public lm y0;
+    public lm z0;
 
-    public g89(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.w79 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.k89 r41, int r42, int r43, boolean r44) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g89.<init>(android.content.Context, org.telegram.ui.ActionBar.e, w79, android.view.View, android.view.View, float, float, k89, int, int, boolean):void");
-    }
-
-    public static String a() {
-        return e() + "_" + e() + "_nolimit_pcache";
-    }
-
-    public static void b(boolean z) {
-        g89 g89Var;
-        for (int i = 0; i < 2; i++) {
-            if (i == 0) {
-                g89Var = B;
-            } else {
-                g89Var = C;
-            }
-            if (g89Var != null) {
-                if (z) {
-                    g89Var.c();
-                } else {
-                    g89Var.l = true;
-                }
-            }
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        mra mraVar = this.s0;
+        int padding = getPadding();
+        float e = this.z0.e(false, 1.0f);
+        if (e == 1.0f) {
+            this.u0 = null;
         }
-        C = null;
-        B = null;
+        canvas.save();
+        float f = this.B0;
+        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        yeb yebVar = this.u0;
+        if (yebVar != null) {
+            yebVar.e = (int) ((1.0f - e) * 255.0f);
+            yebVar.setBounds(padding, padding, ((int) mraVar.a) - padding, ((int) mraVar.b) - padding);
+            this.u0.draw(canvas);
+        }
+        yeb yebVar2 = this.t0;
+        yebVar2.e = (int) (e * 255.0f);
+        yebVar2.setBounds(padding, padding, ((int) mraVar.a) - padding, ((int) mraVar.b) - padding);
+        this.t0.draw(canvas);
+        Rect rect = gl.Q;
+        float width = (this.t0.getBounds().width() * 0.61f) / 2.0f;
+        rect.set((int) (this.t0.getBounds().centerX() - width), (int) (this.t0.getBounds().centerY() - width), (int) (this.t0.getBounds().centerX() + width), (int) (this.t0.getBounds().centerY() + width));
+        float e2 = this.y0.e(false, 1.0f);
+        this.v0.c(rect);
+        this.w0.c(rect);
+        d89 d89Var = this.v0;
+        if (this.t0.a == 1) {
+            i = -1;
+        } else {
+            i = -16777216;
+        }
+        d89Var.d(i);
+        if (e2 == 1.0f) {
+            this.v0.a(canvas);
+        } else {
+            canvas.save();
+            float f2 = 1.0f - e2;
+            canvas.scale(f2, f2, rect.centerX(), rect.top);
+            d89 d89Var2 = this.w0;
+            d89Var2.h = f2;
+            d89Var2.a(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.scale(e2, e2, rect.centerX(), rect.bottom);
+            d89 d89Var3 = this.v0;
+            d89Var3.h = e2;
+            d89Var3.a(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
     }
 
-    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.w79 r15, defpackage.jf0 r16, android.view.View r17, float r18, float r19, defpackage.k89 r20, int r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g89.d(org.telegram.ui.ActionBar.e, w79, jf0, android.view.View, float, float, k89, int, int):void");
+    public k99 getCurrentReaction() {
+        return this.x0;
     }
 
-    public static int e() {
-        return (int) ((hl.M(40.0f) * 2.0f) / hl.p);
+    @Override
+    public float getMaxScale() {
+        return 1.8f;
     }
 
-    public static void f() {
-        g89 g89Var = B;
-        if (g89Var != null) {
-            g89Var.s = true;
-            g89Var.y = System.currentTimeMillis();
-            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
-                E = System.currentTimeMillis();
-                B.v.performHapticFeedback(3);
-                return;
+    @Override
+    public float getMinScale() {
+        return 0.5f;
+    }
+
+    public int getPadding() {
+        return (int) ((this.s0.b - gl.M(84.0f)) / 2.0f);
+    }
+
+    @Override
+    public na9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = (getScale() + 0.4f) * getMeasuredWidth();
+        float f = scale / 2.0f;
+        float f2 = scale * scaleX;
+        return new na9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
+    }
+
+    @Override
+    public final void k() {
+        mra mraVar = this.s0;
+        setX(getPositionX() - (mraVar.a / 2.0f));
+        setY(getPositionY() - (mraVar.b / 2.0f));
+        m();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.v0.b(true);
+        this.w0.b(true);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.v0.b(false);
+        this.w0.b(false);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        mra mraVar = this.s0;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) mraVar.a, 1073741824), View.MeasureSpec.makeMeasureSpec((int) mraVar.b, 1073741824));
+    }
+
+    public final void q(boolean z) {
+        yeb yebVar = this.t0;
+        if (!z) {
+            yebVar.a();
+        } else {
+            this.u0 = yebVar;
+            yeb yebVar2 = new yeb(this);
+            this.t0 = yebVar2;
+            if (this.u0.a != 1) {
+                yebVar2.a();
             }
+            this.t0.b(this.A0, false);
+            this.t0.c(getScaleX());
+            this.z0.e(true, 0.0f);
+        }
+        invalidate();
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.A0;
+        this.A0 = z2;
+        if (!z) {
+            this.t0.b(z2, z);
             return;
         }
-        g();
-        g89 g89Var2 = C;
-        if (g89Var2 != null) {
-            View view = g89Var2.v;
-            if (view instanceof fc2) {
-                ((fc2) view).O.b(g89Var2.p);
-            } else if (view instanceof fl1) {
-                ((fl1) view).F0.b(g89Var2.p);
-            }
-        }
+        boolean[] zArr = {false};
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.addUpdateListener(new kk(this, zArr, (byte) 24));
+        ofFloat.addListener(new gi8(this, zArr, (byte) 5));
+        ofFloat.setInterpolator(q53.g);
+        ofFloat.setDuration(350L);
+        ofFloat.start();
     }
 
-    public static void g() {
-        g89 g89Var = C;
-        if (g89Var != null && !g89Var.s) {
-            g89Var.s = true;
-            g89Var.y = System.currentTimeMillis();
-            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
-                E = System.currentTimeMillis();
-                View view = C.v;
-                if (view != null) {
-                    view.performHapticFeedback(3);
-                }
-            }
+    public final void s(k99 k99Var, boolean z) {
+        if (Objects.equals(this.x0, k99Var)) {
+            return;
         }
+        if (!z) {
+            this.x0 = k99Var;
+            this.v0.e(k99Var);
+            invalidate();
+            return;
+        }
+        this.x0 = k99Var;
+        this.w0.e(k99Var);
+        d89 d89Var = this.v0;
+        this.v0 = this.w0;
+        this.w0 = d89Var;
+        this.y0.e(true, 0.0f);
+        invalidate();
     }
 
-    public final void c() {
-        try {
-            boolean z = this.w;
-            d89 d89Var = this.i;
-            if (z) {
-                this.k.removeView(d89Var);
-            } else {
-                hl.C2(d89Var);
-            }
-        } catch (Exception unused) {
+    @Override
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            super.setScaleX(f);
+            this.t0.c(f);
+            invalidate();
         }
     }
 }

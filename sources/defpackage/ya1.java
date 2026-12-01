@@ -1,12 +1,12 @@
 package defpackage;
+public interface ya1 {
+    boolean I(String str, ra1 ra1Var);
 
-import android.os.CancellationSignal;
-public abstract class ya1 {
-    public static void a(CancellationSignal cancellationSignal) {
-        cancellationSignal.cancel();
-    }
+    String V();
 
-    public static CancellationSignal b() {
-        return new CancellationSignal();
-    }
+    void onDismiss();
+
+    void u0(ql7 ql7Var);
+
+    void v(String str);
 }

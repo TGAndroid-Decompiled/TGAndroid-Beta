@@ -1,30 +1,19 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class ic6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final hb6 d = new hb6(this, (byte) 1);
-    public final jc6 e;
+import java.util.Comparator;
+public final class ic6 implements Comparator {
+    public final byte a;
 
-    public ic6(jc6 jc6Var) {
-        this.e = jc6Var;
+    public ic6(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            hl.d3(this.d);
-        }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
-        }
+    public final int compare(java.lang.Object r8, java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ic6.compare(java.lang.Object, java.lang.Object):int");
+    }
+
+    public ic6(fg7 fg7Var, byte b) {
+        this.a = b;
     }
 }

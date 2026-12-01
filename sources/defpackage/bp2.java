@@ -2,77 +2,71 @@ package defpackage;
 
 import android.content.Context;
 import android.text.SpannableStringBuilder;
-import org.telegram.ui.ActionBar.a;
-public final class bp2 extends fp2 {
-    public final de0 h;
-    public final rb0 n;
-    public final hp2 r;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class bp2 extends zy0 {
+    public final uh2 O1;
+    public lec P1;
 
-    public bp2(hp2 hp2Var, Context context) {
-        super(hp2Var, context);
-        this.r = hp2Var;
-        odc odcVar = new odc(context, hp2Var.a, 0, false, new vo2(hp2Var, (byte) 4), new wo2(hp2Var, (byte) 3), new wo2(hp2Var, (byte) 4), hp2Var.J0);
-        this.d = odcVar;
-        odcVar.u1();
-        odc odcVar2 = this.d;
-        odcVar2.g3.r = false;
-        odcVar2.setClipToPadding(false);
-        this.d.setPadding(0, 0, 0, hl.M(60.0f) + hl.n);
-        hl.C2(this.b);
-        this.c.addView(hp2Var.z1, rwe.g());
-        this.c.addView(this.d, rwe.g());
-        this.c.addView(hp2Var.B1, rwe.g());
-        a aVar = new a(context, hp2Var.J0);
-        this.a = aVar;
-        aVar.setOccupyStatusBar(false);
-        vsb.l(this.a, 5, xrb.G6, hp2Var.J0);
-        vsb.l(this.a, 3, xrb.z8, hp2Var.J0);
-        this.a.setBackButtonImage(2131231246);
-        vsb.l(this.a, 1, xrb.y8, hp2Var.J0);
-        this.a.setTitle(ig3.l(hp2Var.p1));
-        this.a.getTitleTextView().setTranslationX(-hl.M(18.0f));
-        this.a.setActionBarMenuOnItemClick(new ug2(this, (byte) 5));
-        rb0 rb0Var = new rb0(hp2Var.p1);
-        this.n = rb0Var;
-        de0 de0Var = new de0(getContext());
-        this.h = de0Var;
-        de0Var.setRoundRadius(hl.M(9.0f));
-        de0Var.g(hp2Var.p1, rb0Var);
-        this.a.addView(de0Var, rwe.b(27.33f, 27.33f, 83, 14.33f, 0.0f, 0.0f, 14.33f));
-        this.c.addView(this.a, rwe.e(-1, 56, 48));
-        this.c.addView(hp2Var.x1, rwe.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
-        r6 t = this.a.t();
-        t.setGlassMode(true);
-        t.setTranslationX(-hl.M(7.0f));
-        t.a(3, 2131232505);
-        if (gd2.N(hp2Var.p1)) {
-            t.a(2, 2131232123);
-        }
-        d51 d51Var = new d51(hp2Var.J0, getContext(), true);
-        d51Var.f();
-        if (gd2.w(27, hp2Var.p1)) {
-            gn2 gn2Var = new gn2(2131231083, 0);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-            spannableStringBuilder.append((CharSequence) xd6.M0(2131751946, null));
-            spannableStringBuilder.setSpan(gn2Var, 0, 1, 33);
-            d51Var.setText(spannableStringBuilder);
+    public bp2(Context context, TLRPC.Chat chat, Runnable runnable) {
+        super((vsb) null, context, false);
+        int i;
+        int i2;
+        this.A1 = gl.M(30.0f);
+        qb9 qb9Var = this.j1;
+        int i3 = this.s0;
+        qb9Var.setPadding(i3, 0, i3, gl.M(130.0f) + gl.n);
+        this.j1.setClipToPadding(false);
+        o51 o51Var = new o51(this.H0, context, true);
+        o51Var.setText(ue6.M0(2131752562, null));
+        o51Var.e();
+        o51Var.f();
+        o51Var.setOnClickListener(new f91(this, (byte) 18));
+        boolean V = ae2.V(chat);
+        o51 o51Var2 = new o51(this.H0, context, true);
+        if (V) {
+            i = 2131751881;
         } else {
-            d51Var.setText(xd6.M0(2131747550, null));
+            i = 2131751879;
         }
-        hp2Var.r1 = d51Var;
-        d51Var.setOnClickListener(new t81(this, (byte) 20));
-        this.c.addView(d51Var, rwe.f(48.0f, -1, 80, hl.M(12.0f), 0, hl.M(12.0f), hl.M(12.0f) + hl.n));
-        a();
+        o51Var2.setText(ue6.M0(i, null));
+        o51Var2.f();
+        o51Var2.setOnClickListener(new fc1(this, runnable, (byte) 23));
+        uh2 uh2Var = new uh2(context, (byte) 3);
+        TextView textView = (TextView) uh2Var.d;
+        TextView textView2 = (TextView) uh2Var.c;
+        this.O1 = uh2Var;
+        uh2Var.setPadding(gl.M(20.0f), 0, gl.M(20.0f), gl.M(17.0f));
+        ((ne0) uh2Var.b).g(chat, new bc0(chat));
+        textView2.setText(bh3.l(chat));
+        int i4 = zsb.G6;
+        xtb.X(textView2, i4, this.H0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new zn2(2131231949, 0), 0, 1, 33);
+        if (V) {
+            i2 = 2131751882;
+        } else {
+            i2 = 2131751880;
+        }
+        spannableStringBuilder.append((CharSequence) ue6.M0(i2, null));
+        xtb.X(textView, i4, this.H0);
+        textView.setText(spannableStringBuilder);
+        this.b.addView(o51Var2, rxe.f(48.0f, -1, 80, gl.M(12.0f) + this.s0, 0, gl.M(12.0f) + this.s0, gl.M(70.0f) + gl.n));
+        this.b.addView(o51Var, rxe.f(48.0f, -1, 80, gl.M(12.0f) + this.s0, 0, gl.M(12.0f) + this.s0, gl.M(12.0f) + gl.n));
+        this.P1.O(false);
     }
 
     @Override
-    public final float b() {
-        return ope.a(this.r.l1.e) * super.b();
+    public final pb9 B0(qb9 qb9Var) {
+        lec lecVar = new lec(this.j1, getContext(), this.a, 0, true, new o92(this, (byte) 8), this.H0);
+        this.P1 = lecVar;
+        lecVar.r = false;
+        return lecVar;
     }
 
     @Override
-    public final void c() {
-        super.c();
-        this.r.x1.setTranslationY(Math.max(hl.M(8.0f) + hl.m, b() + hl.M(4.0f)));
+    public final CharSequence E0() {
+        return null;
     }
 }

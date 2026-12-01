@@ -1,19 +1,19 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class pv3 implements DialogInterface.OnShowListener {
-    public final uv3 a;
+import android.app.Dialog;
+import android.content.Context;
+public final class pv3 extends Dialog {
+    public final cv0 a;
 
-    public pv3(uv3 uv3Var) {
-        this.a = uv3Var;
+    public pv3(cv0 cv0Var, Context context) {
+        super(context);
+        this.a = cv0Var;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
-        uv3 uv3Var = this.a;
-        w2d w2dVar = uv3Var.m1;
-        if (uv3Var.I0() && w2dVar.f()) {
-            w2dVar.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 2));
-        }
+    public final void dismiss() {
+        qv3 qv3Var = (qv3) this.a.b;
+        qv3Var.a.m(false);
+        qv3Var.a.f();
     }
 }

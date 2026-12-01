@@ -1,14 +1,17 @@
 package defpackage;
-public final class nre {
-    public final i2f a;
-    public final pqe b;
-    public final bqe c;
-    public final oxe d;
+public final class nre implements dv7 {
+    public static final nre a = new Object();
 
-    public nre(nca ncaVar) {
-        this.a = (i2f) ncaVar.a;
-        this.b = (pqe) ncaVar.b;
-        this.c = (bqe) ncaVar.c;
-        this.d = (oxe) ncaVar.d;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

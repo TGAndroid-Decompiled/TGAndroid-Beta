@@ -1,30 +1,20 @@
 package defpackage;
-public enum gle implements ixe {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
+public interface gle {
+    void a(Object obj, byte[] bArr, int i, int i2, uo6 uo6Var);
 
-    gle(int i) {
-        this.a = i;
-    }
+    boolean b(ice iceVar, ice iceVar2);
 
-    @Override
-    public final String toString() {
-        return "<" + gle.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
-    }
+    void c(Object obj, xb9 xb9Var);
+
+    int d(ice iceVar);
+
+    boolean e(Object obj);
+
+    int f(ice iceVar);
+
+    ice zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

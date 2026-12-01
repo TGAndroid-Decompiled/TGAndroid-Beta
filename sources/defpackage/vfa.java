@@ -1,27 +1,34 @@
 package defpackage;
+public final class vfa {
+    public final uga a;
+    public final uga b;
 
-import android.content.Context;
-import android.view.View;
-public final class vfa extends zbc {
-    public static final int b = 0;
-
-    static {
-        zbc.h(new zbc());
+    public vfa(uga ugaVar, uga ugaVar2) {
+        ugaVar.getClass();
+        ugaVar2.getClass();
+        this.a = ugaVar;
+        this.b = ugaVar2;
     }
 
-    @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        Object obj = accVar.H;
-        if (obj instanceof tv8) {
-            tv8 tv8Var = (tv8) obj;
-            ((xfa) view).b(accVar.m, tv8Var.d, tv8Var.e, z);
-        } else if (obj instanceof re7) {
-            ((xfa) view).a(accVar.m, ((re7) obj).b, true, z);
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
+            }
         }
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
+            }
+        }
+        return 1.0d;
     }
 
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new xfa(context);
+    public final java.lang.Object b(defpackage.ey2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vfa.b(ey2):java.lang.Object");
     }
 }

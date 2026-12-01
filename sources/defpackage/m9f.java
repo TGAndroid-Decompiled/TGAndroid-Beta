@@ -1,17 +1,17 @@
 package defpackage;
-public final class m9f extends aec {
-    @Override
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
+public final class m9f implements dv7 {
+    public static final m9f a = new Object();
+
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
     }
 
     @Override
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

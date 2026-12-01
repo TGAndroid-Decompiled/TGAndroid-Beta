@@ -1,20 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ird extends c4 {
-    public static final Parcelable.Creator<ird> CREATOR = new opd((byte) 10);
-    public final int a;
-
-    public ird(int i) {
-        this.a = i;
-    }
-
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
+public final class ird extends ClassLoader {
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u2f.s(parcel, r);
+    public final Class loadClass(String str, boolean z) {
+        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
+                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+                return oxd.class;
+            }
+            return oxd.class;
+        }
+        return super.loadClass(str, z);
     }
 }

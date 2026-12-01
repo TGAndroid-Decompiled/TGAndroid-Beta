@@ -1,174 +1,281 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-public final class h20 extends qa9 {
-    public final Activity c;
-    public ArrayList d = new ArrayList();
-    public String e;
-    public f20 f;
-    public boolean h;
-    public final i20 n;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.SecretMediaViewer;
+public final class h20 extends a {
+    public final byte I1;
+    public final Object J1;
 
-    public h20(i20 i20Var, Activity activity) {
-        this.n = i20Var;
-        this.c = activity;
+    public h20(byte b, Context context, Object obj) {
+        super(context, null);
+        this.I1 = b;
+        this.J1 = obj;
     }
 
     @Override
-    public final boolean D(ub9 ub9Var) {
-        if (this.n.o2 && ub9Var.b() == 0) {
-            return false;
+    public final void B() {
+        switch (this.I1) {
+            case 1:
+                super.B();
+                ((yk3) this.J1).h.a(false, true);
+                return;
+            default:
+                super.B();
+                return;
         }
-        return true;
-    }
-
-    public final void E(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        if (str == null) {
-            this.e = null;
-            this.d.clear();
-            f();
-            return;
-        }
-        gp3 gp3Var = Utilities.g;
-        f20 f20Var = new f20(this, str, (byte) 0);
-        this.f = f20Var;
-        gp3Var.d(f20Var, 300L);
     }
 
     @Override
-    public final int b() {
-        int size;
-        i20 i20Var = this.n;
-        boolean z = i20Var.o2;
-        if (i20Var.p1) {
-            size = this.d.size();
-        } else if (i20Var.q2.size() > 1) {
-            size = i20Var.q2.size();
-        } else {
-            return 0;
+    public final boolean F() {
+        switch (this.I1) {
+            case 1:
+                qj3 qj3Var = ((yk3) this.J1).H3;
+                if (qj3Var != null && qj3Var.c()) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.F();
         }
-        return size + (z ? 1 : 0);
     }
 
     @Override
-    public final int d(int i) {
-        if (this.n.o2 && i == 0) {
-            return 1;
+    public final void G(boolean z) {
+        float f;
+        switch (this.I1) {
+            case 1:
+                qj3 qj3Var = ((yk3) this.J1).H3;
+                if (qj3Var != null && qj3Var.c() && getBackButton() != null) {
+                    ViewPropertyAnimator animate = getBackButton().animate();
+                    if (z) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    animate.alpha(f).start();
+                }
+                super.G(z);
+                return;
+            default:
+                super.G(z);
+                return;
         }
-        return 0;
     }
 
     @Override
-    public final void f() {
+    public final void L(int i, boolean z) {
+        ImageView imageView;
+        switch (this.I1) {
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) this.J1;
+                super.L(i, z);
+                if (!z) {
+                    profileActivity.I5 = i;
+                    profileActivity.V3();
+                    ImageView imageView2 = profileActivity.Y0;
+                    if (imageView2 != null) {
+                        imageView2.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+                    }
+                }
+                if (profileActivity.J0 && (imageView = this.e) != null) {
+                    imageView.setColorFilter(i, PorterDuff.Mode.SRC_IN);
+                    return;
+                }
+                return;
+            default:
+                super.L(i, z);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean U(View view) {
+        switch (this.I1) {
+            case 1:
+                if (!super.U(view) && view != ((yk3) this.J1).n0) {
+                    return false;
+                }
+                return true;
+            default:
+                return super.U(view);
+        }
+    }
+
+    @Override
+    public final void V(View[] viewArr, boolean[] zArr) {
+        switch (this.I1) {
+            case 1:
+                super.V(viewArr, zArr);
+                ((yk3) this.J1).h.a(true, true);
+                return;
+            default:
+                super.V(viewArr, zArr);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.I1) {
+            case 1:
+                yk3 yk3Var = (yk3) this.J1;
+                lk3 lk3Var = yk3Var.Y;
+                if (lk3Var != null && lk3Var.getAlpha() > 0.0f && yk3Var.b.f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.I1) {
+            case 5:
+                super.onLayout(z, i, i2, i3, i4);
+                RectF rectF = ProfileActivity.Z6;
+                ((ProfileActivity) this.J1).h4(false);
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.I1) {
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) this.J1;
+                f56 f56Var = profileActivity.Y;
+                Rect rect = profileActivity.M2;
+                f56Var.getHitRect(rect);
+                if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void r(boolean z) {
+        switch (this.I1) {
+            case 1:
+                yk3 yk3Var = (yk3) this.J1;
+                yk3Var.Y.r.getText().clear();
+                if (z && yk3Var.Y.r.isFocused()) {
+                    gl.u1(yk3Var.Y.r);
+                }
+                yk3Var.Y.r.clearFocus();
+                yk3Var.Z.b(false);
+                return;
+            default:
+                super.r(z);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        byte b = this.I1;
+        Object obj = this.J1;
+        switch (b) {
+            case 0:
+                super.setAlpha(f);
+                ((s20) obj).b.invalidate();
+                return;
+            case 1:
+            case 5:
+            default:
+                super.setAlpha(f);
+                return;
+            case 2:
+                super.setAlpha(f);
+                ((PhotoViewer) obj).f0.invalidate();
+                return;
+            case 3:
+                super.setAlpha(f);
+                ((in8) obj).b.invalidate();
+                return;
+            case 4:
+                if (getAlpha() != f) {
+                    super.setAlpha(f);
+                    ((kp8) obj).b.invalidate();
+                    return;
+                }
+                return;
+            case 6:
+                super.setAlpha(f);
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
+                secretMediaViewer.r.setAlpha(f);
+                secretMediaViewer.n.setAlpha(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTag(Object obj) {
         boolean z;
-        boolean z2;
-        super.f();
-        i20 i20Var = this.n;
-        View view = i20Var.o1;
-        p10 p10Var = i20Var.r1;
-        int i = 0;
-        if (i20Var.q2.size() > 1) {
-            z = true;
-        } else {
-            z = false;
+        switch (this.I1) {
+            case 4:
+                super.setTag(obj);
+                kp8 kp8Var = (kp8) this.J1;
+                h20 h20Var = kp8Var.D1;
+                if (h20Var != null && h20Var.getTag() != null) {
+                    if (yn2.h(zsb.v0(zsb.h5, kp8Var.H0)) > 0.699999988079071d) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    gl.m3(kp8Var, z);
+                    return;
+                }
+                e eVar = kp8Var.h1;
+                if (eVar != null) {
+                    gl.m3(kp8Var, eVar.isLightStatusBar());
+                    return;
+                }
+                return;
+            default:
+                super.setTag(obj);
+                return;
         }
-        if (z != this.h) {
-            if (i20Var.q2.size() > 1) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.h = z2;
-            if (z2) {
-                p10Var.setVisibility(0);
-                p10Var.setTranslationY(hl.q.y);
-                p10Var.animate().translationY(0.0f).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                    public final h20 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b = r2;
-                        h20 h20Var = this.b;
-                        switch (b) {
-                            case 0:
-                                h20Var.n.b.invalidate();
-                                return;
-                            default:
-                                h20Var.n.b.invalidate();
-                                return;
-                        }
-                    }
-                }).setDuration(420L).setInterpolator(v43.h).start();
-            } else {
-                p10Var.animate().translationY(hl.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                    public final h20 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        byte b = r2;
-                        h20 h20Var = this.b;
-                        switch (b) {
-                            case 0:
-                                h20Var.n.b.invalidate();
-                                return;
-                            default:
-                                h20Var.n.b.invalidate();
-                                return;
-                        }
-                    }
-                }).setDuration(420L).setInterpolator(v43.h).withEndAction(new oz(this, (byte) 2)).start();
-            }
-        }
-        int size = i20Var.q2.size();
-        k10 k10Var = i20Var.x1;
-        if (size > 1) {
-            vsb.h(xrb.Ij, i20Var.J0, k10Var);
-            view.setVisibility(0);
-            p10Var.setPadding(0, p10Var.getPaddingTop(), 0, hl.M(231.0f));
-        } else {
-            vsb.h(xrb.Ij, i20Var.J0, k10Var);
-            view.setVisibility(0);
-            p10Var.setPadding(0, p10Var.getPaddingTop(), 0, 0);
-        }
-        i20Var.u1.setVisibility((i20Var.q1 && i20Var.t1.b() == 0) ? 8 : 8);
-        i20Var.U0();
     }
 
     @Override
-    public final void t(defpackage.ub9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h20.t(ub9, int):void");
+    public final void setTranslationY(float f) {
+        View view;
+        switch (this.I1) {
+            case 1:
+                if (f != getTranslationY() && (view = ((yk3) this.J1).fragmentView) != null) {
+                    view.invalidate();
+                }
+                super.setTranslationY(f);
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
     }
 
-    @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        Activity activity = this.c;
-        int i2 = 1;
-        if (i == 1) {
-            a72 a72Var = new a72(activity, (byte) 3);
-            a72Var.setTag(-33024);
-            return new ub9(a72Var);
-        }
-        if (MediaController.z().D0 == null) {
-            i2 = 0;
-        }
-        return new ub9(new j20(i2, this.n.J0, activity));
+    public h20(gr7 gr7Var, Context context, vsb vsbVar, byte b) {
+        super(context, vsbVar);
+        this.I1 = b;
+        this.J1 = gr7Var;
     }
 }

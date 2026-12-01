@@ -1,141 +1,57 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.RectF;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class au8 extends AnimatorListenerAdapter {
+public final class au8 implements Runnable {
     public final byte a;
-    public final ProfileActivity b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public au8(ProfileActivity profileActivity, byte b) {
+    public au8(eca ecaVar, TLRPC.TL_error tL_error, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet, TLObject tLObject) {
+        this.a = (byte) 19;
+        this.b = ecaVar;
+        this.d = tL_error;
+        this.e = tL_stickers_createStickerSet;
+        this.c = tLObject;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.au8.run():void");
+    }
+
+    public au8(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = profileActivity;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 1:
-                profileActivity.U5 = null;
-                return;
-            case 4:
-                profileActivity.O1 = false;
-                profileActivity.a.P0 = true;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
+    public au8(Object obj, TLObject tLObject, Object obj2, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = tLObject;
+        this.e = obj2;
+        this.d = tL_error;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        n05 n05Var;
-        a aVar;
-        int v0;
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                n05Var = ((e) profileActivity).glassEngine;
-                n05Var.g();
-                aVar = ((e) profileActivity).actionBar;
-                if (profileActivity.q2) {
-                    v0 = 1090519039;
-                } else if (profileActivity.n6 != null) {
-                    v0 = 553648127;
-                } else {
-                    v0 = xrb.v0(xrb.f8, profileActivity.A0);
-                }
-                aVar.G(v0, false);
-                wt8 wt8Var = profileActivity.f0;
-                ImageReceiver imageReceiver = wt8Var.V;
-                lm m = imageReceiver.m();
-                if (m != null) {
-                    m.w(wt8Var);
-                }
-                imageReceiver.f();
-                pp5 pp5Var = wt8Var.a0;
-                if (pp5Var != null) {
-                    pp5Var.a();
-                    wt8Var.a0 = null;
-                }
-                wt8Var.W = 0.0f;
-                wt8Var.invalidate();
-                profileActivity.I0 = false;
-                profileActivity.h4(false);
-                return;
-            case 1:
-                if (profileActivity.U5 != null && !profileActivity.X5) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    profileActivity.V5 = animatorSet;
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(profileActivity, profileActivity.p5, 1.0f));
-                    profileActivity.V5.setDuration(100L);
-                    profileActivity.V5.addListener(new sb8(this, (byte) 20));
-                    profileActivity.V5.start();
-                }
-                profileActivity.h4(false);
-                profileActivity.U5 = null;
-                return;
-            case 2:
-                super.onAnimationEnd(animator);
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.N2(true);
-                return;
-            case 3:
-                AnimatorSet animatorSet2 = profileActivity.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    profileActivity.w = null;
-                    return;
-                }
-                return;
-            case 4:
-                profileActivity.O1 = false;
-                profileActivity.a.P0 = true;
-                profileActivity.k2.removeListener(this);
-                profileActivity.d1.setBackgroundColor(-16777216);
-                profileActivity.Y.setVisibility(8);
-                profileActivity.o0.setVisibility(0);
-                profileActivity.o0.setAlpha(1.0f);
-                return;
-            case 5:
-                profileActivity.k2.removeListener(this);
-                profileActivity.o0.setVisibility(8);
-                profileActivity.o0.setAlpha(1.0f);
-                return;
-            default:
-                profileActivity.x0 = null;
-                profileActivity.fragmentView.invalidate();
-                return;
-        }
+    public au8(TLObject tLObject, boolean[] zArr, ku0 ku0Var, TLRPC.UserFull userFull) {
+        this.a = (byte) 24;
+        this.c = tLObject;
+        this.b = zArr;
+        this.d = ku0Var;
+        this.e = userFull;
     }
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                return;
-            case 4:
-                RectF rectF = ProfileActivity.Z6;
-                ProfileActivity profileActivity = this.b;
-                profileActivity.s3(false);
-                profileActivity.o0.setAnimatedFileMaybe(profileActivity.f0.getImageReceiver().m());
-                profileActivity.o0.L();
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
-    }
-
-    private final void a(Animator animator) {
+    public au8(e eVar, TLRPC.TL_error tL_error, TLObject tLObject, String str, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.d = tL_error;
+        this.c = tLObject;
+        this.e = str;
     }
 }

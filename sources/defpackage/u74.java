@@ -1,28 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class u74 extends zbc {
-    static {
-        zbc.h(new zbc());
-    }
+import android.media.MediaFormat;
+public final class u74 implements tjc, xk8 {
+    public tjc a;
+    public u74 b;
 
-    public static acc i(String str, CharSequence charSequence, int i) {
-        acc K = acc.K(u74.class);
-        K.b = false;
-        K.A = i;
-        K.m = str;
-        K.n = charSequence;
-        return K;
+    public final void a() {
+        u74 u74Var = this.b;
+        if (u74Var != null) {
+            u74Var.a();
+        }
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ((v74) view).a(accVar.A, accVar.m, accVar.n);
+    public final void b(long j, long j2, jq4 jq4Var, MediaFormat mediaFormat) {
+        tjc tjcVar = this.a;
+        if (tjcVar != null) {
+            tjcVar.b(j, j2, jq4Var, mediaFormat);
+        }
+    }
+
+    public final void c() {
+        u74 u74Var = this.b;
+        if (u74Var != null) {
+            u74Var.c();
+        }
     }
 
     @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new v74(0, trbVar, context);
+    public final void d(int i, Object obj) {
+        if (i != 7) {
+            if (i != 8) {
+                if (i != 10000 || obj == null) {
+                    return;
+                }
+                hic.d();
+                return;
+            }
+            this.b = (u74) obj;
+            return;
+        }
+        this.a = (tjc) obj;
     }
 }

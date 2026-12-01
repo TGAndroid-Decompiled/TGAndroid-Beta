@@ -1,26 +1,12 @@
 package defpackage;
+public interface g06 extends e06, hu4 {
+    boolean isExternal();
 
-import android.animation.ValueAnimator;
-public final class g06 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final b16 b;
+    boolean isInfix();
 
-    public g06(b16 b16Var, byte b) {
-        this.a = b;
-        this.b = b16Var;
-    }
+    boolean isInline();
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        b16 b16Var = this.b;
-        switch (b) {
-            case 0:
-                b16Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                b16Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-        }
-    }
+    boolean isOperator();
+
+    boolean isSuspend();
 }

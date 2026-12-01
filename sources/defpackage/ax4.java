@@ -1,96 +1,205 @@
 package defpackage;
+public final class ax4 {
+    public final zw4 a;
+    public final int[] b;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ax4 implements ggc {
-    public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-
-    public ax4(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        TLRPC.Updates updates = null;
-        long j = this.b;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                ((ng) obj3).a(((gx4) obj4).b(j), (TLRPC.TL_error) obj2);
-                return;
-            case 1:
-                ny5 ny5Var = (ny5) obj4;
-                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = (TLRPC.TL_messages_importChatInvite) obj3;
-                TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
-                    updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
-                    ef7.s1(ny5Var.a).Y3(updates, false);
-                } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
-                    hl.d3(new iy5(ny5Var, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, this.b, (byte) 1));
+    public ax4(zw4 zw4Var, int[] iArr) {
+        if (iArr.length != 0) {
+            this.a = zw4Var;
+            int length = iArr.length;
+            int i = 1;
+            if (length > 1 && iArr[0] == 0) {
+                while (i < length && iArr[i] == 0) {
+                    i++;
                 }
-                hl.d3(new h85(ny5Var, tL_error, updates, tL_messages_importChatInvite, (byte) 8));
-                return;
-            case 2:
-                ef7 ef7Var = (ef7) obj4;
-                mp2 mp2Var = (mp2) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (bool != null) {
-                    ef7Var.e3(0, j, true);
-                }
-                mp2Var.a(bool, tL_error2);
-                return;
-            case 3:
-                ef7 ef7Var2 = (ef7) obj4;
-                mp2 mp2Var2 = (mp2) obj3;
-                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (bool2 != null) {
-                    ef7Var2.e3(0, j, true);
-                }
-                mp2Var2.a(bool2, tL_error3);
-                return;
-            case 4:
-                sj6 sj6Var = (sj6) obj3;
-                TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                ((id) obj4).dismiss();
-                if (tL_error4 != null) {
-                    sj6Var.a(Long.valueOf(j), null, tL_error4.text);
-                    return;
-                } else {
-                    sj6Var.a(Long.valueOf(j), auth_authorization, null);
+                if (i == length) {
+                    this.b = new int[]{0};
                     return;
                 }
-            case 5:
-                dh9 dh9Var = (dh9) obj4;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                vxa vxaVar = (vxa) obj;
-                m01 m01Var = (m01) obj2;
-                m01Var.d();
-                e1b.u(dh9Var.a, vxaVar.a).f(vxaVar.b, tL_starGiftUnique, this.b, null, true, new p(dh9Var, m01Var, tL_starGiftUnique, (byte) 26));
+                int i2 = length - i;
+                int[] iArr2 = new int[i2];
+                this.b = iArr2;
+                System.arraycopy(iArr, i, iArr2, 0, i2);
                 return;
-            default:
-                ((t2b) obj4).Z0((acc) obj3, this.b, (Boolean) obj, (String) obj2);
-                return;
+            }
+            this.b = iArr;
+            return;
         }
+        we8.d();
+        throw null;
     }
 
-    public ax4(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
+    public final ax4 a(ax4 ax4Var) {
+        zw4 zw4Var = ax4Var.a;
+        zw4 zw4Var2 = this.a;
+        if (zw4Var2.equals(zw4Var)) {
+            if (e()) {
+                return ax4Var;
+            }
+            if (ax4Var.e()) {
+                return this;
+            }
+            int[] iArr = ax4Var.b;
+            int[] iArr2 = this.b;
+            if (iArr2.length > iArr.length) {
+                iArr = iArr2;
+                iArr2 = iArr;
+            }
+            int[] iArr3 = new int[iArr.length];
+            int length = iArr.length - iArr2.length;
+            System.arraycopy(iArr, 0, iArr3, 0, length);
+            for (int i = length; i < iArr.length; i++) {
+                iArr3[i] = iArr2[i - length] ^ iArr[i];
+            }
+            return new ax4(zw4Var2, iArr3);
+        }
+        te6.j("GenericGFPolys do not have same GenericGF field");
+        return null;
+    }
+
+    public final int b(int i) {
+        if (i == 0) {
+            return c(0);
+        }
+        int[] iArr = this.b;
+        if (i == 1) {
+            int i2 = 0;
+            for (int i3 : iArr) {
+                zw4 zw4Var = zw4.h;
+                i2 ^= i3;
+            }
+            return i2;
+        }
+        int i4 = iArr[0];
+        int length = iArr.length;
+        for (int i5 = 1; i5 < length; i5++) {
+            i4 = this.a.c(i, i4) ^ iArr[i5];
+        }
+        return i4;
+    }
+
+    public final int c(int i) {
+        int[] iArr = this.b;
+        return iArr[(iArr.length - 1) - i];
+    }
+
+    public final int d() {
+        return this.b.length - 1;
+    }
+
+    public final boolean e() {
+        if (this.b[0] != 0) {
+            return false;
+        }
+        return true;
+    }
+
+    public final ax4 f(int i) {
+        zw4 zw4Var = this.a;
+        if (i == 0) {
+            return zw4Var.c;
+        }
+        if (i == 1) {
+            return this;
+        }
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = new int[length];
+        for (int i2 = 0; i2 < length; i2++) {
+            iArr2[i2] = zw4Var.c(iArr[i2], i);
+        }
+        return new ax4(zw4Var, iArr2);
+    }
+
+    public final ax4 g(ax4 ax4Var) {
+        zw4 zw4Var = ax4Var.a;
+        zw4 zw4Var2 = this.a;
+        if (zw4Var2.equals(zw4Var)) {
+            if (!e() && !ax4Var.e()) {
+                int[] iArr = this.b;
+                int length = iArr.length;
+                int[] iArr2 = ax4Var.b;
+                int length2 = iArr2.length;
+                int[] iArr3 = new int[(length + length2) - 1];
+                for (int i = 0; i < length; i++) {
+                    int i2 = iArr[i];
+                    for (int i3 = 0; i3 < length2; i3++) {
+                        int i4 = i + i3;
+                        iArr3[i4] = iArr3[i4] ^ zw4Var2.c(i2, iArr2[i3]);
+                    }
+                }
+                return new ax4(zw4Var2, iArr3);
+            }
+            return zw4Var2.c;
+        }
+        te6.j("GenericGFPolys do not have same GenericGF field");
+        return null;
+    }
+
+    public final ax4 h(int i, int i2) {
+        if (i >= 0) {
+            zw4 zw4Var = this.a;
+            if (i2 == 0) {
+                return zw4Var.c;
+            }
+            int[] iArr = this.b;
+            int length = iArr.length;
+            int[] iArr2 = new int[i + length];
+            for (int i3 = 0; i3 < length; i3++) {
+                iArr2[i3] = zw4Var.c(iArr[i3], i2);
+            }
+            return new ax4(zw4Var, iArr2);
+        }
+        we8.d();
+        return null;
+    }
+
+    public final String toString() {
+        if (e()) {
+            return "0";
+        }
+        StringBuilder sb = new StringBuilder(d() << 3);
+        for (int d = d(); d >= 0; d--) {
+            int c = c(d);
+            if (c != 0) {
+                if (c < 0) {
+                    if (d == d()) {
+                        sb.append("-");
+                    } else {
+                        sb.append(" - ");
+                    }
+                    c = -c;
+                } else if (sb.length() > 0) {
+                    sb.append(" + ");
+                }
+                if (d == 0 || c != 1) {
+                    zw4 zw4Var = this.a;
+                    if (c != 0) {
+                        int i = zw4Var.b[c];
+                        if (i == 0) {
+                            sb.append('1');
+                        } else if (i == 1) {
+                            sb.append('a');
+                        } else {
+                            sb.append("a^");
+                            sb.append(i);
+                        }
+                    } else {
+                        zw4Var.getClass();
+                        we8.d();
+                        return null;
+                    }
+                }
+                if (d != 0) {
+                    if (d == 1) {
+                        sb.append('x');
+                    } else {
+                        sb.append("x^");
+                        sb.append(d);
+                    }
+                }
+            }
+        }
+        return sb.toString();
     }
 }

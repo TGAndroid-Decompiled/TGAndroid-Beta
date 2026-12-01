@@ -1,19 +1,24 @@
 package defpackage;
+public final class r5a implements Runnable {
+    public final byte a;
+    public final bz b;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class r5a extends kb9 {
-    public final u5a a;
-
-    public r5a(u5a u5aVar) {
-        this.a = u5aVar;
+    public r5a(bz bzVar, byte b) {
+        this.a = b;
+        this.b = bzVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        u5a u5aVar = this.a;
-        if (u5aVar.n1.J1) {
-            hl.u1(u5aVar.X1);
+    public final void run() {
+        byte b = this.a;
+        bz bzVar = this.b;
+        switch (b) {
+            case 0:
+                gl.F3(((v4a) bzVar.g2).h);
+                return;
+            default:
+                bzVar.requestFocus();
+                return;
         }
-        u5aVar.b1();
     }
 }

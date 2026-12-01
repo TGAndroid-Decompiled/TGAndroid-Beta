@@ -1,71 +1,29 @@
 package defpackage;
+public final class l41 implements Runnable {
+    public final byte a;
+    public final s41 b;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class l41 extends EditTextBoldCursor {
-    public final ll N1;
-    public int O1;
-    public final hn P1;
-    public final trb Q1;
-
-    public l41(Activity activity, trb trbVar) {
-        super(activity);
-        this.Q1 = trbVar;
-        this.N1 = new ll(this);
-        hn hnVar = new hn(false, true, true);
-        this.P1 = hnVar;
-        hnVar.n(0.2f, 160L, v43.h);
-        hnVar.w(hl.M(15.33f));
-        hnVar.setCallback(this);
-        hnVar.b = 5;
+    public l41(s41 s41Var, byte b) {
+        this.a = b;
+        this.b = s41Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.O1 < 0) {
-            i = xrb.p7;
-        } else {
-            i = xrb.P5;
+    public final void run() {
+        byte b = this.a;
+        s41 s41Var = this.b;
+        switch (b) {
+            case 0:
+                s41Var.i0();
+                return;
+            case 1:
+                s41Var.m0();
+                return;
+            default:
+                l41 l41Var = s41Var.e;
+                gl.r(l41Var);
+                gl.e3(l41Var, 5000L);
+                return;
         }
-        int a = this.N1.a(xrb.v0(i, this.Q1), false);
-        hn hnVar = this.P1;
-        hnVar.u(a);
-        hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hnVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(36.0f), 1073741824));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        hn hnVar = this.P1;
-        if (hnVar != null) {
-            this.O1 = 32 - charSequence.length();
-            hnVar.a();
-            if (this.O1 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.O1);
-            }
-            hnVar.t(valueOf, true, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

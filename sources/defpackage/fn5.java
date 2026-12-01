@@ -1,6 +1,25 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface fn5 extends IInterface {
-    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+public final class fn5 implements gn5 {
+    public IBinder a;
+
+    public final void a(int i, Bundle bundle) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            lue.a(obtain, bundle);
+            this.a.transact(3001, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

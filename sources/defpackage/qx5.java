@@ -1,19 +1,15 @@
 package defpackage;
-public final class qx5 extends mx5 {
-    public final wx5 e;
+public final class qx5 extends v2 {
+    public static final qx5 e = new qx5(new Object[0]);
+    public final Object[] d;
 
-    public qx5(wx5 wx5Var) {
-        this.e = wx5Var;
+    public qx5(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
     }
 
     @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        this.e.v();
-        throw null;
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

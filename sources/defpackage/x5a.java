@@ -1,109 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 public final class x5a implements Runnable {
-    public final byte a = 1;
-    public final a8 b;
-    public final a8 c;
-    public final a8 d;
-    public final a8 e;
-    public final a8 f;
-    public final boolean h;
-    public final a8 n;
-    public final a8 r;
-    public final Object s;
+    public final byte a;
+    public final a6a b;
+    public final Integer c;
 
-    public x5a(a8 a8Var, v0b v0bVar, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
-        this.b = a8Var;
-        this.s = v0bVar;
-        this.c = a8Var2;
-        this.d = a8Var3;
-        this.e = a8Var4;
-        this.f = a8Var5;
-        this.h = z;
-        this.n = a8Var6;
-        this.r = a8Var7;
+    public x5a(a6a a6aVar, Integer num, byte b) {
+        this.a = b;
+        this.b = a6aVar;
+        this.c = num;
     }
 
     @Override
     public final void run() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
         byte b = this.a;
-        a8 a8Var = this.r;
-        a8 a8Var2 = this.n;
-        boolean z = this.h;
-        a8 a8Var3 = this.f;
-        a8 a8Var4 = this.e;
-        a8 a8Var5 = this.d;
-        a8 a8Var6 = this.c;
-        Object obj = this.s;
-        a8 a8Var7 = this.b;
+        a6a a6aVar = this.b;
         switch (b) {
             case 0:
-                v0b v0bVar = ((y5a) obj).c.T1;
-                if (v0bVar.e) {
-                    i = 2131750148;
-                } else {
-                    i = 2131750149;
-                }
-                String M0 = xd6.M0(i, null);
-                if (v0bVar.e) {
-                    i2 = 2131231897;
-                } else {
-                    i2 = 2131231895;
-                }
-                a8Var7.j(M0, i2, null);
-                a8Var6.setChecked(TLObject.hasFlag(v0bVar.g, 1));
-                a8Var5.setChecked(TLObject.hasFlag(v0bVar.g, 2));
-                a8Var4.setChecked(TLObject.hasFlag(v0bVar.g, 4));
-                a8Var3.setChecked(TLObject.hasFlag(v0bVar.g, 8));
-                if (z) {
-                    a8Var2.setChecked(TLObject.hasFlag(v0bVar.g, 256));
-                    a8Var.setChecked(TLObject.hasFlag(v0bVar.g, 512));
-                    return;
-                }
+                a6aVar.d(this.c);
                 return;
             default:
-                v0b v0bVar2 = (v0b) obj;
-                if (a8Var7 != null) {
-                    if (v0bVar2.e) {
-                        i3 = 2131750148;
-                    } else {
-                        i3 = 2131750149;
+                Integer num = this.c;
+                if (num != null) {
+                    try {
+                        a6aVar.Q.performHapticFeedback(0, 1);
+                    } catch (Exception unused) {
                     }
-                    String M02 = xd6.M0(i3, null);
-                    if (v0bVar2.e) {
-                        i4 = 2131231897;
-                    } else {
-                        i4 = 2131231895;
+                    t4a t4aVar = (t4a) a6aVar;
+                    e6a e6aVar = t4aVar.T.e;
+                    List list = e6a.b2;
+                    e6aVar.k();
+                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                    View view = t4aVar.R;
+                    long j = ((n5a) view).e.documentId;
+                    tL_emojiStatus.document_id = j;
+                    e6aVar.o(view, Long.valueOf(j), ((n5a) t4aVar.R).e.document, t4aVar.S, num);
+                    if (t4aVar.S == null) {
+                        nv6.d0(e6aVar.W).F1(tL_emojiStatus);
+                        return;
                     }
-                    a8Var7.j(M02, i4, null);
-                }
-                a8Var6.setChecked(TLObject.hasFlag(v0bVar2.g, 1));
-                a8Var5.setChecked(TLObject.hasFlag(v0bVar2.g, 2));
-                a8Var4.setChecked(TLObject.hasFlag(v0bVar2.g, 4));
-                a8Var3.setChecked(TLObject.hasFlag(v0bVar2.g, 8));
-                if (z) {
-                    a8Var2.setChecked(TLObject.hasFlag(v0bVar2.g, 256));
-                    a8Var.setChecked(TLObject.hasFlag(v0bVar2.g, 512));
                     return;
                 }
                 return;
         }
-    }
-
-    public x5a(y5a y5aVar, a8 a8Var, a8 a8Var2, a8 a8Var3, a8 a8Var4, a8 a8Var5, boolean z, a8 a8Var6, a8 a8Var7) {
-        this.s = y5aVar;
-        this.b = a8Var;
-        this.c = a8Var2;
-        this.d = a8Var3;
-        this.e = a8Var4;
-        this.f = a8Var5;
-        this.h = z;
-        this.n = a8Var6;
-        this.r = a8Var7;
     }
 }

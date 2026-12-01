@@ -1,67 +1,34 @@
 package defpackage;
 
-import j$.util.function.Function$CC;
-import java.util.List;
-import java.util.function.Function;
-import org.telegram.tgnet.TLRPC;
-public final class ef1 implements Function {
+import android.animation.ValueAnimator;
+public final class ef1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Object b;
+    public final ff1 b;
 
-    public ef1(Object obj, byte b) {
+    public ef1(ff1 ff1Var, byte b) {
         this.a = b;
-        this.b = obj;
-    }
-
-    public final Function andThen(Function function) {
-        byte b = this.a;
-        return Function$CC.$default$andThen(this, function);
+        this.b = ff1Var;
     }
 
     @Override
-    public final Object apply(Object obj) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj2 = this.b;
+        ff1 ff1Var = this.b;
         switch (b) {
             case 0:
-                yf1 yf1Var = (yf1) obj2;
-                Long l = (Long) obj;
-                if (l.longValue() < 0) {
-                    TLRPC.Chat M0 = yf1Var.getMessagesController().M0(Long.valueOf(-l.longValue()));
-                    if (M0 == null) {
-                        return null;
-                    }
-                    return M0.title;
-                }
-                return jfc.l(yf1Var.getMessagesController().X1(l));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ff1Var.n = floatValue;
+                ff1Var.f.setTranslationX(floatValue * gl.M(16.0f));
+                ff1Var.d.setAlpha(ff1Var.n);
+                return;
             default:
-                t80 t80Var = (t80) obj2;
-                rz2 rz2Var = (rz2) obj;
-                s80 a = t80Var.a();
-                v80 v80Var = t80Var.c;
-                u80 a2 = v80Var.a();
-                w80 w80Var = v80Var.a;
-                List list = w80Var.a;
-                y80 y80Var = w80Var.b;
-                mz2 mz2Var = w80Var.c;
-                z80 z80Var = w80Var.e;
-                List list2 = w80Var.f;
-                if (list2 == null) {
-                    StringBuilder sb = new StringBuilder();
-                    if (list2 == null) {
-                        sb.append(" binaries");
-                    }
-                    llb.g(ls2.n("Missing required properties:", sb));
-                    return null;
-                }
-                a2.a = new w80(list, y80Var, mz2Var, rz2Var, z80Var, list2);
-                a.c = a2.a();
-                return a.a();
+                ff1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i = zsb.z6;
+                vsb vsbVar = ff1Var.b;
+                int f = yn2.f(ff1Var.F, zsb.v0(i, vsbVar), zsb.v0(zsb.n6, vsbVar));
+                ff1Var.e.b(f);
+                ff1Var.f.setTextColor(f);
+                return;
         }
-    }
-
-    public final Function compose(Function function) {
-        byte b = this.a;
-        return Function$CC.$default$compose(this, function);
     }
 }

@@ -1,38 +1,33 @@
 package defpackage;
+public final class qab implements Runnable {
+    public final byte a;
+    public final tab b;
 
-import android.content.Context;
-import android.view.View;
-public final class qab extends t98 {
-    public final rab V3;
-
-    public qab(rab rabVar, Context context, jgb jgbVar, r98 r98Var, j63 j63Var) {
-        super(context, jgbVar, r98Var, j63Var);
-        this.V3 = rabVar;
+    public qab(tab tabVar, byte b) {
+        this.a = b;
+        this.b = tabVar;
     }
 
     @Override
-    public final boolean C0() {
-        if (getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.V3.f.getCurrentItem()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void invalidate() {
-        if (vk5.c) {
-            vk5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (vk5.c) {
-            vk5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    public final void run() {
+        byte b = this.a;
+        tab tabVar = this.b;
+        switch (b) {
+            case 0:
+                tabVar.u = false;
+                tabVar.w = true;
+                kr7.f(tabVar.c).k(330, tabVar, Boolean.FALSE);
+                return;
+            case 1:
+                tabVar.z = false;
+                return;
+            case 2:
+                tabVar.k.clear();
+                tabVar.d(true);
+                return;
+            default:
+                kr7.f(tabVar.c).k(330, tabVar);
+                return;
         }
     }
 }

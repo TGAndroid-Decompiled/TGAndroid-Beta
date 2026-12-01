@@ -1,34 +1,24 @@
 package defpackage;
-public final class z70 extends qj2 {
-    public final w70 a;
+public final class z70 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    public z70(w70 w70Var) {
-        this.a = w70Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof qj2) {
-                qj2 qj2Var = (qj2) obj;
-                Object obj2 = pj2.a;
-                if (obj2.equals(obj2)) {
-                    if (this.a.equals(((z70) qj2Var).a)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+    public final float a(long j) {
+        long j2 = this.d;
+        if (j < j2) {
+            return 0.0f;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((pj2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ClientInfo{clientType=" + pj2.a + ", androidClientInfo=" + this.a + "}";
+        long j3 = this.f;
+        if (j3 >= 0 && j >= j3) {
+            float f = this.g;
+            return (ab6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+        }
+        return ab6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
     }
 }

@@ -1,46 +1,51 @@
 package defpackage;
+public final class u9 {
+    public final byte a;
+    public final String b;
+    public final s9 c;
+    public final mr2 d;
 
-import android.os.Bundle;
-import java.util.HashMap;
-public final class u9 implements k56 {
-    public final String a;
-    public final r9 b;
-    public final t9 c;
-    public final tq2 d;
-
-    public u9(tq2 tq2Var, String str, r9 r9Var, t9 t9Var) {
-        this.d = tq2Var;
-        this.a = str;
-        this.b = r9Var;
-        this.c = t9Var;
+    public u9(mr2 mr2Var, String str, s9 s9Var, byte b) {
+        this.a = b;
+        this.d = mr2Var;
+        this.b = str;
+        this.c = s9Var;
     }
 
-    @Override
-    public final void b(n56 n56Var, d56 d56Var) {
-        boolean equals = d56.ON_START.equals(d56Var);
-        String str = this.a;
-        tq2 tq2Var = this.d;
-        if (equals) {
-            HashMap hashMap = tq2Var.e;
-            Bundle bundle = tq2Var.g;
-            HashMap hashMap2 = tq2Var.f;
-            r9 r9Var = this.b;
-            t9 t9Var = this.c;
-            hashMap.put(str, new w9(r9Var, t9Var));
-            if (hashMap2.containsKey(str)) {
-                Object obj = hashMap2.get(str);
-                hashMap2.remove(str);
-                r9Var.k(obj);
-            }
-            q9 q9Var = (q9) bundle.getParcelable(str);
-            if (q9Var != null) {
-                bundle.remove(str);
-                r9Var.k(t9Var.a(q9Var.b, q9Var.a));
-            }
-        } else if (d56.ON_STOP.equals(d56Var)) {
-            tq2Var.e.remove(str);
-        } else if (d56.ON_DESTROY.equals(d56Var)) {
-            tq2Var.e(str);
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.b;
+        mr2 mr2Var = this.d;
+        s9 s9Var = this.c;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) mr2Var.b.get(str);
+                if (num != null) {
+                    mr2Var.d.add(str);
+                    try {
+                        mr2Var.b(num.intValue(), s9Var, obj);
+                        return;
+                    } catch (Exception e) {
+                        mr2Var.d.remove(str);
+                        throw e;
+                    }
+                }
+                kk4.k("Attempting to launch an unregistered ActivityResultLauncher with contract ", s9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
+                return;
+            default:
+                Integer num2 = (Integer) mr2Var.b.get(str);
+                if (num2 != null) {
+                    mr2Var.d.add(str);
+                    try {
+                        mr2Var.b(num2.intValue(), s9Var, obj);
+                        return;
+                    } catch (Exception e2) {
+                        mr2Var.d.remove(str);
+                        throw e2;
+                    }
+                }
+                kk4.k("Attempting to launch an unregistered ActivityResultLauncher with contract ", s9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
+                return;
         }
     }
 }

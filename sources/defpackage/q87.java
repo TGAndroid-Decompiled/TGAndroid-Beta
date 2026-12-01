@@ -1,43 +1,35 @@
 package defpackage;
+public final class q87 implements Runnable {
+    public final byte a;
+    public final r87 b;
 
-import android.content.Context;
-public final class q87 extends ez1 {
-    public final boolean A0;
-    public final z87 B0;
-    public final ez1 z0;
-
-    public q87(z87 z87Var, Context context, int i, trb trbVar, ez1 ez1Var, boolean z) {
-        super(i, trbVar, context, false);
-        this.B0 = z87Var;
-        this.z0 = ez1Var;
-        this.A0 = z;
+    public q87(r87 r87Var, byte b) {
+        this.a = b;
+        this.b = r87Var;
     }
 
     @Override
-    public final boolean b() {
-        return this.z0.b();
-    }
-
-    @Override
-    public final boolean c() {
-        return this.z0.c();
-    }
-
-    @Override
-    public final boolean d() {
-        if (this.A0 && this.B0.u0 && this.w <= 0) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        r87 r87Var = this.b;
+        switch (b) {
+            case 0:
+                if (r87Var.W != -1) {
+                    kr7.f(r87Var.Y.d0.x).j(r87Var.W);
+                    r87Var.W = -1;
+                    return;
+                }
+                return;
+            case 1:
+                r87Var.Y.i();
+                return;
+            default:
+                if (r87Var.W != -1) {
+                    kr7.f(r87Var.Y.d0.x).j(r87Var.W);
+                    r87Var.W = -1;
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int getFillColor() {
-        return this.z0.getFillColor();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.z0.j();
     }
 }

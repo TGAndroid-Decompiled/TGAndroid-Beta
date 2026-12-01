@@ -1,17 +1,36 @@
 package defpackage;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public abstract class yad {
-    public static final ExecutorService a;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class yad implements Runnable {
+    private final TaskCompletionSource a;
 
-    static {
-        nt7 nt7Var = new nt7();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), nt7Var);
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
+    public yad() {
+        this.a = null;
+    }
+
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
+
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
+
+    @Override
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public yad(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 }

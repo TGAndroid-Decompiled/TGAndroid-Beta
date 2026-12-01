@@ -1,28 +1,49 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class twb implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+public final class twb extends h2 {
+    public static final li4 f;
+    public static final li4 h;
+    public List e;
 
-    public twb(byte b, Object obj, Object obj2, TLObject tLObject) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = tLObject;
+    static {
+        aa4 aa4Var = new aa4(twb.class, "TimeToSampleBox.java");
+        aa4Var.e(aa4Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
+        f = aa4Var.e(aa4Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
+        h = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.twb.run():void");
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = b1e.a(tve.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new swb(tve.g(byteBuffer), tve.g(byteBuffer)));
+        }
     }
 
-    public twb(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (swb swbVar : this.e) {
+            byteBuffer.putInt((int) swbVar.a);
+            byteBuffer.putInt((int) swbVar.b);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
+    }
+
+    public final String toString() {
+        a4d b = aa4.b(h, this, this);
+        rg9.a().getClass();
+        rg9.b(b);
+        return "TimeToSampleBox[entryCount=" + this.e.size() + "]";
     }
 }

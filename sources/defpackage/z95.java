@@ -1,16 +1,20 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class z95 extends AnimatorListenerAdapter {
-    public final lb5 a;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
+public final class z95 extends UndoView {
+    public final jc5 k0;
 
-    public z95(lb5 lb5Var) {
-        this.a = lb5Var;
+    public z95(jc5 jc5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.k0 = jc5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.a.Q2 = null;
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        if (this.k0.p2 != null) {
+            return;
+        }
+        super.k(j, i, obj, obj2, runnable, runnable2);
     }
 }

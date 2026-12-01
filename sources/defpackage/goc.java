@@ -1,100 +1,67 @@
 package defpackage;
+public final class goc {
+    public static final goc k;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float[] g;
+    public final float h;
+    public final float i;
+    public final float j;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.KeyEvent;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
-public final class goc extends tqc {
-    private final Path s;
-    public final RectF w;
-    public uo x;
-    public final noc y;
-
-    public goc(Activity activity, boolean z, noc nocVar) {
-        super(activity);
-        this.y = nocVar;
-        this.c = new pn((int[]) null);
-        this.a = activity;
-        setSystemUiVisibility(1792);
-        hl.f2(activity);
-        OrientationHelper.cameraRotationDisabled = true;
-        if (!z) {
-            this.e = true;
+    static {
+        float c = (float) ((l03.c() * 63.66197723675813d) / 100.0d);
+        float[] fArr = l03.c;
+        float f = fArr[0];
+        float[][] fArr2 = l03.a;
+        float[] fArr3 = fArr2[0];
+        float f2 = fArr[1];
+        float f3 = fArr3[1] * f2;
+        float f4 = fArr[2];
+        float f5 = (fArr3[2] * f4) + f3 + (fArr3[0] * f);
+        float[] fArr4 = fArr2[1];
+        float f6 = (fArr4[2] * f4) + (fArr4[1] * f2) + (fArr4[0] * f);
+        float[] fArr5 = fArr2[2];
+        float f7 = (f4 * fArr5[2]) + (f2 * fArr5[1]) + (f * fArr5[0]);
+        float B = ksb.B((float) Math.exp(((-c) - 42.0f) / 92.0f), 0.2777778f, 1.0f, 1.0f);
+        double d = B;
+        if (d > 1.0d) {
+            B = 1.0f;
+        } else if (d < 0.0d) {
+            B = 0.0f;
         }
-        this.s = new Path();
-        this.w = new RectF();
+        float[] fArr6 = {(((100.0f / f5) * B) + 1.0f) - B, (((100.0f / f6) * B) + 1.0f) - B, (((100.0f / f7) * B) + 1.0f) - B};
+        float f8 = 1.0f / ((5.0f * c) + 1.0f);
+        float C = ksb.C(f8, f8, f8, f8);
+        float f9 = 1.0f - C;
+        float cbrt = (0.1f * f9 * f9 * ((float) Math.cbrt(c * 5.0d))) + (C * c);
+        float c2 = l03.c() / fArr[1];
+        double d2 = c2;
+        float sqrt = ((float) Math.sqrt(d2)) + 1.48f;
+        float pow = 0.725f / ((float) Math.pow(d2, 0.2d));
+        float[] fArr7 = {(float) Math.pow(((fArr6[0] * cbrt) * f5) / 100.0d, 0.42d), (float) Math.pow(((fArr6[1] * cbrt) * f6) / 100.0d, 0.42d), (float) Math.pow(((fArr6[2] * cbrt) * f7) / 100.0d, 0.42d)};
+        float f10 = fArr7[0];
+        float f11 = (f10 * 400.0f) / (f10 + 27.13f);
+        float f12 = fArr7[1];
+        float f13 = (f12 * 400.0f) / (f12 + 27.13f);
+        float f14 = fArr7[2];
+        float[] fArr8 = {f11, f13, (400.0f * f14) / (f14 + 27.13f)};
+        k = new goc(c2, ksb.A(fArr8[2], 0.05f, (fArr8[0] * 2.0f) + fArr8[1], pow), pow, pow, 0.69f, 1.0f, fArr6, cbrt, (float) Math.pow(cbrt, 0.25d), sqrt);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        noc nocVar = this.y;
-        if (nocVar.E0 && getAlpha() != 0.0f) {
-            float scaleX = nocVar.d0.getScaleX() * nocVar.d0.getWidth();
-            float scaleY = nocVar.d0.getScaleY() * nocVar.d0.getHeight();
-            float x = nocVar.d0.getX() + ((nocVar.d0.getWidth() - scaleX) / 2.0f);
-            float y = nocVar.d0.getY() + ((nocVar.d0.getHeight() - scaleY) / 2.0f);
-            canvas.save();
-            this.s.rewind();
-            RectF rectF = this.w;
-            rectF.set(x, y, scaleX + x, scaleY + y);
-            float M = hl.M(4.0f);
-            this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
-            this.s.close();
-            canvas.clipPath(this.s);
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        VoIPServiceState sharedState;
-        noc nocVar = this.y;
-        if (!nocVar.G0 && !nocVar.E0) {
-            int keyCode = keyEvent.getKeyCode();
-            if (keyCode == 4 && keyEvent.getAction() == 1) {
-                nocVar.g();
-                return true;
-            } else if ((keyCode == 25 || keyCode == 24) && nocVar.p0 == 15 && (sharedState = VoIPService.getSharedState()) != null) {
-                sharedState.stopRinging();
-                return true;
-            } else {
-                return super.dispatchKeyEvent(keyEvent);
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.y.l1) {
-            return;
-        }
-        super.draw(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (Build.VERSION.SDK_INT >= 33 && this.x == null) {
-            this.x = t4.j(this, new ync(this.y, (byte) 14));
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        uo uoVar;
-        if (Build.VERSION.SDK_INT >= 33 && (uoVar = this.x) != null) {
-            t4.l(this, uoVar);
-            this.x = null;
-        }
-        super.onDetachedFromWindow();
+    public goc(float f, float f2, float f3, float f4, float f5, float f6, float[] fArr, float f7, float f8, float f9) {
+        this.f = f;
+        this.a = f2;
+        this.b = f3;
+        this.c = f4;
+        this.d = f5;
+        this.e = f6;
+        this.g = fArr;
+        this.h = f7;
+        this.i = f8;
+        this.j = f9;
     }
 }

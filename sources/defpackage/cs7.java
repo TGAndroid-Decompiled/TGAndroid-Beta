@@ -1,9 +1,13 @@
 package defpackage;
 
-import android.graphics.ImageDecoder;
-public final class cs7 implements ImageDecoder.OnHeaderDecodedListener {
-    @Override
-    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
-        imageDecoder.setPostProcessor(new Object());
+import android.app.Notification;
+import android.net.Uri;
+public abstract class cs7 {
+    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
+        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
+    }
+
+    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
+        return message.setData(str, uri);
     }
 }

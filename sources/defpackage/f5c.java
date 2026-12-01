@@ -1,25 +1,39 @@
 package defpackage;
-public final class f5c {
-    public static final f5c a;
-    public static final f5c b;
-    public static final f5c c;
-    public static final f5c[] d;
 
-    static {
-        ?? r0 = new Enum("TOP", 0);
-        a = r0;
-        ?? r1 = new Enum("LEFT", 1);
-        b = r1;
-        ?? r3 = new Enum("BOTTOM", 2);
-        c = r3;
-        d = new f5c[]{r0, r1, r3};
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class f5c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final n5c b;
+
+    public f5c(n5c n5cVar, byte b) {
+        this.a = b;
+        this.b = n5cVar;
     }
 
-    public static f5c valueOf(String str) {
-        return (f5c) Enum.valueOf(f5c.class, str);
-    }
-
-    public static f5c[] values() {
-        return (f5c[]) d.clone();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        n5c n5cVar = this.b;
+        switch (b) {
+            case 0:
+                if (n5cVar.b0 == animator) {
+                    n5cVar.b0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                if (n5cVar.k0 == animator) {
+                    n5cVar.k0 = null;
+                }
+                n5cVar.b(1.0f);
+                return;
+            default:
+                if (n5cVar.K == animator) {
+                    n5cVar.K = null;
+                    return;
+                }
+                return;
+        }
     }
 }

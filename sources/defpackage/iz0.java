@@ -1,54 +1,46 @@
 package defpackage;
-
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class iz0 implements Runnable {
-    public final byte a;
-    public final Object b;
+public final class iz0 implements gz0 {
+    public final j28 a;
+    public final int b;
     public final int c;
-    public final int d;
-    public final Object e;
-    public final Object f;
+    public int d;
+    public short e;
 
-    public iz0(int i, TLRPC.User user, TLRPC.Document document, int i2, yt0 yt0Var) {
-        this.a = (byte) 9;
-        this.c = i;
-        this.b = user;
-        this.f = document;
-        this.d = i2;
-        this.e = yt0Var;
+    public iz0(hl7 hl7Var) {
+        j28 j28Var = hl7Var.e;
+        this.a = j28Var;
+        j28Var.N(12);
+        this.c = j28Var.E() & 255;
+        this.b = j28Var.E();
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iz0.run():void");
+    public final int a() {
+        return -1;
     }
 
-    public iz0(yz0 yz0Var, int i, Object obj, int i2, pz0 pz0Var, byte b) {
-        this.a = b;
-        this.b = yz0Var;
-        this.c = i;
-        this.f = obj;
-        this.d = i2;
-        this.e = pz0Var;
+    @Override
+    public final int b() {
+        return this.b;
     }
 
-    public iz0(Object obj, Object obj2, int i, Object obj3, int i2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.f = obj2;
-        this.c = i;
-        this.e = obj3;
-        this.d = i2;
-    }
-
-    public iz0(MediaController mediaController, int i, TLRPC.TL_error tL_error, TLObject tLObject, int i2) {
-        this.a = (byte) 2;
-        this.b = mediaController;
-        this.c = i;
-        this.f = tL_error;
-        this.e = tLObject;
-        this.d = i2;
+    @Override
+    public final int c() {
+        j28 j28Var = this.a;
+        int i = this.c;
+        if (i == 8) {
+            return j28Var.A();
+        }
+        if (i == 16) {
+            return j28Var.H();
+        }
+        int i2 = this.d;
+        this.d = i2 + 1;
+        if (i2 % 2 == 0) {
+            ?? A = j28Var.A();
+            this.e = A;
+            return (A & 240) >> 4;
+        }
+        return this.e & 15;
     }
 }

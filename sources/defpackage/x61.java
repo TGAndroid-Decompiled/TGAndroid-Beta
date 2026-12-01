@@ -1,42 +1,45 @@
 package defpackage;
 
 import android.content.Context;
-public final class x61 extends a61 {
-    public final y61 f0;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class x61 extends i81 {
+    public final byte I = 1;
+    public final Object J;
 
-    public x61(y61 y61Var, Context context) {
-        super(context, 11, a61.a0, 0, a61.b0);
-        this.f0 = y61Var;
+    public x61(ig3 ig3Var, Context context, e eVar) {
+        super(context, eVar, null, null);
+        this.J = ig3Var;
+    }
+
+    public final void f(boolean z) {
+        l71 l71Var = (l71) this.J;
+        if (z) {
+            qm0 qm0Var = l71Var.T;
+            if (qm0Var != null) {
+                qm0Var.a(true, true);
+            }
+            l71.a0(l71Var).g0();
+            return;
+        }
+        l71.b0(l71Var).M();
     }
 
     @Override
-    public final void c(int i, boolean z) {
-        a71 a71Var = (a71) this.f0.f;
-        if (!z) {
-            a71Var.b.p1();
-            return;
+    public final void onMeasure(int i, int i2) {
+        switch (this.I) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((ig3) this.J).m1 - a.getCurrentActionBarHeight()) - gl.m, 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        int i2 = -1;
-        if (i == 8) {
-            i = -1;
-        }
-        int i3 = 0;
-        while (true) {
-            if (i3 < a71Var.g0.size()) {
-                w61 w61Var = (w61) a71Var.g0.get(i3);
-                if (w61Var != null && w61Var.a == 11 && w61Var.f == i) {
-                    i2 = i3;
-                    break;
-                }
-                i3++;
-            } else {
-                break;
-            }
-        }
-        if (i2 >= 0) {
-            a71Var.b.i1(new yd(i2, (byte) 2), 0, true);
-        } else {
-            a71Var.b.p1();
-        }
+    }
+
+    public x61(l71 l71Var, Context context, l71 l71Var2, j15 j15Var, tpa tpaVar) {
+        super(context, l71Var2, j15Var, tpaVar);
+        this.J = l71Var;
     }
 }

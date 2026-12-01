@@ -1,3 +1,6 @@
 package defpackage;
-public interface nb9 {
+
+import java.util.ArrayList;
+public abstract class nb9 {
+    public static final ArrayList a = new ArrayList();
 }

@@ -1,57 +1,65 @@
 package defpackage;
 
 import android.view.View;
-public final class nu1 extends v1f {
-    public a77 a;
-    public int b = 0;
-    public boolean c = true;
-    public int d = 0;
-    public int e;
-    public boolean f;
-    public int g;
-    public final cv1 h;
+public final class nu1 implements mhc {
+    public final byte a;
+    public final rgb b;
+    public final View c;
+    public final yx0 d;
 
-    public nu1(cv1 cv1Var) {
-        this.h = cv1Var;
+    public nu1(yx0 yx0Var, rgb rgbVar, View view, byte b) {
+        this.a = b;
+        this.d = yx0Var;
+        this.b = rgbVar;
+        this.c = view;
     }
 
     @Override
-    public final void a() {
-        a77 a77Var = this.a;
-        cv1 cv1Var = this.h;
-        lt1 lt1Var = cv1Var.D0;
-        if (a77Var != null) {
-            lt1Var.O();
-            int indexOf = cv1Var.M6.indexOf(this.a) + cv1Var.D0.K;
-            if (indexOf >= 0) {
-                cv1Var.C0.h1(indexOf, (int) ((this.e + this.g) - cv1Var.R9), this.f);
-            }
-        } else {
-            lt1Var.O();
-            cv1Var.C0.h1(this.b, this.d, this.c);
-        }
-        this.a = null;
-        cv1Var.B3 = true;
-        cv1Var.Fd(false);
-        hl.d3(new io1(this, (byte) 9));
-    }
-
-    @Override
-    public final void c() {
-        cv1 cv1Var = this.h;
-        cv1Var.ha = cv1Var.getNotificationCenter().p(cv1.Kd, cv1Var.ha, true);
-        yr1 yr1Var = cv1Var.Va;
-        if (yr1Var.n) {
-            yr1Var.e();
-        }
-    }
-
-    @Override
-    public final void d(View view) {
-        if (view instanceof fc2) {
-            fc2 fc2Var = (fc2) view;
-            fc2Var.setDelegate(null);
-            fc2Var.setResourcesProvider(null);
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        kgb kgbVar = null;
+        View view = this.c;
+        rgb rgbVar = this.b;
+        yx0 yx0Var = this.d;
+        switch (b) {
+            case 0:
+                su1 su1Var = (su1) yx0Var;
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    gl.d3(new xj1(su1Var, l2, (byte) 23));
+                    su1Var.dismiss();
+                    rgbVar.Y(null);
+                } else {
+                    if ((view instanceof ija) && view.isAttachedToWindow()) {
+                        kgbVar = mgb.b((ija) view);
+                    }
+                    rgbVar.Y(kgbVar);
+                }
+                gl.d3(runnable);
+                return;
+            default:
+                tza tzaVar = (tza) yx0Var;
+                Long l3 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l4 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    gl.d3(new yba(tzaVar, l4, (byte) 17));
+                    rgbVar.Y(null);
+                    wxa wxaVar = tzaVar.Q2;
+                    if (wxaVar != null) {
+                        wxaVar.dismiss();
+                        tzaVar.Q2 = null;
+                    }
+                } else {
+                    if ((view instanceof ija) && view.isAttachedToWindow()) {
+                        kgbVar = mgb.b((ija) view);
+                    }
+                    rgbVar.Y(kgbVar);
+                }
+                gl.d3(runnable2);
+                return;
         }
     }
 }

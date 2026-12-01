@@ -1,10 +1,8 @@
 package defpackage;
-public final class brd extends j8d {
-    public final ngf b;
+public abstract class brd {
+    public static final int a = 0;
 
-    public brd(ngf ngfVar) {
-        super((byte) 3, false);
-        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
-        this.b = ngfVar;
+    static {
+        brd.class.getClassLoader();
     }
 }

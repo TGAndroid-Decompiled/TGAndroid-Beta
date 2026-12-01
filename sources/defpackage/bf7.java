@@ -1,9 +1,17 @@
 package defpackage;
+public final class bf7 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final f c;
 
-import java.util.ArrayList;
-public final class bf7 {
-    public ArrayList a;
-    public Integer b;
-    public long c;
-    public boolean d;
+    public bf7(int i, f fVar, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = fVar;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf7.run():void");
+    }
 }

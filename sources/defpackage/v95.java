@@ -1,20 +1,26 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.view.ViewGroup;
-public final class v95 extends Paint {
-    public final lb5 a;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.LaunchActivity;
+public final class v95 extends m20 {
+    public final LaunchActivity E;
+    public final jc5 F;
 
-    public v95(lb5 lb5Var) {
-        this.a = lb5Var;
+    public v95(jc5 jc5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
+        super(launchActivity);
+        this.F = jc5Var;
+        this.E = launchActivity2;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        ViewGroup viewGroup = this.a.b;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
-        }
+    public final TextView a() {
+        TextView textView = new TextView(this.E);
+        nf4.x(textView, zsb.Yg, null, 1, 20.0f);
+        textView.setGravity(51);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setOnClickListener(new pf3(this, textView, (byte) 23));
+        return textView;
     }
 }

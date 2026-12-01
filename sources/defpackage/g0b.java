@@ -1,36 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class g0b implements RequestDelegate {
+import java.util.ArrayList;
+public final class g0b implements Runnable {
     public final byte a;
-    public final e1b b;
+    public final h0b b;
 
-    public g0b(e1b e1bVar, byte b) {
+    public g0b(h0b h0bVar, byte b) {
         this.a = b;
-        this.b = e1bVar;
+        this.b = h0bVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        e1b e1bVar = this.b;
+        int i = 0;
+        h0b h0bVar = this.b;
         switch (b) {
             case 0:
-                hl.d3(new jza(e1bVar, tLObject, (byte) 1));
+                h0bVar.r = false;
+                h0bVar.invalidate();
+                h0bVar.a();
+                h0bVar.c();
                 return;
             case 1:
-                hl.d3(new jza(e1bVar, tLObject, (byte) 2));
-                return;
-            case 2:
-                hl.d3(new jza(e1bVar, tLObject, (byte) 3));
-                return;
-            case 3:
-                hl.d3(new jza(e1bVar, tLObject, (byte) 4));
+                h0bVar.invalidate();
                 return;
             default:
-                hl.d3(new jza(e1bVar, tLObject, (byte) 0));
+                h0bVar.setMessageCell(null);
+                ArrayList arrayList = h0bVar.K;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((o69) obj).x(true);
+                }
+                arrayList.clear();
                 return;
         }
     }

@@ -10,56 +10,56 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
-public final class a implements ngc {
-    public final mwb a;
+public final class a implements phc {
+    public final pxb a;
     public final boolean[] b;
-    public final nwb c;
-    public final g2d d;
-    public final ngc e;
+    public final qxb c;
+    public final g3d d;
+    public final phc e;
 
-    public a(mwb mwbVar, boolean[] zArr, nwb nwbVar, g2d g2dVar, ngc ngcVar) {
-        this.a = mwbVar;
+    public a(pxb pxbVar, boolean[] zArr, qxb qxbVar, g3d g3dVar, phc phcVar) {
+        this.a = pxbVar;
         this.b = zArr;
-        this.c = nwbVar;
-        this.d = g2dVar;
-        this.e = ngcVar;
+        this.c = qxbVar;
+        this.d = g3dVar;
+        this.e = phcVar;
     }
 
     @Override
     public final void a(Object obj) {
-        mwb mwbVar = this.a;
+        pxb pxbVar = this.a;
         boolean[] zArr = this.b;
-        nwb nwbVar = this.c;
-        g2d g2dVar = this.d;
-        ngc ngcVar = this.e;
+        qxb qxbVar = this.c;
+        g3d g3dVar = this.d;
+        phc phcVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        nwb.a(mwbVar);
+        qxb.a(pxbVar);
         if (zArr[0]) {
             return;
         }
-        mwb d = nwb.d(nwbVar, "readHTML");
-        String str = g2dVar.a;
-        final hu0 hu0Var = new hu0(d, zArr, nwbVar, g2dVar, ngcVar, (byte) 9);
+        pxb d = qxb.d(qxbVar, "readHTML");
+        String str = g3dVar.a;
+        final tu0 tu0Var = new tu0(d, zArr, qxbVar, g3dVar, phcVar, (byte) 9);
         if (inputStream == null) {
-            hu0Var.a(null);
+            tu0Var.a(null);
             return;
         }
         Context context = LaunchActivity.H1;
         if (context == null) {
             context = org.telegram.messenger.a.b;
         }
-        Activity X = hl.X(context);
+        Activity X = gl.X(context);
         if (X == null) {
-            hu0Var.a(null);
+            tu0Var.a(null);
             return;
         }
         View rootView = X.findViewById(16908290).getRootView();
         if (!(rootView instanceof ViewGroup)) {
-            hu0Var.a(null);
+            tu0Var.a(null);
             return;
         }
-        final xu8 xu8Var = new xu8(context, (byte) 23);
-        ((ViewGroup) rootView).addView(xu8Var);
+        final xv8 xv8Var = new xv8(context, (byte) 23);
+        ((ViewGroup) rootView).addView(xv8Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -71,14 +71,14 @@ public final class a implements ngc {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new b2d(g2dVar, inputStream));
+        webView.setWebViewClient(new b3d(g3dVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        xu8Var.addView(webView, rwe.c(-1.0f, -1));
+        xv8Var.addView(webView, rxe.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void done(String str2) {
-                hl.d3(new o0b(zArr2, webView, xu8Var, str2, hu0Var, (byte) 11));
+                gl.d3(new p1b(zArr2, webView, xv8Var, str2, tu0Var, (byte) 11));
             }
         }, "Instant");
         webView.loadUrl(str);

@@ -1,23 +1,27 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class xn2 implements lgc, sh7 {
-    public final ao2 a;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Xml;
+import org.xmlpull.v1.XmlPullParserException;
+public abstract class xn2 {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    @Override
-    public final void a(String str) {
-        ao2 ao2Var = this.a;
-        ao2Var.getMessagesController().M0(Long.valueOf(-ao2Var.b));
-        ao2Var.showDialog(new un2(ao2Var.getParentActivity(), null, ao2Var.b, new ux1(ao2Var, str, (byte) 9)));
+    public static ColorStateList a(Resources resources, XmlResourceParser xmlResourceParser, Resources.Theme theme) {
+        int next;
+        AttributeSet asAttributeSet = Xml.asAttributeSet(xmlResourceParser);
+        do {
+            next = xmlResourceParser.next();
+            if (next == 2) {
+                return b(resources, xmlResourceParser, asAttributeSet, theme);
+            }
+        } while (next != 1);
+        throw new XmlPullParserException("No start tag found");
     }
 
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.a0((acc) obj);
+    public static android.content.res.ColorStateList b(android.content.res.Resources r33, android.content.res.XmlResourceParser r34, android.util.AttributeSet r35, android.content.res.Resources.Theme r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn2.b(android.content.res.Resources, android.content.res.XmlResourceParser, android.util.AttributeSet, android.content.res.Resources$Theme):android.content.res.ColorStateList");
     }
 }

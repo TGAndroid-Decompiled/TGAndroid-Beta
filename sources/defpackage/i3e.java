@@ -1,17 +1,4 @@
 package defpackage;
-public final class i3e implements cu7 {
-    public static final i3e a = new Object();
-
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class i3e {
+    public static final yn a = new yn("AppDataSearch.LIGHTWEIGHT_API", new ru5((byte) 15), new Object());
 }

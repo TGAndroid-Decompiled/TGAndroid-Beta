@@ -1,55 +1,111 @@
 package defpackage;
 
-import java.util.ArrayList;
-public abstract class l3d extends Thread {
-    public final f3d a;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Build;
+import android.text.TextUtils;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class l3d extends TLObject {
+    public long a = System.currentTimeMillis();
+    public String b;
+    public String c;
+    public String d;
+    public int e;
+    public int f;
+    public Bitmap i;
+    public byte[] j;
 
-    public l3d(String str, f3d f3dVar, int i) {
-        super(str);
-        this.a = f3dVar;
+    public static l3d a(yv0 yv0Var) {
+        l3d l3dVar = new l3d();
+        String K0 = gl.K0(yv0Var.getUrl(), true);
+        l3dVar.b = K0;
+        if (TextUtils.isEmpty(K0)) {
+            return null;
+        }
+        if (yv0Var.K) {
+            l3dVar.c = yv0Var.L;
+        }
+        l3dVar.d = yv0Var.r;
+        if (yv0Var.s) {
+            l3dVar.e = yv0Var.x;
+        }
+        if (yv0Var.w) {
+            l3dVar.f = yv0Var.y;
+        }
+        if (yv0Var.N) {
+            l3dVar.i = yv0Var.P;
+        }
+        return l3dVar;
     }
 
-    public abstract void a();
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readString(z);
+        this.c = inputSerializedData.readString(z);
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readInt32(z);
+        this.f = inputSerializedData.readInt32(z);
+        if (inputSerializedData.readInt32(z) == 1450380236) {
+            this.i = null;
+            return;
+        }
+        this.j = inputSerializedData.readByteArray(z);
+        this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
+    }
 
     @Override
-    public final void run() {
-        zi4 zi4Var = this.a.d;
-        int i = 0;
-        if (zi4Var != null) {
-            ArrayList arrayList = (ArrayList) zi4Var.u();
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                t55 t55Var = (t55) obj;
-                try {
-                    try {
-                        t55Var.getClass();
-                    } catch (Throwable unused) {
-                        t55Var.getClass();
-                    }
-                } catch (Throwable unused2) {
-                }
-            }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        Bitmap.CompressFormat compressFormat;
+        outputSerializedData.writeInt64(this.a);
+        String str = this.b;
+        String str2 = "";
+        if (str == null) {
+            str = "";
         }
-        a();
-        if (zi4Var != null) {
-            ArrayList arrayList2 = (ArrayList) zi4Var.u();
-            int size2 = arrayList2.size();
-            while (i < size2) {
-                Object obj2 = arrayList2.get(i);
-                i++;
-                t55 t55Var2 = (t55) obj2;
-                try {
-                    try {
-                        t55Var2.getClass();
-                    } catch (Throwable unused3) {
-                        t55Var2.getClass();
-                    }
-                } catch (Throwable unused4) {
-                }
-            }
+        outputSerializedData.writeString(str);
+        String str3 = this.c;
+        if (str3 == null) {
+            str3 = "";
+        }
+        outputSerializedData.writeString(str3);
+        String str4 = this.d;
+        if (str4 != null) {
+            str2 = str4;
+        }
+        outputSerializedData.writeString(str2);
+        outputSerializedData.writeInt32(this.e);
+        outputSerializedData.writeInt32(this.f);
+        if (this.i == null) {
+            outputSerializedData.writeInt32(1450380236);
+            return;
+        }
+        outputSerializedData.writeInt32(953850003);
+        byte[] bArr = this.j;
+        if (bArr != null) {
+            outputSerializedData.writeByteArray(bArr);
+            return;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        int i = Build.VERSION.SDK_INT;
+        Bitmap bitmap = this.i;
+        if (i >= 30) {
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
+        } else {
+            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+        }
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        this.j = byteArray;
+        outputSerializedData.writeByteArray(byteArray);
+        try {
+            byteArrayOutputStream.close();
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
     }
 }

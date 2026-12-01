@@ -1,65 +1,961 @@
 package defpackage;
-public final class uy5 {
-    public static final uy5 d = new uy5();
-    public final cn3 a = new cn3((byte) 14);
-    public final hof b = emd.a;
-    public final rq9 c = new rq9((byte) 27);
 
-    public final Object a(lz5 lz5Var, String str) {
-        byte b;
-        lz5Var.getClass();
-        b6c b6cVar = new b6c(str);
-        Object l = new npf(this, a8d.c, b6cVar, lz5Var.d()).l(lz5Var);
-        String str2 = (String) b6cVar.f;
-        int i = b6cVar.b;
-        while (i != -1 && i < str2.length()) {
-            int i2 = i + 1;
-            char charAt = str2.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                b6cVar.b = i2;
-                b = lud.a(charAt);
-                break;
-            }
-            i = i2;
-        }
-        b6cVar.b = str2.length();
-        b = 10;
-        if (b == 10) {
-            return l;
-        }
-        b6c.m(b6cVar, "Expected EOF after parsing, but had " + str.charAt(b6cVar.b - 1) + " instead", 0, 6);
-        throw null;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
+public abstract class uy5 implements gy5, ci2 {
+    public static final long a;
+    public static final long b;
+    public static final int c = 0;
+    private volatile Object _parentHandle$volatile;
+    private volatile Object _state$volatile;
+
+    static {
+        Unsafe unsafe = dx.a;
+        b = unsafe.objectFieldOffset(uy5.class.getDeclaredField("_state$volatile"));
+        a = unsafe.objectFieldOffset(uy5.class.getDeclaredField("_parentHandle$volatile"));
     }
 
-    public final String b(lz5 lz5Var, Object obj) {
-        char[] cArr;
-        Object removeLast;
-        lz5Var.getClass();
-        yj1 yj1Var = new yj1((byte) 1);
-        xj1 xj1Var = xj1.c;
-        synchronized (xj1Var) {
-            ks ksVar = xj1Var.a;
-            cArr = null;
-            if (ksVar.isEmpty()) {
-                removeLast = null;
+    public uy5(boolean z) {
+        y34 y34Var;
+        if (z) {
+            y34Var = skd.g;
+        } else {
+            y34Var = skd.f;
+        }
+        this._state$volatile = y34Var;
+    }
+
+    public static ai2 E(bh6 bh6Var) {
+        while (bh6Var.i()) {
+            bh6Var = bh6Var.h();
+        }
+        while (true) {
+            bh6Var = bh6Var.g();
+            if (!bh6Var.i()) {
+                if (bh6Var instanceof ai2) {
+                    return (ai2) bh6Var;
+                }
+                if (bh6Var instanceof rq7) {
+                    return null;
+                }
+            }
+        }
+    }
+
+    public static String L(Object obj) {
+        if (obj instanceof ny5) {
+            ny5 ny5Var = (ny5) obj;
+            if (ny5Var.d()) {
+                return "Cancelling";
+            }
+            if (ny5Var.e()) {
+                return "Completing";
+            }
+            return "Active";
+        } else if (obj instanceof gs5) {
+            if (((gs5) obj).isActive()) {
+                return "Active";
+            }
+            return "New";
+        } else if (obj instanceof br2) {
+            return "Cancelled";
+        } else {
+            return "Completed";
+        }
+    }
+
+    public static CancellationException M(uy5 uy5Var, Throwable th) {
+        CancellationException cancellationException;
+        uy5Var.getClass();
+        if (th instanceof CancellationException) {
+            cancellationException = (CancellationException) th;
+        } else {
+            cancellationException = null;
+        }
+        if (cancellationException == null) {
+            return new hy5(uy5Var.l(), th, uy5Var);
+        }
+        return cancellationException;
+    }
+
+    public boolean A() {
+        return this instanceof al0;
+    }
+
+    public final boolean B(Object obj) {
+        Object N;
+        do {
+            N = N(v(), obj);
+            if (N == skd.a) {
+                return false;
+            }
+            if (N == skd.b) {
+                return true;
+            }
+        } while (N == skd.c);
+        f(N);
+        return true;
+    }
+
+    public final Object C(Object obj) {
+        Object N;
+        br2 br2Var;
+        do {
+            N = N(v(), obj);
+            if (N == skd.a) {
+                String str = "Job " + this + " is already complete or completing, but is being completed with " + obj;
+                Throwable th = null;
+                if (obj instanceof br2) {
+                    br2Var = (br2) obj;
+                } else {
+                    br2Var = null;
+                }
+                if (br2Var != null) {
+                    th = br2Var.a;
+                }
+                throw new IllegalStateException(str, th);
+            }
+        } while (N == skd.c);
+        return N;
+    }
+
+    public String D() {
+        return getClass().getSimpleName();
+    }
+
+    public final void F(rq7 rq7Var, Throwable th) {
+        rq7Var.c(new ka6(4), 4);
+        Object f = rq7Var.f();
+        f.getClass();
+        bh6 bh6Var = (bh6) f;
+        ?? r1 = 0;
+        while (!bh6Var.equals(rq7Var)) {
+            if ((bh6Var instanceof ky5) && ((ky5) bh6Var).k()) {
+                try {
+                    ((ky5) bh6Var).l(th);
+                } catch (Throwable th2) {
+                    if (r1 != 0) {
+                        eqe.a(r1, th2);
+                    } else {
+                        r1 = new RuntimeException("Exception in completion handler " + bh6Var + " for " + ((Object) this), th2);
+                    }
+                }
+            }
+            bh6Var = bh6Var.g();
+            r1 = r1;
+        }
+        if (r1 != 0) {
+            x(r1);
+        }
+        k(th);
+    }
+
+    public final void I(y34 y34Var) {
+        fs5 fs5Var;
+        ?? bh6Var = new bh6();
+        if (y34Var.a) {
+            fs5Var = bh6Var;
+        } else {
+            fs5Var = new fs5(bh6Var);
+        }
+        while (true) {
+            Unsafe unsafe = dx.a;
+            long j = b;
+            uy5 uy5Var = this;
+            y34 y34Var2 = y34Var;
+            if (unsafe.compareAndSwapObject(uy5Var, j, y34Var2, fs5Var) || unsafe.getObjectVolatile(uy5Var, j) != y34Var2) {
+                return;
+            }
+            this = uy5Var;
+            y34Var = y34Var2;
+        }
+    }
+
+    public final void J(ky5 ky5Var) {
+        ky5 ky5Var2;
+        uy5 uy5Var;
+        bh6 bh6Var = new bh6();
+        Unsafe unsafe = dx.a;
+        unsafe.putObjectVolatile(bh6Var, bh6.b, ky5Var);
+        long j = bh6.a;
+        unsafe.putObjectVolatile(bh6Var, j, ky5Var);
+        loop0: while (true) {
+            if (ky5Var.f() != ky5Var) {
+                ky5Var2 = ky5Var;
+                break;
+            }
+            while (true) {
+                Unsafe unsafe2 = dx.a;
+                ky5Var2 = ky5Var;
+                if (unsafe2.compareAndSwapObject(ky5Var2, bh6.a, ky5Var, bh6Var)) {
+                    bh6Var.e(ky5Var2);
+                    break loop0;
+                }
+                uy5Var = this;
+                ky5Var = ky5Var2;
+                if (unsafe2.getObjectVolatile(ky5Var2, j) != ky5Var2) {
+                    break;
+                }
+                this = uy5Var;
+            }
+            this = uy5Var;
+        }
+        bh6 g = ky5Var2.g();
+        while (true) {
+            Unsafe unsafe3 = dx.a;
+            long j2 = b;
+            uy5 uy5Var2 = this;
+            if (unsafe3.compareAndSwapObject(uy5Var2, j2, ky5Var2, g) || unsafe3.getObjectVolatile(uy5Var2, j2) != ky5Var2) {
+                return;
+            }
+            this = uy5Var2;
+        }
+    }
+
+    public final int K(Object obj) {
+        Unsafe unsafe;
+        boolean z = obj instanceof y34;
+        long j = b;
+        if (z) {
+            if (((y34) obj).a) {
+                return 0;
+            }
+            while (true) {
+                Unsafe unsafe2 = dx.a;
+                uy5 uy5Var = this;
+                Object obj2 = obj;
+                if (unsafe2.compareAndSwapObject(uy5Var, b, obj2, skd.g)) {
+                    return 1;
+                }
+                if (unsafe2.getObjectVolatile(uy5Var, j) == obj2) {
+                    this = uy5Var;
+                    obj = obj2;
+                } else {
+                    return -1;
+                }
+            }
+        } else {
+            uy5 uy5Var2 = this;
+            Object obj3 = obj;
+            if (obj3 instanceof fs5) {
+                rq7 rq7Var = ((fs5) obj3).a;
+                do {
+                    uy5 uy5Var3 = uy5Var2;
+                    unsafe = dx.a;
+                    Object obj4 = obj3;
+                    boolean compareAndSwapObject = unsafe.compareAndSwapObject(uy5Var3, b, obj4, rq7Var);
+                    uy5Var2 = uy5Var3;
+                    obj3 = obj4;
+                    if (compareAndSwapObject) {
+                        return 1;
+                    }
+                } while (unsafe.getObjectVolatile(uy5Var2, j) == obj3);
+                return -1;
+            }
+            return 0;
+        }
+    }
+
+    public final Object N(Object obj, Object obj2) {
+        hs5 hs5Var;
+        ny5 ny5Var;
+        br2 br2Var;
+        Unsafe unsafe;
+        long j;
+        if (!(obj instanceof gs5)) {
+            return skd.a;
+        }
+        if (((obj instanceof y34) || (obj instanceof ky5)) && !(obj instanceof ai2) && !(obj2 instanceof br2)) {
+            gs5 gs5Var = (gs5) obj;
+            if (obj2 instanceof gs5) {
+                hs5Var = new hs5((gs5) obj2);
             } else {
-                removeLast = ksVar.removeLast();
+                hs5Var = obj2;
             }
-            char[] cArr2 = (char[]) removeLast;
-            if (cArr2 != null) {
-                xj1Var.b -= cArr2.length;
-                cArr = cArr2;
+            while (true) {
+                Unsafe unsafe2 = dx.a;
+                long j2 = b;
+                uy5 uy5Var = this;
+                if (unsafe2.compareAndSwapObject(uy5Var, j2, gs5Var, hs5Var)) {
+                    uy5Var.G(obj2);
+                    uy5Var.n(gs5Var, obj2);
+                    return obj2;
+                } else if (unsafe2.getObjectVolatile(uy5Var, j2) != gs5Var) {
+                    return skd.c;
+                } else {
+                    this = uy5Var;
+                }
+            }
+        } else {
+            uy5 uy5Var2 = this;
+            gs5 gs5Var2 = (gs5) obj;
+            rq7 u = uy5Var2.u(gs5Var2);
+            if (u == null) {
+                return skd.c;
+            }
+            Throwable th = null;
+            if (gs5Var2 instanceof ny5) {
+                ny5Var = (ny5) gs5Var2;
+            } else {
+                ny5Var = null;
+            }
+            if (ny5Var == null) {
+                ny5Var = new ny5(u, null);
+            }
+            ny5 ny5Var2 = ny5Var;
+            synchronized (ny5Var2) {
+                if (ny5Var2.e()) {
+                    return skd.a;
+                }
+                dx.a.putIntVolatile(ny5Var2, ny5.c, 1);
+                if (ny5Var2 != gs5Var2) {
+                    do {
+                        unsafe = dx.a;
+                        j = b;
+                        uy5 uy5Var3 = uy5Var2;
+                        uy5Var2 = uy5Var3;
+                        if (!unsafe.compareAndSwapObject(uy5Var3, j, gs5Var2, ny5Var2)) {
+                        }
+                    } while (unsafe.getObjectVolatile(uy5Var2, j) == gs5Var2);
+                    return skd.c;
+                }
+                boolean d = ny5Var2.d();
+                if (obj2 instanceof br2) {
+                    br2Var = (br2) obj2;
+                } else {
+                    br2Var = null;
+                }
+                if (br2Var != null) {
+                    ny5Var2.a(br2Var.a);
+                }
+                Throwable c2 = ny5Var2.c();
+                if (!d) {
+                    th = c2;
+                }
+                if (th != null) {
+                    uy5Var2.F(u, th);
+                }
+                ai2 E = E(u);
+                if (E != null && uy5Var2.O(ny5Var2, E, obj2)) {
+                    return skd.b;
+                }
+                u.c(new ka6(2), 2);
+                ai2 E2 = E(u);
+                if (E2 != null && uy5Var2.O(ny5Var2, E2, obj2)) {
+                    return skd.b;
+                }
+                return uy5Var2.p(ny5Var2, obj2);
             }
         }
-        if (cArr == null) {
-            cArr = new char[128];
+    }
+
+    public final boolean O(ny5 ny5Var, ai2 ai2Var, Object obj) {
+        while (bwe.c(ai2Var.e, false, new my5(this, ny5Var, ai2Var, obj)) == sq7.a) {
+            ai2Var = E(ai2Var);
+            if (ai2Var == null) {
+                return false;
+            }
         }
-        yj1Var.b = cArr;
-        try {
-            new c30(new o31(yj1Var, (byte) 3), this, a8d.c, new c30[a8d.n.h()]).j(lz5Var, obj);
-            return yj1Var.toString();
-        } finally {
-            yj1Var.b();
+        return true;
+    }
+
+    @Override
+    public final zh2 attachChild(ci2 ci2Var) {
+        uy5 uy5Var;
+        br2 br2Var;
+        br2 br2Var2;
+        ai2 ai2Var = new ai2(ci2Var);
+        ai2Var.d = this;
+        loop0: while (true) {
+            Object v = this.v();
+            if (v instanceof y34) {
+                y34 y34Var = (y34) v;
+                if (y34Var.a) {
+                    while (true) {
+                        Unsafe unsafe = dx.a;
+                        long j = b;
+                        uy5Var = this;
+                        if (unsafe.compareAndSwapObject(uy5Var, j, v, ai2Var)) {
+                            break loop0;
+                        } else if (unsafe.getObjectVolatile(uy5Var, j) == v) {
+                            this = uy5Var;
+                        }
+                    }
+                } else {
+                    uy5Var = this;
+                    uy5Var.I(y34Var);
+                }
+                this = uy5Var;
+            } else {
+                uy5Var = this;
+                boolean z = v instanceof gs5;
+                sq7 sq7Var = sq7.a;
+                Throwable th = null;
+                if (z) {
+                    rq7 b2 = ((gs5) v).b();
+                    if (b2 == null) {
+                        uy5Var.J((ky5) v);
+                        this = uy5Var;
+                    } else if (!b2.c(ai2Var, 7)) {
+                        boolean c2 = b2.c(ai2Var, 3);
+                        Object v2 = uy5Var.v();
+                        if (v2 instanceof ny5) {
+                            th = ((ny5) v2).c();
+                        } else {
+                            if (v2 instanceof br2) {
+                                br2Var2 = (br2) v2;
+                            } else {
+                                br2Var2 = null;
+                            }
+                            if (br2Var2 != null) {
+                                th = br2Var2.a;
+                            }
+                        }
+                        ai2Var.l(th);
+                        if (c2) {
+                            break loop0;
+                        }
+                        return sq7Var;
+                    }
+                } else {
+                    Object v3 = uy5Var.v();
+                    if (v3 instanceof br2) {
+                        br2Var = (br2) v3;
+                    } else {
+                        br2Var = null;
+                    }
+                    if (br2Var != null) {
+                        th = br2Var.a;
+                    }
+                    ai2Var.l(th);
+                    return sq7Var;
+                }
+            }
         }
+        return ai2Var;
+    }
+
+    public final Object await(dy2 dy2Var) {
+        return h(dy2Var);
+    }
+
+    @Override
+    public void cancel(CancellationException cancellationException) {
+        if (cancellationException == null) {
+            cancellationException = new hy5(l(), null, this);
+        }
+        j(cancellationException);
+    }
+
+    @Override
+    public final Object fold(Object obj, gu4 gu4Var) {
+        return gu4Var.invoke(obj, this);
+    }
+
+    public void g(Object obj) {
+        f(obj);
+    }
+
+    @Override
+    public final oy2 get(py2 py2Var) {
+        return hje.a(this, py2Var);
+    }
+
+    @Override
+    public final CancellationException getCancellationException() {
+        Object v = v();
+        CancellationException cancellationException = null;
+        if (v instanceof ny5) {
+            Throwable c2 = ((ny5) v).c();
+            if (c2 != null) {
+                String concat = getClass().getSimpleName().concat(" is cancelling");
+                if (c2 instanceof CancellationException) {
+                    cancellationException = (CancellationException) c2;
+                }
+                if (cancellationException == null) {
+                    return new hy5(concat, c2, this);
+                }
+                return cancellationException;
+            }
+            a95.h(this, "Job is still new or active: ");
+            return null;
+        } else if (!(v instanceof gs5)) {
+            if (v instanceof br2) {
+                return M(this, ((br2) v).a);
+            }
+            return new hy5(getClass().getSimpleName().concat(" has completed normally"), null, this);
+        } else {
+            a95.h(this, "Job is still new or active: ");
+            return null;
+        }
+    }
+
+    @Override
+    public final zca getChildren() {
+        return new fda(new qy5(null, this), (byte) 0);
+    }
+
+    public final Object getCompleted() {
+        return q();
+    }
+
+    public final Throwable getCompletionExceptionOrNull() {
+        br2 br2Var;
+        Object v = v();
+        if (!(v instanceof gs5)) {
+            if (v instanceof br2) {
+                br2Var = (br2) v;
+            } else {
+                br2Var = null;
+            }
+            if (br2Var == null) {
+                return null;
+            }
+            return br2Var.a;
+        }
+        nmb.g("This job has not completed yet");
+        return null;
+    }
+
+    @Override
+    public final py2 getKey() {
+        return pi5.c;
+    }
+
+    public final Object h(dy2 dy2Var) {
+        Object v;
+        do {
+            v = v();
+            if (!(v instanceof gs5)) {
+                if (!(v instanceof br2)) {
+                    return skd.a(v);
+                }
+                throw ((br2) v).a;
+            }
+        } while (K(v) < 0);
+        ly5 ly5Var = new ly5(pve.a(dy2Var), this);
+        ly5Var.s();
+        ly5Var.v(new eb1(bwe.c(this, true, new fj9(ly5Var)), (byte) 2));
+        return ly5Var.q();
+    }
+
+    public final boolean i(java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uy5.i(java.lang.Object):boolean");
+    }
+
+    @Override
+    public final kq3 invokeOnCompletion(boolean z, boolean z2, st4 st4Var) {
+        ky5 pw5Var;
+        if (z) {
+            pw5Var = new ow5(st4Var);
+        } else {
+            pw5Var = new pw5(st4Var);
+        }
+        return z(z2, pw5Var);
+    }
+
+    @Override
+    public final boolean isActive() {
+        Object v = v();
+        if ((v instanceof gs5) && ((gs5) v).isActive()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        Object v = v();
+        if (!(v instanceof br2)) {
+            if (!(v instanceof ny5) || !((ny5) v).d()) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public void j(CancellationException cancellationException) {
+        i(cancellationException);
+    }
+
+    @Override
+    public final Object join(dy2 dy2Var) {
+        Object v;
+        gec gecVar;
+        do {
+            v = v();
+            boolean z = v instanceof gs5;
+            gecVar = gec.a;
+            if (!z) {
+                bwe.a(dy2Var.getContext());
+                return gecVar;
+            }
+        } while (K(v) < 0);
+        jb1 jb1Var = new jb1(1, pve.a(dy2Var));
+        jb1Var.s();
+        jb1Var.v(new eb1(bwe.c(this, true, new gj9(jb1Var)), (byte) 2));
+        Object q = jb1Var.q();
+        zy2 zy2Var = zy2.a;
+        if (q != zy2Var) {
+            q = gecVar;
+        }
+        if (q == zy2Var) {
+            return q;
+        }
+        return gecVar;
+    }
+
+    public final boolean k(Throwable th) {
+        if (!A()) {
+            boolean z = th instanceof CancellationException;
+            zh2 zh2Var = (zh2) dx.a.getObjectVolatile(this, a);
+            if (zh2Var != null && zh2Var != sq7.a) {
+                if (!zh2Var.a(th) && !z) {
+                    return false;
+                }
+                return true;
+            }
+            return z;
+        }
+        return true;
+    }
+
+    public String l() {
+        return "Job was cancelled";
+    }
+
+    public boolean m(Throwable th) {
+        if (!(th instanceof CancellationException)) {
+            if (i(th) && s()) {
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final qy2 minusKey(py2 py2Var) {
+        return hje.b(this, py2Var);
+    }
+
+    public final void n(gs5 gs5Var, Object obj) {
+        br2 br2Var;
+        Throwable th;
+        Unsafe unsafe = dx.a;
+        long j = a;
+        zh2 zh2Var = (zh2) unsafe.getObjectVolatile((Object) this, j);
+        if (zh2Var != null) {
+            zh2Var.dispose();
+            unsafe.putObjectVolatile((Object) this, j, sq7.a);
+        }
+        ?? r1 = 0;
+        if (obj instanceof br2) {
+            br2Var = (br2) obj;
+        } else {
+            br2Var = null;
+        }
+        if (br2Var != null) {
+            th = br2Var.a;
+        } else {
+            th = null;
+        }
+        if (gs5Var instanceof ky5) {
+            try {
+                ((ky5) gs5Var).l(th);
+                return;
+            } catch (Throwable th2) {
+                x(new RuntimeException("Exception in completion handler " + gs5Var + " for " + ((Object) this), th2));
+                return;
+            }
+        }
+        rq7 b2 = gs5Var.b();
+        if (b2 != null) {
+            b2.c(new ka6(1), 1);
+            Object f = b2.f();
+            f.getClass();
+            bh6 bh6Var = (bh6) f;
+            while (!bh6Var.equals(b2)) {
+                if (bh6Var instanceof ky5) {
+                    try {
+                        ((ky5) bh6Var).l(th);
+                    } catch (Throwable th3) {
+                        if (r1 != 0) {
+                            eqe.a(r1, th3);
+                        } else {
+                            r1 = new RuntimeException("Exception in completion handler " + bh6Var + " for " + ((Object) this), th3);
+                        }
+                    }
+                }
+                bh6Var = bh6Var.g();
+                r1 = r1;
+            }
+            if (r1 != 0) {
+                x(r1);
+            }
+        }
+    }
+
+    public final Throwable o(Object obj) {
+        Throwable th;
+        if (obj instanceof Throwable) {
+            return (Throwable) obj;
+        }
+        uy5 uy5Var = (uy5) obj;
+        Object v = uy5Var.v();
+        CancellationException cancellationException = null;
+        if (v instanceof ny5) {
+            th = ((ny5) v).c();
+        } else if (v instanceof br2) {
+            th = ((br2) v).a;
+        } else if (!(v instanceof gs5)) {
+            th = null;
+        } else {
+            a95.h(v, "Cannot be cancelling child in this state: ");
+            return null;
+        }
+        if (th instanceof CancellationException) {
+            cancellationException = th;
+        }
+        if (cancellationException == null) {
+            return new hy5("Parent job is ".concat(L(v)), th, uy5Var);
+        }
+        return cancellationException;
+    }
+
+    public final Object p(ny5 ny5Var, Object obj) {
+        br2 br2Var;
+        ny5 ny5Var2;
+        Throwable th;
+        Throwable r;
+        hs5 hs5Var;
+        uy5 uy5Var;
+        ny5 ny5Var3;
+        Throwable th2 = null;
+        if (obj instanceof br2) {
+            br2Var = (br2) obj;
+        } else {
+            br2Var = null;
+        }
+        if (br2Var != null) {
+            th2 = br2Var.a;
+        }
+        synchronized (ny5Var) {
+            try {
+                ny5Var.d();
+                ArrayList f = ny5Var.f(th2);
+                r = r(ny5Var, f);
+                if (r != null) {
+                    try {
+                        if (f.size() > 1) {
+                            Set newSetFromMap = Collections.newSetFromMap(new IdentityHashMap(f.size()));
+                            int size = f.size();
+                            int i = 0;
+                            while (i < size) {
+                                Object obj2 = f.get(i);
+                                i++;
+                                Throwable th3 = (Throwable) obj2;
+                                if (th3 != r && th3 != r && !(th3 instanceof CancellationException) && newSetFromMap.add(th3)) {
+                                    eqe.a(r, th3);
+                                }
+                            }
+                        }
+                    } catch (Throwable th4) {
+                        th = th4;
+                        ny5Var2 = ny5Var;
+                        throw th;
+                    }
+                }
+            } catch (Throwable th5) {
+                ny5Var2 = ny5Var;
+                th = th5;
+            }
+        }
+        if (r != null && r != th2) {
+            obj = new br2(r, false);
+        }
+        if (r != null && (k(r) || w(r))) {
+            obj.getClass();
+            dx.a.compareAndSwapInt((br2) obj, br2.b, 0, 1);
+        }
+        G(obj);
+        if (obj instanceof gs5) {
+            hs5Var = new hs5((gs5) obj);
+        } else {
+            hs5Var = obj;
+        }
+        while (true) {
+            Unsafe unsafe = dx.a;
+            long j = b;
+            uy5Var = this;
+            ny5Var3 = ny5Var;
+            if (unsafe.compareAndSwapObject(uy5Var, j, ny5Var3, hs5Var) || unsafe.getObjectVolatile(uy5Var, j) != ny5Var3) {
+                break;
+            }
+            this = uy5Var;
+            ny5Var = ny5Var3;
+        }
+        uy5Var.n(ny5Var3, obj);
+        return obj;
+    }
+
+    @Override
+    public final qy2 plus(qy2 qy2Var) {
+        return hje.c(this, qy2Var);
+    }
+
+    public final Object q() {
+        Object v = v();
+        if (!(v instanceof gs5)) {
+            if (!(v instanceof br2)) {
+                return skd.a(v);
+            }
+            throw ((br2) v).a;
+        }
+        nmb.g("This job has not completed yet");
+        return null;
+    }
+
+    public final Throwable r(ny5 ny5Var, ArrayList arrayList) {
+        Object obj;
+        Object obj2 = null;
+        if (arrayList.isEmpty()) {
+            if (!ny5Var.d()) {
+                return null;
+            }
+            return new hy5(l(), null, this);
+        }
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            if (i2 < size) {
+                obj = arrayList.get(i2);
+                i2++;
+                if (!(((Throwable) obj) instanceof CancellationException)) {
+                    break;
+                }
+            } else {
+                obj = null;
+                break;
+            }
+        }
+        Throwable th = (Throwable) obj;
+        if (th != null) {
+            return th;
+        }
+        Throwable th2 = (Throwable) arrayList.get(0);
+        if (th2 instanceof mxb) {
+            int size2 = arrayList.size();
+            while (true) {
+                if (i >= size2) {
+                    break;
+                }
+                Object obj3 = arrayList.get(i);
+                i++;
+                Throwable th3 = (Throwable) obj3;
+                if (th3 != th2 && (th3 instanceof mxb)) {
+                    obj2 = obj3;
+                    break;
+                }
+            }
+            Throwable th4 = (Throwable) obj2;
+            if (th4 != null) {
+                return th4;
+            }
+        }
+        return th2;
+    }
+
+    public boolean s() {
+        return true;
+    }
+
+    @Override
+    public final boolean start() {
+        int K;
+        do {
+            K = K(v());
+            if (K == 0) {
+                return false;
+            }
+        } while (K != 1);
+        return true;
+    }
+
+    public boolean t() {
+        return this instanceof yq2;
+    }
+
+    public final String toString() {
+        return (D() + '{' + L(v()) + '}') + '@' + ra3.a(this);
+    }
+
+    public final rq7 u(gs5 gs5Var) {
+        rq7 b2 = gs5Var.b();
+        if (b2 == null) {
+            if (gs5Var instanceof y34) {
+                return new bh6();
+            }
+            if (gs5Var instanceof ky5) {
+                J((ky5) gs5Var);
+                return null;
+            }
+            a95.h(gs5Var, "State should have list: ");
+            return null;
+        }
+        return b2;
+    }
+
+    public final Object v() {
+        return dx.a.getObjectVolatile(this, b);
+    }
+
+    public boolean w(Throwable th) {
+        return false;
+    }
+
+    public final void y(gy5 gy5Var) {
+        long j = a;
+        sq7 sq7Var = sq7.a;
+        if (gy5Var == null) {
+            dx.a.putObjectVolatile(this, j, sq7Var);
+            return;
+        }
+        gy5Var.start();
+        zh2 attachChild = gy5Var.attachChild(this);
+        Unsafe unsafe = dx.a;
+        unsafe.putObjectVolatile(this, j, attachChild);
+        if (!(v() instanceof gs5)) {
+            attachChild.dispose();
+            unsafe.putObjectVolatile(this, j, sq7Var);
+        }
+    }
+
+    public final defpackage.kq3 z(boolean r7, defpackage.ky5 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uy5.z(boolean, ky5):kq3");
+    }
+
+    @Override
+    public final kq3 invokeOnCompletion(st4 st4Var) {
+        return z(true, new pw5(st4Var));
+    }
+
+    public final void H() {
+    }
+
+    public void G(Object obj) {
+    }
+
+    public void f(Object obj) {
+    }
+
+    public void x(cr2 cr2Var) {
+        throw cr2Var;
     }
 }

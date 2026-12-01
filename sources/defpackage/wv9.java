@@ -1,28 +1,59 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-import com.google.android.gms.common.data.DataHolder;
-public final class wv9 extends c4 {
-    public static final Parcelable.Creator<wv9> CREATOR = new xqe((byte) 8);
-    public String a;
-    public DataHolder b;
-    public ParcelFileDescriptor c;
-    public long d;
-    public byte[] e;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class wv9 implements VideoSink {
+    public volatile vi8 a;
+    public volatile jrc b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final r89 f = new r89(this, (byte) 27);
+    public final zv9 h;
+
+    public wv9(zv9 zv9Var) {
+        this.h = zv9Var;
+    }
+
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (this.e < j) {
+            if (elapsedRealtime - j >= 700) {
+                return false;
+            }
+            return true;
+        } else if (elapsedRealtime - this.e >= 5000) {
+            return false;
+        } else {
+            return true;
+        }
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.k(parcel, 3, this.b, i);
-        u2f.k(parcel, 4, this.c, i);
-        long j = this.d;
-        u2f.q(parcel, 5, 8);
-        parcel.writeLong(j);
-        u2f.c(parcel, 6, this.e);
-        u2f.s(parcel, r);
-        this.c = null;
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.e > 5000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            gl.d3(this.f);
+        }
+        vi8 vi8Var = this.a;
+        jrc jrcVar = this.b;
+        if (vi8Var != null) {
+            vi8Var.onFrame(videoFrame);
+        }
+        if (jrcVar != null) {
+            jrcVar.onFrame(videoFrame);
+        }
     }
 }

@@ -1,82 +1,150 @@
 package defpackage;
 
-import android.text.Editable;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class z72 implements q12 {
-    public final s12 a;
-    public final c82 b;
+import java.util.Arrays;
+public final class z72 extends lm8 {
+    public final c30 G;
 
-    public z72(c82 c82Var, s12 s12Var) {
-        this.b = c82Var;
-        this.a = s12Var;
+    public z72(c30 c30Var, Context context, int i, v72 v72Var, vsb vsbVar) {
+        super(context, i, v72Var, vsbVar);
+        this.G = c30Var;
+        ((b82) c30Var.e).L.getChildCount();
     }
 
     @Override
-    public final void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        em9 em9Var = this.b.r;
-        s12 s12Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            mk0 mk0Var = em9Var.j4;
-            em9Var.j4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof uq6) {
-                    if (mk0Var != null) {
-                        em9Var.S1(mk0Var, (uq6) obj);
-                    } else {
-                        em9Var.d2((uq6) obj);
+    public final boolean f() {
+        vc9 U;
+        b82 b82Var = (b82) this.G.e;
+        ptb ptbVar = b82Var.L;
+        View G = ptbVar.G(this);
+        if (G == null) {
+            U = null;
+        } else {
+            U = ptbVar.U(G);
+        }
+        if (U != null) {
+            int b = U.b();
+            int i = b82Var.b0;
+            if (i == b82Var.V && b == (b82Var.F0 + i) - 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean g(lm8 lm8Var) {
+        vc9 U;
+        int b;
+        b82 b82Var = (b82) this.G.e;
+        ptb ptbVar = b82Var.L;
+        View G = ptbVar.G(lm8Var);
+        if (G == null) {
+            U = null;
+        } else {
+            U = ptbVar.U(G);
+        }
+        if (U != null && (b = U.b()) != -1) {
+            return b82Var.a0[b - b82Var.F0];
+        }
+        return false;
+    }
+
+    @Override
+    public final void h(bz bzVar, ActionMode actionMode) {
+        b82 b82Var = (b82) this.G.e;
+        if (b82Var.J && bzVar.isFocused() && bzVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(16908321) != null) {
+                ov1.D6(menu, ((ov1) b82Var.d.k1).h, false, true, true, true);
+            }
+        }
+    }
+
+    @Override
+    public final void i(lm8 lm8Var, boolean z) {
+        vc9 U;
+        int b;
+        b82 b82Var = (b82) this.G.e;
+        if (z && b82Var.o0 && !b82Var.n0) {
+            Arrays.fill(b82Var.a0, false);
+            for (int i = b82Var.F0; i < b82Var.F0 + b82Var.b0; i++) {
+                vc9 L = b82Var.L.L(i);
+                if (L != null) {
+                    View view = L.a;
+                    if (view instanceof lm8) {
+                        ((lm8) view).r.a(false, true);
                     }
-                } else {
-                    i4++;
                 }
             }
         }
-        em9Var.j4 = null;
-        s12Var.a(true);
+        super.i(lm8Var, z);
+        ptb ptbVar = b82Var.L;
+        View G = ptbVar.G(lm8Var);
+        if (G == null) {
+            U = null;
+        } else {
+            U = ptbVar.U(G);
+        }
+        if (U != null && (b = U.b()) != -1) {
+            b82Var.a0[b - b82Var.F0] = z;
+        }
+        b82Var.h0();
     }
 
     @Override
-    public final boolean J() {
+    public final void j(boolean z) {
+        q53 q53Var = b82.E1;
+        ((b82) this.G.e).p0(this, z);
+    }
+
+    @Override
+    public final void k(lm8 lm8Var) {
+        q53 q53Var = b82.E1;
+        ((b82) this.G.e).q0(lm8Var);
+    }
+
+    @Override
+    public final void l(bz bzVar) {
+        ((b82) this.G.e).d.A0(bzVar, true);
+    }
+
+    @Override
+    public final boolean m(ArrayList arrayList) {
+        b82 b82Var = (b82) this.G.e;
+        if (!arrayList.isEmpty()) {
+            b82Var.L.getClass();
+            int S = RecyclerView.S(this) - b82Var.F0;
+            if (S >= 0) {
+                bz bzVar = this.d;
+                bzVar.getText().replace(bzVar.getSelectionStart(), bzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = S + 1;
+                while (!arrayList.isEmpty() && i < b82Var.V) {
+                    for (int length = b82Var.W.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = b82Var.W;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    b82Var.W[i] = (CharSequence) arrayList.remove(0);
+                    b82Var.b0++;
+                    i++;
+                }
+                b82Var.B0();
+                b82Var.w0 = (b82Var.F0 + i) - 1;
+                b82Var.L.setItemAnimator(b82Var.M);
+                b82Var.K.f();
+                return true;
+            }
+        }
         return false;
     }
 
     @Override
-    public final boolean O0() {
-        return false;
-    }
-
-    @Override
-    public final void b1(vq0 vq0Var) {
-        lq7.f(this.b.n).d(vq0Var);
-    }
-
-    @Override
-    public final void f0() {
-    }
-
-    @Override
-    public final void m0() {
-    }
-
-    @Override
-    public final void E0(TLRPC.User user) {
-    }
-
-    @Override
-    public final void v0(Object obj) {
-    }
-
-    @Override
-    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public final boolean p() {
+        return ((b82) this.G.e).o0;
     }
 }

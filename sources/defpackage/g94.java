@@ -1,24 +1,83 @@
 package defpackage;
 
-import java.util.Random;
-public final class g94 extends ThreadLocal {
-    public final byte a;
+import android.widget.TextView;
+import java.io.File;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.Wallet.c;
+public final class g94 implements Runnable {
+    public final byte a = 2;
+    public final Object b;
+    public final Object c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
+
+    public g94(int i, File file, String str, hd hdVar, boolean[] zArr, String str2, phc phcVar, boolean[] zArr2) {
+        this.d = i;
+        this.e = file;
+        this.b = str;
+        this.f = hdVar;
+        this.h = zArr;
+        this.c = str2;
+        this.n = phcVar;
+        this.r = zArr2;
+    }
 
     @Override
-    public final Object initialValue() {
-        switch (this.a) {
-            case 0:
-                return new Random();
-            case 1:
-                ?? obj = new Object();
-                obj.a = new byte[4096];
-                return obj;
-            case 2:
-                return Long.valueOf(System.currentTimeMillis() - 1000);
-            case 3:
-                return Boolean.FALSE;
-            default:
-                return 0L;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g94.run():void");
+    }
+
+    public g94(r55 r55Var, String str, byte[] bArr, JSONObject jSONObject, String str2, int i, k85 k85Var, c cVar) {
+        this.e = r55Var;
+        this.b = str;
+        this.f = bArr;
+        this.h = jSONObject;
+        this.c = str2;
+        this.d = i;
+        this.n = k85Var;
+        this.r = cVar;
+    }
+
+    public g94(TLObject tLObject, e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, hq8 hq8Var, pi0 pi0Var, int i, TLRPC.TL_error tL_error, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+        this.h = tLObject;
+        this.e = eVar;
+        this.f = tL_inputStorePaymentPremiumSubscription;
+        this.n = hq8Var;
+        this.r = pi0Var;
+        this.d = i;
+        this.b = tL_error;
+        this.c = tL_payments_canPurchaseStore;
+    }
+
+    public g94(ExternalActionActivity externalActionActivity, hd hdVar, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2) {
+        this.e = externalActionActivity;
+        this.f = hdVar;
+        this.h = tLObject;
+        this.d = i;
+        this.n = authorizationform;
+        this.r = getauthorizationform;
+        this.b = str;
+        this.c = str2;
+    }
+
+    public g94(Runnable[] runnableArr, TextView[] textViewArr, int i, vsb vsbVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+        this.e = runnableArr;
+        this.f = textViewArr;
+        this.d = i;
+        this.h = vsbVar;
+        this.n = wallettransaction;
+        this.r = strArr;
+        this.b = zArr;
+        this.c = bArr;
     }
 }

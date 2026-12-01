@@ -1,50 +1,107 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-public final class wbb implements xbb, zzc {
-    public final byte a;
-    public final File b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.media.AudioManager;
+import android.os.Build;
+import android.view.KeyEvent;
+import android.view.View;
+public final class wbb extends View {
+    public Paint a;
+    public boolean b;
+    public woa c;
+    public lm d;
+    public lm e;
+    public float f;
 
-    public wbb(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    public final void a(boolean z) {
+        woa woaVar = this.c;
+        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
+        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
+        int streamVolume = audioManager.getStreamVolume(3);
+        float f = streamMaxVolume;
+        int max = (int) Math.max(1.0f, f / 15.0f);
+        if (z) {
+            int i = streamVolume + max;
+            if (i <= streamMaxVolume) {
+                streamMaxVolume = i;
+            }
+        } else {
+            streamMaxVolume = streamVolume - max;
+            if (streamMaxVolume < 0) {
+                streamMaxVolume = 0;
+            }
+        }
+        audioManager.setStreamVolume(3, streamMaxVolume, 0);
+        float f2 = streamMaxVolume / f;
+        this.f = f2;
+        if (!this.b) {
+            this.e.e(true, f2);
+        }
+        invalidate();
+        this.b = true;
+        gl.r(woaVar);
+        gl.e3(woaVar, 2000L);
     }
 
-    @Override
-    public final InputStream b() {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 2:
-                return new FileInputStream(file);
-            case 3:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            case 4:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            default:
-                return new FileInputStream(file);
+    public final void b() {
+        int i;
+        woa woaVar = this.c;
+        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
+        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
+        if (Build.VERSION.SDK_INT >= 28) {
+            i = audioManager.getStreamMinVolume(3);
+        } else {
+            i = 0;
+        }
+        int streamVolume = audioManager.getStreamVolume(3);
+        if (streamVolume <= i) {
+            a(true);
+        } else if (!this.b) {
+            float f = streamVolume / streamMaxVolume;
+            this.f = f;
+            this.e.e(true, f);
+            this.b = true;
+            invalidate();
+            gl.r(woaVar);
+            gl.e3(woaVar, 2000L);
         }
     }
 
     @Override
-    public final Bitmap h(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                return BitmapFactory.decodeFile(file.getPath(), options);
-            default:
-                return BitmapFactory.decodeFile(file.getPath(), options);
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint = this.a;
+        super.onDraw(canvas);
+        lm lmVar = this.e;
+        lmVar.e(false, this.f);
+        lm lmVar2 = this.d;
+        if (this.b) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        lmVar2.e(false, f);
+        if (lmVar2.c != 0.0f) {
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            paint.setAlpha((int) (lmVar2.c * 255.0f));
+            RectF rectF = gl.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth() * lmVar.c, getMeasuredHeight());
+            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
+        }
+    }
+
+    @Override
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        if (keyEvent.getAction() == 0 && i == 24) {
+            a(true);
+            return true;
+        } else if (keyEvent.getAction() == 0 && i == 25) {
+            a(false);
+            return true;
+        } else {
+            return super.onKeyDown(i, keyEvent);
         }
     }
 }

@@ -1,36 +1,29 @@
 package defpackage;
-public final class zf2 extends lc3 {
-    public final pn F = new pn((int[]) null);
-    public final lg2 G;
 
-    public zf2(lg2 lg2Var) {
-        this.G = lg2Var;
+import android.graphics.Bitmap;
+public final class zf2 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final Bitmap c;
+
+    public zf2(long j, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = bitmap;
     }
 
     @Override
-    public final void N() {
-        this.F.e();
-    }
-
-    @Override
-    public final void O() {
-        this.G.c.invalidate();
-    }
-
-    @Override
-    public final void P(ub9 ub9Var) {
-        this.G.c.invalidate();
-    }
-
-    @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            this.F.d();
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                p8f.d(p8f.c(j), bitmap);
+                return;
+            default:
+                p8f.d("thumb_" + j, bitmap);
+                return;
         }
-        super.m();
     }
 }

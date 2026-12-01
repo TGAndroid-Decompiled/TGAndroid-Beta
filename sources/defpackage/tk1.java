@@ -1,84 +1,42 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-public final class tk1 {
-    public final long[] a;
-    public final CharSequence[] b;
-    public final CharSequence[] c;
-    public final StaticLayout[] d;
-    public final StaticLayout[] e;
-    public int f;
-    public int g;
-    public DecimalFormat h;
-
-    public tk1(long r24, long r26, boolean r28, float r29, int r30, android.text.TextPaint r31, android.text.TextPaint r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tk1.<init>(long, long, boolean, float, int, android.text.TextPaint, android.text.TextPaint):void");
+public abstract class tk1 implements co8 {
+    public static tk1 a(String str) {
+        int length = str.length();
+        if (length != 0) {
+            if (length != 1) {
+                if (length != 2) {
+                    return new ok1(str);
+                }
+                return new rk1(str.charAt(0), str.charAt(1));
+            }
+            return new qk1(str.charAt(0), (byte) 0);
+        }
+        return nk1.f;
     }
 
-    public final void a(Canvas canvas, int i, int i2, float f, float f2, TextPaint textPaint) {
-        StaticLayout[] staticLayoutArr;
-        CharSequence[] charSequenceArr;
-        StaticLayout[] staticLayoutArr2 = this.e;
-        StaticLayout[] staticLayoutArr3 = this.d;
-        if (i == 0) {
-            staticLayoutArr = staticLayoutArr3;
-        } else {
-            staticLayoutArr = staticLayoutArr2;
+    public static String d(char c) {
+        char[] cArr = new char[6];
+        cArr[0] = '\\';
+        cArr[1] = 'u';
+        cArr[2] = 0;
+        cArr[3] = 0;
+        cArr[4] = 0;
+        cArr[5] = 0;
+        for (int i = 0; i < 4; i++) {
+            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
+            c = (char) (c >> 4);
         }
-        StaticLayout staticLayout = staticLayoutArr[i2];
-        if (staticLayout == null) {
-            if (i == 0) {
-                charSequenceArr = this.b;
-            } else {
-                charSequenceArr = this.c;
-            }
-            CharSequence charSequence = charSequenceArr[i2];
-            if (i == 0) {
-                staticLayoutArr2 = staticLayoutArr3;
-            }
-            staticLayout = new StaticLayout(charSequence, textPaint, hl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            staticLayoutArr2[i2] = staticLayout;
-        }
-        canvas.save();
-        canvas.translate(f, textPaint.ascent() + f2);
-        staticLayout.draw(canvas);
-        canvas.restore();
+        return String.copyValueOf(cArr);
     }
 
-    public final CharSequence b(int i, TextPaint textPaint, long j, int i2) {
-        int i3 = 2;
-        if (i2 == 1) {
-            if (i == 1) {
-                return "≈" + di0.h().e(j, "USD");
-            }
-            if (this.h == null) {
-                DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-                decimalFormatSymbols.setDecimalSeparator('.');
-                DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-                this.h = decimalFormat;
-                decimalFormat.setMinimumFractionDigits(2);
-                this.h.setMaximumFractionDigits(6);
-                this.h.setGroupingUsed(false);
-            }
-            DecimalFormat decimalFormat2 = this.h;
-            if (j <= 1000000000) {
-                i3 = 6;
-            }
-            decimalFormat2.setMaximumFractionDigits(i3);
-            return kj1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -hl.M(0.66f), false);
-        } else if (i2 == 2) {
-            if (i == 1) {
-                return "≈" + di0.h().e(j, "USD");
-            }
-            return h3b.a1(false, "XTR ".concat(xd6.E(j, ' ')), 0.65f, null);
-        } else {
-            return hl.p0((int) j, 0);
-        }
+    @Override
+    public final boolean apply(Object obj) {
+        return b(((Character) obj).charValue());
+    }
+
+    public abstract boolean b(char c);
+
+    public tk1 c() {
+        return new ok1(this);
     }
 }

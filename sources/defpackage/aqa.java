@@ -1,20 +1,13 @@
 package defpackage;
-public final class aqa extends lx2 {
-    public Object a;
-    public jm7 b;
-    public Object c;
-    public final dqa d;
-    public int e;
 
-    public aqa(dqa dqaVar, kx2 kx2Var) {
-        super(kx2Var);
-        this.d = dqaVar;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class aqa extends c4 {
+    public static final Parcelable.Creator<aqa> CREATOR = new p07((byte) 19);
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        u3f.s(parcel, u3f.r(parcel, 20293));
     }
 }

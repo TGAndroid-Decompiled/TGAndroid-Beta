@@ -1,30 +1,85 @@
 package defpackage;
-public final class m77 implements Runnable {
-    public final byte a;
-    public final v77 b;
 
-    public m77(v77 v77Var, byte b) {
-        this.a = b;
-        this.b = v77Var;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+public abstract class m77 {
+    public static final char[] a;
+
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        v77 v77Var = this.b;
-        switch (b) {
-            case 0:
-                boolean z = v77Var.d0.d.r;
-                fu fuVar = v77Var.f;
-                if (z) {
-                    fuVar.A0(-fuVar.computeVerticalScrollOffset(), 250, jb2.V);
-                    return;
-                }
-                fuVar.A0(fuVar.computeVerticalScrollRange() - (fuVar.computeVerticalScrollExtent() + fuVar.computeVerticalScrollOffset()), 250, jb2.V);
-                return;
-            default:
-                v77Var.g(true, false);
-                return;
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
         }
+    }
+
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            a(i, sb);
+            if (!str.isEmpty()) {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(Character.toLowerCase(str.charAt(0)));
+                for (int i2 = 1; i2 < str.length(); i2++) {
+                    char charAt = str.charAt(i2);
+                    if (Character.isUpperCase(charAt)) {
+                        sb2.append("_");
+                    }
+                    sb2.append(Character.toLowerCase(charAt));
+                }
+                str = sb2.toString();
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                z51 z51Var = z51.c;
+                sb.append(q5f.a(new z51(((String) obj).getBytes(pu5.a))));
+                sb.append('\"');
+            } else if (obj instanceof z51) {
+                sb.append(": \"");
+                sb.append(q5f.a((z51) obj));
+                sb.append('\"');
+            } else if (obj instanceof xw4) {
+                sb.append(" {");
+                c((xw4) obj, sb, i + 2);
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i3 = i + 2;
+                b(sb, i3, "key", entry2.getKey());
+                b(sb, i3, "value", entry2.getValue());
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj);
+            }
+        }
+    }
+
+    public static void c(defpackage.xw4 r21, java.lang.StringBuilder r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m77.c(xw4, java.lang.StringBuilder, int):void");
     }
 }

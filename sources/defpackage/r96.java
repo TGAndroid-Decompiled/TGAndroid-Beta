@@ -1,75 +1,31 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import java.util.ArrayList;
-public final class r96 extends BaseAdapter {
-    public int a = -1;
-    public final s96 b;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class r96 extends ara {
+    public final vsb N0;
+    public final q96 O0;
+    public u96 P0;
 
-    public r96(s96 s96Var) {
-        this.b = s96Var;
-        a();
+    public r96(Context context, vsb vsbVar) {
+        super(context);
+        this.O0 = new q96(this);
+        this.N0 = vsbVar;
     }
 
-    public final void a() {
-        l47 l47Var = this.b.c;
-        p47 p47Var = l47Var.v;
-        if (p47Var != null) {
-            l47Var.i();
-            ArrayList arrayList = l47Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((p47) arrayList.get(i)) == p47Var) {
-                    this.a = i;
-                    return;
-                }
-            }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getLayoutX(), getLayoutY());
+        if (this.O0.g(canvas)) {
+            invalidate();
         }
-        this.a = -1;
+        canvas.restore();
     }
 
     @Override
-    public final p47 getItem(int i) {
-        l47 l47Var = this.b.c;
-        l47Var.i();
-        ArrayList arrayList = l47Var.j;
-        int i2 = this.a;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (p47) arrayList.get(i);
-    }
-
-    @Override
-    public final int getCount() {
-        l47 l47Var = this.b.c;
-        l47Var.i();
-        int size = l47Var.j.size();
-        if (this.a < 0) {
-            return size;
-        }
-        return size - 1;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        if (view == null) {
-            view = this.b.b.inflate(2131492880, viewGroup, false);
-        }
-        ((h57) view).a(getItem(i));
-        return view;
-    }
-
-    @Override
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r96.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

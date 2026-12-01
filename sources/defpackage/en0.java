@@ -1,24 +1,26 @@
 package defpackage;
-public final class en0 implements Runnable {
-    public final byte a;
-    public final tn0 b;
 
-    public en0(tn0 tn0Var, byte b) {
-        this.a = b;
-        this.b = tn0Var;
+import android.view.View;
+public final class en0 implements ed, rv7, g15 {
+    public final yx0 a;
+
+    public en0(yx0 yx0Var) {
+        this.a = yx0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        tn0 tn0Var = this.b;
-        switch (b) {
-            case 0:
-                tn0Var.a(null);
-                return;
-            default:
-                hl.d3(new en0(tn0Var, (byte) 0));
-                return;
-        }
+    public final int g() {
+        return zsb.v0(zsb.h5, this.a.H0);
+    }
+
+    @Override
+    public final b8d q0(View view, b8d b8dVar) {
+        return this.a.V(b8dVar);
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        this.a.dismiss();
+        pz4.a1(false, null);
     }
 }

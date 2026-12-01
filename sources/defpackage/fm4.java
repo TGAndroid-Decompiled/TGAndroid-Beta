@@ -1,6 +1,3 @@
 package defpackage;
-
-import java.util.List;
-public interface fm4 {
-    List D();
+public final class fm4 extends gm4 {
 }

@@ -1,46 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class tw7 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-    public final View a;
-    public ViewTreeObserver b;
-    public final Runnable c;
+import android.content.DialogInterface;
+public final class tw7 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean[] b;
+    public final long c;
 
-    public tw7(View view, Runnable runnable) {
-        this.a = view;
-        this.b = view.getViewTreeObserver();
-        this.c = runnable;
+    public tw7(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        boolean isAlive = this.b.isAlive();
-        View view = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view.getViewTreeObserver().removeOnPreDrawListener(this);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        long j = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    zw7.g(j);
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    zw7.g(j);
+                    return;
+                }
+                return;
         }
-        view.removeOnAttachStateChangeListener(this);
-        this.c.run();
-        return true;
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.b = view.getViewTreeObserver();
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        boolean isAlive = this.b.isAlive();
-        View view2 = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view2.getViewTreeObserver().removeOnPreDrawListener(this);
-        }
-        view2.removeOnAttachStateChangeListener(this);
     }
 }

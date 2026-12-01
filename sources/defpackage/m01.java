@@ -1,33 +1,10 @@
 package defpackage;
-public class m01 {
-    public Runnable a;
-    public Runnable b;
-    public Runnable c;
+public final class m01 {
+    public final byte[] a;
+    public final int b;
 
-    public final void a(boolean z) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-        }
-        c(z);
-    }
-
-    public void b() {
-        c(false);
-    }
-
-    public void c(boolean z) {
-        Runnable runnable = this.c;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public void d() {
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-            this.a = null;
-        }
+    public m01(int i, byte[] bArr) {
+        this.a = bArr;
+        this.b = i;
     }
 }

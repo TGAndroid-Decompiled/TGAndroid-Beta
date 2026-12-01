@@ -1,18 +1,26 @@
 package defpackage;
-public final class r1c extends rqa {
-    public boolean m0;
+public enum r1c extends s1c {
+    public r1c() {
+        super("EndTagOpen", 8);
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        Q();
-        if (getKeyboardHeight() == 0 && !this.m0) {
-            int i3 = ef7.d1().getInt("kbd_height", hl.M(200.0f));
-            this.f = i3;
-            setPadding(0, 0, 0, i3);
+    public final void c(czb czbVar, wk1 wk1Var) {
+        boolean j = wk1Var.j();
+        nzb nzbVar = s1c.a;
+        if (j) {
+            czbVar.l(this);
+            czbVar.h("</");
+            czbVar.c = nzbVar;
+        } else if (wk1Var.o()) {
+            czbVar.d(false);
+            czbVar.c = s1c.r;
+        } else if (wk1Var.m('>')) {
+            czbVar.m(this);
+            czbVar.a(nzbVar);
         } else {
-            this.m0 = true;
-            setPadding(0, 0, 0, 0);
+            czbVar.m(this);
+            czbVar.a(s1c.g0);
         }
-        super.onMeasure(i, i2);
     }
 }

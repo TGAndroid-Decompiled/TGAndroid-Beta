@@ -1,304 +1,224 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.ComponentName;
-import android.content.Intent;
-import android.net.Uri;
-import android.net.http.SslError;
-import android.text.TextUtils;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.SslErrorHandler;
-import android.webkit.WebResourceError;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import android.widget.ImageView;
-import java.io.ByteArrayInputStream;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.j;
-public final class su extends WebViewClient {
-    public final byte a;
-    public final Object b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
+public final class su extends View implements arb {
+    public TL_iv.pageBlockEmbedPost E;
+    public final xl5 a;
+    public final cx b;
+    public final ImageReceiver c;
+    public final bc0 d;
+    public aw e;
+    public aw f;
+    public aw h;
+    public aw n;
+    public boolean r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public su(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public su(Activity activity, xl5 xl5Var, cx cxVar) {
+        super(activity);
+        this.a = xl5Var;
+        this.b = cxVar;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        imageReceiver.q0(gl.M(20.0f));
+        imageReceiver.i0(gl.M(32.0f), gl.M(8.0f), gl.M(40.0f), gl.M(40.0f));
+        this.d = new bc0((vsb) null);
     }
 
-    public final boolean a(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            Uri parse = Uri.parse(str);
-            if ("tg".equals(parse.getScheme())) {
-                ((x3d) this.b).finishFragment(false);
-                try {
-                    Intent intent = new Intent("android.intent.action.VIEW", parse);
-                    intent.setComponent(new ComponentName(a.b.getPackageName(), LaunchActivity.class.getName()));
-                    intent.putExtra("com.android.browser.application_id", a.b.getPackageName());
-                    a.b.startActivity(intent);
-                    return true;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return true;
+    @Override
+    public final void k(ArrayList arrayList) {
+        aw awVar = this.f;
+        if (awVar != null) {
+            arrayList.add(awVar);
+        }
+        aw awVar2 = this.e;
+        if (awVar2 != null) {
+            arrayList.add(awVar2);
+        }
+        aw awVar3 = this.h;
+        if (awVar3 != null) {
+            arrayList.add(awVar3);
+        }
+        aw awVar4 = this.n;
+        if (awVar4 != null) {
+            arrayList.add(awVar4);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        aw awVar = this.f;
+        if (awVar != null) {
+            awVar.k(this);
+        }
+        aw awVar2 = this.e;
+        if (awVar2 != null) {
+            awVar2.k(this);
+        }
+        aw awVar3 = this.h;
+        if (awVar3 != null) {
+            awVar3.k(this);
+        }
+        aw awVar4 = this.n;
+        if (awVar4 != null) {
+            awVar4.k(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        aw awVar = this.f;
+        if (awVar != null) {
+            awVar.h(this);
+        }
+        aw awVar2 = this.e;
+        if (awVar2 != null) {
+            awVar2.h(this);
+        }
+        aw awVar3 = this.h;
+        if (awVar3 != null) {
+            awVar3.h(this);
+        }
+        aw awVar4 = this.n;
+        if (awVar4 != null) {
+            awVar4.h(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        int i2;
+        float f;
+        TL_iv.pageBlockEmbedPost pageblockembedpost = this.E;
+        if (pageblockembedpost != null) {
+            boolean z = pageblockembedpost instanceof tw;
+            xl5 xl5Var = this.a;
+            int i3 = 0;
+            if (!z) {
+                if (this.r) {
+                    this.c.h(canvas, null);
                 }
+                int i4 = 54;
+                if (this.f != null) {
+                    canvas.save();
+                    if (this.r) {
+                        i2 = 54;
+                    } else {
+                        i2 = 0;
+                    }
+                    float M = gl.M(i2 + 32);
+                    if (this.e != null) {
+                        f = 10.0f;
+                    } else {
+                        f = 19.0f;
+                    }
+                    canvas.translate(M, gl.M(f));
+                    o.s(xl5Var, canvas, this, 0);
+                    this.f.d(canvas, this);
+                    canvas.restore();
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                if (this.e != null) {
+                    canvas.save();
+                    if (!this.r) {
+                        i4 = 0;
+                    }
+                    canvas.translate(gl.M(i4 + 32), gl.M(29.0f));
+                    o.s(xl5Var, canvas, this, i);
+                    this.e.d(canvas, this);
+                    canvas.restore();
+                    i++;
+                }
+                float M2 = gl.M(18.0f);
+                float M3 = gl.M(6.0f);
+                float M4 = gl.M(20.0f);
+                int i5 = this.y;
+                if (this.E.level == 0) {
+                    i3 = gl.M(6.0f);
+                }
+                canvas2 = canvas;
+                canvas2.drawRect(M2, M3, M4, i5 - i3, o.s1);
+                i3 = i;
+            } else {
+                canvas2 = canvas;
+            }
+            if (this.h != null) {
+                canvas2.save();
+                canvas2.translate(this.s, this.w);
+                o.s(xl5Var, canvas2, this, i3);
+                this.h.d(canvas2, this);
+                canvas2.restore();
+                i3++;
+            }
+            if (this.n != null) {
+                canvas2.save();
+                canvas2.translate(this.s, this.w + this.x);
+                o.s(xl5Var, canvas2, this, i3);
+                this.n.d(canvas2, this);
+                canvas2.restore();
             }
         }
-        return false;
     }
 
     @Override
-    public final void onLoadResource(WebView webView, String str) {
-        switch (this.a) {
-            case 4:
-                if (!a(str)) {
-                    super.onLoadResource(webView, str);
-                    return;
-                }
-                return;
-            default:
-                super.onLoadResource(webView, str);
-                return;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        StringBuilder sb = new StringBuilder(ue6.M0(2131754862, null));
+        if (this.f != null) {
+            sb.append(", ");
+            sb.append(this.f.d.getText());
         }
+        if (this.e != null) {
+            sb.append(", ");
+            sb.append(this.e.d.getText());
+        }
+        if (this.h != null) {
+            sb.append(", ");
+            sb.append(this.h.d.getText());
+        }
+        if (this.n != null) {
+            sb.append(", ");
+            sb.append(this.n.d.getText());
+        }
+        accessibilityNodeInfo.setText(sb);
     }
 
     @Override
-    public final void onPageFinished(WebView webView, String str) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                super.onPageFinished(webView, str);
-                uv3 uv3Var = (uv3) obj;
-                ImageView imageView = uv3Var.w1;
-                if (!uv3Var.x1) {
-                    uv3Var.r1.setVisibility(4);
-                    uv3Var.q1.setVisibility(4);
-                    imageView.setEnabled(true);
-                    imageView.setAlpha(1.0f);
-                    return;
-                }
-                return;
-            case 2:
-                super.onPageFinished(webView, str);
-                vf8 vf8Var = (vf8) obj;
-                a8 a8Var = vf8Var.r;
-                if (!vf8Var.y) {
-                    vf8Var.n.setVisibility(4);
-                    vf8Var.h.setVisibility(4);
-                    a8Var.setEnabled(true);
-                    a8Var.setAlpha(1.0f);
-                    return;
-                }
-                return;
-            case 3:
-            default:
-                super.onPageFinished(webView, str);
-                return;
-            case 4:
-                super.onPageFinished(webView, str);
-                x3d x3dVar = (x3d) obj;
-                hx2 hx2Var = x3dVar.c;
-                if (hx2Var != null && hx2Var.getVisibility() == 0) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    x3dVar.b.getContentView().setVisibility(0);
-                    x3dVar.b.setEnabled(true);
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(x3dVar.c, "scaleX", 1.0f, 0.1f), ObjectAnimator.ofFloat(x3dVar.c, "scaleY", 1.0f, 0.1f), ObjectAnimator.ofFloat(x3dVar.c, "alpha", 1.0f, 0.0f), ObjectAnimator.ofFloat(x3dVar.b.getContentView(), "scaleX", 0.0f, 1.0f), ObjectAnimator.ofFloat(x3dVar.b.getContentView(), "scaleY", 0.0f, 1.0f), ObjectAnimator.ofFloat(x3dVar.b.getContentView(), "alpha", 0.0f, 1.0f));
-                    animatorSet.addListener(new fyc(this, (byte) 2));
-                    animatorSet.setDuration(150L);
-                    animatorSet.start();
-                    return;
-                }
-                return;
-        }
+    public final void onMeasure(int r31, int r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.su.onMeasure(int, int):void");
     }
 
     @Override
-    public final void onReceivedError(WebView webView, WebResourceRequest webResourceRequest, WebResourceError webResourceError) {
-        switch (this.a) {
-            case 3:
-                if (webResourceRequest.isForMainFrame()) {
-                    e3d e3dVar = (e3d) this.b;
-                    if (webView == e3dVar.o) {
-                        e3dVar.h();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onReceivedError(webView, webResourceRequest, webResourceError);
-                return;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!o.i(this.a, this.b, motionEvent, this, this.h, this.s, this.w)) {
+            if (!o.i(this.a, this.b, motionEvent, this, this.n, this.s, this.w + this.x) && !super.onTouchEvent(motionEvent)) {
+                return false;
+            }
+            return true;
         }
+        return true;
     }
 
-    @Override
-    public final void onReceivedHttpError(WebView webView, WebResourceRequest webResourceRequest, WebResourceResponse webResourceResponse) {
-        switch (this.a) {
-            case 3:
-                if (webResourceRequest.isForMainFrame()) {
-                    e3d e3dVar = (e3d) this.b;
-                    if (webView == e3dVar.o) {
-                        e3dVar.h();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onReceivedHttpError(webView, webResourceRequest, webResourceResponse);
-                return;
-        }
-    }
-
-    @Override
-    public final void onReceivedSslError(WebView webView, SslErrorHandler sslErrorHandler, SslError sslError) {
-        switch (this.a) {
-            case 3:
-                sslErrorHandler.cancel();
-                e3d e3dVar = (e3d) this.b;
-                if (webView == e3dVar.o) {
-                    e3dVar.h();
-                    return;
-                }
-                return;
-            default:
-                super.onReceivedSslError(webView, sslErrorHandler, sslError);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    LaunchActivity launchActivity = LaunchActivity.H1;
-                    if (launchActivity == null || !launchActivity.isFinishing()) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, ((j) obj).getContext());
-                        id idVar = alertDialog$Builder.a;
-                        idVar.S = xd6.M0(2131752061, null);
-                        idVar.U = hl.O2(xd6.M0(2131752062, null), -1, 0, new c1(this, (byte) 22), null);
-                        alertDialog$Builder.j(xd6.M0(2131747550, null), null);
-                        alertDialog$Builder.o();
-                    }
-                    return true;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    return false;
-                }
-            case 1:
-                uv3 uv3Var = (uv3) obj;
-                try {
-                    if (hl.L1(uv3Var.getContext())) {
-                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, uv3Var.J0, uv3Var.getContext());
-                        id idVar2 = alertDialog$Builder2.a;
-                        idVar2.S = xd6.M0(2131752061, null);
-                        idVar2.U = hl.O2(xd6.M0(2131752062, null), -1, 0, new lh3(this, (byte) 25), null);
-                        alertDialog$Builder2.j(xd6.M0(2131747550, null), null);
-                        alertDialog$Builder2.o();
-                    }
-                    return true;
-                } catch (Exception e2) {
-                    ed4.g(e2, true);
-                    return false;
-                }
-            case 2:
-            default:
-                return super.onRenderProcessGone(webView, renderProcessGoneDetail);
-            case 3:
-                e3d e3dVar = (e3d) obj;
-                if (webView == e3dVar.o) {
-                    e3dVar.h();
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final WebResourceResponse shouldInterceptRequest(WebView webView, WebResourceRequest webResourceRequest) {
-        switch (this.a) {
-            case 2:
-                String uri = webResourceRequest.getUrl().toString();
-                if (((vf8) this.b).y && uri.startsWith("https://www.youtube.com/youtubei/v1/player?key=")) {
-                    Utilities.j.c(new h98(this, uri, webResourceRequest, (byte) 7));
-                }
-                return null;
-            case 3:
-                Uri url = webResourceRequest.getUrl();
-                if (!"http".equalsIgnoreCase(url.getScheme()) && !"https".equalsIgnoreCase(url.getScheme())) {
-                    return null;
-                }
-                e3d e3dVar = (e3d) this.b;
-                e3dVar.getClass();
-                String path = url.getPath();
-                if ("https".equalsIgnoreCase(url.getScheme()) && e3dVar.c.equalsIgnoreCase(url.getHost()) && url.getUserInfo() == null && ((url.getPort() == -1 || url.getPort() == 443) && path != null && path.startsWith(e3dVar.d))) {
-                    return null;
-                }
-                return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
-            default:
-                return super.shouldInterceptRequest(webView, webResourceRequest);
-        }
-    }
-
-    @Override
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                j jVar = (j) obj;
-                if (!jVar.s) {
-                    return false;
-                }
-                n01.u(jVar.y.M, str);
-                return true;
-            case 1:
-                if (((uv3) obj).x1) {
-                    n01.u(webView.getContext(), str);
-                    return true;
-                }
-                return super.shouldOverrideUrlLoading(webView, str);
-            case 2:
-                if (((vf8) obj).y) {
-                    n01.u(webView.getContext(), str);
-                    return true;
-                }
-                return super.shouldOverrideUrlLoading(webView, str);
-            case 3:
-            default:
-                return super.shouldOverrideUrlLoading(webView, str);
-            case 4:
-                if (!a(str) && !super.shouldOverrideUrlLoading(webView, str)) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean shouldOverrideUrlLoading(WebView webView, WebResourceRequest webResourceRequest) {
-        switch (this.a) {
-            case 3:
-                if (webResourceRequest.isForMainFrame()) {
-                    e3d e3dVar = (e3d) this.b;
-                    Uri url = webResourceRequest.getUrl();
-                    if (url != null) {
-                        if (e3dVar.g.equals(url.toString())) {
-                            return false;
-                        }
-                    } else {
-                        e3dVar.getClass();
-                    }
-                }
-                return true;
-            default:
-                return super.shouldOverrideUrlLoading(webView, webResourceRequest);
-        }
+    public void setBlock(TL_iv.pageBlockEmbedPost pageblockembedpost) {
+        this.E = pageblockembedpost;
+        requestLayout();
     }
 }

@@ -1,37 +1,34 @@
 package defpackage;
+public final class yob extends vob {
+    public final Runnable c;
 
-import android.content.Context;
-public final class yob extends v86 {
-    public final byte M;
-    public final zob N;
-
-    public yob(zob zobVar, Context context, trb trbVar, byte b) {
-        super(context, trbVar);
-        this.M = b;
-        this.N = zobVar;
+    public yob(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
     }
 
     @Override
-    public final int c() {
-        byte b = this.M;
-        zob zobVar = this.N;
-        switch (b) {
-            case 0:
-                return zobVar.a(super.c());
-            default:
-                return zobVar.a(super.c());
-        }
+    public final void run() {
+        this.c.run();
     }
 
-    @Override
-    public final int d(int i) {
-        byte b = this.M;
-        zob zobVar = this.N;
-        switch (b) {
-            case 0:
-                return zobVar.a(i);
-            default:
-                return zobVar.a(i);
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(ra3.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        if (this.b) {
+            str = "Blocking";
+        } else {
+            str = "Non-blocking";
         }
+        sb.append(str);
+        sb.append(']');
+        return sb.toString();
     }
 }

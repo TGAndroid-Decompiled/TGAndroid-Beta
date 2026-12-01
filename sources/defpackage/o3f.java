@@ -1,27 +1,45 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public abstract class o3f {
-    public static SharedPreferences a;
-
-    public static void a(int i) {
-        SharedPreferences sharedPreferences = a;
-        if (sharedPreferences != null) {
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            for (String str : a.getAll().keySet()) {
-                if (str.startsWith("confirm_shown_" + i + "_")) {
-                    edit.remove(str);
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class o3f {
+    public static g3f a(Object obj, Object obj2) {
+        g3f g3fVar = (g3f) obj;
+        g3f g3fVar2 = (g3f) obj2;
+        if (!g3fVar2.isEmpty()) {
+            if (!g3fVar.a) {
+                if (g3fVar.isEmpty()) {
+                    g3fVar = new g3f();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(g3fVar);
+                    linkedHashMap.a = true;
+                    g3fVar = linkedHashMap;
                 }
             }
-            edit.apply();
+            g3fVar.c();
+            if (!g3fVar2.isEmpty()) {
+                g3fVar.putAll(g3fVar2);
+            }
         }
+        return g3fVar;
     }
 
-    public static boolean b(int i, long j) {
-        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
-    }
-
-    public static void c(int i, long j) {
-        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
+    public static void b(Object obj, Object obj2) {
+        g3f g3fVar = (g3f) obj;
+        if (obj2 == null) {
+            if (!g3fVar.isEmpty()) {
+                Iterator it = g3fVar.entrySet().iterator();
+                if (!it.hasNext()) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                entry.getKey();
+                entry.getValue();
+                throw new NoSuchMethodError();
+            }
+            return;
+        }
+        hic.d();
     }
 }

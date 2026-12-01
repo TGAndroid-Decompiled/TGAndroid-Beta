@@ -1,40 +1,108 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
-public final class cya extends zxa {
-    public final boolean c;
-    public final ImageReceiver d;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class cya extends unc {
+    public final tza W;
 
-    public cya(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        h3b.d1(imageReceiver, stargiftattributemodel.document, 160);
+    public cya(tza tzaVar, Context context) {
+        super(context, null);
+        this.W = tzaVar;
     }
 
     @Override
-    public final void a() {
-        if (this.c) {
-            this.d.K();
+    public final void F(View view, float f) {
+        View view2;
+        a05 a05Var;
+        a05 a05Var2;
+        eya eyaVar;
+        eya eyaVar2;
+        eya eyaVar3;
+        if (getMeasuredWidth() <= 0) {
+            view.setTranslationX(f);
+            return;
+        }
+        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
+        tza tzaVar = this.W;
+        view.setTranslationX(((-i) * 2.0f * tzaVar.s0) + f);
+        float f2 = 0.0f;
+        if (i <= 0.0f) {
+            f2 = view.getMeasuredWidth();
+        }
+        view.setPivotX(f2);
+        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
+        view.setScaleX(1.0f - Math.abs(0.25f * i));
+        view.setRotationY(i * 10.0f);
+        if (view instanceof FrameLayout) {
+            FrameLayout frameLayout = (FrameLayout) view;
+            if (frameLayout.getChildCount() > 0) {
+                view2 = frameLayout.getChildAt(0);
+                a05Var = tzaVar.T1;
+                if (a05Var != null && view2 == a05Var.P1 && (eyaVar3 = a05Var.V1) != null) {
+                    eyaVar3.invalidate();
+                }
+                if (view2 == tzaVar.P1 && (eyaVar2 = tzaVar.V1) != null) {
+                    eyaVar2.invalidate();
+                }
+                a05Var2 = tzaVar.U1;
+                if (a05Var2 == null && view2 == a05Var2.P1 && (eyaVar = a05Var2.V1) != null) {
+                    eyaVar.invalidate();
+                    return;
+                }
+                return;
+            }
+        }
+        view2 = null;
+        a05Var = tzaVar.T1;
+        if (a05Var != null) {
+            eyaVar3.invalidate();
+        }
+        if (view2 == tzaVar.P1) {
+            eyaVar2.invalidate();
+        }
+        a05Var2 = tzaVar.U1;
+        if (a05Var2 == null) {
         }
     }
 
     @Override
-    public final boolean b() {
-        if (this.d.y() != null) {
-            return true;
+    public final void G() {
+        super.G();
+        int i = this.b;
+        tza tzaVar = this.W;
+        boolean z = false;
+        if (i != tzaVar.w1(false)) {
+            if (this.b > tzaVar.w1(false)) {
+                z = true;
+            }
+            gl.d3(new x78((byte) 19, this, z));
         }
-        return false;
     }
 
-    public cya(de0 de0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = de0Var.getImageReceiver();
+    @Override
+    public final boolean c(MotionEvent motionEvent) {
+        vya vyaVar = this.W.S2;
+        if (vyaVar != null && !vyaVar.c(0)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        tza tzaVar = this.W;
+        canvas.clipRect(tzaVar.s0, -getHeight(), getWidth() - tzaVar.s0, getHeight() << 1);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth() - (this.W.s0 << 1));
     }
 }

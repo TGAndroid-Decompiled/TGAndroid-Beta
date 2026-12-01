@@ -1,46 +1,76 @@
 package defpackage;
-public final class cgd extends igd {
-    public final transient int r;
-    public final transient int s;
-    public final igd w;
 
-    public cgd(igd igdVar, int i, int i2) {
-        super((byte) 3);
-        this.w = igdVar;
-        this.r = i;
-        this.s = i2;
+import android.accounts.Account;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.text.TextUtils;
+public final class cgd extends s25 {
+    public final Context F;
+    public final byte G;
+    public final String H;
+    public final boolean I;
+    public final boolean J;
+
+    public cgd(int i, df4 df4Var, z25 z25Var, a35 a35Var, Context context, Looper looper) {
+        super(4, df4Var, z25Var, a35Var, context, looper);
+        this.F = context;
+        this.G = i;
+        this.H = null;
+        this.I = true;
+        this.J = true;
+    }
+
+    public final Bundle B() {
+        String packageName = this.F.getPackageName();
+        Bundle bundle = new Bundle();
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
+        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
+        bundle.putString("androidPackageName", packageName);
+        String str = this.H;
+        if (!TextUtils.isEmpty(str)) {
+            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
+        }
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
+        return bundle;
     }
 
     @Override
-    public final Object get(int i) {
-        mdf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
+        if (queryLocalInterface instanceof anf) {
+            return (anf) queryLocalInterface;
+        }
+        return new anf(iBinder);
     }
 
     @Override
-    public final Object[] r() {
-        return this.w.r();
+    public final ga4[] f() {
+        return sud.b;
     }
 
     @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public final int i() {
+        return 12600000;
     }
 
     @Override
-    public final int size() {
-        return this.s;
+    public final String l() {
+        return "com.google.android.gms.wallet.internal.IOwService";
     }
 
     @Override
-    public final int t() {
-        return this.w.s() + this.r + this.s;
+    public final String n() {
+        return "com.google.android.gms.wallet.service.BIND";
     }
 
     @Override
-    public final igd subList(int i, int i2) {
-        mdf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final boolean x() {
+        return true;
     }
 }

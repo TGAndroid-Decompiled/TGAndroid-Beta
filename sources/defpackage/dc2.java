@@ -1,42 +1,79 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public abstract class dc2 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final Path c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class dc2 extends FrameLayout implements ssb {
+    public final rt a;
+    public final RadialProgressView b;
+    public final vsb c;
+    public float d;
+    public int e;
 
-    public dc2() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        this.b = new RectF();
-        this.c = new Path();
+    public dc2(Context context, vsb vsbVar) {
+        super(context);
+        int i;
+        this.c = vsbVar;
+        rt rtVar = new rt(this, context);
+        this.a = rtVar;
+        rtVar.setWillNotDraw(false);
+        addView(rtVar, rxe.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, vsbVar);
+        this.b = radialProgressView;
+        radialProgressView.setSize(gl.M(28.0f));
+        if (zsb.g1(vsbVar)) {
+            i = zsb.Ka;
+        } else {
+            i = zsb.Zc;
+        }
+        radialProgressView.setProgressColor(zsb.v0(i, vsbVar));
+        rtVar.addView(radialProgressView, rxe.e(32, 32, 17));
     }
 
-    public abstract void a();
-
-    @Override
-    public final void draw(Canvas canvas) {
-        a();
-        canvas.drawPath(this.c, this.a);
+    public final void a(float f, int i) {
+        if (this.d != f) {
+            invalidate();
+        }
+        this.d = f;
+        this.e = i;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(44.0f), 1073741824));
+    }
+
+    public void setProgressVisible(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        this.a.setVisibility(i);
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final void updateColors() {
+        int i;
+        vsb vsbVar = this.c;
+        try {
+            RadialProgressView radialProgressView = this.b;
+            if (zsb.g1(vsbVar)) {
+                i = zsb.Ka;
+            } else {
+                i = zsb.Zc;
+            }
+            radialProgressView.setProgressColor(zsb.v0(i, vsbVar));
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,38 +1,108 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class b32 implements Runnable {
+import android.graphics.Typeface;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+public final class b32 extends GestureDetector.SimpleOnGestureListener {
     public final byte a;
-    public final c32 b;
-    public final String c;
-    public final int d;
+    public final int b;
+    public final ViewGroup c;
 
-    public b32(c32 c32Var, String str, int i, byte b) {
+    public b32(ViewGroup viewGroup, int i, byte b) {
         this.a = b;
-        this.b = c32Var;
-        this.c = str;
-        this.d = i;
+        this.c = viewGroup;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
+    public final boolean onDown(MotionEvent motionEvent) {
         switch (this.a) {
-            case 0:
-                c32 c32Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                c32Var.getClass();
-                hl.d3(new b32(c32Var, str, i, (byte) 1));
-                return;
+            case 1:
+                q63 q63Var = (q63) this.c;
+                n63 n63Var = q63Var.r;
+                if (q63Var.n) {
+                    q63Var.removeCallbacks(n63Var);
+                }
+                q63Var.n = true;
+                q63Var.postDelayed(n63Var, 200L);
+                q63Var.h.run();
+                return true;
+            case 2:
+                return true;
             default:
-                c32 c32Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                c32Var2.getClass();
-                int i3 = wec.t0;
-                Utilities.g.c(new jz0(c32Var2, str2, new ArrayList(wv2.r(i3).Z.values()), new ArrayList(wv2.r(i3).f0), i3, i2));
-                return;
+                return super.onDown(motionEvent);
         }
+    }
+
+    @Override
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        yv0 yv0Var;
+        byte b = this.a;
+        ViewGroup viewGroup = this.c;
+        switch (b) {
+            case 0:
+                d32 d32Var = (d32) viewGroup;
+                if (d32Var.d || !d32Var.N) {
+                    return false;
+                }
+                if (d32Var.K && !d32Var.M) {
+                    return false;
+                }
+                if (d32Var.O && !d32Var.b(false)) {
+                    return false;
+                }
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                float x2 = motionEvent2.getX();
+                float y2 = motionEvent2.getY();
+                Typeface typeface = gl.a;
+                float f3 = x2 - x;
+                float f4 = y2 - y;
+                float sqrt = (float) Math.sqrt((f4 * f4) + (f3 * f3));
+                float eventTime = (float) (motionEvent2.getEventTime() - motionEvent.getEventTime());
+                if (f2 >= gl.M(650.0f) && ((sqrt > gl.M(200.0f) || eventTime > 250.0f) && ((yv0Var = d32Var.y) == null || yv0Var.getScrollY() == 0))) {
+                    d32Var.x = true;
+                    float f5 = d32Var.r;
+                    int i = d32Var.I;
+                    if (f5 < i && !d32Var.K) {
+                        d32Var.d(0.0f);
+                    } else if (d32Var.K && d32Var.M && (d32Var.R == (-d32Var.f) + d32Var.e || (f5 <= (-i) && f2 < gl.M(1200.0f)))) {
+                        d32Var.d((-d32Var.f) + d32Var.e);
+                    } else {
+                        c32 c32Var = d32Var.G;
+                        if (c32Var != null) {
+                            c32Var.c(false);
+                        }
+                    }
+                } else if (f2 > -700.0f) {
+                    return false;
+                } else {
+                    float f6 = d32Var.r;
+                    float f7 = (-d32Var.f) + d32Var.e;
+                    if (f6 <= f7) {
+                        return false;
+                    }
+                    d32Var.x = true;
+                    d32Var.d(f7);
+                }
+                return true;
+            case 1:
+            default:
+                return super.onFling(motionEvent, motionEvent2, f, f2);
+            case 2:
+                tn8 tn8Var = (tn8) viewGroup;
+                if (!tn8Var.f && !tn8Var.h && f >= 600.0f) {
+                    tn8Var.e = false;
+                    tn8Var.h = false;
+                    tn8Var.a(0.0f, f / 6000.0f);
+                }
+                return false;
+        }
+    }
+
+    @Override
+    public final boolean onScroll(android.view.MotionEvent r17, android.view.MotionEvent r18, float r19, float r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b32.onScroll(android.view.MotionEvent, android.view.MotionEvent, float, float):boolean");
     }
 }

@@ -1,20 +1,53 @@
 package defpackage;
-public final class i7f implements cu7 {
-    public static final i7f a = new Object();
-    public static final ub4 b = new ub4("isForegroundConfidenceMaskEnabled", b00.n(irb.q(mrd.class, new hpd(1))));
-    public static final ub4 c = new ub4("isForegroundBitmapEnabled", b00.n(irb.q(mrd.class, new hpd(2))));
-    public static final ub4 d = new ub4("isMultipleSubjectsEnabled", b00.n(irb.q(mrd.class, new hpd(3))));
-    public static final ub4 e = new ub4("isSubjectConfidenceMaskEnabled", b00.n(irb.q(mrd.class, new hpd(4))));
-    public static final ub4 f = new ub4("isSubjectBitmapEnabled", b00.n(irb.q(mrd.class, new hpd(5))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        tlf tlfVar = (tlf) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, tlfVar.a);
-        du7Var.a(c, tlfVar.b);
-        du7Var.a(d, tlfVar.c);
-        du7Var.a(e, tlfVar.d);
-        du7Var.a(f, tlfVar.e);
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class i7f {
+    public static jp a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        jp jpVar;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            int i2 = typedValue.type;
+            if (i2 >= 28 && i2 <= 31) {
+                return new jp((Object) null, (Object) null, typedValue.data, (byte) 3);
+            }
+            try {
+                jpVar = jp.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            } catch (Exception e) {
+                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+                jpVar = null;
+            }
+            if (jpVar != null) {
+                return jpVar;
+            }
+        }
+        return new jp((Object) null, (Object) null, 0, (byte) 3);
+    }
+
+    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
+        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return typedArray.getString(i);
+        }
+        return null;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
+        if (theme == null) {
+            return resources.obtainAttributes(attributeSet, iArr);
+        }
+        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

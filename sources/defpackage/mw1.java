@@ -1,34 +1,34 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class mw1 implements ngc {
+public final class mw1 implements Runnable {
     public final byte a;
     public final ChatActivityEnterView b;
+    public final kj5 c;
 
-    public mw1(ChatActivityEnterView chatActivityEnterView, byte b) {
+    public mw1(ChatActivityEnterView chatActivityEnterView, kj5 kj5Var, byte b) {
         this.a = b;
         this.b = chatActivityEnterView;
+        this.c = kj5Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
+        kj5 kj5Var = this.c;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
                 int i = ChatActivityEnterView.X7;
-                chatActivityEnterView.x0((Canvas) obj, false);
-                return;
-            case 1:
-                chatActivityEnterView.C1((TL_iv.RichMessage) obj);
+                gl.C2(kj5Var);
+                if (chatActivityEnterView.G6 == kj5Var) {
+                    chatActivityEnterView.G6 = null;
+                    return;
+                }
                 return;
             default:
-                CharSequence charSequence = (CharSequence) obj;
                 int i2 = ChatActivityEnterView.X7;
-                chatActivityEnterView.F0.setText(charSequence);
-                chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
+                chatActivityEnterView.removeView(kj5Var);
                 return;
         }
     }

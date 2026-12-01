@@ -1,101 +1,124 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
-public final class mjb extends ActionMode {
-    public final Context a;
-    public final f9 b;
+import java.util.ArrayList;
+import java.util.List;
+public final class mjb implements k94 {
+    public final rjb a;
+    public final jq4 b;
+    public final ArrayList c;
+    public x6c f;
+    public m94 g;
+    public ks5 h;
+    public int i;
+    public byte j;
+    public long[] k;
+    public long l;
+    public byte[] e = ghc.b;
+    public final j28 d = new j28();
 
-    public mjb(Context context, f9 f9Var) {
-        this.a = context;
-        this.b = f9Var;
+    public mjb(rjb rjbVar, jq4 jq4Var) {
+        jq4 jq4Var2;
+        this.a = rjbVar;
+        if (jq4Var != null) {
+            iq4 a = jq4Var.a();
+            a.s = oj7.n("application/x-media3-cues");
+            a.k = jq4Var.t;
+            a.T = rjbVar.L();
+            jq4Var2 = new jq4(a);
+        } else {
+            jq4Var2 = null;
+        }
+        this.b = jq4Var2;
+        this.c = new ArrayList();
+        this.j = (byte) 0;
+        this.k = ghc.c;
+        this.l = -9223372036854775807L;
     }
 
     @Override
-    public final void finish() {
-        this.b.b();
+    public final int b(defpackage.l94 r20, defpackage.h21 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mjb.b(l94, h21):int");
     }
 
     @Override
-    public final View getCustomView() {
-        return this.b.c();
+    public final boolean c(l94 l94Var) {
+        return true;
     }
 
     @Override
-    public final Menu getMenu() {
-        return new j57(this.a, this.b.d());
+    public final void d(long j, long j2) {
+        boolean z;
+        byte b = this.j;
+        byte b2 = 1;
+        if (b != 0 && b != 5) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u1f.p(z);
+        this.l = j2;
+        byte b3 = this.j;
+        if (b3 == 2) {
+            this.j = (byte) 1;
+        } else {
+            b2 = b3;
+        }
+        if (b2 == 4) {
+            this.j = (byte) 3;
+        }
     }
 
     @Override
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
+    public final List e() {
+        mr5 mr5Var = or5.b;
+        return zd9.e;
     }
 
     @Override
-    public final CharSequence getSubtitle() {
-        return this.b.f();
+    public final void f(m94 m94Var) {
+        boolean z;
+        if (this.j == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u1f.p(z);
+        this.g = m94Var;
+        x6c c0 = m94Var.c0(0, 3);
+        this.f = c0;
+        jq4 jq4Var = this.b;
+        if (jq4Var != null) {
+            c0.g(jq4Var);
+            m94Var.B();
+            ks5 ks5Var = new ks5(-9223372036854775807L, new long[]{0}, new long[]{0});
+            this.h = ks5Var;
+            m94Var.f0(ks5Var);
+        }
+        this.j = (byte) 1;
+    }
+
+    public final void g(ljb ljbVar) {
+        this.f.getClass();
+        byte[] bArr = ljbVar.b;
+        int length = bArr.length;
+        int length2 = bArr.length;
+        j28 j28Var = this.d;
+        j28Var.L(length2, bArr);
+        this.f.e(length, j28Var);
+        this.f.a(ljbVar.a, 1, length, 0, null);
     }
 
     @Override
-    public final Object getTag() {
-        return this.b.b;
+    public final void release() {
+        if (this.j == 5) {
+            return;
+        }
+        this.a.reset();
+        this.j = (byte) 5;
     }
 
     @Override
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.n(charSequence);
-    }
-
-    @Override
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.q(z);
-    }
-
-    @Override
-    public final void setSubtitle(int i) {
-        this.b.m(i);
-    }
-
-    @Override
-    public final void setTitle(int i) {
-        this.b.o(i);
+    public final k94 a() {
+        return this;
     }
 }

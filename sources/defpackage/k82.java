@@ -1,20 +1,26 @@
 package defpackage;
+public final class k82 implements Runnable {
+    public final byte a;
+    public final hv3 b;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class k82 extends m8 {
-    public final m82 o;
-
-    public k82(m82 m82Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = m82Var;
+    public k82(hv3 hv3Var, byte b) {
+        this.a = b;
+        this.b = hv3Var;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        cv1 cv1Var = this.o.H;
-        if (cv1Var != null) {
-            cv1Var.x6(false, true, 0.0f);
+    public final void run() {
+        byte b = this.a;
+        hv3 hv3Var = this.b;
+        switch (b) {
+            case 0:
+                gv3 gv3Var = hv3Var.d;
+                gv3Var.requestFocus();
+                gl.F3(gv3Var);
+                return;
+            default:
+                gl.u1(hv3Var.d);
+                return;
         }
     }
 }

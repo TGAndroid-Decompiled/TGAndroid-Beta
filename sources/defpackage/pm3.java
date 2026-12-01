@@ -1,69 +1,62 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-public final class pm3 {
-    public static final om3 c = new om3(null, 0, null, true);
-    public final int a;
-    public int b = -1;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class pm3 implements vm3, gb9 {
+    public final xm3 a;
 
-    public pm3(int i) {
-        this.a = i;
-        try {
-            ef7.s1(i).Q1().b();
-        } catch (Exception unused) {
-        }
+    public pm3(xm3 xm3Var) {
+        this.a = xm3Var;
     }
 
-    public final void a(om3 om3Var, String str, nm3 nm3Var) {
-        b();
-        boolean z = om3Var.d;
-        TL_aicompose.AiComposeTone aiComposeTone = om3Var.c;
-        if (!z && aiComposeTone == null && om3Var.e == null) {
-            hl.d3(new lh3(nm3Var, (byte) 14));
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        TLRPC.TL_messages_composeMessageWithAI tL_messages_composeMessageWithAI = new TLRPC.TL_messages_composeMessageWithAI();
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        tL_messages_composeMessageWithAI.text = tL_textWithEntities;
-        String str2 = om3Var.e;
-        if (str2 != null) {
-            tL_messages_composeMessageWithAI.translate_to_lang = str2;
-        } else if (om3Var.d) {
-            tL_messages_composeMessageWithAI.tone = TL_aicompose.InputAiComposeTone.fromDefault("voice");
-        } else {
-            tL_messages_composeMessageWithAI.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
-        }
-        boolean[] zArr = new boolean[1];
-        hl.e3(new nv2(this, zArr, nm3Var, (byte) 10), 25000L);
-        this.b = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_composeMessageWithAI, new ic((byte) 0), new mm3(this, zArr, currentTimeMillis, nm3Var));
-    }
-
-    public final void b() {
-        if (this.b >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.b, true);
-            this.b = -1;
-        }
-    }
-
-    public final ArrayList c() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = ef7.s1(this.a).Q1().b;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-            if (aiComposeTone != null && !TextUtils.isEmpty(aiComposeTone.title)) {
-                arrayList.add(new om3(aiComposeTone.title, aiComposeTone.emoji_id, aiComposeTone, false));
+    @Override
+    public final void a(fl6 fl6Var, ArrayList arrayList) {
+        xm3 xm3Var = this.a;
+        int i = xm3Var.t0;
+        xm3Var.u0 = arrayList;
+        xm3Var.y0 = fl6Var;
+        for (int i2 = 0; i2 < xm3Var.u0.size(); i2++) {
+            wm3 wm3Var = (wm3) xm3Var.u0.get(i2);
+            TLObject tLObject = wm3Var.a;
+            if (tLObject instanceof TLRPC.User) {
+                fg7.s1(i).i4((TLRPC.User) wm3Var.a, true, false);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                fg7.s1(i).a4((TLRPC.Chat) wm3Var.a, true);
+            } else if (tLObject instanceof TLRPC.EncryptedChat) {
+                fg7.s1(i).f4((TLRPC.EncryptedChat) wm3Var.a, true);
             }
         }
-        return arrayList;
+        xm3Var.G(null);
+        xm3Var.f();
+    }
+
+    @Override
+    public final boolean c(int i, View view) {
+        TLRPC.User X1;
+        hk3 hk3Var = this.a.V;
+        if (hk3Var != null) {
+            Long l = (Long) view.getTag();
+            long longValue = l.longValue();
+            yk3 yk3Var = hk3Var.a;
+            if (yk3Var.getParentActivity() != null && (X1 = yk3Var.getMessagesController().X1(l)) != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yk3Var.getParentActivity());
+                String M0 = ue6.M0(2131752191, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = gl.T2(ue6.a0("ChatHintsDeleteAlert", null, 2131752192, pw2.m(0, X1.first_name, X1.last_name)));
+                alertDialog$Builder.j(ue6.M0(2131744504, null), new u02(hk3Var, longValue, (byte) 2));
+                alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                yk3Var.showDialog(hdVar);
+                TextView textView = (TextView) hdVar.c(-1);
+                if (textView != null) {
+                    xtb.X(textView, zsb.q7, yk3Var.getResourceProvider());
+                }
+            }
+        }
+        return true;
     }
 }

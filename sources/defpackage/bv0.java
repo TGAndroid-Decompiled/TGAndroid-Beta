@@ -1,68 +1,58 @@
 package defpackage;
 
-import android.webkit.PermissionRequest;
-public final class bv0 implements yt2 {
-    public final byte a;
-    public final kv0 b;
-    public final PermissionRequest c;
-    public final String d;
+import android.util.SparseIntArray;
+public final class bv0 extends un5 {
+    public final byte d;
 
-    public bv0(kv0 kv0Var, PermissionRequest permissionRequest, String str, byte b) {
-        this.a = b;
-        this.b = kv0Var;
-        this.c = permissionRequest;
-        this.d = str;
+    public bv0(vsb vsbVar, byte b) {
+        super(vsbVar);
+        this.d = b;
     }
 
     @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        String str = this.d;
-        PermissionRequest permissionRequest = this.c;
-        kv0 kv0Var = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
+    public final void a() {
+        switch (this.d) {
             case 0:
-                if (kv0Var.a != null) {
-                    kv0Var.a = null;
-                    if (bool.booleanValue()) {
-                        bv0 bv0Var = new bv0(kv0Var, permissionRequest, str, (byte) 2);
-                        boolean z = rv0.R0;
-                        kv0Var.e.R.R(new String[]{"android.permission.RECORD_AUDIO"}, bv0Var);
-                        return;
-                    }
-                    permissionRequest.deny();
-                    return;
-                }
+                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+                sparseIntArray.append(zsb.h5, -14803426);
+                sparseIntArray.append(zsb.a7, -16777216);
                 return;
             case 1:
-                if (kv0Var.a != null) {
-                    kv0Var.a = null;
-                    if (bool.booleanValue()) {
-                        bv0 bv0Var2 = new bv0(kv0Var, permissionRequest, str, (byte) 3);
-                        boolean z2 = rv0.R0;
-                        kv0Var.e.R.R(new String[]{"android.permission.CAMERA"}, bv0Var2);
-                        return;
-                    }
-                    permissionRequest.deny();
-                    return;
-                }
+                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
+                sparseIntArray2.append(zsb.h5, -14803426);
+                sparseIntArray2.append(zsb.a7, -16777216);
                 return;
             case 2:
-                if (bool.booleanValue()) {
-                    permissionRequest.grant(new String[]{str});
-                    kv0Var.e.R.U = true;
-                    return;
-                }
-                permissionRequest.deny();
+                ((SparseIntArray) this.b).put(zsb.zf, yn2.o(-1, 30));
+                return;
+            case 3:
+                SparseIntArray sparseIntArray3 = (SparseIntArray) this.b;
+                sparseIntArray3.append(zsb.h5, -14737633);
+                sparseIntArray3.append(zsb.a7, -13421773);
+                return;
+            case 4:
+                ((SparseIntArray) this.b).put(zsb.zf, -1071635414);
+                return;
+            case 5:
+                SparseIntArray sparseIntArray4 = (SparseIntArray) this.b;
+                sparseIntArray4.put(zsb.zf, yn2.f(0.2f, -16777216, -1));
+                sparseIntArray4.put(zsb.Oe, yn2.f(0.5f, -16777216, -1));
+                return;
+            case 6:
+                ((SparseIntArray) this.b).put(zsb.zf, yn2.o(-1, 30));
+                return;
+            case 7:
+                ((SparseIntArray) this.b).put(zsb.zf, yn2.o(-1, 30));
+                return;
+            case 8:
+                SparseIntArray sparseIntArray5 = (SparseIntArray) this.b;
+                sparseIntArray5.append(zsb.h5, -14737633);
+                sparseIntArray5.append(zsb.a7, -13421773);
                 return;
             default:
-                if (bool.booleanValue()) {
-                    permissionRequest.grant(new String[]{str});
-                    kv0Var.e.R.U = true;
-                    return;
-                }
-                permissionRequest.deny();
+                SparseIntArray sparseIntArray6 = (SparseIntArray) this.b;
+                sparseIntArray6.append(zsb.h5, -14803426);
+                sparseIntArray6.append(zsb.a7, -16777216);
                 return;
         }
     }

@@ -1,34 +1,48 @@
 package defpackage;
+public final class wnb {
+    public static final wnb e = new wnb(false, new tnb(Integer.MIN_VALUE, -2147483647), znb.U, 0.0f);
+    public final boolean a;
+    public final tnb b;
+    public final lnb c;
+    public final float d;
 
-import java.util.concurrent.TimeUnit;
-public abstract class wnb {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final obf f;
+    public wnb(boolean z, tnb tnbVar, lnb lnbVar, float f) {
+        this.a = z;
+        this.b = tnbVar;
+        this.c = lnbVar;
+        this.d = f;
+    }
 
-    static {
-        String str;
-        int i = zkb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    public final lnb a(boolean z) {
+        lnb lnbVar = znb.U;
+        lnb lnbVar2 = this.c;
+        if (lnbVar2 != lnbVar) {
+            return lnbVar2;
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
+        if (this.d == 0.0f) {
+            if (z) {
+                return znb.V;
+            }
+            return znb.W;
         }
-        a = str;
-        b = i4f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = zkb.a;
-        if (i2 < 2) {
-            i2 = 2;
+        return znb.a0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && wnb.class == obj.getClass()) {
+                wnb wnbVar = (wnb) obj;
+                if (this.c.equals(wnbVar.c) && this.b.equals(wnbVar.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        c = i4f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = i4f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(i4f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = obf.d;
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

@@ -1,16 +1,12 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class k1f extends dwe {
-    public final byte[] c;
+import java.util.List;
+public interface k1f extends List {
+    Object d(int i);
 
-    public k1f(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
-    }
+    void e(xse xseVar);
 
-    @Override
-    public final byte[] T() {
-        return this.c;
-    }
+    List zzd();
+
+    k1f zze();
 }

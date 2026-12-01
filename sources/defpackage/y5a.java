@@ -1,78 +1,61 @@
 package defpackage;
-public final class y5a extends d6 {
-    public final r7 a;
-    public final long b;
-    public final z5a c;
 
-    public y5a(z5a z5aVar, r7 r7Var, long j) {
-        this.c = z5aVar;
-        this.a = r7Var;
-        this.b = j;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class y5a extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final x5a b;
+    public final boolean[] c;
+    public final boolean d;
+    public final x5a e;
+    public final a6a f;
+
+    public y5a(a6a a6aVar, boolean z, x5a x5aVar, boolean[] zArr, boolean z2, x5a x5aVar2) {
+        this.f = a6aVar;
+        this.a = z;
+        this.b = x5aVar;
+        this.c = zArr;
+        this.d = z2;
+        this.e = x5aVar2;
     }
 
     @Override
-    public final void b(int i) {
-        boolean w;
-        a8 a8Var;
-        a8 a8Var2;
-        z5a z5aVar = this.c;
-        v0b v0bVar = z5aVar.T1;
-        if (i == 1) {
-            jw5 jw5Var = z5aVar.Y1;
-            if (jw5Var != null) {
-                jw5Var.v();
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        x5a x5aVar;
+        a6a a6aVar = this.f;
+        f56 f56Var = a6aVar.s;
+        boolean z = this.a;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        a6aVar.J = f;
+        gl.X1(a6aVar.c, a6aVar.d, f, a6aVar.e);
+        f56Var.invalidate();
+        if (!z) {
+            a6aVar.w.setAlpha(a6aVar.J);
+        }
+        if (a6aVar.J < 0.5f && !z && (x5aVar = this.b) != null) {
+            boolean[] zArr = this.c;
+            if (!zArr[0]) {
+                zArr[0] = true;
+                x5aVar.run();
             }
-            jw5 I = jw5.I(z5aVar.c, z5aVar.J0, this.a);
-            z5aVar.Y1 = I;
-            long e = wec.h(z5aVar.a).e();
-            long j = this.b;
-            if (j == e) {
-                w = true;
-            } else if (j >= 0) {
-                w = false;
-            } else {
-                w = gd2.w(5, ef7.s1(z5aVar.a).M0(Long.valueOf(-j)));
+        }
+        if (!z) {
+            if (this.d) {
+                a6aVar.a.b = false;
+                a6aVar.Q.i0.invalidate();
             }
-            a8 a8Var3 = new a8(0, I.d, I.e, false, false);
-            I.c(a8Var3);
-            I.k();
-            a8 g = I.g();
-            g.setText(xd6.M0(2131750146, null));
-            a8 g2 = I.g();
-            g2.setText(xd6.M0(2131750150, null));
-            a8 g3 = I.g();
-            g3.setText(xd6.M0(2131750145, null));
-            a8 g4 = I.g();
-            g4.setText(xd6.M0(2131750147, null));
-            if (w) {
-                I.k();
-                a8 g5 = I.g();
-                g5.setText(xd6.M0(2131750152, null));
-                a8 g6 = I.g();
-                g6.setText(xd6.M0(2131750151, null));
-                a8Var2 = g6;
-                a8Var = g5;
-            } else {
-                a8Var = null;
-                a8Var2 = null;
-            }
-            x5a x5aVar = new x5a(this, a8Var3, g, g2, g3, g4, w, a8Var, a8Var2);
-            x5aVar.run();
-            a8Var3.setOnClickListener(new b19(this, x5aVar, (byte) 9));
-            tx8.j(g, v0bVar, x5aVar, 1);
-            tx8.j(g2, v0bVar, x5aVar, 2);
-            tx8.j(g3, v0bVar, x5aVar, 4);
-            tx8.j(g4, v0bVar, x5aVar, 8);
-            if (w) {
-                tx8.j(a8Var, v0bVar, x5aVar, 256);
-                tx8.j(a8Var2, v0bVar, x5aVar, 512);
-            }
-            I.j0 = true;
-            I.O = false;
-            I.s = (short) 0;
-            I.c0();
-        } else if (i == -1) {
-            z5aVar.dismiss();
+            kr7.e().k(kr7.k1, 4);
+        }
+        a6aVar.L = null;
+        f56Var.invalidate();
+        x5a x5aVar2 = this.e;
+        if (x5aVar2 != null) {
+            x5aVar2.run();
         }
     }
 }

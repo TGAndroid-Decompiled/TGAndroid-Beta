@@ -1,30 +1,20 @@
 package defpackage;
+public enum y54 {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+    
+    public static final y54[] e;
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class y54 extends c4 {
-    public static final Parcelable.Creator<y54> CREATOR = new opd((byte) 19);
-    public String a;
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof y54) {
-            return nze.a(this.a, ((y54) obj).a);
-        }
-        return false;
+    static {
+        y54 y54Var;
+        y54 y54Var2 = L;
+        e = new y54[]{M, y54Var2, H, y54Var};
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 1, this.a);
-        u2f.s(parcel, r);
+    y54(int i) {
+        this.a = i;
     }
 }

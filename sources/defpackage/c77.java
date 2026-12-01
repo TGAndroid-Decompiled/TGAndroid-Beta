@@ -1,69 +1,32 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.util.SparseBooleanArray;
+import android.content.Context;
 import java.util.ArrayList;
-public final class c77 {
-    public final Boolean a;
-    public final byte b;
-    public final long c;
-    public final ArrayList e;
-    public final SparseBooleanArray g;
-    public final boolean i;
-    public final boolean j;
-    public final e77 k;
-    public final LongSparseArray d = new LongSparseArray();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
+public final class c77 extends qb9 {
+    public final ArrayList f3;
+    public final ArrayList g3;
+    public final ArrayList h3;
+    public final ArrayList i3;
+    public final ArrayList j3;
+    public final z08 k3;
 
-    public c77(defpackage.e77 r21, java.lang.Boolean r22, int r23, java.util.ArrayList r24, long r25, android.util.SparseBooleanArray r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c77.<init>(e77, java.lang.Boolean, int, java.util.ArrayList, long, android.util.SparseBooleanArray):void");
+    public c77(z08 z08Var, Context context, h77 h77Var) {
+        super(context, h77Var);
+        this.k3 = z08Var;
+        this.f3 = new ArrayList();
+        this.g3 = new ArrayList();
+        this.h3 = new ArrayList();
+        this.i3 = new ArrayList();
+        this.j3 = new ArrayList(10);
     }
 
-    public final c77 a(ArrayList arrayList) {
-        ArrayList arrayList2 = this.e;
-        if (arrayList2 != null && arrayList2.size() <= 1 && arrayList != null) {
-            boolean z = false;
-            for (int i = 0; i < arrayList2.size(); i++) {
-                a77 a77Var = (a77) arrayList2.get(i);
-                if (a77Var != null) {
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= arrayList.size()) {
-                            break;
-                        }
-                        a77 a77Var2 = (a77) arrayList.get(i2);
-                        if (a77Var2 != null && a77Var.e1() == a77Var2.e1() && a77.B0(a77Var.k) == a77.B0(a77Var2.k)) {
-                            arrayList2.set(i, a77Var2);
-                            z = true;
-                            break;
-                        }
-                        i2++;
-                    }
-                }
-            }
-            if (z) {
-                return new c77(this.k, this.a, this.b, arrayList2, this.c, null);
-            }
-            return null;
-        }
-        return null;
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c77.dispatchDraw(android.graphics.Canvas):void");
     }
 
-    public final void b(ArrayList arrayList) {
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i < arrayList2.size()) {
-                a77 a77Var = (a77) arrayList2.get(i);
-                if (this.g.get(a77Var.e1(), false)) {
-                    arrayList.add(a77Var);
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
+    @Override
+    public final boolean drawChild(android.graphics.Canvas r19, android.view.View r20, long r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c77.drawChild(android.graphics.Canvas, android.view.View, long):boolean");
     }
 }

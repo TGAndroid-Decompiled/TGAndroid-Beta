@@ -1,27 +1,15 @@
 package defpackage;
+public final class nb8 implements jo7, gj {
+    public final xb8 a;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class nb8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final pb8 b;
-
-    public nb8(pb8 pb8Var, byte b) {
-        this.a = b;
-        this.b = pb8Var;
+    public nb8(xb8 xb8Var) {
+        this.a = xb8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        pb8 pb8Var = this.b;
-        switch (b) {
-            case 0:
-                pb8Var.s = null;
-                return;
-            default:
-                pb8Var.w = null;
-                return;
-        }
+    public final void y(int i, int i2, boolean z) {
+        xb8 xb8Var = this.a;
+        xb8Var.A1.b(xb8Var.D1, z, i, 0L);
+        xb8Var.dismiss();
     }
 }

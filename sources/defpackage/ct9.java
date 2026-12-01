@@ -1,64 +1,58 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class ct9 extends Drawable {
-    public static Paint c;
-    public final byte a;
-    public Paint b;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class ct9 extends FrameLayout {
+    public final Paint a;
+    public final wu8 b;
+    public final RectF c;
+    public final float d;
+    public float e;
 
-    public ct9(byte b) {
-        this.a = b;
+    public ct9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        wu8 wu8Var = new wu8(this, (byte) 1);
+        this.b = wu8Var;
+        this.c = new RectF();
+        this.d = (gl.M(3.0f) * 0.5f) + gl.M(5.0f);
+        a(paint, 0.2f);
+        a(wu8Var, 1.0f);
+        setWillNotDraw(false);
+    }
+
+    public static void a(Paint paint, float f) {
+        paint.setColor(-1);
+        paint.setAlpha(Math.round(f * 255.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - hl.M(1.0f), (getBounds().width() - hl.M(8.0f)) / 2.0f, this.b);
-                return;
-            default:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), Math.max(bounds.width(), bounds.height()) / 2, this.b);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float f = this.d;
+        RectF rectF = this.c;
+        rectF.set(f, f, getWidth() - f, getHeight() - f);
+        canvas.drawOval(rectF, this.a);
+        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
+    }
+
+    public Paint getPaint() {
+        return this.b;
+    }
+
+    public void setProgress(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        if (this.e == max) {
+            return;
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return -2;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
+        this.e = max;
+        invalidate();
     }
 }

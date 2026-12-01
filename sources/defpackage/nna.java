@@ -1,99 +1,199 @@
 package defpackage;
 
-import android.util.Log;
-public final class nna extends vjb implements kt4 {
-    public final byte a;
-    public boolean b;
-    public final rna c;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class nna extends pb9 {
+    public final Context c;
+    public final dy9 d;
+    public boolean h;
+    public gla s;
+    public final coa y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final lna n = new lna(this, (byte) 0);
+    public final nc9 r = new nc9();
+    public final nx5 w = new nx5(new c20(this, (byte) 7));
+    public final HashSet x = new HashSet();
 
-    public nna(rna rnaVar, kx2 kx2Var, byte b) {
-        super(2, kx2Var);
-        this.a = b;
-        this.c = rnaVar;
-    }
-
-    @Override
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        byte b = this.a;
-        rna rnaVar = this.c;
-        switch (b) {
-            case 0:
-                return new nna(rnaVar, kx2Var, (byte) 0);
-            default:
-                return new nna(rnaVar, kx2Var, (byte) 1);
+    public nna(coa coaVar, Context context) {
+        this.y = coaVar;
+        this.c = context;
+        dy9 F1 = coaVar.y1.getMessagesController().F1();
+        this.d = F1;
+        if (coaVar.h0()) {
+            F1.g(false);
         }
+        C(true);
+        F(false);
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        edc edcVar = edc.a;
-        fy2 fy2Var = (fy2) obj;
-        kx2 kx2Var = (kx2) obj2;
-        switch (b) {
-            case 0:
-                return ((nna) create(fy2Var, kx2Var)).invokeSuspend(edcVar);
-            default:
-                return ((nna) create(fy2Var, kx2Var)).invokeSuspend(edcVar);
-        }
+    public final boolean D(vc9 vc9Var) {
+        return true;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        edc edcVar = edc.a;
-        Object obj2 = gy2.a;
-        rna rnaVar = this.c;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        e2f.b(obj);
-                        return edcVar;
+    public final void E(View view) {
+        ArrayList arrayList;
+        cy9 cy9Var;
+        boolean z;
+        int i;
+        if (view instanceof tg3) {
+            tg3 tg3Var = (tg3) view;
+            long dialogId = tg3Var.getDialogId();
+            int i2 = 0;
+            int i3 = 0;
+            while (true) {
+                arrayList = this.f;
+                if (i3 < arrayList.size()) {
+                    if (((cy9) arrayList.get(i3)).a == dialogId) {
+                        cy9Var = (cy9) arrayList.get(i3);
+                        break;
                     }
-                    llb.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+                    i3++;
+                } else {
+                    cy9Var = null;
+                    break;
                 }
-                e2f.b(obj);
-                wn4 wn4Var = new wn4(rnaVar.e.getData(), new mna(rnaVar, null), (byte) 0);
-                l83 l83Var = new l83(rnaVar, (byte) 2);
-                this.b = true;
-                if (wn4Var.j(l83Var, this) == obj2) {
-                    return obj2;
+            }
+            if (cy9Var == null) {
+                return;
+            }
+            Long valueOf = Long.valueOf(cy9Var.a);
+            HashSet hashSet = this.x;
+            boolean contains = hashSet.contains(valueOf);
+            long j = cy9Var.a;
+            coa coaVar = this.y;
+            if (contains) {
+                hashSet.remove(Long.valueOf(j));
+                if (hashSet.size() <= 0 && coaVar.F1) {
+                    coaVar.l1(false);
                 }
-                return edcVar;
-            default:
-                boolean z2 = this.b;
-                try {
-                    if (z2) {
-                        if (z2) {
-                            e2f.b(obj);
+            } else {
+                hashSet.add(Long.valueOf(j));
+                if (hashSet.size() > 0 && !coaVar.F1) {
+                    coaVar.l1(true);
+                    r7 r7Var = coaVar.x0;
+                    if (r7Var != null) {
+                        r7Var.setVisibility(8);
+                    }
+                    r7 r7Var2 = coaVar.w0;
+                    if (r7Var2 != null) {
+                        r7Var2.setVisibility(8);
+                    }
+                }
+            }
+            coaVar.j1(hashSet.size(), true);
+            if (hashSet.size() > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                long longValue = ((Long) it.next()).longValue();
+                int i4 = 0;
+                while (true) {
+                    if (i4 < arrayList.size()) {
+                        cy9 cy9Var2 = (cy9) arrayList.get(i4);
+                        if (cy9Var2.a == longValue) {
+                            if (cy9Var2.b) {
+                                continue;
+                            } else {
+                                z = false;
+                                continue;
+                            }
                         } else {
-                            llb.g("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                    } else {
-                        e2f.b(obj);
-                        a83 a83Var = rnaVar.e;
-                        pna pnaVar = new pna(rnaVar, null, (byte) 0);
-                        this.b = true;
-                        if (a83Var.a(pnaVar, this) == obj2) {
-                            edcVar = obj2;
+                            i4++;
                         }
                     }
-                    return edcVar;
-                } catch (Exception e) {
-                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
-                    hda hdaVar = rnaVar.h;
-                    if (hdaVar != null) {
-                        rnaVar.d.getClass();
-                        rnaVar.h = hda.a(hdaVar, null, pvb.a(), null, 5);
-                        return edcVar;
-                    }
-                    xt5.e("localSessionData");
-                    throw null;
                 }
+                if (!z) {
+                    break;
+                }
+            }
+            r7 r7Var3 = coaVar.y0;
+            if (r7Var3 != null) {
+                if (z) {
+                    i = 8;
+                } else {
+                    i = 0;
+                }
+                r7Var3.setVisibility(i);
+            }
+            r7 r7Var4 = coaVar.z0;
+            if (r7Var4 != null) {
+                if (!z) {
+                    i2 = 8;
+                }
+                r7Var4.setVisibility(i2);
+            }
+            tg3Var.d0(hashSet.contains(Long.valueOf(cy9Var.a)), true);
         }
+    }
+
+    public final void F(boolean z) {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        ArrayList arrayList2 = this.f;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.addAll(this.d.j);
+        if (z) {
+            f();
+        }
+    }
+
+    @Override
+    public final int b() {
+        return this.f.size();
+    }
+
+    @Override
+    public final long c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.f;
+            if (i < arrayList.size()) {
+                return ((cy9) arrayList.get(i)).a;
+            }
+        }
+        return i;
+    }
+
+    @Override
+    public final int d(int i) {
+        return 13;
+    }
+
+    @Override
+    public final void t(vc9 vc9Var, int i) {
+        View view = vc9Var.a;
+        if (!(view instanceof tg3)) {
+            return;
+        }
+        tg3 tg3Var = (tg3) view;
+        ArrayList arrayList = this.f;
+        cy9 cy9Var = (cy9) arrayList.get(i);
+        tg3Var.e0(cy9Var.a, cy9Var.d, cy9Var.c(), false, false);
+        boolean z = true;
+        tg3Var.t0 = true;
+        tg3Var.d0(this.x.contains(Long.valueOf(cy9Var.a)), false);
+        if (i + 1 >= arrayList.size()) {
+            z = false;
+        }
+        tg3Var.t2 = z;
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        mna mnaVar = new mna(this, this.c);
+        coa coaVar = this.y;
+        mnaVar.setDialogCellDelegate(coaVar);
+        mnaVar.s0 = true;
+        xtb.h(zsb.d6, coaVar.I1, mnaVar);
+        return new vc9(mnaVar);
     }
 }

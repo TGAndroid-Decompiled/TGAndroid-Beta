@@ -1,215 +1,195 @@
 package defpackage;
 
-import android.app.NotificationChannel;
+import android.app.Notification;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.fonts.Font;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.PeerConnectionFactory;
-public final class xr7 implements fd, ce3, spa, tpa, xy7, rp5, gt7, nl0, qu7, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, pv4 {
-    public final byte a;
+public final class xr7 {
+    public fh6 A;
+    public long B;
+    public boolean C;
+    public final boolean D;
+    public vr7 E;
+    public final Notification F;
+    public final ArrayList G;
+    public final Context a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public CharSequence e;
+    public CharSequence f;
+    public PendingIntent g;
+    public IconCompat h;
+    public int i;
+    public int j;
+    public boolean k;
+    public gs7 l;
+    public CharSequence m;
+    public byte n;
+    public int o;
+    public boolean p;
+    public String q;
+    public boolean r;
+    public String s;
+    public boolean t;
+    public String u;
+    public Bundle v;
+    public int w;
+    public int x;
+    public String y;
+    public String z;
 
-    public xr7(byte b) {
-        this.a = b;
+    public xr7(Context context, String str) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.k = true;
+        this.t = false;
+        this.w = 0;
+        this.x = 0;
+        this.C = false;
+        Notification notification = new Notification();
+        this.F = notification;
+        this.a = context;
+        this.y = str;
+        notification.when = System.currentTimeMillis();
+        notification.audioStreamType = -1;
+        this.j = 0;
+        this.G = new ArrayList();
+        this.D = true;
     }
 
-    public static NotificationChannel e(Object obj) {
-        return (NotificationChannel) obj;
-    }
-
-    public static Font g(Object obj) {
-        return (Font) obj;
-    }
-
-    @Override
-    public final a7d O(View view, a7d a7dVar) {
-        return a7d.b;
-    }
-
-    @Override
-    public final Typeface a() {
-        switch (this.a) {
-            case 12:
-                return hl.o1("fonts/rmedium.ttf");
-            case 13:
-                return hl.o1("fonts/rmediumitalic.ttf");
-            case 14:
-                return Typeface.create("serif", 1);
-            case 15:
-                return hl.o1("fonts/rcondensedbold.ttf");
-            case 16:
-                return hl.o1("fonts/rmono.ttf");
-            default:
-                return hl.o1("fonts/mw_bold.ttf");
+    public static CharSequence c(CharSequence charSequence) {
+        if (charSequence == null) {
+            return charSequence;
         }
+        if (charSequence.length() > 5120) {
+            return charSequence.subSequence(0, 5120);
+        }
+        return charSequence;
     }
 
-    @Override
-    public final void b(Object obj, nv4 nv4Var, int[] iArr) {
-        ArrayList arrayList;
-        bb8 bb8Var = (bb8) obj;
-        ep epVar = bb8Var.e;
-        if (!epVar.q(nv4Var, new xa8(bb8Var, (byte) 1)) && bb8Var.d != null) {
-            return;
+    public final void a(int i, PendingIntent pendingIntent, String str) {
+        IconCompat iconCompat = null;
+        if (i != 0) {
+            iconCompat = IconCompat.e(null, "", i);
         }
-        byte b = bb8Var.E;
-        if (b != 1 && b != 2 && b != 10 && bb8Var.F) {
-            arrayList = (ArrayList) epVar.d;
+        this.b.add(new mr7(iconCompat, str, pendingIntent, new Bundle(), null, true, 0, true));
+    }
+
+    public final Notification b() {
+        Notification build;
+        c41 c41Var = new c41(this);
+        xr7 xr7Var = (xr7) c41Var.d;
+        gs7 gs7Var = xr7Var.l;
+        if (gs7Var != null) {
+            gs7Var.b(c41Var);
+        }
+        Notification.Builder builder = (Notification.Builder) c41Var.c;
+        boolean z = c41Var.a;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 26) {
+            build = builder.build();
+        } else if (i >= 24) {
+            build = builder.build();
+            if (z) {
+                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
+                    c41.b(build);
+                }
+                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
+                    c41.b(build);
+                }
+            }
         } else {
-            arrayList = (ArrayList) epVar.e;
-        }
-        bb8Var.d = arrayList;
-        FrameLayout frameLayout = bb8Var.w;
-        if (frameLayout != null) {
-            frameLayout.setVisibility(8);
-        }
-        ra9 ra9Var = bb8Var.r;
-        if (ra9Var != null && ra9Var.getEmptyView() == null) {
-            bb8Var.r.setEmptyView(bb8Var.x);
-        }
-        s20 s20Var = bb8Var.s;
-        if (s20Var != null) {
-            s20Var.f();
-        }
-        bb8Var.h = false;
-    }
-
-    @Override
-    public final String c(int i) {
-        if (i == 0) {
-            return xd6.M0(2131753784, null);
-        }
-        if (i == 1) {
-            return xd6.a0("AutoLockInTime", null, 2131753783, xd6.G(1, "Minutes", new Object[0]));
-        }
-        if (i == 2) {
-            return xd6.a0("AutoLockInTime", null, 2131753783, xd6.G(5, "Minutes", new Object[0]));
-        }
-        if (i == 3) {
-            return xd6.a0("AutoLockInTime", null, 2131753783, xd6.G(1, "Hours", new Object[0]));
-        }
-        if (i == 4) {
-            return xd6.a0("AutoLockInTime", null, 2131753783, xd6.G(5, "Hours", new Object[0]));
-        }
-        return "";
-    }
-
-    @Override
-    public final Object call(long j) {
-        return PeerConnectionFactory.j(j);
-    }
-
-    @Override
-    public final void d(Object obj, float f) {
-        nx7 nx7Var = (nx7) obj;
-        switch (this.a) {
-            case 6:
-                nx7Var.f = f;
-                if (!nx7Var.E || nx7Var.G) {
-                    nx7Var.c.setStrokeWidth(hl.S1(nx7Var.w, nx7Var.x, f));
-                    nx7Var.f();
+            builder.setExtras((Bundle) c41Var.e);
+            build = builder.build();
+            if (z) {
+                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
+                    c41.b(build);
                 }
-                nx7Var.invalidate();
-                return;
-            case 7:
-            default:
-                nx7Var.s = f;
-                nx7Var.f();
-                return;
-            case 8:
-                nx7Var.n = f;
-                if (!nx7Var.E || nx7Var.G) {
-                    nx7Var.f();
+                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
+                    c41.b(build);
                 }
-                nx7Var.invalidate();
-                return;
+            }
+        }
+        if (gs7Var != null) {
+            xr7Var.l.getClass();
+            Bundle bundle = build.extras;
+            if (bundle != null) {
+                gs7Var.a(bundle);
+            }
+        }
+        return build;
+    }
+
+    public final void d(String str) {
+        this.f = c(str);
+    }
+
+    public final void e(CharSequence charSequence) {
+        this.e = c(charSequence);
+    }
+
+    public final void f(int i, boolean z) {
+        Notification notification = this.F;
+        if (z) {
+            notification.flags |= i;
+        } else {
+            notification.flags &= ~i;
         }
     }
 
-    @Override
-    public final void dispose(long j) {
-        switch (this.a) {
-            case 23:
-                PeerConnection.lambda$dispose$48(j);
-                return;
-            default:
-                PeerConnectionFactory.n(j);
-                return;
-        }
-    }
-
-    @Override
-    public final float get(Object obj) {
-        nx7 nx7Var = (nx7) obj;
-        switch (this.a) {
-            case 5:
-                return nx7Var.f;
-            case 6:
-            default:
-                return nx7Var.s;
-            case 7:
-                return nx7Var.n;
-        }
-    }
-
-    @Override
-    public final int k(trb trbVar, boolean z) {
-        Bitmap bitmap = t29.a;
-        return (((int) uv6.d(zld.b[3], 255.0f, 100.0f, 0.5f)) << 24) | 16777215;
-    }
-
-    @Override
-    public final void run(long j) {
-        PeerConnectionFactory.e(j);
-    }
-
-    @Override
-    public final void u(id idVar, int i) {
-        switch (this.a) {
-            case 2:
-                idVar.dismiss();
-                return;
-            case 3:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new zuc());
-                    return;
+    public final void g(Bitmap bitmap) {
+        IconCompat c;
+        if (bitmap == null) {
+            c = null;
+        } else {
+            if (Build.VERSION.SDK_INT < 27) {
+                Resources resources = this.a.getResources();
+                int dimensionPixelSize = resources.getDimensionPixelSize(2131165308);
+                int dimensionPixelSize2 = resources.getDimensionPixelSize(2131165307);
+                if (bitmap.getWidth() > dimensionPixelSize || bitmap.getHeight() > dimensionPixelSize2) {
+                    double min = Math.min(dimensionPixelSize / Math.max(1, bitmap.getWidth()), dimensionPixelSize2 / Math.max(1, bitmap.getHeight()));
+                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
                 }
-                return;
-            case 27:
-                idVar.dismiss();
-                return;
-            default:
-                idVar.dismiss();
-                return;
+            }
+            c = IconCompat.c(bitmap);
+        }
+        this.h = c;
+    }
+
+    public final void h(Uri uri) {
+        Notification notification = this.F;
+        notification.sound = uri;
+        notification.audioStreamType = 5;
+        notification.audioAttributes = wr7.a(wr7.d(wr7.c(wr7.b(), 4), 5));
+    }
+
+    public final void i(gs7 gs7Var) {
+        if (this.l != gs7Var) {
+            this.l = gs7Var;
+            if (gs7Var.a != this) {
+                gs7Var.a = this;
+                i(gs7Var);
+            }
         }
     }
 
-    @Override
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        p59 y;
-        if (z && !z2 && (y = imageReceiver.y()) != null) {
-            y.start();
-        }
+    public final void j(String str) {
+        this.m = c(str);
     }
 
-    @Override
-    public final void i(k09 k09Var) {
+    public final void k(String str) {
+        this.F.tickerText = c(str);
     }
 
-    @Override
-    public final void t(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void G(int i, Drawable drawable) {
+    public xr7(Context context) {
+        this(context, null);
     }
 }

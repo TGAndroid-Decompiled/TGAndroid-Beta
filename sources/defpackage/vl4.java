@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public abstract class vl4 extends t3 implements RandomAccess {
+public interface vl4 {
+    void g(float f);
 }

@@ -1,44 +1,30 @@
 package defpackage;
-public final class kp7 implements Runnable {
-    public final byte a;
-    public final np7 b;
-    public final dy9 c;
-    public final String d;
 
-    public kp7(np7 np7Var, dy9 dy9Var, String str, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kp7 implements RequestDelegate {
+    public final byte a;
+    public final dq7 b;
+
+    public kp7(dq7 dq7Var, byte b) {
         this.a = b;
-        this.b = np7Var;
-        this.c = dy9Var;
-        this.d = str;
+        this.b = dq7Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        String str = this.d;
-        dy9 dy9Var = this.c;
-        np7 np7Var = this.b;
+        dq7 dq7Var = this.b;
         switch (b) {
             case 0:
-                dy9Var.dismiss();
-                hl.g(str);
-                e31.b0(np7Var.a).i(xd6.M0(2131742844, null)).j();
-                return;
-            case 1:
-                np7Var.getClass();
-                dy9Var.dismiss();
-                hl.g("@".concat(str));
-                e31.b0(np7Var.a).i(xd6.M0(2131743312, null)).j();
-                return;
-            case 2:
-                dy9Var.dismiss();
-                hl.g(str);
-                e31.b0(np7Var.a).i(xd6.M0(2131752526, null)).j();
+                gl.d3(new bp7(dq7Var, tLObject, (byte) 2));
                 return;
             default:
-                dy9Var.dismiss();
-                hl.g(str);
-                e31.b0(np7Var.a).i(xd6.M0(2131746054, null)).j();
+                if (tLObject instanceof TLRPC.Updates) {
+                    dq7Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
                 return;
         }
     }

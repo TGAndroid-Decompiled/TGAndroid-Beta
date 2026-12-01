@@ -1,44 +1,225 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class qec extends zn5 {
-    public final String b;
-    public final String c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public class qec extends qb9 {
+    public a86 f3;
+    public final lec g3;
+    public nx5 h3;
+    public boolean i3;
+    public boolean j3;
+    public boolean k3;
+    public vc9 l3;
+    public boolean m3;
 
-    public qec(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qec.class == obj.getClass()) {
-                qec qecVar = (qec) obj;
-                if (this.a.equals(qecVar.a) && Objects.equals(this.b, qecVar.b) && this.c.equals(qecVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int j = ls2.j(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
+    public qec(Context context, int i, int i2, boolean z, ihc ihcVar, nhc nhcVar, ohc ohcVar, vsb vsbVar, int i3, int i4) {
+        super(context, vsbVar);
+        this.m3 = true;
+        if (i3 == -1) {
+            rg2 rg2Var = new rg2(this, i4);
+            this.f3 = rg2Var;
+            setLayoutManager(rg2Var);
         } else {
-            i = 0;
+            oec oecVar = new oec(this, i3, (byte) 0);
+            oecVar.O = new wla(this, oecVar, (byte) 1);
+            this.f3 = oecVar;
+            setLayoutManager(oecVar);
         }
-        return this.c.hashCode() + ((j + i) * 31);
+        lec lecVar = new lec(this, context, i, i2, z, ihcVar, vsbVar);
+        this.g3 = lecVar;
+        setAdapter(lecVar);
+        if (nhcVar != null) {
+            setOnItemClickListener(new q1a(this, nhcVar, (byte) 18));
+        }
+        if (ohcVar != null) {
+            setOnItemLongClickListener(new q1a(this, ohcVar, (byte) 19));
+        }
+        pec pecVar = new pec(this);
+        pecVar.m = false;
+        pecVar.C = false;
+        pecVar.o(q53.h);
+        pecVar.n(350L);
+        setItemAnimator(pecVar);
+    }
+
+    public final void F1(boolean z) {
+        if (this.k3 == z) {
+            return;
+        }
+        this.k3 = z;
+        this.g3.O = z;
+        gl.e0(this, new hm9(this, (byte) 23));
+    }
+
+    public final int G1(int i) {
+        int i2 = 0;
+        while (true) {
+            lec lecVar = this.g3;
+            if (i2 < lecVar.E.size()) {
+                cdc G = lecVar.G(i2);
+                if (G != null && G.d == i) {
+                    return i2;
+                }
+                i2++;
+            } else {
+                return -1;
+            }
+        }
+    }
+
+    public final View H1(int i) {
+        int i2 = 0;
+        while (true) {
+            lec lecVar = this.g3;
+            if (i2 < lecVar.E.size()) {
+                cdc G = lecVar.G(i2);
+                if (G != null && G.d == i) {
+                    break;
+                }
+                i2++;
+            } else {
+                i2 = -1;
+                break;
+            }
+        }
+        return Y0(i2);
+    }
+
+    public final View I1(Object obj) {
+        int i = 0;
+        while (true) {
+            lec lecVar = this.g3;
+            if (i < lecVar.E.size()) {
+                cdc G = lecVar.G(i);
+                if (G != null && G.H == obj) {
+                    break;
+                }
+                i++;
+            } else {
+                i = -1;
+                break;
+            }
+        }
+        return Y0(i);
+    }
+
+    public boolean J1() {
+        return false;
+    }
+
+    public final void K1(ihc ihcVar, boolean z) {
+        this.j3 = z;
+        nx5 nx5Var = new nx5(new c20(this, (byte) 8));
+        this.h3 = nx5Var;
+        nx5Var.h(this);
+        this.g3.N = ihcVar;
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+    public void dispatchDraw(Canvas canvas) {
+        int i;
+        if (!g1()) {
+            lec lecVar = this.g3;
+            ArrayList arrayList = lecVar.H;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                iec iecVar = (iec) arrayList.get(i2);
+                int i3 = iecVar.b;
+                if (i3 >= 0) {
+                    int i4 = iecVar.a;
+                    if (lecVar.n) {
+                        i = zsb.h5;
+                    } else {
+                        i = zsb.d6;
+                    }
+                    int v0 = zsb.v0(i, lecVar.x);
+                    if (i3 >= i4 && i4 >= 0 && i3 >= 0) {
+                        int i5 = Integer.MAX_VALUE;
+                        int i6 = Integer.MIN_VALUE;
+                        for (int i7 = 0; i7 < getChildCount(); i7++) {
+                            View childAt = getChildAt(i7);
+                            if (childAt != null) {
+                                int S = RecyclerView.S(childAt);
+                                int top = childAt.getTop();
+                                if (S >= i4 && S <= i3) {
+                                    i5 = Math.min(top, i5);
+                                    i6 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i6);
+                                }
+                            }
+                        }
+                        if (i5 < i6) {
+                            Paint paint = this.t2;
+                            if (paint == null) {
+                                paint = new Paint(1);
+                                this.t2 = paint;
+                            }
+                            paint.setColor(v0);
+                            canvas.drawRect(0.0f, i5, getWidth(), i6, this.t2);
+                        }
+                    }
+                }
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    public int getSpanCount() {
+        a86 a86Var = this.f3;
+        if (a86Var instanceof w84) {
+            return ((w84) a86Var).J;
+        }
+        return -1;
+    }
+
+    public void setReorderLongPressEnabled(boolean z) {
+        this.m3 = z;
+    }
+
+    public void setSpanCount(int i) {
+        a86 a86Var = this.f3;
+        if (a86Var instanceof w84) {
+            ((w84) a86Var).x1(i);
+        } else if (a86Var != null && i != -1) {
+            getContext();
+            oec oecVar = new oec(this, i, (byte) 1);
+            oecVar.O = new wla(this, oecVar, (byte) 2);
+            this.f3 = oecVar;
+            setLayoutManager(oecVar);
+        }
+    }
+
+    @Override
+    public final void y1(int i, float f, boolean z) {
+        z1(new l22(this, (byte) 11), new rb((byte) 13), i, f, z);
+    }
+
+    public void L1() {
+    }
+
+    public void M1() {
+    }
+
+    public void Q1() {
+    }
+
+    public void N1(vc9 vc9Var) {
+    }
+
+    public void O1(vc9 vc9Var) {
+    }
+
+    public void P1(vc9 vc9Var) {
+    }
+
+    public qec(Context context, int i, int i2, boolean z, ihc ihcVar, nhc nhcVar, ohc ohcVar, vsb vsbVar) {
+        this(context, i, i2, z, ihcVar, nhcVar, ohcVar, vsbVar, -1, 1);
+    }
+
+    public qec(e eVar, ihc ihcVar, nhc nhcVar, ohc ohcVar) {
+        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, ihcVar, nhcVar, ohcVar, eVar.getResourceProvider());
     }
 }

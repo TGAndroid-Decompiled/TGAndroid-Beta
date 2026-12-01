@@ -1,13 +1,24 @@
 package defpackage;
 
-import android.app.Notification;
-import android.net.Uri;
-public abstract class dr7 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
+import android.view.View;
+public final class dr7 implements View.OnAttachStateChangeListener {
+    public final cr7 a;
+    public final int b;
+    public final kr7 c;
+
+    public dr7(kr7 kr7Var, cr7 cr7Var, int i) {
+        this.c = kr7Var;
+        this.a = cr7Var;
+        this.b = i;
     }
 
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        this.c.a(this.a, this.b);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        this.c.n(this.a, this.b);
     }
 }

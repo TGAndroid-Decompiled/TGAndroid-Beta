@@ -1,41 +1,24 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Message;
-public final class ox implements MediaCodec.OnFrameRenderedListener {
+import android.os.HandlerThread;
+public final class ox implements lkb {
     public final byte a;
-    public final ip6 b;
+    public final int b;
 
-    public ox(qo6 qo6Var, ip6 ip6Var, byte b) {
+    public ox(int i, byte b) {
         this.a = b;
-        this.b = ip6Var;
+        this.b = i;
     }
 
     @Override
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+    public final Object get() {
         byte b = this.a;
-        ip6 ip6Var = this.b;
+        int i = this.b;
         switch (b) {
             case 0:
-                Handler handler = ip6Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    ip6Var.a(j);
-                    return;
-                }
+                return new HandlerThread(qx.o(i, "ExoPlayer:MediaCodecAsyncAdapter:"));
             default:
-                Handler handler2 = ip6Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    ip6Var.a(j);
-                    return;
-                }
+                return new HandlerThread(qx.o(i, "ExoPlayer:MediaCodecQueueingThread:"));
         }
     }
 }

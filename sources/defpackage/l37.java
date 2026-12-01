@@ -1,262 +1,152 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class l37 extends LinearLayout {
-    public final de0 a;
-    public final xb b;
-    public final TextView c;
-    public final rb0 d;
-    public final trb e;
-    public Drawable f;
-    public boolean h;
-    public boolean n;
+import android.os.Handler;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class l37 {
+    public final uk8 a;
+    public final rb3 b;
+    public final i84 f;
+    public final kb3 i;
+    public final wlb j;
+    public boolean l;
+    public mpa k = new mpa();
+    public final IdentityHashMap d = new IdentityHashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList c = new ArrayList();
+    public final HashMap g = new HashMap();
+    public final HashSet h = new HashSet();
 
-    public l37(Context context, trb trbVar) {
-        super(context);
-        this.h = false;
-        this.e = trbVar;
-        setOrientation(0);
-        rb0 rb0Var = new rb0((trb) null);
-        this.d = rb0Var;
-        rb0Var.s(hl.M(18.0f));
-        de0 de0Var = new de0(context);
-        this.a = de0Var;
-        de0Var.setRoundRadius(hl.M(14.0f));
-        addView(de0Var, rwe.k(8.0f, 4.0f, 0.0f, 0.0f, 28, 28));
-        xb xbVar = new xb(context, (byte) 26);
-        this.b = xbVar;
-        vsb.X(xbVar, xrb.G6, trbVar);
-        xbVar.setTextSize(1, 15.0f);
-        xbVar.setSingleLine(true);
-        xbVar.setGravity(3);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        xbVar.setEllipsize(truncateAt);
-        addView(xbVar, rwe.t(-2, -2, 16, 12, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        vsb.X(textView, xrb.A6, trbVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setSingleLine(true);
-        textView.setGravity(3);
-        textView.setEllipsize(truncateAt);
-        addView(textView, rwe.t(-2, -2, 16, 12, 0, 8, 0));
+    public l37(i84 i84Var, kb3 kb3Var, wlb wlbVar, uk8 uk8Var, rb3 rb3Var) {
+        this.a = uk8Var;
+        this.b = rb3Var;
+        this.f = i84Var;
+        this.i = kb3Var;
+        this.j = wlbVar;
     }
 
-    public final void a() {
-        this.b.setPadding(0, 0, 0, 0);
-        Drawable drawable = this.f;
-        if (drawable != null) {
-            if (drawable instanceof wl) {
-                ((wl) drawable).o(this);
-            }
-            this.f = null;
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        super.dispatchDraw(canvas);
-        Drawable drawable = this.f;
-        if (drawable != null) {
-            if (drawable instanceof wl) {
-                f = 24.0f;
-            } else {
-                f = 20.0f;
-            }
-            int M = hl.M(f);
-            if (this.f instanceof wl) {
-                f2 = -2.0f;
-            } else {
-                f2 = 0.0f;
-            }
-            int M2 = hl.M(f2);
-            Drawable drawable2 = this.f;
-            xb xbVar = this.b;
-            drawable2.setBounds(xbVar.getLeft() + M2, ((xbVar.getBottom() + xbVar.getTop()) - M) / 2, xbVar.getLeft() + M2 + M, ((xbVar.getBottom() + xbVar.getTop()) + M) / 2);
-            Drawable drawable3 = this.f;
-            if (drawable3 instanceof wl) {
-                ((wl) drawable3).p(System.currentTimeMillis());
-            }
-            this.f.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.n = true;
-        Drawable drawable = this.f;
-        if (drawable instanceof wl) {
-            ((wl) drawable).b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.n = false;
-        Drawable drawable = this.f;
-        if (drawable instanceof wl) {
-            ((wl) drawable).o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.h) {
-            canvas.drawLine(hl.M(52.0f), getHeight() - 1, getWidth() - hl.M(8.0f), getHeight() - 1, xrb.j0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(36.0f), 1073741824));
-    }
-
-    public void setChat(TLRPC.Chat chat) {
-        a();
-        xb xbVar = this.b;
-        TextView textView = this.c;
-        de0 de0Var = this.a;
-        if (chat == null) {
-            xbVar.setText("");
-            textView.setText("");
-            de0Var.setImageDrawable(null);
-            return;
-        }
-        rb0 rb0Var = this.d;
-        rb0Var.p(chat);
-        TLRPC.ChatPhoto chatPhoto = chat.photo;
-        if (chatPhoto != null && chatPhoto.photo_small != null) {
-            de0Var.g(chat, rb0Var);
-        } else {
-            de0Var.setImageDrawable(rb0Var);
-        }
-        xbVar.setText(chat.title);
-        String K = gd2.K(chat, false);
-        if (K != null) {
-            textView.setText("@".concat(K));
-        } else {
-            textView.setText("");
-        }
-        de0Var.setVisibility(0);
-        textView.setVisibility(0);
-    }
-
-    public void setDivider(boolean z) {
-        if (z != this.h) {
-            this.h = z;
-            setWillNotDraw(!z);
-            invalidate();
-        }
-    }
-
-    public void setEmojiSuggestion(mu6 mu6Var) {
-        this.a.setVisibility(4);
-        this.c.setVisibility(4);
-        String str = mu6Var.a;
-        if (str != null && str.startsWith("animated_")) {
-            try {
-                Drawable drawable = this.f;
-                if (drawable instanceof wl) {
-                    ((wl) drawable).o(this);
-                    this.f = null;
+    public final zwb a(int i, ArrayList arrayList, mpa mpaVar) {
+        if (!arrayList.isEmpty()) {
+            this.k = mpaVar;
+            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
+                k37 k37Var = (k37) arrayList.get(i2 - i);
+                ArrayList arrayList2 = this.c;
+                if (i2 > 0) {
+                    k37 k37Var2 = (k37) arrayList2.get(i2 - 1);
+                    k37Var.d = k37Var2.a.o.e.o() + k37Var2.d;
+                    k37Var.e = false;
+                    k37Var.c.clear();
+                } else {
+                    k37Var.d = 0;
+                    k37Var.e = false;
+                    k37Var.c.clear();
                 }
-                wl m = wl.m(wec.t0, Long.parseLong(mu6Var.a.substring(9)), null, 0);
-                this.f = m;
-                if (this.n) {
-                    m.b(this);
+                int o = k37Var.a.o.e.o();
+                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
+                    ((k37) arrayList2.get(i3)).d += o;
                 }
-            } catch (Exception unused) {
-                this.f = bw3.g(mu6Var.a);
+                arrayList2.add(i2, k37Var);
+                this.e.put(k37Var.b, k37Var);
+                if (this.l) {
+                    e(k37Var);
+                    if (this.d.isEmpty()) {
+                        this.h.add(k37Var);
+                    } else {
+                        j37 j37Var = (j37) this.g.get(k37Var);
+                        if (j37Var != null) {
+                            j37Var.a.d(j37Var.b);
+                        }
+                    }
+                }
             }
-        } else {
-            this.f = bw3.g(mu6Var.a);
         }
-        Drawable drawable2 = this.f;
-        xb xbVar = this.b;
-        if (drawable2 == null) {
-            xbVar.setPadding(0, 0, 0, 0);
-            StringBuilder sb = new StringBuilder();
-            sb.append(mu6Var.a);
-            sb.append(":  ");
-            sb.append(mu6Var.b);
-            xbVar.setText(sb);
-            return;
-        }
-        xbVar.setPadding(hl.M(22.0f), 0, 0, 0);
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(":  ");
-        sb2.append(mu6Var.b);
-        xbVar.setText(sb2);
+        return b();
     }
 
-    public void setIsDarkTheme(boolean z) {
-        TextView textView = this.c;
-        xb xbVar = this.b;
-        if (z) {
-            vsb.q(xbVar);
-            vsb.q(textView);
-            xbVar.setTextColor(-1);
-            textView.setTextColor(-4473925);
-            return;
+    public final zwb b() {
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty()) {
+            return zwb.a;
         }
-        int i = xrb.G6;
-        trb trbVar = this.e;
-        vsb.X(xbVar, i, trbVar);
-        vsb.X(textView, xrb.A6, trbVar);
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            k37 k37Var = (k37) arrayList.get(i2);
+            k37Var.d = i;
+            i += k37Var.a.o.e.o();
+        }
+        return new dl8(arrayList, this.k);
     }
 
-    public void setText(String str) {
-        a();
-        this.a.setVisibility(4);
-        this.c.setVisibility(4);
-        this.b.setText(str);
+    public final void c() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            k37 k37Var = (k37) it.next();
+            if (k37Var.c.isEmpty()) {
+                j37 j37Var = (j37) this.g.get(k37Var);
+                if (j37Var != null) {
+                    j37Var.a.d(j37Var.b);
+                }
+                it.remove();
+            }
+        }
     }
 
-    public void setUser(TLRPC.User user) {
-        a();
-        xb xbVar = this.b;
-        TextView textView = this.c;
-        de0 de0Var = this.a;
-        if (user == null) {
-            xbVar.setText("");
-            textView.setText("");
-            de0Var.setImageDrawable(null);
-            return;
+    public final void d(k37 k37Var) {
+        if (k37Var.e && k37Var.c.isEmpty()) {
+            j37 j37Var = (j37) this.g.remove(k37Var);
+            j37Var.getClass();
+            i37 i37Var = j37Var.c;
+            ch0 ch0Var = j37Var.a;
+            ch0Var.p(j37Var.b);
+            ch0Var.s(i37Var);
+            ch0Var.r(i37Var);
+            this.h.remove(k37Var);
         }
-        rb0 rb0Var = this.d;
-        rb0Var.q(user);
-        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
-        if (userProfilePhoto != null && userProfilePhoto.photo_small != null) {
-            de0Var.g(user, rb0Var);
-        } else {
-            de0Var.setImageDrawable(rb0Var);
+    }
+
+    public final void e(k37 k37Var) {
+        ro6 ro6Var = k37Var.a;
+        ?? r1 = new z27() {
+            @Override
+            public final void a(ch0 ch0Var, zwb zwbVar) {
+                wlb wlbVar = l37.this.f.h;
+                wlbVar.g(2);
+                wlbVar.h(22);
+            }
+        };
+        i37 i37Var = new i37(this, k37Var);
+        this.g.put(k37Var, new j37(ro6Var, r1, i37Var));
+        Handler handler = new Handler(ghc.z(), null);
+        ?? obj = new Object();
+        obj.a = handler;
+        obj.b = i37Var;
+        ((CopyOnWriteArrayList) ro6Var.c.d).add(obj);
+        Handler handler2 = new Handler(ghc.z(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList = ro6Var.d.c;
+        ?? obj2 = new Object();
+        obj2.a = handler2;
+        obj2.b = i37Var;
+        copyOnWriteArrayList.add(obj2);
+        ro6Var.l(r1, this.a, this.b);
+    }
+
+    public final void f(int i, int i2) {
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            ArrayList arrayList = this.c;
+            k37 k37Var = (k37) arrayList.remove(i3);
+            this.e.remove(k37Var.b);
+            int i4 = -k37Var.a.o.e.o();
+            for (int i5 = i3; i5 < arrayList.size(); i5++) {
+                ((k37) arrayList.get(i5)).d += i4;
+            }
+            k37Var.e = true;
+            if (this.l) {
+                d(k37Var);
+            }
         }
-        xbVar.setText(jfc.r(user));
-        if (jfc.p(user) != null) {
-            textView.setText("@" + jfc.p(user));
-        } else {
-            textView.setText("");
-        }
-        de0Var.setVisibility(0);
-        textView.setVisibility(0);
     }
 }

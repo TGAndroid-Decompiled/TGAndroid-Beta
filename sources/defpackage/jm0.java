@@ -1,150 +1,310 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class jm0 extends ka {
-    public CharSequence c;
-    public TLRPC.InputPeer d;
-    public TLRPC.Chat e;
-    public Object f;
-    public boolean g;
-    public long h;
-    public int i;
-    public int j;
-    public List k;
-    public byte l;
-    public TLObject m;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.opengl.GLES20;
+import java.nio.Buffer;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+public final class jm0 {
+    public FloatBuffer e;
+    public FloatBuffer f;
+    public FloatBuffer g;
+    public boolean h;
+    public int l;
+    public int m;
+    public ByteBuffer o;
+    public Bitmap p;
+    public boolean q;
+    public em0 t;
+    public int a = 1;
+    public int b = 1;
+    public boolean c = false;
+    public final fm0[] d = new fm0[2];
+    public final float[] i = new float[9];
+    public final float[] j = new float[16];
+    public final Object k = new Object();
+    public final Object n = new Object();
+    public final int[] r = new int[3];
+    public final int[] s = new int[3];
+    public final rz u = new rz(this, (byte) 13);
+    public final Matrix v = new Matrix();
 
-    public static jm0 b(int i, TLRPC.Chat chat, boolean z) {
-        ?? kaVar = new ka(9, false);
-        kaVar.e = chat;
-        kaVar.d = null;
-        kaVar.g = z;
-        kaVar.i = i;
-        return kaVar;
-    }
-
-    public static jm0 c(CharSequence charSequence, boolean z) {
-        ?? kaVar = new ka(7, false);
-        kaVar.c = charSequence;
-        kaVar.g = z;
-        return kaVar;
-    }
-
-    public static jm0 d(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, int i, long j, boolean z, boolean z2) {
-        ?? kaVar = new ka(17, z);
-        kaVar.i = i;
-        kaVar.h = j;
-        kaVar.m = tL_starsGiveawayOption;
-        kaVar.g = z2;
-        return kaVar;
-    }
-
-    public static jm0 e(int i, int i2, ArrayList arrayList, boolean z) {
-        boolean z2;
-        if (i2 == i) {
-            z2 = true;
+    public final void a(int i, int i2, int i3, float[] fArr) {
+        char c;
+        float f;
+        Object obj;
+        if (fArr != null) {
+            c = 1;
         } else {
-            z2 = false;
+            c = 0;
         }
-        ?? kaVar = new ka(11, z2);
-        kaVar.l = i;
-        kaVar.g = z;
-        kaVar.f = arrayList;
-        return kaVar;
-    }
-
-    public static jm0 f(String str) {
-        ?? kaVar = new ka(6, false);
-        kaVar.c = str;
-        return kaVar;
-    }
-
-    public static boolean g(List list, List list2) {
-        if (list == null) {
-            if (list2 == null) {
-                return true;
+        fm0 fm0Var = this.d[c];
+        if (fm0Var != null) {
+            GLES20.glBindFramebuffer(36160, this.r[0]);
+            GLES20.glViewport(0, 0, this.a, this.b);
+            GLES20.glClear(16384);
+            GLES20.glUseProgram(fm0Var.a);
+            GLES20.glUniform1i(fm0Var.e, 0);
+            GLES20.glActiveTexture(33984);
+            if (c != 0) {
+                GLES20.glBindTexture(36197, i);
+            } else {
+                GLES20.glBindTexture(3553, i);
             }
-        } else if (list2 == null || list.size() != list2.size()) {
-            return false;
-        } else {
-            for (int i = 0; i < list.size(); i++) {
-                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
-                    return false;
+            GLES20.glEnableVertexAttribArray(fm0Var.c);
+            GLES20.glVertexAttribPointer(fm0Var.c, 2, 5126, false, 8, (Buffer) this.g);
+            GLES20.glEnableVertexAttribArray(fm0Var.b);
+            GLES20.glVertexAttribPointer(fm0Var.b, 2, 5126, false, 8, (Buffer) this.e);
+            GLES20.glUniform2f(fm0Var.f, this.a, this.b);
+            float f2 = i2;
+            float f3 = i3;
+            GLES20.glUniform2f(fm0Var.g, f2, f3);
+            GLES20.glUniform1i(fm0Var.j, 0);
+            int i4 = fm0Var.k;
+            float f4 = 1.0f;
+            if (c != 0) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            GLES20.glUniform1f(i4, f);
+            if (c != 0) {
+                GLES20.glUniformMatrix4fv(fm0Var.l, 1, false, fArr, 0);
+            }
+            int i5 = fm0Var.m;
+            if (c == 0) {
+                f4 = 0.0f;
+            }
+            GLES20.glUniform1f(i5, f4);
+            jha.a(fm0Var.h, this.l);
+            jha.a(fm0Var.i, this.m);
+            synchronized (this.k) {
+                GLES20.glUniformMatrix4fv(fm0Var.d, 1, false, this.j, 0);
+            }
+            GLES20.glDrawArrays(5, 0, 4);
+            if (c != 0) {
+                fm0Var = this.d[0];
+                if (fm0Var == null) {
+                    return;
+                }
+                GLES20.glUseProgram(fm0Var.a);
+                GLES20.glEnableVertexAttribArray(fm0Var.c);
+                GLES20.glVertexAttribPointer(fm0Var.c, 2, 5126, false, 8, (Buffer) this.g);
+                GLES20.glEnableVertexAttribArray(fm0Var.b);
+                GLES20.glVertexAttribPointer(fm0Var.b, 2, 5126, false, 8, (Buffer) this.e);
+                GLES20.glUniform2f(fm0Var.f, this.a, this.b);
+                GLES20.glUniform2f(fm0Var.g, f2, f3);
+                GLES20.glUniform1i(fm0Var.j, 0);
+                jha.a(fm0Var.h, this.l);
+                jha.a(fm0Var.i, this.m);
+                GLES20.glUniform1f(fm0Var.k, 0.0f);
+                synchronized (this.k) {
+                    GLES20.glUniformMatrix4fv(fm0Var.d, 1, false, this.j, 0);
                 }
             }
-            return true;
+            GLES20.glBindFramebuffer(36160, this.r[1]);
+            GLES20.glUniform1i(fm0Var.j, 1);
+            GLES20.glUniform1i(fm0Var.e, 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, this.s[0]);
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glBindFramebuffer(36160, this.r[2]);
+            int i6 = this.a;
+            int i7 = (this.c ? 1 : 0) << 1;
+            GLES20.glViewport(0, 0, i6 + i7, this.b + i7);
+            GLES20.glClear(16384);
+            GLES20.glEnableVertexAttribArray(fm0Var.b);
+            GLES20.glVertexAttribPointer(fm0Var.b, 2, 5126, false, 8, (Buffer) this.f);
+            GLES20.glUniform1i(fm0Var.j, 2);
+            GLES20.glUniform1i(fm0Var.e, 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, this.s[1]);
+            em0 em0Var = this.t;
+            if (em0Var != null) {
+                obj = em0Var.h;
+            } else {
+                obj = null;
+            }
+            if (obj != null) {
+                synchronized (obj) {
+                    GLES20.glDrawArrays(5, 0, 4);
+                }
+            } else {
+                GLES20.glDrawArrays(5, 0, 4);
+            }
+            ByteBuffer byteBuffer = this.o;
+            if (byteBuffer != null) {
+                byteBuffer.rewind();
+                int i8 = this.a;
+                int i9 = (this.c ? 1 : 0) << 1;
+                GLES20.glReadPixels(0, 0, i8 + i9, this.b + i9, 6408, 5121, this.o);
+                synchronized (this.n) {
+                    this.p.copyPixelsFromBuffer(this.o);
+                    this.q = true;
+                }
+                GLES20.glBindFramebuffer(36160, 0);
+            }
+            gl.r(this.u);
+            gl.d3(this.u);
+        }
+    }
+
+    public final boolean b(float f, int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        this.a = (int) Math.round(Math.sqrt(f * 324.0f));
+        this.b = (int) Math.round(Math.sqrt(324.0f / f));
+        this.c = i;
+        if (!this.h) {
+            Matrix matrix = new Matrix();
+            Matrix matrix2 = this.v;
+            matrix.invert(matrix2);
+            matrix2.preScale(1.0f, 1.0f);
+            matrix2.postScale(1.0f, 1.0f);
+            c(matrix2);
+        }
+        float[] fArr = new float[8];
+        fArr[0] = -1.0f;
+        fArr[1] = 1.0f;
+        fArr[2] = 1.0f;
+        fArr[3] = 1.0f;
+        fArr[4] = -1.0f;
+        fArr[5] = -1.0f;
+        fArr[6] = 1.0f;
+        fArr[7] = -1.0f;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
+        allocateDirect.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
+        this.e = asFloatBuffer;
+        asFloatBuffer.put(fArr);
+        this.e.position(0);
+        for (int i6 = 0; i6 < 4; i6++) {
+            int i7 = i6 << 1;
+            fArr[i7] = ((i4 - i) / this.a) * fArr[i7];
+            int i8 = i7 + 1;
+            fArr[i8] = ((i5 - i) / this.b) * fArr[i8];
+        }
+        ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(32);
+        allocateDirect2.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer2 = allocateDirect2.asFloatBuffer();
+        this.f = asFloatBuffer2;
+        asFloatBuffer2.put(fArr);
+        this.f.position(0);
+        ByteBuffer allocateDirect3 = ByteBuffer.allocateDirect(32);
+        allocateDirect3.order(ByteOrder.nativeOrder());
+        FloatBuffer asFloatBuffer3 = allocateDirect3.asFloatBuffer();
+        this.g = asFloatBuffer3;
+        asFloatBuffer3.put(new float[]{0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f});
+        this.g.position(0);
+        String w2 = gl.w2(null, 2131623943);
+        String w22 = gl.w2(null, 2131623942);
+        if (w2 != null && w22 != null) {
+            int i9 = 0;
+            while (true) {
+                if (i9 < 2) {
+                    if (i9 == 1) {
+                        w22 = "#extension GL_OES_EGL_image_external : require\n" + w22.replace("sampler2D tex", "samplerExternalOES tex");
+                    }
+                    int h = uh4.h(35633, w2);
+                    int h2 = uh4.h(35632, w22);
+                    if (h == 0 || h2 == 0) {
+                        break;
+                    }
+                    int glCreateProgram = GLES20.glCreateProgram();
+                    GLES20.glAttachShader(glCreateProgram, h);
+                    GLES20.glAttachShader(glCreateProgram, h2);
+                    GLES20.glBindAttribLocation(glCreateProgram, 0, "p");
+                    GLES20.glBindAttribLocation(glCreateProgram, 1, "inputuv");
+                    GLES20.glLinkProgram(glCreateProgram);
+                    int[] iArr = new int[1];
+                    GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+                    if (iArr[0] == 0) {
+                        GLES20.glDeleteProgram(glCreateProgram);
+                        return false;
+                    }
+                    ?? obj = new Object();
+                    obj.a = glCreateProgram;
+                    obj.b = GLES20.glGetAttribLocation(glCreateProgram, "p");
+                    obj.c = GLES20.glGetAttribLocation(glCreateProgram, "inputuv");
+                    obj.d = GLES20.glGetUniformLocation(glCreateProgram, "matrix");
+                    obj.e = GLES20.glGetUniformLocation(glCreateProgram, "tex");
+                    obj.f = GLES20.glGetUniformLocation(glCreateProgram, "sz");
+                    obj.g = GLES20.glGetUniformLocation(glCreateProgram, "texSz");
+                    obj.h = GLES20.glGetUniformLocation(glCreateProgram, "gtop");
+                    obj.i = GLES20.glGetUniformLocation(glCreateProgram, "gbottom");
+                    obj.j = GLES20.glGetUniformLocation(glCreateProgram, "step");
+                    obj.l = GLES20.glGetUniformLocation(glCreateProgram, "videoMatrix");
+                    obj.m = GLES20.glGetUniformLocation(glCreateProgram, "hasVideoMatrix");
+                    obj.k = GLES20.glGetUniformLocation(glCreateProgram, "flipy");
+                    this.d[i9] = obj;
+                    i9++;
+                } else {
+                    int[] iArr2 = this.r;
+                    GLES20.glGenFramebuffers(3, iArr2, 0);
+                    int[] iArr3 = this.s;
+                    GLES20.glGenTextures(3, iArr3, 0);
+                    for (int i10 = 0; i10 < 3; i10++) {
+                        GLES20.glBindTexture(3553, iArr3[i10]);
+                        int i11 = this.a;
+                        if (i10 == 2) {
+                            i2 = i << 1;
+                        } else {
+                            i2 = 0;
+                        }
+                        int i12 = i11 + i2;
+                        int i13 = this.b;
+                        if (i10 == 2) {
+                            i3 = i << 1;
+                        } else {
+                            i3 = 0;
+                        }
+                        GLES20.glTexImage2D(3553, 0, 6408, i12, i13 + i3, 0, 6408, 5121, null);
+                        GLES20.glTexParameteri(3553, 10242, 33071);
+                        GLES20.glTexParameteri(3553, 10243, 33071);
+                        GLES20.glTexParameteri(3553, 10241, 9729);
+                        GLES20.glTexParameteri(3553, 10240, 9729);
+                        GLES20.glBindFramebuffer(36160, iArr2[i10]);
+                        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr3[i10], 0);
+                        if (GLES20.glCheckFramebufferStatus(36160) == 36053) {
+                        }
+                    }
+                    GLES20.glBindFramebuffer(36160, 0);
+                    int i14 = i << 1;
+                    this.p = Bitmap.createBitmap(this.a + i14, this.b + i14, Bitmap.Config.ARGB_8888);
+                    this.o = ByteBuffer.allocateDirect(((i14 + this.b) * (this.a + i14)) << 2);
+                    return true;
+                }
+            }
         }
         return false;
     }
 
-    @Override
-    public final boolean a(ka kaVar) {
-        jm0 jm0Var;
-        int i;
-        int i2;
-        if (this != kaVar) {
-            if (jm0.class == kaVar.getClass() && (i = (jm0Var = (jm0) kaVar).a) == (i2 = this.a)) {
-                if (i2 == 0) {
-                    if (this.g == jm0Var.g) {
-                        return true;
-                    }
-                    return false;
-                } else if (i == 17) {
-                    if (this.i == jm0Var.i && this.h == jm0Var.h && this.m == jm0Var.m && this.g == jm0Var.g && this.b == jm0Var.b) {
-                        return true;
-                    }
-                    return false;
-                } else if (i2 == 5) {
-                    if (this.i == jm0Var.i && g(this.k, jm0Var.k)) {
-                        return true;
-                    }
-                    return false;
-                } else if (i2 == 13 && this.i == jm0Var.i && TextUtils.equals(this.c, jm0Var.c)) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
+    public final void c(Matrix matrix) {
+        this.h = true;
+        matrix.getValues(this.i);
+        synchronized (this.k) {
+            float[] fArr = this.j;
+            float[] fArr2 = this.i;
+            fArr[0] = fArr2[0];
+            fArr[1] = fArr2[3];
+            fArr[2] = 0.0f;
+            fArr[3] = fArr2[6];
+            fArr[4] = fArr2[1];
+            fArr[5] = fArr2[4];
+            fArr[6] = 0.0f;
+            fArr[7] = fArr2[7];
+            fArr[8] = 0.0f;
+            fArr[9] = 0.0f;
+            fArr[10] = 1.0f;
+            fArr[11] = 0.0f;
+            fArr[12] = fArr2[2];
+            fArr[13] = fArr2[5];
+            fArr[14] = 0.0f;
+            fArr[15] = fArr2[8];
         }
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && jm0.class == obj.getClass()) {
-                jm0 jm0Var = (jm0) obj;
-                int i = this.a;
-                if (i == jm0Var.a) {
-                    if (i != 0) {
-                        if (i == 17) {
-                            if (this.i == jm0Var.i && this.m == jm0Var.m) {
-                                return true;
-                            }
-                            return false;
-                        } else if (i == 5) {
-                            return g(this.k, jm0Var.k);
-                        } else {
-                            if (i == 13) {
-                                return TextUtils.equals(this.c, jm0Var.c);
-                            }
-                            if (this.e == jm0Var.e && this.f == jm0Var.f && this.d == jm0Var.d && this.m == jm0Var.m && this.g == jm0Var.g && this.i == jm0Var.i && this.j == jm0Var.j && this.h == jm0Var.h && this.l == jm0Var.l && TextUtils.equals(this.c, jm0Var.c)) {
-                                return true;
-                            }
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
     }
 }

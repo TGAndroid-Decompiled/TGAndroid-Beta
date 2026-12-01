@@ -1,114 +1,93 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-public final class mj2 {
-    public int a;
-    public float b;
-    public float c;
-    public Object d;
-    public Object e;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+public final class mj2 implements kj2, f06, d06 {
+    public static final Map b;
+    public final Class a;
 
-    public mj2(lj2 lj2Var) {
-        this.d = lj2Var;
+    static {
+        int i = 0;
+        List b2 = wm2.b(qt4.class, st4.class, gu4.class, iu4.class, ju4.class, ku4.class, lu4.class, mu4.class, nu4.class, ou4.class, rt4.class, tt4.class, ut4.class, vt4.class, wt4.class, xt4.class, yt4.class, zt4.class, au4.class, bu4.class, du4.class, eu4.class, fu4.class);
+        ArrayList arrayList = new ArrayList(xm2.c(b2, 10));
+        for (Object obj : b2) {
+            int i2 = i + 1;
+            if (i >= 0) {
+                arrayList.add(new w18((Class) obj, Integer.valueOf(i)));
+                i = i2;
+            } else {
+                throw new ArithmeticException("Index overflow has happened.");
+            }
+        }
+        b = ao6.e(arrayList);
     }
 
-    public final boolean a(View view, MotionEvent motionEvent) {
-        lj2 lj2Var = (lj2) this.d;
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            if (action != 1) {
-                if (action != 2) {
-                    if (action == 3 && (this.a & 1) != 0) {
-                        b(view, x, y);
-                        return true;
-                    }
-                } else if ((this.a & 1) != 0) {
-                    lj2Var.l(x, y);
-                    if ((this.a & 4) != 0) {
-                        lj2Var.D1(view, x, y);
-                        return true;
-                    }
-                    if (lj2Var.e0() && Math.max(Math.abs(this.b - x), Math.abs(this.c - y)) > ViewConfiguration.get(view.getContext()).getScaledTouchSlop() * 1.89f) {
-                        b(view, x, y);
-                        return true;
-                    }
-                    return true;
-                }
-            } else {
-                int i = this.a;
-                if ((i & 1) != 0) {
-                    if ((i & 4) != 0) {
-                        lj2Var.g(view, x, y);
-                        this.a &= -5;
-                    } else {
-                        lj2Var.I(x, y);
-                        if ((this.a & 256) == 0 && view != null) {
-                            view.playSoundEffect(0);
-                        }
-                    }
-                    b(view, x, y);
-                    return true;
-                }
-            }
-            if ((this.a & 1) == 0) {
-                return false;
-            }
-            return true;
+    public mj2(Class cls) {
+        cls.getClass();
+        this.a = cls;
+    }
+
+    @Override
+    public final Class a() {
+        return this.a;
+    }
+
+    public final String b() {
+        String b2;
+        Class cls = this.a;
+        cls.getClass();
+        String str = null;
+        if (cls.isAnonymousClass()) {
+            return null;
         }
-        b(view, x, y);
-        if (lj2Var.T0(x, y)) {
-            this.a |= 1;
-            this.b = x;
-            this.c = y;
-            lj2Var.p0();
-            if (lj2Var.Y1() && view != null) {
-                if (((ma2) this.e) == null) {
-                    this.a |= 2;
-                    ma2 ma2Var = new ma2(this, view, (byte) 19);
-                    this.e = ma2Var;
-                    view.postDelayed(ma2Var, lj2Var.getLongPressDuration());
-                    return true;
-                }
-                d85.g();
-                return false;
+        if (cls.isLocalClass()) {
+            String simpleName = cls.getSimpleName();
+            Method enclosingMethod = cls.getEnclosingMethod();
+            if (enclosingMethod != null) {
+                return dib.j(simpleName, enclosingMethod.getName() + '$', simpleName);
             }
+            Constructor<?> enclosingConstructor = cls.getEnclosingConstructor();
+            if (enclosingConstructor != null) {
+                return dib.j(simpleName, enclosingConstructor.getName() + '$', simpleName);
+            }
+            int g = dib.g(simpleName, '$', 0, 6);
+            if (g == -1) {
+                return simpleName;
+            }
+            return simpleName.substring(g + 1, simpleName.length());
+        } else if (cls.isArray()) {
+            Class<?> componentType = cls.getComponentType();
+            if (componentType.isPrimitive() && (b2 = p1e.b(componentType.getName())) != null) {
+                str = b2.concat("Array");
+            }
+            if (str == null) {
+                return "Array";
+            }
+            return str;
+        } else {
+            String b3 = p1e.b(cls.getName());
+            if (b3 == null) {
+                return cls.getSimpleName();
+            }
+            return b3;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if ((obj instanceof mj2) && iwe.a(this).equals(iwe.a((mj2) obj))) {
             return true;
         }
         return false;
     }
 
-    public final void b(View view, float f, float f2) {
-        lj2 lj2Var = (lj2) this.d;
-        int i = this.a;
-        if ((i & 2) != 0) {
-            this.a = i & (-3);
-            ma2 ma2Var = (ma2) this.e;
-            if (ma2Var != null) {
-                view.removeCallbacks(ma2Var);
-                this.e = null;
-            } else {
-                d85.g();
-                return;
-            }
-        }
-        int i2 = this.a;
-        if ((i2 & 8) != 0) {
-            this.a = i2 & (-9);
-            lj2Var.r(view, f, f2);
-        }
-        int i3 = this.a;
-        if ((i3 & 4) != 0) {
-            lj2Var.g(view, f, f2);
-            i3 = this.a & (-5);
-            this.a = i3;
-        }
-        if ((i3 & 1) != 0) {
-            lj2Var.x0();
-            this.a &= -2;
-        }
+    public final int hashCode() {
+        return iwe.a(this).hashCode();
+    }
+
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
     }
 }

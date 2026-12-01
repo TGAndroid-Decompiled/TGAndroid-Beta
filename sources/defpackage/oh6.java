@@ -1,103 +1,63 @@
 package defpackage;
 
-import android.app.Dialog;
+import android.os.Build;
 import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class oh6 implements Runnable {
-    public final byte a = 1;
-    public final sh6 b;
-    public final TLRPC.TL_error c;
-    public final String d;
-    public final String e;
-    public final TLObject f;
+import android.util.Log;
+import java.util.Locale;
+public final class oh6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
 
-    public oh6(sh6 sh6Var, TLRPC.TL_error tL_error, String str, String str2, TLObject tLObject) {
-        this.b = sh6Var;
-        this.c = tL_error;
-        this.d = str;
-        this.e = str2;
-        this.f = tLObject;
+    public oh6(String str, String str2) {
+        boolean z;
+        String o;
+        t1f.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        if (str.length() <= 23) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        if (TextUtils.isEmpty(str2)) {
+            o = null;
+        } else {
+            o = rw6.o("[", str2, "] ");
+        }
+        this.c = o;
     }
 
-    @Override
-    public final void run() {
-        String G;
-        int i;
-        byte b = this.a;
-        TLObject tLObject = this.f;
-        String str = this.e;
-        String str2 = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        sh6 sh6Var = this.b;
-        switch (b) {
-            case 0:
-                if (tL_error == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    sh6Var.s = password;
-                    TwoStepVerificationActivity.e0(password);
-                    sh6Var.n(str2, str);
-                    return;
-                }
-                return;
-            default:
-                ak6 ak6Var = sh6Var.H;
-                if (tL_error != null && ("SRP_ID_INVALID".equals(tL_error.text) || "NEW_SALT_INVALID".equals(tL_error.text))) {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    i = ((e) ak6Var).currentAccount;
-                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new rh6(sh6Var, str2, str, (byte) 1), 8);
-                    return;
-                }
-                ak6Var.x1(false, true);
-                if (tLObject instanceof TLRPC.auth_Authorization) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ak6Var.getParentActivity());
-                    alertDialog$Builder.j(xd6.M0(2131751728, null), new g44(sh6Var, tLObject, (byte) 23));
-                    boolean isEmpty = TextUtils.isEmpty(str2);
-                    id idVar = alertDialog$Builder.a;
-                    if (isEmpty) {
-                        idVar.U = xd6.M0(2131742349, null);
-                    } else {
-                        idVar.U = xd6.M0(2131742354, null);
-                    }
-                    idVar.S = xd6.M0(2131743578, null);
-                    Dialog showDialog = ak6Var.showDialog(idVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        return;
-                    }
-                    return;
-                } else if (tL_error != null) {
-                    sh6Var.x = false;
-                    if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                        int intValue = Utilities.z(tL_error.text).intValue();
-                        if (intValue < 60) {
-                            G = xd6.G(intValue, "Seconds", new Object[0]);
-                        } else {
-                            G = xd6.G(intValue / 60, "Minutes", new Object[0]);
-                        }
-                        ak6Var.y1(xd6.M0(2131745790, null), xd6.a0("FloodWaitTime", null, 2131750638, G));
-                        return;
-                    }
-                    ak6Var.y1(xd6.M0(2131745790, null), tL_error.text);
-                    return;
-                } else {
-                    return;
-                }
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr), exc);
+            }
         }
     }
 
-    public oh6(sh6 sh6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str, String str2) {
-        this.b = sh6Var;
-        this.c = tL_error;
-        this.f = tLObject;
-        this.d = str;
-        this.e = str2;
+    public final void b(String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr));
+            }
+        }
+    }
+
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
+    }
+
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        if (!TextUtils.isEmpty(str2)) {
+            return String.valueOf(str2).concat(str);
+        }
+        return str;
     }
 }

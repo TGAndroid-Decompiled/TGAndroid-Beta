@@ -1,7 +1,10 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-public abstract class alb extends BroadcastReceiver {
-    public static final int a = 0;
-    public static final int b = 0;
+import android.graphics.RectF;
+public final class alb {
+    public final RectF a;
+
+    public alb(RectF rectF) {
+        this.a = rectF;
+    }
 }

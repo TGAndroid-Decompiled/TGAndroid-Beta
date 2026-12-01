@@ -1,42 +1,101 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import android.widget.ViewSwitcher;
-public class uqb extends ViewSwitcher {
-    public final void a(CharSequence charSequence, boolean z, boolean z2) {
-        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
-            if (z) {
-                getNextView().setText(charSequence);
-                showNext();
-                return;
-            }
-            getCurrentView().setText(charSequence);
-        }
-    }
+public final class uqb extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
 
-    @Override
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        if (view instanceof TextView) {
-            super.addView(view, i, layoutParams);
+    public uqb(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        vo8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (ue6.a0) {
+            i = 5;
         } else {
-            vd8.d();
+            i = 3;
         }
+        textView.setGravity(i | 16);
+        if (ue6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        addView(textView, rxe.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTypeface(gl.o());
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        if (ue6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        textView2.setGravity(i3 | 16);
+        addView(textView2, rxe.d(-2, -1.0f, (ue6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public final void a(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        if (str2 != null) {
+            textView2.setText(str2);
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(4);
+        }
+        if (z) {
+            int i = zsb.G6;
+            setTag(Integer.valueOf(i));
+            xtb.X(textView, i, null);
+            xtb.X(textView2, i, null);
+            textView.setTypeface(gl.o());
+            textView2.setTypeface(gl.o());
+        } else {
+            int i2 = zsb.z6;
+            setTag(Integer.valueOf(i2));
+            xtb.X(textView, i2, null);
+            xtb.X(textView2, i2, null);
+            Typeface typeface = Typeface.DEFAULT;
+            textView.setTypeface(typeface);
+            textView2.setTypeface(typeface);
+        }
+        requestLayout();
     }
 
     @Override
-    public TextView getCurrentView() {
-        return (TextView) super.getCurrentView();
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(40.0f));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - gl.M(34.0f);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, Integer.MIN_VALUE);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
+        TextView textView = this.b;
+        textView.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - gl.M(8.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
     }
 
-    @Override
-    public TextView getNextView() {
-        return (TextView) super.getNextView();
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
-    public void setText(CharSequence charSequence) {
-        a(charSequence, true, false);
+    public void setTextValueColor(int i) {
+        this.b.setTextColor(i);
     }
 }

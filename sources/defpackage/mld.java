@@ -1,3 +1,3 @@
 package defpackage;
-public final class mld extends Exception {
+public final class mld extends ds9 {
 }

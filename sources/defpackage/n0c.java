@@ -1,31 +1,15 @@
 package defpackage;
-public enum n0c extends p0c {
+public enum n0c extends s1c {
     public n0c() {
-        super("TagOpen", 7);
+        super("BogusComment", 42);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        char i = kk1Var.i();
-        if (i != '!') {
-            if (i != '/') {
-                if (i != '?') {
-                    if (kk1Var.o()) {
-                        zxbVar.d(true);
-                        zxbVar.c = p0c.r;
-                        return;
-                    }
-                    zxbVar.m(this);
-                    zxbVar.f('<');
-                    zxbVar.c = p0c.a;
-                    return;
-                }
-                zxbVar.a(p0c.g0);
-                return;
-            }
-            zxbVar.a(p0c.n);
-            return;
-        }
-        zxbVar.a(p0c.h0);
+    public final void c(czb czbVar, wk1 wk1Var) {
+        wk1Var.q();
+        syb sybVar = new syb();
+        sybVar.e.append(wk1Var.f('>'));
+        czbVar.g(sybVar);
+        czbVar.a(s1c.a);
     }
 }

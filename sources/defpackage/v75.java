@@ -1,81 +1,62 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public abstract class v75 extends u75 {
-    public final ArrayList Q;
-    public boolean R;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class v75 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final long e;
+    public final boolean f;
 
-    public v75(boolean z) {
-        super(1000, z);
-        this.Q = new ArrayList(4);
-        this.R = true;
-    }
-
-    public boolean A1(View view) {
-        return false;
-    }
-
-    @Override
-    public final void Y0(defpackage.xh2 r22, defpackage.rb9 r23, defpackage.c76 r24, defpackage.b76 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v75.Y0(xh2, rb9, c76, b76):void");
-    }
-
-    @Override
-    public final void d1(xh2 xh2Var, int i, int i2) {
-        if (i >= 0) {
-            int r = r();
-            if (this.v) {
-                int i3 = r - 1;
-                for (int i4 = i3; i4 >= 0; i4--) {
-                    View q = q(i4);
-                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((gb9) q.getLayoutParams())).bottomMargin <= i) {
-                        if (q.getHeight() + q.getTop() <= i) {
+    public v75(JSONObject jSONObject) {
+        String str;
+        String str2;
+        String string = jSONObject.getString("address");
+        this.a = string;
+        if (!string.contains(":") && WalletEngine2.isValidAddress(string)) {
+            this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
+            Object obj = jSONObject.get("amount");
+            if (obj instanceof String) {
+                String str3 = (String) obj;
+                if (str3.matches("[0-9]+")) {
+                    long parseLong = Long.parseLong(str3);
+                    this.e = parseLong;
+                    if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
+                        te6.j("Extra currencies are not supported");
+                        throw null;
+                    } else if (parseLong >= 0) {
+                        if (jSONObject.has("payload")) {
+                            str = jSONObject.getString("payload");
+                        } else {
+                            str = null;
                         }
+                        this.b = str;
+                        if (jSONObject.has("stateInit")) {
+                            str2 = jSONObject.getString("stateInit");
+                        } else {
+                            str2 = null;
+                        }
+                        this.c = str2;
+                        if ((str != null && !WalletEngine2.isValidCellBoc(str)) || (str2 != null && !WalletEngine2.isValidCellBoc(str2))) {
+                            te6.j("Invalid transaction cell");
+                            throw null;
+                        } else {
+                            this.d = WalletEngine2.textCommentFromBody(str);
+                            return;
+                        }
+                    } else {
+                        te6.j("Transfer amount must not be negative");
+                        throw null;
                     }
-                    c1(xh2Var, i3, i4);
-                    return;
                 }
-                return;
             }
-            for (int i5 = 0; i5 < r; i5++) {
-                View q2 = q(i5);
-                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((gb9) q2.getLayoutParams())).bottomMargin <= i) {
-                    if (q2.getHeight() + q2.getTop() <= i) {
-                    }
-                }
-                c1(xh2Var, 0, i5);
-                return;
-            }
+            te6.j("Invalid transfer amount");
+            throw null;
         }
+        te6.j("Expected a friendly destination address");
+        throw null;
     }
-
-    @Override
-    public final boolean e() {
-        return this.R;
-    }
-
-    @Override
-    public final int[] p1(int i, int i2, int[] iArr) {
-        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
-            iArr = new int[i + 1];
-        }
-        iArr[0] = 0;
-        for (int i3 = 1; i3 <= i; i3++) {
-            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
-        }
-        return iArr;
-    }
-
-    @Override
-    public final void v1(int i, View view, boolean z) {
-        t75 t75Var = (t75) view.getLayoutParams();
-        Rect rect = t75Var.b;
-        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) t75Var).topMargin + ((ViewGroup.MarginLayoutParams) t75Var).bottomMargin;
-        w1(fb9.s(false, this.K[t75Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) t75Var).leftMargin + ((ViewGroup.MarginLayoutParams) t75Var).rightMargin, ((ViewGroup.MarginLayoutParams) t75Var).width), fb9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) t75Var).height), view, z);
-    }
-
-    public abstract boolean z1(int i);
 }

@@ -1,19 +1,24 @@
 package defpackage;
-public final class g73 extends h2 {
-    public static final yj3 e;
 
-    static {
-        f94 f94Var = new f94(g73.class, "DataEntryUrlBox.java");
-        e = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
-    }
+import java.util.ArrayList;
+public final class g73 {
+    public final jq4 a;
+    public final or5 b;
+    public final e4a c;
+    public final String d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public final ArrayList h;
 
-    @Override
-    public final long getContentSize() {
-        return 4L;
-    }
-
-    public final String toString() {
-        dp1.r(f94.b(e, this, this));
-        return "DataEntryUrlBox[]";
+    public g73(jq4 jq4Var, ArrayList arrayList, e4a e4aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = jq4Var;
+        this.b = or5.q(arrayList);
+        this.c = e4aVar;
+        this.d = str;
+        this.e = arrayList2;
+        this.f = arrayList3;
+        this.g = arrayList4;
+        this.h = arrayList5;
     }
 }

@@ -1,70 +1,63 @@
 package defpackage;
 
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.concurrent.locks.ReentrantLock;
-public final class qad extends qc9 {
-    public final byte a;
-    public final Object b;
-
-    public qad(Object obj, Looper looper, byte b) {
-        super(looper, (byte) 1);
-        this.a = b;
-        this.b = obj;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
+public final class qad extends s25 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = zad.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        if (queryLocalInterface instanceof bbd) {
+            return (bbd) queryLocalInterface;
+        }
+        return new xad(iBinder);
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        switch (this.a) {
-            case 0:
-                sad sadVar = (sad) this.b;
-                int i = message.what;
-                if (i != 1) {
-                    if (i != 2) {
-                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                        sb.append("Unknown message id: ");
-                        sb.append(i);
-                        Log.w("GoogleApiClientImpl", sb.toString());
-                        return;
-                    }
-                    sadVar.g();
-                    return;
-                }
-                ReentrantLock reentrantLock = sadVar.b;
-                reentrantLock.lock();
-                try {
-                    if (sadVar.e()) {
-                        sadVar.i();
-                    }
-                    return;
-                } finally {
-                    reentrantLock.unlock();
-                }
-            default:
-                int i2 = message.what;
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
-                        sb2.append("Unknown message id: ");
-                        sb2.append(i2);
-                        Log.w("GACStateManager", sb2.toString());
-                        return;
-                    }
-                    throw ((RuntimeException) message.obj);
-                }
-                wad wadVar = (wad) message.obj;
-                xad xadVar = (xad) this.b;
-                wadVar.getClass();
-                xadVar.a.lock();
-                try {
-                    if (xadVar.m == wadVar.a) {
-                        wadVar.a();
-                    }
-                    return;
-                } finally {
-                    xadVar.a.unlock();
-                }
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor != null && strArr != null) {
+            super.e(str, fileDescriptor, printWriter, strArr);
         }
+    }
+
+    @Override
+    public final ga4[] f() {
+        return dod.b;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final void j(wl5 wl5Var, Set set) {
+        if (set != null) {
+            super.j(wl5Var, set);
+        }
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

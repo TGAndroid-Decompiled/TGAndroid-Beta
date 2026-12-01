@@ -1,42 +1,32 @@
 package defpackage;
-public final class wgb {
-    public static final wgb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
 
-    static {
-        ?? obj = new Object();
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-        e = obj;
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class wgb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ygb b;
+
+    public wgb(ygb ygbVar, byte b) {
+        this.a = b;
+        this.b = ygbVar;
     }
 
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
-        }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        } else if (z) {
-            int lastIndexOf = str.lastIndexOf(46);
-            if (lastIndexOf != -1) {
-                str = str.substring(lastIndexOf + 1);
-            }
-            return str.replace('$', '.');
-        } else {
-            return str.replace('$', '.');
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ygb ygbVar = this.b;
+        switch (b) {
+            case 0:
+                khb khbVar = ygbVar.y0;
+                khbVar.Y = 0.0f;
+                khbVar.V();
+                return;
+            default:
+                khb khbVar2 = ygbVar.y0;
+                khbVar2.X = 0.0f;
+                khbVar2.a0 = 0.0f;
+                khbVar2.V();
+                return;
         }
     }
 }

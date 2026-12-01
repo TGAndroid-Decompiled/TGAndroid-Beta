@@ -1,38 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class ib0 implements ValueAnimator.AnimatorUpdateListener {
-    public final float a;
-    public final float b;
-    public final boolean c;
-    public final ob0 d;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class ib0 implements Runnable {
+    public final byte a;
+    public final yb0 b;
 
-    public ib0(ob0 ob0Var, float f, float f2, boolean z) {
-        this.d = ob0Var;
-        this.a = f;
-        this.b = f2;
-        this.c = z;
+    public ib0(yb0 yb0Var, byte b) {
+        this.a = b;
+        this.b = yb0Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        a aVar;
-        a aVar2;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        ob0 ob0Var = this.d;
-        ob0Var.O = floatValue;
-        float S1 = hl.S1(this.a, this.b, floatValue);
-        aVar = ((e) ob0Var).actionBar;
-        aVar.getTitleTextView().setAlpha(ob0Var.O);
-        if (ob0Var.G && !this.c) {
-            ob0Var.m0(false, 1.0f - ob0Var.O);
+    public final void run() {
+        byte b = this.a;
+        yb0 yb0Var = this.b;
+        switch (b) {
+            case 0:
+                if (!yb0Var.V) {
+                    if (yb0Var.O > 0.0f) {
+                        if (yb0Var.N != null) {
+                            yb0Var.F = 1.0f;
+                            yb0Var.G = true;
+                        }
+                        gl.u1(yb0Var.fragmentView);
+                        return;
+                    }
+                    yb0Var.k0(!yb0Var.a.w, true, false);
+                    return;
+                }
+                return;
+            default:
+                yb0Var.getClass();
+                yb0Var.presentFragment(new PremiumPreviewFragment(0, "avatar"));
+                return;
         }
-        ob0Var.r.setTranslationY(S1);
-        ob0Var.y.setTranslationY(S1);
-        ob0Var.fragmentView.invalidate();
-        aVar2 = ((e) ob0Var).actionBar;
-        aVar2.invalidate();
     }
 }

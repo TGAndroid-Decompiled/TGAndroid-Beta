@@ -1,6 +1,39 @@
 package defpackage;
 
-import java.util.LinkedHashSet;
-public abstract class jna {
-    public static final LinkedHashSet a = new LinkedHashSet();
+import android.content.Context;
+public final class jna extends yc2 {
+    public final byte Md = 1;
+
+    public jna(Context context, int i) {
+        super(context, i);
+    }
+
+    @Override
+    public final int getParentWidth() {
+        int i;
+        int M;
+        switch (this.Md) {
+            case 1:
+                if (getMeasuredWidth() != 0) {
+                    i = getMeasuredWidth();
+                    M = gl.M(24.0f);
+                } else {
+                    i = gl.q.x;
+                    M = gl.M(24.0f);
+                }
+                return i - M;
+            default:
+                return super.getParentWidth();
+        }
+    }
+
+    @Override
+    public final boolean isPressed() {
+        byte b = this.Md;
+        return false;
+    }
+
+    public jna(Context context, int i, boolean z, u07 u07Var, vsb vsbVar) {
+        super(context, i, z, u07Var, vsbVar);
+    }
 }

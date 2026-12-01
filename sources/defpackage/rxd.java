@@ -1,17 +1,7 @@
 package defpackage;
-public final class rxd implements cu7 {
-    public static final rxd a = new Object();
-
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
-    }
-
+public final class rxd extends zj7 implements cjb {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final ga4[] a() {
+        return new ga4[]{dy7.c};
     }
 }

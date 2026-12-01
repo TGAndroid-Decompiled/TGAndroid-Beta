@@ -1,150 +1,82 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.GradientDrawable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class ap5 implements Runnable {
-    public Thread a;
-    public final Object b = new Object();
-    public final zo5 c;
-    public boolean d;
-    public final lp5 e;
+import android.graphics.drawable.Drawable;
+public final class ap5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
 
-    public ap5(lp5 lp5Var, zo5 zo5Var) {
-        this.e = lp5Var;
-        this.c = zo5Var;
-    }
-
-    public static Bitmap a(Bitmap bitmap, TLRPC.WallPaper wallPaper) {
-        int o;
-        int g;
-        if (wallPaper.pattern && wallPaper.settings != null) {
-            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
-            boolean z = true;
-            if (wallPaperSettings.second_background_color == 0) {
-                g = hl.V0(wallPaperSettings.background_color, false);
-                canvas.drawColor(fn2.o(wallPaper.settings.background_color, 255));
-            } else {
-                int i = wallPaperSettings.third_background_color;
-                int i2 = wallPaperSettings.background_color;
-                if (i == 0) {
-                    int o2 = fn2.o(i2, 255);
-                    int o3 = fn2.o(wallPaper.settings.second_background_color, 255);
-                    int x0 = hl.x0(o2, o3);
-                    GradientDrawable gradientDrawable = new GradientDrawable(yd0.c(wallPaper.settings.rotation), new int[]{o2, o3});
-                    gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                    gradientDrawable.draw(canvas);
-                    g = x0;
-                } else {
-                    int o4 = fn2.o(i2, 255);
-                    int o5 = fn2.o(wallPaper.settings.second_background_color, 255);
-                    int o6 = fn2.o(wallPaper.settings.third_background_color, 255);
-                    int i3 = wallPaper.settings.fourth_background_color;
-                    if (i3 == 0) {
-                        o = 0;
-                    } else {
-                        o = fn2.o(i3, 255);
+    @Override
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float f2 = pp1.f(getBounds().width(), f, 2.0f, 0.0f);
+                float f3 = pp1.f(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f4 = (i3 * floor) + f2;
+                        float f5 = i2 * floor;
+                        canvas.drawRect(f4, f5 + f3, f4 + floor, f5 + floor + f3, paint);
+                        i3++;
+                        i = i4;
                     }
-                    g = sj7.g(o4, o5, o6, o);
-                    sj7 sj7Var = new sj7();
-                    sj7Var.n(true, o4, o5, o6, o);
-                    sj7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                    sj7Var.r(wallPaper.settings.intensity, bitmap);
-                    sj7Var.draw(canvas);
-                    z = false;
                 }
+                return;
             }
-            if (z) {
-                Paint paint = new Paint(2);
-                paint.setColorFilter(new PorterDuffColorFilter(g, PorterDuff.Mode.SRC_IN));
-                paint.setAlpha((int) ((wallPaper.settings.intensity / 100.0f) * 255.0f));
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f6 = 12.0f * floor2;
+            float f7 = pp1.f(getBounds().width(), f6, 2.0f, 0.0f);
+            float f8 = pp1.f(getBounds().height(), f6, 2.0f, 0.0f);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f9 = (i8 * floor2) + f7;
+                    float f10 = i6 * floor2;
+                    canvas.drawRect(f9, f10 + f8, f9 + floor2, f10 + floor2 + f8, paint);
+                    i7 += 2;
+                }
+                i6++;
+                i5 = i7;
             }
-            return createBitmap;
         }
-        TLRPC.WallPaperSettings wallPaperSettings2 = wallPaper.settings;
-        if (wallPaperSettings2 != null && wallPaperSettings2.blur) {
-            return Utilities.e(bitmap);
-        }
-        return bitmap;
-    }
-
-    public final void b(p59 p59Var, int i, int i2, boolean z, boolean z2) {
-        Bitmap.Config config;
-        Bitmap createBitmap;
-        Canvas canvas;
-        int i3;
-        BitmapDrawable bitmapDrawable;
-        if (z && z2) {
-            float f = i * 1.2f;
-            float f2 = i2 * 1.2f;
-            config = Bitmap.Config.ARGB_8888;
-            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
-            canvas = new Canvas(createBitmap);
-            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
-        } else {
-            config = Bitmap.Config.ARGB_8888;
-            createBitmap = Bitmap.createBitmap(i, i2, config);
-            canvas = new Canvas(createBitmap);
-        }
-        p59Var.b();
-        Bitmap createBitmap2 = Bitmap.createBitmap(p59Var.b, p59Var.c, config);
-        if (z) {
-            i3 = p59Var.e[0] - 1;
-        } else {
-            i3 = 0;
-        }
-        p59Var.D0 = i3;
-        p59Var.a(createBitmap2);
-        p59Var.c();
-        canvas.save();
-        if (!z || !z2) {
-            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
-        }
-        Paint paint = new Paint(1);
-        paint.setFilterBitmap(true);
-        if (z && z2) {
-            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-        } else {
-            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-        }
-        p59Var.x(false);
-        createBitmap2.recycle();
-        c(bitmapDrawable);
-    }
-
-    public final void c(BitmapDrawable bitmapDrawable) {
-        hl.d3(new qi5(this, bitmapDrawable, (byte) 8));
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ap5.d():void");
     }
 
     @Override
-    public final void run() {
-        try {
-            d();
-            synchronized (this.b) {
-                this.a = null;
-            }
-            Thread.interrupted();
-        } catch (Throwable th) {
-            synchronized (this.b) {
-                this.a = null;
-                Thread.interrupted();
-                throw th;
-            }
-        }
+    public final int getIntrinsicHeight() {
+        return gl.M(32.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(32.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

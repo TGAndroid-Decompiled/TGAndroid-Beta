@@ -1,73 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public final class kxc implements ngc {
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class kxc implements Runnable {
     public final byte a;
-    public final nxc b;
-    public final m01 c;
+    public final WalletEngine2 b;
+    public final ihc c;
+    public final TL_wallet.walletTransaction d;
+    public final String e;
 
-    public kxc(nxc nxcVar, m01 m01Var, byte b) {
+    public kxc(WalletEngine2 walletEngine2, ihc ihcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
         this.a = b;
-        this.b = nxcVar;
-        this.c = m01Var;
+        this.b = walletEngine2;
+        this.c = ihcVar;
+        this.d = wallettransaction;
+        this.e = str;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        m01 m01Var = this.c;
-        nxc nxcVar = this.b;
-        String str = (String) obj;
+        String str = this.e;
+        TL_wallet.walletTransaction wallettransaction = this.d;
+        ihc ihcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                m01Var.c(false);
-                if (str != null) {
-                    e31.b0(nxcVar).f0(str, false);
-                    return;
-                }
-                zm5 parentLayout = nxcVar.getParentLayout();
-                if (parentLayout == null) {
-                    nxcVar.finishFragment();
-                    return;
-                }
-                ArrayList arrayList = new ArrayList(parentLayout.getFragmentStack());
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj2 = arrayList.get(i);
-                    i++;
-                    e eVar = (e) obj2;
-                    if ((eVar instanceof syc) || (eVar instanceof uxc) || (eVar instanceof gzc) || (eVar instanceof nxc)) {
-                        ((ActionBarLayout) parentLayout).c0(eVar, false);
-                    }
-                }
-                nxcVar.finishFragment();
+                walletEngine2.lambda$emulateRotateKey$32(ihcVar, wallettransaction, str);
                 return;
             default:
-                m01Var.c(false);
-                zm5 parentLayout2 = nxcVar.getParentLayout();
-                if (parentLayout2 != null) {
-                    ArrayList arrayList2 = new ArrayList(parentLayout2.getFragmentStack());
-                    int size2 = arrayList2.size();
-                    int i2 = 0;
-                    while (i2 < size2) {
-                        Object obj3 = arrayList2.get(i2);
-                        i2++;
-                        e eVar2 = (e) obj3;
-                        if ((eVar2 instanceof syc) || (eVar2 instanceof uxc) || (eVar2 instanceof gzc)) {
-                            ((ActionBarLayout) parentLayout2).c0(eVar2, false);
-                        }
-                    }
-                }
-                if (str != null) {
-                    e31.b0(nxcVar).f0(str, false);
-                    return;
-                }
-                w21 I = e31.b0(nxcVar).I(2131623990, xd6.M0(2131742834, null), xd6.M0(2131742832, null));
-                I.j = 5000;
-                I.j();
+                walletEngine2.lambda$previewTonConnect$1(ihcVar, wallettransaction, str);
                 return;
         }
     }

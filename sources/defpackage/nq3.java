@@ -1,40 +1,40 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-public final class nq3 implements Runnable {
-    public final byte a;
-    public final sq3 b;
-    public final File c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class nq3 extends View {
+    public boolean a;
+    public final Paint b;
+    public final vsb c;
 
-    public nq3(sq3 sq3Var, File file, byte b) {
-        this.a = b;
-        this.b = sq3Var;
-        this.c = file;
+    public nq3(Context context, vsb vsbVar) {
+        super(context);
+        this.b = new Paint();
+        this.c = vsbVar;
+        setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        File file = this.c;
-        sq3 sq3Var = this.b;
-        switch (b) {
-            case 0:
-                if (sq3Var.c && sq3Var.r != null) {
-                    MediaController.g0(file.getAbsolutePath(), sq3Var.getContext(), 1, null, null, new oq3(sq3Var, (byte) 1));
-                    return;
-                }
-                return;
-            case 1:
-                sq3Var.r.c(file);
-                if (sq3Var.c && sq3Var.r != null) {
-                    hl.d3(new nq3(sq3Var, file, (byte) 2));
-                    return;
-                }
-                return;
-            default:
-                MediaController.g0(file.getAbsolutePath(), sq3Var.getContext(), 0, null, null, new oq3(sq3Var, (byte) 2));
-                return;
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.a;
+        vsb vsbVar = this.c;
+        Paint paint = this.b;
+        if (z) {
+            paint.setColor(yn2.f(0.2f, -16777216, zsb.v0(zsb.lh, vsbVar)));
+        } else {
+            paint.setColor(zsb.v0(zsb.d7, vsbVar));
         }
+        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
+    }
+
+    public void setForceDarkTheme(boolean z) {
+        this.a = z;
     }
 }

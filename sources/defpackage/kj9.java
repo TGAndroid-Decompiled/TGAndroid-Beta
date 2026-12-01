@@ -1,31 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class kj9 extends zbc {
-    public static final int b = 0;
+import java.io.Serializable;
+public final class kj9 extends iy7 implements Serializable {
+    public final iy7 a;
 
-    static {
-        zbc.h(new zbc());
+    public kj9(iy7 iy7Var) {
+        this.a = iy7Var;
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        lj9 lj9Var = (lj9) view;
-        mk0 mk0Var = (mk0) accVar.H;
-        lj9Var.a = mk0Var;
-        lj9Var.w = (cl9) accVar.I;
-        lj9Var.x = xd6.a0;
-        lj9Var.c(mk0Var);
+    public final iy7 a() {
+        return this.a;
     }
 
     @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new lj9(context, trbVar);
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
     }
 
     @Override
-    public final boolean f() {
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof kj9) {
+            return this.a.equals(((kj9) obj).a);
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + ".reverse()";
     }
 }

@@ -1,18 +1,21 @@
 package defpackage;
-public abstract class f3a {
-    public final b69 a;
-    public final long b;
-    public final long c;
 
-    public f3a(b69 b69Var, long j, long j2) {
-        this.a = b69Var;
-        this.b = j;
-        this.c = j2;
-    }
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class f3a extends TLObject {
+    public final g3a a;
+    public final TLRPC.TL_secureFile b;
+    public final String c;
+    public TLRPC.TL_inputFile d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
 
-    public abstract f3a a();
-
-    public b69 b(lf9 lf9Var) {
-        return this.a;
+    public f3a(g3a g3aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
+        this.a = g3aVar;
+        this.b = tL_secureFile;
+        this.c = str;
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

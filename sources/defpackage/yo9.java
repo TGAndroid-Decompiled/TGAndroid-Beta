@@ -1,68 +1,296 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
-public final class yo9 {
-    public final wo9 a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final zo9 e;
-    public int f;
-    public int g;
-    public zo9 h;
+import org.telegram.ui.Components.AnimatedArrowDrawable;
+public final class yo9 extends so9 {
+    public final TL_iv.pageBlockDetails Z;
+    public final vp9 a0;
+    public final vp9[] b0;
+    public final AnimatedArrowDrawable c0;
+    public final Paint d0;
+    public h51 e0;
+    public boolean f0;
+    public float g0;
+    public float h0;
 
-    public yo9(wo9 wo9Var, ArrayList arrayList, int i, int i2, zo9 zo9Var, int i3, int i4, zo9 zo9Var2) {
-        this.a = wo9Var;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = zo9Var;
-        this.f = i3;
-        this.g = i4;
-        this.h = zo9Var2;
-    }
-
-    public final TL_iv.RichText a(int i) {
+    public yo9(wp9 wp9Var, Rect rect, int i, TL_iv.pageBlockDetails pageblockdetails, SpannableStringBuilder spannableStringBuilder) {
+        super(wp9Var, rect, i);
         int i2;
-        int i3;
-        if (i == this.c) {
-            i2 = this.d;
+        float f;
+        this.d0 = new Paint(1);
+        this.Z = pageblockdetails;
+        vp9 vp9Var = new vp9(wp9Var, spannableStringBuilder, m00.d(16.0f, this.c - gl.M(53.0f), 0));
+        this.a0 = vp9Var;
+        this.b0 = new vp9[]{vp9Var};
+        if (wp9Var.D()) {
+            i2 = zsb.vl;
         } else {
-            i2 = 0;
+            i2 = zsb.ul;
         }
-        if (i == this.f) {
-            i3 = this.g;
+        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(zsb.v0(i2, wp9Var.D));
+        this.c0 = animatedArrowDrawable;
+        if (pageblockdetails.open) {
+            f = 0.0f;
         } else {
-            i3 = Integer.MAX_VALUE;
+            f = 1.0f;
         }
-        if (i2 == 0 && i3 == Integer.MAX_VALUE) {
-            return (TL_iv.RichText) this.b.get(i);
-        }
-        return b(i).b(i2, i3);
+        animatedArrowDrawable.setAnimationProgress(f);
     }
 
-    public final zo9 b(int i) {
-        if (i == this.c) {
-            return this.e;
+    @Override
+    public final void C(int i, Rect rect) {
+        Rect rect2 = this.b;
+        int i2 = ((int) this.P) + rect2.top;
+        int i3 = rect2.left;
+        wp9 wp9Var = this.a;
+        rect.set(i3 - wp9Var.S, i2, (wp9Var.C + wp9Var.T) - rect2.right, j0() + i2);
+    }
+
+    @Override
+    public final int D() {
+        return 1;
+    }
+
+    @Override
+    public final CharSequence E() {
+        int i;
+        if (this.Z.open) {
+            i = 2131754878;
+        } else {
+            i = 2131754888;
         }
-        int i2 = this.f;
-        ArrayList arrayList = this.b;
-        wo9 wo9Var = this.a;
-        if (i == i2) {
-            zo9 zo9Var = this.h;
-            if (zo9Var == null) {
-                TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
-                IdentityHashMap identityHashMap = new IdentityHashMap();
-                zo9 zo9Var2 = new zo9(richText, identityHashMap, wo9Var.o(richText, 0, identityHashMap).length(), 0);
-                this.h = zo9Var2;
-                return zo9Var2;
+        return ue6.M0(i, null);
+    }
+
+    @Override
+    public final CharSequence F(int i) {
+        CharSequence charSequence;
+        int i2;
+        CharSequence concat;
+        StaticLayout staticLayout = this.a0.b;
+        if (staticLayout != null) {
+            charSequence = so9.i0(staticLayout.getText());
+        } else {
+            charSequence = null;
+        }
+        String M0 = ue6.M0(2131753972, null);
+        if (this.Z.open) {
+            i2 = 2131754878;
+        } else {
+            i2 = 2131754888;
+        }
+        String M02 = ue6.M0(i2, null);
+        if (TextUtils.isEmpty(charSequence)) {
+            concat = "";
+        } else {
+            concat = TextUtils.concat(", ", charSequence);
+        }
+        return TextUtils.concat(M0, ", ", M02, concat);
+    }
+
+    @Override
+    public final int J() {
+        Rect rect = this.b;
+        return j0() + rect.top + rect.bottom;
+    }
+
+    @Override
+    public final int K() {
+        return L();
+    }
+
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        int i = rect.left;
+        int r = this.a0.r();
+        return gl.M(16.0f) + r + gl.M(53.0f) + i + rect.right;
+    }
+
+    @Override
+    public final lrb[] M() {
+        return this.b0;
+    }
+
+    @Override
+    public final void U() {
+        this.a0.k(this.Y);
+    }
+
+    @Override
+    public final boolean V(int i, View view) {
+        k0();
+        return true;
+    }
+
+    @Override
+    public final void W() {
+        this.a0.h(this.Y);
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        float f;
+        int i;
+        int i2;
+        h51 h51Var = this.e0;
+        if (h51Var != null) {
+            f = h51Var.a(0.02f);
+        } else {
+            f = 1.0f;
+        }
+        wp9 wp9Var = this.a;
+        float f2 = -wp9Var.S;
+        int i3 = wp9Var.C + wp9Var.T;
+        Rect rect = this.b;
+        float f3 = (i3 - rect.left) - rect.right;
+        int i4 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        if (i4 != 0) {
+            canvas.save();
+            canvas.scale(f, f, (f2 + f3) / 2.0f, j0() / 2.0f);
+        }
+        if (wp9Var.D()) {
+            i = zsb.vl;
+        } else {
+            i = zsb.ul;
+        }
+        int v0 = zsb.v0(i, wp9Var.D);
+        AnimatedArrowDrawable animatedArrowDrawable = this.c0;
+        animatedArrowDrawable.a.setColor(v0);
+        animatedArrowDrawable.invalidateSelf();
+        canvas.save();
+        canvas.translate(gl.O(22.6f) + f2, gl.O(21.66f));
+        animatedArrowDrawable.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(gl.M(53.0f) + f2, gl.M(14.0f));
+        vp9 vp9Var = this.a0;
+        vp9Var.d(canvas, vp9Var.T);
+        canvas.restore();
+        if (i4 != 0) {
+            canvas.restore();
+        }
+        if (!this.Z.open && !wp9Var.s) {
+            if (wp9Var.D()) {
+                i2 = zsb.xl;
+            } else {
+                i2 = zsb.wl;
             }
-            return zo9Var;
+            int v02 = zsb.v0(i2, wp9Var.D);
+            Paint paint = this.d0;
+            paint.setColor(v02);
+            canvas.drawRect(f2, j0() - 1.0f, f3, j0(), paint);
         }
-        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
-        IdentityHashMap identityHashMap2 = new IdentityHashMap();
-        return new zo9(richText2, identityHashMap2, wo9Var.o(richText2, 0, identityHashMap2).length(), 0);
+    }
+
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        wp9 wp9Var = this.a;
+        if (actionMasked == 0) {
+            this.f0 = true;
+            h51 h51Var = this.e0;
+            if (h51Var == null && (view = wp9Var.Q) != null) {
+                h51Var = new h51(view);
+                this.e0 = h51Var;
+            }
+            if (h51Var != null) {
+                h51Var.c(true);
+            }
+            return true;
+        } else if (actionMasked == 1) {
+            if (!this.f0) {
+                return false;
+            }
+            this.f0 = false;
+            h51 h51Var2 = this.e0;
+            if (h51Var2 != null) {
+                h51Var2.c(false);
+            }
+            View view2 = wp9Var.Q;
+            if (view2 != null) {
+                view2.playSoundEffect(0);
+            }
+            k0();
+            return true;
+        } else {
+            if (actionMasked == 3) {
+                this.f0 = false;
+                h51 h51Var3 = this.e0;
+                if (h51Var3 != null) {
+                    h51Var3.c(false);
+                }
+            }
+            return this.f0;
+        }
+    }
+
+    @Override
+    public final void a0(int i, int i2, int i3) {
+        this.V = i;
+        this.W = i2;
+        this.X = i3;
+        int i4 = i - this.a.S;
+        vp9 vp9Var = this.a0;
+        vp9Var.c = (gl.M(53.0f) + i4) - vp9Var.f;
+        vp9Var.d = gl.M(14.0f) + i2;
+        vp9Var.e = i3;
+    }
+
+    public final int j0() {
+        return rw6.e(12.66f, this.a0.b.getHeight() + gl.M(14.0f), gl.M(27.82f));
+    }
+
+    public final void k0() {
+        float f;
+        wp9 wp9Var = this.a;
+        wp9Var.W();
+        TL_iv.pageBlockDetails pageblockdetails = this.Z;
+        boolean z = pageblockdetails.open;
+        pageblockdetails.open = !z;
+        if (!z) {
+            f = 0.0f;
+        } else {
+            f = 1.0f;
+        }
+        this.c0.a(f);
+        wp9Var.s = true;
+        wp9Var.P();
+        View view = wp9Var.Q;
+        if (view != null) {
+            view.invalidate();
+        }
+        yc2 yc2Var = wp9Var.E;
+        sc2 sc2Var = wp9Var.F;
+        if (yc2Var != null && sc2Var != null) {
+            sc2Var.u1(yc2Var, true, true);
+        }
+    }
+
+    @Override
+    public final void m(SpannableStringBuilder spannableStringBuilder) {
+        so9.n(spannableStringBuilder, this.a0, this.b0);
+    }
+
+    @Override
+    public final boolean v(CharacterStyle characterStyle, int i, ko9 ko9Var) {
+        vp9 vp9Var = this.a0;
+        if (vp9Var.o(characterStyle, ko9Var)) {
+            Rect rect = this.b;
+            ko9Var.e = (gl.M(53.0f) + (rect.left - this.a.S)) - vp9Var.f;
+            ko9Var.f = gl.M(14.0f) + i + rect.top;
+            return true;
+        }
+        return false;
     }
 }

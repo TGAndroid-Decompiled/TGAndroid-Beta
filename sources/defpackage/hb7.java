@@ -1,30 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.voip.OpusDred;
 public final class hb7 implements Runnable {
     public final byte a;
-    public final ef7 b;
-    public final int c;
-    public final ArrayList d;
-    public final boolean e;
-    public final TLRPC.TL_messages_peerDialogs f;
-    public final ik6 h;
-    public final TLRPC.TL_messages_dialogs n;
+    public final boolean[] b;
+    public final Runnable[] c;
 
-    public hb7(ef7 ef7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, ik6 ik6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
+    public hb7(boolean[] zArr, Runnable[] runnableArr, byte b) {
         this.a = b;
-        this.b = ef7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = z;
-        this.f = tL_messages_peerDialogs;
-        this.h = ik6Var;
-        this.n = tL_messages_dialogs;
+        this.b = zArr;
+        this.c = runnableArr;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hb7.run():void");
+        byte b = this.a;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                OpusDred.f(zArr, runnableArr);
+                return;
+            default:
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
+                }
+                return;
+        }
     }
 }

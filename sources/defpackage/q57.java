@@ -1,15 +1,22 @@
 package defpackage;
-public final class q57 {
-    public final kt4 a;
-    public final fq2 b;
-    public final c4b c;
-    public final xx2 d;
 
-    public q57(kt4 kt4Var, fq2 fq2Var, c4b c4bVar, xx2 xx2Var) {
-        xx2Var.getClass();
-        this.a = kt4Var;
-        this.b = fq2Var;
-        this.c = c4bVar;
-        this.d = xx2Var;
+import android.view.MenuItem;
+public final class q57 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final r57 b;
+
+    public q57(r57 r57Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = r57Var;
+        this.a = onActionExpandListener;
+    }
+
+    @Override
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
+    }
+
+    @Override
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
     }
 }

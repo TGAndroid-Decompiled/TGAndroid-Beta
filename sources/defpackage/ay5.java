@@ -1,85 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class ay5 extends FrameLayout {
-    public final fy5 a;
+import java.util.Arrays;
+public final class ay5 extends xkb implements gu4 {
+    public final byte a;
+    public boolean b;
+    public final cy5 c;
+    public final mo8 d;
+    public final Long e;
 
-    public ay5(fy5 fy5Var, Context context) {
-        super(context);
-        this.a = fy5Var;
+    public ay5(cy5 cy5Var, mo8 mo8Var, Long l, dy2 dy2Var, byte b) {
+        super(2, dy2Var);
+        this.a = b;
+        this.c = cy5Var;
+        this.d = mo8Var;
+        this.e = l;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        fy5 fy5Var = this.a;
-        Drawable drawable = fy5Var.l1;
-        drawable.setBounds(0, fy5Var.u1 - fy5Var.t0, getMeasuredWidth(), getMeasuredHeight());
-        drawable.draw(canvas);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            fy5 fy5Var = this.a;
-            if (fy5Var.u1 != 0 && motionEvent.getY() < fy5Var.u1) {
-                fy5Var.dismiss();
-                return true;
-            }
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        switch (this.a) {
+            case 0:
+                return new ay5(this.c, this.d, this.e, dy2Var, (byte) 0);
+            default:
+                return new ay5(this.c, this.d, this.e, dy2Var, (byte) 1);
         }
-        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.I0();
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        gec gecVar = gec.a;
+        yy2 yy2Var = (yy2) obj;
+        dy2 dy2Var = (dy2) obj2;
+        switch (b) {
+            case 0:
+                return ((ay5) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
+            default:
+                return ((ay5) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i2) - hl.m;
-        fy5 fy5Var = this.a;
-        TextView textView = fy5Var.r1;
-        measureChildWithMargins(textView, i, 0, i2, 0);
-        int measuredHeight = textView.getMeasuredHeight();
-        by5 by5Var = fy5Var.p1;
-        ((FrameLayout.LayoutParams) by5Var.getLayoutParams()).topMargin = hl.M(65.0f) + measuredHeight;
-        getMeasuredWidth();
-        int v = jl9.v(55.0f, jl9.y(58.0f, fy5Var.s1.size(), hl.M(80.0f)) + fy5Var.t0, measuredHeight);
-        int i4 = size / 5;
-        if (v < i4 * 3) {
-            i3 = size - v;
-        } else {
-            i3 = i4 << 1;
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Long l = this.e;
+        mo8 mo8Var = this.d;
+        cy5 cy5Var = this.c;
+        zy2 zy2Var = zy2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        i3f.b(obj);
+                    } else {
+                        nmb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    i3f.b(obj);
+                    lo4 data = cy5Var.c.a.getData();
+                    this.b = true;
+                    obj = ose.b(data, this);
+                    if (obj == zy2Var) {
+                        return zy2Var;
+                    }
+                }
+                cn7 cn7Var = (cn7) obj;
+                if (cn7Var != null) {
+                    mo8Var.getClass();
+                    Object obj2 = cn7Var.a.get(mo8Var);
+                    if (obj2 instanceof byte[]) {
+                        byte[] bArr = (byte[]) obj2;
+                        obj2 = Arrays.copyOf(bArr, bArr.length);
+                    }
+                    if (obj2 != null) {
+                        return obj2;
+                    }
+                    return l;
+                }
+                return l;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        i3f.b(obj);
+                        return obj;
+                    }
+                    nmb.g("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                i3f.b(obj);
+                ko8 ko8Var = cy5Var.c;
+                by5 by5Var = new by5(mo8Var, l, null);
+                this.b = true;
+                Object a = ko8Var.a(new jo8(by5Var, null, (byte) 1), this);
+                if (a == zy2Var) {
+                    return zy2Var;
+                }
+                return a;
         }
-        if (by5Var.getPaddingTop() != i3) {
-            fy5Var.t1 = true;
-            by5Var.setPadding(0, i3, 0, 0);
-            fy5Var.t1 = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.a.J && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.a.t1) {
-            return;
-        }
-        super.requestLayout();
     }
 }

@@ -1,34 +1,47 @@
 package defpackage;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class vv4 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+public final class vv4 extends View {
+    public int a;
+    public final yv4 b;
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (matcher.find()) {
-            try {
-                String group = matcher.group(1);
-                String str2 = egc.a;
-                int parseInt = Integer.parseInt(group, 16);
-                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-                if (parseInt > 0 || parseInt2 > 0) {
-                    this.a = parseInt;
-                    this.b = parseInt2;
-                    return true;
-                }
-                return false;
-            } catch (NumberFormatException unused) {
-                return false;
-            }
-        }
-        return false;
+    public vv4(yv4 yv4Var, Context context) {
+        super(context);
+        this.b = yv4Var;
     }
 
-    public final void b(defpackage.fi7 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vv4.b(fi7):void");
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        yv4 yv4Var = this.b;
+        lr0 lr0Var = yv4Var.e;
+        ArrayList arrayList = yv4Var.c0;
+        int size = View.MeasureSpec.getSize(i);
+        int i5 = this.a;
+        if (i5 == -1) {
+            if (yv4Var.f0 == yv4.m0) {
+                i3 = arrayList.size();
+            } else {
+                List list = yv4Var.g0;
+                if (list != null) {
+                    int size2 = list.size() + (yv4Var.d0 ? 1 : 0);
+                    if (yv4Var.e0) {
+                        i4 = arrayList.size();
+                    } else {
+                        i4 = 0;
+                    }
+                    i3 = i4 + size2;
+                } else {
+                    i3 = 0;
+                }
+            }
+            setMeasuredDimension(size, Math.max(0, (gl.q.y - gl.M(62.0f)) - (((int) (((int) (size / lr0Var.J)) * yv4Var.P)) * ((int) Math.ceil(i3 / lr0Var.J)))));
+            return;
+        }
+        setMeasuredDimension(size, i5);
     }
 }

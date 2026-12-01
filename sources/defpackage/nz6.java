@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-public class nz6 extends jz6 {
-    @Override
-    public final x07 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        ?? obj = new Object();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName != null) {
-            if (!TextUtils.isEmpty(packageName)) {
-                obj.a = new b17(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-                return obj;
-            }
-            wd6.i("packageName should be nonempty");
-            return null;
+import android.media.MediaRoute2Info;
+import java.util.Set;
+public abstract class nz6 {
+    public static void a(MediaRoute2Info.Builder builder, hy6 hy6Var) {
+        if (hy6Var.a.getBoolean("isVisibilityPublic", true)) {
+            builder.setVisibilityPublic();
+        } else {
+            builder.setVisibilityRestricted(hy6Var.a());
         }
-        p4d.j("package shouldn't be null");
-        return null;
     }
 
-    @Override
-    public final void e(x07 x07Var) {
+    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getDeduplicationIds();
+    }
+
+    public static int c(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getType();
+    }
+
+    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
+        builder.setDeduplicationIds(set);
+    }
+
+    public static void e(MediaRoute2Info.Builder builder, int i) {
+        builder.setType(i);
     }
 }

@@ -1,62 +1,128 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class d89 extends FrameLayout {
-    public final e a;
-    public final View b;
-    public final boolean c;
-    public final a77 d;
-    public final cv1 e;
-    public final int f;
-    public final int h;
-    public final boolean n;
-    public final float r;
-    public final float s;
-    public final float w;
-    public final k89 x;
-    public final g89 y;
+import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class d89 {
+    public final ImageReceiver a;
+    public vl b;
+    public k99 e;
+    public View f;
+    public boolean g;
+    public boolean i;
+    public int j;
+    public PorterDuffColorFilter k;
+    public final Rect c = new Rect();
+    public final int d = yfc.t0;
+    public float h = 1.0f;
 
-    public d89(g89 g89Var, Context context, e eVar, View view, boolean z, a77 a77Var, cv1 cv1Var, int i, int i2, boolean z2, float f, float f2, float f3, k89 k89Var) {
-        super(context);
-        this.y = g89Var;
-        this.a = eVar;
-        this.b = view;
-        this.c = z;
-        this.d = a77Var;
-        this.e = cv1Var;
-        this.f = i;
-        this.h = i2;
-        this.n = z2;
-        this.r = f;
-        this.s = f2;
-        this.w = f3;
-        this.x = k89Var;
+    public d89(View view) {
+        this.f = view;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.A1 = true;
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d89.dispatchDraw(android.graphics.Canvas):void");
+    public final void a(Canvas canvas) {
+        vl vlVar = this.b;
+        Rect rect = this.c;
+        if (vlVar != null) {
+            ml mlVar = vlVar.k;
+            if (mlVar != null) {
+                mlVar.q0((int) (rect.width() * 0.1f));
+            }
+            this.b.setColorFilter(this.k);
+            this.b.setBounds(rect);
+            this.b.setAlpha((int) (this.h * 255.0f));
+            this.b.draw(canvas);
+            return;
+        }
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(rect.left, rect.top, rect.width(), rect.height());
+        imageReceiver.setAlpha(this.h);
+        imageReceiver.h(canvas, null);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        ArrayList arrayList = this.y.x;
-        super.onAttachedToWindow();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((f89) arrayList.get(i)).a.I();
+    public final void b(boolean z) {
+        this.g = z;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.I();
+            vl vlVar = this.b;
+            if (vlVar != null) {
+                vlVar.b(this.f);
+                return;
+            }
+            return;
+        }
+        imageReceiver.K();
+        vl vlVar2 = this.b;
+        if (vlVar2 != null) {
+            vlVar2.o(this.f);
         }
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        ArrayList arrayList = this.y.x;
-        super.onDetachedFromWindow();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((f89) arrayList.get(i)).a.K();
+    public final void c(Rect rect) {
+        this.c.set(rect);
+    }
+
+    public final void d(int i) {
+        if (this.j != i) {
+            this.j = i;
+            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
+            View view = this.f;
+            if (view != null) {
+                view.invalidate();
+            }
+        }
+    }
+
+    public final void e(k99 k99Var) {
+        String str;
+        int i;
+        if (!Objects.equals(this.e, k99Var)) {
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.f();
+            vl vlVar = this.b;
+            if (vlVar != null) {
+                vlVar.o(this.f);
+                this.b = null;
+            }
+            this.e = k99Var;
+            boolean z = this.i;
+            if (z) {
+                str = "60_60_firstframe";
+            } else {
+                str = "60_60";
+            }
+            if (k99Var.f != null) {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) nv6.d0(this.d).r.get(k99Var.f);
+                if (tL_availableReaction != null) {
+                    imageReceiver.Z(iq5.b(tL_availableReaction.select_animation), str, null, null, rq3.f(tL_availableReaction.select_animation, zsb.m6, 0.2f, null), 0L, "tgs", k99Var, 0);
+                    return;
+                }
+                return;
+            }
+            if (z) {
+                i = 13;
+            } else {
+                i = 1;
+            }
+            vl vlVar2 = new vl(i, yfc.t0, k99Var.g);
+            this.b = vlVar2;
+            if (this.g) {
+                vlVar2.b(this.f);
+            }
+            vl vlVar3 = this.b;
+            this.j = -16777216;
+            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
+            this.k = porterDuffColorFilter;
+            vlVar3.setColorFilter(porterDuffColorFilter);
         }
     }
 }

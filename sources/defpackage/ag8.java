@@ -1,56 +1,74 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.ui.PhotoViewer;
-public final class ag8 extends q6b {
-    private final Path t0;
-    public boolean u0;
-    public final mm v0;
-    public final PhotoViewer w0;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public final class ag8 extends rc9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    public ag8(PhotoViewer photoViewer) {
-        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
-        this.w0 = photoViewer;
-        this.t0 = new Path();
-        this.v0 = new mm(this, 0L, 420L, v43.h);
-    }
-
-    public final void m(boolean z, boolean z2) {
-        this.u0 = z;
-        if (!z2) {
-            this.v0.f(z, true);
-        }
-        invalidate();
+    public ag8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        this.t0.rewind();
-        Path.Direction direction = Path.Direction.CW;
-        this.t0.addRoundRect(this.n0, hl.M(this.r0), hl.M(this.r0), direction);
-        canvas.clipPath(this.t0);
-        canvas.translate(-getX(), -getY());
-        PhotoViewer photoViewer = this.w0;
-        if (this == photoViewer.u5 || this == photoViewer.v5) {
-            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
+    public final PointF a(int i) {
+        gc9 gc9Var = this.c;
+        if (gc9Var instanceof a86) {
+            return ((a86) gc9Var).D0(i);
         }
-        photoViewer.P(canvas, this.m0, -13948117, 855638016, false, true, false);
-        float d = this.v0.d(this.u0);
-        if (d > 0.0f) {
-            canvas.drawColor(xrb.p1(d, -1));
-        }
-        setTextColor(fn2.f(d, -1, -16777216));
-        canvas.restore();
-        super.onDraw(canvas);
+        return null;
     }
 
     @Override
-    public final void onDrawForeground(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.t0);
-        super.onDrawForeground(canvas);
-        canvas.restore();
+    public final void d(int i, int i2, qc9 qc9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        int i5 = 0;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i6 = this.m;
+        int i7 = i6 - i2;
+        if (i6 * i7 > 0) {
+            i5 = i7;
+        }
+        this.m = i5;
+        if (i4 == 0 && i5 == 0) {
+            PointF a = a(this.a);
+            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+                rc9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                qc9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+                return;
+            }
+            qc9Var.d = this.a;
+            h();
+        }
+    }
+
+    @Override
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    @Override
+    public final void g(android.view.View r8, defpackage.qc9 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ag8.g(android.view.View, qc9):void");
+    }
+
+    @Override
+    public final void e() {
     }
 }

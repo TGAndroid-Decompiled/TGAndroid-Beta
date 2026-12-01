@@ -1,29 +1,44 @@
 package defpackage;
-public final class li0 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
 
-    public li0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
+import java.util.concurrent.atomic.AtomicInteger;
+public final class li0 implements Runnable {
+    public final byte a;
+    public final AtomicInteger b;
+    public final AtomicInteger c;
+    public final gv6 d;
+
+    public li0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, gv6 gv6Var, byte b) {
+        this.a = b;
+        this.b = atomicInteger;
+        this.c = atomicInteger2;
+        this.d = gv6Var;
     }
 
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 < j5 && j2 + 1 < j3) {
-            long j7 = ((float) (j - j2)) * (((float) (j5 - j4)) / ((float) (j3 - j2)));
-            return egc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        gv6 gv6Var = this.d;
+        AtomicInteger atomicInteger = this.c;
+        AtomicInteger atomicInteger2 = this.b;
+        switch (b) {
+            case 0:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && gv6Var != null) {
+                    gv6Var.run();
+                    return;
+                }
+                return;
+            case 1:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && gv6Var != null) {
+                    gv6Var.run();
+                    return;
+                }
+                return;
+            default:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && gv6Var != null) {
+                    gv6Var.run();
+                    return;
+                }
+                return;
         }
-        return j4;
     }
 }

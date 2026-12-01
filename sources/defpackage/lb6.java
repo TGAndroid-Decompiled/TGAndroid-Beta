@@ -1,19 +1,36 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class lb6 implements Comparator {
-    public final byte a;
+import java.io.Serializable;
+import java.util.AbstractSequentialList;
+import java.util.List;
+import java.util.ListIterator;
+public final class lb6 extends AbstractSequentialList implements Serializable {
+    public final List a;
+    public final cu4 b;
 
-    public lb6(byte b) {
-        this.a = b;
+    public lb6(List list, cu4 cu4Var) {
+        list.getClass();
+        this.a = list;
+        this.b = cu4Var;
     }
 
     @Override
-    public final int compare(java.lang.Object r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb6.compare(java.lang.Object, java.lang.Object):int");
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
     }
 
-    public lb6(ef7 ef7Var, byte b) {
-        this.a = b;
+    @Override
+    public final ListIterator listIterator(int i) {
+        return new jb6(this, this.a.listIterator(i), (byte) 1);
+    }
+
+    @Override
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
     }
 }

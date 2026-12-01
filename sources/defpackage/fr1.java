@@ -1,36 +1,31 @@
 package defpackage;
+public final class fr1 implements o7, yt1 {
+    public final ov1 a;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class fr1 extends z1c {
-    public final cv1 e;
-
-    public fr1(cv1 cv1Var, Context context, int i, trb trbVar) {
-        super(i, trbVar, context);
-        this.e = cv1Var;
+    public fr1(ov1 ov1Var) {
+        this.a = ov1Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            cv1 cv1Var = this.e;
-            aVar = ((e) cv1Var).actionBar;
-            if (!aVar.y() && !cv1Var.a8()) {
-                return super.onTouchEvent(motionEvent);
-            }
-            return false;
-        }
-        return false;
+    public final void h(String str) {
+        this.a.ra(str, false);
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
+    public final void h2() {
+        cz9.d(new dm1(this.a, (byte) 0));
+    }
+
+    @Override
+    public final void m(int i) {
+        this.a.J(i, 0, 0, 0, true, true);
+    }
+
+    @Override
+    public final void z0() {
+    }
+
+    @Override
+    public final void b(boolean z, boolean z2) {
     }
 }

@@ -1,31 +1,38 @@
 package defpackage;
-public final class ax8 implements Runnable {
-    public final byte a;
-    public final px8 b;
-    public final int c;
 
-    public ax8(px8 px8Var, int i, byte b) {
-        this.a = b;
-        this.b = px8Var;
-        this.c = i;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class ax8 implements nq5 {
+    public final Runnable[] a;
+
+    public ax8(Runnable[] runnableArr) {
+        this.a = runnableArr;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        px8 px8Var = this.b;
-        switch (b) {
-            case 0:
-                px8Var.f.scrollBy(0, i);
-                return;
-            default:
-                wa waVar = px8Var.f;
-                if (waVar != null) {
-                    waVar.setSpanCount(i);
-                    return;
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.B()) {
+            Runnable[] runnableArr = this.a;
+            if (runnableArr[0] != null) {
+                o69 y = imageReceiver.y();
+                if (y == null) {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                } else if (y.t()) {
+                    y.B0 = new xi8(runnableArr, (byte) 18);
+                } else {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
                 }
-                return;
+            }
         }
+    }
+
+    @Override
+    public final void L(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void B0(int i, Drawable drawable) {
     }
 }

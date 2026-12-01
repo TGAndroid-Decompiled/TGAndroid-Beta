@@ -1,14 +1,19 @@
 package defpackage;
+public final class rh7 implements Runnable {
+    public final byte a;
+    public final ui7 b;
+    public final long c;
+    public final boolean d;
 
-import org.telegram.tgnet.TLRPC;
-public final class rh7 {
-    public final long a;
-    public final TLRPC.TL_messageReactions b;
-    public final TLRPC.TL_messageReactions c;
+    public rh7(ui7 ui7Var, long j, boolean z, byte b) {
+        this.a = b;
+        this.b = ui7Var;
+        this.c = j;
+        this.d = z;
+    }
 
-    public rh7(long j, TLRPC.Message message, TLRPC.Message message2) {
-        this.a = a77.Q1(j, message2);
-        this.b = message.reactions;
-        this.c = message2.reactions;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rh7.run():void");
     }
 }

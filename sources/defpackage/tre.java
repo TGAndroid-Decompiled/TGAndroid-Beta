@@ -1,11 +1,4 @@
 package defpackage;
-public final class tre {
-    public static final s9 a;
-
-    static {
-        int i = srd.r;
-        Object[] objArr = bvd.F;
-        new fwd("FIDO");
-        a = new s9(Boolean.FALSE);
-    }
+public interface tre {
+    byte[] b(int i, int i2, byte[] bArr);
 }

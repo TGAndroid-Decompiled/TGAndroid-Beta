@@ -1,14 +1,18 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class x0d extends FrameLayout implements qrb {
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.a7));
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class x0d {
+    public final pl5 a;
+    public final String b;
+    public String c;
+    public final ArrayList d = new ArrayList();
+    public TLRPC.Document e;
+    public Object f;
+    public boolean g;
 
-    @Override
-    public final void updateColors() {
+    public x0d(pl5 pl5Var, String str) {
+        this.a = pl5Var;
+        this.b = str;
     }
 }

@@ -1,35 +1,72 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class sm0 implements Runnable {
-    public final byte a = 0;
-    public final TLRPC.Chat b;
-
-    public sm0(sya syaVar, TLRPC.Chat chat) {
-        this.b = chat;
-    }
+public final class sm0 implements i06 {
+    public static final sm0 a = new Object();
+    public static final cr8 b = new cr8("kotlin.Boolean", br8.b);
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Chat chat = this.b;
-        switch (b) {
-            case 0:
-                if (chat != null) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    LaunchActivity.Q().showAsSheet(new lo0(-chat.id), obj);
-                    return;
-                }
-                return;
-            default:
-                sya.h2(q5b.d0(chat, true));
-                return;
+    public final void b(m30 m30Var, Object obj) {
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        if (m30Var.a) {
+            m30Var.k(String.valueOf(booleanValue));
+        } else {
+            ((kk1) ((z31) m30Var.b).c).c(String.valueOf(booleanValue));
         }
     }
 
-    public sm0(TLRPC.Chat chat) {
-        this.b = chat;
+    @Override
+    public final Object c(mqf mqfVar) {
+        boolean z;
+        boolean z2;
+        d7c d7cVar = (d7c) mqfVar.d;
+        int t = d7cVar.t();
+        String str = (String) d7cVar.f;
+        if (t != str.length()) {
+            if (str.charAt(t) == '\"') {
+                t++;
+                z = true;
+            } else {
+                z = false;
+            }
+            int r = d7cVar.r(t);
+            if (r < str.length() && r != -1) {
+                int i = r + 1;
+                int charAt = str.charAt(r) | ' ';
+                if (charAt != 102) {
+                    if (charAt == 116) {
+                        d7cVar.f(i, "rue");
+                        z2 = true;
+                    } else {
+                        d7c.m(d7cVar, "Expected valid boolean literal prefix, but had '" + d7cVar.k() + '\'', 0, 6);
+                        throw null;
+                    }
+                } else {
+                    d7cVar.f(i, "alse");
+                    z2 = false;
+                }
+                if (z) {
+                    if (d7cVar.b != str.length()) {
+                        if (str.charAt(d7cVar.b) == '\"') {
+                            d7cVar.b++;
+                        } else {
+                            d7c.m(d7cVar, "Expected closing quotation mark", 0, 6);
+                            throw null;
+                        }
+                    } else {
+                        d7c.m(d7cVar, "EOF", 0, 6);
+                        throw null;
+                    }
+                }
+                return Boolean.valueOf(z2);
+            }
+            d7c.m(d7cVar, "EOF", 0, 6);
+            throw null;
+        }
+        d7c.m(d7cVar, "EOF", 0, 6);
+        throw null;
+    }
+
+    @Override
+    public final ida d() {
+        return b;
     }
 }

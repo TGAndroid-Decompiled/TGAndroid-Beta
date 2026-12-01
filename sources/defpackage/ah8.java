@@ -1,8 +1,10 @@
 package defpackage;
-public final class ah8 {
-    public final boolean a;
 
-    public ah8(boolean z) {
-        this.a = z;
-    }
+import android.view.animation.DecelerateInterpolator;
+public final class ah8 {
+    public static final ah8 e = new ah8();
+    public DecelerateInterpolator b;
+    public short a = 200;
+    public boolean c = true;
+    public boolean d = true;
 }

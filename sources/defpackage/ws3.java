@@ -1,14 +1,18 @@
 package defpackage;
-public final class ws3 {
-    public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
 
-    public ws3(int i, boolean z, byte[] bArr, byte[] bArr2) {
-        this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
-    }
+import android.os.Looper;
+public interface ws3 {
+    public static final iof u = new iof((byte) 18);
+
+    void a();
+
+    qs3 c(ts3 ts3Var, jq4 jq4Var);
+
+    vs3 f(ts3 ts3Var, jq4 jq4Var);
+
+    void release();
+
+    void w(Looper looper, uk8 uk8Var);
+
+    int x(jq4 jq4Var);
 }

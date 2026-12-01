@@ -1,58 +1,39 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class a05 implements e15, o05 {
-    public final int a;
-    public final b05 b;
+import android.content.Context;
+import android.view.View;
+public final class a05 extends tza {
+    public final byte u3 = 0;
+    public final zy0 v3;
 
-    public a05(b05 b05Var, int i) {
-        this.b = b05Var;
-        this.a = i;
+    public a05(m05 m05Var, Context context, int i, long j, vsb vsbVar) {
+        super(context, i, j, vsbVar, null);
+        this.v3 = m05Var;
     }
 
     @Override
-    public final int a() {
-        boolean c = se4.c(this.a);
-        b05 b05Var = this.b;
-        if (c) {
-            return b05Var.s;
+    public final int K() {
+        switch (this.u3) {
+            case 1:
+                return ((tza) this.v3).K();
+            default:
+                return super.K();
         }
-        return b05Var.q;
     }
 
     @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        this.b.b(this.a, canvas, rectF, i, f, f2);
-    }
-
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.c(canvas, this.a, f, f2, f3, f4);
-    }
-
-    @Override
-    public final int f() {
-        boolean c = se4.c(this.a);
-        b05 b05Var = this.b;
-        if (c) {
-            return b05Var.n;
+    public final p31 j() {
+        switch (this.u3) {
+            case 0:
+                m05 m05Var = (m05) this.v3;
+                return new p31(m05Var.c, m05Var.H0);
+            default:
+                return super.j();
         }
-        return b05Var.m;
     }
 
-    @Override
-    public final int g() {
-        boolean c = se4.c(this.a);
-        b05 b05Var = this.b;
-        if (c) {
-            return b05Var.r;
-        }
-        return b05Var.p;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
+    public a05(tza tzaVar, Context context, int i, long j, vsb vsbVar, View view) {
+        super(context, i, j, vsbVar, view);
+        this.v3 = tzaVar;
     }
 }

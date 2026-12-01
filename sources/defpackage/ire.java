@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class ire {
-    public static final java.io.Serializable a(defpackage.on4 r4, defpackage.pn4 r5, defpackage.kx2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ire.a(on4, pn4, kx2):java.io.Serializable");
+public final class ire implements dv7 {
+    public static final ire a = new Object();
+
+    static {
+        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,55 +1,36 @@
 package defpackage;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class r88 implements p32 {
-    public final t98 a;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RTCStatsCollectorCallback;
+public final class r88 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final RTCStatsCollectorCallback c;
 
-    public r88(t98 t98Var) {
-        this.a = t98Var;
+    public r88(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = rTCStatsCollectorCallback;
     }
 
     @Override
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        boolean z3;
-        t98 t98Var = this.a;
-        TL_stories.StoryItem storyItem = t98Var.E1.a;
-        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            accountInstance = t98Var.getAccountInstance();
-            kba.U(i, t98Var.r1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
-            if (j2 <= 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            t98Var.a0(z3);
-        }
-    }
-
-    @Override
-    public final void y() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-            intent.setType("*/*");
-            e eVar = this.a.z0.f;
-            if (eVar.getParentActivity() == null) {
+    public final void run(long j) {
+        byte b = this.a;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
                 return;
-            }
-            eVar.getParentActivity().startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            ed4.g(e, true);
+            default:
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                return;
         }
     }
 
     @Override
-    public final void R() {
-    }
-
-    @Override
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
+    public final void run() {
+        this.b.lambda$getStats$33(this.c);
     }
 }

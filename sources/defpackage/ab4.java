@@ -1,61 +1,192 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class ab4 implements Continuation, NativeLifecycleLock.NativePointerCallable, xbb {
-    public final byte a;
-    public final String b;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class ab4 extends TextView implements ssb {
+    public tl a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public ValueAnimator e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public int s;
+    public final bb4 w;
 
-    public ab4(km2 km2Var, String str) {
-        this.a = (byte) 2;
-        this.b = str;
+    public ab4(bb4 bb4Var, Context context) {
+        super(context);
+        this.w = bb4Var;
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.d = new RectF();
+        this.h = -1.0f;
+        int M = gl.M(14.0f);
+        int p1 = zsb.p1(0.25f, zsb.v0(zsb.n6, bb4Var.a));
+        setForeground(zsb.i0(M, M, M, M, 0, p1, p1));
     }
 
-    @Override
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
+    public final void a(boolean z, boolean z2) {
+        if (z2 && isSelected() == z) {
+            return;
+        }
+        setSelected(z);
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f = 0.0f;
+        if (!z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            this.f = f;
+            b();
+            invalidate();
+            return;
+        }
+        float f2 = this.f;
+        if (z) {
+            f = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e = ofFloat;
+        ofFloat.setDuration(280L);
+        this.e.setInterpolator(q53.h);
+        this.e.addUpdateListener(new ts1(this, (byte) 29));
+        this.e.start();
     }
 
-    @Override
-    public final Bitmap h(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 1:
-                if (task.isSuccessful()) {
-                    String str2 = (String) task.getResult();
-                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
-                        return str;
-                    }
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                throw new ExecutionException(task.getException());
-            default:
-                if (!task.isSuccessful()) {
-                    return Tasks.forException(km2.p(task));
-                }
-                return Tasks.forResult(new Pair((String) task.getResult(), str));
+    public final void b() {
+        this.r = true;
+        int i = zsb.n6;
+        vsb vsbVar = this.w.a;
+        int f = yn2.f(this.f, zsb.v0(i, vsbVar), zsb.v0(zsb.Ji, vsbVar));
+        if (getCurrentTextColor() != f) {
+            setTextColor(f);
         }
     }
 
-    public ab4(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        tl tlVar = this.a;
+        if (tlVar != null) {
+            tlVar.a();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        float f;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (isSelected()) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.f = f;
+        b();
+        tl tlVar = this.a;
+        if (tlVar != null) {
+            tlVar.b();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        int i = zsb.n6;
+        vsb vsbVar = this.w.a;
+        int v0 = zsb.v0(i, vsbVar);
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.c.rewind();
+        Path.Direction direction = Path.Direction.CW;
+        this.c.addRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), direction);
+        canvas.save();
+        canvas.clipPath(this.c);
+        int p1 = zsb.p1(0.1f, v0);
+        Paint paint = this.b;
+        paint.setColor(p1);
+        canvas.drawRect(rectF, paint);
+        if (this.f > 0.0f) {
+            float f2 = this.h;
+            if (f2 < 0.0f) {
+                f2 = getWidth() / 2.0f;
+            }
+            if (this.h < 0.0f) {
+                f = getHeight() / 2.0f;
+            } else {
+                f = this.n;
+            }
+            this.c.rewind();
+            this.c.addCircle(f2, f, ((float) Math.hypot(Math.max(f2, getWidth() - f2), Math.max(f, getHeight() - f))) * this.f, direction);
+            canvas.clipPath(this.c);
+            paint.setColor(zsb.v0(zsb.Fi, vsbVar));
+            canvas.drawRect(rectF, paint);
+        }
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(isSelected());
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.h = motionEvent.getX();
+            this.n = motionEvent.getY();
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.r) {
+                b();
+            }
+            int p1 = zsb.p1(0.25f, zsb.v0(zsb.n6, this.w.a));
+            if (p1 != this.s) {
+                this.s = p1;
+                zsb.F1(getForeground(), p1, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.a && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

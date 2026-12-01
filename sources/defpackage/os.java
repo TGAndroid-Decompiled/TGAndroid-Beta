@@ -1,118 +1,116 @@
 package defpackage;
 
-import java.util.Iterator;
+import j$.util.Map;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Map;
-public final class os implements Iterator, Map.Entry {
-    public int a;
-    public int b = -1;
-    public boolean c;
-    public final ps d;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class os extends rqa implements Map, j$.util.Map {
+    public ks d;
+    public ms e;
+    public is f;
 
-    public os(ps psVar) {
-        this.d = psVar;
-        this.a = psVar.c - 1;
+    @Override
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this.c) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                int i = this.b;
-                ps psVar = this.d;
-                if (xt5.a(key, psVar.f(i)) && xt5.a(entry.getValue(), psVar.i(this.b))) {
-                    return true;
-                }
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final Set entrySet() {
+        ks ksVar = this.d;
+        if (ksVar == null) {
+            ks ksVar2 = new ks(this, (byte) 0);
+            this.d = ksVar2;
+            return ksVar2;
+        }
+        return ksVar;
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    public final boolean j(Collection collection) {
+        for (Object obj : collection) {
+            if (!super.containsKey(obj)) {
+                return false;
             }
-            return false;
         }
-        llb.g("This container does not support retaining Map.Entry objects");
-        return false;
+        return true;
     }
 
-    @Override
-    public final Object getKey() {
-        if (this.c) {
-            return this.d.f(this.b);
+    public final boolean k(Collection collection) {
+        int i = this.c;
+        for (Object obj : collection) {
+            super.remove(obj);
         }
-        llb.g("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override
-    public final Object getValue() {
-        if (this.c) {
-            return this.d.i(this.b);
-        }
-        llb.g("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
+        if (i != this.c) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        if (this.c) {
-            int i2 = this.b;
-            ps psVar = this.d;
-            Object f = psVar.f(i2);
-            Object i3 = psVar.i(this.b);
-            if (f == null) {
-                hashCode = 0;
-            } else {
-                hashCode = f.hashCode();
-            }
-            if (i3 != null) {
-                i = i3.hashCode();
-            }
-            return hashCode ^ i;
+    public final Set keySet() {
+        ms msVar = this.e;
+        if (msVar == null) {
+            ms msVar2 = new ms(this);
+            this.e = msVar2;
+            return msVar2;
         }
-        llb.g("This container does not support retaining Map.Entry objects");
-        return 0;
+        return msVar;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b++;
-            this.c = true;
-            return this;
-        }
-        d85.m();
-        return null;
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
     }
 
     @Override
-    public final void remove() {
-        if (this.c) {
-            this.d.g(this.b);
-            this.b--;
-            this.a--;
-            this.c = false;
+    public final void putAll(java.util.Map map) {
+        int size = map.size() + this.c;
+        int i = this.c;
+        int[] iArr = this.a;
+        if (iArr.length < size) {
+            this.a = Arrays.copyOf(iArr, size);
+            this.b = Arrays.copyOf(this.b, size << 1);
+        }
+        if (this.c == i) {
+            for (Map.Entry entry : map.entrySet()) {
+                put(entry.getKey(), entry.getValue());
+            }
             return;
         }
-        llb.c();
+        ag.b();
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        if (this.c) {
-            return this.d.h(this.b, obj);
-        }
-        llb.g("This container does not support retaining Map.Entry objects");
-        return null;
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
     }
 
-    public final String toString() {
-        return getKey() + "=" + getValue();
+    @Override
+    public final Collection values() {
+        is isVar = this.f;
+        if (isVar == null) {
+            is isVar2 = new is(this);
+            this.f = isVar2;
+            return isVar2;
+        }
+        return isVar;
     }
 }

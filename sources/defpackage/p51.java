@@ -1,28 +1,42 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.IBinder;
-import java.util.UUID;
-public abstract class p51 {
-    public static final int a;
-    public static final UUID b;
-    public static final UUID c;
-    public static final UUID d;
-    public static final UUID e;
-    public static final UUID f;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class p51 extends iy7 implements Serializable {
+    public final cu4 a;
+    public final iy7 b;
 
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 30) {
-            i = IBinder.getSuggestedMaxIpcSizeBytes();
-        } else {
-            i = 65536;
+    public p51(cu4 cu4Var, iy7 iy7Var) {
+        this.a = cu4Var;
+        this.b = iy7Var;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        cu4 cu4Var = this.a;
+        return this.b.compare(cu4Var.apply(obj), cu4Var.apply(obj2));
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof p51) {
+                p51 p51Var = (p51) obj;
+                if (this.a.equals(p51Var.a) && this.b.equals(p51Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        a = i;
-        b = new UUID(0L, 0L);
-        c = new UUID(1186680826959645954L, -5988876978535335093L);
-        d = new UUID(-2129748144642739255L, 8654423357094679310L);
-        e = new UUID(-1301668207276963122L, -6645017420763422227L);
-        f = new UUID(-7348484286925749626L, -6083546864340672619L);
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

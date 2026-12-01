@@ -1,58 +1,36 @@
 package defpackage;
-
-import android.os.Build;
-import java.util.Locale;
-public abstract class d11 {
-    public static final int a = 0;
-
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            foa.f(30);
-            foa.f(31);
-            foa.f(33);
-            foa.f(1000000);
-        }
+public final class d11 extends h11 {
+    @Override
+    public final float a() {
+        return 1.0f;
     }
 
-    public static final boolean a() {
-        Integer num;
-        Integer num2 = 0;
-        int i = Build.VERSION.SDK_INT;
-        if (i < 33) {
-            if (i >= 32) {
-                String str = Build.VERSION.CODENAME;
-                str.getClass();
-                if (!"REL".equals(str)) {
-                    Locale locale = Locale.ROOT;
-                    String upperCase = str.toUpperCase(locale);
-                    upperCase.getClass();
-                    if (upperCase.equals("BAKLAVA")) {
-                        num = num2;
-                    } else {
-                        num = null;
-                    }
-                    String upperCase2 = "Tiramisu".toUpperCase(locale);
-                    upperCase2.getClass();
-                    if (!upperCase2.equals("BAKLAVA")) {
-                        num2 = null;
-                    }
-                    if (num != null) {
-                        if (num2 == null || num.intValue() >= num2.intValue()) {
-                            return true;
-                        }
-                    } else if (num2 == null) {
-                        String upperCase3 = str.toUpperCase(locale);
-                        upperCase3.getClass();
-                        String upperCase4 = "Tiramisu".toUpperCase(locale);
-                        upperCase4.getClass();
-                        if (upperCase3.compareTo(upperCase4) >= 0) {
-                            return true;
-                        }
-                    }
+    @Override
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624130;
+    }
+
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
                 }
+                return "brush";
             }
-            return false;
+            return "compositeWithMaskEraser";
         }
-        return true;
+        return "blitWithMaskEraser";
     }
 }

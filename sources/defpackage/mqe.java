@@ -1,82 +1,178 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.view.GestureDetector;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
-public abstract class mqe {
-    public static mm4 a;
+import java.io.ByteArrayInputStream;
+import java.io.Closeable;
+import java.io.EOFException;
+import java.util.ArrayDeque;
+public final class mqe implements Closeable {
+    public final ByteArrayInputStream a;
+    public xic b;
+    public final byte[] c = new byte[8];
+    public final gge d;
 
-    public static void a(LaunchActivity launchActivity, boolean z, boolean z2) {
-        boolean z3;
-        mm4 mm4Var = a;
-        if (mm4Var != null) {
-            z3 = true;
+    public mqe(ByteArrayInputStream byteArrayInputStream) {
+        ?? obj = new Object();
+        obj.a = new ArrayDeque(16);
+        this.d = obj;
+        this.a = byteArrayInputStream;
+    }
+
+    public final long a() {
+        h(Byte.MIN_VALUE);
+        g();
+        long f = f();
+        int i = (f > 0L ? 1 : (f == 0L ? 0 : -1));
+        if (i >= 0) {
+            if (i > 0) {
+                ((ArrayDeque) this.d.a).push(Long.valueOf(f));
+            }
+            return f;
+        }
+        hic.f("the maximum supported array length is 9223372036854775807");
+        return 0L;
+    }
+
+    public final long b() {
+        boolean z;
+        d();
+        byte b = this.b.a;
+        if (b == 0) {
+            z = true;
+        } else if (b == 32) {
+            z = false;
         } else {
-            z3 = false;
+            nmb.g(jm9.j((b >> 5) & 7, "expected major type 0 or 1 but found "));
+            return 0L;
         }
-        if (z != z3) {
+        long f = f();
+        if (f >= 0) {
             if (z) {
-                ?? frameLayout = new FrameLayout(launchActivity);
-                frameLayout.r = new hm4(frameLayout, (byte) 3);
-                frameLayout.F = new ArrayList();
-                km4 km4Var = new km4(frameLayout);
-                frameLayout.e = launchActivity.getSharedPreferences("floating_debug", 0);
-                frameLayout.G = ViewConfiguration.get(launchActivity).getScaledTouchSlop();
-                bj4 bj4Var = new bj4(launchActivity, km4Var);
-                ((GestureDetector) bj4Var.b).setIsLongpressEnabled(false);
-                st stVar = new st(frameLayout, launchActivity, bj4Var, (byte) 14);
-                frameLayout.a = stVar;
-                ImageView imageView = new ImageView(launchActivity);
-                imageView.setImageResource(2131231041);
-                vsb.s(imageView, xrb.O9, null, PorterDuff.Mode.SRC_IN);
-                stVar.addView(imageView);
-                stVar.setVisibility(8);
-                frameLayout.addView(stVar, rwe.c(56.0f, 56));
-                LinearLayout linearLayout = new LinearLayout(launchActivity);
-                frameLayout.x = linearLayout;
-                linearLayout.setOrientation(1);
-                linearLayout.setVisibility(8);
-                TextView textView = new TextView(launchActivity);
-                frameLayout.y = textView;
-                textView.setTextSize(1, 20.0f);
-                textView.setText(xd6.M0(2131751603, null));
-                textView.setTypeface(hl.o());
-                textView.setPadding(hl.M(24.0f), hl.M(19.0f), hl.M(24.0f), hl.M(19.0f));
-                linearLayout.addView(textView, rwe.o(-1, -2));
-                ra9 ra9Var = new ra9(launchActivity, null);
-                frameLayout.E = ra9Var;
-                ra9Var.setLayoutManager(new e76());
-                ra9Var.setAdapter(new s20((mm4) frameLayout, launchActivity));
-                ra9Var.setOnItemClickListener(new di4(frameLayout, (byte) 1));
-                linearLayout.addView(ra9Var, rwe.l(1.0f, -1, 0));
-                frameLayout.addView(linearLayout, rwe.d(-1, -1.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
-                frameLayout.d();
-                frameLayout.setFitsSystemWindows(true);
-                frameLayout.setWillNotDraw(false);
-                a = frameLayout;
-                launchActivity.v0.addView((View) frameLayout, new FrameLayout.LayoutParams(-1, -1));
-                mm4 mm4Var2 = a;
-                mm4Var2.a.setVisibility(0);
-                pta ptaVar = new pta(new yl4(0.0f));
-                ptaVar.m = dp1.j(1000.0f, 750.0f, 0.75f);
-                ptaVar.b(new h10(mm4Var2, (byte) 5));
-                ptaVar.h();
-            } else {
-                mm4Var.getClass();
-                launchActivity.v0.removeView(a);
-                a = null;
+                return f;
             }
-            if (z2) {
-                qia.t1 = z;
-                qia.x();
+            return ~f;
+        }
+        hic.f("the maximum supported unsigned/negative integer is 9223372036854775807");
+        return 0L;
+    }
+
+    public final long c() {
+        h((byte) -96);
+        g();
+        long f = f();
+        int i = (f > 0L ? 1 : (f == 0L ? 0 : -1));
+        if (i >= 0 && f <= 4611686018427387903L) {
+            if (i > 0) {
+                ((ArrayDeque) this.d.a).push(Long.valueOf(f << 1));
+            }
+            return f;
+        }
+        hic.f("the maximum supported map length is 4611686018427387903L");
+        return 0L;
+    }
+
+    @Override
+    public final void close() {
+        this.a.close();
+        this.d.a();
+    }
+
+    public final defpackage.xic d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mqe.d():xic");
+    }
+
+    public final boolean e() {
+        h((byte) -32);
+        if (this.b.b <= 24) {
+            int f = (int) f();
+            if (f != 20) {
+                if (f == 21) {
+                    return true;
+                }
+                nmb.g("expected FALSE or TRUE");
+                return false;
+            }
+            return false;
+        }
+        nmb.g("expected simple value");
+        return false;
+    }
+
+    public final long f() {
+        xic xicVar = this.b;
+        byte b = xicVar.b;
+        if (b < 24) {
+            long j = b;
+            this.b = null;
+            return j;
+        } else if (b == 24) {
+            int read = this.a.read();
+            if (read != -1) {
+                this.b = null;
+                return read & 255;
+            }
+            throw new EOFException();
+        } else {
+            byte[] bArr = this.c;
+            if (b == 25) {
+                i(2, bArr);
+                return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
+            } else if (b == 26) {
+                i(4, bArr);
+                return ((bArr[0] & 255) << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
+            } else if (b == 27) {
+                i(8, bArr);
+                return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
+            } else {
+                dt3.d(m00.h(b, (xicVar.a >> 5) & 7, "invalid additional information ", " for major type "));
+                return 0L;
             }
         }
+    }
+
+    public final void g() {
+        d();
+        byte b = this.b.b;
+        if (b != 31) {
+            return;
+        }
+        nmb.g(jm9.j(b, "expected definite length but found "));
+    }
+
+    public final void h(byte b) {
+        d();
+        byte b2 = this.b.a;
+        if (b2 == b) {
+            return;
+        }
+        nmb.g(m00.h((b >> 5) & 7, (b2 >> 5) & 7, "expected major type ", " but found "));
+    }
+
+    public final void i(int i, byte[] bArr) {
+        int i2 = 0;
+        while (i2 != i) {
+            int read = this.a.read(bArr, i2, i - i2);
+            if (read != -1) {
+                i2 += read;
+            } else {
+                throw new EOFException();
+            }
+        }
+        this.b = null;
+    }
+
+    public final byte[] j() {
+        g();
+        long f = f();
+        if (f >= 0 && f <= 2147483647L) {
+            if (this.a.available() >= f) {
+                int i = (int) f;
+                byte[] bArr = new byte[i];
+                i(i, bArr);
+                return bArr;
+            }
+            throw new EOFException();
+        }
+        hic.f("the maximum supported byte/text string length is 2147483647 bytes");
+        return null;
     }
 }

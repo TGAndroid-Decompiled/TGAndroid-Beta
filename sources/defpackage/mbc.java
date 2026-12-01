@@ -1,126 +1,204 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Property;
-import android.view.View;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class mbc extends ScrollView {
-    public final int[] a;
-    public final Rect b;
-    public boolean c;
-    public final nbc d;
+import android.text.SpannableStringBuilder;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.TreeSet;
+public final class mbc {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final long d;
+    public final long e;
+    public final qbc f;
+    public final String[] g;
+    public final String h;
+    public final String i;
+    public final mbc j;
+    public final HashMap k;
+    public final HashMap l;
+    public ArrayList m;
 
-    public mbc(nbc nbcVar, Context context) {
-        super(context);
-        this.d = nbcVar;
-        this.a = new int[2];
-        this.b = new Rect();
-        this.c = true;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.c = false;
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        a aVar;
+    public mbc(String str, String str2, long j, long j2, qbc qbcVar, String[] strArr, String str3, String str4, mbc mbcVar) {
         boolean z;
+        this.a = str;
+        this.b = str2;
+        this.i = str4;
+        this.f = qbcVar;
+        this.g = strArr;
+        if (str2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c = z;
+        this.d = j;
+        this.e = j2;
+        str3.getClass();
+        this.h = str3;
+        this.j = mbcVar;
+        this.k = new HashMap();
+        this.l = new HashMap();
+    }
+
+    public static mbc a(String str) {
+        return new mbc(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
+    }
+
+    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
+        if (!treeMap.containsKey(str)) {
+            r53 r53Var = new r53();
+            r53Var.a = new SpannableStringBuilder();
+            r53Var.b = null;
+            treeMap.put(str, r53Var);
+        }
+        CharSequence charSequence = ((r53) treeMap.get(str)).a;
+        charSequence.getClass();
+        return (SpannableStringBuilder) charSequence;
+    }
+
+    public final mbc b(int i) {
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            return (mbc) arrayList.get(i);
+        }
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final int c() {
+        ArrayList arrayList = this.m;
+        if (arrayList == null) {
+            return 0;
+        }
+        return arrayList.size();
+    }
+
+    public final void d(TreeSet treeSet, boolean z) {
         boolean z2;
-        Integer num;
-        float f;
-        a aVar2;
-        super.onScrollChanged(i, i2, i3, i4);
-        nbc nbcVar = this.d;
-        TextView textView = nbcVar.c;
-        if (textView != null) {
-            int[] iArr = this.a;
-            textView.getLocationOnScreen(iArr);
-            int measuredHeight = nbcVar.c.getMeasuredHeight() + iArr[1];
-            aVar = ((e) nbcVar).actionBar;
-            if (measuredHeight < aVar.getBottom()) {
-                z = true;
-            } else {
-                z = false;
+        String str = this.a;
+        boolean equals = "p".equals(str);
+        boolean equals2 = "div".equals(str);
+        if (z || equals || (equals2 && this.i != null)) {
+            long j = this.d;
+            if (j != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j));
             }
-            if (nbcVar.c.getTag() == null) {
-                z2 = true;
-            } else {
-                z2 = false;
+            long j2 = this.e;
+            if (j2 != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j2));
             }
-            if (z != z2) {
-                TextView textView2 = nbcVar.c;
-                if (z) {
-                    num = null;
+        }
+        if (this.m != null) {
+            for (int i = 0; i < this.m.size(); i++) {
+                mbc mbcVar = (mbc) this.m.get(i);
+                if (!z && !equals) {
+                    z2 = false;
                 } else {
-                    num = 1;
+                    z2 = true;
                 }
-                textView2.setTag(num);
-                AnimatorSet animatorSet = nbcVar.L;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                    nbcVar.L = null;
-                }
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                nbcVar.L = animatorSet2;
-                b81 b81Var = nbcVar.E;
-                float f2 = 0.0f;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                float[] fArr = {f};
-                Property property = View.ALPHA;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(b81Var, property, fArr);
-                aVar2 = ((e) nbcVar).actionBar;
-                xpa titleTextView = aVar2.getTitleTextView();
-                if (z) {
-                    f2 = 1.0f;
-                }
-                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
-                nbcVar.L.setDuration(150L);
-                nbcVar.L.addListener(new mqb(this, (byte) 10));
-                nbcVar.L.start();
+                mbcVar.d(treeSet, z2);
             }
         }
     }
 
-    @Override
-    public final void requestChildFocus(View view, View view2) {
-        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
-            scrollToDescendant(view2);
+    public final boolean f(long j) {
+        long j2 = this.d;
+        int i = (j2 > (-9223372036854775807L) ? 1 : (j2 == (-9223372036854775807L) ? 0 : -1));
+        long j3 = this.e;
+        if (i != 0 || j3 != -9223372036854775807L) {
+            if (j2 > j || j3 != -9223372036854775807L) {
+                if (j2 != -9223372036854775807L || j >= j3) {
+                    if (j2 <= j && j < j3) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
+            }
+            return true;
         }
-        super.requestChildFocus(view, view2);
+        return true;
     }
 
-    @Override
-    public final void requestLayout() {
-        this.c = true;
-        super.requestLayout();
+    public final void g(long j, String str, ArrayList arrayList) {
+        String str2;
+        String str3 = this.h;
+        if (!"".equals(str3)) {
+            str = str3;
+        }
+        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
+            arrayList.add(new Pair(str, str2));
+            return;
+        }
+        for (int i = 0; i < c(); i++) {
+            b(i).g(j, str, arrayList);
+        }
     }
 
-    @Override
-    public final void scrollToDescendant(View view) {
-        Rect rect = this.b;
-        view.getDrawingRect(rect);
-        offsetDescendantRectToMyCoords(view, rect);
-        rect.bottom = hl.M(120.0f) + rect.bottom;
-        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
-        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
-            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
-        }
-        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
-            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
+    public final void h(long r21, java.util.Map r23, java.util.HashMap r24, java.lang.String r25, java.util.TreeMap r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mbc.h(long, java.util.Map, java.util.HashMap, java.lang.String, java.util.TreeMap):void");
+    }
+
+    public final void i(long j, boolean z, String str, TreeMap treeMap) {
+        String str2;
+        boolean z2;
+        HashMap hashMap = this.k;
+        hashMap.clear();
+        HashMap hashMap2 = this.l;
+        hashMap2.clear();
+        String str3 = this.a;
+        if (!"metadata".equals(str3)) {
+            String str4 = this.h;
+            if ("".equals(str4)) {
+                str2 = str;
+            } else {
+                str2 = str4;
+            }
+            if (this.c && z) {
+                SpannableStringBuilder e = e(str2, treeMap);
+                String str5 = this.b;
+                str5.getClass();
+                e.append((CharSequence) str5);
+            } else if ("br".equals(str3) && z) {
+                e(str2, treeMap).append('\n');
+            } else if (f(j)) {
+                for (Map.Entry entry : treeMap.entrySet()) {
+                    CharSequence charSequence = ((r53) entry.getValue()).a;
+                    charSequence.getClass();
+                    hashMap.put((String) entry.getKey(), Integer.valueOf(charSequence.length()));
+                }
+                boolean equals = "p".equals(str3);
+                for (int i = 0; i < c(); i++) {
+                    mbc b = b(i);
+                    if (!z && !equals) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    b.i(j, z2, str2, treeMap);
+                }
+                if (equals) {
+                    SpannableStringBuilder e2 = e(str2, treeMap);
+                    int length = e2.length() - 1;
+                    while (true) {
+                        if (length < 0) {
+                            break;
+                        } else if (e2.charAt(length) == ' ') {
+                            length--;
+                        } else if (e2.charAt(length) != '\n') {
+                            e2.append('\n');
+                        }
+                    }
+                }
+                for (Map.Entry entry2 : treeMap.entrySet()) {
+                    CharSequence charSequence2 = ((r53) entry2.getValue()).a;
+                    charSequence2.getClass();
+                    hashMap2.put((String) entry2.getKey(), Integer.valueOf(charSequence2.length()));
+                }
+            }
         }
     }
 }

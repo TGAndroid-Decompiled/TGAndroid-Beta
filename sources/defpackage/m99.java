@@ -1,19 +1,43 @@
 package defpackage;
 
 import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-public final class m99 implements lx9 {
-    public final LinkedHashSet a = new LinkedHashSet();
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class m99 implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final e c;
 
-    public m99(oo ooVar) {
-        ooVar.f("androidx.savedstate.Restarter", this);
+    public m99(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
-        return bundle;
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(s6b.d0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
+                return;
+            default:
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                return;
+        }
+    }
+
+    public m99(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
     }
 }

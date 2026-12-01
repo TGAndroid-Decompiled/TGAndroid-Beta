@@ -1,89 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.Surface;
-import android.view.SurfaceHolder;
-public final class v17 implements SurfaceHolder {
-    public final Surface a;
-    public final Rect b;
-    public SurfaceHolder.Callback c;
+import android.os.Build;
+import android.text.TextUtils;
+public final class v17 {
+    public z17 a;
 
-    public v17(Surface surface, int i, int i2) {
-        Rect rect = new Rect();
-        this.b = rect;
-        this.a = surface;
-        rect.set(0, 0, i, i2);
-    }
-
-    @Override
-    public final void addCallback(SurfaceHolder.Callback callback) {
-        this.c = callback;
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.a;
-    }
-
-    @Override
-    public final Rect getSurfaceFrame() {
-        return this.b;
-    }
-
-    @Override
-    public final boolean isCreating() {
-        return false;
-    }
-
-    @Override
-    public final Canvas lockCanvas() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void removeCallback(SurfaceHolder.Callback callback) {
-        if (this.c == callback) {
-            this.c = null;
+    public v17(String str, int i, int i2) {
+        if (str != null) {
+            if (!TextUtils.isEmpty(str)) {
+                if (Build.VERSION.SDK_INT >= 28) {
+                    z17 z17Var = new z17(str, i, i2);
+                    j65.b(i, i2, str);
+                    this.a = z17Var;
+                    return;
+                }
+                this.a = new z17(str, i, i2);
+                return;
+            }
+            te6.j("packageName should be nonempty");
+            throw null;
         }
+        p5d.j("package shouldn't be null");
+        throw null;
     }
 
-    @Override
-    public final void setFixedSize(int i, int i2) {
-        this.b.set(0, 0, i, i2);
-        SurfaceHolder.Callback callback = this.c;
-        if (callback != null) {
-            callback.surfaceChanged(this, 1, i, i2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof v17)) {
+            return false;
+        }
+        return this.a.equals(((v17) obj).a);
     }
 
-    @Override
-    public final Canvas lockCanvas(Rect rect) {
-        throw new UnsupportedOperationException();
-    }
-
-    public v17(Surface surface) {
-        this.b = new Rect();
-        this.a = surface;
-    }
-
-    @Override
-    public final void setSizeFromLayout() {
-    }
-
-    @Override
-    public final void setFormat(int i) {
-    }
-
-    @Override
-    public final void setKeepScreenOn(boolean z) {
-    }
-
-    @Override
-    public final void setType(int i) {
-    }
-
-    @Override
-    public final void unlockCanvasAndPost(Canvas canvas) {
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

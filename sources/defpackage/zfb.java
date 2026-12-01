@@ -1,11 +1,32 @@
 package defpackage;
+public final class zfb implements om4 {
+    public final rgb a;
 
-import android.content.Context;
-public final class zfb extends wk5 {
-    public final jgb S0;
+    public zfb(rgb rgbVar) {
+        this.a = rgbVar;
+    }
 
-    public zfb(jgb jgbVar, int i, Context context, jgb jgbVar2, j63 j63Var) {
-        super(i, context, jgbVar2, j63Var);
-        this.S0 = jgbVar;
+    @Override
+    public final void setInvert(float f) {
+        boolean z;
+        rgb rgbVar = this.a;
+        qgb qgbVar = rgbVar.n;
+        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        gl.k3(qgbVar, z);
+        qgb qgbVar2 = rgbVar.n;
+        if (i > 0) {
+            z2 = true;
+        }
+        gl.n3(qgbVar2, z2);
+    }
+
+    @Override
+    public final void invalidate() {
     }
 }

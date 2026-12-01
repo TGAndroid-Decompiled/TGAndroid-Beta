@@ -1,8 +1,12 @@
 package defpackage;
+public final class lcd {
+    public final ddd a;
+    public final int b;
+    public final w25 c;
 
-import android.content.DialogInterface;
-public abstract class lcd extends h56 implements DialogInterface.OnCancelListener {
-    public abstract void a(gt2 gt2Var, int i);
-
-    public abstract void b();
+    public lcd(ddd dddVar, int i, w25 w25Var) {
+        this.a = dddVar;
+        this.b = i;
+        this.c = w25Var;
+    }
 }

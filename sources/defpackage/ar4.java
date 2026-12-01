@@ -1,76 +1,69 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-public final class ar4 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
-    public final int m = xrb.Oh;
-    public final int n = xrb.Ph;
-    public final int o = xrb.Qh;
-    public final int p = xrb.Rh;
-    public final int q = xrb.Zh;
-    public final int r = xrb.ai;
-    public final int s = xrb.bi;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class ar4 extends FrameLayout implements ssb {
+    public final vsb a;
+    public final ImageView b;
+    public final TextView c;
+    public int d;
+    public boolean e;
 
-    public ar4(int i) {
-        this.i = i;
-        a();
+    public ar4(Context context, vsb vsbVar) {
+        super(context);
+        this.a = vsbVar;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131232065);
+        addView(imageView, rxe.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setText(ue6.M0(2131751123, null));
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(gl.o());
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, rxe.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
+        updateColors();
     }
 
-    public final void a() {
-        int i = this.i;
-        if (i == 0) {
-            int w0 = xrb.w0(null, this.m, false);
-            this.j = w0;
-            int w02 = xrb.w0(null, this.n, false);
-            this.k = w02;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w0, w02}, (float[]) null, Shader.TileMode.CLAMP);
-        } else if (i == 1) {
-            int w03 = xrb.w0(null, this.o, false);
-            this.j = w03;
-            int w04 = xrb.w0(null, this.p, false);
-            this.k = w04;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w03, w04}, (float[]) null, Shader.TileMode.CLAMP);
-        } else if (i == 3) {
-            int w05 = xrb.w0(null, this.q, false);
-            this.j = w05;
-            int w06 = xrb.w0(null, this.s, false);
-            this.l = w06;
-            int w07 = xrb.w0(null, this.r, false);
-            this.k = w07;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w05, w06, w07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+    public final int a(float f) {
+        return yn2.o(zsb.v0(zsb.Nl, this.a), (int) (f * 255.0f));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(zsb.Nl));
+    }
+
+    public void setOnBackClickListener(View.OnClickListener onClickListener) {
+        this.b.setOnClickListener(onClickListener);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.c.setTextColor(a(0.6f));
+        int a = a(1.0f);
+        if (this.e && a == this.d) {
+            return;
         }
-    }
-
-    public final void b(Paint paint) {
-        int i = this.i;
-        if (i != 0 && i != 1 && i != 3) {
-            paint.setShader(null);
-            paint.setColor(xrb.w0(null, xrb.Sh, false));
-        } else if (!oa6.e(512)) {
-            paint.setShader(null);
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i == 3) {
-                paint.setColor(fn2.f(0.5f, fn2.f(0.5f, i2, i3), this.l));
-            } else {
-                paint.setColor(fn2.f(0.5f, i2, i3));
-            }
+        this.e = true;
+        this.d = a;
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
+        ImageView imageView = this.b;
+        imageView.setColorFilter(porterDuffColorFilter);
+        if (imageView.getBackground() != null) {
+            zsb.F1(imageView.getBackground(), a(0.1f), true);
         } else {
-            paint.setShader(this.g);
+            imageView.setBackground(zsb.f0(a(0.1f), 1, -1));
         }
     }
 }

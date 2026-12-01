@@ -1,7 +1,8 @@
 package defpackage;
+public interface da6 {
+    int b(boolean z);
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface da6 extends Future {
-    void b(Runnable runnable, Executor executor);
+    int getHeight();
+
+    int getWidth();
 }

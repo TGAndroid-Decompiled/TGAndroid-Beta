@@ -1,12 +1,15 @@
 package defpackage;
-public final class th1 extends xub {
-    @Override
-    public final String c() {
-        return xd6.M0(2131752304, null);
+public final class th1 extends u5a {
+    public final ki1 e;
+
+    public th1(ki1 ki1Var, sh1 sh1Var) {
+        super(sh1Var);
+        this.e = ki1Var;
     }
 
     @Override
-    public final int d() {
-        return 13;
+    public final void dismiss() {
+        super.dismiss();
+        this.e.R = null;
     }
 }

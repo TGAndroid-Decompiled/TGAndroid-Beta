@@ -1,188 +1,153 @@
 package defpackage;
 
+import android.view.KeyEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class x85 implements View.OnClickListener {
-    public final l04 a = new l04(this, (byte) 11);
-    public final lb5 b;
+public final class x85 implements gb9, rv7, NativeInstance.AudioLevelsCallback, k8, m7 {
+    public final byte a;
+    public final jc5 b;
 
-    public x85(lb5 lb5Var) {
-        this.b = lb5Var;
+    public x85(jc5 jc5Var, byte b) {
+        this.a = b;
+        this.b = jc5Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b;
-        oi5 oi5Var;
-        int i;
-        TLObject M0;
-        lb5 lb5Var = this.b;
-        v85 v85Var = lb5Var.w1;
-        nqc nqcVar = lb5Var.v1;
-        k5 k5Var = lb5Var.n1;
-        p59 p59Var = lb5Var.E2;
-        if (lb5Var.T2 != null && (b = lb5Var.z3) != 3) {
-            int i2 = 0;
-            if (b == 5) {
-                if (!lb5Var.A3) {
+    public final boolean c(int i, View view) {
+        byte b = this.a;
+        jc5 jc5Var = this.b;
+        switch (b) {
+            case 0:
+                if (jc5Var.v1(view)) {
                     try {
-                        view.performHapticFeedback(3, 2);
+                        jc5Var.F1.performHapticFeedback(0);
                     } catch (Exception unused) {
                     }
-                    lb5Var.A3 = true;
-                    TL_phone.startScheduledGroupCall startscheduledgroupcall = new TL_phone.startScheduledGroupCall();
-                    ed2 ed2Var = lb5Var.T2;
-                    startscheduledgroupcall.call = ed2Var.h(ed2Var.a);
-                    ConnectionsManager.getInstance(k5Var.a).sendRequest(startscheduledgroupcall, new RequestDelegate(this) {
-                        public final x85 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                            byte b2 = r2;
-                            x85 x85Var = this.b;
-                            switch (b2) {
-                                case 0:
-                                    if (tLObject != null) {
-                                        ef7.s1(x85Var.b.n1.a).Y3((TLRPC.Updates) tLObject, false);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (tLObject != null) {
-                                        ef7.s1(x85Var.b.n1.a).Y3((TLRPC.Updates) tLObject, false);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    return;
                 }
-                return;
+                return false;
+            default:
+                if (view instanceof qc5) {
+                    return jc5Var.v1(view);
+                }
+                if (!(view instanceof ze5)) {
+                    return false;
+                }
+                jc5Var.z1();
+                r69 r69Var = ((ze5) view).f;
+                if (!r69Var.isEnabled()) {
+                    return false;
+                }
+                r69Var.callOnClick();
+                return true;
+        }
+    }
+
+    @Override
+    public final void m(int i) {
+        this.b.D1.getActionBarMenuOnItemClick().b(i);
+    }
+
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        jc5 jc5Var;
+        mb5 mb5Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (mb5Var = (jc5Var = this.b).Q4) != null && mb5Var.isShowing()) {
+            jc5Var.Q4.dismiss();
+        }
+    }
+
+    @Override
+    public final b8d q0(View view, b8d b8dVar) {
+        int keyboardHeight;
+        y7d y7dVar = b8dVar.a;
+        kt5 f = y7dVar.f(647);
+        kt5 f2 = y7dVar.f(8);
+        jc5 jc5Var = this.b;
+        oa5 oa5Var = jc5Var.w1;
+        if (!oa5Var.N && !oa5Var.e) {
+            keyboardHeight = 0;
+        } else {
+            keyboardHeight = oa5Var.getKeyboardHeight();
+        }
+        int max = Math.max(f2.d, keyboardHeight);
+        ViewGroup.LayoutParams layoutParams = jc5Var.Q3.getLayoutParams();
+        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
+            ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin = -f.d;
+        }
+        if (oa5Var.getEmojiView() != null) {
+            oa5Var.getEmojiView().setBottomInset(f.d);
+        }
+        ViewGroup viewGroup = jc5Var.b;
+        int i = jc5Var.s0;
+        viewGroup.setPadding(f.a + i, f.b, i + f.c, f.d);
+        jc5Var.b.requestLayout();
+        if (max == 0 && !oa5Var.N && !oa5Var.e && !oa5Var.O) {
+            oa5Var.k();
+        }
+        if (max > 0) {
+            w89 w89Var = jc5Var.z1;
+            if (w89Var == null) {
+                e Q = LaunchActivity.Q();
+                w89Var = null;
+                if (Q != null) {
+                    w89 w89Var2 = new w89(1, jc5Var.a, jc5Var.H0, jc5Var.getContext(), Q);
+                    jc5Var.z1 = w89Var2;
+                    w89Var2.setDelegate(new ob5(jc5Var));
+                    jc5Var.b.addView(jc5Var.z1, rxe.e(-2, 52, 81));
+                    jc5Var.z1.m(null, null, false);
+                    jc5Var.v1.bringToFront();
+                    jc5Var.u1.bringToFront();
+                    w89Var = jc5Var.z1;
+                }
             }
-            int i3 = 7;
-            if (b != 7 && b != 6) {
-                if (VoIPService.getSharedInstance() != null && (i = lb5Var.M3) != 1 && i != 2 && i != 6 && i != 5) {
-                    byte b2 = lb5Var.z3;
-                    if (b2 != 2 && b2 != 4) {
-                        try {
-                            if (b2 == 0) {
-                                LaunchActivity launchActivity = lb5Var.b2;
-                                if (launchActivity != null && launchActivity.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                                    e0f.c(2131624123, 2131742927, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new bm0((byte) 15));
-                                    return;
-                                }
-                                lb5Var.I1(1, true);
-                                VoIPService.getSharedInstance().setMicMute(false, false, true);
-                                nqcVar.performHapticFeedback(3, 2);
-                                return;
-                            }
-                            lb5Var.I1(0, true);
-                            VoIPService.getSharedInstance().setMicMute(true, false, true);
-                            nqcVar.performHapticFeedback(3, 2);
-                            return;
-                        } catch (Exception unused2) {
-                            return;
-                        }
-                    } else if (!lb5Var.h1() && !lb5Var.F2) {
-                        lb5Var.F2 = true;
-                        hl.A3(nqcVar.getTextView());
-                        try {
-                            view.performHapticFeedback(3, 2);
-                        } catch (Exception unused3) {
-                        }
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i4 = 120;
-                        if (nextInt >= 32) {
-                            i2 = 240;
-                            if (nextInt >= 64) {
-                                i4 = 420;
-                                if (nextInt >= 97) {
-                                    i2 = 540;
-                                    if (nextInt != 98) {
-                                        i4 = 720;
-                                    }
-                                }
-                            }
-                            int i5 = i2;
-                            i2 = i4;
-                            i4 = i5;
-                        }
-                        p59Var.K(i4);
-                        p59Var.N(i4 - 1, this.a);
-                        v85Var.setAnimation(p59Var);
-                        p59Var.H(i2);
-                        v85Var.d();
-                        if (lb5Var.z3 == 2) {
-                            long B1 = a77.B1(((TLRPC.GroupCallParticipant) lb5Var.T2.d.f(a77.B1(lb5Var.u2))).peer);
-                            if (ig3.D(B1)) {
-                                M0 = ef7.s1(k5Var.a).X1(Long.valueOf(B1));
-                            } else {
-                                M0 = ef7.s1(k5Var.a).M0(Long.valueOf(-B1));
-                            }
-                            VoIPService.getSharedInstance().editCallMember(M0, null, null, null, Boolean.TRUE, null);
-                            lb5Var.I1(4, true);
-                            return;
-                        }
-                        return;
+            jc5Var.z1 = w89Var;
+        }
+        oa5Var.L(f2.d, false);
+        jc5Var.s3.j(b8dVar);
+        return b8d.b;
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        ArrayList arrayList;
+        vc9 L;
+        jc5 jc5Var = this.b;
+        aa5 aa5Var = jc5Var.a4;
+        ea5 ea5Var = jc5Var.P3;
+        for (int i = 0; i < iArr.length; i++) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) jc5Var.P2.p.get(iArr[i]);
+            if (groupCallParticipant != null) {
+                if (!ea5Var.b) {
+                    if (jc5Var.h2) {
+                        arrayList = jc5Var.t2;
                     } else {
-                        return;
+                        arrayList = jc5Var.P2.g;
+                    }
+                    int indexOf = arrayList.indexOf(groupCallParticipant);
+                    if (indexOf >= 0 && (L = jc5Var.F1.L(indexOf + jc5Var.E1.d)) != null) {
+                        View view = L.a;
+                        if (view instanceof ze5) {
+                            ((ze5) view).setAmplitude(fArr[i] * 15.0f);
+                            if (view == jc5Var.I4 && !jc5Var.Z3) {
+                                jc5Var.b.invalidate();
+                            }
+                        }
+                    }
+                } else {
+                    for (int i2 = 0; i2 < aa5Var.getChildCount(); i2++) {
+                        oc5 oc5Var = (oc5) aa5Var.getChildAt(i2);
+                        if (z77.B1(oc5Var.getParticipant().peer) == z77.B1(groupCallParticipant.peer)) {
+                            oc5Var.setAmplitude(fArr[i] * 15.0f);
+                        }
                     }
                 }
-                return;
+                ea5Var.i(groupCallParticipant, fArr[i] * 15.0f);
             }
-            if (b == 6 && (oi5Var = lb5Var.g2) != null) {
-                oi5Var.a();
-            }
-            TL_phone.toggleGroupCallStartSubscription togglegroupcallstartsubscription = new TL_phone.toggleGroupCallStartSubscription();
-            ed2 ed2Var2 = lb5Var.T2;
-            togglegroupcallstartsubscription.call = ed2Var2.h(ed2Var2.a);
-            TLRPC.GroupCall groupCall = lb5Var.T2.b;
-            boolean z = !groupCall.schedule_start_subscribed;
-            groupCall.schedule_start_subscribed = z;
-            togglegroupcallstartsubscription.subscribed = z;
-            ConnectionsManager.getInstance(k5Var.a).sendRequest(togglegroupcallstartsubscription, new RequestDelegate(this) {
-                public final x85 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                    byte b22 = r2;
-                    x85 x85Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            if (tLObject != null) {
-                                ef7.s1(x85Var.b.n1.a).Y3((TLRPC.Updates) tLObject, false);
-                                return;
-                            }
-                            return;
-                        default:
-                            if (tLObject != null) {
-                                ef7.s1(x85Var.b.n1.a).Y3((TLRPC.Updates) tLObject, false);
-                                return;
-                            }
-                            return;
-                    }
-                }
-            });
-            if (!lb5Var.T2.b.schedule_start_subscribed) {
-                i3 = 6;
-            }
-            lb5Var.I1(i3, true);
         }
     }
 }

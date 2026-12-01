@@ -1,58 +1,88 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.Context;
+import android.widget.TextView;
+import java.util.ArrayList;
 public final class qm1 implements Runnable {
     public final byte a;
-    public final boolean[] b;
+    public final boolean b;
+    public final boolean c;
+    public final long d;
+    public final gr7 e;
 
-    public qm1(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
+    public qm1(ov1 ov1Var, long j, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = ov1Var;
+        this.d = j;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
     public final void run() {
+        ArrayList arrayList;
         byte b = this.a;
-        boolean[] zArr = this.b;
+        int i = 2131751871;
+        long j = this.d;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        gr7 gr7Var = this.e;
         switch (b) {
             case 0:
-                zArr[0] = true;
+                ((ov1) gr7Var).b9(j, z2, z);
                 return;
             case 1:
-                an3[] an3VarArr = DictationAsr.a;
-                zArr[0] = true;
+                ap2 ap2Var = (ap2) gr7Var;
+                String M0 = ue6.M0(2131751872, null);
+                if (z2) {
+                    i = 2131751874;
+                } else if (z) {
+                    i = 2131751873;
+                }
+                ij.s0(ap2Var, M0, ue6.M0(i, null), ue6.M0(2131746040, null), true, new uo2(ap2Var, j, (byte) 0));
                 return;
             case 2:
-                an3[] an3VarArr2 = DictationAsr.a;
-                zArr[0] = true;
-                return;
-            case 3:
-                zArr[0] = true;
-                return;
-            case 4:
-                zArr[0] = true;
-                return;
-            case 5:
-                zArr[0] = true;
-                return;
-            case 6:
-                zArr[0] = true;
-                return;
-            case 7:
-                zArr[0] = true;
-                return;
-            case 8:
-                if (!zArr[0]) {
-                    SharedPreferences e1 = ef7.e1();
-                    e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
-                    zArr[0] = true;
+                aq2 aq2Var = (aq2) gr7Var;
+                Context context = aq2Var.getContext();
+                vsb vsbVar = aq2Var.H0;
+                String M02 = ue6.M0(2131751872, null);
+                if (z2) {
+                    i = 2131751874;
+                } else if (z) {
+                    i = 2131751873;
+                }
+                hd M = ij.M(context, vsbVar, M02, ue6.M0(i, null), ue6.M0(2131746040, null), new ht(aq2Var, j, (byte) 10));
+                M.show();
+                TextView textView = (TextView) M.c(-1);
+                if (textView != null) {
+                    xtb.X(textView, zsb.q7, null);
                     return;
                 }
                 return;
             default:
-                zArr[0] = true;
+                fg7 fg7Var = (fg7) gr7Var;
+                if (z2) {
+                    arrayList = fg7Var.m0;
+                } else {
+                    arrayList = fg7Var.l0;
+                }
+                if (z) {
+                    if (!arrayList.contains(Long.valueOf(j))) {
+                        arrayList.add(Long.valueOf(j));
+                        return;
+                    }
+                    return;
+                }
+                arrayList.remove(Long.valueOf(j));
                 return;
         }
+    }
+
+    public qm1(gr7 gr7Var, boolean z, boolean z2, long j, byte b) {
+        this.a = b;
+        this.e = gr7Var;
+        this.b = z;
+        this.c = z2;
+        this.d = j;
     }
 }

@@ -1,43 +1,99 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class i91 extends zbc {
-    public static final int b = 0;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ExternalActionActivity;
+public final class i91 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    static {
-        zbc.h(new zbc());
+    public i91(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, t96 t96Var, yx0 yx0Var, vsb vsbVar) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.c = inputGroupCall;
+        this.d = strArr;
+        this.e = frameLayout;
+        this.f = t96Var;
+        this.g = yx0Var;
+        this.h = vsbVar;
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        String lowerCase;
-        j91 j91Var = (j91) view;
-        TLRPC.Chat chat = (TLRPC.Chat) accVar.H;
-        View.OnClickListener onClickListener = accVar.E;
-        j91Var.c = chat;
-        jz8 jz8Var = j91Var.b;
-        jz8Var.setTag(Long.valueOf(chat.id));
-        if (gd2.T(chat) && !chat.megagroup) {
-            if (!gd2.t0(chat)) {
-                lowerCase = xd6.M0(2131752291, null).toLowerCase();
-            } else {
-                lowerCase = xd6.M0(2131752280, null).toLowerCase();
-            }
-        } else if (chat.has_geo) {
-            lowerCase = xd6.M0(2131748388, null);
-        } else if (!gd2.t0(chat)) {
-            lowerCase = xd6.M0(2131748387, null).toLowerCase();
-        } else {
-            lowerCase = xd6.M0(2131748384, null).toLowerCase();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        Object obj6 = this.c;
+        switch (b) {
+            case 0:
+                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
+                String[] strArr = (String[]) obj5;
+                FrameLayout frameLayout = (FrameLayout) obj4;
+                t96 t96Var = (t96) obj3;
+                yx0 yx0Var = (yx0) obj2;
+                vsb vsbVar = (vsb) obj;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                int i = this.b;
+                if (z) {
+                    fg7.s1(i).Y3((TLRPC.Updates) tLObject, false);
+                }
+                TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
+                exportgroupcallinvite.call = inputGroupCall;
+                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new tn0(strArr, frameLayout, t96Var, yx0Var, vsbVar, (byte) 2));
+                return;
+            case 1:
+                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
+                int[] iArr = (int[]) obj5;
+                hd hdVar = (hd) obj4;
+                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
+                String str = (String) obj2;
+                String str2 = (String) obj;
+                ArrayList arrayList = ExternalActionActivity.y;
+                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
+                if (authorizationform != null) {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    int i2 = this.b;
+                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new i91(externalActionActivity, hdVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
+                    return;
+                }
+                gl.d3(new kw2(externalActionActivity, hdVar, tL_error, (byte) 22));
+                return;
+            case 2:
+                String str3 = (String) obj2;
+                String str4 = (String) obj;
+                ArrayList arrayList2 = ExternalActionActivity.y;
+                gl.d3(new g94((ExternalActionActivity) obj6, (hd) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
+                return;
+            default:
+                gl.d3(new oy1((fk6) obj6, tLObject, tL_error, (it8) obj5, this.b, (lt8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                return;
         }
-        j91Var.a.z(chat, null, null, lowerCase, false, false);
-        jz8Var.setOnClickListener(onClickListener);
     }
 
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new j91(context);
+    public i91(KeyEvent.Callback callback, Object obj, int i, Object obj2, TLObject tLObject, String str, Object obj3, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.d = obj;
+        this.b = i;
+        this.e = obj2;
+        this.f = tLObject;
+        this.g = str;
+        this.h = obj3;
     }
 }

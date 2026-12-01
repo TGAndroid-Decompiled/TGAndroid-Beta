@@ -1,99 +1,154 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class tz9 extends FrameLayout implements qrb {
-    public final View a;
-    public final ImageView b;
-    public final d7 c;
-    public final xs0 d;
-    public final trb e;
+import android.view.ViewConfiguration;
+import android.view.animation.AnimationUtils;
+import android.view.animation.DecelerateInterpolator;
+public final class tz9 {
+    public static final float v = 0.6f;
+    public static final float[] w = new float[101];
+    public static final float x;
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public long l;
+    public int m;
+    public float n;
+    public float o;
+    public float p;
+    public final DecelerateInterpolator r;
+    public float t;
+    public final float u;
+    public boolean q = true;
+    public final boolean s = true;
 
-    public tz9(Context context, float f, trb trbVar) {
-        super(context);
-        this.e = trbVar;
-        View view = new View(context);
-        this.a = view;
-        view.setBackgroundDrawable(xrb.b0(hl.M(18.0f), xrb.v0(xrb.O5, trbVar)));
-        addView(view, rwe.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(2131232756);
-        vsb.s(imageView, xrb.Q5, trbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, rwe.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.b = imageView2;
-        imageView2.setScaleType(scaleType);
-        d7 d7Var = new d7(this, (byte) 3);
-        this.c = d7Var;
-        imageView2.setImageDrawable(d7Var);
-        d7Var.f = hl.M(7.0f);
-        imageView2.setScaleX(0.1f);
-        imageView2.setScaleY(0.1f);
-        imageView2.setAlpha(0.0f);
-        addView(imageView2, rwe.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
-        imageView2.setOnClickListener(new cr8(this, (byte) 16));
-        xs0 xs0Var = new xs0(this, context);
-        this.d = xs0Var;
-        xs0Var.setTextSize(1, 16.0f);
-        vsb.D(xs0Var, xrb.P5, trbVar);
-        vsb.X(xs0Var, xrb.R5, trbVar);
-        xs0Var.setBackgroundDrawable(null);
-        xs0Var.setPadding(0, 0, 0, 0);
-        xs0Var.setMaxLines(1);
-        xs0Var.setLines(1);
-        xs0Var.setSingleLine(true);
-        xs0Var.setGravity(rwe.y() | 16);
-        xs0Var.setImeOptions(268435459);
-        vsb.l(xs0Var, 30, xrb.Di, trbVar);
-        xs0Var.setCursorSize(hl.M(20.0f));
-        xs0Var.setCursorWidth(1.5f);
-        float f2 = f + 2.0f;
-        addView(xs0Var, rwe.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
-        xs0Var.addTextChangedListener(new xj6(this, (byte) 8));
-        xs0Var.setOnEditorActionListener(new j(this, (byte) 22));
-    }
-
-    public abstract void a(String str);
-
-    public bk2 getProgressDrawable() {
-        return this.c;
-    }
-
-    public View getSearchBackground() {
-        return this.a;
-    }
-
-    public EditTextBoldCursor getSearchEditText() {
-        return this.d;
-    }
-
-    public void setHint(String str) {
-        this.d.setHint(str);
-    }
-
-    @Override
-    public final void updateColors() {
-        View view = this.a;
-        if (view != null) {
-            try {
-                xrb.A1(xrb.v0(xrb.O5, this.e), view.getBackground());
-                view.invalidate();
-            } catch (Exception e) {
-                ed4.g(e, true);
-                return;
+    static {
+        float f;
+        float f2;
+        float f3 = 0.0f;
+        for (int i = 0; i <= 100; i++) {
+            float f4 = i / 100.0f;
+            float f5 = 1.0f;
+            while (true) {
+                float z = pp1.z(f5, f3, 2.0f, f3);
+                float f6 = 1.0f - z;
+                f = 3.0f * z * f6;
+                f2 = z * z * z;
+                float A = ksb.A(z, v, f6 * 0.4f, f) + f2;
+                if (Math.abs(A - f4) < 1.0E-5d) {
+                    break;
+                } else if (A > f4) {
+                    f5 = z;
+                } else {
+                    f3 = z;
+                }
             }
+            w[i] = f + f2;
         }
-        invalidate();
+        w[100] = 1.0f;
+        x = 1.0f;
+        x = 1.0f / e(1.0f);
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public tz9(Context context, DecelerateInterpolator decelerateInterpolator) {
+        this.r = decelerateInterpolator;
+        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
+    }
+
+    public static float e(float f) {
+        float A;
+        float f2 = f * 8.0f;
+        if (f2 < 1.0f) {
+            A = f2 - (1.0f - ((float) Math.exp(-f2)));
+        } else {
+            A = nf4.A(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f);
+        }
+        return A * x;
+    }
+
+    public final void a() {
+        this.j = this.d;
+        this.k = this.e;
+        this.q = true;
+    }
+
+    public final boolean b() {
+        float interpolation;
+        if (this.q) {
+            return false;
+        }
+        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
+        int i = this.m;
+        if (currentAnimationTimeMillis < i) {
+            boolean z = this.a;
+            if (z) {
+                if (z) {
+                    float f = currentAnimationTimeMillis / i;
+                    int i2 = (int) (f * 100.0f);
+                    float f2 = i2 / 100.0f;
+                    int i3 = i2 + 1;
+                    float[] fArr = w;
+                    float f3 = fArr[i2];
+                    float A = nf4.A(fArr[i3], f3, (f - f2) / ((i3 / 100.0f) - f2), f3);
+                    int i4 = this.b;
+                    int round = Math.round((this.d - i4) * A) + i4;
+                    this.j = round;
+                    int min = Math.min(round, this.g);
+                    this.j = min;
+                    this.j = Math.max(min, this.f);
+                    int i5 = this.c;
+                    int round2 = Math.round(A * (this.e - i5)) + i5;
+                    this.k = round2;
+                    int min2 = Math.min(round2, this.i);
+                    this.k = min2;
+                    int max = Math.max(min2, this.h);
+                    this.k = max;
+                    if (this.j == this.d && max == this.e) {
+                        this.q = true;
+                    }
+                }
+                return true;
+            }
+            float f4 = currentAnimationTimeMillis * this.n;
+            DecelerateInterpolator decelerateInterpolator = this.r;
+            if (decelerateInterpolator == null) {
+                interpolation = e(f4);
+            } else {
+                interpolation = decelerateInterpolator.getInterpolation(f4);
+            }
+            this.j = Math.round(this.o * interpolation) + this.b;
+            this.k = Math.round(interpolation * this.p) + this.c;
+            return true;
+        }
+        this.j = this.d;
+        this.k = this.e;
+        this.q = true;
+        return true;
+    }
+
+    public final void c(int r10, int r11, int r12, int r13, int r14, int r15, int r16, int r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tz9.c(int, int, int, int, int, int, int, int):void");
+    }
+
+    public final void d(int i, int i2) {
+        this.a = false;
+        this.q = false;
+        this.m = i2;
+        this.l = AnimationUtils.currentAnimationTimeMillis();
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = i;
+        this.o = 0.0f;
+        this.p = i;
+        this.n = 1.0f / this.m;
     }
 }

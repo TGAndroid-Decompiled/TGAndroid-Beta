@@ -1,12 +1,15 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-public final class ukd implements Callable {
-    public static final ukd a = new Object();
+import android.os.SystemClock;
+public final class ukd {
+    public final byte a;
 
-    @Override
-    public final Object call() {
-        j5 j5Var = zi7.e;
-        return null;
+    public final long a() {
+        switch (this.a) {
+            case 0:
+                return SystemClock.elapsedRealtimeNanos();
+            default:
+                return SystemClock.elapsedRealtime() * 1000000;
+        }
     }
 }

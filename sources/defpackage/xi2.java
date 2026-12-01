@@ -1,62 +1,79 @@
 package defpackage;
+public final class xi2 implements qx9 {
+    public final yi2 a;
+    public final ox9 b;
+    public final int c;
+    public boolean d;
+    public final yi2 e;
 
-import java.io.FilterInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-public final class xi2 extends FilterInputStream {
-    public int a;
-    public int b;
-
-    public xi2(InputStream inputStream) {
-        super(inputStream);
-        this.a = -1;
-        this.b = -1;
+    public xi2(yi2 yi2Var, yi2 yi2Var2, ox9 ox9Var, int i) {
+        this.e = yi2Var;
+        this.a = yi2Var2;
+        this.b = ox9Var;
+        this.c = i;
     }
 
     @Override
-    public final boolean markSupported() {
+    public final int a() {
+        return 0;
+    }
+
+    public final void b() {
+        if (!this.d) {
+            yi2 yi2Var = this.e;
+            jp jpVar = yi2Var.h;
+            int[] iArr = yi2Var.b;
+            int i = this.c;
+            jpVar.i(iArr[i], yi2Var.c[i], 0, null, yi2Var.K);
+            this.d = true;
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        yi2 yi2Var = this.e;
+        if (!yi2Var.y() && this.b.A(yi2Var.S)) {
+            return true;
+        }
         return false;
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        if (i >= 0 && i2 >= 0 && i2 <= bArr.length - i) {
-            if (i2 == 0) {
-                return 0;
-            }
-            int read = read();
-            if (read == -1) {
-                return -1;
-            }
-            bArr[i] = (byte) read;
-            int i3 = 1;
-            while (i3 < i2) {
-                try {
-                    int read2 = read();
-                    if (read2 == -1) {
-                        break;
-                    }
-                    bArr[i + i3] = (byte) read2;
-                    i3++;
-                } catch (IOException unused) {
-                }
-            }
-            return i3;
+    public final int m(long j) {
+        yi2 yi2Var = this.e;
+        if (yi2Var.y()) {
+            return 0;
         }
-        throw new IndexOutOfBoundsException();
+        boolean z = yi2Var.S;
+        ox9 ox9Var = this.b;
+        int x = ox9Var.x(j, z);
+        ah0 ah0Var = yi2Var.M;
+        if (ah0Var != null) {
+            x = Math.min(x, ah0Var.d(this.c + 1) - ox9Var.v());
+        }
+        ox9Var.L(x);
+        if (x > 0) {
+            b();
+        }
+        return x;
     }
 
     @Override
-    public final int read() {
-        int read = super.read();
-        if (read == 3 && this.a == 0 && this.b == 0) {
-            this.a = -1;
-            this.b = -1;
-            read = super.read();
+    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
+        yi2 yi2Var = this.e;
+        if (!yi2Var.y()) {
+            ah0 ah0Var = yi2Var.M;
+            ox9 ox9Var = this.b;
+            if (ah0Var != null && ah0Var.d(this.c + 1) <= ox9Var.v()) {
+                return -3;
+            }
+            b();
+            return ox9Var.F(jl4Var, ya3Var, i, yi2Var.S);
         }
-        this.a = this.b;
-        this.b = read;
-        return read;
+        return -3;
+    }
+
+    @Override
+    public final void g() {
     }
 }

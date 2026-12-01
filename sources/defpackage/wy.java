@@ -1,28 +1,32 @@
 package defpackage;
 
-import android.graphics.RectF;
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.ProfileActivity;
 public final class wy implements View.OnClickListener {
     public final byte a;
-    public final ax0 b;
+    public final Context b;
+    public final vsb c;
 
-    public wy(ax0 ax0Var, byte b) {
+    public wy(Context context, vsb vsbVar, byte b) {
         this.a = b;
-        this.b = ax0Var;
+        this.b = context;
+        this.c = vsbVar;
     }
 
     @Override
     public final void onClick(View view) {
-        byte b = this.a;
-        ax0 ax0Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ax0Var.run();
+                new z3b(this.b, this.c).show();
+                return;
+            case 1:
+                new z3b(this.b, this.c).show();
+                return;
+            case 2:
+                new z3b(this.b, this.c).show();
                 return;
             default:
-                RectF rectF = ProfileActivity.Z6;
-                ax0Var.run();
+                new z3b(this.b, this.c).show();
                 return;
         }
     }

@@ -1,73 +1,37 @@
 package defpackage;
-public final class a27 {
-    public final Object a;
+
+import java.util.List;
+public final class a27 implements p27, q27, ru2 {
+    public final v27 a;
     public final int b;
     public final int c;
-    public final long d;
-    public final int e;
 
-    public a27(Object obj, int i, int i2, long j, int i3) {
-        this.a = obj;
+    public a27(v27 v27Var, int i, int i2) {
+        this.a = v27Var;
         this.b = i;
         this.c = i2;
-        this.d = j;
-        this.e = i3;
     }
 
-    public final a27 a(Object obj) {
-        if (this.a.equals(obj)) {
-            return this;
+    @Override
+    public final void accept(Object obj) {
+        al8 al8Var = (al8) obj;
+        v27 v27Var = this.a;
+        ((b17) v27Var.a.get()).getClass();
+        t27 t27Var = v27Var.n;
+        if (t27Var != null) {
+            t27Var.setFixedSize(this.b, this.c);
         }
-        return new a27(obj, this.b, this.c, this.d, this.e);
     }
 
-    public final boolean b(a27 a27Var) {
-        if (a27Var == null) {
-            return false;
-        }
-        if (this == a27Var) {
-            return true;
-        }
-        if (!this.a.equals(a27Var.a) || this.b != a27Var.b || this.c != a27Var.c || this.d != a27Var.d) {
-            return false;
-        }
-        return true;
+    @Override
+    public final void b(al8 al8Var, a07 a07Var, List list) {
+        v27 v27Var = this.a;
+        al8Var.r0(list, v27Var.f(a07Var, al8Var, this.b), v27Var.f(a07Var, al8Var, this.c));
     }
 
-    public final boolean c() {
-        if (this.b != -1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof a27)) {
-            return false;
-        }
-        a27 a27Var = (a27) obj;
-        if (b(a27Var) && this.e == a27Var.e) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
-    }
-
-    public a27(long j, Object obj) {
-        this(obj, -1, -1, j, -1);
-    }
-
-    public a27(Object obj, long j, int i) {
-        this(obj, -1, -1, j, i);
-    }
-
-    public a27(Object obj) {
-        this(-1L, obj);
+    @Override
+    public final void f(al8 al8Var, a07 a07Var) {
+        v27 v27Var = this.a;
+        al8Var.P(v27Var.f(a07Var, al8Var, this.b), v27Var.f(a07Var, al8Var, this.c));
     }
 }

@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.util.List;
-public interface u44 extends List {
+public interface u44 {
+    u44 a(Class cls, dv7 dv7Var);
 }

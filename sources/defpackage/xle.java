@@ -1,28 +1,17 @@
 package defpackage;
-public enum xle implements ixe {
-    UNKNOWN_FORMAT(0),
-    CONTACT_INFO(1),
-    EMAIL(2),
-    ISBN(3),
-    PHONE(4),
-    PRODUCT(5),
-    SMS(6),
-    TEXT(7),
-    URL(8),
-    WIFI(9),
-    GEO(10),
-    CALENDAR_EVENT(11),
-    DRIVER_LICENSE(12),
-    BOARDING_PASS(13);
-    
-    public final byte a;
+public final class xle implements dv7 {
+    public static final xle a = new Object();
 
-    xle(int i) {
-        this.a = i;
+    static {
+        ksb.z(ksb.r(rud.class, new jtd(1)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + xle.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

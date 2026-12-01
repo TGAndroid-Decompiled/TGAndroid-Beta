@@ -1,18 +1,28 @@
 package defpackage;
-public final class jr5 implements kr5 {
-    public final sp7 a;
 
-    public jr5(sp7 sp7Var) {
-        this.a = sp7Var;
+import java.io.Serializable;
+public final class jr5 extends n3 implements Serializable {
+    public final Object b;
+    public final Object c;
+
+    public jr5(Object obj, Object obj2) {
+        super((byte) 0, false);
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final sp7 b() {
-        return this.a;
+    public final Object getKey() {
+        return this.b;
     }
 
     @Override
-    public final boolean isActive() {
-        return false;
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

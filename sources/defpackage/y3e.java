@@ -1,17 +1,24 @@
 package defpackage;
-public final class y3e implements cu7 {
-    public static final y3e a = new Object();
 
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class y3e extends c4 {
+    public static final Parcelable.Creator<y3e> CREATOR = new wzd((byte) 12);
+    public final int a;
+    public final boolean b;
+
+    public y3e(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u3f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        u3f.s(parcel, r);
     }
 }

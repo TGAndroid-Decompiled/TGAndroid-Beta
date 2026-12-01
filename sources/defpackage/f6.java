@@ -5,32 +5,32 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.widget.FrameLayout;
 import java.util.Iterator;
-public abstract class f6 extends FrameLayout implements le9 {
-    public final trb a;
-    public final zi4 b;
-    public final me9 c;
+public abstract class f6 extends FrameLayout implements mf9 {
+    public final vsb a;
+    public final wj4 b;
+    public final nf9 c;
 
-    public f6(Context context, trb trbVar, zi4 zi4Var) {
+    public f6(Context context, vsb vsbVar, wj4 wj4Var) {
         super(context);
-        this.c = new me9(this, v43.h, 350L);
-        this.a = trbVar;
-        this.b = zi4Var;
+        this.c = new nf9(this, q53.h, 350L);
+        this.a = vsbVar;
+        this.b = wj4Var;
     }
 
     public final void a(CharSequence charSequence, boolean z) {
         boolean z2;
         SpannableString spannableString;
         boolean isEmpty = TextUtils.isEmpty(charSequence);
-        me9 me9Var = this.c;
+        nf9 nf9Var = this.c;
         if (isEmpty) {
-            me9Var.a.m(null, true);
+            nf9Var.a.m(null, true);
             return;
         }
         int indexOf = TextUtils.indexOf(charSequence, "...");
-        zi4 zi4Var = this.b;
+        wj4 wj4Var = this.b;
         if (indexOf >= 0) {
             SpannableString valueOf = SpannableString.valueOf(charSequence);
-            zi4Var.M(valueOf, indexOf);
+            wj4Var.M(valueOf, indexOf);
             z2 = true;
             spannableString = valueOf;
         } else {
@@ -38,49 +38,49 @@ public abstract class f6 extends FrameLayout implements le9 {
             spannableString = charSequence;
         }
         e6 e6Var = new e6(this, getContext());
-        int i = xrb.Xl;
-        trb trbVar = this.a;
-        vsb.X(e6Var, i, trbVar);
-        vsb.G(e6Var, i, trbVar);
+        int i = zsb.Xl;
+        vsb vsbVar = this.a;
+        xtb.X(e6Var, i, vsbVar);
+        xtb.G(e6Var, i, vsbVar);
         e6Var.setTextSize(1, 14.0f);
         e6Var.setAlpha(0.0f);
         e6Var.setText(spannableString);
         if (z2) {
-            zi4Var.c(e6Var);
+            wj4Var.e(e6Var);
         }
-        addView(e6Var, rwe.c(-2.0f, -2));
-        me9Var.h(e6Var, true);
+        addView(e6Var, rxe.c(-2.0f, -2));
+        nf9Var.h(e6Var, true);
     }
 
     public final void b() {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            e96 e96Var = (e96) it.next();
-            int i = xrb.Xl;
-            trb trbVar = this.a;
-            ((e6) e96Var.a).setTextColor(xrb.v0(i, trbVar));
-            ((e6) e96Var.a).setLinkTextColor(xrb.v0(i, trbVar));
+            ca6 ca6Var = (ca6) it.next();
+            int i = zsb.Xl;
+            vsb vsbVar = this.a;
+            ((e6) ca6Var.a).setTextColor(zsb.v0(i, vsbVar));
+            ((e6) ca6Var.a).setLinkTextColor(zsb.v0(i, vsbVar));
         }
     }
 
-    public void e(me9 me9Var) {
+    public void e(nf9 nf9Var) {
         float f;
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            e96 e96Var = (e96) it.next();
-            float c = e96Var.c();
-            Object obj = e96Var.a;
-            float S1 = hl.S1(0.85f, 1.0f, c);
+            ca6 ca6Var = (ca6) it.next();
+            float c = ca6Var.c();
+            Object obj = ca6Var.a;
+            float S1 = gl.S1(0.85f, 1.0f, c);
             e6 e6Var = (e6) obj;
             e6Var.setAlpha(c);
             e6Var.setScaleX(S1);
             e6Var.setScaleY(S1);
-            if (!e96Var.h) {
+            if (!ca6Var.h) {
                 f = 9.0f;
             } else {
                 f = -9.0f;
             }
-            e6Var.setTranslationY(hl.V1(c, hl.M(f), 0));
+            e6Var.setTranslationY(gl.V1(c, gl.M(f), 0));
         }
     }
 
@@ -89,6 +89,6 @@ public abstract class f6 extends FrameLayout implements le9 {
     }
 
     @Override
-    public final void c() {
+    public final void d() {
     }
 }

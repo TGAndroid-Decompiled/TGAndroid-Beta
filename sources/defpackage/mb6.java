@@ -1,43 +1,248 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-public final class mb6 extends LinearLayout {
-    public s3b a;
-    Path b;
-    public final qb6 c;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.SystemClock;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public abstract class mb6 {
+    public static int a = 198684;
+    public static int b = 204383;
+    public static int c = 262143;
+    public static int d = 10;
+    public static int e = 10;
+    public static int f = 10;
+    public static int g = 0;
+    public static boolean h = false;
+    public static int i = 0;
+    public static boolean j = false;
+    public static volatile int k = -1;
+    public static volatile long l;
+    public static volatile boolean m;
+    public static HashSet n;
 
-    public mb6(qb6 qb6Var, Context context) {
-        super(context);
-        this.c = qb6Var;
-        this.b = new Path();
+    public static void a(phc phcVar) {
+        HashSet hashSet = n;
+        if (hashSet == null) {
+            hashSet = new HashSet();
+            n = hashSet;
+        }
+        hashSet.add(phcVar);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c.a) {
-            this.b.rewind();
-            RectF rectF = hl.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            this.b.addRoundRect(rectF, hl.M(13.0f), hl.M(13.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.b);
-            s3b s3bVar = this.a;
-            if (s3bVar == null) {
-                s3bVar = new s3b(1, 250);
-                this.a = s3bVar;
-            }
-            s3bVar.f(0, 0, getWidth(), getHeight());
-            s3b s3bVar2 = this.a;
-            s3bVar2.h = 30.0f;
-            s3bVar2.d();
-            this.a.b(canvas, -1, 0.85f);
-            invalidate();
-            canvas.restore();
+    public static int b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!m && (l == 0 || elapsedRealtime - l > 60000)) {
+            m = true;
+            l = elapsedRealtime;
+            Utilities.e.c(new on3((byte) 23));
         }
-        super.dispatchDraw(canvas);
+        return k;
+    }
+
+    public static int c() {
+        if (!j) {
+            g();
+        }
+        return g;
+    }
+
+    public static int d(boolean z) {
+        if (!j) {
+            g();
+        }
+        if (!z) {
+            if (g > 0) {
+                int b2 = b();
+                int i2 = g;
+                if (i2 >= 100 || (b2 >= 0 && b2 <= i2)) {
+                    if (!h) {
+                        h = true;
+                        j(true);
+                    }
+                    return 0;
+                }
+            }
+            if (h) {
+                h = false;
+                j(false);
+            }
+        }
+        return i;
+    }
+
+    public static boolean e(int i2) {
+        int i3;
+        int i4;
+        int i5;
+        if (i2 == 64 && gl.P1()) {
+            return true;
+        }
+        int d2 = d(false);
+        if ((i2 & 16388) > 0) {
+            int i6 = i2 & (-16389);
+            if (yfc.n()) {
+                i5 = 4;
+            } else {
+                i5 = 16384;
+            }
+            i2 = i6 | i5;
+        }
+        if ((i2 & 8200) > 0) {
+            int i7 = i2 & (-8201);
+            if (yfc.n()) {
+                i4 = 8;
+            } else {
+                i4 = 8192;
+            }
+            i2 = i7 | i4;
+        }
+        if ((i2 & 4112) > 0) {
+            int i8 = i2 & (-4113);
+            if (yfc.n()) {
+                i3 = 16;
+            } else {
+                i3 = 4096;
+            }
+            i2 = i8 | i3;
+        }
+        if ((d2 & i2) > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean f() {
+        d(false);
+        return h;
+    }
+
+    public static void g() {
+        int i2;
+        int i3 = c;
+        int i4 = f;
+        if (sja.o() == 0) {
+            i3 = a;
+            i4 = d;
+        } else if (sja.o() == 1) {
+            i3 = b;
+            i4 = e;
+        }
+        SharedPreferences e1 = fg7.e1();
+        if (!e1.contains("lite_mode6")) {
+            if (e1.contains("lite_mode5")) {
+                i3 = e1.getInt("lite_mode5", i3) & (-262145);
+                e1.edit().putInt("lite_mode6", i3).apply();
+            } else if (e1.contains("lite_mode4")) {
+                i3 = e1.getInt("lite_mode4", i3);
+                e1.edit().putInt("lite_mode5", i3).apply();
+            } else if (e1.contains("lite_mode3")) {
+                i3 = e1.getInt("lite_mode3", i3) | 131072;
+                e1.edit().putInt("lite_mode5", i3).apply();
+            } else if (e1.contains("lite_mode2")) {
+                i3 = e1.getInt("lite_mode2", i3) | 65536;
+                e1.edit().putInt("lite_mode3", i3).apply();
+            } else if (e1.contains("lite_mode")) {
+                i3 = e1.getInt("lite_mode", i3);
+                if (i3 == 4095) {
+                    i3 = c;
+                }
+            } else {
+                if (e1.contains("light_mode")) {
+                    if (sja.o() == 0) {
+                        i2 = 1;
+                    } else {
+                        i2 = 0;
+                    }
+                    if ((e1.getInt("light_mode", i2) & 1) > 0) {
+                        i3 = a;
+                    } else {
+                        i3 = c;
+                    }
+                }
+                if (e1.contains("loopStickers")) {
+                    if (e1.getBoolean("loopStickers", true)) {
+                        i3 |= 2;
+                    } else {
+                        i3 &= -3;
+                    }
+                }
+                if (e1.contains("autoplay_video")) {
+                    if (!e1.getBoolean("autoplay_video", true) && !e1.getBoolean("autoplay_video_liteforce", false)) {
+                        i3 &= -1025;
+                    } else {
+                        i3 |= 1024;
+                    }
+                }
+                if (e1.contains("autoplay_gif")) {
+                    if (e1.getBoolean("autoplay_gif", true)) {
+                        i3 |= 2048;
+                    } else {
+                        i3 &= -2049;
+                    }
+                }
+                if (e1.contains("chatBlur")) {
+                    if (e1.getBoolean("chatBlur", true)) {
+                        i3 |= 256;
+                    } else {
+                        i3 &= -257;
+                    }
+                }
+            }
+        }
+        int i5 = i;
+        int i6 = e1.getInt("lite_mode6", i3);
+        i = i6;
+        if (j) {
+            i(i5, i6);
+        }
+        g = e1.getInt("lite_mode_battery_level", i4);
+        j = true;
+    }
+
+    public static void h(Intent intent) {
+        if (intent != null) {
+            int intExtra = intent.getIntExtra("level", -1);
+            int intExtra2 = intent.getIntExtra("scale", -1);
+            if (intExtra >= 0 && intExtra2 > 0) {
+                int b2 = xye.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
+                l = SystemClock.elapsedRealtime();
+                if (k != b2) {
+                    k = b2;
+                    gl.d3(new on3((byte) 24));
+                }
+            }
+        }
+    }
+
+    public static void i(int i2, int i3) {
+        int i4 = (~i2) & i3;
+        if ((i4 & 28700) > 0) {
+            vl.t();
+        }
+        if ((i4 & 32) > 0) {
+            int[] iArr = flb.u;
+            flb.A = e(32);
+            zsb.s1(true);
+        }
+        if (!xyd.a(i4, 256) && !xyd.a(i4, 262144)) {
+            return;
+        }
+        j15.f();
+    }
+
+    public static void j(boolean z) {
+        if (z) {
+            i(d(true), 0);
+        } else {
+            i(0, d(true));
+        }
+        if (n != null) {
+            gl.d3(new xj4((byte) 2, z));
+        }
+    }
+
+    public static void k() {
+        fg7.e1().edit().putInt("lite_mode6", i).putInt("lite_mode_battery_level", g).apply();
     }
 }

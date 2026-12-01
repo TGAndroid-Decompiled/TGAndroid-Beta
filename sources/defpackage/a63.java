@@ -1,106 +1,78 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import com.google.android.gms.common.api.Status;
-public final class a63 extends Binder implements IInterface {
-    public final byte a = 1;
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
+public final class a63 extends DataSetObserver {
+    public final byte a;
     public final Object b;
 
-    public a63(o8f o8fVar) {
-        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
-        this.b = new Handler(Looper.getMainLooper());
+    public a63(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final IBinder asBinder() {
+    public final void onChanged() {
         byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        switch (this.a) {
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                Handler handler = (Handler) this.b;
-                Bundle bundle = null;
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            if (i != 5) {
-                                if (i != 1598968902) {
-                                    return super.onTransact(i, parcel, parcel2, i2);
-                                }
-                                parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
-                                return true;
-                            }
-                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                            String readString = parcel.readString();
-                            if (parcel.readInt() != 0) {
-                                bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                            }
-                            handler.post(new sv(this, readString, bundle, (byte) 5));
-                            parcel2.writeNoException();
-                            return true;
-                        }
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        if (parcel.readInt() != 0) {
-                            bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                        }
-                        handler.post(new sv(this, bundle, (byte) 4));
-                        parcel2.writeNoException();
-                        return true;
-                    }
-                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                    String readString2 = parcel.readString();
-                    if (parcel.readInt() != 0) {
-                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                    }
-                    handler.post(new sv(this, readString2, bundle, (byte) 3));
-                    parcel2.writeNoException();
-                    return true;
+                fkb fkbVar = (fkb) obj;
+                fkbVar.a = true;
+                fkbVar.notifyDataSetChanged();
+                return;
+            case 1:
+                wa6 wa6Var = (wa6) obj;
+                if (wa6Var.P.isShowing()) {
+                    wa6Var.h();
+                    return;
                 }
-                parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                int readInt = parcel.readInt();
-                if (parcel.readInt() != 0) {
-                    bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                return;
+            case 2:
+                nw8 nw8Var = (nw8) obj;
+                ProfileActivity profileActivity = nw8Var.n;
+                int realCount = profileActivity.o0.getRealCount();
+                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
+                    profileActivity.B0 = (byte) 1;
                 }
-                handler.post(new sv(this, readInt, bundle));
-                parcel2.writeNoException();
-                return true;
+                nw8Var.a(false);
+                nw8Var.b(1.0f);
+                if (profileActivity.r0 != null) {
+                    if (profileActivity.T0.y()) {
+                        gl.e3(new xi8(nw8Var, (byte) 15), 500L);
+                        return;
+                    } else {
+                        nw8Var.c();
+                        return;
+                    }
+                }
+                return;
             default:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 4) {
-                            return false;
-                        }
-                        cef cefVar = (cef) vpd.a(parcel, cef.CREATOR);
-                        return true;
-                    }
-                    Status status = (Status) vpd.a(parcel, Status.CREATOR);
-                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) vpd.a(parcel, ParcelFileDescriptor.CREATOR);
-                    return true;
-                }
-                ((nif) this.b).a((Status) vpd.a(parcel, Status.CREATOR));
-                return true;
+                ((enc) obj).f();
+                return;
         }
     }
 
-    public a63(nif nifVar) {
-        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = nifVar;
+    @Override
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                fkb fkbVar = (fkb) obj;
+                fkbVar.a = false;
+                fkbVar.notifyDataSetInvalidated();
+                return;
+            case 1:
+                ((wa6) obj).dismiss();
+                return;
+            case 2:
+            default:
+                super.onInvalidated();
+                return;
+            case 3:
+                ((enc) obj).f();
+                return;
+        }
     }
 }

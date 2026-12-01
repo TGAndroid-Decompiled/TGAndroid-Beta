@@ -1,48 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-public final class tg5 extends yma {
-    public final wg5 x2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class tg5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final vg5 b;
 
-    public tg5(wg5 wg5Var, Context context, qma qmaVar, wg5 wg5Var2, sg5 sg5Var, trb trbVar) {
-        super(context, 0L, qmaVar, 0, null, null, null, 8, 0, wg5Var2, sg5Var, 0, trbVar, null);
-        this.x2 = wg5Var;
+    public tg5(vg5 vg5Var, byte b) {
+        this.a = b;
+        this.b = vg5Var;
     }
 
     @Override
-    public final int getInitialTab() {
-        return 8;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vg5 vg5Var = this.b;
+        switch (b) {
+            case 0:
+                if (vg5Var.c0 == animator) {
+                    vg5Var.c0 = null;
+                    vg5Var.b();
+                    return;
+                }
+                return;
+            default:
+                if (vg5Var.b0 == animator) {
+                    vg5Var.b0 = null;
+                    return;
+                }
+                return;
+        }
     }
 
     @Override
-    public final String getStoriesHashtag() {
-        return this.x2.b;
-    }
-
-    @Override
-    public final String getStoriesHashtagUsername() {
-        return this.x2.c;
-    }
-
-    @Override
-    public final boolean q0() {
-        return true;
-    }
-
-    @Override
-    public final void J0(SparseArray sparseArray) {
-    }
-
-    @Override
-    public final void R0(boolean z) {
-    }
-
-    @Override
-    public final void T0(float f) {
-    }
-
-    @Override
-    public final void l1(boolean z) {
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                ug5 ug5Var = this.b.a0;
+                if (ug5Var != null) {
+                    ((rf8) ug5Var).a.f0.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

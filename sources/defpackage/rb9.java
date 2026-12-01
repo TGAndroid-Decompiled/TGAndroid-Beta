@@ -1,37 +1,22 @@
 package defpackage;
-public final class rb9 {
-    public int a;
-    public int b;
-    public int c;
-    public byte d;
-    public int e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public long m;
-    public int n;
 
-    public final void a(int i) {
-        if ((this.d & i) != 0) {
-            return;
-        }
-        String binaryString = Integer.toBinaryString(i);
-        String binaryString2 = Integer.toBinaryString(this.d);
-        throw new IllegalStateException("Layout state should be one of " + binaryString + " but it is " + binaryString2);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class rb9 extends AnimatorListenerAdapter {
+    public final int a;
+    public final int[] b;
+    public final jp c;
+
+    public rb9(jp jpVar, int i, int[] iArr) {
+        this.c = jpVar;
+        this.a = i;
+        this.b = iArr;
     }
 
-    public final int b() {
-        if (this.g) {
-            return this.b - this.c;
-        }
-        return this.e;
-    }
-
-    public final String toString() {
-        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        jp jpVar = this.c;
+        ((qb9) jpVar.d).scrollBy(0, this.a - this.b[0]);
+        jpVar.c = null;
     }
 }

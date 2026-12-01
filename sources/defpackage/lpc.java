@@ -1,41 +1,38 @@
 package defpackage;
 
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
 import org.telegram.messenger.voip.VoIPService;
-public final class lpc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final int c;
+import org.telegram.messenger.voip.VoIPServiceState;
+public final class lpc extends LinearLayout {
+    public final ppc a;
 
-    public lpc(VoIPService voIPService, int i, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = i;
+    public lpc(ppc ppcVar, Activity activity) {
+        super(activity);
+        this.a = ppcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCall$28(i);
-                return;
-            case 1:
-                voIPService.lambda$onSignalBarCountChanged$119(i);
-                return;
-            case 2:
-                voIPService.lambda$onConnectionStateChanged$116(i);
-                return;
-            case 3:
-                voIPService.lambda$startConferenceGroupCall$39(i);
-                return;
-            case 4:
-                voIPService.lambda$startScreenCapture$60(i);
-                return;
-            default:
-                voIPService.lambda$updateConnectionState$78(i);
-                return;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPServiceState sharedState = VoIPService.getSharedState();
+        CharSequence text = this.a.F.getText();
+        if (sharedState != null && !TextUtils.isEmpty(text)) {
+            StringBuilder sb = new StringBuilder(text);
+            sb.append(", ");
+            if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
+                sb.append(ue6.M0(2131742941, null));
+            } else {
+                sb.append(ue6.M0(2131742944, null));
+            }
+            long callDuration = sharedState.getCallDuration();
+            if (callDuration > 0) {
+                sb.append(", ");
+                sb.append(ue6.z((int) (callDuration / 1000)));
+            }
+            accessibilityNodeInfo.setText(sb);
         }
     }
 }

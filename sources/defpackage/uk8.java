@@ -1,40 +1,32 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class uk8 extends kk8 {
-    public final TLRPC.Document b;
-    public final Object c;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
+public final class uk8 {
+    public static final uk8 c;
+    public final String a;
+    public final tk8 b;
 
-    public uk8(Object obj, TLRPC.Document document) {
-        boolean z;
-        String str;
-        this.b = document;
-        this.c = obj;
-        a77.H2(document);
-        ImageReceiver imageReceiver = this.a;
-        if (!a77.t4(document) && !a77.M4(document)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        a77.K2(document, true);
-        dkb f = yp3.f(document, xrb.cd, 1.0f, null);
-        mp5 b = mp5.b(document);
-        long j = document.size;
-        if (z) {
-            str = "webp";
-        } else {
-            str = null;
-        }
-        imageReceiver.c0(b, "38_38", f, j, str, obj, 0);
+    static {
+        new uk8("");
+        c = new uk8("preload");
     }
 
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    public uk8(String str) {
+        tk8 tk8Var;
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 31) {
+            tk8Var = new tk8();
+        } else {
+            tk8Var = null;
+        }
+        this.b = tk8Var;
+    }
+
+    public final synchronized LogSessionId a() {
+        tk8 tk8Var;
+        tk8Var = this.b;
+        tk8Var.getClass();
+        return tk8Var.a;
     }
 }

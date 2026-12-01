@@ -1,3 +1,3 @@
 package defpackage;
-public final class pgf extends k8d {
+public abstract class pgf {
 }

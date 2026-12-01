@@ -1,31 +1,23 @@
 package defpackage;
 
-import android.util.Log;
-public final class qmd implements Runnable {
-    public final byte a;
-    public final end b;
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+public abstract class qmd {
+    public static final gpf a = new gpf((byte) 23);
 
-    public qmd(end endVar, byte b) {
-        this.a = b;
-        this.b = endVar;
+    public static void a(PackageInfo packageInfo, File file) {
+        try {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        end endVar = this.b;
-        switch (b) {
-            case 0:
-                rg6 rg6Var = end.i;
-                Log.i(rg6Var.a, rg6Var.d("transfer with type = %d has timed out", Integer.valueOf(endVar.e)));
-                endVar.b(101);
-                return;
-            default:
-                ucd ucdVar = new ucd(endVar, (byte) 3);
-                uda udaVar = endVar.f;
-                r0f.h(udaVar);
-                udaVar.a(ucdVar);
-                return;
-        }
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.bz8 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qmd.b(android.content.Context, java.util.concurrent.Executor, bz8, boolean):void");
     }
 }

@@ -1,115 +1,165 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class kf4 extends ef4 {
-    public final lf4 F;
+import android.content.SharedPreferences;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import java.io.RandomAccessFile;
+import java.util.ArrayList;
+import java.util.Set;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public final class kf4 {
+    public byte[] A;
+    public final boolean B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public String F;
+    public long G;
+    public int H;
+    public RandomAccessFile I;
+    public boolean J;
+    public int K;
+    public SharedPreferences L;
+    public final int M;
+    public int N;
+    public long O;
+    public boolean P;
+    public long S;
+    public volatile boolean T;
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public int d;
+    public int e;
+    public boolean i;
+    public ArrayList j;
+    public int k;
+    public final String l;
+    public byte m;
+    public byte[] n;
+    public rd4 o;
+    public int r;
+    public long s;
+    public long t;
+    public int u;
+    public long v;
+    public long w;
+    public int x;
+    public byte[] y;
+    public byte[] z;
+    public byte f = 4;
+    public final int[] g = new int[8];
+    public int h = 65536;
+    public final SparseIntArray p = new SparseIntArray();
+    public final ArrayList q = new ArrayList();
+    public final SparseArray Q = new SparseArray();
+    public final boolean[] R = {false, false};
 
-    public kf4(lf4 lf4Var, Activity activity, e eVar) {
-        super(activity);
-        this.F = lf4Var;
-        this.E = new float[2];
-        this.r = eVar;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        int M = hl.M(8.0f);
-        int i = xrb.e7;
-        int w0 = xrb.w0(null, i, false);
-        int w02 = xrb.w0(null, i, false);
-        int i2 = xrb.i6;
-        int v = xrb.v(w02, xrb.w0(null, i2, false));
-        Drawable i0 = xrb.i0(M, M, M, M, w0, v, v);
-        rsb M2 = vsb.M(i);
-        rsb p = vsb.p(i, i2);
-        frameLayout.setBackground(i0);
-        vsb.j(frameLayout, i0, M2, p, null);
-        frameLayout.setOnClickListener(new bf4(this, (byte) 0));
-        addView(frameLayout, rwe.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
-        xpa xpaVar = new xpa(activity);
-        this.b = xpaVar;
-        xpaVar.setTextSize(16);
-        int i3 = xrb.G6;
-        vsb.W(xpaVar, i3, null);
-        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
-        ?? obj = new Object();
-        obj.a |= 256;
-        spannableString.setSpan(new qqb(obj, 0), 0, spannableString.length(), 33);
-        xpaVar.l(spannableString, false);
-        xpaVar.setAlpha(1.0f);
-        frameLayout.addView(xpaVar, rwe.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        xpa xpaVar2 = new xpa(activity);
-        this.c = xpaVar2;
-        xpaVar2.setTextSize(16);
-        vsb.W(xpaVar2, i3, null);
-        xpaVar2.l(spannableString, false);
-        xpaVar2.setAlpha(0.0f);
-        frameLayout.addView(xpaVar2, rwe.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        this.d = imageView;
-        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231250));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        vsb.s(imageView, xrb.r5, null, PorterDuff.Mode.SRC_IN);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(8);
-        imageView.setContentDescription(xd6.M0(2131754834, null));
-        imageView.setOnClickListener(new bf4(this, (byte) 1));
-        frameLayout.addView(imageView, rwe.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
-        df4 df4Var = new df4(activity);
-        this.e = df4Var;
-        addView(df4Var, rwe.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
-        xb xbVar = new xb(activity, (byte) 19);
-        this.f = xbVar;
-        xbVar.setGravity(17);
-        int i4 = xrb.Ji;
-        vsb.X(xbVar, i4, null);
-        xbVar.setBackground(xrb.Y(822083583, 8, 8));
-        xbVar.setTypeface(hl.o());
-        xbVar.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "..").setSpan(new gn2(0, activity.getDrawable(2131232112)), 0, 1, 0);
-        spannableStringBuilder.setSpan(new yf3(hl.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) xd6.M0(2131748672, null));
-        spannableStringBuilder.append((CharSequence) ".").setSpan(new yf3(hl.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        xbVar.setText(spannableStringBuilder);
-        xbVar.setOnClickListener(new bf4(this, (byte) 2));
-        xbVar.setAlpha(0.0f);
-        xbVar.setVisibility(8);
-        df4Var.addView(xbVar, rwe.e(-1, -1, 3));
-        xb xbVar2 = new xb(activity, (byte) 20);
-        this.h = xbVar2;
-        xbVar2.setGravity(17);
-        vsb.X(xbVar2, i4, null);
-        xbVar2.setBackground(xrb.Y(822083583, 8, 8));
-        xbVar2.setTypeface(hl.o());
-        xbVar2.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) "..").setSpan(new gn2(0, activity.getDrawable(2131232372)), 0, 1, 0);
-        spannableStringBuilder2.setSpan(new yf3(hl.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) xd6.M0(2131748671, null));
-        spannableStringBuilder2.append((CharSequence) ".").setSpan(new yf3(hl.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
-        xbVar2.setText(spannableStringBuilder2);
-        xbVar2.setOnClickListener(new bf4(this, (byte) 3));
-        xbVar2.setAlpha(0.0f);
-        xbVar2.setVisibility(8);
-        df4Var.addView(xbVar2, rwe.e(-1, -1, 5));
-        TextView textView = new TextView(activity);
-        this.n = textView;
-        textView.setGravity(17);
-        vsb.X(textView, i4, null);
-        textView.setBackground(xrb.Y(822083583, 8, 8));
-        textView.setTypeface(hl.o());
-        textView.setTextSize(14.0f);
-        textView.setText("Generate Invite Link");
-        textView.setOnClickListener(new x00(this, (byte) 6));
-        textView.setAlpha(1.0f);
-        textView.setVisibility(0);
-        df4Var.addView(textView, rwe.c(-1.0f, -1));
+    public kf4(int i, int i2, long j, String str, boolean z) {
+        boolean z2;
+        this.a = i;
+        this.l = str;
+        this.B = z;
+        this.G = j;
+        this.M = i2;
+        if (j != 0 && !z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.P = z2;
+    }
+
+    public final void a() {
+        if (this.P) {
+            boolean z = this.D;
+            long j = this.t;
+            int i = this.h;
+            if (z) {
+                long j2 = i;
+                this.u = ((int) ((((j - j2) + j2) - 1) / j2)) + 1;
+                return;
+            }
+            long j3 = i;
+            this.u = ((int) ((((j - 1024) + j3) - 1) / j3)) + 1;
+            return;
+        }
+        long j4 = this.t;
+        long j5 = this.h;
+        this.u = (int) (((j4 + j5) - 1) / j5);
+    }
+
+    public final void b() {
+        SharedPreferences sharedPreferences = this.L;
+        if (sharedPreferences == null) {
+            sharedPreferences = a.b.getSharedPreferences("uploadinfo", 0);
+            this.L = sharedPreferences;
+        }
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        SharedPreferences.Editor remove = edit.remove(this.F + "_time");
+        SharedPreferences.Editor remove2 = remove.remove(this.F + "_size");
+        SharedPreferences.Editor remove3 = remove2.remove(this.F + "_uploaded");
+        SharedPreferences.Editor remove4 = remove3.remove(this.F + "_id");
+        SharedPreferences.Editor remove5 = remove4.remove(this.F + "_iv");
+        SharedPreferences.Editor remove6 = remove5.remove(this.F + "_key");
+        remove6.remove(this.F + "_ivc").commit();
+        try {
+            RandomAccessFile randomAccessFile = this.I;
+            if (randomAccessFile != null) {
+                randomAccessFile.close();
+                this.I = null;
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+        String str = this.l;
+        if (str == null) {
+            Set set = d70.a;
+        } else {
+            d70.a.remove(str);
+        }
+    }
+
+    public final void c() {
+        if (this.m != 0) {
+            return;
+        }
+        this.m = (byte) 1;
+        String str = this.l;
+        if (str == null) {
+            Set set = d70.a;
+        } else {
+            d70.a.add(str);
+        }
+        Utilities.d.c(new gf4(this, (byte) 0));
+    }
+
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kf4.d():void");
+    }
+
+    public final void e() {
+        int i;
+        while (this.m == 1 && (i = this.K) < this.e) {
+            d();
+            if (this.K == i) {
+                return;
+            }
+        }
+    }
+
+    public final void f() {
+        SharedPreferences.Editor edit = this.L.edit();
+        edit.putInt(m00.k(new StringBuilder(), this.F, "_time"), this.H);
+        edit.putLong(m00.k(new StringBuilder(), this.F, "_size"), this.t);
+        edit.putLong(m00.k(new StringBuilder(), this.F, "_id"), this.s);
+        edit.remove(this.F + "_uploaded");
+        if (this.B) {
+            edit.putString(m00.k(new StringBuilder(), this.F, "_iv"), Utilities.f(this.z));
+            edit.putString(m00.k(new StringBuilder(), this.F, "_ivc"), Utilities.f(this.A));
+            edit.putString(m00.k(new StringBuilder(), this.F, "_key"), Utilities.f(this.y));
+        }
+        edit.commit();
     }
 }

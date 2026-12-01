@@ -1,50 +1,278 @@
 package defpackage;
 
-import android.app.Activity;
-public final class p10 extends ra9 {
-    public boolean f3;
-    public final i20 g3;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class p10 implements RequestDelegate {
+    public final byte a = 0;
+    public final boolean b;
+    public final boolean c;
+    public final long d;
+    public final KeyEvent.Callback e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public p10(i20 i20Var, Activity activity) {
-        super(activity, null);
-        this.g3 = i20Var;
+    public p10(s20 s20Var, boolean z, z77 z77Var, boolean z2, Runnable runnable, long j, TLRPC.Document document) {
+        this.e = s20Var;
+        this.b = z;
+        this.f = z77Var;
+        this.c = z2;
+        this.g = runnable;
+        this.d = j;
+        this.h = document;
     }
 
     @Override
-    public final boolean H0(float f) {
-        i20 i20Var = this.g3;
-        if (f < i20Var.x1.getY() - i20Var.r1.getTop()) {
-            return true;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        KeyEvent.Callback callback = this.e;
+        switch (b) {
+            case 0:
+                final s20 s20Var = (s20) callback;
+                z77 z77Var = (z77) obj3;
+                final Runnable runnable = (Runnable) obj2;
+                TLRPC.Document document = (TLRPC.Document) obj;
+                final boolean z = this.c;
+                if (tL_error != null) {
+                    if (ue4.r(tL_error.text)) {
+                        if (!this.b && z77Var.e1() >= 0) {
+                            if (z77.B0(z77Var.k) >= 0) {
+                                final int e1 = z77Var.e1();
+                                TLRPC.TL_messages_getMessages tL_messages_getMessages = new TLRPC.TL_messages_getMessages();
+                                tL_messages_getMessages.id.add(Integer.valueOf(e1));
+                                ConnectionsManager.getInstance(s20Var.a).sendRequest(tL_messages_getMessages, new RequestDelegate() {
+                                    @Override
+                                    public final void run(TLObject tLObject2, TLRPC.TL_error tL_error2) {
+                                        byte b2 = r5;
+                                        TLRPC.Message message = null;
+                                        Runnable runnable2 = runnable;
+                                        boolean z2 = z;
+                                        int i = e1;
+                                        final s20 s20Var2 = s20Var;
+                                        switch (b2) {
+                                            case 0:
+                                                if (tLObject2 instanceof TLRPC.messages_Messages) {
+                                                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
+                                                    int i2 = 0;
+                                                    while (true) {
+                                                        if (i2 < messages_messages.messages.size()) {
+                                                            if (messages_messages.messages.get(i2).id == i) {
+                                                                message = messages_messages.messages.get(i2);
+                                                            } else {
+                                                                i2++;
+                                                            }
+                                                        }
+                                                    }
+                                                    if (message != null) {
+                                                        s20Var2.G0(new z77(s20Var2.a, message, false, true), z2, runnable2, true);
+                                                        return;
+                                                    } else {
+                                                        gl.d3(new Runnable() {
+                                                            @Override
+                                                            public final void run() {
+                                                                byte b3 = r2;
+                                                                s20 s20Var3 = s20Var2;
+                                                                switch (b3) {
+                                                                    case 0:
+                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        return;
+                                                                    default:
+                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        return;
+                                                                }
+                                                            }
+                                                        });
+                                                        return;
+                                                    }
+                                                } else if (tL_error2 != null) {
+                                                    gl.d3(new q10(s20Var2, tL_error2, (byte) 3));
+                                                    return;
+                                                } else {
+                                                    return;
+                                                }
+                                            default:
+                                                if (tLObject2 instanceof TLRPC.messages_Messages) {
+                                                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject2;
+                                                    int i3 = 0;
+                                                    while (true) {
+                                                        if (i3 < messages_messages2.messages.size()) {
+                                                            if (messages_messages2.messages.get(i3).id == i) {
+                                                                message = messages_messages2.messages.get(i3);
+                                                            } else {
+                                                                i3++;
+                                                            }
+                                                        }
+                                                    }
+                                                    if (message != null) {
+                                                        s20Var2.G0(new z77(s20Var2.a, message, false, true), z2, runnable2, true);
+                                                        return;
+                                                    } else {
+                                                        gl.d3(new Runnable() {
+                                                            @Override
+                                                            public final void run() {
+                                                                byte b3 = r2;
+                                                                s20 s20Var3 = s20Var2;
+                                                                switch (b3) {
+                                                                    case 0:
+                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        return;
+                                                                    default:
+                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        return;
+                                                                }
+                                                            }
+                                                        });
+                                                        return;
+                                                    }
+                                                } else if (tL_error2 != null) {
+                                                    gl.d3(new q10(s20Var2, tL_error2, (byte) 2));
+                                                    return;
+                                                } else {
+                                                    return;
+                                                }
+                                        }
+                                    }
+                                });
+                                return;
+                            }
+                            final int e12 = z77Var.e1();
+                            TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
+                            tL_channels_getMessages.channel = fg7.s1(s20Var.a).h1(-z77.B0(z77Var.k));
+                            tL_channels_getMessages.id.add(Integer.valueOf(e12));
+                            ConnectionsManager.getInstance(s20Var.a).sendRequest(tL_channels_getMessages, new RequestDelegate() {
+                                @Override
+                                public final void run(TLObject tLObject2, TLRPC.TL_error tL_error2) {
+                                    byte b2 = r5;
+                                    TLRPC.Message message = null;
+                                    Runnable runnable2 = runnable;
+                                    boolean z2 = z;
+                                    int i = e12;
+                                    final s20 s20Var2 = s20Var;
+                                    switch (b2) {
+                                        case 0:
+                                            if (tLObject2 instanceof TLRPC.messages_Messages) {
+                                                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
+                                                int i2 = 0;
+                                                while (true) {
+                                                    if (i2 < messages_messages.messages.size()) {
+                                                        if (messages_messages.messages.get(i2).id == i) {
+                                                            message = messages_messages.messages.get(i2);
+                                                        } else {
+                                                            i2++;
+                                                        }
+                                                    }
+                                                }
+                                                if (message != null) {
+                                                    s20Var2.G0(new z77(s20Var2.a, message, false, true), z2, runnable2, true);
+                                                    return;
+                                                } else {
+                                                    gl.d3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            byte b3 = r2;
+                                                            s20 s20Var3 = s20Var2;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    return;
+                                                                default:
+                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                }
+                                            } else if (tL_error2 != null) {
+                                                gl.d3(new q10(s20Var2, tL_error2, (byte) 3));
+                                                return;
+                                            } else {
+                                                return;
+                                            }
+                                        default:
+                                            if (tLObject2 instanceof TLRPC.messages_Messages) {
+                                                TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject2;
+                                                int i3 = 0;
+                                                while (true) {
+                                                    if (i3 < messages_messages2.messages.size()) {
+                                                        if (messages_messages2.messages.get(i3).id == i) {
+                                                            message = messages_messages2.messages.get(i3);
+                                                        } else {
+                                                            i3++;
+                                                        }
+                                                    }
+                                                }
+                                                if (message != null) {
+                                                    s20Var2.G0(new z77(s20Var2.a, message, false, true), z2, runnable2, true);
+                                                    return;
+                                                } else {
+                                                    gl.d3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            byte b3 = r2;
+                                                            s20 s20Var3 = s20Var2;
+                                                            switch (b3) {
+                                                                case 0:
+                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    return;
+                                                                default:
+                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    return;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                }
+                                            } else if (tL_error2 != null) {
+                                                gl.d3(new q10(s20Var2, tL_error2, (byte) 2));
+                                                return;
+                                            } else {
+                                                return;
+                                            }
+                                    }
+                                }
+                            });
+                            return;
+                        }
+                        gl.d3(new q10(s20Var, tL_error, (byte) 0));
+                        return;
+                    }
+                    gl.d3(new q10(s20Var, tL_error, (byte) 1));
+                }
+                gl.d3(new uf2(s20Var, this.d, z, document, runnable));
+                return;
+            default:
+                final zn8 zn8Var = (zn8) callback;
+                final fg7 fg7Var = (fg7) obj3;
+                final TLRPC.TL_channels_searchPosts tL_channels_searchPosts = (TLRPC.TL_channels_searchPosts) obj2;
+                final ConnectionsManager connectionsManager = (ConnectionsManager) obj;
+                final boolean z2 = this.b;
+                final boolean z3 = this.c;
+                final long j = this.d;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn8.run():void");
+                    }
+                });
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        i20 i20Var = this.g3;
-        int i5 = i20Var.l2;
-        if (i5 != -1 && !i20Var.m1.o0) {
-            this.f3 = true;
-            i20Var.s1.g1(i5, i20Var.m2 - i20Var.r1.getPaddingTop());
-            super.onLayout(false, i, i2, i3, i4);
-            this.f3 = false;
-            i20Var.l2 = -1;
-        } else if (i20Var.k2) {
-            i20Var.k2 = false;
-            this.f3 = true;
-            if (i20Var.N0(true)) {
-                super.onLayout(false, i, i2, i3, i4);
-            }
-            this.f3 = false;
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.f3) {
-            return;
-        }
-        super.requestLayout();
+    public p10(zn8 zn8Var, fg7 fg7Var, boolean z, TLRPC.TL_channels_searchPosts tL_channels_searchPosts, boolean z2, long j, ConnectionsManager connectionsManager) {
+        this.e = zn8Var;
+        this.f = fg7Var;
+        this.b = z;
+        this.g = tL_channels_searchPosts;
+        this.c = z2;
+        this.d = j;
+        this.h = connectionsManager;
     }
 }

@@ -1,35 +1,24 @@
 package defpackage;
-public final class iff extends aof {
-    private static final iff zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private hcf zzg;
+public final class iff implements cy7 {
+    public final byte a;
+    public final ga4[] b;
 
-    static {
-        ?? aofVar = new aof();
-        zzb = aofVar;
-        aof.e(iff.class, aofVar);
+    public iff(ga4[] ga4VarArr, byte b) {
+        this.a = b;
+        this.b = ga4VarArr;
     }
 
     @Override
-    public final Object h(int i, aof aofVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new znf(zzb);
-                }
-                return new aof();
-            }
-            return new xpf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", jnf.n, "zzf", "zzg"});
+    public final ga4[] a() {
+        byte b = this.a;
+        ga4[] ga4VarArr = this.b;
+        switch (b) {
+            case 0:
+                ga4[] ga4VarArr2 = dy7.a;
+                return ga4VarArr;
+            default:
+                ga4[] ga4VarArr3 = dy7.a;
+                return ga4VarArr;
         }
-        return (byte) 1;
     }
 }

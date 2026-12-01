@@ -1,4 +1,8 @@
 package defpackage;
-public interface lta {
-    void e(hta htaVar, float f, float f2);
+
+import android.view.ViewGroup;
+public abstract class lta {
+    public abstract void a(ViewGroup viewGroup);
+
+    public abstract void b();
 }

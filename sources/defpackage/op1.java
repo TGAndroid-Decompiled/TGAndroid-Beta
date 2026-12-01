@@ -1,19 +1,39 @@
 package defpackage;
+public final class op1 implements Runnable {
+    public final byte a = 1;
+    public final byte b;
+    public final ov1 c;
+    public final boolean d;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class op1 extends xy3 {
-    public final cv1 Q1;
-
-    public op1(cv1 cv1Var, e eVar, Activity activity, trb trbVar, ArrayList arrayList) {
-        super(eVar, activity, trbVar, arrayList);
-        this.Q1 = cv1Var;
+    public op1(int i, ov1 ov1Var, boolean z) {
+        this.b = i;
+        this.c = ov1Var;
+        this.d = z;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.Q1.x6(false, true, 0.0f);
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        ov1 ov1Var = this.c;
+        byte b2 = this.b;
+        switch (b) {
+            case 0:
+                ov1Var.ed(b2, z);
+                return;
+            default:
+                if (b2 != 2) {
+                    ov1Var.ia();
+                    ov1Var.Bc();
+                }
+                jq2.f(p31.b0(ov1Var), b2, z);
+                return;
+        }
+    }
+
+    public op1(ov1 ov1Var, boolean z, int i) {
+        this.c = ov1Var;
+        this.d = z;
+        this.b = i;
     }
 }

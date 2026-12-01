@@ -1,11 +1,10 @@
 package defpackage;
-public final class aab extends g35 {
-    public int n;
-    public int o;
+public final class aab {
+    public final long a;
+    public final long b;
 
-    @Override
-    public final void e() {
-        d(xrb.w0(null, this.n, false), xrb.w0(null, this.o, false), 0, 0);
-        super.e();
+    public aab(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

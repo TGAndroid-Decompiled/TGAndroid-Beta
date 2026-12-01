@@ -1,191 +1,169 @@
 package defpackage;
 
-import java.io.IOException;
-import java.util.ArrayList;
+import android.net.Uri;
+import android.os.Handler;
+import java.util.HashSet;
 import java.util.Iterator;
-public final class uj5 implements rw9 {
-    public final int a;
-    public final yj5 b;
-    public int c = -1;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+public final class uj5 {
+    public final h7b a;
+    public final xl6 b;
+    public final rb3 c;
+    public final or5 d;
+    public final or5 e;
+    public final or5 f;
+    public final or5 g;
+    public final HashSet h;
+    public final HashSet i;
+    public final wlb j;
+    public boolean k;
+    public String l;
+    public or5 m;
 
-    public uj5(yj5 yj5Var, int i) {
-        this.b = yj5Var;
-        this.a = i;
+    public uj5(l25 l25Var, sc3 sc3Var, xl6 xl6Var, rb3 rb3Var) {
+        this.a = new h7b(new t25(l25Var, (byte) 11));
+        this.b = xl6Var;
+        this.c = rb3Var;
+        or5 c = sc3Var.c(0);
+        c.getClass();
+        this.d = c;
+        or5 c2 = sc3Var.c(1);
+        c2.getClass();
+        this.e = c2;
+        or5 c3 = sc3Var.c(2);
+        c3.getClass();
+        this.f = c3;
+        or5 c4 = sc3Var.c(3);
+        c4.getClass();
+        this.g = c4;
+        u1f.p(!c.isEmpty());
+        qk5 qk5Var = (qk5) c.get(0);
+        qk5Var.getClass();
+        this.h = new HashSet(qk5Var.a());
+        this.i = new HashSet();
+        this.j = new wlb(new Handler(ghc.z(), null));
+        this.l = ((qk5) c.get(0)).d;
     }
 
-    @Override
-    public final int a() {
-        return 0;
-    }
-
-    public final void b() {
-        boolean z;
-        if (this.c == -1) {
-            z = true;
-        } else {
-            z = false;
+    public static Uri.Builder b(Uri uri, e7b e7bVar) {
+        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
+        String str = e7bVar.a;
+        if (str != null) {
+            clearQuery.authority(str);
         }
-        u0f.f(z);
-        yj5 yj5Var = this.b;
-        yj5Var.g();
-        yj5Var.b0.getClass();
-        int[] iArr = yj5Var.b0;
-        int i = this.a;
-        int i2 = iArr[i];
-        if (i2 == -1) {
-            if (yj5Var.a0.contains(yj5Var.Z.a(i))) {
-                i2 = -3;
-            }
-            i2 = -2;
-        } else {
-            boolean[] zArr = yj5Var.e0;
-            if (!zArr[i2]) {
-                zArr[i2] = true;
-            }
-            i2 = -2;
+        TreeMap treeMap = new TreeMap();
+        for (String str2 : uri.getQueryParameterNames()) {
+            String queryParameter = uri.getQueryParameter(str2);
+            queryParameter.getClass();
+            treeMap.put(str2, queryParameter);
         }
-        this.c = i2;
+        treeMap.putAll(e7bVar.b);
+        for (Map.Entry entry : treeMap.entrySet()) {
+            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
+        }
+        return clearQuery;
     }
 
-    public final boolean c() {
-        int i = this.c;
-        if (i != -1 && i != -3 && i != -2) {
-            return true;
+    public static void d(d7b d7bVar, List list, lr5 lr5Var, lr5 lr5Var2) {
+        Uri build;
+        e7b e7bVar = d7bVar.c;
+        sr5 sr5Var = e7bVar.d;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            qk5 qk5Var = (qk5) it.next();
+            Uri uri = (Uri) qk5Var.b.get(d7bVar.a);
+            String str = qk5Var.a.b;
+            uri.getClass();
+            if (sr5Var.containsKey(str)) {
+                build = (Uri) sr5Var.get(str);
+                build.getClass();
+            } else {
+                build = b(uri, e7bVar).build();
+            }
+            if (build != null) {
+                lr5Var.c(build);
+                lr5Var2.c(uri);
+            }
+        }
+    }
+
+    public final boolean a(long j) {
+        if (this.k && this.m != null) {
+            String str = this.l;
+            e(j);
+            if (!this.l.equals(str)) {
+                this.i.add(str);
+                this.j.a.postDelayed(new tj5(this, str, (byte) 0), j);
+                return true;
+            }
         }
         return false;
     }
 
-    @Override
-    public final void g() {
-        int i = this.c;
-        yj5 yj5Var = this.b;
-        if (i != -2) {
-            if (i == -1) {
-                yj5Var.B();
-                return;
-            } else if (i != -3) {
-                yj5Var.B();
-                yj5Var.M[i].C();
-                return;
+    public final void c(long j) {
+        boolean z;
+        Uri uri;
+        String str = this.l;
+        sc3 sc3Var = (sc3) this.b.b;
+        int i = (j > (-9223372036854775807L) ? 1 : (j == (-9223372036854775807L) ? 0 : -1));
+        if (i == 0 && sc3Var.J == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        for (rc3 rc3Var : sc3Var.d.values()) {
+            if (i != 0) {
+                uri = rc3Var.a.b();
             } else {
-                return;
+                uri = null;
+            }
+            if (uri == null) {
+                rc3Var.f(str, z);
+            } else {
+                rc3Var.a(j, uri, str);
             }
         }
-        yj5Var.g();
-        throw new IOException(uv6.o("Unable to bind a sample queue to TrackGroup with MIME type ", yj5Var.Z.a(this.a).d[0].t, "."));
     }
 
-    @Override
-    public final int h(ao4 ao4Var, ea3 ea3Var, int i) {
-        np4 np4Var;
-        if (this.c == -3) {
-            ea3Var.addFlag(4);
-            return -4;
-        }
-        if (c()) {
-            int i2 = this.c;
-            yj5 yj5Var = this.b;
-            ArrayList arrayList = yj5Var.E;
-            if (!yj5Var.z()) {
-                int i3 = 0;
-                if (!arrayList.isEmpty()) {
-                    int i4 = 0;
-                    loop0: while (i4 < arrayList.size() - 1) {
-                        int i5 = ((yi5) arrayList.get(i4)).w;
-                        int length = yj5Var.M.length;
-                        for (int i6 = 0; i6 < length; i6++) {
-                            if (yj5Var.e0[i6] && yj5Var.M[i6].E() == i5) {
-                                break loop0;
-                            }
-                        }
-                        i4++;
-                    }
-                    egc.Y(0, i4, arrayList);
-                    yi5 yi5Var = (yi5) arrayList.get(0);
-                    np4 np4Var2 = yi5Var.d;
-                    if (!np4Var2.equals(yj5Var.X)) {
-                        yj5Var.w.i(yj5Var.b, np4Var2, yi5Var.e, yi5Var.f, yi5Var.h);
-                    }
-                    yj5Var.X = np4Var2;
-                }
-                if (arrayList.isEmpty() || ((yi5) arrayList.get(0)).h()) {
-                    int F = yj5Var.M[i2].F(ao4Var, ea3Var, i, yj5Var.k0);
-                    if (F == -5) {
-                        np4 np4Var3 = (np4) ao4Var.c;
-                        np4Var3.getClass();
-                        if (i2 == yj5Var.S) {
-                            int b = que.b(yj5Var.M[i2].E());
-                            while (i3 < arrayList.size() && ((yi5) arrayList.get(i3)).w != b) {
-                                i3++;
-                            }
-                            if (i3 < arrayList.size()) {
-                                np4Var = ((yi5) arrayList.get(i3)).d;
-                            } else {
-                                np4Var = yj5Var.W;
-                                np4Var.getClass();
-                            }
-                            np4Var3 = np4Var3.d(np4Var);
-                        }
-                        ao4Var.c = np4Var3;
-                    }
-                    return F;
+    public final void e(long j) {
+        String str = this.l;
+        mr5 listIterator = this.m.listIterator(0);
+        while (true) {
+            if (!listIterator.hasNext()) {
+                break;
+            }
+            String str2 = (String) listIterator.next();
+            if (j == -9223372036854775807L || !str2.equals(str)) {
+                if (this.h.contains(str2) && !this.i.contains(str2)) {
+                    this.l = str2;
+                    break;
                 }
             }
         }
-        return -3;
+        if (!this.l.equals(str)) {
+            c(j);
+        }
     }
 
-    @Override
-    public final boolean j() {
-        if (this.c != -3) {
-            if (c()) {
-                int i = this.c;
-                yj5 yj5Var = this.b;
-                if (yj5Var.z() || !yj5Var.M[i].A(yj5Var.k0)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    public final void f() {
+        h7b h7bVar = this.a;
+        u07 u07Var = h7bVar.i;
+        if (u07Var != null) {
+            u07Var.g0(null);
+            h7bVar.i = null;
         }
-        return true;
-    }
-
-    @Override
-    public final int n(long j) {
-        Object next;
-        Object obj;
-        if (c()) {
-            int i = this.c;
-            yj5 yj5Var = this.b;
-            if (!yj5Var.z()) {
-                xj5 xj5Var = yj5Var.M[i];
-                int x = xj5Var.x(j, yj5Var.k0);
-                ArrayList arrayList = yj5Var.E;
-                if (arrayList != null) {
-                    if (!arrayList.isEmpty()) {
-                        obj = b00.g(1, arrayList);
-                    }
-                    obj = null;
-                } else {
-                    Iterator it = arrayList.iterator();
-                    if (it.hasNext()) {
-                        do {
-                            next = it.next();
-                        } while (it.hasNext());
-                        obj = next;
-                    }
-                    obj = null;
-                }
-                yi5 yi5Var = (yi5) obj;
-                if (yi5Var != null && !yi5Var.h()) {
-                    x = Math.min(x, yi5Var.g(i) - xj5Var.v());
-                }
-                xj5Var.L(x);
-                return x;
-            }
-            return 0;
+        wlb wlbVar = h7bVar.h;
+        if (wlbVar != null) {
+            wlbVar.f();
+            h7bVar.h = null;
         }
-        return 0;
+        h7bVar.e = null;
+        h7bVar.g = null;
+        h7bVar.f = null;
+        h7bVar.j = false;
+        this.j.f();
+        this.k = false;
     }
 }

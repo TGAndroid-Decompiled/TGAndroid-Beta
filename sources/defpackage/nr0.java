@@ -1,32 +1,35 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-public final class nr0 implements Runnable {
-    public final byte a;
-    public final rr0 b;
-    public final AnimatorSet c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class nr0 extends rm4 {
+    public final Paint V;
+    public final rr0 W;
 
-    public nr0(rr0 rr0Var, AnimatorSet animatorSet, byte b) {
-        this.a = b;
-        this.b = rr0Var;
-        this.c = animatorSet;
+    public nr0(rr0 rr0Var, Context context) {
+        super(context, null);
+        this.W = rr0Var;
+        this.V = new Paint();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        AnimatorSet animatorSet = this.c;
-        rr0 rr0Var = this.b;
-        switch (b) {
-            case 0:
-                rr0Var.c.postOnAnimation(new nr0(rr0Var, animatorSet, (byte) 1));
-                return;
-            default:
-                if (rr0Var.y == animatorSet) {
-                    animatorSet.start();
-                    return;
-                }
-                return;
-        }
+    public final int getColumnsCount() {
+        return this.W.d;
+    }
+
+    @Override
+    public final int getViewType() {
+        setIsSingleCell(false);
+        return 27;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int v0 = zsb.v0(zsb.d6, this.W.a0.c);
+        Paint paint = this.V;
+        paint.setColor(v0);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

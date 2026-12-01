@@ -1,116 +1,133 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.Locale;
-public final class cjd {
-    public static final Object i = new Object();
-    public final rg6 a;
-    public final int b;
-    public final String c;
-    public nid g;
-    public mqa h;
-    public long e = -1;
-    public long f = 0;
-    public final qc9 d = new qc9(Looper.getMainLooper(), (byte) 3);
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
+public final class cjd extends AbstractSet {
+    public final byte a;
+    public final oq2 b;
 
-    public cjd(long j, String str) {
-        this.b = (int) j;
-        this.c = str;
-        this.a = new rg6("RequestTracker", str);
+    public cjd(oq2 oq2Var, byte b) {
+        this.a = b;
+        this.b = oq2Var;
     }
 
-    public final void a(long j, nid nidVar) {
-        nid nidVar2;
-        long j2;
-        long j3;
-        long currentTimeMillis = System.currentTimeMillis();
-        Object obj = i;
-        synchronized (obj) {
-            nidVar2 = this.g;
-            j2 = this.e;
-            j3 = this.f;
-            this.e = j;
-            this.g = nidVar;
-            this.f = currentTimeMillis;
-        }
-        if (nidVar2 != null) {
-            nidVar2.t0(this.c, j2, j3, currentTimeMillis);
-        }
-        synchronized (obj) {
-            mqa mqaVar = this.h;
-            if (mqaVar != null) {
-                this.d.removeCallbacks(mqaVar);
-            }
-            mqa mqaVar2 = new mqa(this, (byte) 27);
-            this.h = mqaVar2;
-            this.d.postDelayed(mqaVar2, this.b);
+    @Override
+    public final void clear() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                oq2Var.clear();
+                return;
+            default:
+                oq2Var.clear();
+                return;
         }
     }
 
-    public final void b(long j, int i2, zhd zhdVar) {
-        synchronized (i) {
-            if (c(j)) {
-                Locale locale = Locale.ROOT;
-                e(i2, zhdVar, "request " + j + " completed");
-            }
-        }
-    }
-
-    public final boolean c(long j) {
-        boolean z;
-        synchronized (i) {
-            long j2 = this.e;
-            z = false;
-            if (j2 != -1 && j2 == j) {
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    public final boolean d() {
-        boolean z;
-        synchronized (i) {
-            if (this.e != -1) {
-                z = true;
-            } else {
-                z = false;
-            }
-        }
-        return z;
-    }
-
-    public final void e(int i2, zhd zhdVar, String str) {
-        this.a.b(str, new Object[0]);
-        Object obj = i;
-        synchronized (obj) {
-            if (this.g != null) {
-                long currentTimeMillis = System.currentTimeMillis();
-                nid nidVar = this.g;
-                r0f.h(nidVar);
-                nidVar.b0(this.c, this.e, i2, zhdVar, this.f, currentTimeMillis);
-            }
-            this.e = -1L;
-            this.g = null;
-            synchronized (obj) {
-                mqa mqaVar = this.h;
-                if (mqaVar != null) {
-                    this.d.removeCallbacks(mqaVar);
-                    this.h = null;
+    @Override
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                Map n = oq2Var.n();
+                if (n != null) {
+                    return n.entrySet().contains(obj);
                 }
-            }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int x = oq2Var.x(entry.getKey());
+                    if (x != -1) {
+                        Object[] objArr = oq2Var.e;
+                        objArr.getClass();
+                        if (lef.a(objArr[x], entry.getValue())) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return oq2Var.containsKey(obj);
         }
     }
 
-    public final boolean f(int i2) {
-        synchronized (i) {
-            if (d()) {
-                Locale locale = Locale.ROOT;
-                long j = this.e;
-                e(i2, null, "clearing request " + j);
-                return true;
-            }
-            return false;
+    @Override
+    public final Iterator iterator() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                Map n = oq2Var.n();
+                if (n != null) {
+                    return n.entrySet().iterator();
+                }
+                return new rid(oq2Var, (byte) 1);
+            default:
+                Map n2 = oq2Var.n();
+                if (n2 != null) {
+                    return n2.keySet().iterator();
+                }
+                return new rid(oq2Var, (byte) 0);
+        }
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                Map n = oq2Var.n();
+                if (n != null) {
+                    return n.entrySet().remove(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    if (!oq2Var.t()) {
+                        int w = oq2Var.w();
+                        Object key = entry.getKey();
+                        Object value = entry.getValue();
+                        Object obj2 = oq2Var.b;
+                        obj2.getClass();
+                        int[] iArr = oq2Var.c;
+                        iArr.getClass();
+                        Object[] objArr = oq2Var.d;
+                        objArr.getClass();
+                        Object[] objArr2 = oq2Var.e;
+                        objArr2.getClass();
+                        int a = x9f.a(key, value, w, obj2, iArr, objArr, objArr2);
+                        if (a != -1) {
+                            oq2Var.r(a, w);
+                            oq2Var.h--;
+                            oq2Var.f += 32;
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                Map n2 = oq2Var.n();
+                if (n2 != null) {
+                    return n2.keySet().remove(obj);
+                }
+                if (oq2Var.z(obj) != oq2.y) {
+                    return true;
+                }
+                return false;
+        }
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                return oq2Var.size();
+            default:
+                return oq2Var.size();
         }
     }
 }

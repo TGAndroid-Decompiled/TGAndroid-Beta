@@ -1,65 +1,48 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class nwb {
-    public final String b;
-    public int a = 0;
-    public final ArrayList d = new ArrayList();
-    public final long c = System.currentTimeMillis();
+    public static final mwb Companion = new Object();
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public nwb(String str) {
-        this.b = str;
-    }
-
-    public static void a(mwb mwbVar) {
-        if (mwbVar != null) {
-            if (mwbVar.b < 0) {
-                nwb nwbVar = mwbVar.e;
-                int i = nwbVar.a;
-                nwbVar.a = i - 1;
-                mwbVar.d = i;
+    public nwb(int i, long j, long j2, long j3) {
+        if (1 == (i & 1)) {
+            this.a = j;
+            this.b = (i & 2) == 0 ? j * 1000 : j2;
+            if ((i & 4) == 0) {
+                this.c = j / 1000;
+                return;
+            } else {
+                this.c = j3;
+                return;
             }
-            mwbVar.b = System.currentTimeMillis();
         }
+        n1f.a(i, 1, lwb.a.d());
+        throw null;
     }
 
-    public static void b(nwb nwbVar) {
-        if (nwbVar != null) {
-            ArrayList arrayList = nwbVar.d;
-            long currentTimeMillis = System.currentTimeMillis() - nwbVar.c;
-            StringBuilder sb = new StringBuilder(nwbVar.b);
-            sb.append(" total=");
-            sb.append(currentTimeMillis);
-            sb.append("ms\n");
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != null) {
-                    sb.append("#");
-                    sb.append(i);
-                    int i2 = ((mwb) arrayList.get(i)).d;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        sb.append(" ");
-                    }
-                    sb.append(" ");
-                    sb.append(arrayList.get(i));
-                    sb.append("\n");
-                }
-            }
-            ed4.b(sb.toString());
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if ((obj instanceof nwb) && this.a == ((nwb) obj).a) {
+            return true;
+        }
+        return false;
     }
 
-    public static void c(nwb nwbVar, String str) {
-        if (nwbVar != null) {
-            nwbVar.d.add(new mwb(nwbVar, str));
-        }
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
     }
 
-    public static mwb d(nwb nwbVar, String str) {
-        if (nwbVar != null) {
-            mwb mwbVar = new mwb(nwbVar, str);
-            nwbVar.d.add(mwbVar);
-            return mwbVar;
-        }
-        return null;
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
+    }
+
+    public nwb(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

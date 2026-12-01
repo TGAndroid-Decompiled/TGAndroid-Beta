@@ -1,70 +1,149 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.maps.model.LatLng;
-public final class mn6 extends c4 {
-    public static final Parcelable.Creator<mn6> CREATOR = new xqe((byte) 0);
-    public float E;
-    public LatLng a;
-    public String b;
-    public String c;
-    public rq9 d;
-    public float e;
-    public float f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class mn6 extends LinkedHashMap {
+    public static final mn6 b;
+    public boolean a = true;
+
+    static {
+        mn6 mn6Var = new mn6();
+        b = mn6Var;
+        mn6Var.a = false;
+    }
+
+    public final void b() {
+        if (this.a) {
+            return;
+        }
+        p5d.b();
+    }
+
+    public final mn6 c() {
+        if (isEmpty()) {
+            return new mn6();
+        }
+        ?? linkedHashMap = new LinkedHashMap(this);
+        linkedHashMap.a = true;
+        return linkedHashMap;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        IBinder asBinder;
-        int r = u2f.r(parcel, 20293);
-        u2f.k(parcel, 2, this.a, i);
-        u2f.l(parcel, 3, this.b);
-        u2f.l(parcel, 4, this.c);
-        rq9 rq9Var = this.d;
-        if (rq9Var == null) {
-            asBinder = null;
-        } else {
-            asBinder = ((dn5) rq9Var.b).asBinder();
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
         }
-        u2f.f(parcel, 5, asBinder);
-        float f = this.e;
-        u2f.q(parcel, 6, 4);
-        parcel.writeFloat(f);
-        float f2 = this.f;
-        u2f.q(parcel, 7, 4);
-        parcel.writeFloat(f2);
-        boolean z = this.h;
-        u2f.q(parcel, 8, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.n;
-        u2f.q(parcel, 9, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        boolean z3 = this.r;
-        u2f.q(parcel, 10, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        float f3 = this.s;
-        u2f.q(parcel, 11, 4);
-        parcel.writeFloat(f3);
-        float f4 = this.w;
-        u2f.q(parcel, 12, 4);
-        parcel.writeFloat(f4);
-        float f5 = this.x;
-        u2f.q(parcel, 13, 4);
-        parcel.writeFloat(f5);
-        float f6 = this.y;
-        u2f.q(parcel, 14, 4);
-        parcel.writeFloat(f6);
-        float f7 = this.E;
-        u2f.q(parcel, 15, 4);
-        parcel.writeFloat(f7);
-        u2f.s(parcel, r);
+        return super.entrySet();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
+                            } else {
+                                equals = value.equals(obj2);
+                                continue;
+                            }
+                            if (!equals) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            Object key = entry.getKey();
+            int i2 = 1;
+            if (key instanceof byte[]) {
+                byte[] bArr = (byte[]) key;
+                int length = bArr.length;
+                Charset charset = pu5.a;
+                hashCode = length;
+                for (byte b2 : bArr) {
+                    hashCode = (hashCode * 31) + b2;
+                }
+                if (hashCode == 0) {
+                    hashCode = 1;
+                }
+            } else {
+                hashCode = key.hashCode();
+            }
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr2 = (byte[]) value;
+                int length2 = bArr2.length;
+                Charset charset2 = pu5.a;
+                int i3 = length2;
+                for (byte b3 : bArr2) {
+                    i3 = (i3 * 31) + b3;
+                }
+                if (i3 != 0) {
+                    i2 = i3;
+                }
+            } else {
+                i2 = value.hashCode();
+            }
+            i += hashCode ^ i2;
+        }
+        return i;
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = pu5.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = pu5.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

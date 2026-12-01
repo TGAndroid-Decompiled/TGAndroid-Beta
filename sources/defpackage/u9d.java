@@ -1,22 +1,36 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
-public final class u9d extends c4 {
-    public static final Parcelable.Creator<u9d> CREATOR = new rz6((byte) 26);
-    public final List a;
+import j$.util.Objects;
+public final class u9d extends t9d {
+    public static final u9d s = new u9d(new Object[0]);
+    public final transient Object[] r;
 
-    public u9d(List list) {
-        list.getClass();
-        this.a = list;
+    public u9d(Object[] objArr) {
+        super((byte) 0);
+        this.r = objArr;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u2f.r(parcel, 20293);
-        u2f.h(parcel, 1, this.a);
-        u2f.s(parcel, r);
+    public final Object get(int i) {
+        d9f.a(i, 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
     }
 }

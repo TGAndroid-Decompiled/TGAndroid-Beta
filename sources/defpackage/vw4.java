@@ -1,25 +1,55 @@
 package defpackage;
+public abstract class vw4 implements Cloneable {
+    public final xw4 a;
+    public xw4 b;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class vw4 implements g4b {
-    public final TaskCompletionSource a;
-
-    public vw4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override
-    public final boolean b(ia0 ia0Var) {
-        int i = ia0Var.b;
-        if (i == 3 || i == 4 || i == 5) {
-            this.a.trySetResult(ia0Var.a);
-            return true;
+    public vw4(xw4 xw4Var) {
+        this.a = xw4Var;
+        if (!xw4Var.g()) {
+            this.b = xw4Var.i();
+        } else {
+            te6.j("Default instance must be immutable.");
+            throw null;
         }
-        return false;
+    }
+
+    public final xw4 a() {
+        xw4 b = b();
+        b.getClass();
+        if (xw4.f(b, true)) {
+            return b;
+        }
+        throw new fec();
+    }
+
+    public final xw4 b() {
+        boolean g = this.b.g();
+        xw4 xw4Var = this.b;
+        if (!g) {
+            return xw4Var;
+        }
+        xw4Var.getClass();
+        d19 d19Var = d19.c;
+        d19Var.getClass();
+        d19Var.a(xw4Var.getClass()).c(xw4Var);
+        xw4Var.h();
+        return this.b;
+    }
+
+    public final void c() {
+        if (!this.b.g()) {
+            xw4 i = this.a.i();
+            xw4 xw4Var = this.b;
+            d19 d19Var = d19.c;
+            d19Var.getClass();
+            d19Var.a(i.getClass()).b(i, xw4Var);
+            this.b = i;
+        }
+    }
+
+    public final Object clone() {
+        vw4 vw4Var = (vw4) this.a.c(5);
+        vw4Var.b = b();
+        return vw4Var;
     }
 }

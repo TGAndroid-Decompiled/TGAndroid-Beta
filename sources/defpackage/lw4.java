@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.view.GestureDetector;
-public abstract class lw4 extends GestureDetector.SimpleOnGestureListener {
-    public abstract boolean a();
+public interface lw4 {
+    void d(Object obj, jw4 jw4Var, int[] iArr);
 }

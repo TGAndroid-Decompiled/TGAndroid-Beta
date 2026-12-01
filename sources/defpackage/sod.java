@@ -1,29 +1,24 @@
 package defpackage;
+public abstract class sod {
+    public static final ga4 a;
+    public static final ga4 b;
+    public static final ga4 c;
+    public static final ga4 d;
+    public static final ga4[] e;
 
-import java.util.AbstractMap;
-public final class sod extends vld {
-    public final xod h;
-
-    public sod(xod xodVar) {
-        super((byte) 1);
-        this.h = xodVar;
-    }
-
-    @Override
-    public final Object get(int i) {
-        xod xodVar = this.h;
-        udf.a(i, xodVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = xodVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    static {
+        ga4 ga4Var = new ga4("client_side_logging", 1L);
+        ga4 ga4Var2 = new ga4("cxless_client_minimal", 1L);
+        a = ga4Var2;
+        ga4 ga4Var3 = new ga4("cxless_caf_control", 1L);
+        ga4 ga4Var4 = new ga4("module_flag_control", 1L);
+        b = ga4Var4;
+        ga4 ga4Var5 = new ga4("discovery_hint_supply", 1L);
+        ga4 ga4Var6 = new ga4("relay_casting_set_active_account", 1L);
+        ga4 ga4Var7 = new ga4("analytics_proto_enum_translation", 1L);
+        c = ga4Var7;
+        ga4 ga4Var8 = new ga4("integer_to_integer_map", 1L);
+        d = ga4Var8;
+        e = new ga4[]{ga4Var, ga4Var2, ga4Var3, ga4Var4, ga4Var5, ga4Var6, ga4Var7, ga4Var8, new ga4("relay_casting_set_remote_casting_mode", 1L), new ga4("get_relay_access_token", 1L), new ga4("get_cast_settings", 1L), new ga4("set_bundle_setting", 1L), new ga4("get_client_updated_info", 1L)};
     }
 }

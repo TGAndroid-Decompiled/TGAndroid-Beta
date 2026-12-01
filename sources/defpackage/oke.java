@@ -1,17 +1,12 @@
 package defpackage;
-public final class oke implements cu7 {
-    public static final oke a = new Object();
 
-    static {
-        irb.z(irb.o(ogd.class, new lfd(1)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+public final class oke {
+    public static final oke c = new oke();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final l25 a = new l25((byte) 2);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final defpackage.gle a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oke.a(java.lang.Class):gle");
     }
 }

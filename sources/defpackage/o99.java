@@ -1,14 +1,10 @@
 package defpackage;
-public final class o99 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
+public final class o99 extends d5b {
+    public final Throwable b;
 
-    public o99(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+    public o99(int i, Throwable th) {
+        super(i);
+        th.getClass();
+        this.b = th;
     }
 }

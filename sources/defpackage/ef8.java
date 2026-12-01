@@ -1,141 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
 import org.telegram.ui.PhotoViewer;
-public final class ef8 extends AnimatorListenerAdapter {
-    public final byte a;
+public final class ef8 implements b25, vl0 {
+    public final im0 a;
     public final PhotoViewer b;
 
-    public ef8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
+    public ef8(PhotoViewer photoViewer) {
         this.b = photoViewer;
+        this.a = new im0(photoViewer.c0, photoViewer.f0, 0, false);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        boolean z;
-        boolean z2;
-        s12 s12Var;
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                photoViewer.o6 = null;
-                pb8 pb8Var = photoViewer.D1;
-                if (pb8Var != null) {
-                    boolean j = pb8Var.b.j();
-                    ImageView imageView = photoViewer.b1;
-                    if (j) {
-                        vsb.s(imageView, xrb.qg, photoViewer.w2, PorterDuff.Mode.MULTIPLY);
-                    } else {
-                        imageView.setColorFilter((ColorFilter) null);
-                    }
-                    photoViewer.f6 = 0.0f;
-                    photoViewer.f0.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                photoViewer.t3 = null;
-                return;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.q2();
-                return;
-            case 3:
-                photoViewer.M1.o0(false);
-                pf8 pf8Var = photoViewer.M1;
-                pf8Var.k1.setTypeface(fa8.e(pf8Var.F1).j);
-                pf8Var.P0.setVisibility(0);
-                pf8Var.M0.setVisibility(0);
-                pf8Var.N0.setVisibility(0);
-                u08 u08Var = photoViewer.x4;
-                u08Var.f = true;
-                int childCount = u08Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    u08Var.getChildAt(i).setVisibility(4);
-                }
-                photoViewer.o6 = null;
-                photoViewer.t4 = (byte) 3;
-                vz5 vz5Var = photoViewer.d0().M;
-                if (photoViewer.t4 != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                vz5Var.b(z);
-                vz5 vz5Var2 = photoViewer.L1;
-                if (vz5Var2 != null) {
-                    if (photoViewer.t4 != 3) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    vz5Var2.b(z2);
-                }
-                photoViewer.n6 = -1;
-                float z1 = photoViewer.z1(false);
-                photoViewer.Z5 = z1;
-                photoViewer.d6 = z1;
-                photoViewer.b6 = 0.0f;
-                photoViewer.c6 = 0.0f;
-                photoViewer.I2(z1);
-                photoViewer.u2 = true;
-                photoViewer.f0.invalidate();
-                mg8 mg8Var = photoViewer.d;
-                if (mg8Var == null || !mg8Var.P()) {
-                    photoViewer.W0();
-                    return;
-                }
-                return;
-            case 4:
-                AnimatorSet animatorSet = photoViewer.C1;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    photoViewer.p1.setVisibility(8);
-                    photoViewer.C1 = null;
-                    return;
-                }
-                return;
-            case 5:
-                hl.d3(new a68(this, (byte) 18));
-                return;
-            case 6:
-                photoViewer.l6 = 1.0f;
-                Runnable runnable = photoViewer.o4;
-                if (runnable != null) {
-                    cv1 cv1Var = photoViewer.k4;
-                    if (cv1Var == null && (s12Var = photoViewer.b2) != null) {
-                        e eVar = s12Var.Z1;
-                        if (eVar instanceof cv1) {
-                            cv1Var = (cv1) eVar;
-                        }
-                    }
-                    if (cv1Var != null) {
-                        cv1Var.y6(runnable);
-                        return;
-                    }
-                    runnable.run();
-                    photoViewer.o4 = null;
-                    return;
-                }
-                return;
-            case 7:
-                photoViewer.o6 = null;
-                photoViewer.f0.invalidate();
-                return;
-            case 8:
-                photoViewer.y3[0].setTag(null);
-                return;
-            default:
-                photoViewer.y3[0].setTag(null);
-                return;
-        }
+    public final ul0 b() {
+        ul0 ul0Var = new ul0(this, this, this);
+        this.b.a0.add(ul0Var);
+        return ul0Var;
+    }
+
+    @Override
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
+        canvas.drawColor(637534208);
+        canvas.restore();
+    }
+
+    @Override
+    public final void c(ul0 ul0Var) {
     }
 }

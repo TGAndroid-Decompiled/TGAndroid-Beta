@@ -1,10 +1,47 @@
 package defpackage;
-public abstract class wad {
-    public final vad a;
 
-    public wad(vad vadVar) {
-        this.a = vadVar;
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.IllegalFormatException;
+import java.util.Locale;
+public final class wad {
+    public final String a;
+
+    public wad(String str) {
+        int myUid = Process.myUid();
+        int myPid = Process.myPid();
+        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
     }
 
-    public abstract void a();
+    public static String d(String str, String str2, Object... objArr) {
+        if (objArr.length > 0) {
+            try {
+                str2 = String.format(Locale.US, str2, objArr);
+            } catch (IllegalFormatException e) {
+                Log.e("PlayCore", "Unable to format ".concat(str2), e);
+                str2 = nf4.r(str2, " [", TextUtils.join(", ", objArr), "]");
+            }
+        }
+        return rw6.o(str, " : ", str2);
+    }
+
+    public final void a(RemoteException remoteException, String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 6)) {
+            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 4)) {
+            Log.i("PlayCore", d(this.a, str, objArr));
+        }
+    }
+
+    public final void c(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 5)) {
+            Log.w("PlayCore", d(this.a, str, objArr));
+        }
+    }
 }

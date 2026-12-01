@@ -1,41 +1,25 @@
 package defpackage;
-public final class fm1 implements Runnable {
-    public final byte a;
-    public final dy9 b;
 
-    public fm1(dy9 dy9Var, byte b) {
+import android.content.DialogInterface;
+public final class fm1 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final ov1 b;
+
+    public fm1(ov1 ov1Var, byte b) {
         this.a = b;
-        this.b = dy9Var;
+        this.b = ov1Var;
     }
 
     @Override
-    public final void run() {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        dy9 dy9Var = this.b;
+        ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                if (!dy9Var.N) {
-                    dy9Var.N = true;
-                    dy9Var.a(new fm1(dy9Var, (byte) 2), false);
-                    dy9Var.s.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                dy9Var.dismiss();
-                return;
-            case 2:
-                dy9Var.getClass();
-                hl.d3(new fm1(dy9Var, (byte) 4));
-                return;
-            case 3:
-                hl.d3(new fm1(dy9Var, (byte) 5));
-                return;
-            case 4:
-                dy9Var.c();
+                ov1Var.nc(false);
                 return;
             default:
-                dy9Var.b();
+                ov1Var.nc(false);
                 return;
         }
     }

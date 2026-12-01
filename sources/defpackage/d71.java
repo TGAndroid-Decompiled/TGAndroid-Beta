@@ -1,17 +1,14 @@
 package defpackage;
 
-import java.io.File;
-public final class d71 {
-    public final File a;
-    public long b;
-    public long c;
-    public byte d;
-    public mr5 e;
-    public a77 f;
-    public int g;
-    public int h;
+import android.content.Context;
+import android.view.ViewGroup;
+public final class d71 extends a71 {
+    public final l71 d;
 
-    public d71(File file) {
-        this.a = file;
+    public d71(l71 l71Var, Context context) {
+        super(context);
+        this.d = l71Var;
+        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = gl.M(5.0f);
+        this.a.setOnClickListener(new k1(this, (byte) 27));
     }
 }

@@ -1,109 +1,148 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class j67 extends s44 {
-    public final Paint n;
-    private Path r;
+import java.util.List;
+public final class j67 implements k84 {
+    public final k84 a;
+    public final t6c b;
 
-    public j67(k67 k67Var, Context context) {
-        super(k67Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public j67(k84 k84Var, t6c t6cVar) {
+        this.a = k84Var;
+        this.b = t6cVar;
     }
 
     @Override
-    public final int a(float f, float f2) {
-        float M = hl.M(19.5f);
-        float M2 = hl.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float measuredHeight = getMeasuredHeight() - f3;
-        float f4 = (measuredHeight / 2.0f) + M2;
-        if (f > M2 - M && f2 > f4 - M && f < M2 + M && f2 < f4 + M) {
-            return 1;
-        }
-        float f5 = M2 + measuredWidth;
-        if (f > f5 - M && f2 > f4 - M && f < f5 + M && f2 < f4 + M) {
-            return 2;
-        }
-        if (f > M2 && f < measuredWidth && f2 > M2 && f2 < measuredHeight) {
-            return 3;
-        }
-        return 0;
+    public final boolean a(int i, long j) {
+        return this.a.a(i, j);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+    public final void b(long j, long j2, long j3, List list, lp6[] lp6VarArr) {
+        this.a.b(j, j2, j3, list, lp6VarArr);
+    }
+
+    @Override
+    public final t6c c() {
+        return this.b;
+    }
+
+    @Override
+    public final int d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final int e(jq4 jq4Var) {
+        return this.a.u(this.b.a(jq4Var));
+    }
+
+    @Override
+    public final void enable() {
+        this.a.enable();
+    }
+
+    public final boolean equals(Object obj) {
+        if (v(obj) && (obj instanceof j67)) {
+            return this.b.equals(((j67) obj).b);
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        this.a.f();
+    }
+
+    @Override
+    public final boolean g(long j, ti2 ti2Var, List list) {
+        return this.a.g(j, ti2Var, list);
+    }
+
+    @Override
+    public final void h(boolean z) {
+        this.a.h(z);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    @Override
+    public final jq4 i(int i) {
+        return this.b.d[this.a.j(i)];
+    }
+
+    @Override
+    public final int j(int i) {
+        return this.a.j(i);
+    }
+
+    @Override
+    public final int k(long j, List list) {
+        return this.a.k(j, list);
+    }
+
+    @Override
+    public final void l() {
+        this.a.l();
+    }
+
+    @Override
+    public final int length() {
+        return this.a.length();
+    }
+
+    @Override
+    public final int m() {
+        return this.a.m();
+    }
+
+    @Override
+    public final jq4 n() {
+        return this.b.d[this.a.m()];
+    }
+
+    @Override
+    public final int o() {
+        return this.a.o();
+    }
+
+    @Override
+    public final boolean p(int i, long j) {
+        return this.a.p(i, j);
+    }
+
+    @Override
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override
+    public final Object r() {
+        return this.a.r();
+    }
+
+    @Override
+    public final void s() {
+        this.a.s();
+    }
+
+    @Override
+    public final void t() {
+        this.a.t();
+    }
+
+    @Override
+    public final int u(int i) {
+        return this.a.u(i);
+    }
+
+    public final boolean v(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        float O = hl.O(5.66f);
-        float M = hl.M(2.0f) + O + hl.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = hl.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = hl.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - hl.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - hl.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (hl.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + hl.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        if (!(obj instanceof j67)) {
+            return false;
+        }
+        return this.a.equals(((j67) obj).a);
     }
 }

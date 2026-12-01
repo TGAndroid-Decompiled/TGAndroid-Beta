@@ -1,366 +1,331 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.DashPathEffect;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class uqa extends View {
-    public float E;
-    public int F;
-    public String[] G;
-    public int[] H;
-    public Drawable[] I;
-    public int J;
-    public int K;
-    public float L;
-    public final mm M;
-    public final mm N;
-    public tqa O;
-    public final trb P;
-    public final sa6 a;
-    public final Paint b;
-    public final Paint c;
-    public final TextPaint d;
-    public int e;
-    public int f;
+import androidx.media3.decoder.SimpleDecoderOutputBuffer;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+public abstract class uqa implements ta3 {
+    public final of4 a;
+    public final ya3[] e;
+    public final ab3[] f;
+    public int g;
     public int h;
-    public int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public boolean x;
-    public float y;
+    public ya3 i;
+    public wa3 j;
+    public boolean k;
+    public boolean l;
+    public int m;
+    public Executor o;
+    public tqa p;
+    public tqa q;
+    public final Object b = new Object();
+    public long n = -9223372036854775807L;
+    public final ArrayDeque c = new ArrayDeque();
+    public final ArrayDeque d = new ArrayDeque();
 
-    public uqa(Context context, trb trbVar) {
-        super(context);
-        this.s = -1;
-        this.K = Integer.MIN_VALUE;
-        v43 v43Var = v43.f;
-        this.M = new mm(120L, this, v43Var);
-        this.N = new mm(150L, this, v43Var);
-        this.P = trbVar;
-        this.b = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStrokeWidth(hl.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        textPaint.setTextSize(hl.M(13.0f));
-        this.a = new sa6(this, (byte) 2);
-    }
-
-    public void setOption(int i) {
-        if (this.J != i) {
-            hl.X3(this);
+    public uqa(ya3[] ya3VarArr, ab3[] ab3VarArr) {
+        this.e = ya3VarArr;
+        this.g = ya3VarArr.length;
+        for (int i = 0; i < this.g; i++) {
+            this.e[i] = f();
         }
-        this.J = i;
-        tqa tqaVar = this.O;
-        if (tqaVar != null) {
-            tqaVar.l(i);
+        this.f = ab3VarArr;
+        this.h = ab3VarArr.length;
+        for (int i2 = 0; i2 < this.h; i2++) {
+            this.f[i2] = g();
         }
-        invalidate();
-    }
-
-    public final void b(int i, Drawable[] drawableArr, String... strArr) {
-        String[] strArr2;
-        this.G = strArr;
-        this.I = drawableArr;
-        this.J = i;
-        this.H = new int[strArr.length];
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.G.length) {
-                break;
-            }
-            this.H[i2] = (int) Math.ceil(this.d.measureText(strArr2[i2]));
-            i2++;
-        }
-        Drawable[] drawableArr2 = this.I;
-        if (drawableArr2 != null) {
-            for (Drawable drawable : drawableArr2) {
-                drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-            }
-        }
-        requestLayout();
-    }
-
-    public int getSelectedIndex() {
-        return this.J;
+        of4 of4Var = new of4(this);
+        this.a = of4Var;
+        of4Var.start();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        int i;
-        float f3;
-        float f4;
-        float f5;
-        int M;
-        int M2;
-        int i2;
-        Canvas canvas2 = canvas;
-        char c = 0;
-        float e = this.M.e(false, this.J);
-        float f6 = 0.0f;
-        float f7 = 1.0f;
-        if (this.w) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float e2 = this.N.e(false, f);
-        int i3 = 2;
-        int M3 = hl.M(11.0f) + (getMeasuredHeight() / 2);
-        int i4 = 0;
-        while (true) {
-            int length = this.G.length;
-            int i5 = this.n;
-            int i6 = this.r;
-            trb trbVar = this.P;
-            Paint paint = this.b;
-            if (i4 < length) {
-                int i7 = i6 + (this.h << 1);
-                int i8 = this.f;
-                int i9 = (i8 / i3) + ((i7 + i8) * i4) + i5;
-                float f8 = i4;
-                float f9 = f8 - e;
-                char c2 = c;
-                float max = Math.max(f6, f7 - Math.abs(f9));
-                float a = xxe.a((e - f8) + f7, f6, f7);
-                int v0 = xrb.v0(xrb.M6, trbVar);
-                float f10 = f7;
-                int v02 = xrb.v0(xrb.N6, trbVar);
-                int i10 = this.K;
-                int i11 = i3;
-                if (i10 != Integer.MIN_VALUE && i4 <= i10) {
-                    f2 = 0.5f;
-                } else {
-                    f2 = f10;
-                }
-                int f11 = fn2.f(a, v0, xrb.p1(f2, v02));
-                paint.setColor(f11);
-                Paint paint2 = this.c;
-                paint2.setColor(f11);
-                float f12 = M3;
-                canvas2.drawCircle(i9, f12, hl.V1(max, this.f / 2, hl.M(6.0f)), paint);
-                if (i4 != 0) {
-                    int i12 = (i9 - (this.f / 2)) - this.h;
-                    int i13 = this.r;
-                    int i14 = i12 - i13;
-                    f3 = 3.0f;
-                    int i15 = this.s;
-                    if (i15 != -1 && i4 - 1 >= i15) {
-                        int M4 = hl.M(3.0f) + i14;
-                        int M5 = (i13 - hl.M(3.0f)) / hl.M(13.0f);
-                        if (this.e != M5) {
-                            i2 = M4;
-                            i = i9;
-                            float[] fArr = new float[i11];
-                            fArr[c2] = hl.M(6.0f);
-                            fArr[1] = (M2 - (hl.M(8.0f) * M5)) / (M5 - 1);
-                            paint2.setPathEffect(new DashPathEffect(fArr, 0.0f));
-                            this.e = M5;
-                        } else {
-                            i2 = M4;
-                            i = i9;
-                        }
-                        canvas2 = canvas;
-                        canvas2.drawLine(hl.M(f10) + i2, f12, (i2 + M2) - hl.M(f10), f12, paint2);
-                    } else {
-                        i = i9;
-                        float f13 = f9 - f10;
-                        float a2 = xxe.a(f10 - Math.abs(f13), 0.0f, f10);
-                        int M6 = (int) (i13 - (hl.M(3.0f) * xxe.a(f10 - Math.min(Math.abs(f9), Math.abs(f13)), 0.0f, f10)));
-                        f10 = 1.0f;
-                        canvas2 = canvas;
-                        canvas2.drawRect((int) ((hl.M(3.0f) * a2) + i14), M3 - hl.M(1.0f), M6 + M, hl.M(1.0f) + M3, paint);
-                    }
-                } else {
-                    i = i9;
-                    f3 = 3.0f;
-                }
-                int i16 = this.H[i4];
-                String str = this.G[i4];
-                int f14 = fn2.f(max, xrb.v0(xrb.y6, trbVar), xrb.v0(xrb.n6, trbVar));
-                TextPaint textPaint = this.d;
-                textPaint.setColor(f14);
-                if (this.I != null) {
-                    canvas2.save();
-                    if (i4 == 0) {
-                        canvas2.translate(hl.M(12.0f), hl.M(15.5f));
-                    } else if (i4 == this.G.length - 1) {
-                        canvas2.translate(((getMeasuredWidth() - i16) - hl.M(22.0f)) - hl.M(10.0f), hl.M(28.0f) - hl.M(12.5f));
-                    } else {
-                        canvas2.translate((i - (i16 / 2)) - hl.M(10.0f), hl.M(28.0f) - hl.M(12.5f));
-                    }
-                    this.I[i4].setColorFilter(textPaint.getColor(), PorterDuff.Mode.MULTIPLY);
-                    this.I[i4].draw(canvas2);
-                    canvas2.restore();
-                    canvas2.save();
-                    float intrinsicWidth = this.I[i4].getIntrinsicWidth() / 2.0f;
-                    if (i4 == 0) {
-                        f5 = f3;
-                    } else {
-                        f5 = 2.0f;
-                    }
-                    f4 = 0.0f;
-                    canvas2.translate(intrinsicWidth - hl.M(f5), 0.0f);
-                } else {
-                    f4 = 0.0f;
-                }
-                if (i4 == 0) {
-                    canvas2.drawText(str, hl.M(22.0f), hl.M(28.0f), textPaint);
-                } else if (i4 == this.G.length - 1) {
-                    canvas2.drawText(str, (getMeasuredWidth() - i16) - hl.M(22.0f), hl.M(28.0f), textPaint);
-                } else {
-                    canvas2.drawText(str, i - (i16 / 2), hl.M(28.0f), textPaint);
-                }
-                if (this.I != null) {
-                    canvas2.restore();
-                }
-                i4++;
-                f6 = f4;
-                c = c2;
-                f7 = f10;
-                i3 = 2;
-            } else {
-                int i17 = this.f;
-                float f15 = ((i6 + (this.h << 1) + i17) * e) + i5 + (i17 / 2);
-                int i18 = xrb.N6;
-                paint.setColor(fn2.o(xrb.v0(i18, trbVar), 80));
-                float f16 = M3;
-                canvas2.drawCircle(f15, f16, hl.M(e2 * 12.0f), paint);
-                paint.setColor(xrb.v0(i18, trbVar));
-                canvas2.drawCircle(f15, f16, hl.M(6.0f), paint);
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.e(this, accessibilityNodeInfo);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(74.0f), 1073741824));
-        this.f = hl.M(6.0f);
-        this.h = hl.M(2.0f);
-        this.n = hl.M(22.0f);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.f;
-        String[] strArr = this.G;
-        this.r = (((measuredWidth - (i3 * strArr.length)) - ((strArr.length - 1) * (this.h << 1))) - (this.n << 1)) / Math.max(1, strArr.length - 1);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
+    public final void a(long j) {
         boolean z;
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        float a = xxe.a(((this.f / 2.0f) + (x - this.n)) / ((this.r + (this.h << 1)) + i), 0.0f, this.G.length - 1);
-        if (Math.abs(a - Math.round(a)) < 0.35f) {
+        synchronized (this.b) {
+            if (this.g != this.e.length && !this.k) {
+                z = false;
+            } else {
+                z = true;
+            }
+            u1f.p(z);
+            this.n = j;
+        }
+    }
+
+    @Override
+    public final Object d() {
+        boolean z;
+        ya3 ya3Var;
+        synchronized (this.b) {
+            wa3 wa3Var = this.j;
+            if (wa3Var == null) {
+                if (this.i == null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                u1f.p(z);
+                int i = this.g;
+                if (i == 0) {
+                    ya3Var = null;
+                } else {
+                    ya3[] ya3VarArr = this.e;
+                    int i2 = i - 1;
+                    this.g = i2;
+                    ya3Var = ya3VarArr[i2];
+                }
+                this.i = ya3Var;
+            } else {
+                throw wa3Var;
+            }
+        }
+        return ya3Var;
+    }
+
+    public ya3 f() {
+        return new ya3(1, 0);
+    }
+
+    @Override
+    public final void flush() {
+        synchronized (this.b) {
+            this.k = true;
+            this.m = 0;
+            ya3 ya3Var = this.i;
+            if (ya3Var != null) {
+                n(ya3Var, false);
+                this.i = null;
+            }
+            while (!this.c.isEmpty()) {
+                n((ya3) this.c.removeFirst(), false);
+            }
+            while (!this.d.isEmpty()) {
+                ((ab3) this.d.removeFirst()).release();
+            }
+        }
+    }
+
+    public ab3 g() {
+        return new SimpleDecoderOutputBuffer(new ov3(this, (byte) 17));
+    }
+
+    public wa3 h(Throwable th) {
+        return new Exception("Unexpected decode error", th);
+    }
+
+    public abstract wa3 i(ya3 ya3Var, ab3 ab3Var, boolean z);
+
+    public final boolean j() {
+        wa3 h;
+        boolean z;
+        synchronized (this.b) {
+            while (!this.l) {
+                if (!this.c.isEmpty() && this.h > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    break;
+                }
+                this.b.wait();
+            }
+            if (this.l) {
+                return false;
+            }
+            ya3 ya3Var = (ya3) this.c.removeFirst();
+            ab3[] ab3VarArr = this.f;
+            int i = this.h - 1;
+            this.h = i;
+            ab3 ab3Var = ab3VarArr[i];
+            boolean z2 = this.k;
+            this.k = false;
+            if (ya3Var.isEndOfStream()) {
+                ab3Var.addFlag(4);
+            } else {
+                ab3Var.timeUs = ya3Var.e;
+                if (ya3Var.isFirstSample()) {
+                    ab3Var.addFlag(134217728);
+                }
+                if (!l(ya3Var.e)) {
+                    ab3Var.shouldBeSkipped = true;
+                }
+                try {
+                    h = i(ya3Var, ab3Var, z2);
+                } catch (OutOfMemoryError e) {
+                    h = h(e);
+                } catch (RuntimeException e2) {
+                    h = h(e2);
+                }
+                if (h != null) {
+                    synchronized (this.b) {
+                        this.j = h;
+                    }
+                    return false;
+                }
+            }
+            synchronized (this.b) {
+                if (this.k) {
+                    ab3Var.release();
+                } else {
+                    boolean z3 = ab3Var.shouldBeSkipped;
+                    int i2 = this.m;
+                    if (z3) {
+                        this.m = i2 + 1;
+                        ab3Var.release();
+                    } else {
+                        ab3Var.skippedOutputBufferCount = i2;
+                        this.m = 0;
+                        this.d.addLast(ab3Var);
+                        tqa tqaVar = this.p;
+                        Executor executor = this.o;
+                        if (tqaVar != null && executor != null) {
+                            executor.execute(tqaVar);
+                        }
+                    }
+                }
+                n(ya3Var, true);
+            }
+            return true;
+        }
+    }
+
+    @Override
+    public final ab3 c() {
+        synchronized (this.b) {
+            wa3 wa3Var = this.j;
+            if (wa3Var == null) {
+                if (this.d.isEmpty()) {
+                    return null;
+                }
+                return (ab3) this.d.removeFirst();
+            }
+            throw wa3Var;
+        }
+    }
+
+    public final boolean l(long j) {
+        boolean z;
+        synchronized (this.b) {
+            long j2 = this.n;
+            if (j2 != -9223372036854775807L && j < j2) {
+                z = false;
+            } else {
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final void e(ya3 ya3Var) {
+        boolean z;
+        synchronized (this.b) {
+            wa3 wa3Var = this.j;
+            if (wa3Var == null) {
+                if (ya3Var == this.i) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                u1f.f(z);
+                this.c.addLast(ya3Var);
+                if (!this.c.isEmpty() && this.h > 0) {
+                    this.b.notify();
+                }
+                this.i = null;
+            } else {
+                throw wa3Var;
+            }
+        }
+    }
+
+    public final void n(ya3 ya3Var, boolean z) {
+        ya3Var.clear();
+        int i = this.g;
+        this.g = i + 1;
+        this.e[i] = ya3Var;
+        tqa tqaVar = this.q;
+        Executor executor = this.o;
+        if (z && tqaVar != null && executor != null) {
+            executor.execute(tqaVar);
+        }
+    }
+
+    public final void o(ab3 ab3Var) {
+        synchronized (this.b) {
+            ab3Var.clear();
+            ab3[] ab3VarArr = this.f;
+            int i = this.h;
+            this.h = i + 1;
+            ab3VarArr[i] = ab3Var;
+            if (!this.c.isEmpty() && this.h > 0) {
+                this.b.notify();
+            }
+        }
+    }
+
+    public final void p(final sa3 sa3Var, Executor executor) {
+        synchronized (this.b) {
+            this.o = executor;
+            this.p = new Runnable() {
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    sa3 sa3Var2 = sa3Var;
+                    switch (b) {
+                        case 0:
+                            sa3Var2.a();
+                            return;
+                        default:
+                            sa3Var2.b();
+                            return;
+                    }
+                }
+            };
+            this.q = new Runnable() {
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    sa3 sa3Var2 = sa3Var;
+                    switch (b) {
+                        case 0:
+                            sa3Var2.a();
+                            return;
+                        default:
+                            sa3Var2.b();
+                            return;
+                    }
+                }
+            };
+        }
+    }
+
+    public final void q(int i) {
+        boolean z;
+        int i2 = this.g;
+        ya3[] ya3VarArr = this.e;
+        if (i2 == ya3VarArr.length) {
             z = true;
         } else {
             z = false;
         }
-        if (z) {
-            a = Math.round(a);
-        }
-        int i2 = this.K;
-        if (i2 != Integer.MIN_VALUE) {
-            a = Math.max(a, i2);
-        }
-        if (motionEvent.getAction() == 0) {
-            this.y = x;
-            this.E = y;
-            this.L = a;
-            this.F = this.J;
-            this.x = true;
-            invalidate();
-            return true;
-        } else if (motionEvent.getAction() == 2) {
-            if (!this.w && Math.abs(this.y - x) > Math.abs(this.E - y)) {
-                getParent().requestDisallowInterceptTouchEvent(true);
-            }
-            if (this.x && Math.abs(this.y - x) >= hl.e) {
-                this.w = true;
-                this.x = false;
-            }
-            if (this.w) {
-                this.L = a;
-                invalidate();
-                if (Math.round(this.L) != this.J && z) {
-                    setOption(Math.round(this.L));
-                }
-            }
-            invalidate();
-            return true;
-        } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            return true;
-        } else {
-            if (!this.w) {
-                this.L = a;
-                if (motionEvent.getAction() == 1 && Math.round(this.L) != this.J) {
-                    setOption(Math.round(this.L));
-                }
-            } else {
-                int i3 = this.J;
-                if (i3 != this.F) {
-                    setOption(i3);
-                }
-            }
-            tqa tqaVar = this.O;
-            if (tqaVar != null) {
-                tqaVar.o();
-            }
-            this.x = false;
-            this.w = false;
-            invalidate();
-            getParent().requestDisallowInterceptTouchEvent(false);
-            return true;
+        u1f.p(z);
+        for (ya3 ya3Var : ya3VarArr) {
+            ya3Var.b(i);
         }
     }
 
     @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (!super.performAccessibilityAction(i, bundle) && !this.a.g(this, i, bundle)) {
-            return false;
+    public void release() {
+        synchronized (this.b) {
+            this.l = true;
+            this.b.notify();
         }
-        return true;
-    }
-
-    public void setCallback(tqa tqaVar) {
-        this.O = tqaVar;
-    }
-
-    public void setDashedFrom(int i) {
-        this.s = i;
-    }
-
-    public void setMinAllowedIndex(int i) {
-        String[] strArr;
-        if (i != -1 && (strArr = this.G) != null) {
-            i = Math.min(i, strArr.length - 1);
-        }
-        if (this.K != i) {
-            this.K = i;
-            if (this.J < i) {
-                this.J = i;
-            }
-            invalidate();
+        try {
+            this.a.join();
+        } catch (InterruptedException unused) {
+            Thread.currentThread().interrupt();
         }
     }
 }

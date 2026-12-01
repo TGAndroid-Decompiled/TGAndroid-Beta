@@ -1,7 +1,17 @@
 package defpackage;
-public final class sxe extends l9e {
-    public final void c(sue sueVar) {
-        b();
-        aye.q((aye) this.b, sueVar);
+public final class sxe implements dv7 {
+    public static final sxe a = new Object();
+
+    static {
+        ksb.z(ksb.q(nsd.class, new hqd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

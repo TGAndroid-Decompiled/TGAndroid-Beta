@@ -1,26 +1,19 @@
 package defpackage;
+public enum oc0 {
+    d(2131232274, "OPEN_PROFILE", "OpenProfile"),
+    e(2131232096, "OPEN_CHANNEL", "OpenChannel2"),
+    f(2131232121, "OPEN_GROUP", "OpenGroup2"),
+    h(2131232121, "SEND_MESSAGE", "SendMessage"),
+    n(2131232230, "MENTION", "Mention"),
+    r(2131232362, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
+    
+    public final String a;
+    public final int b;
+    public final int c;
 
-import java.util.ArrayList;
-public final class oc0 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public ArrayList f;
-    public ArrayList g;
-    public boolean h;
-    public int i;
-    public int j;
-    public int k;
-    public ArrayList l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-
-    public final String toString() {
-        return "AvcDecoderConfigurationRecord{configurationVersion=" + this.a + ", avcProfileIndication=" + this.b + ", profileCompatibility=" + this.c + ", avcLevelIndication=" + this.d + ", lengthSizeMinusOne=" + this.e + ", hasExts=" + this.h + ", chromaFormat=" + this.i + ", bitDepthLumaMinus8=" + this.j + ", bitDepthChromaMinus8=" + this.k + ", lengthSizeMinusOnePaddingBits=" + this.m + ", numberOfSequenceParameterSetsPaddingBits=" + this.n + ", chromaFormatPaddingBits=" + this.o + ", bitDepthLumaMinus8PaddingBits=" + this.p + ", bitDepthChromaMinus8PaddingBits=" + this.q + '}';
+    oc0(int i, String str, String str2) {
+        this.a = str2;
+        this.b = r2;
+        this.c = i;
     }
 }

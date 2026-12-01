@@ -1,6 +1,10 @@
 package defpackage;
-public @interface mrd {
-    int zza();
+public final class mrd {
+    public final q3e a;
+    public final w64 b;
 
-    grd zzb() default grd.a;
+    public mrd(q3e q3eVar, w64 w64Var) {
+        this.a = q3eVar;
+        this.b = w64Var;
+    }
 }

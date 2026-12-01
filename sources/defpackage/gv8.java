@@ -1,11 +1,17 @@
 package defpackage;
 
-import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
-public final class gv8 extends wr7 {
+public final class gv8 extends u5a {
+    public final ProfileActivity e;
+
+    public gv8(ProfileActivity profileActivity, fv8 fv8Var) {
+        super(fv8Var);
+        this.e = profileActivity;
+    }
+
     @Override
-    public final int a(int i) {
-        RectF rectF = ProfileActivity.Z6;
-        return i;
+    public final void dismiss() {
+        super.dismiss();
+        this.e.T5 = null;
     }
 }

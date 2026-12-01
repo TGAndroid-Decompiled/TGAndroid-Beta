@@ -1,23 +1,10 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class b6a extends i21 {
-    public int c;
+import org.telegram.tgnet.TLRPC;
+public final class b6a extends TLRPC.Document {
+    public final CharSequence a;
 
-    @Override
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            int themedColor = getThemedColor(xrb.yj);
-            de0 de0Var = this.a;
-            if (de0Var != null && themedColor != this.c) {
-                this.c = themedColor;
-                de0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-            }
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
+    public b6a(CharSequence charSequence) {
+        this.a = charSequence;
     }
 }

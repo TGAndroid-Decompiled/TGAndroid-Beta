@@ -14,9 +14,9 @@ public final class WidgetEngineBackend {
     private static final int MAX_CACHED_WIDTHS = 8192;
     private static final int PART = 262144;
     private static final int TEXT_PIECE = 65536;
-    private static final LinkedHashMap<String, Float> WIDTHS = new ts4(4096, 0.75f, true, (byte) 3);
+    private static final LinkedHashMap<String, Float> WIDTHS = new pt4(4096, 0.75f, true, (byte) 3);
     private static volatile boolean localFonts = true;
-    private final on5 client;
+    private final lo5 client;
     private final float density;
     private long imageBytes;
     private int nextFont;
@@ -24,16 +24,16 @@ public final class WidgetEngineBackend {
     private final ConcurrentHashMap<Integer, String> fontKeys = new ConcurrentHashMap<>();
     private final Object largeLock = new Object();
 
-    public WidgetEngineBackend(on5 on5Var, float f) {
-        this.client = on5Var;
+    public WidgetEngineBackend(lo5 lo5Var, float f) {
+        this.client = lo5Var;
         this.density = f;
     }
 
-    private static void call(n4d n4dVar) {
+    private static void call(n5d n5dVar) {
         try {
-            n4dVar.mo19run();
+            n5dVar.mo20run();
         } catch (RemoteException e) {
-            oj4.h(e, "Widget client: ");
+            kk4.h(e, "Widget client: ");
         }
     }
 
@@ -93,16 +93,16 @@ public final class WidgetEngineBackend {
 
     private float remoteWidth(final int i, final byte[] bArr) {
         final float[] fArr = new float[1];
-        call(new n4d() {
+        call(new n5d() {
             @Override
-            public final void mo19run() {
+            public final void mo20run() {
                 WidgetEngineBackend.this.lambda$remoteWidth$1(fArr, i, bArr);
             }
         });
         return fArr[0];
     }
 
-    private void send(byte[] bArr, o4d o4dVar) {
+    private void send(byte[] bArr, o5d o5dVar) {
         if (bArr != null && bArr.length > 262144) {
             synchronized (this.largeLock) {
                 for (int i = 0; i < bArr.length; i += 262144) {
@@ -111,11 +111,11 @@ public final class WidgetEngineBackend {
                     System.arraycopy(bArr, i, bArr2, 0, min);
                     call(new l(this, bArr2, (byte) 1));
                 }
-                call(new g(o4dVar));
+                call(new g(o5dVar));
             }
             return;
         }
-        call(new l(o4dVar, bArr, (byte) 0));
+        call(new l(o5dVar, bArr, (byte) 0));
     }
 
     public static void warmFonts(float f) {
@@ -138,9 +138,9 @@ public final class WidgetEngineBackend {
 
     public byte[] canvasRead(final int i, final int i2, final int i3, final int i4, final int i5) {
         final byte[][] bArr = new byte[1];
-        call(new n4d() {
+        call(new n5d() {
             @Override
-            public final void mo19run() {
+            public final void mo20run() {
                 WidgetEngineBackend.this.lambda$canvasRead$9(bArr, i, i2, i3, i4, i5);
             }
         });
@@ -162,9 +162,9 @@ public final class WidgetEngineBackend {
         final int i2 = this.nextFont + 1;
         this.nextFont = i2;
         final float[][] fArr = new float[1];
-        call(new n4d() {
+        call(new n5d() {
             @Override
-            public final void mo19run() {
+            public final void mo20run() {
                 WidgetEngineBackend.this.lambda$createFont$0(fArr, i2, bArr, f, i, z, bArr2);
             }
         });
@@ -183,7 +183,7 @@ public final class WidgetEngineBackend {
             }
             return fArr[0];
         }
-        llb.g("Widget client: font");
+        nmb.g("Widget client: font");
         return null;
     }
 
@@ -197,7 +197,7 @@ public final class WidgetEngineBackend {
     }
 
     public byte[] formatIntl(byte[] bArr) {
-        return i00.d(WidgetSandboxBackend.text(bArr)).getBytes(StandardCharsets.UTF_8);
+        return t00.d(WidgetSandboxBackend.text(bArr)).getBytes(StandardCharsets.UTF_8);
     }
 
     public float[] loadImage(final int i, byte[] bArr) {
@@ -216,7 +216,7 @@ public final class WidgetEngineBackend {
             decodeImage.copyPixelsToBuffer(allocate);
             final int width = decodeImage.getWidth();
             final int height = decodeImage.getHeight();
-            send(allocate.array(), new o4d() {
+            send(allocate.array(), new o5d() {
                 @Override
                 public final void a(byte[] bArr2) {
                     WidgetEngineBackend.this.lambda$loadImage$2(i, width, height, bArr2);
@@ -228,7 +228,7 @@ public final class WidgetEngineBackend {
     }
 
     public void record(byte[] bArr, final byte[] bArr2, final double d, final int i, final int i2, final float f, final float f2, final int i3, final int i4) {
-        send(bArr, new o4d() {
+        send(bArr, new o5d() {
             @Override
             public final void a(byte[] bArr3) {
                 WidgetEngineBackend.this.lambda$record$7(bArr2, d, i, i2, f, f2, i3, i4, bArr3);
@@ -237,7 +237,7 @@ public final class WidgetEngineBackend {
     }
 
     public void recordLayer(final int i, final int i2, byte[] bArr) {
-        send(bArr, new o4d() {
+        send(bArr, new o5d() {
             @Override
             public final void a(byte[] bArr2) {
                 WidgetEngineBackend.this.lambda$recordLayer$6(i, i2, bArr2);
@@ -254,9 +254,9 @@ public final class WidgetEngineBackend {
     }
 
     public void state(final int i, final float f) {
-        call(new n4d() {
+        call(new n5d() {
             @Override
-            public final void mo19run() {
+            public final void mo20run() {
                 WidgetEngineBackend.this.lambda$state$4(i, f);
             }
         });

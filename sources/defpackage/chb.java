@@ -1,22 +1,20 @@
 package defpackage;
-public abstract class chb {
-    public static void a(StringBuilder sb, Object obj, ws4 ws4Var) {
-        boolean z;
-        if (ws4Var != null) {
-            sb.append((CharSequence) ws4Var.invoke(obj));
-            return;
-        }
-        if (obj == null) {
-            z = true;
-        } else {
-            z = obj instanceof CharSequence;
-        }
-        if (z) {
-            sb.append((CharSequence) obj);
-        } else if (obj instanceof Character) {
-            sb.append(((Character) obj).charValue());
-        } else {
-            sb.append((CharSequence) obj.toString());
+
+import android.content.Context;
+public final class chb extends ul5 {
+    public final khb a;
+
+    public chb(khb khbVar, Context context) {
+        super(context);
+        this.a = khbVar;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        m30 m30Var = this.a.G0;
+        if (m30Var != null) {
+            m30Var.m();
         }
     }
 }

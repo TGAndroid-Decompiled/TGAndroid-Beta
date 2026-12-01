@@ -1,310 +1,68 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.Property;
-import android.util.SparseIntArray;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class lg3 extends FrameLayout {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public int d;
-    public int e;
-    public VelocityTracker f;
-    public boolean h;
-    public final ng3 n;
+import org.telegram.tgnet.TLRPC;
+public final class lg3 extends obb {
+    public final tg3 S;
 
-    public lg3(ng3 ng3Var, Context context) {
-        super(context);
-        this.n = ng3Var;
+    public lg3(tg3 tg3Var) {
+        super(null, false);
+        this.S = tg3Var;
     }
 
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lg3.a():boolean");
-    }
-
-    public final boolean b(MotionEvent motionEvent, boolean z) {
-        int i;
-        a aVar;
-        ng3 ng3Var = this.n;
-        mg3[] mg3VarArr = ng3Var.f;
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = ng3Var.e;
-        SparseIntArray sparseIntArray = scrollSlidingTextTabStrip.P;
-        int i2 = scrollSlidingTextTabStrip.n;
-        if (z) {
-            i = 1;
-        } else {
-            i = -1;
-        }
-        int i3 = sparseIntArray.get(i2 + i, -1);
-        if (i3 < 0) {
-            return false;
-        }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.c = false;
-        this.b = true;
-        this.d = (int) motionEvent.getX();
-        aVar = ((e) ng3Var).actionBar;
-        aVar.setEnabled(false);
-        ng3Var.e.setEnabled(false);
-        mg3 mg3Var = mg3VarArr[1];
-        mg3Var.f = i3;
-        mg3Var.setVisibility(0);
-        ng3Var.r = z;
-        ng3Var.q0(true);
-        if (z) {
-            mg3VarArr[1].setTranslationX(mg3VarArr[0].getMeasuredWidth());
+    @Override
+    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
+        if (((chat != null && chat.linked_community_id != 0) || (user != null && user.linked_community_id != 0)) && !this.S.P0) {
             return true;
         }
-        mg3VarArr[1].setTranslationX(-mg3VarArr[0].getMeasuredWidth());
-        return true;
+        return false;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        zm5 zm5Var;
-        zm5 zm5Var2;
-        a aVar;
-        a aVar2;
-        super.dispatchDraw(canvas);
-        ng3 ng3Var = this.n;
-        zm5Var = ((e) ng3Var).parentLayout;
-        if (zm5Var != null) {
-            zm5Var2 = ((e) ng3Var).parentLayout;
-            aVar = ((e) ng3Var).actionBar;
-            int measuredHeight = aVar.getMeasuredHeight();
-            aVar2 = ((e) ng3Var).actionBar;
-            ((ActionBarLayout) zm5Var2).o(canvas, measuredHeight + ((int) aVar2.getTranslationY()));
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        a aVar2;
-        ng3 ng3Var = this.n;
-        Paint paint = ng3Var.d;
-        paint.setColor(xrb.w0(null, xrb.d6, false));
-        aVar = ((e) ng3Var).actionBar;
-        aVar2 = ((e) ng3Var).actionBar;
-        canvas.drawRect(0.0f, aVar2.getTranslationY() + aVar.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight(), paint);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!a() && !this.n.e.I && !onTouchEvent(motionEvent)) {
+    public final boolean d(long j) {
+        tg3 tg3Var = this.S;
+        yk3 yk3Var = tg3Var.E4;
+        if (yk3Var != null && !tg3Var.P0) {
+            int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            int i2 = tg3Var.G0;
+            if (i > 0) {
+                TLRPC.User X1 = fg7.s1(i2).X1(Long.valueOf(j));
+                if (X1 != null && X1.linked_community_id != 0) {
+                    yk3Var.showDialog(new aq2(yk3Var, X1.linked_community_id));
+                    return true;
+                }
+                return false;
+            }
+            TLRPC.Chat M0 = fg7.s1(i2).M0(Long.valueOf(-j));
+            if (M0 != null && M0.linked_community_id != 0) {
+                yk3Var.showDialog(new aq2(yk3Var, M0.linked_community_id));
+                return true;
+            }
             return false;
         }
-        return true;
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        ng3 ng3Var = this.n;
-        mg3[] mg3VarArr = ng3Var.f;
-        aVar = ((e) ng3Var).actionBar;
-        measureChildWithMargins(aVar, i, 0, i2, 0);
-        aVar2 = ((e) ng3Var).actionBar;
-        int measuredHeight = aVar2.getMeasuredHeight();
-        this.h = true;
-        for (int i3 = 0; i3 < mg3VarArr.length; i3++) {
-            mg3 mg3Var = mg3VarArr[i3];
-            if (mg3Var != null) {
-                ra9 ra9Var = mg3Var.d;
-                if (ra9Var != null) {
-                    ra9Var.setPadding(0, measuredHeight, 0, 0);
-                }
-                yz9 yz9Var = mg3VarArr[i3].e;
-                if (yz9Var != null) {
-                    yz9Var.setPadding(0, measuredHeight, 0, 0);
-                }
-            }
-        }
-        this.h = false;
-        int childCount = getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            View childAt = getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                aVar3 = ((e) ng3Var).actionBar;
-                if (childAt != aVar3) {
-                    measureChildWithMargins(childAt, i, 0, i2, 0);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        zm5 zm5Var;
-        float f;
-        float f2;
-        a aVar;
-        boolean z;
-        float measuredWidth;
-        mg3 mg3Var;
-        mg3 mg3Var2;
-        int measuredWidth2;
-        mg3 mg3Var3;
-        mg3 mg3Var4;
-        boolean z2;
-        boolean z3;
-        int i;
-        ng3 ng3Var = this.n;
-        mg3[] mg3VarArr = ng3Var.f;
-        zm5Var = ((e) ng3Var).parentLayout;
-        boolean z4 = false;
-        if (((ActionBarLayout) zm5Var).h() || a()) {
-            return false;
-        }
-        if (motionEvent != null) {
-            VelocityTracker velocityTracker = this.f;
-            if (velocityTracker == null) {
-                velocityTracker = VelocityTracker.obtain();
-                this.f = velocityTracker;
-            }
-            velocityTracker.addMovement(motionEvent);
-        }
-        if (motionEvent != null && motionEvent.getAction() == 0 && !this.b && !this.c) {
-            this.a = motionEvent.getPointerId(0);
-            this.c = true;
-            this.d = (int) motionEvent.getX();
-            this.e = (int) motionEvent.getY();
-            this.f.clear();
-        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.a) {
-            int x = (int) (motionEvent.getX() - this.d);
-            int abs = Math.abs(((int) motionEvent.getY()) - this.e);
-            if (this.b && (!ng3Var.r ? x < 0 : x > 0)) {
-                if (x < 0) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                if (!b(motionEvent, z3)) {
-                    this.c = true;
-                    this.b = false;
-                    mg3VarArr[0].setTranslationX(0.0f);
-                    mg3 mg3Var5 = mg3VarArr[1];
-                    if (ng3Var.r) {
-                        i = mg3VarArr[0].getMeasuredWidth();
-                    } else {
-                        i = -mg3VarArr[0].getMeasuredWidth();
-                    }
-                    mg3Var5.setTranslationX(i);
-                    ng3Var.e.i(0.0f, mg3VarArr[1].f);
-                }
-            }
-            if (this.c && !this.b) {
-                if (Math.abs(x) >= hl.a1(true, 0.3f) && Math.abs(x) > abs) {
-                    if (x < 0) {
-                        z4 = true;
-                    }
-                    b(motionEvent, z4);
-                }
-            } else if (this.b) {
-                mg3VarArr[0].setTranslationX(x);
-                if (ng3Var.r) {
-                    mg3VarArr[1].setTranslationX(mg3VarArr[0].getMeasuredWidth() + x);
-                } else {
-                    mg3VarArr[1].setTranslationX(x - mg3VarArr[0].getMeasuredWidth());
-                }
-                ng3Var.e.i(Math.abs(x) / mg3VarArr[0].getMeasuredWidth(), mg3VarArr[1].f);
-            }
-        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.a && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-            this.f.computeCurrentVelocity(1000, ng3Var.w);
-            if (motionEvent != null && motionEvent.getAction() != 3) {
-                f = this.f.getXVelocity();
-                f2 = this.f.getYVelocity();
-                if (!this.b && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
-                    if (f < 0.0f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    b(motionEvent, z2);
-                }
-            } else {
-                f = 0.0f;
-                f2 = 0.0f;
-            }
-            if (this.b) {
-                float x2 = mg3VarArr[0].getX();
-                ng3Var.h = new AnimatorSet();
-                if (Math.abs(x2) < mg3VarArr[0].getMeasuredWidth() / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2))) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                ng3Var.s = z;
-                Property property = View.TRANSLATION_X;
-                if (z) {
-                    measuredWidth = Math.abs(x2);
-                    boolean z5 = ng3Var.r;
-                    AnimatorSet animatorSet = ng3Var.h;
-                    if (z5) {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(mg3VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(mg3VarArr[1], property, mg3Var4.getMeasuredWidth()));
-                    } else {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(mg3VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(mg3VarArr[1], property, -mg3Var3.getMeasuredWidth()));
-                    }
-                } else {
-                    measuredWidth = mg3VarArr[0].getMeasuredWidth() - Math.abs(x2);
-                    boolean z6 = ng3Var.r;
-                    AnimatorSet animatorSet2 = ng3Var.h;
-                    if (z6) {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(mg3VarArr[0], property, -mg3Var2.getMeasuredWidth()), ObjectAnimator.ofFloat(mg3VarArr[1], property, 0.0f));
-                    } else {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(mg3VarArr[0], property, mg3Var.getMeasuredWidth()), ObjectAnimator.ofFloat(mg3VarArr[1], property, 0.0f));
-                    }
-                }
-                ng3Var.h.setInterpolator(ng3.y);
-                int measuredWidth3 = getMeasuredWidth();
-                float f3 = measuredWidth3 / 2;
-                float J = (hl.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth3)) * f3) + f3;
-                float abs2 = Math.abs(f);
-                if (abs2 > 0.0f) {
-                    measuredWidth2 = Math.round(Math.abs(J / abs2) * 1000.0f) << 2;
-                } else {
-                    measuredWidth2 = (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f);
-                }
-                ng3Var.h.setDuration(Math.max(150, Math.min(measuredWidth2, 600)));
-                ng3Var.h.addListener(new mn2(this, (byte) 5));
-                ng3Var.h.start();
-                ng3Var.n = true;
-                this.b = false;
-            } else {
-                this.c = false;
-                aVar = ((e) ng3Var).actionBar;
-                aVar.setEnabled(true);
-                ng3Var.e.setEnabled(true);
-            }
-            VelocityTracker velocityTracker2 = this.f;
-            if (velocityTracker2 != null) {
-                velocityTracker2.recycle();
-                this.f = null;
-            }
-        }
-        return this.b;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.h) {
+    public final void e() {
+        tg3 tg3Var = this.S;
+        pg3 pg3Var = tg3Var.e0;
+        if (pg3Var == null) {
             return;
         }
-        super.requestLayout();
+        pg3Var.u(tg3Var);
+    }
+
+    @Override
+    public final void f(long j) {
+        tg3 tg3Var = this.S;
+        pg3 pg3Var = tg3Var.e0;
+        if (pg3Var == null) {
+            return;
+        }
+        if (tg3Var.K0 != 0) {
+            pg3Var.r();
+        } else {
+            pg3Var.k(tg3Var);
+        }
     }
 }

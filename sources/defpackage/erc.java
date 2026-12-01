@@ -1,28 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class erc extends AnimatorListenerAdapter {
+import org.telegram.messenger.voip.VoIPService;
+public final class erc implements Runnable {
     public final byte a;
-    public final grc b;
+    public final VoIPService b;
 
-    public erc(grc grcVar, byte b) {
+    public erc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = grcVar;
+        this.b = voIPService;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        grc grcVar = this.b;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                grcVar.r = 0;
-                grcVar.invalidate();
+                voIPService.destroyConverting();
+                return;
+            case 1:
+                voIPService.lambda$updateConnectionState$79();
+                return;
+            case 2:
+                voIPService.lambda$updateConnectionState$80();
+                return;
+            case 3:
+                voIPService.lambda$playConnectedSound$85();
+                return;
+            case 4:
+                voIPService.lambda$onConnectionStateChanged$114();
                 return;
             default:
-                grcVar.s = 0;
-                grcVar.invalidate();
+                voIPService.lambda$onConnectionStateChanged$115();
                 return;
         }
     }

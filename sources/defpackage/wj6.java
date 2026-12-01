@@ -1,95 +1,221 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-public final class wj6 extends AnimatedPhoneNumberEditText {
-    public final byte d2;
-    public final zj6 e2;
+import android.graphics.drawable.Drawable;
+import android.os.Environment;
+import android.os.Looper;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import org.telegram.messenger.CallReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class wj6 implements Runnable {
+    public final byte a;
 
-    public wj6(zj6 zj6Var, Context context, byte b) {
-        super(context);
-        this.d2 = b;
-        this.e2 = zj6Var;
+    public wj6(ks8 ks8Var, Long l) {
+        this.a = (byte) 15;
     }
 
     @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.d2;
-        float f = 1.0f;
-        zj6 zj6Var = this.e2;
-        switch (b) {
+    public final void run() {
+        p31 b0;
+        e Q;
+        switch (this.a) {
             case 0:
-                super.onFocusChanged(z, i, rect);
-                nx7 nx7Var = zj6Var.f;
-                if (!z && !zj6Var.b.isFocused()) {
-                    f = 0.0f;
-                }
-                nx7Var.b(f, f, true);
-                if (z) {
-                    zj6Var.h0.c.setEditText(this);
+                CallReceiver.a();
+                return;
+            case 1:
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
                     return;
                 }
                 return;
-            default:
-                super.onFocusChanged(z, i, rect);
-                ak6 ak6Var = zj6Var.h0;
-                nx7 nx7Var2 = zj6Var.f;
-                if (!z && !zj6Var.a.isFocused()) {
-                    f = 0.0f;
+            case 2:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                nw4.a().b(0);
+                return;
+            case 3:
+                try {
+                    jpa.n(a.b);
+                    return;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    return;
                 }
-                nx7Var2.b(f, f, true);
-                if (z) {
-                    ak6Var.c.setEditText(this);
-                    ak6Var.c.setDispatchBackWhenEmpty(true);
-                    if (zj6Var.F == 2) {
-                        zj6.n(zj6Var, xd6.M0(2131742409, null));
+            case 4:
+                zsb.E(false);
+                return;
+            case 5:
+                kr7.e().k(316, new Object[0]);
+                return;
+            case 6:
+                p31.Y().N(ue6.M0(2131745581, null), ue6.M0(2131751062, null)).j();
+                return;
+            case 7:
+                p31.Y().N(ue6.M0(2131745581, null), ue6.M0(2131751062, null)).j();
+                return;
+            case 8:
+                kr7.e().k(258, new Object[0]);
+                return;
+            case 9:
+                h31 t = zw7.h().t(ue6.M0(2131749514, null), null);
+                t.u = true;
+                t.j();
+                return;
+            case 10:
+                OpusDred.downloadEnded();
+                return;
+            case 11:
+                a08.c();
+                return;
+            case 12:
+                Looper myLooper2 = Looper.myLooper();
+                if (myLooper2 != null) {
+                    myLooper2.quit();
+                    return;
+                }
+                return;
+            case 13:
+                return;
+            case 14:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return;
+            case 15:
+                throw null;
+            case 16:
+                throw null;
+            case 17:
+                p31.Y().N(ue6.M0(2131745581, null), ue6.M0(2131751062, null)).j();
+                return;
+            case 18:
+                pz4.a1(false, null);
+                return;
+            case 19:
+                e S = LaunchActivity.S();
+                if (S != null && (b0 = p31.b0(S)) != null) {
+                    h31 I = b0.I(2131624092, ue6.M0(2131745941, null), ue6.M0(2131745904, null));
+                    I.j = 5000;
+                    I.j();
+                    return;
+                }
+                return;
+            case 20:
+                return;
+            case 21:
+                zv9.m();
+                return;
+            case 22:
+                kr7.e().k(175, new Object[0]);
+                return;
+            case 23:
+                return;
+            case 24:
+                e Q2 = LaunchActivity.Q();
+                if (Q2 != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    Q2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), obj);
+                    return;
+                }
+                return;
+            case 25:
+                sja.x();
+                return;
+            case 26:
+                try {
+                    File file = new File(Environment.getExternalStorageDirectory(), "Telegram");
+                    File file2 = new File(file, "Telegram Images");
+                    file2.mkdir();
+                    File file3 = new File(file, "Telegram Video");
+                    file3.mkdir();
+                    if (!r11.b) {
+                        if (file2.isDirectory()) {
+                            new File(file2, ".nomedia").delete();
+                        }
+                        if (file3.isDirectory()) {
+                            new File(file3, ".nomedia").delete();
+                            return;
+                        }
+                        return;
+                    }
+                    if (file2.isDirectory()) {
+                        gl.H(new File(file2, ".nomedia"));
+                    }
+                    if (file3.isDirectory()) {
+                        gl.H(new File(file3, ".nomedia"));
                         return;
                     }
                     return;
-                } else if (zj6Var.F == 2) {
-                    zj6.n(zj6Var, null);
-                    return;
-                } else {
+                } catch (Throwable th) {
+                    zd4.g(th, true);
                     return;
                 }
-        }
-    }
-
-    @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.d2) {
-            case 1:
-                zj6 zj6Var = this.e2;
-                wj6 wj6Var = zj6Var.a;
-                if (i == 67 && zj6Var.b.length() == 0) {
-                    wj6Var.requestFocus();
-                    wj6Var.setSelection(wj6Var.length());
-                    wj6Var.dispatchKeyEvent(keyEvent);
+            case 27:
+                if (!sja.a && (Q = LaunchActivity.Q()) != null && Q.getParentActivity() != null) {
+                    sja.e0 = null;
+                    sja.x();
+                    hq5.z().e(new jc((byte) 10));
+                    sja.a = true;
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(Q.getParentActivity());
+                    alertDialog$Builder.a.S = ue6.M0(2131745558, null);
+                    alertDialog$Builder.a.T = ue6.M0(2131745557, null);
+                    alertDialog$Builder.j(ue6.M0(2131751312, null), new aw9((byte) 27));
+                    hd hdVar = alertDialog$Builder.a;
+                    hdVar.setCanceledOnTouchOutside(false);
+                    hdVar.show();
+                    return;
                 }
-                return super.onKeyDown(i, keyEvent);
+                return;
+            case 28:
+                return;
             default:
-                return super.onKeyDown(i, keyEvent);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.d2) {
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    ak6 ak6Var = this.e2.h0;
-                    short s = ak6.A0;
-                    if (!ak6Var.L1(this)) {
-                        clearFocus();
-                        requestFocus();
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    zvc zvcVar = new zvc();
+                    tyc tycVar = zvcVar.o0;
+                    if (tycVar != null) {
+                        tycVar.b(false);
                     }
+                    if (!zvcVar.l0) {
+                        zvcVar.N0 = true;
+                    } else {
+                        zvcVar.N0 = false;
+                        zvcVar.k0 = 1;
+                        vr1 vr1Var = zvcVar.x0;
+                        if (vr1Var != null) {
+                            vr1Var.setPosition(1);
+                        }
+                    }
+                    S2.presentFragment(zvcVar);
+                    return;
                 }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
+                return;
         }
+    }
+
+    public wj6(byte b) {
+        this.a = b;
+    }
+
+    public wj6(Object obj, byte b) {
+        this.a = b;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

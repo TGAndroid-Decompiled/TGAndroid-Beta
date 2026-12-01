@@ -1,11 +1,19 @@
 package defpackage;
+public final class ql4 {
+    public byte a;
+    public byte b;
+    public byte c;
+    public byte d;
+    public byte e;
+    public byte f;
+    public float g;
+    public float h;
+    public short i;
+    public float j;
+    public float k;
+    public final rl4 l;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-public final class ql4 extends ImageView implements rl4 {
-    @Override
-    public void setInvert(float f) {
-        setColorFilter(new PorterDuffColorFilter(fn2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+    public ql4(rl4 rl4Var) {
+        this.l = rl4Var;
     }
 }

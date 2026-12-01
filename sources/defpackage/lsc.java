@@ -1,23 +1,25 @@
 package defpackage;
 
-import android.media.VolumeProvider;
-public final class lsc extends VolumeProvider {
-    public final az3 a;
-
-    public lsc(az3 az3Var, int i, int i2, int i3) {
-        super(i, i2, i3);
-        this.a = az3Var;
-    }
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class lsc extends CharacterStyle implements UpdateAppearance {
+    public final byte a;
 
     @Override
-    public final void onAdjustVolume(int i) {
-        az3 az3Var = this.a;
-        ((s15) ((cn3) az3Var.f).d).a.post(new q15(az3Var, i, (byte) 1));
-    }
-
-    @Override
-    public final void onSetVolumeTo(int i) {
-        az3 az3Var = this.a;
-        ((s15) ((cn3) az3Var.f).d).a.post(new q15(az3Var, i, (byte) 0));
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(osc.L3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
+                return;
+            default:
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(zsc.Z1);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
+                return;
+        }
     }
 }

@@ -1,23 +1,33 @@
 package defpackage;
 
-import j$.util.function.BiFunction$CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class zz0 implements BiFunction {
-    public final byte a;
+import java.util.LinkedHashMap;
+public final class zz0 {
+    public final long a;
+    public int b;
+    public xz0 c;
+    public xz0 d;
+    public int e;
+    public long f;
+    public boolean g;
+    public byte[] h;
+    public int i;
+    public int j;
+    public final LinkedHashMap k = new LinkedHashMap();
+    public long l;
 
-    public final BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$CC.$default$andThen(this, function);
+    public zz0(long j) {
+        this.a = j;
     }
 
-    @Override
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+    public final boolean a() {
+        if (this.h != null) {
+            for (h01 h01Var : this.k.values()) {
+                if (h01Var.i == null) {
+                    return false;
+                }
+            }
+            return true;
         }
+        return false;
     }
 }

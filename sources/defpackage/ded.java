@@ -1,37 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ded extends c4 {
-    public static final Parcelable.Creator<ded> CREATOR = new rid((byte) 15);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public boolean s;
-    public String w;
+import java.util.Arrays;
+public final class ded implements vn {
+    public static final ded c;
+    public final boolean a;
+    public final String b;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.l(parcel, 4, this.c);
-        u2f.l(parcel, 5, this.d);
-        u2f.l(parcel, 6, this.e);
-        u2f.l(parcel, 7, this.f);
-        u2f.l(parcel, 8, this.h);
-        u2f.l(parcel, 9, this.n);
-        u2f.l(parcel, 10, this.r);
-        boolean z = this.s;
-        u2f.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        u2f.l(parcel, 12, this.w);
-        u2f.s(parcel, r);
+    static {
+        mob mobVar = new mob((byte) 9, false);
+        mobVar.b = Boolean.FALSE;
+        c = new ded(mobVar);
+    }
+
+    public ded(mob mobVar) {
+        this.a = ((Boolean) mobVar.b).booleanValue();
+        this.b = (String) mobVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof ded)) {
+            return false;
+        }
+        ded dedVar = (ded) obj;
+        if (o0f.a(null, null) && this.a == dedVar.a && o0f.a(this.b, dedVar.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

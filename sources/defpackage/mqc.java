@@ -1,28 +1,40 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class mqc implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.messenger.voip.VoIPService;
+public final class mqc implements Runnable {
     public final byte a;
-    public final nqc b;
+    public final VoIPService b;
+    public final int c;
 
-    public mqc(nqc nqcVar, byte b) {
+    public mqc(VoIPService voIPService, int i, byte b) {
         this.a = b;
-        this.b = nqcVar;
+        this.b = voIPService;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        nqc nqcVar = this.b;
+        int i = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                nqcVar.getClass();
-                nqcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nqcVar.a(nqcVar.S, nqcVar.T);
+                voIPService.lambda$startGroupCall$28(i);
+                return;
+            case 1:
+                voIPService.lambda$onSignalBarCountChanged$119(i);
+                return;
+            case 2:
+                voIPService.lambda$onConnectionStateChanged$116(i);
+                return;
+            case 3:
+                voIPService.lambda$startConferenceGroupCall$39(i);
+                return;
+            case 4:
+                voIPService.lambda$startScreenCapture$60(i);
                 return;
             default:
-                nqcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nqcVar.invalidate();
+                voIPService.lambda$updateConnectionState$78(i);
                 return;
         }
     }

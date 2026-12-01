@@ -1,42 +1,51 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Executor;
-public abstract class fy6 extends gy6 {
-    public final Object a = new Object();
-    public Executor b;
-    public zh4 c;
-    public kx6 d;
-    public ArrayList e;
+import android.app.Dialog;
+import android.content.res.Configuration;
+public class fy6 extends yg3 {
+    public boolean B0 = false;
+    public cp C0;
+    public gz6 D0;
 
-    public String j() {
-        return null;
-    }
-
-    public String k() {
-        return null;
-    }
-
-    public final void l(kx6 kx6Var, ArrayList arrayList) {
-        if (kx6Var != null) {
-            synchronized (this.a) {
-                Executor executor = this.b;
-                if (executor != null) {
-                    executor.execute(new dy6(this, this.c, kx6Var, arrayList, (byte) 1));
-                } else {
-                    this.d = kx6Var;
-                    this.e = new ArrayList(arrayList);
-                }
-            }
-            return;
+    public fy6() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
-        p4d.j("groupRoute must not be null");
     }
 
-    public abstract void m(String str);
+    @Override
+    public final void I() {
+        super.I();
+        cp cpVar = this.C0;
+        if (cpVar != null && !this.B0) {
+            ((ey6) cpVar).i(false);
+        }
+    }
 
-    public abstract void n(String str);
+    @Override
+    public final Dialog P() {
+        if (this.B0) {
+            zy6 zy6Var = new zy6(n());
+            this.C0 = zy6Var;
+            zy6Var.i(this.D0);
+        } else {
+            this.C0 = new ey6(n());
+        }
+        return this.C0;
+    }
 
-    public abstract void o(List list);
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.V = true;
+        cp cpVar = this.C0;
+        if (cpVar != null) {
+            if (this.B0) {
+                ((zy6) cpVar).j();
+            } else {
+                ((ey6) cpVar).s();
+            }
+        }
+    }
 }

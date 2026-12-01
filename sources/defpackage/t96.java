@@ -1,43 +1,265 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
-public final class t96 implements AdapterView.OnItemSelectedListener {
-    public final byte a;
-    public final Object b;
+import android.view.ViewConfiguration;
+import android.widget.TextView;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public class t96 extends TextView {
+    public static Field J;
+    public static Class K;
+    public static Method L;
+    public Object E;
+    public boolean F;
+    public boolean G;
+    public PorterDuffColorFilter H;
+    public int I;
+    public final boolean a;
+    public final q96 b;
+    public final vsb c;
+    public cm d;
+    public u96 e;
+    public s96 f;
+    public s96 h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public CharacterStyle w;
+    public int x;
+    public boolean y;
 
-    public t96(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public t96(Context context, vsb vsbVar) {
+        super(context);
+        this.F = false;
+        this.G = true;
+        this.a = false;
+        this.b = new q96(this);
+        this.c = vsbVar;
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final ClickableSpan b(int i, int i2) {
+        Layout layout = getLayout();
+        if (layout == null) {
+            return null;
+        }
+        int textPaddingTop = i2 - getTextPaddingTop();
+        int lineForVertical = layout.getLineForVertical(textPaddingTop);
+        float paddingLeft = i - getPaddingLeft();
+        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, paddingLeft);
+        float lineLeft = layout.getLineLeft(lineForVertical);
+        if (lineLeft <= paddingLeft && layout.getLineWidth(lineForVertical) + lineLeft >= paddingLeft && textPaddingTop >= 0 && textPaddingTop <= layout.getHeight()) {
+            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+            if (clickableSpanArr.length != 0 && !gl.B1()) {
+                return clickableSpanArr[0];
+            }
+        }
+        return null;
+    }
+
+    public int c() {
+        return zsb.v0(zsb.Ce, this.c);
+    }
+
+    public int getTextPaddingTop() {
+        int paddingTop = getPaddingTop();
+        if (getGravity() == 17 && getLayout() != null) {
+            return Math.max(0, (((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2) + paddingTop;
+        }
+        return paddingTop;
     }
 
     @Override
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        is3 is3Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (i != -1 && (is3Var = ((y96) obj).c) != null) {
-                    is3Var.setListSelectionHidden(false);
-                    return;
+    public final void invalidate() {
+        if (!this.y) {
+            this.y = true;
+            try {
+                if (K == null) {
+                    Field declaredField = TextView.class.getDeclaredField("mEditor");
+                    J = declaredField;
+                    declaredField.setAccessible(true);
+                    Class<?> cls = Class.forName("android.widget.Editor");
+                    K = cls;
+                    try {
+                        Method declaredMethod = cls.getDeclaredMethod("invalidateTextDisplayList", null);
+                        L = declaredMethod;
+                        declaredMethod.setAccessible(true);
+                    } catch (Exception unused) {
+                    }
                 }
-                return;
-            default:
-                ((SearchView) obj).n(i);
-                return;
+            } catch (Throwable th) {
+                zd4.g(th, true);
+            }
+        }
+        super.invalidate();
+        if (isHardwareAccelerated()) {
+            try {
+                if (L != null) {
+                    Object obj = this.E;
+                    if (obj == null) {
+                        obj = J.get(this);
+                        this.E = obj;
+                    }
+                    if (obj != null) {
+                        L.invoke(obj, null);
+                    }
+                }
+            } catch (Exception unused2) {
+            }
         }
     }
 
     @Override
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d = gm.update(a(), this, this.d, getLayout());
     }
 
-    private final void a(AdapterView adapterView) {
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        gm.release(this, this.d);
     }
 
-    private final void b(AdapterView adapterView) {
+    @Override
+    public void onDraw(android.graphics.Canvas r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t96.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        int i3 = this.x;
+        if (i3 > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i));
+        }
+        super.onMeasure(i, i2);
+        this.d = gm.update(a(), this, this.d, getLayout());
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        CharacterStyle characterStyle;
+        q96 q96Var = this.b;
+        if (q96Var != null) {
+            Layout layout = getLayout();
+            ClickableSpan b = b((int) motionEvent.getX(), (int) motionEvent.getY());
+            if (b != null && motionEvent.getAction() == 0) {
+                u96 u96Var = new u96(b, this.c, motionEvent.getX(), motionEvent.getY(), 0);
+                u96Var.d(c());
+                this.e = u96Var;
+                q96Var.a(u96Var, null);
+                SpannableString spannableString = new SpannableString(layout.getText());
+                int spanStart = spannableString.getSpanStart(this.e.i);
+                int spanEnd = spannableString.getSpanEnd(this.e.i);
+                j96 b2 = this.e.b();
+                b2.d(layout, spanStart, getPaddingTop());
+                layout.getSelectionPath(spanStart, spanEnd, b2);
+                gl.e3(new uv5(this, u96Var, b, (byte) 13), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                q96Var.e(true);
+                u96 u96Var2 = this.e;
+                if (u96Var2 != null && (characterStyle = u96Var2.i) == b) {
+                    s96 s96Var = this.f;
+                    if (s96Var != null) {
+                        s96Var.a((ClickableSpan) characterStyle);
+                    } else if (characterStyle != null) {
+                        ((ClickableSpan) characterStyle).onClick(this);
+                    }
+                    this.e = null;
+                    return true;
+                }
+                this.e = null;
+            }
+            if (motionEvent.getAction() == 3) {
+                q96Var.e(true);
+                this.e = null;
+            }
+        }
+        if (this.e != null || super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    public void setDisablePaddingsOffset(boolean z) {
+        this.n = z;
+    }
+
+    public void setDisablePaddingsOffsetX(boolean z) {
+        this.r = z;
+    }
+
+    public void setDisablePaddingsOffsetY(boolean z) {
+        this.s = z;
+    }
+
+    public void setEmojiColor(int i) {
+        this.G = false;
+        this.H = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+        invalidate();
+    }
+
+    public void setLoading(CharacterStyle characterStyle) {
+        if (this.w != characterStyle) {
+            q96 q96Var = this.b;
+            q96Var.f();
+            this.w = characterStyle;
+            ae6 j = q96.j(getLayout(), characterStyle, getPaddingTop());
+            if (j != null) {
+                int d = d(zsb.v0(zsb.Ce, this.c));
+                j.g(zsb.p1(0.8f, d), zsb.p1(1.3f, d), zsb.p1(1.0f, d), zsb.p1(4.0f, d));
+                j.x.setStrokeWidth(gl.O(1.25f));
+                q96Var.b(j, null);
+            }
+        }
+    }
+
+    @Override
+    public void setMaxWidth(int i) {
+        this.x = i;
+    }
+
+    public void setOnLinkLongPressListener(s96 s96Var) {
+        this.h = s96Var;
+    }
+
+    public void setOnLinkPressListener(s96 s96Var) {
+        this.f = s96Var;
+    }
+
+    @Override
+    public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.d = gm.update(a(), this, this.d, getLayout());
+    }
+
+    public t96(Context context) {
+        this(context, null);
+    }
+
+    public t96(Context context, q96 q96Var, vsb vsbVar) {
+        super(context);
+        this.F = false;
+        this.G = true;
+        this.a = true;
+        this.b = q96Var;
+        this.c = vsbVar;
+    }
+
+    public int d(int i) {
+        return i;
     }
 }

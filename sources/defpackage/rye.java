@@ -1,11 +1,7 @@
 package defpackage;
-
-import java.util.List;
-import java.util.RandomAccess;
-public interface rye extends List, RandomAccess {
-    rye zza(int i);
-
-    boolean zza();
-
-    void zzb();
+public final class rye extends kae {
+    public final void c(rve rveVar) {
+        b();
+        zye.q((zye) this.b, rveVar);
+    }
 }

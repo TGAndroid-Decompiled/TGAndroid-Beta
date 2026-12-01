@@ -1,53 +1,70 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class xg5 implements lgc, mgc {
-    public final yg5 a;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+public final class xg5 {
+    public static final byte[] e = {0, 0, 1};
+    public byte[] a;
+    public int b;
+    public int c;
+    public boolean d;
 
-    public xg5(yg5 yg5Var) {
-        this.a = yg5Var;
-    }
-
-    @Override
-    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
-        int i = accVar.d;
-        boolean z = false;
-        if (i != 0) {
-            yg5 yg5Var = this.a;
-            String str = (String) yg5Var.c.get(i - 1);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yg5Var.b, yg5Var.getContext());
-            String M0 = xd6.M0(2131752011, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = xd6.a0(null, null, 2131752009, str);
-            alertDialog$Builder.j(xd6.M0(2131752012, null), new g44(yg5Var, str, (byte) 8));
-            alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-            idVar.show();
-            z = true;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        int i = ((acc) obj).d;
-        yg5 yg5Var = this.a;
-        if (i == 0) {
-            fh5 a = fh5.a(yg5Var.a);
-            a.f.clear();
-            a.d();
-            yg5Var.f.O(true);
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.d) {
             return;
         }
-        ngc ngcVar = yg5Var.h;
-        if (ngcVar != null) {
-            ngcVar.a((String) yg5Var.c.get(i - 1));
+        int i3 = i2 - i;
+        byte[] bArr2 = this.a;
+        int length = bArr2.length;
+        int i4 = this.b + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.a = bArr2;
         }
+        System.arraycopy(bArr, i, bArr2, this.b, i3);
+        this.b += i3;
+    }
+
+    public final int b() {
+        int i;
+        int i2;
+        if (!this.d && (i2 = (i = this.c) + 4) <= this.b) {
+            byte[] bArr = this.a;
+            int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+            this.c = i2;
+            return i3;
+        }
+        this.d = true;
+        return 0;
+    }
+
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        if (!this.d && (i = this.c) < (i2 = this.b)) {
+            byte[] bArr = this.a;
+            int i4 = bArr[i] & 255;
+            if (i4 == 254) {
+                if (i + 4 > i2) {
+                    this.d = true;
+                    return null;
+                }
+                i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
+                i3 = 4;
+            } else {
+                i3 = 1;
+            }
+            int i5 = (i3 + i4 + 3) & (-4);
+            if (i + i5 > i2) {
+                this.d = true;
+                return null;
+            }
+            String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
+            this.c += i5;
+            return str;
+        }
+        this.d = true;
+        return null;
     }
 }

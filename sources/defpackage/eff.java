@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class eff extends j8d implements gff {
-    public static final int b = 0;
+public final class eff extends k9d {
 }

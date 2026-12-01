@@ -1,7 +1,10 @@
 package defpackage;
-public final class x95 extends kt7 {
+
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+public final class x95 extends View {
     @Override
-    public final CharSequence d(int i) {
-        return xd6.G(i, "Minutes", new Object[0]);
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), a.getCurrentActionBarHeight());
     }
 }

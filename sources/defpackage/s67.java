@@ -1,33 +1,22 @@
 package defpackage;
-public final class s67 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public int e;
-    public float f;
-    public float g;
-    public boolean h;
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public float[] m;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
 
-    public final void a(float f, int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = (byte) i;
-        this.b = (byte) i2;
-        this.c = (byte) i3;
-        this.d = (byte) i4;
-        this.e = i5;
-        this.i = i5;
-        this.f = f;
-        this.l = (byte) i6;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+public final class s67 extends gm {
+    public final u67 a;
+
+    public s67(u67 u67Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = u67Var;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        u67 u67Var = this.a;
+        int i6 = u67Var.E;
+        int i7 = i5 + i3;
+        int i8 = this.measuredSize;
+        u67Var.c.set((int) f, vo8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
     }
 }

@@ -1,26 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class k7a {
-    public final byte a;
-    public final TL_stories.StoryView b;
-    public final TL_stories.StoryReaction c;
+import android.content.Context;
+public final class k7a extends t7a {
+    public final l7a L;
 
-    public k7a(TL_stories.StoryView storyView) {
-        this.a = (byte) 1;
-        this.b = storyView;
-        this.c = null;
+    public k7a(l7a l7aVar, Context context, vsb vsbVar) {
+        super(context, vsbVar);
+        this.L = l7aVar;
     }
 
-    public k7a(int i) {
-        this.a = i;
-        this.b = null;
-        this.c = null;
-    }
-
-    public k7a(TL_stories.StoryReaction storyReaction) {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = storyReaction;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int measuredHeight = getMeasuredHeight();
+        l7a l7aVar = this.L;
+        l7aVar.g2 = gl.M(78.0f) + measuredHeight;
+        l7aVar.f2.G();
     }
 }

@@ -1,15 +1,29 @@
 package defpackage;
-public final class ui0 implements fu7 {
-    public final byte a;
-    public final bj0 b;
 
-    public ui0(bj0 bj0Var, byte b) {
-        this.a = b;
-        this.b = bj0Var;
+import java.util.Arrays;
+public final class ui0 extends wo5 {
+    public final byte[] b;
+
+    public ui0(String str, byte[] bArr) {
+        super(str);
+        this.b = bArr;
     }
 
-    @Override
-    public final void d1(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ui0.d1(java.lang.Object):void");
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ui0.class == obj.getClass()) {
+                ui0 ui0Var = (ui0) obj;
+                if (this.a.equals(ui0Var.a) && Arrays.equals(this.b, ui0Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + et2.j(527, 31, this.a);
     }
 }

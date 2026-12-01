@@ -1,22 +1,22 @@
 package defpackage;
+public final class z14 extends w2f {
+    public final w34 a;
 
-import java.util.LinkedHashSet;
-public final class z14 implements Runnable {
-    public final a24 a;
-
-    public z14(a24 a24Var) {
-        this.a = a24Var;
+    public z14(w34 w34Var) {
+        this.a = w34Var;
     }
 
     @Override
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        hy3 hy3Var = new hy3(this, str, (byte) 5);
-        if (bw3.d(str)) {
-            o6b.G3.c(wec.t0, str, new ux1(linkedHashSet, hy3Var, (byte) 17));
-        } else {
-            hy3Var.run();
-        }
+    public final void a() {
+        w34 w34Var = this.a;
+        w34Var.g0 = false;
+        w34Var.Q.H1();
+    }
+
+    @Override
+    public final void b() {
+        w34 w34Var = this.a;
+        w34Var.Q.H1();
+        w34Var.g0 = true;
     }
 }

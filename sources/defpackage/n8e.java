@@ -1,10 +1,17 @@
 package defpackage;
-public final class n8e implements cu7 {
+public final class n8e implements dv7 {
     public static final n8e a = new Object();
-    public static final ub4 b = new ub4("identifiedLanguage", b00.n(irb.p(qhd.class, new jgd(1))));
+
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((du7) obj2).a(b, ((owe) obj).a);
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

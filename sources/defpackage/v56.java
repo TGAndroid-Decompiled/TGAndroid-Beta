@@ -1,32 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class v56 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final w56 b;
-    public final x56 c;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class v56 extends FrameLayout {
+    public TextView a;
 
-    public v56(x56 x56Var, w56 w56Var, byte b) {
-        this.a = b;
-        this.c = x56Var;
-        this.b = w56Var;
+    public void setCellHeight(int i) {
+        setLayoutParams(new ViewGroup.LayoutParams(gl.M(54.0f), i));
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        x56 x56Var = this.c;
-        w56 w56Var = this.b;
-        switch (b) {
-            case 0:
-                w56Var.f = null;
-                x56Var.a();
-                return;
-            default:
-                w56Var.f = null;
-                x56Var.a();
-                return;
-        }
+    public void setLetter(String str) {
+        this.a.setText(str.toUpperCase());
+    }
+
+    public void setLetterProgress(float f) {
+        TextView textView = this.a;
+        textView.setAlpha(f);
+        float f2 = (0.4f * f) + 0.6f;
+        textView.setScaleX(f2);
+        textView.setScaleY(f2);
+        textView.setTranslationX((1.0f - f) * (-gl.M(10.0f)));
+    }
+
+    public void setLetterTextSize(float f) {
+        this.a.setTextSize(1, f);
     }
 }

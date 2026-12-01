@@ -1,55 +1,39 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class ted extends j8d {
-    public final byte b;
-    public final TaskCompletionSource c;
+import android.os.Bundle;
+public abstract class ted {
+    public Boolean a;
+    public boolean b;
+    public final sg0 c;
+    public final int d;
+    public final Bundle e;
+    public final sg0 f;
 
-    public ted(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 14);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public ted(sg0 sg0Var, int i, Bundle bundle) {
+        this.f = sg0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = sg0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override
-    public final void Q(Status status, boolean z) {
-        switch (this.b) {
-            case 1:
-                n4f.a(status, Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
+    public abstract boolean a();
+
+    public abstract void b(zt2 zt2Var);
+
+    public final void c() {
+        d();
+        sg0 sg0Var = this.c;
+        synchronized (sg0Var.q) {
+            sg0Var.q.remove(this);
         }
     }
 
-    @Override
-    public final void R(Status status, z48 z48Var) {
-        switch (this.b) {
-            case 0:
-                int i = n70.b;
-                boolean b = status.b();
-                TaskCompletionSource taskCompletionSource = this.c;
-                if (b) {
-                    taskCompletionSource.setResult(z48Var);
-                    return;
-                } else {
-                    taskCompletionSource.setException(nvd.a(status));
-                    return;
-                }
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void S(int i, boolean z) {
-        switch (this.b) {
-            case 1:
-                n4f.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
         }
     }
 }

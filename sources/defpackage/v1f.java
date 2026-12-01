@@ -1,15 +1,9 @@
 package defpackage;
-
-import android.view.View;
 public abstract class v1f {
-    public abstract void a();
-
-    public void b() {
-    }
-
-    public void c() {
-    }
-
-    public void d(View view) {
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        p5d.j(str);
     }
 }

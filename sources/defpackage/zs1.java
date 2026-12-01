@@ -1,31 +1,65 @@
 package defpackage;
 
 import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
+import android.text.style.CharacterStyle;
 import org.telegram.ui.Components.UndoView;
-public final class zs1 extends tz4 {
-    public final cv1 m1;
+import org.telegram.ui.LaunchActivity;
+public final class zs1 extends UndoView {
+    public final byte k0 = 1;
+    public final Object l0;
 
-    public zs1(cv1 cv1Var, Activity activity, e eVar) {
-        super(activity, eVar);
-        this.m1 = cv1Var;
+    public zs1(ov1 ov1Var, Activity activity, ov1 ov1Var2, vsb vsbVar) {
+        super(activity, ov1Var2, true, vsbVar);
+        this.l0 = ov1Var;
     }
 
     @Override
-    public final void E0() {
-        cv1 cv1Var = this.m1;
-        cv1Var.h6();
-        UndoView undoView = cv1Var.N3;
-        if (undoView == null) {
-            return;
+    public final void b(CharacterStyle characterStyle) {
+        switch (this.k0) {
+            case 0:
+                ((ov1) this.l0).l6(characterStyle, false, null, null);
+                return;
+            default:
+                return;
         }
-        undoView.j(75, 0L, null);
-        cv1Var.getMessagesController().v4(cv1Var.l6, "CONVERT_GIGAGROUP");
     }
 
     @Override
-    public final void F0() {
-        cv1 cv1Var = this.m1;
-        cv1Var.getMessagesController().Q(cv1Var.getParentActivity(), cv1Var.e, cv1Var, new ce1(this, (byte) 9));
+    public final void invalidate() {
+        switch (this.k0) {
+            case 1:
+                super.invalidate();
+                ((ea5) this.l0).invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        float f;
+        int i2;
+        switch (this.k0) {
+            case 0:
+                ur1 ur1Var = ((ov1) this.l0).m2;
+                if (ur1Var != null && (((i2 = ur1Var.U) == 1 || i2 == 3) && ur1Var.T)) {
+                    f = gl.M(ur1Var.getStyleHeight());
+                } else {
+                    f = 0.0f;
+                }
+                setAdditionalTranslationY(f);
+                super.k(j, i, obj, obj2, runnable, runnable2);
+                return;
+            default:
+                super.k(j, i, obj, obj2, runnable, runnable2);
+                return;
+        }
+    }
+
+    public zs1(ea5 ea5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.l0 = ea5Var;
     }
 }

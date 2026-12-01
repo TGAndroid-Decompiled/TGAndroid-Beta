@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.json.JSONObject;
-public final class WidgetSandboxBackend implements h5d, k4d {
+public final class WidgetSandboxBackend implements i6d, k5d {
     private static final int MAX_CANVAS_WORDS = 2097152;
     private static final int MAX_COMPOSITION_LAYERS = 256;
     private static final int MAX_DISPLAY_OPS = 200000;
@@ -39,16 +39,16 @@ public final class WidgetSandboxBackend implements h5d, k4d {
     private int nextRecord;
     private final z owner;
     private long pendingLayerBytes;
-    private w5d text;
+    private x6d text;
     private final Object recordLock = new Object();
     private final long[] recordTimes = new long[240];
     private final ConcurrentHashMap<Integer, Paint> fonts = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<Integer, Paint> deviceFonts = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<Integer, Bitmap> images = new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<Integer, l4d> canvases = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Integer, l5d> canvases = new ConcurrentHashMap<>();
     private final Object canvasLock = new Object();
-    private final HashMap<Integer, m4d> pendingLayers = new HashMap<>();
-    private HashMap<Long, d5d> layerContents = new HashMap<>();
+    private final HashMap<Integer, m5d> pendingLayers = new HashMap<>();
+    private HashMap<Long, e6d> layerContents = new HashMap<>();
     private final y painter = new y();
 
     public WidgetSandboxBackend(z zVar) {
@@ -59,7 +59,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
         if (Looper.myLooper() != Looper.getMainLooper()) {
             return;
         }
-        llb.g("Native layout and recording must run off UI");
+        nmb.g("Native layout and recording must run off UI");
     }
 
     public static void checkJsonDepth(String str) {
@@ -80,7 +80,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
             } else if (charAt != '[' && charAt != '{') {
                 if (charAt != ']' && charAt != '}') {
                     if (charAt == '\'' || charAt == '/' || charAt == '#') {
-                        wd6.i("Not JSON");
+                        te6.j("Not JSON");
                         return;
                     }
                 } else if (i2 > 0) {
@@ -89,7 +89,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
             } else {
                 i2++;
                 if (i2 > 32) {
-                    wd6.i("JSON nests too deep");
+                    te6.j("JSON nests too deep");
                     return;
                 }
             }
@@ -149,8 +149,8 @@ public final class WidgetSandboxBackend implements h5d, k4d {
         return true;
     }
 
-    private defpackage.q5d[] layers(org.json.JSONObject r42, float r43) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.WidgetSandboxBackend.layers(org.json.JSONObject, float):q5d[]");
+    private defpackage.r6d[] layers(org.json.JSONObject r42, float r43) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.WidgetSandboxBackend.layers(org.json.JSONObject, float):r6d[]");
     }
 
     public static float[] metrics(int i, Paint paint, float f, Rect rect) {
@@ -189,7 +189,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
     private void recordLocked(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4) {
         int i5;
         int i6;
-        s4d r4dVar;
+        s5d r5dVar;
         ?? r1 = bArr;
         if (r1.length <= 8388608) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
@@ -207,38 +207,38 @@ public final class WidgetSandboxBackend implements h5d, k4d {
             long nanoTime = System.nanoTime();
             double d2 = d - (nanoTime / 1.0E9d);
             if (Build.VERSION.SDK_INT >= 29) {
-                r4dVar = new q4d(0, 0, i, i2, "widget-sandbox-content");
+                r5dVar = new q5d(0, 0, i, i2, "widget-sandbox-content");
                 i5 = i;
                 i6 = i2;
             } else {
                 i5 = i;
                 i6 = i2;
-                r4dVar = new r4d(0, 0, i5, i6);
+                r5dVar = new r5d(0, 0, i5, i6);
             }
-            s4d s4dVar = r4dVar;
+            s5d s5dVar = r5dVar;
             try {
                 try {
                     try {
-                        m4d b = m4d.b(r1);
+                        m5d b = m5d.b(r1);
                         String text = text(bArr2);
                         checkJsonDepth(text);
                         JSONObject jSONObject = new JSONObject(text);
                         System.nanoTime();
                         this.painter.c(i5, i6);
-                        Canvas a = s4dVar.a();
+                        Canvas a = s5dVar.a();
                         try {
                             a.scale(f, f);
                             this.painter.g(a, b, this, f, 0.0f, 0.0f, i5 / f, i6 / f);
-                            s4dVar.d();
-                            q5d[] layers = layers(jSONObject, f);
+                            s5dVar.d();
+                            r6d[] layers = layers(jSONObject, f);
                             z zVar = this.owner;
                             System.nanoTime();
                             zVar.getClass();
                             zVar.S = null;
-                            this.owner.c(s4dVar, layers, d2, i, i6, f2, ((float) (System.nanoTime() - nanoTime)) / 1000000.0f, i3, i4, b.b, this.text);
+                            this.owner.c(s5dVar, layers, d2, i, i6, f2, ((float) (System.nanoTime() - nanoTime)) / 1000000.0f, i3, i4, b.b, this.text);
                             return;
                         } catch (Throwable th) {
-                            s4dVar.d();
+                            s5dVar.d();
                             throw th;
                         }
                     } finally {
@@ -247,7 +247,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                     }
                 } catch (Exception e) {
                     e = e;
-                    r1 = s4dVar;
+                    r1 = s5dVar;
                     r1.b();
                     throw e;
                 }
@@ -258,35 +258,35 @@ public final class WidgetSandboxBackend implements h5d, k4d {
             }
         }
         clearPendingLayers();
-        wd6.i("Display list");
+        te6.j("Display list");
     }
 
-    private l4d reserveCanvas(int i, int i2, int i3) {
-        l4d l4dVar;
+    private l5d reserveCanvas(int i, int i2, int i3) {
+        l5d l5dVar;
         long j = i2 * i3;
         if (j <= 4194304) {
             synchronized (this.canvasLock) {
                 long j2 = j << 3;
                 long imageBytes = imageBytes() + j2;
-                for (Map.Entry<Integer, l4d> entry : this.canvases.entrySet()) {
+                for (Map.Entry<Integer, l5d> entry : this.canvases.entrySet()) {
                     if (entry.getKey().intValue() != i) {
                         imageBytes += entry.getValue().W;
                     }
                 }
                 if (imageBytes <= 33554432) {
-                    l4dVar = this.canvases.get(Integer.valueOf(i));
-                    if (l4dVar == null) {
-                        l4dVar = new l4d(i);
-                        this.canvases.put(Integer.valueOf(i), l4dVar);
+                    l5dVar = this.canvases.get(Integer.valueOf(i));
+                    if (l5dVar == null) {
+                        l5dVar = new l5d(i);
+                        this.canvases.put(Integer.valueOf(i), l5dVar);
                     }
-                    l4dVar.W = j2;
+                    l5dVar.W = j2;
                 } else {
                     throw new IllegalArgumentException("Canvas memory budget");
                 }
             }
-            return l4dVar;
+            return l5dVar;
         }
-        wd6.i("Canvas dimensions");
+        te6.j("Canvas dimensions");
         return null;
     }
 
@@ -303,44 +303,44 @@ public final class WidgetSandboxBackend implements h5d, k4d {
 
     @Override
     public Bitmap canvas(int i) {
-        l4d l4dVar = this.canvases.get(Integer.valueOf(i));
-        if (l4dVar == null) {
+        l5d l5dVar = this.canvases.get(Integer.valueOf(i));
+        if (l5dVar == null) {
             return null;
         }
-        return l4dVar.j();
+        return l5dVar.j();
     }
 
     @Override
     public Bitmap canvasBitmap(int i) {
-        l4d l4dVar = this.canvases.get(Integer.valueOf(i));
-        if (l4dVar == null) {
+        l5d l5dVar = this.canvases.get(Integer.valueOf(i));
+        if (l5dVar == null) {
             return null;
         }
-        return l4dVar.j();
+        return l5dVar.j();
     }
 
     public byte[] canvasRead(int i, int i2, int i3, int i4, int i5) {
         int i6 = i2;
         assertWorker();
         if (i4 > 0 && i5 > 0 && i4 * i5 <= 4194304) {
-            l4d l4dVar = this.canvases.get(Integer.valueOf(i));
-            if (l4dVar == null) {
+            l5d l5dVar = this.canvases.get(Integer.valueOf(i));
+            if (l5dVar == null) {
                 return new byte[(i4 * i5) << 2];
             }
-            synchronized (l4dVar) {
+            synchronized (l5dVar) {
                 byte[] bArr = new byte[(Math.max(i4, 0) * Math.max(i5, 0)) << 2];
-                if (l4dVar.o == null) {
+                if (l5dVar.o == null) {
                     return bArr;
                 }
                 int max = Math.max(0, i6);
                 int max2 = Math.max(0, i3);
-                int min = Math.min(l4dVar.o.getWidth(), i6 + i4);
-                int min2 = Math.min(l4dVar.o.getHeight(), i5 + i3);
+                int min = Math.min(l5dVar.o.getWidth(), i6 + i4);
+                int min2 = Math.min(l5dVar.o.getHeight(), i5 + i3);
                 if (min > max && min2 > max2) {
                     int i7 = min - max;
                     int i8 = min2 - max2;
                     int[] iArr = new int[i7 * i8];
-                    l4dVar.o.getPixels(iArr, 0, i7, max, max2, i7, i8);
+                    l5dVar.o.getPixels(iArr, 0, i7, max, max2, i7, i8);
                     int i9 = max2;
                     while (i9 < min2) {
                         int i10 = max;
@@ -366,7 +366,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
     }
 
     public void canvasRelease(int i) {
-        l4d remove;
+        l5d remove;
         assertWorker();
         synchronized (this.canvasLock) {
             remove = this.canvases.remove(Integer.valueOf(i));
@@ -380,7 +380,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
         assertWorker();
         if (i2 > 0 && i3 > 0) {
             if (iArr.length <= 2097152) {
-                l4d reserveCanvas = reserveCanvas(i, i2, i3);
+                l5d reserveCanvas = reserveCanvas(i, i2, i3);
                 synchronized (reserveCanvas) {
                     Bitmap bitmap = reserveCanvas.o;
                     if (bitmap == null || bitmap.getWidth() != i2 || reserveCanvas.o.getHeight() != i3) {
@@ -412,7 +412,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                 }
                 return;
             }
-            wd6.i("Canvas batch");
+            te6.j("Canvas batch");
             return;
         }
         canvasRelease(i);
@@ -427,7 +427,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
 
     public float[] defineFont(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2) {
         if (this.fonts.size() >= 4096 && !this.fonts.containsKey(Integer.valueOf(i))) {
-            wd6.i("Too many fonts");
+            te6.j("Too many fonts");
             return null;
         }
         Paint[] paints = paints(text(bArr), f, i2, z, text(bArr2), this.owner.l);
@@ -484,7 +484,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
     }
 
     public byte[] formatIntl(byte[] bArr) {
-        return i00.d(text(bArr)).getBytes(StandardCharsets.UTF_8);
+        return t00.d(text(bArr)).getBytes(StandardCharsets.UTF_8);
     }
 
     @Override
@@ -512,7 +512,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
         assertWorker();
         long nanoTime = System.nanoTime();
         if (i >= 0 && i < 256 && bArr.length <= 8388608) {
-            m4d b = m4d.b(bArr);
+            m5d b = m5d.b(bArr);
             synchronized (this.recordLock) {
                 long j = this.pendingLayerBytes;
                 if (bArr.length + j <= 16777216) {
@@ -526,23 +526,23 @@ public final class WidgetSandboxBackend implements h5d, k4d {
             }
             return;
         }
-        wd6.i("Layer");
+        te6.j("Layer");
     }
 
     public void selectableText(byte[] bArr) {
-        w5d w5dVar;
+        x6d x6dVar;
         assertWorker();
         String text = text(bArr);
         checkJsonDepth(text);
         try {
             ConcurrentHashMap<Integer, Paint> concurrentHashMap = this.deviceFonts;
             Objects.requireNonNull(concurrentHashMap);
-            w5dVar = w5d.a(text, new dxb(concurrentHashMap, (byte) 23), this.owner.l);
+            x6dVar = x6d.a(text, new vxb(concurrentHashMap, (byte) 24), this.owner.l);
         } catch (Exception unused) {
-            w5dVar = null;
+            x6dVar = null;
         }
         synchronized (this.recordLock) {
-            this.text = w5dVar;
+            this.text = x6dVar;
         }
     }
 
@@ -584,7 +584,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                             hashMap.put(optString, optJSONObject);
                         }
                         if (isEmpty) {
-                            zVar.a.post(new m5d(zVar, (byte) 6));
+                            zVar.a.post(new n6d(zVar, (byte) 6));
                         }
                     }
                 }
@@ -594,7 +594,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                         if (i == 14) {
                             b = 7;
                         } else if (i == 11) {
-                            zVar.a.post(new uyc(zVar, text, (byte) 21));
+                            zVar.a.post(new uzc(zVar, text, (byte) 21));
                             return;
                         } else if (i == 18) {
                             JSONObject jSONObject3 = new JSONObject(text);
@@ -603,7 +603,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                         } else if (i != 16 && i != 17 && i != 9) {
                             if (i == 3) {
                                 JSONObject jSONObject4 = new JSONObject(text);
-                                zVar.a.post(new tg4(zVar, jSONObject4.optBoolean("x"), jSONObject4.optBoolean("y"), jSONObject4.optBoolean("hold"), (byte) 1));
+                                zVar.a.post(new ph4(zVar, jSONObject4.optBoolean("x"), jSONObject4.optBoolean("y"), jSONObject4.optBoolean("hold"), (byte) 1));
                                 return;
                             } else if (i == 4) {
                                 JSONObject jSONObject5 = new JSONObject(text);
@@ -612,8 +612,8 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                                 }
                                 if (!zVar.f0 && jSONObject5.has("engine")) {
                                     zVar.f0 = true;
-                                    if (g11.a) {
-                                        ed4.b("widget engine: " + jSONObject5.optString("engine") + ", " + jSONObject5.optString("boot"));
+                                    if (r11.a) {
+                                        zd4.b("widget engine: " + jSONObject5.optString("engine") + ", " + jSONObject5.optString("boot"));
                                     }
                                 }
                                 zVar.G = "bottom".equals(jSONObject5.optString("resizeAnchor"));
@@ -690,7 +690,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                                                         i3++;
                                                     } else {
                                                         z = false;
-                                                        String[] strArr = t4d.m;
+                                                        String[] strArr = t5d.m;
                                                         boolean z5 = false;
                                                         for (int i5 = 0; i5 < 3; i5++) {
                                                             String str2 = strArr[i5];
@@ -721,7 +721,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                                     z3 = z2;
                                 }
                                 if (z3) {
-                                    zVar.a.post(new uyc(zVar, jSONObject6, (byte) 22));
+                                    zVar.a.post(new uzc(zVar, jSONObject6, (byte) 22));
                                     return;
                                 }
                                 return;
@@ -737,7 +737,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                             return;
                         }
                     }
-                    zVar.a.post(new rtc(zVar, i, text, b));
+                    zVar.a.post(new ruc(zVar, i, text, b));
                     return;
                 }
                 JSONObject jSONObject7 = new JSONObject(text);
@@ -751,11 +751,11 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                     string = jSONObject7.getString("data");
                     optBoolean = jSONObject7.optBoolean("wallet");
                 }
-                t4d t4dVar = zVar.d;
+                t5d t5dVar = zVar.d;
                 if (i == 19) {
-                    d = t4dVar.e(jSONObject.toString(), zVar.L);
+                    d = t5dVar.e(jSONObject.toString(), zVar.L);
                 } else {
-                    d = t4dVar.d(string, optBoolean, zVar.L);
+                    d = t5dVar.d(string, optBoolean, zVar.L);
                 }
                 if (!d) {
                     long j2 = zVar.v;
@@ -765,7 +765,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                     }
                     return;
                 }
-                zVar.a.post(new hpc(zVar, i, j, jSONObject, string, optBoolean));
+                zVar.a.post(new iqc(zVar, i, j, jSONObject, string, optBoolean));
             }
         } catch (Exception unused) {
         }
@@ -785,7 +785,7 @@ public final class WidgetSandboxBackend implements h5d, k4d {
                 atomicBoolean.set(z);
                 zVar.x = f;
                 if (zVar.y.compareAndSet(false, true)) {
-                    zVar.a.post(new m5d(zVar, (byte) 5));
+                    zVar.a.post(new n6d(zVar, (byte) 5));
                 }
             }
             if ((i & 4) != 0) {

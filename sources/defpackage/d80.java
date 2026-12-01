@@ -1,41 +1,18 @@
 package defpackage;
+public final class d80 implements dv7 {
+    public static final d80 a = new Object();
+    public static final pc4 b = pc4.c("processName");
+    public static final pc4 c = pc4.c("pid");
+    public static final pc4 d = pc4.c("importance");
+    public static final pc4 e = pc4.c("defaultProcess");
 
-import java.io.File;
-public final class d80 {
-    public final c80 a;
-    public final String b;
-    public final File c;
-
-    public d80(c80 c80Var, String str, File file) {
-        this.a = c80Var;
-        if (str != null) {
-            this.b = str;
-            this.c = file;
-            return;
-        }
-        p4d.j("Null sessionId");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof d80) {
-                d80 d80Var = (d80) obj;
-                if (this.a.equals(d80Var.a) && this.b.equals(d80Var.b) && this.c.equals(d80Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
+    @Override
+    public final void a(Object obj, Object obj2) {
+        bt8 bt8Var = (bt8) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.a(b, bt8Var.a);
+        ev7Var.e(c, bt8Var.b);
+        ev7Var.e(d, bt8Var.c);
+        ev7Var.d(e, bt8Var.d);
     }
 }

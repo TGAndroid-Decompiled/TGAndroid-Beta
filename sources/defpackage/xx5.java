@@ -1,27 +1,22 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class xx5 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final k5 b;
-    public final int c;
+import java.util.regex.Pattern;
+public final class xx5 extends vs5 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
 
-    public xx5(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
+    @Override
+    public final em6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
+        }
+        ?? em6Var = new em6();
+        em6Var.g = et2.m(2, 2, a);
+        return em6Var;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
-        }
+    public final char c() {
+        return '$';
     }
 }

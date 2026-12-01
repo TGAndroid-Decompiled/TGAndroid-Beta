@@ -1,22 +1,17 @@
 package defpackage;
+public final class hwe implements dv7 {
+    public static final hwe a = new Object();
 
-import android.os.Parcel;
-public abstract class hwe extends j8d implements n1f {
-    public hwe() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+    static {
+        ksb.z(ksb.q(nsd.class, new hqd(1)));
     }
 
     @Override
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        xpd.b(parcel);
-        t((dfe) xpd.a(parcel, dfe.CREATOR));
-        return true;
+        throw new ClassCastException();
     }
 }

@@ -1,45 +1,44 @@
 package defpackage;
+public final class mgf extends zof {
+    private static final mgf zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-public final class mgf implements Iterator {
-    public Map.Entry a;
-    public final Iterator b;
+    static {
+        mgf mgfVar = new mgf();
+        zzb = mgfVar;
+        zof.e(mgf.class, mgfVar);
+    }
 
-    public mgf(d9f d9fVar, Iterator it) {
-        this.b = it;
+    public static kgf l() {
+        return (kgf) zzb.j();
+    }
+
+    public static void m(mgf mgfVar, String str) {
+        str.getClass();
+        mgfVar.zzd |= 1;
+        mgfVar.zze = str;
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override
-    public final void remove() {
-        boolean z;
-        Map.Entry entry = this.a;
-        if (entry != null) {
-            z = true;
-        } else {
-            z = false;
+    public final Object h(int i, zof zofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new yof(zzb);
+                }
+                return new mgf();
+            }
+            return new wqf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        if (z) {
-            Collection collection = (Collection) entry.getValue();
-            this.b.remove();
-            collection.size();
-            collection.clear();
-            this.a = null;
-            return;
-        }
-        llb.g("no calls to next() since the last call to remove()");
+        return (byte) 1;
     }
 }

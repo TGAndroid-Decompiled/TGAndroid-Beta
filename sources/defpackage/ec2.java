@@ -1,68 +1,36 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class ec2 {
-    public StaticLayout A;
-    public dm B;
-    public int C;
-    public int D;
-    public final fc2 E;
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public int f;
-    public float g;
-    public float h;
-    public boolean i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public float m;
-    public float n;
-    public boolean o;
-    public StaticLayout p;
-    public mob q;
-    public dm r;
-    public TLRPC.PollAnswer s;
-    public TLRPC.TodoItem t;
-    public boolean u;
-    public int v;
-    public hf0 w;
-    public vk8 x;
-    public rb0 y;
-    public ImageReceiver z;
+import android.text.Spanned;
+import java.util.Comparator;
+public final class ec2 implements Comparator {
+    public final byte a;
+    public final Spanned b;
 
-    public ec2(fc2 fc2Var) {
-        this.E = fc2Var;
+    public ec2(Spanned spanned, byte b) {
+        this.a = b;
+        this.b = spanned;
     }
 
-    public final void a() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.I();
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        int spanStart;
+        int spanStart2;
+        byte b = this.a;
+        Spanned spanned = this.b;
+        switch (b) {
+            case 0:
+                spanStart = spanned.getSpanStart((ml2) obj2);
+                spanStart2 = spanned.getSpanStart((ml2) obj);
+                break;
+            case 1:
+                spanStart = spanned.getSpanStart((grb) obj2);
+                spanStart2 = spanned.getSpanStart((grb) obj);
+                break;
+            default:
+                spanStart = spanned.getSpanStart((vo9) obj2);
+                spanStart2 = spanned.getSpanStart((vo9) obj);
+                break;
         }
-        vk8 vk8Var = this.x;
-        if (vk8Var != null) {
-            vk8Var.b.a();
-            vk8Var.c.I();
-            vk8Var.F.e();
-        }
-    }
-
-    public final void b() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.K();
-        }
-        vk8 vk8Var = this.x;
-        if (vk8Var != null) {
-            vk8Var.b.b();
-            vk8Var.c.K();
-            vk8Var.F.f();
-        }
+        return spanStart - spanStart2;
     }
 }

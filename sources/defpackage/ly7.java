@@ -1,33 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class ly7 extends View {
-    public final Paint a;
-    public float b;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaMetadataRetriever;
+import java.io.File;
+public final class ly7 extends r00 {
+    public final MediaMetadataRetriever r;
+    public final boolean s;
 
-    public ly7(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(hl.M(2.0f));
+    public ly7(File file) {
+        long j;
+        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+        this.r = mediaMetadataRetriever;
+        try {
+            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
+            this.a = "OTHER";
+            try {
+                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
+            } catch (Exception unused) {
+                j = 0;
+            }
+            this.b = j;
+            this.c = c(7);
+            this.d = c(2);
+            this.e = c(13);
+            this.f = c(1);
+            this.g = b(8);
+            this.h = c(6);
+            this.j = b(0);
+            b(10);
+            this.k = b(14);
+            this.m = c(4);
+            byte[] embeddedPicture = this.r.getEmbeddedPicture();
+            if (embeddedPicture != null) {
+                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
+            }
+            Bitmap bitmap = this.o;
+            if (bitmap != null) {
+                float max = Math.max(bitmap.getWidth(), this.o.getHeight()) / 120.0f;
+                int i = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
+                Bitmap bitmap2 = this.o;
+                if (i > 0) {
+                    this.p = Bitmap.createScaledBitmap(bitmap2, (int) (bitmap2.getWidth() / max), (int) (this.o.getHeight() / max), true);
+                } else {
+                    this.p = bitmap2;
+                }
+            }
+        } catch (Exception e) {
+            this.s = true;
+            zd4.g(e, true);
+        }
+        try {
+            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
+            if (mediaMetadataRetriever2 != null) {
+                rw6.s(mediaMetadataRetriever2);
+            }
+        } catch (Exception e2) {
+            zd4.g(e2, true);
+        }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + hl.M(hl.S1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + hl.M(hl.S1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(4.79f, 0.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + hl.M(hl.S1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + hl.M(hl.S1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + hl.M(hl.S1(-4.27f, -7.0f, this.b)), paint);
+    public final short b(int i) {
+        try {
+            return Short.parseShort(this.r.extractMetadata(i));
+        } catch (Exception unused) {
+            return (short) 0;
+        }
     }
 
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    public final String c(int i) {
+        try {
+            return this.r.extractMetadata(i);
+        } catch (Exception unused) {
+            return null;
+        }
     }
 }

@@ -1,40 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
-public final class mgd {
-    public final Context a;
-    public final String b;
-    public final zed c;
-    public final nd1 d;
-    public final wld e;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
+public final class mgd implements SuccessContinuation, tre, OnFailureListener {
+    public static final mgd a = new Object();
 
-    public mgd(Context context, nd1 nd1Var, wld wldVar) {
-        String u;
-        boolean isEmpty = DesugarCollections.unmodifiableList(nd1Var.b).isEmpty();
-        String str = nd1Var.a;
-        if (isEmpty) {
-            u = yzd.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(nd1Var.b);
-            if (str != null) {
-                if (unmodifiableList != null) {
-                    u = gbb.u(new gbb(str, unmodifiableList));
-                } else {
-                    wd6.i("namespaces cannot be null");
-                    throw null;
-                }
-            } else {
-                wd6.i("applicationId cannot be null");
-                throw null;
-            }
+    @Override
+    public final byte[] b(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    }
+
+    @Override
+    public final Task then(Object obj) {
+        Bundle bundle = (Bundle) obj;
+        int i = ku9.h;
+        if (bundle != null && bundle.containsKey("google.messenger")) {
+            return Tasks.forResult(null);
         }
-        this.c = new zed(this);
-        this.a = context.getApplicationContext();
-        r0f.f(u);
-        this.b = u;
-        this.d = nd1Var;
-        this.e = wldVar;
+        return Tasks.forResult(bundle);
     }
 }

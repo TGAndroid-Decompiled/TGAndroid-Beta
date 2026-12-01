@@ -1,50 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class jdb extends rdb {
-    public final pdb N;
+import android.view.View;
+public final class jdb implements View.OnClickListener {
+    public final byte a;
+    public final odb b;
 
-    public jdb(pdb pdbVar, Context context, trb trbVar, gdb gdbVar) {
-        super(context, trbVar, gdbVar);
-        this.N = pdbVar;
+    public jdb(odb odbVar, byte b) {
+        this.a = b;
+        this.b = odbVar;
     }
 
     @Override
-    public final void setContainerHeight(float f) {
-        int paddingTop;
-        super.setContainerHeight(f);
-        pdb pdbVar = this.N;
-        p75 p75Var = pdbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = pdbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        p75Var.setTranslationY((Math.min(hl.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        int paddingTop;
-        super.setTranslationY(f);
-        pdb pdbVar = this.N;
-        p75 p75Var = pdbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = pdbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        p75Var.setTranslationY((Math.min(hl.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
+    public final void onClick(View view) {
+        byte b = this.a;
+        odb odbVar = this.b;
+        switch (b) {
+            case 0:
+                odbVar.U0();
+                return;
+            default:
+                odbVar.X0();
+                return;
         }
     }
 }

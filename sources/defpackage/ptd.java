@@ -1,17 +1,22 @@
 package defpackage;
-public final class ptd implements cu7 {
-    public static final ptd a = new Object();
+public final class ptd {
+    public static final ptd c;
+    public static final ptd d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
+        if (hud.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new ptd(false, null);
+        c = new ptd(true, null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ptd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

@@ -1,18 +1,32 @@
 package defpackage;
 public final class tnb {
-    public hd9 a;
-    public boolean b;
-    public l94[] c;
-    public char d;
+    public final int a;
+    public final int b;
 
-    public final pbd a() {
-        boolean z;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
+    public tnb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final int a() {
+        return this.b - this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        r0f.a("execute parameter required", z);
-        return new pbd(this, this.c, this.b, this.d);
+        if (obj == null || tnb.class != obj.getClass()) {
+            return false;
+        }
+        tnb tnbVar = (tnb) obj;
+        if (this.b == tnbVar.b && this.a == tnbVar.a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
     }
 }

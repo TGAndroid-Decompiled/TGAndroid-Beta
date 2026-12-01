@@ -1,82 +1,101 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Editable;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class sm9 extends ReplacementSpan {
-    public final TL_iv.textButton a;
-    public vn9 b;
-    public View c;
-    public int d = wec.t0;
-    public trb e;
+import java.util.ArrayList;
+public final class sm9 extends brb {
+    public final cn9 F0;
+    public final en9 G0;
 
-    public sm9(TL_iv.textButton textbutton) {
-        this.a = textbutton;
+    public sm9(en9 en9Var, cn9 cn9Var) {
+        this.G0 = en9Var;
+        this.F0 = cn9Var;
     }
 
-    public static boolean c(TL_keyboard.InlineButtonType inlineButtonType) {
-        if (!(inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) && !(inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) && !(inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile)) {
-            return false;
+    @Override
+    public final boolean B() {
+        en9 en9Var = this.G0;
+        CharSequence q = en9Var.v3.q();
+        if (q != null && q.length() != 0) {
+            en9Var.l5(q);
+            return true;
         }
         return true;
     }
 
-    public final void a(int i, trb trbVar, View view) {
-        View view2;
-        vn9 vn9Var = this.b;
-        if (vn9Var != null && (view2 = this.c) != null) {
-            vn9Var.h = null;
-            vn9Var.a.a.h(view2);
+    @Override
+    public final void C() {
+        en9 en9Var = this.G0;
+        CharSequence q = en9Var.v3.q();
+        if (q != null && q.length() > 0) {
+            en9Var.l5(q);
         }
-        this.c = view;
-        this.d = i;
-        this.e = trbVar;
-        this.b = null;
-        b();
+        en9Var.G2();
     }
 
-    public final vn9 b() {
-        if (this.b == null) {
-            int i = this.d;
-            int M = hl.M(240.0f);
-            vn9 vn9Var = new vn9(new wo9(i, M, this.e), M, this.a, Boolean.FALSE);
-            this.b = vn9Var;
-            View view = this.c;
-            if (view != null) {
-                vn9Var.a(view);
+    @Override
+    public final void E() {
+        super.E();
+        this.F0.d();
+    }
+
+    @Override
+    public final void G() {
+        this.G0.i4();
+    }
+
+    @Override
+    public final boolean I() {
+        if (Z()) {
+            return true;
+        }
+        return this.G0.b5();
+    }
+
+    @Override
+    public final void J(float f, float f2) {
+        en9 en9Var = this.G0;
+        en9Var.A3 = true;
+        en9Var.B3 = f;
+        en9Var.C3 = f2;
+    }
+
+    @Override
+    public final boolean i() {
+        int size;
+        String str;
+        int length;
+        en9 en9Var = this.G0;
+        sm9 sm9Var = en9Var.v3;
+        ArrayList arrayList = en9Var.t3;
+        boolean z = false;
+        if (!arrayList.isEmpty() && sm9Var.w() && sm9Var.p0 == 0 && sm9Var.q0 == 0 && sm9Var.r0 <= 0 && sm9Var.s0 == (size = arrayList.size() - 1)) {
+            xk0 xk0Var = (xk0) arrayList.get(size);
+            if (ar9.n(xk0Var.b)) {
+                str = cr9.l(ar9.h(xk0Var.b));
+            } else {
+                str = "";
             }
-        }
-        return this.b;
-    }
-
-    public final void d(Editable editable) {
-        ReplacementSpan[] replacementSpanArr;
-        int spanStart = editable.getSpanStart(this);
-        int spanEnd = editable.getSpanEnd(this);
-        if (spanStart >= 0 && spanEnd > spanStart) {
-            for (ReplacementSpan replacementSpan : (ReplacementSpan[]) editable.getSpans(spanStart, spanEnd, ReplacementSpan.class)) {
-                if (replacementSpan != this) {
-                    int spanStart2 = editable.getSpanStart(replacementSpan);
-                    int spanEnd2 = editable.getSpanEnd(replacementSpan);
-                    if (spanStart2 < spanEnd && spanEnd2 > spanStart) {
-                        editable.removeSpan(replacementSpan);
-                    }
+            int i = !str.isEmpty();
+            if (sm9Var.t0 == i) {
+                if (i == 1) {
+                    length = str.length();
+                } else {
+                    length = ar9.y(xk0Var.b).length();
+                }
+                if (sm9Var.u0 >= length) {
+                    z = true;
                 }
             }
         }
+        return !z;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        b().draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+    public final int n() {
+        return this.G0.getPaddingBottom();
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return b().getSize(paint, charSequence, i, i2, fontMetricsInt);
+    public final int o() {
+        return this.G0.getPaddingTop();
     }
 }

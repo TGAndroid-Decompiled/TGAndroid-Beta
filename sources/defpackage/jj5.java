@@ -1,303 +1,318 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Handler;
-import android.os.Looper;
-import j$.util.Objects;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-public final class jj5 extends rg0 {
-    public final ub3 i;
-    public final pdd j;
-    public final cj7 k;
-    public final cs3 l;
-    public final obf m;
-    public final boolean n;
-    public final boolean o;
-    public final yb3 p;
-    public final long q;
-    public fv6 r;
-    public t6c s;
-    public lv6 t;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import androidx.appcompat.widget.ActionBarContainer;
+import org.telegram.messenger.ImageReceiver;
+public final class jj5 extends Drawable {
+    public final byte a;
+    public final Object b;
 
-    static {
-        mv6.a("media3.exoplayer.hls");
-    }
-
-    public jj5(lv6 lv6Var, pdd pddVar, ub3 ub3Var, cj7 cj7Var, cs3 cs3Var, obf obfVar, yb3 yb3Var, long j, boolean z, int i) {
-        this.t = lv6Var;
-        this.r = lv6Var.c;
-        this.j = pddVar;
-        this.i = ub3Var;
-        this.k = cj7Var;
-        this.l = cs3Var;
-        this.m = obfVar;
-        this.p = yb3Var;
-        this.q = j;
-        this.n = z;
-        this.o = i;
-    }
-
-    public static dj5 u(sq5 sq5Var, long j) {
-        dj5 dj5Var = null;
-        for (int i = 0; i < sq5Var.size(); i++) {
-            dj5 dj5Var2 = (dj5) sq5Var.get(i);
-            if (dj5Var2.e > j) {
-                break;
-            }
-            if (dj5Var2.x) {
-                dj5Var = dj5Var2;
-            }
-        }
-        return dj5Var;
+    public jj5(Context context) {
+        this.a = (byte) 3;
+        this.b = r0;
+        Drawable e = m00.e(context, 2131232818);
+        e.setColorFilter(new PorterDuffColorFilter(-9063442, PorterDuff.Mode.MULTIPLY));
+        Drawable[] drawableArr = {e, context.getResources().getDrawable(2131232819).mutate()};
     }
 
     @Override
-    public final boolean a(lv6 lv6Var) {
-        lv6 i = i();
-        gv6 gv6Var = i.b;
-        gv6Var.getClass();
-        gv6 gv6Var2 = lv6Var.b;
-        if (gv6Var2 != null && gv6Var2.a.equals(gv6Var.a) && gv6Var2.e.equals(gv6Var.e) && Objects.equals(gv6Var2.c, gv6Var.c) && i.c.equals(lv6Var.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final ew6 c(a27 a27Var, wz6 wz6Var, long j) {
-        kp b = b(a27Var);
-        zr3 zr3Var = new zr3(this.d.c, 0, a27Var);
-        t6c t6cVar = this.s;
-        sj8 sj8Var = this.g;
-        sj8Var.getClass();
-        return new zi5(this.i, this.p, this.j, t6cVar, this.l, zr3Var, this.m, b, wz6Var, this.k, this.n, this.o ? 1 : 0, sj8Var);
-    }
-
-    @Override
-    public final synchronized lv6 i() {
-        return this.t;
-    }
-
-    @Override
-    public final void k() {
-        yb3 yb3Var = this.p;
-        wz6 wz6Var = yb3Var.h;
-        if (wz6Var != null) {
-            wz6Var.g();
-        }
-        l18 l18Var = yb3Var.x;
-        if (l18Var == null) {
-            Uri uri = yb3Var.I;
-            if (uri != null) {
-                yb3Var.i(uri);
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                canvas.save();
+                kj5 kj5Var = (kj5) obj;
+                canvas.drawPath(kj5Var.F0, kj5Var.c0);
+                canvas.restore();
                 return;
-            }
-            return;
-        }
-        throw l18Var;
-    }
-
-    @Override
-    public final void m(t6c t6cVar) {
-        boolean z;
-        this.s = t6cVar;
-        Looper myLooper = Looper.myLooper();
-        myLooper.getClass();
-        sj8 sj8Var = this.g;
-        sj8Var.getClass();
-        cs3 cs3Var = this.l;
-        cs3Var.s(myLooper, sj8Var);
-        cs3Var.a();
-        kp b = b(null);
-        gv6 gv6Var = i().b;
-        gv6Var.getClass();
-        Uri uri = gv6Var.a;
-        xa3 xa3Var = this.h;
-        xa3Var.getClass();
-        Handler q = egc.q(null);
-        yb3 yb3Var = this.p;
-        yb3Var.n = q;
-        yb3Var.f = b;
-        yb3Var.r = this;
-        yb3Var.s = xa3Var;
-        Map map = Collections.EMPTY_MAP;
-        u0f.l(uri, "The uri must be set.");
-        n18 n18Var = new n18(((r73) yb3Var.a.b).createDataSource(), new z73(uri, 1, null, map, 0L, -1L, null, 1), 4, yb3Var.b.c());
-        if (yb3Var.h == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u0f.p(z);
-        wz6 wz6Var = new wz6("DefaultHlsPlaylistTracker:MultivariantPlaylist");
-        yb3Var.h = wz6Var;
-        wz6Var.t0(n18Var, yb3Var, yb3Var.c.v3(n18Var.c));
-    }
-
-    @Override
-    public final void q() {
-        yb3 yb3Var = this.p;
-        HashMap hashMap = yb3Var.d;
-        yb3Var.I = null;
-        yb3Var.J = null;
-        yb3Var.w = null;
-        xi5 xi5Var = yb3Var.y;
-        if (xi5Var != null) {
-            xi5Var.f();
-        }
-        yb3Var.E = null;
-        yb3Var.F = null;
-        yb3Var.G = null;
-        yb3Var.H = null;
-        yb3Var.x = null;
-        yb3Var.M = -9223372036854775807L;
-        yb3Var.h.c0(null);
-        yb3Var.h = null;
-        for (xb3 xb3Var : hashMap.values()) {
-            for (wb3 wb3Var : xb3Var.b.values()) {
-                wb3Var.c.c0(null);
-            }
-        }
-        yb3Var.n.removeCallbacksAndMessages(null);
-        yb3Var.n = null;
-        yb3Var.s = null;
-        hashMap.clear();
-        this.l.release();
-    }
-
-    @Override
-    public final synchronized void t(lv6 lv6Var) {
-        this.t = lv6Var;
-    }
-
-    public final void v(ij5 ij5Var) {
-        long j;
-        long j2;
-        long j3;
-        zpa zpaVar;
-        long j4;
-        long j5;
-        long j6;
-        long j7;
-        boolean z;
-        float f;
-        long j8;
-        long j9;
-        boolean z2 = ij5Var.p;
-        boolean z3 = ij5Var.g;
-        sq5 sq5Var = ij5Var.r;
-        long j10 = ij5Var.u;
-        long j11 = ij5Var.e;
-        byte b = ij5Var.d;
-        long j12 = ij5Var.h;
-        if (z2) {
-            j = egc.i0(j12);
-        } else {
-            j = -9223372036854775807L;
-        }
-        if (b != 2 && b != 1) {
-            j2 = -9223372036854775807L;
-        } else {
-            j2 = j;
-        }
-        yb3 yb3Var = this.p;
-        yb3Var.w.getClass();
-        obf obfVar = new obf((byte) 20);
-        if (yb3Var.L) {
-            hj5 hj5Var = ij5Var.v;
-            long j13 = hj5Var.c;
-            long j14 = hj5Var.d;
-            long j15 = j12 - yb3Var.M;
-            boolean z4 = ij5Var.o;
-            if (z4) {
-                j4 = j15 + j10;
-            } else {
-                j4 = -9223372036854775807L;
-            }
-            if (ij5Var.p) {
-                j5 = egc.T(egc.E(this.q)) - (j12 + j10);
-            } else {
-                j5 = 0;
-            }
-            long j16 = this.r.a;
-            if (j16 != -9223372036854775807L) {
-                j7 = egc.T(j16);
-            } else {
-                if (j11 != -9223372036854775807L) {
-                    j6 = j10 - j11;
-                } else if (j14 != -9223372036854775807L && ij5Var.n != -9223372036854775807L) {
-                    j6 = j14;
-                } else if (j13 != -9223372036854775807L) {
-                    j6 = j13;
-                } else {
-                    j6 = 3 * ij5Var.m;
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) obj;
+                if (actionBarContainer.h) {
+                    Drawable drawable = actionBarContainer.f;
+                    if (drawable != null) {
+                        drawable.draw(canvas);
+                        return;
+                    }
+                    return;
                 }
-                j7 = j6 + j5;
-            }
-            long j17 = j10 + j5;
-            long j18 = egc.j(j7, j5, j17);
-            fv6 fv6Var = i().c;
-            boolean z5 = false;
-            if (fv6Var.d == -3.4028235E38f && fv6Var.e == -3.4028235E38f && j13 == -9223372036854775807L && j14 == -9223372036854775807L) {
-                z = true;
-            } else {
-                z = false;
-            }
-            ev6 a = this.r.a();
-            a.a = egc.i0(j18);
-            float f2 = 1.0f;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = this.r.d;
-            }
-            a.d = f;
-            if (!z) {
-                f2 = this.r.e;
-            }
-            a.e = f2;
-            fv6 fv6Var2 = new fv6(a);
-            this.r = fv6Var2;
-            if (j11 == -9223372036854775807L) {
-                j11 = j17 - egc.T(fv6Var2.a);
-            }
-            if (z3) {
-                j9 = j11;
-            } else {
-                dj5 u = u(ij5Var.s, j11);
-                if (u != null) {
-                    j8 = u.e;
-                } else if (sq5Var.isEmpty()) {
-                    j9 = 0;
-                } else {
-                    fj5 fj5Var = (fj5) sq5Var.get(egc.d(sq5Var, Long.valueOf(j11), true));
-                    dj5 u2 = u(fj5Var.y, j11);
-                    if (u2 != null) {
-                        j8 = u2.e;
+                Drawable drawable2 = actionBarContainer.d;
+                if (drawable2 != null) {
+                    drawable2.draw(canvas);
+                }
+                Drawable drawable3 = actionBarContainer.e;
+                if (drawable3 != null && actionBarContainer.n) {
+                    drawable3.draw(canvas);
+                    return;
+                }
+                return;
+            case 2:
+                canvas.save();
+                canvas.translate(0.0f, gl.M(1.0f));
+                ix0 ix0Var = (ix0) obj;
+                ix0Var.N0.setBounds(getBounds());
+                ix0Var.N0.draw(canvas);
+                canvas.restore();
+                return;
+            case 3:
+                Drawable[] drawableArr = (Drawable[]) obj;
+                for (int i = 0; i < drawableArr.length; i++) {
+                    drawableArr[i].setBounds(getBounds());
+                    drawableArr[i].draw(canvas);
+                }
+                return;
+            case 4:
+                np8 np8Var = (np8) obj;
+                Rect bounds = getBounds();
+                np8Var.d(bounds.left, 0.0f, bounds.top, bounds.right, 0.0f, bounds.bottom);
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, np8Var.f);
+                return;
+            case 5:
+                canvas.save();
+                uw3 uw3Var = (uw3) obj;
+                if (uw3Var.getBounds() != null) {
+                    canvas.scale(0.8333333f, 0.8333333f, uw3Var.getBounds().centerX(), uw3Var.getBounds().centerY());
+                }
+                uw3Var.draw(canvas);
+                canvas.restore();
+                return;
+            case 6:
+                canvas.save();
+                canvas.translate(getBounds().left, getBounds().top);
+                ((ggb) obj).draw(canvas);
+                canvas.restore();
+                return;
+            case 7:
+                ImageReceiver imageReceiver = (ImageReceiver) obj;
+                imageReceiver.j0(getBounds());
+                imageReceiver.h(canvas, null);
+                return;
+            default:
+                ((ppb) obj).c(getBounds().centerX() - (((ppb) obj).c / 2.0f), getBounds().centerY(), 1.0f, zsb.w0(null, zsb.G6, false), canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return gl.M(20.0f);
+            case 3:
+                return ((Drawable[]) this.b)[0].getIntrinsicHeight();
+            case 4:
+            case 5:
+            default:
+                return super.getIntrinsicHeight();
+            case 6:
+                return ((ggb) this.b).getHeight();
+            case 7:
+                return gl.M(30.0f);
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return gl.M(20.0f);
+            case 3:
+                return ((Drawable[]) this.b)[0].getIntrinsicWidth();
+            case 4:
+            case 5:
+            default:
+                return super.getIntrinsicWidth();
+            case 6:
+                return ((ggb) this.b).getWidth();
+            case 7:
+                return gl.M(30.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+                return 0;
+            case 2:
+            case 3:
+            case 4:
+                return -2;
+            case 5:
+                return ((uw3) this.b).getOpacity();
+            case 6:
+            case 7:
+            default:
+                return -2;
+        }
+    }
+
+    @Override
+    public final void getOutline(Outline outline) {
+        switch (this.a) {
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
+                if (actionBarContainer.h) {
+                    if (actionBarContainer.f != null) {
+                        actionBarContainer.d.getOutline(outline);
+                        return;
+                    }
+                    return;
+                }
+                Drawable drawable = actionBarContainer.d;
+                if (drawable != null) {
+                    drawable.getOutline(outline);
+                    return;
+                }
+                return;
+            default:
+                super.getOutline(outline);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+                return;
+            case 2:
+                ((ix0) obj).N0.setAlpha(i);
+                return;
+            case 3:
+                int i2 = 0;
+                while (true) {
+                    Drawable[] drawableArr = (Drawable[]) obj;
+                    if (i2 < drawableArr.length) {
+                        drawableArr[i2].setAlpha(i);
+                        i2++;
                     } else {
-                        j8 = fj5Var.e;
+                        return;
                     }
                 }
-                j9 = j8;
-            }
-            if (b == 2 && ij5Var.f) {
-                z5 = true;
-            }
-            zpaVar = new zpa(j2, j, j4, ij5Var.u, j15, j9, true, !z4, z5, obfVar, i(), this.r);
-        } else {
-            if (j11 != -9223372036854775807L && !sq5Var.isEmpty()) {
-                if (!z3 && j11 != j10) {
-                    j11 = ((fj5) sq5Var.get(egc.d(sq5Var, Long.valueOf(j11), true))).e;
-                }
-                j3 = j11;
-            } else {
-                j3 = 0;
-            }
-            long j19 = ij5Var.u;
-            zpaVar = new zpa(j2, j, j19, j19, 0L, j3, true, false, true, obfVar, i(), null);
+            case 4:
+                return;
+            case 5:
+                ((uw3) obj).setAlpha(i);
+                return;
+            case 6:
+                return;
+            case 7:
+                ((ImageReceiver) obj).setAlpha(i / 255.0f);
+                return;
+            default:
+                return;
         }
-        n(zpaVar);
+    }
+
+    @Override
+    public final void setBounds(Rect rect) {
+        switch (this.a) {
+            case 5:
+                ((uw3) this.b).setBounds(rect);
+                return;
+            default:
+                super.setBounds(rect);
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+                return;
+            case 2:
+                ((ix0) obj).N0.setColorFilter(colorFilter);
+                return;
+            case 3:
+            case 4:
+                return;
+            case 5:
+                ((uw3) obj).setColorFilter(colorFilter);
+                return;
+            case 6:
+                return;
+            case 7:
+                ((ImageReceiver) obj).p1 = colorFilter;
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 5:
+                ((uw3) this.b).setBounds(i, i2, i3, i4);
+                return;
+            default:
+                super.setBounds(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(int i) {
+    }
+
+    private final void d(int i) {
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(ColorFilter colorFilter) {
+    }
+
+    private final void g(ColorFilter colorFilter) {
+    }
+
+    private final void h(ColorFilter colorFilter) {
+    }
+
+    private final void i(ColorFilter colorFilter) {
+    }
+
+    private final void j(ColorFilter colorFilter) {
+    }
+
+    private final void k(ColorFilter colorFilter) {
+    }
+
+    public jj5(ActionBarContainer actionBarContainer) {
+        this.a = (byte) 1;
+        this.b = actionBarContainer;
+    }
+
+    public jj5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public jj5(String str) {
+        this.a = (byte) 8;
+        this.b = new ppb(str.substring(0, !str.isEmpty()), 14.0f, gl.o());
     }
 }

@@ -1,175 +1,599 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.io.File;
-import java.util.ArrayList;
-public final class ueb extends h08 {
-    public boolean t2;
-    public final qfb u2;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadioButton;
+public final class ueb extends FrameLayout implements ssb {
+    public boolean E;
+    private Path F;
+    public Paint G;
+    public final vsb a;
+    public final bc0 b;
+    public final ne0 c;
+    public final ara d;
+    public final ara e;
+    public final qh2 f;
+    public final RadioButton h;
+    public final Paint n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public final boolean[] x;
+    public long y;
 
-    public ueb(qfb qfbVar, Context context, boolean z, File file, boolean z2, boolean z3, pfb pfbVar, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, zbb zbbVar, int i3, int i4, mq6 mq6Var, tl0 tl0Var, j63 j63Var, n00 n00Var, ffb ffbVar) {
-        super(context, z, file, z2, z3, pfbVar, activity, i, bitmap, bitmap2, i2, arrayList, zbbVar, i3, i4, mq6Var, tl0Var, j63Var, n00Var, ffbVar);
-        this.u2 = qfbVar;
-    }
-
-    @Override
-    public final void B(boolean z) {
-        qfb qfbVar = this.u2;
-        qfbVar.p1.a(true, z, qfbVar.j0);
-    }
-
-    @Override
-    public final void C() {
-        qfb qfbVar = this.u2;
-        qfbVar.w1.N0(false);
-        qfbVar.d1.clearAnimation();
-        ViewPropertyAnimator duration = qfbVar.d1.animate().alpha(0.0f).setDuration(180L);
-        v43 v43Var = v43.g;
-        duration.setInterpolator(v43Var).start();
-        if (qfbVar.h0 != 2) {
-            qfbVar.Z0.clearAnimation();
-            qfbVar.Z0.animate().alpha(0.0f).setDuration(180L).setInterpolator(v43Var).start();
+    public ueb(Context context, vsb vsbVar) {
+        super(context);
+        int i;
+        bc0 bc0Var = new bc0((vsb) null);
+        this.b = bc0Var;
+        this.n = new Paint(1);
+        this.r = false;
+        this.s = true;
+        this.w = true;
+        this.x = new boolean[1];
+        this.a = vsbVar;
+        bc0Var.r = gl.M(40.0f);
+        ne0 ne0Var = new ne0(context);
+        this.c = ne0Var;
+        ne0Var.setRoundRadius(gl.M(20.0f));
+        addView(ne0Var);
+        ara araVar = new ara(context);
+        this.d = araVar;
+        araVar.setTypeface(gl.o());
+        araVar.setTextSize(16);
+        int i2 = zsb.j5;
+        xtb.W(araVar, i2, vsbVar);
+        if (ue6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        U0(o(), false);
+        araVar.setGravity(i);
+        kr7.i(araVar);
+        addView(araVar);
+        ara araVar2 = new ara(context);
+        this.e = araVar2;
+        araVar2.setTextSize(14);
+        xtb.W(araVar2, i2, vsbVar);
+        araVar2.setGravity(ue6.a0 ? 5 : 3);
+        kr7.i(araVar2);
+        addView(araVar2);
+        qh2 qh2Var = new qh2(21, vsbVar, context);
+        this.f = qh2Var;
+        int i3 = zsb.B5;
+        int i4 = zsb.j7;
+        qh2Var.b(i3, i4, zsb.C5);
+        qh2Var.setDrawUnchecked(true);
+        qh2Var.setDrawBackgroundAsArc(10);
+        addView(qh2Var);
+        qh2Var.a(false, false);
+        qh2Var.setVisibility(8);
+        RadioButton radioButton = new RadioButton(context);
+        this.h = radioButton;
+        radioButton.setSize(gl.M(20.0f));
+        xtb.O(radioButton, i4, zsb.E5, vsbVar);
+        addView(radioButton);
+        radioButton.setVisibility(8);
+        f();
     }
 
-    public final void U0(boolean z, boolean z2) {
-        long j;
-        qfb qfbVar = this.u2;
-        h9c h9cVar = qfbVar.q1;
-        if (z) {
-            h9cVar.setVisibility(0);
-            qfbVar.q1.setAlpha(0.0f);
-            qfbVar.q1.clearAnimation();
-            qfbVar.q1.animate().alpha(1.0f).setDuration(180L).setInterpolator(v43.g).start();
+    private void setSubtitle(CharSequence charSequence) {
+        ara araVar = this.e;
+        ara araVar2 = this.d;
+        if (charSequence == null) {
+            araVar2.setTranslationY(0.0f);
+            araVar.setVisibility(8);
             return;
         }
-        h9cVar.a(false, z2);
-        qfbVar.q1.clearAnimation();
-        ViewPropertyAnimator interpolator = qfbVar.q1.animate().alpha(0.0f).withEndAction(new gz7(this, (byte) 1)).setDuration(180L).setInterpolator(v43.g);
-        if (z2) {
-            j = 500;
-        } else {
+        araVar2.setTranslationY(gl.M(-9.0f));
+        araVar.setTranslationY(gl.M(12.0f));
+        araVar.l(charSequence, false);
+        araVar.setVisibility(0);
+    }
+
+    public final void a(int i, TLRPC.Chat chat) {
+        long j;
+        float f;
+        String lowerCase;
+        int i2;
+        int i3;
+        float f2;
+        int i4;
+        if (chat == null) {
             j = 0;
+        } else {
+            j = -chat.id;
         }
-        interpolator.setStartDelay(j).start();
+        this.y = j;
+        bc0 bc0Var = this.b;
+        bc0Var.p(chat);
+        if (ae2.c0(chat)) {
+            f = 12.0f;
+        } else {
+            f = 20.0f;
+        }
+        int M = gl.M(f);
+        ne0 ne0Var = this.c;
+        ne0Var.setRoundRadius(M);
+        ne0Var.g(chat, bc0Var);
+        String str = chat.title;
+        ara araVar = this.d;
+        araVar.l(m00.f(araVar, str, false, null, 0), false);
+        boolean[] zArr = this.x;
+        zArr[0] = false;
+        String str2 = "Members";
+        if (this.r) {
+            if (i <= 0) {
+                i = chat.participants_count;
+            }
+            boolean V = ae2.V(chat);
+            if (i >= 1) {
+                if (V) {
+                    str2 = "Subscribers";
+                }
+                lowerCase = ue6.G(i, str2, new Object[0]);
+            } else {
+                if (V) {
+                    i4 = 2131751347;
+                } else {
+                    i4 = 2131754872;
+                }
+                lowerCase = ue6.M0(i4, null);
+            }
+        } else if (ae2.T(chat) && !chat.megagroup) {
+            if (i >= 1) {
+                lowerCase = ue6.H(',', "Subscribers", i - 1);
+            } else if (!ae2.t0(chat)) {
+                lowerCase = ue6.M0(2131752291, null).toLowerCase();
+            } else {
+                lowerCase = ue6.M0(2131752280, null).toLowerCase();
+            }
+        } else if (i >= 1) {
+            lowerCase = ue6.H(',', "Members", i - 1);
+        } else if (chat.has_geo) {
+            lowerCase = ue6.M0(2131748388, null);
+        } else if (!ae2.t0(chat)) {
+            lowerCase = ue6.M0(2131748387, null).toLowerCase();
+        } else {
+            lowerCase = ue6.M0(2131748384, null).toLowerCase();
+        }
+        setSubtitle(lowerCase);
+        if (zArr[0]) {
+            i2 = zsb.n5;
+        } else {
+            i2 = zsb.r5;
+        }
+        xtb.W(this.e, i2, this.a);
+        if (this.s) {
+            i3 = 0;
+        } else {
+            i3 = 8;
+        }
+        this.f.setVisibility(i3);
+        this.h.setVisibility(8);
+        if (i > 200) {
+            f2 = 0.3f;
+        } else {
+            f2 = 1.0f;
+        }
+        b(false, f2);
     }
 
     @Override
-    public final void d(boolean z) {
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(zsb.G6));
+    }
+
+    public final void b(boolean z, float f) {
+        RadioButton radioButton = this.h;
+        qh2 qh2Var = this.f;
+        if (z) {
+            if (Math.abs(qh2Var.getAlpha() - f) > 0.1d) {
+                qh2Var.animate().cancel();
+                qh2Var.animate().alpha(f).start();
+            }
+            if (Math.abs(radioButton.getAlpha() - f) > 0.1d) {
+                radioButton.animate().cancel();
+                radioButton.animate().alpha(f).start();
+                return;
+            }
+            return;
+        }
+        qh2Var.animate().cancel();
+        qh2Var.setAlpha(f);
+        radioButton.animate().cancel();
+        radioButton.setAlpha(f);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        qh2 qh2Var = this.f;
+        if (qh2Var.getVisibility() == 0) {
+            qh2Var.a(z, z2);
+        }
+        RadioButton radioButton = this.h;
+        if (radioButton.getVisibility() == 0) {
+            radioButton.a(z, z2);
+        }
+    }
+
+    public final void d(boolean z, boolean z2) {
+        boolean z3;
+        this.r = z;
+        if (z2 != this.s) {
+            this.s = z2;
+            f();
+        }
+        if (!this.s) {
+            this.h.setVisibility(8);
+            this.f.setVisibility(8);
+        }
+        if (!this.E && (this.s || !this.r)) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        setWillNotDraw(z3);
+    }
+
+    public final void e(int i, int i2, TLRPC.User user) {
+        vsb vsbVar = this.a;
+        ara araVar = this.d;
+        ara araVar2 = this.e;
+        bc0 bc0Var = this.b;
+        int i3 = 0;
+        if (i == 4) {
+            araVar.l(ue6.M0(2131744174, null), false);
+            if (i2 == 1 && user != null) {
+                setSubtitle(g(m00.f(araVar2, ue6.a0(null, null, 2131744170, lgc.r(user)), false, null, 0)));
+            } else if (i2 > 0) {
+                setSubtitle(g(ue6.G(i2, "StoryPrivacyOptionExcludePeople", new Object[0])));
+            } else {
+                setSubtitle(g(ue6.M0(2131744175, null)));
+            }
+            xtb.W(araVar2, zsb.n5, vsbVar);
+            bc0Var.f(7);
+            bc0Var.h(-15292942, -15630089);
+        } else if (i == 2) {
+            araVar.l(ue6.M0(2131744176, null), false);
+            if (i2 == 1 && user != null) {
+                setSubtitle(g(m00.f(araVar2, ue6.a0(null, null, 2131744170, lgc.r(user)), false, null, 0)));
+            } else if (i2 > 0) {
+                setSubtitle(g(ue6.G(i2, "StoryPrivacyOptionExcludePeople", new Object[0])));
+            } else {
+                setSubtitle(g(ue6.M0(2131744175, null)));
+            }
+            xtb.W(araVar2, zsb.n5, vsbVar);
+            bc0Var.f(4);
+            bc0Var.h(-3905294, -6923014);
+        } else if (i == 1) {
+            araVar.l(ue6.M0(2131744178, null), false);
+            if (i2 == 1 && user != null) {
+                setSubtitle(g(m00.f(araVar2, lgc.r(user), false, null, 0)));
+            } else if (i2 > 0) {
+                setSubtitle(g(ue6.G(i2, "StoryPrivacyOptionPeople", new Object[0])));
+            } else {
+                setSubtitle(g(ue6.M0(2131744177, null)));
+            }
+            xtb.W(araVar2, zsb.n5, vsbVar);
+            bc0Var.f(15);
+            bc0Var.h(-7808710, -13781445);
+        } else if (i == 3) {
+            araVar.l(ue6.M0(2131744166, null), false);
+            if (i2 == 1 && user != null) {
+                setSubtitle(g(m00.f(araVar2, lgc.r(user), false, null, 0)));
+            } else if (i2 > 0) {
+                setSubtitle(g(ue6.G(i2, "StoryPrivacyOptionPeople", new Object[0])));
+            } else {
+                setSubtitle(g(ue6.M0(2131744165, null)));
+            }
+            xtb.W(araVar2, zsb.n5, vsbVar);
+            bc0Var.f(6);
+            bc0Var.h(-18621, -618956);
+        }
+        this.f.setVisibility(8);
+        if (!this.s) {
+            i3 = 8;
+        }
+        this.h.setVisibility(i3);
+        ne0 ne0Var = this.c;
+        ne0Var.setImageDrawable(bc0Var);
+        ne0Var.setRoundRadius(gl.M(20.0f));
+    }
+
+    public final void f() {
+        int i;
+        float f;
+        float f2;
+        int i2;
+        int i3;
+        float f3;
+        float f4;
+        int i4;
+        int i5;
+        float f5;
+        int i6;
+        int i7;
+        int i8 = 3;
+        if (ue6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i9 = i | 16;
+        boolean z = this.s;
+        if (z) {
+            f = 53.0f;
+        } else {
+            f = 16.0f;
+        }
+        if (z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        this.c.setLayoutParams(rxe.d(40, 40.0f, i9, f, 0.0f, f2, 0.0f));
+        boolean z2 = ue6.a0;
+        if (z2) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i10 = i2 | 16;
+        int i11 = 68;
+        float f6 = 20.0f;
+        if (z2) {
+            f3 = 20.0f;
+        } else {
+            if (this.s) {
+                i3 = 105;
+            } else {
+                i3 = 68;
+            }
+            f3 = i3;
+        }
+        if (z2) {
+            if (this.s) {
+                i7 = 105;
+            } else {
+                i7 = 68;
+            }
+            f4 = i7;
+        } else {
+            f4 = 20.0f;
+        }
+        this.d.setLayoutParams(rxe.d(-1, -2.0f, i10, f3, 0.0f, f4, 0.0f));
+        boolean z3 = ue6.a0;
+        if (z3) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i12 = i4 | 16;
+        if (z3) {
+            f5 = 20.0f;
+        } else {
+            if (this.s) {
+                i5 = 105;
+            } else {
+                i5 = 68;
+            }
+            f5 = i5;
+        }
+        if (z3) {
+            if (this.s) {
+                i11 = 105;
+            }
+            f6 = i11;
+        }
+        this.e.setLayoutParams(rxe.d(-1, -2.0f, i12, f5, 0.0f, f6, 0.0f));
+        if (ue6.a0) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        this.f.setLayoutParams(rxe.d(24, 24.0f, i6 | 16, 13.0f, 0.0f, 14.0f, 0.0f));
+        if (ue6.a0) {
+            i8 = 5;
+        }
+        this.h.setLayoutParams(rxe.d(22, 22.0f, i8 | 16, 14.0f, 0.0f, 15.0f, 0.0f));
+    }
+
+    public final SpannableStringBuilder g(CharSequence charSequence) {
+        SpannableString spannableString = new SpannableString(">");
+        Drawable drawable = getContext().getResources().getDrawable(2131230878);
+        zn2 zn2Var = new zn2(2, drawable);
+        drawable.setBounds(0, gl.M(1.0f), gl.M(11.0f), gl.M(12.0f));
+        spannableString.setSpan(zn2Var, 0, spannableString.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append(charSequence).append((CharSequence) " ").append((CharSequence) spannableString);
+        return spannableStringBuilder;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Paint paint;
+        super.onDraw(canvas);
+        if (this.E) {
+            int v0 = zsb.v0(zsb.d7, this.a);
+            Paint paint2 = this.n;
+            paint2.setColor(v0);
+            if (ue6.a0) {
+                canvas2 = canvas;
+                canvas2.drawRect(0.0f, getHeight() - 1, getWidth() - gl.M(105.0f), getHeight(), paint2);
+            } else {
+                canvas2 = canvas;
+                canvas2.drawRect(gl.M(105.0f), getHeight() - 1, getWidth(), getHeight(), paint2);
+            }
+        } else {
+            canvas2 = canvas;
+        }
+        Path path = this.F;
+        if (path != null && (paint = this.G) != null && !this.s && this.r && this.w) {
+            canvas2.drawPath(path, paint);
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ueb.onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int measuredWidth;
+        float f2;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.r && !this.s) {
+            f = 62.0f;
+        } else {
+            f = 56.0f;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(f), 1073741824));
+        if (!this.s && this.r) {
+            Path path = this.F;
+            if (path == null) {
+                this.F = new Path();
+            } else {
+                path.rewind();
+            }
+            if (ue6.a0) {
+                measuredWidth = gl.M(31.0f);
+            } else {
+                measuredWidth = getMeasuredWidth() - gl.M(31.0f);
+            }
+            float f3 = measuredWidth;
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            if (ue6.a0) {
+                f2 = -1.0f;
+            } else {
+                f2 = 1.0f;
+            }
+            this.F.moveTo(f3, measuredHeight - gl.M(6.0f));
+            this.F.lineTo((f2 * gl.M(6.0f)) + f3, measuredHeight);
+            this.F.lineTo(f3, measuredHeight + gl.M(6.0f));
+            if (this.G == null) {
+                Paint paint = new Paint(1);
+                this.G = paint;
+                paint.setStyle(Paint.Style.STROKE);
+                this.G.setStrokeCap(Paint.Cap.ROUND);
+            }
+            this.G.setStrokeWidth(gl.O(1.86f));
+            this.G.setColor(zsb.p1(0.3f, zsb.v0(zsb.G6, this.a)));
+        }
+    }
+
+    public void set(Object obj) {
+        int i;
+        boolean z = obj instanceof TLRPC.User;
+        ara araVar = this.d;
+        if (z) {
+            araVar.setTypeface(gl.o());
+            araVar.setTranslationX(0.0f);
+            setUser((TLRPC.User) obj);
+        } else if (obj instanceof TLRPC.Chat) {
+            araVar.setTypeface(gl.o());
+            araVar.setTranslationX(0.0f);
+            a(0, (TLRPC.Chat) obj);
+        } else if (obj instanceof String) {
+            araVar.setTypeface(null);
+            int i2 = -gl.M(52.0f);
+            if (ue6.a0) {
+                i = -1;
+            } else {
+                i = 1;
+            }
+            araVar.setTranslationX(i2 * i);
+            araVar.l((String) obj, false);
+        }
+    }
+
+    public void setDivider(boolean z) {
         boolean z2;
-        qfb qfbVar = this.u2;
-        qfbVar.p1.b(qfbVar.d1.getText());
-        wp8 wp8Var = qfbVar.p1;
-        if (z && this.t2) {
+        this.E = z;
+        if (!z && (this.s || !this.r)) {
             z2 = true;
         } else {
             z2 = false;
         }
-        wp8Var.a(false, z2, null);
+        setWillNotDraw(z2);
     }
 
-    @Override
-    public final void e(boolean z) {
-        float f;
-        t44 t44Var;
-        if (!o()) {
-            z = false;
-        }
-        qfb qfbVar = this.u2;
-        qfbVar.d1.clearAnimation();
-        ViewPropertyAnimator animate = qfbVar.d1.animate();
-        float f2 = 0.0f;
-        if (qfbVar.h0 == -1) {
-            f = 1.0f;
+    public void setRedCheckbox(boolean z) {
+        int i;
+        if (z) {
+            i = zsb.nk;
         } else {
-            f = 0.0f;
+            i = zsb.B5;
         }
-        ViewPropertyAnimator duration = animate.alpha(f).setDuration(180L);
-        v43 v43Var = v43.g;
-        duration.setInterpolator(v43Var).start();
-        qfbVar.Z0.clearAnimation();
-        ViewPropertyAnimator animate2 = qfbVar.Z0.animate();
-        int i = qfbVar.h0;
-        if (i == -1 || i == 2) {
-            f2 = 1.0f;
+        this.f.b(i, zsb.j7, zsb.C5);
+    }
+
+    public void setUser(TLRPC.User user) {
+        long j;
+        int i;
+        if (user == null) {
+            j = 0;
+        } else {
+            j = user.id;
         }
-        animate2.alpha(f2).setDuration(180L).setInterpolator(v43Var).start();
-        U0(false, z);
-        if (z && (t44Var = this.z0) != null) {
-            B0(t44Var);
-        }
-        S0();
-        this.f2 = true;
-        this.t2 = false;
-    }
-
-    @Override
-    public final void f() {
-        this.t2 = false;
-        U0(o(), false);
-        this.u2.p1.a(false, false, null);
-    }
-
-    @Override
-    public final void g() {
-        this.t2 = true;
-        this.u2.w1.N0(false);
-        U0(false, false);
-    }
-
-    @Override
-    public final void j(boolean z) {
-        this.u2.q1.a(z, false);
-    }
-
-    @Override
-    public final void o0() {
-        qfb qfbVar = this.u2;
-        qfbVar.d1.f.d();
-        qfbVar.l0(0, false, true);
-        t44 t44Var = this.z0;
-        if ((t44Var instanceof ppb) && !this.A0) {
-            ppb ppbVar = (ppb) t44Var;
-            if (ppbVar instanceof nc1) {
-                nc1 nc1Var = (nc1) ppbVar;
-                nc1Var.z();
-                if (nc1Var.E0 == null) {
-                    return;
-                }
+        this.y = j;
+        bc0 bc0Var = this.b;
+        bc0Var.q(user);
+        int M = gl.M(20.0f);
+        ne0 ne0Var = this.c;
+        ne0Var.setRoundRadius(M);
+        ne0Var.g(user, bc0Var);
+        String r = lgc.r(user);
+        ara araVar = this.d;
+        int i2 = 0;
+        araVar.l(m00.f(araVar, r, false, null, 0), false);
+        boolean[] zArr = this.x;
+        zArr[0] = false;
+        boolean z = this.r;
+        vsb vsbVar = this.a;
+        ara araVar2 = this.e;
+        if (z) {
+            setSubtitle(ue6.M0(2131742993, null));
+            xtb.W(araVar2, zsb.r5, vsbVar);
+        } else {
+            setSubtitle(ue6.d0(yfc.t0, user, zArr, null));
+            if (zArr[0]) {
+                i = zsb.n5;
+            } else {
+                i = zsb.r5;
             }
-            this.A0 = true;
-            ppbVar.q();
-            View focusedView = ppbVar.getFocusedView();
-            focusedView.requestFocus();
-            hl.F3(focusedView);
+            xtb.W(araVar2, i, vsbVar);
         }
+        if (!this.s) {
+            i2 = 8;
+        }
+        qh2 qh2Var = this.f;
+        qh2Var.setVisibility(i2);
+        qh2Var.setAlpha(1.0f);
+        this.h.setVisibility(8);
     }
 
     @Override
-    public final void x() {
-        this.u2.w1.N0(false);
-    }
-
-    @Override
-    public final void y0(boolean z) {
-        qfb qfbVar = this.u2;
-        ffb ffbVar = qfbVar.Y0;
-        if (ffbVar != null) {
-            ffbVar.x(6, z);
-            b81 b81Var = qfbVar.k1;
-            if (b81Var != null) {
-                ((wi8) b81Var.c).a(qfbVar.Y0.j(), true);
+    public final void updateColors() {
+        try {
+            Paint paint = this.G;
+            if (paint != null) {
+                paint.setColor(zsb.p1(0.3f, zsb.v0(zsb.G6, this.a)));
+                invalidate();
             }
-        }
-        gfb gfbVar = qfbVar.d1;
-        if (gfbVar != null) {
-            gfbVar.e0 = z;
-            gfbVar.M.b(z);
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
     }
 }

@@ -1,54 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PasskeysActivity;
-public final class e86 implements ggc {
+import android.view.KeyEvent;
+public final class e86 implements ed, k8 {
     public final byte a;
-    public final k86 b;
-    public final String c;
+    public final l86 b;
 
-    public e86(k86 k86Var, String str, byte b) {
+    public e86(l86 l86Var, byte b) {
         this.a = b;
-        this.b = k86Var;
-        this.c = str;
+        this.b = l86Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void n(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            l86 l86Var = this.b;
+            if (l86Var.s.isShowing()) {
+                l86Var.s.d(true);
+            }
+        }
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
         byte b = this.a;
-        String str = this.c;
-        k86 k86Var = this.b;
+        l86 l86Var = this.b;
         switch (b) {
             case 0:
-                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                k86Var.c();
-                if (passkeys != null) {
-                    k86Var.u(new PasskeysActivity(passkeys.passkeys), false);
-                    if ("create".equalsIgnoreCase(str)) {
-                        k86Var.x("addPasskeyRow");
-                        return;
-                    }
+                k86 k86Var = l86Var.r;
+                if (k86Var != null) {
+                    k86Var.h();
                     return;
                 }
                 return;
             default:
-                v65 v65Var = (v65) obj;
-                String str2 = (String) obj2;
-                k86Var.c();
-                if (v65Var == null) {
-                    if (str2 == null) {
-                        str2 = xd6.M0(2131742555, null);
-                    }
-                    e31.c0(str2);
-                    return;
-                }
-                e S = LaunchActivity.S();
-                if (S != null && S.getContext() != null) {
-                    a75.D(S.getContext(), k86Var.b, v65Var, null, S.getResourceProvider(), null, new d86(k86Var, str, (byte) 1));
+                k86 k86Var2 = l86Var.r;
+                if (k86Var2 != null) {
+                    k86Var2.e();
                     return;
                 }
                 return;

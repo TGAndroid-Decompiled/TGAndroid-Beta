@@ -1,48 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class i92 implements Runnable {
-    public final byte a;
-    public final n92 b;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class i92 extends LinearLayout {
+    public final vsb a;
+    public final TextView b;
+    public final ArrayList c;
+    public final ArrayList d;
 
-    public i92(n92 n92Var, byte b) {
-        this.a = b;
-        this.b = n92Var;
+    public i92(android.app.Activity r24, android.view.View r25, int r26, defpackage.vsb r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i92.<init>(android.app.Activity, android.view.View, int, vsb):void");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        n92 n92Var = this.b;
-        switch (b) {
-            case 0:
-                n92Var.k0();
+    public void setStatusText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            ((TextView) arrayList.get(i3)).setTextColor(i);
+            i3++;
+        }
+        while (true) {
+            ArrayList arrayList2 = this.d;
+            if (i2 < arrayList2.size()) {
+                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(zsb.v0(zsb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
+                i2++;
+            } else {
                 return;
-            case 1:
-                n92Var.j0();
-                return;
-            case 2:
-                n92Var.b.dismiss();
-                n92Var.finishFragment();
-                return;
-            case 3:
-                n92Var.N.setChecked(n92Var.x0.autotranslation);
-                return;
-            default:
-                n92Var.e.setImageDrawable(n92Var.r);
-                n92Var.c0.o(2131232055, xd6.M0(2131752169, "ChatSetPhotoOrVideo"), true);
-                TLRPC.User user = n92Var.D0;
-                if (user != null) {
-                    user.photo = null;
-                    n92Var.getMessagesController().i4(n92Var.D0, true, false);
-                }
-                n92Var.P0 = true;
-                if (n92Var.S0 == null) {
-                    n92Var.S0 = new p59(2131623965, hl.M(50.0f), hl.M(50.0f), false, null);
-                }
-                n92Var.c0.e.setTranslationX(-hl.M(8.0f));
-                n92Var.c0.e.setAnimation(n92Var.S0);
-                return;
+            }
         }
     }
 }

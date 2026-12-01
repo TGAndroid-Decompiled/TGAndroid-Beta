@@ -1,27 +1,23 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.List;
-public final class vo4 {
-    public String a;
-    public String b;
-    public List c;
+import java.io.Serializable;
+public final class vo4 implements mo4 {
+    public final byte a = 1;
+    public final mo4 b;
+    public final Serializable c;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof vo4)) {
-            return false;
-        }
-        vo4 vo4Var = (vo4) obj;
-        if (Objects.equals(this.a, vo4Var.a) && Objects.equals(this.b, vo4Var.b) && Objects.equals(this.c, vo4Var.c)) {
-            return true;
-        }
-        return false;
+    public vo4(mo4 mo4Var, fd9 fd9Var) {
+        this.b = mo4Var;
+        this.c = fd9Var;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    @Override
+    public final java.lang.Object c(java.lang.Object r10, defpackage.dy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vo4.c(java.lang.Object, dy2):java.lang.Object");
+    }
+
+    public vo4(b93 b93Var, mo4 mo4Var) {
+        this.c = b93Var;
+        this.b = mo4Var;
     }
 }

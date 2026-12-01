@@ -1,24 +1,56 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.LongSparseArray;
 import java.util.ArrayList;
-public final class uzd extends c4 {
-    public static final Parcelable.Creator<uzd> CREATOR = new xyd((byte) 2);
-    public final int a;
-    public final ArrayList b;
+import org.telegram.messenger.Utilities;
+public abstract class uzd {
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
 
-    public uzd(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    public static ArrayList a(phc phcVar) {
+        boolean z;
+        if (phcVar != null && !b) {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(phcVar);
+            z = true;
+        } else {
+            z = false;
+        }
+        b();
+        if (z) {
+            return null;
+        }
+        return c;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u2f.p(parcel, 3, this.b);
-        u2f.s(parcel, r);
+    public static void b() {
+        if (!a && !b) {
+            a = true;
+            c = new ArrayList();
+            d = new LongSparseArray();
+            Utilities.e.c(new jc((byte) 12));
+        }
+    }
+
+    public static void c(z01 z01Var) {
+        if (z01Var != null && z01Var.d != null) {
+            b();
+            z01 z01Var2 = (z01) d.get(z01Var.a);
+            if (z01Var2 != null) {
+                z01Var2.d = z01Var.d;
+            } else {
+                c.add(z01Var);
+                d.put(z01Var.a, z01Var);
+            }
+            gl.r(new jc((byte) 11));
+            gl.e3(new jc((byte) 11), 1000L);
+        }
     }
 }

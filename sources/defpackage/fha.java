@@ -1,34 +1,27 @@
 package defpackage;
-public final class fha extends yo {
-    public final byte c;
-    public final dia d;
 
-    public fha(dia diaVar, byte b) {
-        this.c = b;
-        this.d = diaVar;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class fha extends e {
+    @Override
+    public final Context getContext() {
+        return gl.X(LaunchActivity.H1);
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        dia diaVar = this.d;
-        switch (b) {
-            case 0:
-                if (i != 0) {
-                    return 1;
-                }
-                return diaVar.C1.J;
-            case 1:
-                aia aiaVar = diaVar.H1;
-                if (i != aiaVar.x && i != aiaVar.y && i != aiaVar.E && i != aiaVar.G && aiaVar.d(i) != 0) {
-                    return 1;
-                }
-                return 4;
-            default:
-                if (i != 0) {
-                    return 1;
-                }
-                return diaVar.D1.J;
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        Activity X = gl.X(a.b);
+        if (X == null) {
+            return LaunchActivity.H1;
         }
+        return X;
     }
 }

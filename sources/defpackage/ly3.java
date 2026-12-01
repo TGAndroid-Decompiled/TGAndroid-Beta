@@ -1,51 +1,35 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ly3 extends yo {
-    public final xy3 c;
+public final class ly3 extends tpe {
+    public final sj a;
 
-    public ly3(xy3 xy3Var) {
-        this.c = xy3Var;
+    public ly3(sj sjVar) {
+        this.a = sjVar;
     }
 
     @Override
-    public final int i(int i) {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        TLRPC.StickerSet stickerSet;
-        xy3 xy3Var = this.c;
-        u75 u75Var = xy3Var.x1;
-        jy3 jy3Var = xy3Var.o1;
-        hw hwVar = xy3Var.q1;
-        if (hwVar.getAdapter() != null && hwVar.getAdapter().d(i) == 1) {
-            int i2 = 0;
-            int i3 = 0;
-            while (true) {
-                ArrayList[] arrayListArr = jy3Var.c;
-                if (i2 >= arrayListArr.length) {
-                    break;
-                }
-                int size = arrayListArr[i2].size();
-                if (jy3Var.c.length > 1) {
-                    size = Math.min(u75Var.J << 1, size);
-                }
-                i3 += size + 2;
-                if (i < i3) {
-                    break;
-                }
-                i2++;
-            }
-            ArrayList arrayList = jy3Var.b;
-            if (arrayList != null && i2 < arrayList.size()) {
-                tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) jy3Var.b.get(i2);
-            } else {
-                tL_messages_stickerSet = null;
-            }
-            if (tL_messages_stickerSet != null && (stickerSet = tL_messages_stickerSet.set) != null && !stickerSet.emojis) {
-                return 8;
-            }
-            return 5;
+    public final void a(Throwable th) {
+        ((py3) this.a.b).d(th);
+    }
+
+    @Override
+    public final void b(oda odaVar) {
+        sj sjVar = this.a;
+        sjVar.c = odaVar;
+        sjVar.a = new ni2((oda) sjVar.c, new tk2((byte) 19), ((py3) sjVar.b).h);
+        py3 py3Var = (py3) sjVar.b;
+        ArrayList arrayList = new ArrayList();
+        py3Var.a.writeLock().lock();
+        try {
+            py3Var.c = (byte) 1;
+            arrayList.addAll(py3Var.b);
+            py3Var.b.clear();
+            py3Var.a.writeLock().unlock();
+            py3Var.d.post(new ny3(arrayList, py3Var.c, null));
+        } catch (Throwable th) {
+            py3Var.a.writeLock().unlock();
+            throw th;
         }
-        return u75Var.J;
     }
 }

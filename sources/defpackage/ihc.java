@@ -1,3 +1,4 @@
 package defpackage;
-public final class ihc extends mhc {
+public interface ihc {
+    void a(Object obj, Object obj2);
 }

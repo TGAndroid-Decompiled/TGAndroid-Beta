@@ -1,60 +1,61 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class s07 implements bz6 {
-    public final w07 a;
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class s07 implements Parcelable {
+    public static final Parcelable.Creator<s07> CREATOR = new p07((byte) 2);
+    public final MediaSession.Token b;
+    public nn5 c;
+    public final Object a = new Object();
+    public bjc d = null;
 
-    public s07(w07 w07Var) {
-        this.a = w07Var;
+    public s07(MediaSession.Token token, i07 i07Var) {
+        this.b = token;
+        this.c = i07Var;
+    }
+
+    public final nn5 a() {
+        nn5 nn5Var;
+        synchronized (this.a) {
+            nn5Var = this.c;
+        }
+        return nn5Var;
+    }
+
+    public final void b(nn5 nn5Var) {
+        synchronized (this.a) {
+            this.c = nn5Var;
+        }
+    }
+
+    public final void c(bjc bjcVar) {
+        synchronized (this.a) {
+            this.d = bjcVar;
+        }
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj != null && obj.getClass() == s07.class) {
-            return Objects.equals(this.a, ((s07) obj).a);
+        if (!(obj instanceof s07)) {
+            return false;
         }
-        return false;
+        return this.b.equals(((s07) obj).b);
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a);
+        return this.b.hashCode();
     }
 
     @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void b(int i) {
-    }
-
-    @Override
-    public final void a(int i, ada adaVar) {
-    }
-
-    @Override
-    public final void d(int i, z46 z46Var) {
-    }
-
-    @Override
-    public final void f(int i, jj8 jj8Var) {
-    }
-
-    @Override
-    public final void g(int i, zda zdaVar) {
-    }
-
-    @Override
-    public final void c(int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void h(int i, uj8 uj8Var, jj8 jj8Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void i(int i, wda wdaVar, boolean z, boolean z2, int i2) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeParcelable(this.b, i);
     }
 }

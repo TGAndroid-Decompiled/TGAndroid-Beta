@@ -1,21 +1,15 @@
 package defpackage;
+public final class fla extends xo {
+    public final dla c;
+    public final coa d;
 
-import android.content.Context;
-public final class fla extends sma {
-    public final yma h;
-
-    public fla(yma ymaVar, Context context) {
-        super(ymaVar, context);
-        this.h = ymaVar;
+    public fla(coa coaVar, dla dlaVar) {
+        this.d = coaVar;
+        this.c = dlaVar;
     }
 
     @Override
-    public final void f() {
-        super.f();
-        yma ymaVar = this.h;
-        tla P = ymaVar.P(0);
-        if (P != null && P.n.getVisibility() == 0) {
-            ymaVar.L.f();
-        }
+    public final int i(int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fla.i(int):int");
     }
 }

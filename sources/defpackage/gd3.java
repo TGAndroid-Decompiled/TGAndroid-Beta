@@ -1,20 +1,37 @@
 package defpackage;
-
-import android.graphics.Insets;
-import android.view.WindowInsetsAnimation;
-import android.view.animation.Interpolator;
 public abstract class gd3 {
-    public static WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
-        return new WindowInsetsAnimation.Bounds(insets, insets2);
-    }
+    public static final int[] a;
 
-    public static WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
-        return new WindowInsetsAnimation(i, interpolator, j);
-    }
-
-    public static void c() {
-    }
-
-    public static void d() {
+    static {
+        int[] iArr = new int[a66.values().length];
+        try {
+            iArr[a66.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[a66.ON_START.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[a66.ON_RESUME.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[a66.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[a66.ON_STOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[a66.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[a66.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

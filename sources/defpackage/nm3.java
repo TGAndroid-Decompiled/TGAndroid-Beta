@@ -1,6 +1,242 @@
 package defpackage;
 
+import android.widget.TextView;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public interface nm3 {
-    void c(TLRPC.TL_error tL_error, String str);
+public final class nm3 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final TLObject h;
+    public final ArrayList n;
+    public final TLObject r;
+
+    public nm3(nv6 nv6Var, TLObject tLObject, ArrayList arrayList, int i, fl6 fl6Var, TLRPC.StickerSet stickerSet, TLRPC.TL_messages_allStickers tL_messages_allStickers, int i2) {
+        this.a = (byte) 2;
+        this.b = nv6Var;
+        this.h = tLObject;
+        this.n = arrayList;
+        this.c = i;
+        this.e = fl6Var;
+        this.f = stickerSet;
+        this.r = tL_messages_allStickers;
+        this.d = i2;
+    }
+
+    @Override
+    public final void run() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
+        boolean z4;
+        ConcurrentHashMap concurrentHashMap;
+        boolean z5;
+        byte b = this.a;
+        ArrayList arrayList = this.n;
+        int i2 = this.d;
+        TLObject tLObject = this.r;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        int i3 = this.c;
+        TLObject tLObject2 = this.h;
+        Object obj3 = this.b;
+        int i4 = 0;
+        switch (b) {
+            case 0:
+                xm3 xm3Var = (xm3) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                String str = (String) obj;
+                TLRPC.TL_messages_search tL_messages_search = (TLRPC.TL_messages_search) tLObject;
+                qm3 qm3Var = xm3Var.k0;
+                ArrayList arrayList2 = xm3Var.I;
+                int i5 = xm3Var.t0;
+                if (i3 == xm3Var.U && (i2 <= 0 || i2 == xm3Var.e0)) {
+                    xm3Var.E0--;
+                    if (tL_error == null) {
+                        xm3Var.c0 = str;
+                        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
+                        ui7.a0(i5).n1(messages_messages.users, messages_messages.chats, true, true);
+                        fg7.s1(i5).j4(messages_messages.users, false);
+                        fg7.s1(i5).c4(messages_messages.chats, false);
+                        if (tL_messages_search.add_offset == 0) {
+                            arrayList2.clear();
+                        }
+                        xm3Var.d0 = messages_messages.next_rate;
+                        for (int i6 = 0; i6 < messages_messages.messages.size(); i6++) {
+                            TLRPC.Message message = messages_messages.messages.get(i6);
+                            int i7 = fg7.s1(i5).U.get(z77.B0(message));
+                            if (i7 == 0 || message.id > i7) {
+                                arrayList2.add((z77) arrayList.get(i6));
+                            }
+                        }
+                        xm3Var.O = true;
+                        if (messages_messages.messages.size() != 20) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        xm3Var.Y = z;
+                        if (i2 > 0) {
+                            xm3Var.h0 = i2;
+                            if (xm3Var.g0 != i2) {
+                                xm3Var.s.clear();
+                            }
+                            if (xm3Var.f0 != i2) {
+                                qm3Var.b();
+                            }
+                        }
+                        qm3Var.f(xm3Var.s, xm3Var.w0);
+                        hk3 hk3Var = xm3Var.V;
+                        if (hk3Var != null) {
+                            if (xm3Var.E0 > 0) {
+                                z2 = true;
+                            } else {
+                                z2 = false;
+                            }
+                            hk3Var.d(z2, true);
+                            xm3Var.V.c();
+                        }
+                        xm3Var.f();
+                    }
+                }
+                xm3Var.R = 0;
+                return;
+            case 1:
+                xm3 xm3Var2 = (xm3) obj3;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                String str2 = (String) obj;
+                TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = (TLRPC.TL_messages_searchGlobal) tLObject;
+                qm3 qm3Var2 = xm3Var2.k0;
+                ArrayList arrayList3 = xm3Var2.J;
+                ArrayList arrayList4 = xm3Var2.I;
+                int i8 = xm3Var2.t0;
+                if (i3 == xm3Var2.Q && (i2 <= 0 || i2 == xm3Var2.e0)) {
+                    xm3Var2.E0--;
+                    if (tL_error2 == null) {
+                        xm3Var2.c0 = str2;
+                        TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject2;
+                        ui7.a0(i8).n1(messages_messages2.users, messages_messages2.chats, true, true);
+                        fg7.s1(i8).j4(messages_messages2.users, false);
+                        fg7.s1(i8).c4(messages_messages2.chats, false);
+                        if (tL_messages_searchGlobal.offset_id == 0) {
+                            arrayList3.clear();
+                        }
+                        xm3Var2.d0 = messages_messages2.next_rate;
+                        int i9 = 0;
+                        while (i9 < messages_messages2.messages.size()) {
+                            TLRPC.Message message2 = messages_messages2.messages.get(i9);
+                            int i10 = fg7.s1(i8).U.get(z77.B0(message2));
+                            if (i10 == 0 || message2.id > i10) {
+                                z77 z77Var = (z77) arrayList.get(i9);
+                                if (!arrayList4.isEmpty()) {
+                                    for (int i11 = i4; i11 < arrayList4.size(); i11++) {
+                                        z77 z77Var2 = (z77) arrayList4.get(i11);
+                                        if (z77Var2 == null || z77Var == null || z77Var.e1() != z77Var2.e1() || z77.B0(z77Var.k) != z77.B0(z77Var2.k)) {
+                                        }
+                                    }
+                                }
+                                arrayList3.add(z77Var);
+                                long B0 = z77.B0(message2);
+                                if (message2.out) {
+                                    concurrentHashMap = fg7.s1(i8).Q;
+                                } else {
+                                    concurrentHashMap = fg7.s1(i8).P;
+                                }
+                                Integer num = (Integer) concurrentHashMap.get(Long.valueOf(B0));
+                                if (num != null) {
+                                    if (num.intValue() < message2.id) {
+                                        z5 = true;
+                                    } else {
+                                        z5 = false;
+                                    }
+                                    message2.unread = z5;
+                                }
+                            }
+                            i9++;
+                            i4 = 0;
+                        }
+                        xm3Var2.O = true;
+                        if (messages_messages2.messages.size() != 20) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        xm3Var2.X = z3;
+                        if (i2 > 0) {
+                            xm3Var2.h0 = i2;
+                            if (xm3Var2.g0 != i2) {
+                                xm3Var2.s.clear();
+                            }
+                            if (xm3Var2.f0 != i2) {
+                                qm3Var2.b();
+                            }
+                        }
+                        qm3Var2.f(xm3Var2.s, xm3Var2.w0);
+                        hk3 hk3Var2 = xm3Var2.V;
+                        if (hk3Var2 != null) {
+                            if (xm3Var2.E0 > 0) {
+                                z4 = true;
+                            } else {
+                                z4 = false;
+                            }
+                            hk3Var2.d(z4, true);
+                            xm3Var2.V.c();
+                        }
+                        xm3Var2.H0 = true;
+                        xm3Var2.I0 = true;
+                        i = 0;
+                        xm3Var2.d = false;
+                        ntb ntbVar = xm3Var2.F0;
+                        if (ntbVar != null) {
+                            ((TextView) ntbVar.b).setText(ue6.a0(null, null, 2131745470, xm3Var2.a0));
+                        }
+                        xm3Var2.f();
+                        xm3Var2.P = i;
+                        return;
+                    }
+                }
+                i = 0;
+                xm3Var2.P = i;
+                return;
+            default:
+                nv6 nv6Var = (nv6) obj3;
+                fl6 fl6Var = (fl6) obj2;
+                TLRPC.TL_messages_allStickers tL_messages_allStickers = (TLRPC.TL_messages_allStickers) tLObject;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                ArrayList arrayList5 = this.n;
+                arrayList5.set(i3, tL_messages_stickerSet);
+                fl6Var.k(((TLRPC.StickerSet) obj).id, tL_messages_stickerSet);
+                if (fl6Var.m() == tL_messages_allStickers.sets.size()) {
+                    while (i4 < arrayList5.size()) {
+                        if (arrayList5.get(i4) == null) {
+                            arrayList5.remove(i4);
+                            i4--;
+                        }
+                        i4++;
+                    }
+                    nv6Var.B1(this.d, arrayList5, false, (int) (System.currentTimeMillis() / 1000), tL_messages_allStickers.hash2, null);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public nm3(xm3 xm3Var, int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLMethod tLMethod, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = xm3Var;
+        this.c = i;
+        this.d = i2;
+        this.e = tL_error;
+        this.f = str;
+        this.h = tLObject;
+        this.r = tLMethod;
+        this.n = arrayList;
+    }
 }

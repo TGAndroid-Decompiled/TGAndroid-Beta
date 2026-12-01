@@ -1,152 +1,102 @@
 package defpackage;
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.HashSet;
 import org.telegram.ui.o;
-public final class jv extends View implements xpb, dw {
-    public final al5 a;
-    public final dx b;
-    public bw c;
-    public final int d;
-    public int e;
-    public TL_iv.pageBlockRelatedArticles f;
+public final class jv extends View implements ssb {
+    public final byte a = 0;
+    public Object b;
+    public Drawable c;
 
-    public jv(Activity activity, al5 al5Var, dx dxVar) {
+    public jv(Activity activity, xl5 xl5Var) {
         super(activity);
-        this.d = hl.M(18.0f);
-        this.a = al5Var;
-        this.b = dxVar;
+        this.b = xl5Var;
+        co2 co2Var = new co2(new ColorDrawable(zsb.w0(null, zsb.Hl, false)), zsb.V0(activity, 2131231236, -16777216));
+        this.c = co2Var;
+        co2Var.x = true;
+        setBackgroundDrawable(co2Var);
+        setImportantForAccessibility(2);
     }
 
     @Override
-    public int getBoundLeft() {
-        bw bwVar = this.c;
-        if (bwVar == null) {
-            return -1;
-        }
-        int i = bwVar.s;
-        return tn8.h(this.a, 18.0f, bwVar.m() + i);
-    }
-
-    @Override
-    public int getBoundRight() {
-        bw bwVar = this.c;
-        if (bwVar == null) {
-            return -1;
-        }
-        int i = bwVar.s;
-        return tn8.C(this.a, 18.0f, bwVar.n() + i);
-    }
-
-    @Override
-    public int getLastLineBoundRight() {
-        bw bwVar = this.c;
-        if (bwVar == null) {
-            return -1;
-        }
-        int i = bwVar.s;
-        return tn8.C(this.a, 18.0f, bwVar.o() + i);
-    }
-
-    public int getMinWidth() {
-        return tn8.a(this);
-    }
-
-    @Override
-    public final void k(ArrayList arrayList) {
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            arrayList.add(bwVar);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            bwVar.k(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            bwVar.h(this);
+    public final void addColorKeys(HashSet hashSet) {
+        switch (this.a) {
+            case 0:
+                hashSet.add(Integer.valueOf(zsb.Hl));
+                return;
+            default:
+                return;
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (this.f != null && this.c != null) {
-            canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(this.a, canvas, this, 0);
-            this.c.d(canvas, this);
-            canvas.restore();
+        switch (this.a) {
+            case 1:
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, (Paint) this.b);
+                op8.d().f(-gl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - gl.M(2.0f), op8.d().e());
+                float M = gl.M(18.0f) / 2.0f;
+                Drawable drawable = this.c;
+                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
+                drawable.draw(canvas);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
-        bw bwVar = this.c;
-        if (bwVar == null) {
-            return;
-        }
-        accessibilityNodeInfo.setText(o.f(2131754852, o.g(this.a, this.b, bwVar)));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        jv jvVar;
-        int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = this.f;
-        if (pageblockrelatedarticles != null) {
-            TL_iv.pageBlockRelatedArticles pageblockrelatedarticles2 = this.f;
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            dx dxVar = this.b;
-            jvVar = this;
-            bw n = o.n(this.a, jvVar, null, pageblockrelatedarticles.title, size - hl.M(52.0f), 0, pageblockrelatedarticles2, alignment, 1, dxVar);
-            jvVar.c = n;
-            if (n != null) {
-                jvVar.e = ((hl.M(32.0f) - jvVar.c.d.getHeight()) / 2) + hl.M(6.0f);
-            }
-        } else {
-            jvVar = this;
+        switch (this.a) {
+            case 0:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(12.0f));
+                int i3 = zsb.Hl;
+                ((o) ((xl5) this.b)).getClass();
+                zsb.z1((co2) this.c, zsb.u0(i3), false);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        if (jvVar.c != null) {
-            jvVar.setMeasuredDimension(size, hl.M(38.0f));
-            bw bwVar = jvVar.c;
-            bwVar.s = jvVar.d;
-            bwVar.w = jvVar.e;
-            return;
-        }
-        jvVar.setMeasuredDimension(size, 1);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
-            return false;
+    public final void updateColors() {
+        switch (this.a) {
+            case 0:
+                try {
+                    co2 co2Var = (co2) this.c;
+                    if (co2Var != null && ((xl5) this.b) != null) {
+                        zsb.z1(co2Var, zsb.w0(null, zsb.Hl, false), false);
+                        invalidate();
+                        return;
+                    }
+                    return;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    return;
+                }
+            default:
+                ((Paint) this.b).setColor(zsb.w0(null, zsb.h5, false));
+                invalidate();
+                return;
         }
-        return true;
     }
 
-    public void setBlock(TL_iv.pageBlockRelatedArticles pageblockrelatedarticles) {
-        this.f = pageblockrelatedarticles;
-        requestLayout();
+    private final void a(HashSet hashSet) {
+    }
+
+    public jv(Context context) {
+        super(context);
     }
 }

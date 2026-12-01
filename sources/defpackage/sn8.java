@@ -1,3 +1,4 @@
 package defpackage;
-public final class sn8 extends zv4 {
+public interface sn8 {
+    void a(float f, float f2);
 }

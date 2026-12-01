@@ -1,95 +1,87 @@
 package defpackage;
-public abstract class c0e {
-    public static void a(long j, i18 i18Var, v5c[] v5cVarArr) {
-        int i;
-        int i2;
-        boolean z;
-        while (true) {
-            boolean z2 = true;
-            if (i18Var.a() > 1) {
-                int i3 = 0;
-                while (true) {
-                    if (i18Var.a() == 0) {
-                        i = -1;
-                        break;
+
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class c0e extends ice {
+    private static final c0e zzb;
+    private gde zzd = uke.e;
+
+    static {
+        c0e c0eVar = new c0e();
+        zzb = c0eVar;
+        ice.k(c0e.class, c0eVar);
+    }
+
+    public static vzd n() {
+        return (vzd) zzb.f();
+    }
+
+    public static void o(c0e c0eVar, ArrayList arrayList) {
+        gde gdeVar = c0eVar.zzd;
+        if (!((h2e) gdeVar).a) {
+            gdeVar = gdeVar.zzd(gdeVar.size() << 1);
+            c0eVar.zzd = gdeVar;
+        }
+        Charset charset = nde.a;
+        int size = arrayList.size();
+        if (gdeVar instanceof ArrayList) {
+            ((ArrayList) gdeVar).ensureCapacity(gdeVar.size() + size);
+        } else if (gdeVar instanceof uke) {
+            uke ukeVar = (uke) gdeVar;
+            int i = ukeVar.c + size;
+            int length = ukeVar.b.length;
+            if (i > length) {
+                if (length != 0) {
+                    while (length < i) {
+                        length = Math.max(((length * 3) / 2) + 1, 10);
                     }
-                    int A = i18Var.A();
-                    i3 += A;
-                    if (A != 255) {
-                        i = i3;
-                        break;
-                    }
-                }
-                int i4 = 0;
-                while (true) {
-                    if (i18Var.a() == 0) {
-                        i4 = -1;
-                        break;
-                    }
-                    int A2 = i18Var.A();
-                    i4 += A2;
-                    if (A2 != 255) {
-                        break;
-                    }
-                }
-                int i5 = i18Var.b + i4;
-                if (i4 != -1 && i4 <= i18Var.a()) {
-                    if (i == 4 && i4 >= 8) {
-                        int A3 = i18Var.A();
-                        int H = i18Var.H();
-                        if (H == 49) {
-                            i2 = i18Var.m();
-                        } else {
-                            i2 = 0;
-                        }
-                        int A4 = i18Var.A();
-                        if (H == 47) {
-                            i18Var.O(1);
-                        }
-                        if (A3 == 181 && ((H == 49 || H == 47) && A4 == 3)) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (H == 49) {
-                            if (i2 != 1195456820) {
-                                z2 = false;
-                            }
-                            z &= z2;
-                        }
-                        if (z) {
-                            b(j, i18Var, v5cVarArr);
-                        }
-                    }
+                    ukeVar.b = Arrays.copyOf(ukeVar.b, length);
                 } else {
-                    xjd.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
-                    i5 = i18Var.c;
+                    ukeVar.b = new Object[Math.max(i, 10)];
                 }
-                i18Var.N(i5);
+            }
+        }
+        int size2 = gdeVar.size();
+        int size3 = arrayList.size();
+        for (int i2 = 0; i2 < size3; i2++) {
+            Object obj = arrayList.get(i2);
+            if (obj == null) {
+                String o = nf4.o(gdeVar.size() - size2, "Element at index ", " is null.");
+                int size4 = gdeVar.size();
+                while (true) {
+                    size4--;
+                    if (size4 >= size2) {
+                        gdeVar.remove(size4);
+                    } else {
+                        p5d.j(o);
+                        return;
+                    }
+                }
             } else {
-                return;
+                gdeVar.add(obj);
             }
         }
     }
 
-    public static void b(long j, i18 i18Var, v5c[] v5cVarArr) {
-        boolean z;
-        int A = i18Var.A();
-        if ((A & 64) != 0) {
-            i18Var.O(1);
-            int i = (A & 31) * 3;
-            int i2 = i18Var.b;
-            for (v5c v5cVar : v5cVarArr) {
-                i18Var.N(i2);
-                v5cVar.e(i, i18Var);
-                if (j != -9223372036854775807L) {
-                    z = true;
-                } else {
-                    z = false;
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new kae(zzb);
                 }
-                u0f.p(z);
-                v5cVar.a(j, 1, i, 0, null);
+                return new c0e();
             }
+            return new ale(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", ozd.class});
         }
+        return (byte) 1;
     }
 }

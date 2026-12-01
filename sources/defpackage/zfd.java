@@ -1,165 +1,284 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class zfd extends q8d implements List, RandomAccess, j$.util.List {
-    public static final jfd n = new jfd(jhd.w, 0);
+public final class zfd extends j9d {
+    public final byte b = 4;
+    public final Object c;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public zfd(x22 x22Var) {
+        super("com.google.android.gms.cast.framework.ICastStateListener", (byte) 4);
+        this.c = x22Var;
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        int i2;
+        long g;
+        Object[] objArr;
+        String str;
+        CastDevice castDevice;
+        CastDevice castDevice2;
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                x22 x22Var = (x22) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i != 3) {
+                            return false;
                         }
+                        parcel2.writeNoException();
+                        parcel2.writeInt(12451000);
                         return true;
                     }
-                    jfd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
+                    int readInt = parcel.readInt();
+                    pqd.b(parcel);
+                    x22Var.getClass();
+                    Log.d("CAST_STATE", "onCastStateChanged " + readInt);
+                    parcel2.writeNoException();
+                    return true;
+                }
+                fv7 fv7Var = new fv7(x22Var);
+                parcel2.writeNoException();
+                pqd.d(parcel2, fv7Var);
+                return true;
+            case 1:
+                pda pdaVar = (pda) obj;
+                switch (i) {
+                    case 1:
+                        fv7 fv7Var2 = new fv7(pdaVar);
+                        parcel2.writeNoException();
+                        pqd.d(parcel2, fv7Var2);
+                        return true;
+                    case 2:
+                        pqd.b(parcel);
+                        ((ae1) pdaVar).i((Bundle) pqd.a(parcel, Bundle.CREATOR));
+                        parcel2.writeNoException();
+                        return true;
+                    case 3:
+                        pqd.b(parcel);
+                        ((ae1) pdaVar).i((Bundle) pqd.a(parcel, Bundle.CREATOR));
+                        parcel2.writeNoException();
+                        return true;
+                    case 4:
+                        int i3 = pqd.a;
+                        if (parcel.readInt() != 0) {
+                            i2 = 1;
+                        } else {
+                            i2 = 0;
+                        }
+                        pqd.b(parcel);
+                        ae1 ae1Var = (ae1) pdaVar;
+                        nid nidVar = ae1Var.e;
+                        if (nidVar != null) {
+                            try {
+                                cid cidVar = (cid) nidVar;
+                                Parcel R = cidVar.R();
+                                R.writeInt(i2);
+                                R.writeInt(0);
+                                cidVar.V(R, 6);
+                            } catch (RemoteException e) {
+                                ae1.m.a(e, "Unable to call %s on %s.", "disconnectFromDevice", nid.class.getSimpleName());
                             }
-                        } else if (!it.hasNext()) {
+                            ae1Var.d(0);
+                        }
+                        parcel2.writeNoException();
+                        return true;
+                    case 5:
+                        ae1 ae1Var2 = (ae1) pdaVar;
+                        t1f.e("Must be called from the main thread.");
+                        le9 le9Var = ae1Var2.j;
+                        if (le9Var == null) {
+                            g = 0;
+                        } else {
+                            g = le9Var.g() - ae1Var2.j.a();
+                        }
+                        parcel2.writeNoException();
+                        parcel2.writeLong(g);
+                        return true;
+                    case 6:
+                        parcel2.writeNoException();
+                        parcel2.writeInt(12451000);
+                        return true;
+                    case 7:
+                        pqd.b(parcel);
+                        ((ae1) pdaVar).k = CastDevice.b((Bundle) pqd.a(parcel, Bundle.CREATOR));
+                        parcel2.writeNoException();
+                        return true;
+                    case 8:
+                        pqd.b(parcel);
+                        ((ae1) pdaVar).k = CastDevice.b((Bundle) pqd.a(parcel, Bundle.CREATOR));
+                        parcel2.writeNoException();
+                        return true;
+                    case 9:
+                        pqd.b(parcel);
+                        ae1 ae1Var3 = (ae1) pdaVar;
+                        CastDevice b2 = CastDevice.b((Bundle) pqd.a(parcel, Bundle.CREATOR));
+                        if (b2 != null) {
+                            String str2 = b2.d;
+                            if (!b2.equals(ae1Var3.k)) {
+                                if (!TextUtils.isEmpty(str2) && ((castDevice2 = ae1Var3.k) == null || !TextUtils.equals(castDevice2.d, str2))) {
+                                    objArr = 1;
+                                } else {
+                                    objArr = null;
+                                }
+                                ae1Var3.k = b2;
+                                oh6 oh6Var = ae1.m;
+                                if (1 != objArr) {
+                                    str = "unchanged";
+                                } else {
+                                    str = "changed";
+                                }
+                                oh6Var.b("update to device (%s) with name %s", b2, str);
+                                if (objArr != null && (castDevice = ae1Var3.k) != null) {
+                                    oqf oqfVar = ae1Var3.h;
+                                    if (oqfVar != null) {
+                                        oh6 oh6Var2 = oqf.v;
+                                        Log.i(oh6Var2.a, oh6Var2.d("update Cast device to %s", castDevice));
+                                        oqfVar.o = castDevice;
+                                        oqfVar.b();
+                                    }
+                                    Iterator it = new HashSet(ae1Var3.d).iterator();
+                                    while (it.hasNext()) {
+                                        ((yrf) it.next()).getClass();
+                                    }
+                                }
+                            }
+                        }
+                        parcel2.writeNoException();
+                        return true;
+                    default:
+                        return false;
+                }
+            case 2:
+                mhd mhdVar = (mhd) obj;
+                zd1 zd1Var = mhdVar.d;
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i != 3) {
+                            if (i != 4) {
+                                return false;
+                            }
+                            parcel2.writeNoException();
+                            parcel2.writeInt(12451000);
                             return true;
                         }
+                        String str3 = mhdVar.b;
+                        parcel2.writeNoException();
+                        parcel2.writeString(str3);
+                        return true;
                     }
+                    boolean z = zd1Var.e;
+                    parcel2.writeNoException();
+                    int i4 = pqd.a;
+                    parcel2.writeInt(z ? 1 : 0);
+                    return true;
                 }
-            }
-            return false;
+                String readString = parcel.readString();
+                pqd.b(parcel);
+                ao5 f = new ae1(mhdVar.a, mhdVar.b, readString, mhdVar.d, mhdVar.e, new oqf(mhdVar.a, zd1Var, mhdVar.e)).f();
+                parcel2.writeNoException();
+                pqd.d(parcel2, f);
+                return true;
+            case 3:
+                if (i != 1) {
+                    if (i != 2) {
+                        return false;
+                    }
+                    parcel2.writeNoException();
+                    parcel2.writeInt(12451000);
+                    return true;
+                }
+                long readLong = parcel.readLong();
+                long readLong2 = parcel.readLong();
+                pqd.b(parcel);
+                e9e.a((e9e) obj, new Long[]{Long.valueOf(readLong), Long.valueOf(readLong2)});
+                parcel2.writeNoException();
+                return true;
+            default:
+                ae1 ae1Var4 = (ae1) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i != 3) {
+                            if (i != 4) {
+                                if (i != 5) {
+                                    return false;
+                                }
+                                parcel2.writeNoException();
+                                parcel2.writeInt(12451000);
+                                return true;
+                            }
+                            int readInt2 = parcel.readInt();
+                            pqd.b(parcel);
+                            ae1.g(ae1Var4, readInt2);
+                            parcel2.writeNoException();
+                            return true;
+                        }
+                        String readString2 = parcel.readString();
+                        pqd.b(parcel);
+                        hpd hpdVar = ae1Var4.i;
+                        if (hpdVar != null && hpdVar.G == 2) {
+                            wob b3 = xob.b();
+                            b3.a = new mob(hpdVar, readString2, false, (byte) 14);
+                            b3.d = (char) 8409;
+                            hpdVar.e(1, b3.a());
+                        }
+                        parcel2.writeNoException();
+                        return true;
+                    }
+                    String readString3 = parcel.readString();
+                    h56 h56Var = (h56) pqd.a(parcel, h56.CREATOR);
+                    pqd.b(parcel);
+                    hpd hpdVar2 = ae1Var4.i;
+                    if (hpdVar2 != null && hpdVar2.G == 2) {
+                        wob b4 = xob.b();
+                        b4.a = new ds9(hpdVar2, readString3, h56Var, (byte) 22);
+                        b4.d = (char) 8406;
+                        hpdVar2.e(1, b4.a()).addOnCompleteListener(new r3e(this));
+                    }
+                    parcel2.writeNoException();
+                    return true;
+                }
+                String readString4 = parcel.readString();
+                String readString5 = parcel.readString();
+                pqd.b(parcel);
+                hpd hpdVar3 = ae1Var4.i;
+                if (hpdVar3 != null && hpdVar3.G == 2) {
+                    wob b5 = xob.b();
+                    b5.a = new nmd(hpdVar3, readString4, readString5, (byte) 0);
+                    b5.d = (char) 8407;
+                    hpdVar3.e(1, b5.a()).addOnCompleteListener(new ksd(this, (byte) 8));
+                }
+                parcel2.writeNoException();
+                return true;
         }
-        return true;
     }
 
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+    public zfd(ae1 ae1Var) {
+        super("com.google.android.gms.cast.framework.ICastConnectionController", (byte) 4);
+        this.c = ae1Var;
     }
 
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
+    public zfd(pda pdaVar) {
+        super("com.google.android.gms.cast.framework.ISessionProxy", (byte) 4);
+        this.c = pdaVar;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
+    public zfd(mhd mhdVar) {
+        super("com.google.android.gms.cast.framework.ISessionProvider", (byte) 4);
+        this.c = mhdVar;
     }
 
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public zfd subList(int i, int i2) {
-        xdf.c(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return jhd.w;
-        }
-        return new rfd(this, i, i3);
-    }
-
-    @Override
-    public final jfd listIterator(int i) {
-        xdf.b(i, size());
-        if (isEmpty()) {
-            return n;
-        }
-        return new jfd(this, i);
+    public zfd(e9e e9eVar) {
+        super("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTaskProgressPublisher", (byte) 4);
+        this.c = e9eVar;
     }
 }

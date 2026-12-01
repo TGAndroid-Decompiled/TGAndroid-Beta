@@ -1,61 +1,124 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
-public final class em6 extends LinearLayout implements hq7 {
-    public final de0 a;
-    public final int b;
+import java.io.DataInputStream;
+import java.io.EOFException;
+public abstract class em6 {
+    public final byte a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
 
-    public em6(Context context) {
-        super(context);
-        this.b = wec.t0;
-        setPadding(0, hl.M(12.0f), 0, hl.M(12.0f));
-        setOrientation(1);
-        de0 de0Var = new de0(context);
-        this.a = de0Var;
-        addView(de0Var, rwe.t(104, 104, 49, 0, 2, 0, 0));
+    public em6(u51 u51Var, em6 em6Var, String str) {
+        this.a = (byte) 0;
+        this.b = u51Var;
+        this.c = em6Var;
+        this.d = str;
+        this.e = new DataInputStream(u51Var);
     }
 
-    public final void a() {
-        boolean z;
-        int i = this.b;
-        TLRPC.TL_messages_stickerSet q0 = qu6.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            q0 = qu6.d0(i).o0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 4) {
-            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
-            this.a.o(mp5.b(document), "104_104", "tgs", yp3.f(document, xrb.a7, 1.0f, null), tL_messages_stickerSet);
+    public void a(yvd yvdVar) {
+        yvdVar.v(this);
+    }
+
+    public final void b(em6 em6Var) {
+        em6Var.g();
+        em6Var.e(this);
+        em6 em6Var2 = (em6) this.d;
+        if (em6Var2 != null) {
+            em6Var2.f = em6Var;
+            em6Var.e = em6Var2;
+            this.d = em6Var;
             return;
         }
-        qu6 d0 = qu6.d0(i);
-        if (tL_messages_stickerSet == null) {
-            z = true;
+        this.c = em6Var;
+        this.d = em6Var;
+    }
+
+    public final dm6 c() {
+        z69 z69Var;
+        u51 u51Var = (u51) this.b;
+        DataInputStream dataInputStream = (DataInputStream) this.e;
+        dm6 dm6Var = (dm6) this.f;
+        if (dm6Var != null) {
+            while (dm6Var.i() > 0) {
+                if (((z69) ((u51) dm6Var.b)).skip(dm6Var.i()) == 0) {
+                    throw new EOFException("Cannot skip atom");
+                }
+            }
+        }
+        int readInt = dataInputStream.readInt();
+        byte[] bArr = new byte[4];
+        dataInputStream.readFully(bArr);
+        String str = new String(bArr, "ISO8859_1");
+        if (readInt == 1) {
+            z69Var = new z69(u51Var, 16L, dataInputStream.readLong() - 16);
         } else {
-            z = false;
+            z69Var = new z69(u51Var, 8L, readInt - 8);
         }
-        d0.e1("tg_placeholders_android", false, z);
+        dm6 dm6Var2 = new dm6(z69Var, this, str, (byte) 0);
+        this.f = dm6Var2;
+        return dm6Var2;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.y0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
+    public final dm6 d(String str) {
+        dm6 c = c();
+        String str2 = (String) c.d;
+        if (str2.matches(str)) {
+            return c;
+        }
+        dt3.d(nf4.r("atom type mismatch, expected ", str, ", got ", str2));
+        return null;
+    }
+
+    public void e(em6 em6Var) {
+        this.b = em6Var;
+    }
+
+    public String f() {
+        return "";
+    }
+
+    public final void g() {
+        em6 em6Var = (em6) this.e;
+        if (em6Var != null) {
+            em6Var.f = (em6) this.f;
+        } else {
+            em6 em6Var2 = (em6) this.b;
+            if (em6Var2 != null) {
+                em6Var2.c = (em6) this.f;
+            }
+        }
+        em6 em6Var3 = (em6) this.f;
+        if (em6Var3 != null) {
+            em6Var3.e = em6Var;
+        } else {
+            em6 em6Var4 = (em6) this.b;
+            if (em6Var4 != null) {
+                em6Var4.d = em6Var;
+            }
+        }
+        this.b = null;
+        this.f = null;
+        this.e = null;
+    }
+
+    public String toString() {
+        switch (this.a) {
+            case 1:
+                return getClass().getSimpleName() + "{" + f() + "}";
+            default:
+                return super.toString();
         }
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        lq7.f(this.b).b(this, lq7.y0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        lq7.f(this.b).n(this, lq7.y0);
+    public em6() {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = null;
     }
 }

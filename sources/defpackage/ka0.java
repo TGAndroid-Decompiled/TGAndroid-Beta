@@ -1,37 +1,23 @@
 package defpackage;
-public final class ka0 extends qq9 {
+public final class ka0 {
+    public final String a;
     public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final long f;
 
-    public ka0(String str, String str2, String str3, String str4, long j) {
-        if (str != null) {
-            this.b = str;
-            if (str2 != null) {
-                this.c = str2;
-                this.d = str3;
-                if (str4 != null) {
-                    this.e = str4;
-                    this.f = j;
-                    return;
-                }
-                p4d.j("Null variantId");
-                throw null;
-            }
-            p4d.j("Null parameterKey");
+    public ka0(String str, String str2) {
+        this.a = str;
+        if (str2 != null) {
+            this.b = str2;
+        } else {
+            p5d.j("Null version");
             throw null;
         }
-        p4d.j("Null rolloutId");
-        throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof qq9) {
-                ka0 ka0Var = (ka0) ((qq9) obj);
-                if (this.b.equals(ka0Var.b) && this.c.equals(ka0Var.c) && this.d.equals(ka0Var.d) && this.e.equals(ka0Var.e) && this.f == ka0Var.f) {
+            if (obj instanceof ka0) {
+                ka0 ka0Var = (ka0) obj;
+                if (this.a.equals(ka0Var.a) && this.b.equals(ka0Var.b)) {
                     return true;
                 }
                 return false;
@@ -42,20 +28,13 @@ public final class ka0 extends qq9 {
     }
 
     public final int hashCode() {
-        long j = this.f;
-        return ((((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
-        sb.append(this.b);
-        sb.append(", parameterKey=");
-        sb.append(this.c);
-        sb.append(", parameterValue=");
-        sb.append(this.d);
-        sb.append(", variantId=");
-        sb.append(this.e);
-        sb.append(", templateVersion=");
-        return uv6.q(sb, this.f, "}");
+        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        sb.append(this.a);
+        sb.append(", version=");
+        return m00.k(sb, this.b, "}");
     }
 }

@@ -1,110 +1,182 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-public final class lc8 extends rqa {
-    public int m0;
-    public boolean n0;
-    public int o0;
-    public final qc8 p0;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.BitmapDrawable;
+import android.widget.FrameLayout;
+public final class lc8 extends FrameLayout {
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public final mc8 I;
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public float d;
+    public float e;
+    public float f;
+    public float h;
+    public byte n;
+    public float r;
+    public float s;
+    public int w;
+    public int x;
+    public int y;
 
-    public lc8(qc8 qc8Var, Context context) {
-        super(context, null);
-        this.p0 = qc8Var;
+    public lc8(mc8 mc8Var, Context context) {
+        super(context);
+        this.I = mc8Var;
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.d = 600.0f;
+        this.e = 600.0f;
+        this.f = -1.0f;
+        this.h = -1.0f;
+        this.n = (byte) 0;
+        this.r = 0.0f;
+        this.s = 0.0f;
+        Paint paint = new Paint();
+        this.a = paint;
+        paint.setColor(1073412858);
+        this.a.setStrokeWidth(gl.M(2.0f));
+        this.a.setStyle(Paint.Style.STROKE);
+        Paint paint2 = new Paint();
+        this.b = paint2;
+        paint2.setColor(-1);
+        Paint paint3 = new Paint();
+        this.c = paint3;
+        paint3.setColor(-939524096);
+        setBackgroundColor(-13421773);
+        setOnTouchListener(new a7(this, (byte) 13));
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lc8.onLayout(boolean, int, int, int, int):void");
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        mc8 mc8Var = this.I;
+        BitmapDrawable bitmapDrawable = mc8Var.b;
+        if (bitmapDrawable != null) {
+            try {
+                int i3 = this.y;
+                int i4 = this.E;
+                bitmapDrawable.setBounds(i3, i4, this.w + i3, this.x + i4);
+                mc8Var.b.draw(canvas);
+            } catch (Throwable th) {
+                zd4.g(th, true);
+            }
+        }
+        canvas.drawRect(this.y, this.E, i + this.w, this.h, this.c);
+        float f = this.h;
+        canvas.drawRect(this.y, f, this.f, f + this.e, this.c);
+        float f2 = this.h;
+        canvas.drawRect(this.f + this.d, f2, this.y + this.w, f2 + this.e, this.c);
+        canvas.drawRect(this.y, this.h + this.e, i2 + this.w, this.E + this.x, this.c);
+        float f3 = this.f;
+        float f4 = this.h;
+        canvas.drawRect(f3, f4, f3 + this.d, f4 + this.e, this.a);
+        int M = gl.M(1.0f);
+        float f5 = M;
+        float f6 = this.f + f5;
+        float f7 = M * 3;
+        canvas.drawRect(f6, this.h + f5, f6 + gl.M(20.0f), this.h + f7, this.b);
+        float f8 = this.f;
+        float f9 = this.h + f5;
+        canvas.drawRect(f8 + f5, f9, f8 + f7, f9 + gl.M(20.0f), this.b);
+        float M2 = ((this.f + this.d) - f5) - gl.M(20.0f);
+        float f10 = this.h;
+        canvas.drawRect(M2, f10 + f5, (this.f + this.d) - f5, f10 + f7, this.b);
+        float f11 = this.f + this.d;
+        float f12 = this.h + f5;
+        canvas.drawRect(f11 - f7, f12, f11 - f5, f12 + gl.M(20.0f), this.b);
+        canvas.drawRect(this.f + f5, ((this.h + this.e) - f5) - gl.M(20.0f), this.f + f7, (this.h + this.e) - f5, this.b);
+        float f13 = this.f + f5;
+        canvas.drawRect(f13, (this.h + this.e) - f7, f13 + gl.M(20.0f), (this.h + this.e) - f5, this.b);
+        float M3 = ((this.f + this.d) - f5) - gl.M(20.0f);
+        float f14 = this.h + this.e;
+        canvas.drawRect(M3, f14 - f7, (this.f + this.d) - f5, f14 - f5, this.b);
+        canvas.drawRect((this.f + this.d) - f7, ((this.h + this.e) - f5) - gl.M(20.0f), (this.f + this.d) - f5, (this.h + this.e) - f5, this.b);
+        for (int i5 = 1; i5 < 3; i5++) {
+            float f15 = this.f;
+            float f16 = i5;
+            float f17 = (this.d / 3.0f) * f16;
+            float f18 = this.h;
+            canvas.drawRect(f17 + f15, f18 + f5, f15 + f5 + f17, (f18 + this.e) - f5, this.b);
+            float f19 = this.f;
+            float B = m00.B(this.e, 3.0f, f16, this.h);
+            canvas.drawRect(f19 + f5, B, (f19 - f5) + this.d, B + f5, this.b);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        mc8 mc8Var;
+        Bitmap bitmap;
         float f;
-        vu3 vu3Var;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        boolean P1 = hl.P1();
-        qc8 qc8Var = this.p0;
-        if (P1) {
-            qc8Var.h0 = (byte) 4;
-        } else {
-            Point point = hl.q;
-            if (point.x > point.y) {
-                qc8Var.h0 = (byte) 4;
+        int i5;
+        int i6;
+        super.onLayout(z, i, i2, i3, i4);
+        this.F = (i3 - i) - gl.M(28.0f);
+        int M = (i4 - i2) - gl.M(28.0f);
+        this.G = M;
+        if (this.F != 0 && M != 0 && (bitmap = (mc8Var = this.I).a) != null) {
+            float f2 = this.f - this.y;
+            float f3 = this.w;
+            float f4 = f2 / f3;
+            float f5 = this.h - this.E;
+            float f6 = this.x;
+            float f7 = f5 / f6;
+            float f8 = this.d / f3;
+            float f9 = this.e / f6;
+            float width = bitmap.getWidth();
+            float height = mc8Var.a.getHeight();
+            int i7 = this.F;
+            float f10 = i7 / width;
+            int i8 = this.G;
+            if (f10 > i8 / height) {
+                this.x = i8;
+                this.w = (int) Math.ceil(width * f);
             } else {
-                qc8Var.h0 = (byte) 3;
+                this.w = i7;
+                this.x = (int) Math.ceil(height * f10);
             }
-        }
-        this.n0 = true;
-        int M = ((size2 - hl.M(4.0f)) - hl.M(4.0f)) / qc8Var.h0;
-        qc8Var.S = M;
-        if (this.o0 != M) {
-            this.o0 = M;
-            hl.d3(new a68(this, (byte) 10));
-        }
-        boolean z = qc8Var.Z;
-        mc8 mc8Var = qc8Var.N;
-        if (z) {
-            mc8Var.x1(1);
-        } else {
-            mc8Var.x1(Math.max(1, ((qc8Var.h0 - 1) * hl.M(2.0f)) + (qc8Var.S * qc8Var.h0)));
-        }
-        this.n0 = false;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        int size3 = View.MeasureSpec.getSize(i);
-        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
-        setMeasuredDimension(size3, size4);
-        int Q = Q();
-        if (hl.M(20.0f) >= 0 && !hl.E && qc8Var.e0 != null && qc8Var.a0.getParent() == this) {
-            size4 -= qc8Var.e0.getEmojiPadding();
-            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, 1073741824);
-        }
-        int i3 = size4;
-        int i4 = makeMeasureSpec;
-        if (Q > hl.M(20.0f) && (vu3Var = qc8Var.e0) != null) {
-            this.n0 = true;
-            vu3Var.j();
-            this.n0 = false;
-        }
-        vu3 vu3Var2 = qc8Var.e0;
-        if (vu3Var2 != null && vu3Var2.e) {
-            qc8Var.fragmentView.setTranslationY(0.0f);
-            qc8Var.L.setTranslationY(0.0f);
-            qc8Var.O.setTranslationY(0.0f);
-        }
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                vu3 vu3Var3 = qc8Var.e0;
-                if (vu3Var3 != null && vu3Var3.l(childAt)) {
-                    if (!hl.E && !hl.P1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (hl.P1()) {
-                        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size3, 1073741824);
-                        if (hl.P1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec2, View.MeasureSpec.makeMeasureSpec(Math.min(hl.M(f), getPaddingTop() + (i3 - hl.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - hl.m), 1073741824));
-                    }
+            this.y = gl.M(14.0f) + ((this.F - this.w) / 2);
+            int M2 = gl.M(14.0f) + ((this.G - this.x) / 2);
+            this.E = M2;
+            if (this.f == -1.0f && this.h == -1.0f) {
+                if (this.H) {
+                    this.h = M2;
+                    this.f = this.y;
+                    this.d = this.w;
+                    this.e = this.x;
                 } else {
-                    measureChildWithMargins(childAt, i, 0, i4, 0);
+                    if (this.w > this.x) {
+                        this.h = M2;
+                        this.f = gl.M(14.0f) + ((this.F - i6) / 2);
+                        float f11 = this.x;
+                        this.d = f11;
+                        this.e = f11;
+                    } else {
+                        this.f = this.y;
+                        this.h = gl.M(14.0f) + ((this.G - i5) / 2);
+                        float f12 = this.w;
+                        this.d = f12;
+                        this.e = f12;
+                    }
                 }
+            } else {
+                float f13 = this.w;
+                this.f = (f4 * f13) + this.y;
+                float f14 = this.x;
+                this.h = (f7 * f14) + M2;
+                this.d = f8 * f13;
+                this.e = f9 * f14;
             }
+            invalidate();
         }
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.n0) {
-            return;
-        }
-        super.requestLayout();
     }
 }

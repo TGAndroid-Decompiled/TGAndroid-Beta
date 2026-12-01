@@ -1,40 +1,103 @@
 package defpackage;
-public final class kz1 {
-    public static final kz1 d;
-    public static final kz1 e;
-    public static final kz1[] f;
-    public final jz1 a;
-    public final jz1 b;
-    public final int c;
 
-    static {
-        jz1 jz1Var = jz1.a;
-        jz1 jz1Var2 = jz1.b;
-        kz1 kz1Var = new kz1("VOICE_TO_VIDEO", 0, jz1Var, jz1Var2, 2131624328);
-        d = kz1Var;
-        jz1 jz1Var3 = jz1.c;
-        jz1 jz1Var4 = jz1.d;
-        kz1 kz1Var2 = new kz1("STICKER_TO_KEYBOARD", 1, jz1Var3, jz1Var4, 2131624226);
-        jz1 jz1Var5 = jz1.e;
-        kz1 kz1Var3 = new kz1("SMILE_TO_KEYBOARD", 2, jz1Var5, jz1Var4, 2131624193);
-        kz1 kz1Var4 = new kz1("VIDEO_TO_VOICE", 3, jz1Var2, jz1Var, 2131624328);
-        e = kz1Var4;
-        kz1 kz1Var5 = new kz1("KEYBOARD_TO_STICKER", 4, jz1Var4, jz1Var3, 2131624076);
-        jz1 jz1Var6 = jz1.f;
-        f = new kz1[]{kz1Var, kz1Var2, kz1Var3, kz1Var4, kz1Var5, new kz1("KEYBOARD_TO_GIF", 5, jz1Var4, jz1Var6, 2131624074), new kz1("KEYBOARD_TO_SMILE", 6, jz1Var4, jz1Var5, 2131624075), new kz1("GIF_TO_KEYBOARD", 7, jz1Var6, jz1Var4, 2131624032), new kz1("GIF_TO_SMILE", 8, jz1Var6, jz1Var5, 2131624033), new kz1("SMILE_TO_GIF", 9, jz1Var5, jz1Var6, 2131624192), new kz1("SMILE_TO_STICKER", 10, jz1Var5, jz1Var3, 2131624194), new kz1("STICKER_TO_SMILE", 11, jz1Var3, jz1Var5, 2131624227)};
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class kz1 extends hh8 {
+    public boolean a;
+    public final rr6 b;
+    public final File c;
+    public final lz1 d;
+
+    public kz1(lz1 lz1Var, rr6 rr6Var, File file) {
+        this.d = lz1Var;
+        this.b = rr6Var;
+        this.c = file;
     }
 
-    public kz1(String str, int i, jz1 jz1Var, jz1 jz1Var2, int i2) {
-        this.a = jz1Var;
-        this.b = jz1Var2;
-        this.c = i2;
+    @Override
+    public final void F() {
+        if (!this.a) {
+            try {
+                this.c.delete();
+            } catch (Throwable unused) {
+            }
+        }
     }
 
-    public static kz1 valueOf(String str) {
-        return (kz1) Enum.valueOf(kz1.class, str);
+    @Override
+    public final void L(int i, pjc pjcVar, boolean z, int i2, int i3, boolean z2) {
+        String str;
+        z77 threadMessage;
+        u9a u9aVar;
+        String str2;
+        ov1 ov1Var;
+        ChatActivityEnterView chatActivityEnterView = this.d.g2;
+        dv1 dv1Var = chatActivityEnterView.K3;
+        if (dv1Var != null && (ov1Var = chatActivityEnterView.E3) != null && dv1Var.f) {
+            ov1Var.sc();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        ?? obj = new Object();
+        rr6 rr6Var = this.b;
+        if (!rr6Var.b && (str2 = rr6Var.h) != null) {
+            obj.c = str2;
+        } else {
+            String str3 = rr6Var.I;
+            if (str3 != null) {
+                obj.c = str3;
+            }
+        }
+        obj.e = rr6Var.c;
+        obj.p = rr6Var.d();
+        obj.o = rr6Var.b;
+        obj.q = rr6Var.i();
+        obj.z = rr6Var.m;
+        obj.A = rr6Var.P;
+        CharSequence charSequence = rr6Var.a;
+        if (charSequence != null) {
+            str = charSequence.toString();
+        } else {
+            str = null;
+        }
+        obj.d = str;
+        obj.i = rr6Var.n;
+        obj.j = rr6Var.r;
+        obj.h = rr6Var.x;
+        obj.k = pjcVar;
+        obj.r = true;
+        arrayList.add(obj);
+        rr6Var.e();
+        this.a = true;
+        boolean h = kca.h(obj.d);
+        k5 k5Var = chatActivityEnterView.S;
+        la7 la7Var = null;
+        long j = chatActivityEnterView.F3;
+        z77 z77Var = chatActivityEnterView.I3;
+        threadMessage = chatActivityEnterView.getThreadMessage();
+        dv1 dv1Var2 = chatActivityEnterView.K3;
+        z77 z77Var2 = chatActivityEnterView.O2;
+        ov1 ov1Var2 = chatActivityEnterView.E3;
+        if (ov1Var2 != null) {
+            u9aVar = ov1Var2.W6();
+        } else {
+            u9aVar = null;
+        }
+        long sendMonoForumPeerId = chatActivityEnterView.getSendMonoForumPeerId();
+        ov1 ov1Var3 = chatActivityEnterView.E3;
+        if (ov1Var3 != null) {
+            la7Var = ov1Var3.y5;
+        }
+        kca.W(k5Var, arrayList, j, z77Var, threadMessage, null, dv1Var2, false, false, z77Var2, null, z, i2, i3, h, null, u9aVar, 0L, false, 0L, sendMonoForumPeerId, la7Var, null, false);
+        mz1 mz1Var = chatActivityEnterView.O3;
+        if (mz1Var != null) {
+            mz1Var.w(null, true, i2, i3, 0L);
+        }
     }
 
-    public static kz1[] values() {
-        return (kz1[]) f.clone();
+    @Override
+    public final boolean h() {
+        return false;
     }
 }

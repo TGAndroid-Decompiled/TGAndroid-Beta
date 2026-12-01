@@ -1,43 +1,35 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class w08 {
-    public final Object a;
-    public final Object b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class w08 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final i18 b;
 
-    public w08(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public w08(i18 i18Var, byte b) {
+        this.a = b;
+        this.b = i18Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof w08)) {
-            return false;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        i18 i18Var = this.b;
+        switch (b) {
+            case 0:
+                i18Var.R1 = 0.0f;
+                i18Var.P1.setAlpha(1.0f);
+                i18Var.P1.setVisibility(8);
+                i18Var.P1.k();
+                return;
+            case 1:
+                i18Var.j2.setTranslationY(0.0f);
+                return;
+            default:
+                i18Var.m2 = false;
+                i18Var.j2.setTranslationY(0.0f);
+                i18Var.t0();
+                return;
         }
-        w08 w08Var = (w08) obj;
-        if (!Objects.equals(w08Var.a, this.a) || !Objects.equals(w08Var.b, this.b)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

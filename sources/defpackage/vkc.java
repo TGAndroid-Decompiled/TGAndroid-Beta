@@ -1,20 +1,38 @@
 package defpackage;
-public final class vkc {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final byte e;
+public final class vkc implements Runnable {
+    public final byte a;
+    public final thb b;
+    public final va3 c;
 
-    public vkc(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+    public vkc(thb thbVar, va3 va3Var, byte b) {
+        this.a = b;
+        this.b = thbVar;
+        this.c = va3Var;
     }
 
-    public final void a(android.view.View r7, java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vkc.a(android.view.View, java.lang.Object):void");
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                thb thbVar = this.b;
+                va3 va3Var = this.c;
+                String str = ghc.a;
+                kb3 kb3Var = ((t74) ((wkc) thbVar.c)).a.s;
+                tj U = kb3Var.U();
+                kb3Var.V(U, 1015, new gb3(U, va3Var, (byte) 24));
+                return;
+            default:
+                thb thbVar2 = this.b;
+                va3 va3Var2 = this.c;
+                synchronized (va3Var2) {
+                }
+                String str2 = ghc.a;
+                y74 y74Var = ((t74) ((wkc) thbVar2.c)).a;
+                kb3 kb3Var2 = y74Var.s;
+                tj R = kb3Var2.R((y27) kb3Var2.d.e);
+                kb3Var2.V(R, 1020, new ku2(R, va3Var2, (byte) 17));
+                y74Var.S = null;
+                return;
+        }
     }
 }

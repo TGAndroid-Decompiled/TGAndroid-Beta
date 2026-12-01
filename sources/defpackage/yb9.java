@@ -1,134 +1,142 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class yb9 implements jb9 {
-    public RecyclerView a;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public final xb9 k;
-    public int b = -1;
-    public final int j = hl.M(80.0f);
-    public final wk7 l = new wk7(this, (byte) 14);
+import android.content.Context;
+import android.database.Observable;
+import android.os.Trace;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.List;
+public abstract class yb9 {
+    public final zb9 a = new Observable();
+    public boolean b = false;
 
-    public yb9(xb9 xb9Var) {
-        this.k = xb9Var;
+    public void B(ac9 ac9Var) {
+        this.a.registerObserver(ac9Var);
     }
 
-    @Override
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        int i;
-        int i2;
-        View F = recyclerView.F(motionEvent.getX(), motionEvent.getY());
-        if (F != null) {
-            i = RecyclerView.S(F);
+    public final void C(boolean z) {
+        if (!this.a.a()) {
+            this.b = z;
         } else {
-            i = -1;
+            nmb.g("Cannot change whether this adapter has stable IDs while the adapter has registered observers.");
         }
-        float y = motionEvent.getY();
-        int action = motionEvent.getAction();
-        xb9 xb9Var = this.k;
-        wk7 wk7Var = this.l;
-        if (action != 1) {
-            if (action == 2) {
-                if (this.j > -1) {
-                    if (y >= 0.0f && y <= this.d) {
-                        this.h = false;
-                        if (!this.g) {
-                            this.g = true;
-                            hl.r(wk7Var);
-                            hl.d3(wk7Var);
-                        }
-                        this.i = ((int) (this.d - (y - 0.0f))) / 2;
-                    } else if (y >= this.e && y <= this.f) {
-                        this.g = false;
-                        if (!this.h) {
-                            this.h = true;
-                            hl.r(wk7Var);
-                            hl.d3(wk7Var);
-                        }
-                        this.i = ((int) ((y + this.f) - (this.e + i2))) / 2;
-                    } else if (this.g || this.h) {
-                        hl.r(wk7Var);
-                        this.g = false;
-                        this.h = false;
-                    }
-                }
-                if (i != -1 && this.b != i) {
-                    this.b = i;
-                    xb9Var.k0(F, !xb9Var.q0(i));
-                    return;
-                }
-                return;
+    }
+
+    public final vc9 a(ViewGroup viewGroup, int i) {
+        try {
+            int i2 = n6c.a;
+            Trace.beginSection("RV CreateView");
+            vc9 x = x(viewGroup, i);
+            if (x.a.getParent() == null) {
+                x.f = i;
+                Trace.endSection();
+                return x;
             }
-            return;
+            throw new IllegalStateException("ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)");
+        } catch (Throwable th) {
+            int i3 = n6c.a;
+            Trace.endSection();
+            throw th;
         }
-        this.c = false;
-        this.g = false;
-        this.h = false;
-        hl.r(wk7Var);
-        xb9Var.s(false);
     }
 
-    @Override
-    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        if (recyclerView.getAdapter() != null && recyclerView.getAdapter().b() != 0) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (this.c && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            this.a = recyclerView;
-            int i = this.j;
-            if (i > -1) {
-                this.d = i;
-                this.e = recyclerView.getMeasuredHeight() - i;
-                this.f = recyclerView.getMeasuredHeight();
-            }
-        }
-        if (z2 && motionEvent.getAction() == 1) {
-            this.c = false;
-            this.g = false;
-            this.h = false;
-            hl.r(this.l);
-            this.k.s(false);
-        }
-        return z2;
+    public int b() {
+        return 14;
     }
 
-    public final void d(int i, View view, boolean z) {
-        if (this.c) {
-            return;
-        }
-        this.b = -1;
-        hl.r(this.l);
-        this.g = false;
-        this.h = false;
-        xb9 xb9Var = this.k;
-        if (!xb9Var.w(i)) {
-            this.c = false;
-            return;
-        }
-        xb9Var.s(true);
-        xb9Var.k0(view, z);
-        this.c = true;
-        this.b = i;
+    public long c(int i) {
+        return -1L;
     }
 
-    @Override
-    public final void c(boolean z) {
+    public int d(int i) {
+        return 0;
+    }
+
+    public int e() {
+        return b();
+    }
+
+    public void f() {
+        this.a.b();
+    }
+
+    public void g(int i) {
+        this.a.d(i, 1, null);
+    }
+
+    public final void h(int i, Object obj) {
+        this.a.d(i, 1, obj);
+    }
+
+    public void i(int i) {
+        this.a.e(i, 1);
+    }
+
+    public void j(int i, int i2) {
+        this.a.c(i, i2);
+    }
+
+    public void l(int i, int i2) {
+        this.a.d(i, i2, null);
+    }
+
+    public void n(int i, int i2, Object obj) {
+        this.a.d(i, i2, obj);
+    }
+
+    public void p(int i, int i2) {
+        this.a.e(i, i2);
+    }
+
+    public void q(int i, int i2) {
+        this.a.f(i, i2);
+    }
+
+    public void s(int i) {
+        this.a.f(i, 1);
+    }
+
+    public void v(vc9 vc9Var, int i, List list) {
+        t(vc9Var, i);
+    }
+
+    public vc9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        ?? linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setPadding(gl.M(16.0f), gl.M(8.0f), gl.M(16.0f), gl.M(8.0f));
+        wb wbVar = new wb(context, (byte) 13);
+        linearLayout.b = wbVar;
+        kr7.i(wbVar);
+        wbVar.setTextSize(1, 16.0f);
+        int i2 = zsb.G6;
+        xtb.X(wbVar, i2, null);
+        wbVar.setTag(Integer.valueOf(i2));
+        wbVar.setMaxLines(2);
+        wbVar.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(wbVar, rxe.q(-1, -2, 1.0f, 16, 0, 0, gl.M(8.0f), 0));
+        TextView textView = new TextView(context);
+        linearLayout.a = textView;
+        textView.setTextSize(1, 14.0f);
+        int i3 = zsb.y6;
+        xtb.X(textView, i3, null);
+        textView.setTag(Integer.valueOf(i3));
+        linearLayout.addView(textView, rxe.p(-2, -2, 0.0f, 16));
+        linearLayout.setLayoutParams(new hc9(-1, -2));
+        return new vc9(linearLayout);
+    }
+
+    public void A(vc9 vc9Var) {
+    }
+
+    public void y(vc9 vc9Var) {
+    }
+
+    public void z(vc9 vc9Var) {
+    }
+
+    public void t(vc9 vc9Var, int i) {
     }
 }

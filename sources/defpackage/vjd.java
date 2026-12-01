@@ -1,3 +1,5 @@
 package defpackage;
-public final class vjd extends k8d {
+
+import android.os.IInterface;
+public interface vjd extends IInterface {
 }

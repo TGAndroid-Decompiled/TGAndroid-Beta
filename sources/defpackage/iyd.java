@@ -1,32 +1,17 @@
 package defpackage;
+public final class iyd implements dv7 {
+    public static final iyd a = new Object();
 
-import java.util.Arrays;
-public final class iyd {
-    public final f2f a;
-    public final Boolean b;
-    public final q6f c;
-
-    public iyd(jwd jwdVar) {
-        this.a = (f2f) jwdVar.b;
-        this.b = (Boolean) jwdVar.c;
-        this.c = (q6f) jwdVar.d;
+    static {
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        if (!(obj instanceof iyd)) {
-            return false;
-        }
-        iyd iydVar = (iyd) obj;
-        if (nze.a(this.a, iydVar.a) && nze.a(this.b, iydVar.b) && nze.a(null, null) && nze.a(this.c, iydVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw new ClassCastException();
     }
 }

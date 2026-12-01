@@ -1,61 +1,28 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
-import org.telegram.ui.SecretMediaViewer;
-public final class t1a extends AnimatorListenerAdapter {
-    public final byte a;
-    public final tf8 b;
+import android.app.Activity;
+import java.util.ArrayList;
+public final class t1a extends ql3 {
+    public final fk3 l0;
 
-    public t1a(tf8 tf8Var, byte b) {
-        this.a = b;
-        this.b = tf8Var;
+    public t1a(fk3 fk3Var, qb9 qb9Var, Activity activity, int i, int i2) {
+        super(qb9Var, activity, i, i2, false, null);
+        this.l0 = fk3Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        tf8 tf8Var = this.b;
-        switch (b) {
-            case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) tf8Var.b;
-                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
-                qf8 qf8Var = secretMediaViewer.Z;
-                qf8Var.l0 = false;
-                if (qf8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) qf8Var.o0.getLayoutParams()).topMargin = qf8Var.m0;
-                    qf8Var.m0 = -1;
-                    qf8Var.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                ((SecretMediaViewer) tf8Var.b).Y.setTranslationY(0.0f);
-                return;
+    public final void O(boolean z) {
+        boolean z2;
+        ArrayList arrayList;
+        super.O(z);
+        s1a s1aVar = this.l0.o0;
+        if (!this.c0 && !this.d0 && (arrayList = this.W) != null && arrayList.isEmpty()) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                qf8 qf8Var = ((SecretMediaViewer) this.b.b).Z;
-                Method method = qf8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(qf8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        ed4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
+        s1aVar.e(z2, z);
+        s1aVar.d.setText(ue6.M0(2131747890, null));
+        s1aVar.e.setVisibility(8);
     }
 }

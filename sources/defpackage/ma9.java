@@ -1,198 +1,108 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import android.view.View;
-import j$.util.Objects;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
 import java.util.ArrayList;
-public abstract class ma9 extends z99 {
-    public SparseIntArray c;
-    public SparseIntArray d;
-    public SparseIntArray e;
-    public int f;
-    public int h;
-    public final ArrayList n = new ArrayList();
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+public final class ma9 implements h66 {
+    public final byte a;
+    public final Object b;
 
-    public ma9() {
-        L();
+    public ma9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean D(ub9 ub9Var) {
-        int b = ub9Var.b();
-        return V(S(b), Q(b), ub9Var);
-    }
-
-    public final void L() {
-        SparseIntArray sparseIntArray = this.d;
-        if (sparseIntArray == null) {
-            this.d = new SparseIntArray();
-            this.c = new SparseIntArray();
-            this.e = new SparseIntArray();
-        } else {
-            sparseIntArray.clear();
-            this.c.clear();
-            this.e.clear();
+    public final void b(k66 k66Var, a66 a66Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ly9 ly9Var = (ly9) obj;
+                if (a66Var == a66.ON_CREATE) {
+                    k66Var.m().b(this);
+                    Bundle c = ly9Var.g().c("androidx.savedstate.Restarter");
+                    if (c != null) {
+                        ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
+                        if (stringArrayList != null) {
+                            int size = stringArrayList.size();
+                            int i = 0;
+                            while (i < size) {
+                                String str = stringArrayList.get(i);
+                                i++;
+                                String str2 = str;
+                                try {
+                                    Class<? extends U> asSubclass = Class.forName(str2, false, ma9.class.getClassLoader()).asSubclass(jy9.class);
+                                    asSubclass.getClass();
+                                    try {
+                                        Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
+                                        declaredConstructor.setAccessible(true);
+                                        try {
+                                            Object newInstance = declaredConstructor.newInstance(null);
+                                            newInstance.getClass();
+                                            jy9 jy9Var = (jy9) newInstance;
+                                            if (ly9Var instanceof smc) {
+                                                rmc f = ((smc) ly9Var).f();
+                                                no g = ly9Var.g();
+                                                f.getClass();
+                                                LinkedHashMap linkedHashMap = f.a;
+                                                Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
+                                                while (it.hasNext()) {
+                                                    String str3 = (String) it.next();
+                                                    str3.getClass();
+                                                    nmc nmcVar = (nmc) linkedHashMap.get(str3);
+                                                    nmcVar.getClass();
+                                                    yxe.a(nmcVar, g, ly9Var.m());
+                                                }
+                                                if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
+                                                    g.g();
+                                                }
+                                            } else {
+                                                nmb.g("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
+                                                return;
+                                            }
+                                        } catch (Exception e) {
+                                            hic.g(m00.i("Failed to instantiate ", str2), e);
+                                            return;
+                                        }
+                                    } catch (NoSuchMethodException e2) {
+                                        throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
+                                    }
+                                } catch (ClassNotFoundException e3) {
+                                    hic.g(rw6.o("Class ", str2, " wasn't found"), e3);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                        nmb.g("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
+                        return;
+                    }
+                    return;
+                }
+                h27.c("Next event must be ON_CREATE");
+                return;
+            case 1:
+                tw4[] tw4VarArr = (tw4[]) obj;
+                if (tw4VarArr.length <= 0) {
+                    if (tw4VarArr.length <= 0) {
+                        return;
+                    }
+                    tw4 tw4Var = tw4VarArr[0];
+                    throw null;
+                }
+                tw4 tw4Var2 = tw4VarArr[0];
+                throw null;
+            default:
+                if (a66Var == a66.ON_CREATE) {
+                    k66Var.m().b(this);
+                    ((gy9) obj).a();
+                    return;
+                }
+                throw new IllegalStateException(("Next event must be ON_CREATE, it was " + a66Var).toString());
         }
-        this.h = -1;
-        this.f = -1;
-    }
-
-    public abstract int M(int i);
-
-    public int N(int i, int i2) {
-        return Objects.hash(Integer.valueOf((-49612) * i), O(i, i2));
-    }
-
-    public Object O(int i, int i2) {
-        return null;
-    }
-
-    public int P(int i, int i2) {
-        if (i == 0) {
-            return 1;
-        }
-        if (i == 2) {
-            return 2;
-        }
-        return 0;
-    }
-
-    public final int Q(int i) {
-        int i2 = this.c.get(i, Integer.MAX_VALUE);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
-        }
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i3) {
-            int U = U(i4) + i5;
-            if (i >= i5 && i < U) {
-                int i6 = i - i5;
-                this.c.put(i, i6);
-                return i6;
-            }
-            i4++;
-            i5 = U;
-        }
-        return -1;
-    }
-
-    public int R() {
-        return 3;
-    }
-
-    public final int S(int i) {
-        int i2 = this.d.get(i, Integer.MAX_VALUE);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
-        }
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i3) {
-            int U = U(i4) + i5;
-            if (i >= i5 && i < U) {
-                this.d.put(i, i4);
-                return i4;
-            }
-            i4++;
-            i5 = U;
-        }
-        return -1;
-    }
-
-    public View T(int i, View view) {
-        return null;
-    }
-
-    public final int U(int i) {
-        int i2 = this.e.get(i, Integer.MAX_VALUE);
-        if (i2 != Integer.MAX_VALUE) {
-            return i2;
-        }
-        int M = M(i);
-        this.e.put(i, M);
-        return M;
-    }
-
-    public boolean V(int i, int i2, ub9 ub9Var) {
-        int i3 = ub9Var.f;
-        if (i3 == 1 || i3 == 4) {
-            return true;
-        }
-        return false;
-    }
-
-    public abstract void W(int i, int i2, ub9 ub9Var);
-
-    public final void X(boolean z) {
-        ArrayList arrayList = this.n;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        L();
-        arrayList.clear();
-        int i = this.f;
-        if (i < 0) {
-            i = R();
-            this.f = i;
-        }
-        for (int i2 = 0; i2 < i; i2++) {
-            int U = U(i2);
-            for (int i3 = 0; i3 < U; i3++) {
-                arrayList.add(Integer.valueOf(N(i2, i3)));
-            }
-        }
-        if (z) {
-            g18.a(new p52(this, arrayList2, (byte) 4), true).c(this);
-        } else {
-            super.f();
-        }
-    }
-
-    @Override
-    public final int b() {
-        int i = this.h;
-        if (i >= 0) {
-            return i;
-        }
-        int i2 = 0;
-        this.h = 0;
-        int i3 = this.f;
-        if (i3 < 0) {
-            i3 = R();
-            this.f = i3;
-        }
-        while (true) {
-            int i4 = this.h;
-            if (i2 < i3) {
-                this.h = U(i2) + i4;
-                i2++;
-            } else {
-                return i4;
-            }
-        }
-    }
-
-    @Override
-    public final int d(int i) {
-        return P(S(i), Q(i));
-    }
-
-    @Override
-    public void f() {
-        X(false);
-    }
-
-    @Override
-    public final void t(ub9 ub9Var, int i) {
-        W(S(i), Q(i), ub9Var);
     }
 }

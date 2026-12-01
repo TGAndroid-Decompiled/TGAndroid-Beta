@@ -1,65 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
-public final class vi extends ecc {
-    public final byte e;
-    public Object f;
+import android.content.Context;
+public final class vi extends lu7 {
+    public final int[] z0;
 
-    public vi(Object obj, byte b) {
-        super("@stickers", (pqb) null);
-        this.e = b;
-        this.f = obj;
+    public vi(Context context, vsb vsbVar, int[] iArr) {
+        super(context, vsbVar);
+        this.z0 = iArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        switch (this.e) {
-            case 0:
-                ((e) this.f).dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 1:
-                pf5 pf5Var = ((nf5) this.f).d;
-                i = ((e) pf5Var).currentAccount;
-                ef7.s1(i).H3("stickers", pf5Var, 1, null);
-                return;
-            case 2:
-                ((r38) this.f).a.dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 3:
-                StickersActivity stickersActivity = (StickersActivity) this.f;
-                ef7.s1(StickersActivity.a0(stickersActivity)).H3("stickers", stickersActivity, 3, null);
-                return;
-            case 4:
-                p8b p8bVar = (p8b) this.f;
-                ef7.s1(p8bVar.a).H3(getURL(), p8bVar.F1, 1, null);
-                p8bVar.dismiss();
-                return;
-            default:
-                hl.g(getURL());
-                e31.b0((o41) this.f).k(false).j();
-                return;
+    public final CharSequence d(int i) {
+        int i2 = this.z0[i];
+        if (i2 == 0) {
+            return ue6.M0(2131748053, null);
         }
-    }
-
-    public vi(Object obj, String str, byte b) {
-        super(str, (pqb) null);
-        this.e = b;
-        this.f = obj;
-    }
-
-    public vi(String str, pqb pqbVar) {
-        super(str, pqbVar);
-        this.e = (byte) 5;
-    }
-
-    public vi(String str, e eVar) {
-        super(str, (pqb) null);
-        this.e = (byte) 0;
-        this.f = eVar;
+        if (i2 < 60) {
+            return ue6.G(i2, "Minutes", new Object[0]);
+        }
+        if (i2 < 1440) {
+            return ue6.G(i2 / 60, "Hours", new Object[0]);
+        }
+        if (i2 < 10080) {
+            return ue6.G(i2 / 1440, "Days", new Object[0]);
+        }
+        if (i2 < 44640) {
+            return ue6.G(i2 / 10080, "Weeks", new Object[0]);
+        }
+        if (i2 < 525600) {
+            return ue6.G(i2 / 44640, "Months", new Object[0]);
+        }
+        return ue6.G(i2 / 525600, "Years", new Object[0]);
     }
 }

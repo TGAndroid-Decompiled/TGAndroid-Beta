@@ -1,140 +1,100 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class nn2 extends FrameLayout {
-    public final ImageView a;
-    public final hn b;
-    public final Paint c;
-    public final Paint d;
-    public boolean e;
-    public int f;
-    public float h;
-    public ValueAnimator n;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+public final class nn2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public float c;
+    public final vn2 d;
 
-    public nn2(Context context, cl0 cl0Var) {
+    public nn2(vn2 vn2Var, Context context) {
         super(context);
+        this.d = vn2Var;
+        this.a = new Paint(1);
         Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.h = 1.0f;
-        c3f.a(this);
-        hn hnVar = new hn(false, true, true);
-        this.b = hnVar;
-        hnVar.u(-9866632);
-        hnVar.w(hl.M(9.0f));
-        hnVar.setCallback(this);
-        hnVar.x(hl.o1("fonts/num.otf"));
-        hnVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        FrameLayout frameLayout = new FrameLayout(context);
-        qhb qhbVar = new qhb();
-        qhbVar.a = cl0Var;
-        qhbVar.a();
-        qhbVar.g.setColor(-14670806);
-        qhbVar.invalidateSelf();
-        qhbVar.f = hl.M(1.0f);
-        frameLayout.setBackground(qhbVar);
-        addView(frameLayout, rwe.e(40, 40, 17));
-        ImageView k = se4.k(context, 2131231785);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(k, rwe.e(20, 20, 17));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setImageResource(2131231786);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, rwe.e(20, 20, 17));
-        imageView.setPivotX(hl.M(10.27f));
-        imageView.setPivotY(hl.M(9.58f));
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(gl.M(3.0f));
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z2 && this.e == z) {
-            return;
-        }
-        this.e = z;
-        float f = 180.0f;
-        ImageView imageView = this.a;
-        if (z2) {
-            ViewPropertyAnimator animate = imageView.animate();
-            if (z) {
-                f = 0.0f;
-            }
-            tn8.t(animate.rotation(f), v43.h, 420L);
-            return;
-        }
-        if (z) {
-            f = 0.0f;
-        }
-        imageView.setRotation(f);
+    public final void a() {
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.l1}, (float[]) null, Shader.TileMode.CLAMP));
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        super.dispatchDraw(canvas);
-        float f = this.h;
-        hn hnVar = this.b;
-        float i = hnVar.i() * f;
-        float max = Math.max(hl.M(12.0f), hnVar.c() + hl.M(6.0f));
-        canvas.save();
-        RectF rectF = hl.P;
-        rectF.set(getWidth() - max, 0.0f, getWidth(), hl.M(13.0f));
-        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
-        rectF.inset(-hl.M(2.0f), -hl.M(2.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
-        rectF.set(getWidth() - max, 0.0f, getWidth(), hl.M(13.0f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
-        canvas.translate(((max - hnVar.c()) / 2.0f) + rectF.left, hl.M(7.0f));
-        hnVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public void setCount(int i) {
-        String E;
-        if (i <= 0) {
-            E = "";
-        } else {
-            E = xd6.E(i, ',');
-        }
-        this.b.t(E, true, true);
-        if (this.f != i) {
-            ValueAnimator valueAnimator = this.n;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.n = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.n = ofFloat;
-            ofFloat.addUpdateListener(new dz1(this, (byte) 14));
-            this.n.addListener(new mn2(this, (byte) 0));
-            b00.o(2.5f, this.n);
-            this.n.setDuration(200L);
-            this.n.start();
-            this.f = i;
-        }
+    public final void b(float f) {
+        float M = gl.M(6.0f);
+        float a = xye.a(((f - M) + (gl.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        this.c = a;
+        vn2 vn2Var = this.d;
+        vn2Var.z0(yn2.o(vn2Var.l1, (int) (a * 255.0f)), 1);
         invalidate();
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.b && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void onDraw(Canvas canvas) {
+        Path path;
+        Path path2;
+        Path path3;
+        super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float M = gl.M(6.0f);
+        RectF rectF = gl.P;
+        float f = height - M;
+        float f2 = height + M;
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.save();
+        vn2 vn2Var = this.d;
+        path = vn2Var.k1;
+        path.rewind();
+        path2 = vn2Var.k1;
+        path2.addRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), Path.Direction.CW);
+        path3 = vn2Var.k1;
+        canvas.clipPath(path3);
+        kz7.F1(canvas, rectF, gl.M(6.0f));
+        canvas.restore();
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), this.a);
+        float M2 = gl.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        kz7.G1(max, height, strokeWidth, yn2.o(vn2Var.l1, (int) (this.c * 255.0f)), canvas);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked == 3) {
+                        getParent().requestDisallowInterceptTouchEvent(false);
+                    }
+                }
+            } else {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+            return true;
         }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
         return true;
     }
 }

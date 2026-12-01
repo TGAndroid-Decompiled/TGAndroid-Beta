@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class fhb extends ehb {
+
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface fhb {
+    void l(Canvas canvas, RectF rectF, float f);
 }

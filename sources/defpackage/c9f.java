@@ -1,46 +1,43 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 import java.util.ArrayList;
-import java.util.Arrays;
-public final class c9f extends c4 {
-    public static final Parcelable.Creator<c9f> CREATOR = new i9f((byte) 6);
-    public final int a;
-    public final Bundle b;
+public final class c9f extends i33 {
+    public final byte b;
 
-    public c9f(int i, Bundle bundle) {
-        this.a = i;
-        this.b = bundle;
-    }
-
-    public final boolean equals(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c9f.equals(java.lang.Object):boolean");
-    }
-
-    public final int hashCode() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(Integer.valueOf(this.a));
-        Bundle bundle = this.b;
-        if (bundle != null) {
-            for (String str : bundle.keySet()) {
-                arrayList.add(str);
-                String string = bundle.getString(str);
-                if (string != null) {
-                    arrayList.add(string);
-                }
-            }
-        }
-        return Arrays.hashCode(arrayList.toArray(new Object[0]));
+    public c9f(byte b) {
+        super((byte) 4);
+        this.b = b;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u2f.b(parcel, 2, this.b);
-        u2f.s(parcel, r);
+    public final Object a(Object obj) {
+        switch (this.b) {
+            case 0:
+                m6f m6fVar = (m6f) obj;
+                uj7 c = uj7.c();
+                return new y7f(c.b(), (hoa) c.a(hoa.class), new e7f(uj7.c().b(), m6fVar), m6fVar.a);
+            case 1:
+                uj7 c2 = uj7.c();
+                return new kbf(c2.b(), (hoa) c2.a(hoa.class), new bbf(uj7.c().b(), (paf) obj));
+            case 2:
+                uj7 c3 = uj7.c();
+                return new eef(c3.b(), (hoa) c3.a(hoa.class), new tdf(uj7.c().b(), (mdf) obj));
+            case 3:
+                uj7 c4 = uj7.c();
+                Context b = uj7.c().b();
+                ArrayList arrayList = new ArrayList();
+                ((omf) obj).getClass();
+                Object obj2 = new Object();
+                c61 c61Var = c61.e;
+                hac.b(b);
+                hac.a().c(c61Var);
+                c61.d.contains(new v44("json"));
+                arrayList.add(obj2);
+                return new lnf(c4.b(), (hoa) c4.a(hoa.class));
+            default:
+                uj7 c5 = uj7.c();
+                return new wof(c5.b(), (hoa) c5.a(hoa.class), new rof(uj7.c().b(), (kof) obj));
+        }
     }
 }

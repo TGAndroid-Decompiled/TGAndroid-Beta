@@ -1,161 +1,140 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.util.Log;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
-public final class rc3 implements oo6 {
-    public static rc3 h;
-    public boolean a;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public Object f;
+import android.net.Uri;
+import android.os.SystemClock;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class rc3 {
+    public final qk5 a;
+    public final HashMap b;
+    public final boolean c;
+    public final sc3 d;
 
-    public rc3() {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = new vkb(this);
-    }
-
-    public static rc3 b() {
-        rc3 rc3Var = h;
-        if (rc3Var == null) {
-            rc3 rc3Var2 = new rc3();
-            h = rc3Var2;
-            return rc3Var2;
+    public rc3(sc3 sc3Var, qk5 qk5Var, boolean z) {
+        this.d = sc3Var;
+        this.a = qk5Var;
+        HashMap hashMap = new HashMap();
+        vec n = qk5Var.a().n();
+        while (n.hasNext()) {
+            String str = (String) n.next();
+            Uri uri = (Uri) qk5Var.b.get(str);
+            uri.getClass();
+            hashMap.put(uri, new qc3(this.d, uri, str));
         }
-        return rc3Var;
+        this.b = hashMap;
+        this.c = z;
     }
 
-    public static void e(String str) {
-        Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
-    }
-
-    public final wh8 a() {
-        ArrayList arrayList = (ArrayList) this.c;
-        for (int i = 0; i < arrayList.size(); i++) {
-            wh8 wh8Var = (wh8) arrayList.get(i);
-            if (wh8Var.g()) {
-                return wh8Var;
+    public final boolean a(long j, Uri uri, String str) {
+        Uri uri2;
+        HashMap hashMap = this.b;
+        u1f.p(hashMap.containsKey(uri));
+        qc3 qc3Var = (qc3) hashMap.get(uri);
+        qc3Var.getClass();
+        qc3Var.r = SystemClock.elapsedRealtime() + j;
+        sc3 sc3Var = this.d;
+        uj5 uj5Var = sc3Var.y;
+        if (((uj5Var == null || !uj5Var.k || str != null) && f(str, false)) || ((uri2 = sc3Var.I) != null && !uri.equals(uri2))) {
+            return true;
+        }
+        or5 or5Var = sc3Var.E;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        for (int i = 0; i < or5Var.size(); i++) {
+            Uri b = ((qk5) or5Var.get(i)).b();
+            rc3 rc3Var = (rc3) sc3Var.d.get(b);
+            rc3Var.getClass();
+            if (!rc3Var.c(elapsedRealtime, b)) {
+                sc3Var.I = b;
+                rc3Var.d(b, sc3Var.d(b));
+                return true;
             }
         }
-        return null;
+        return false;
     }
 
-    @Override
-    public final void c(yi8 yi8Var) {
-        oo6 oo6Var = (oo6) this.f;
-        if (oo6Var != null) {
-            oo6Var.c(yi8Var);
-            yi8Var = ((oo6) this.f).f();
+    public final fk5 b(Uri uri) {
+        HashMap hashMap = this.b;
+        u1f.p(hashMap.containsKey(uri));
+        qc3 qc3Var = (qc3) hashMap.get(uri);
+        qc3Var.getClass();
+        return qc3Var.e;
+    }
+
+    public final boolean c(long j, Uri uri) {
+        HashMap hashMap = this.b;
+        u1f.p(hashMap.containsKey(uri));
+        qc3 qc3Var = (qc3) hashMap.get(uri);
+        qc3Var.getClass();
+        if (j <= qc3Var.r) {
+            return true;
         }
-        ((jf2) this.c).c(yi8Var);
+        return false;
     }
 
-    public final void d() {
-        ((vkb) this.e).j();
+    public final void d(Uri uri, Uri uri2) {
+        HashMap hashMap = this.b;
+        u1f.p(hashMap.containsKey(uri));
+        qc3 qc3Var = (qc3) hashMap.get(uri);
+        qc3Var.getClass();
+        qc3Var.c(uri2);
     }
 
-    @Override
-    public final yi8 f() {
-        oo6 oo6Var = (oo6) this.f;
-        if (oo6Var != null) {
-            return oo6Var.f();
+    public final void e(Uri uri, boolean z) {
+        Uri uri2;
+        HashMap hashMap = this.b;
+        u1f.p(hashMap.containsKey(uri));
+        qc3 qc3Var = (qc3) hashMap.get(uri);
+        qc3Var.getClass();
+        if (z) {
+            uri2 = qc3Var.a();
+        } else {
+            uri2 = qc3Var.a;
         }
-        return (yi8) ((jf2) this.c).e;
+        qc3Var.c(uri2);
     }
 
-    @Override
-    public final long g() {
-        if (this.a) {
-            return ((jf2) this.c).g();
-        }
-        oo6 oo6Var = (oo6) this.f;
-        oo6Var.getClass();
-        return oo6Var.g();
-    }
-
-    @Override
-    public final boolean h() {
-        if (this.a) {
-            return false;
-        }
-        oo6 oo6Var = (oo6) this.f;
-        oo6Var.getClass();
-        return oo6Var.h();
-    }
-
-    public final void i(vg0 vg0Var) {
-        oo6 oo6Var;
-        oo6 k = vg0Var.k();
-        if (k != null && k != (oo6Var = (oo6) this.f)) {
-            if (oo6Var == null) {
-                this.f = k;
-                this.e = vg0Var;
-                k.c((yi8) ((jf2) this.c).e);
-                return;
-            }
-            throw new p64(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
-        }
-    }
-
-    public final void j(wh8 wh8Var, int i) {
-        e("dismissed, prevState=" + i);
-        ((ArrayList) this.c).remove(wh8Var);
-        vkb vkbVar = (vkb) this.e;
-        if (wh8Var == vkbVar.e) {
-            vkbVar.e = null;
-        }
-        if (wh8Var == vkbVar.f) {
-            xh8 xh8Var = vkbVar.g;
-            View view = vkbVar.h;
-            vkbVar.f = null;
-            vkbVar.g = null;
-            vkbVar.h = null;
-            ykb ykbVar = vkbVar.c;
-            if (ykbVar != null) {
-                ykbVar.a(null, null);
-            }
-            if (xh8Var != null) {
-                SurfaceTexture surfaceTexture = xh8Var.a;
-                xh8Var.a = null;
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
+    public final boolean f(String str, boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        qk5 qk5Var = this.a;
+        HashMap hashMap = this.b;
+        if (str != null) {
+            for (qc3 qc3Var : hashMap.values()) {
+                if (qc3Var.b.contains(str)) {
+                    qc3Var.r = 0L;
                 }
             }
-            if (view != null) {
-                wh8Var.a.K(view);
-            }
-            LaunchActivity launchActivity = vkbVar.b;
-            if (launchActivity != null && vkbVar.i && hl.G1(launchActivity)) {
-                vkbVar.b.moveTaskToBack(false);
-            }
-            vkbVar.i = false;
-            j46 j46Var = vkbVar.d;
-            if (j46Var != null) {
-                j46Var.b(false);
+        } else {
+            Iterator it = hashMap.values().iterator();
+            while (true) {
+                if (it.hasNext()) {
+                    qc3 qc3Var2 = (qc3) it.next();
+                    if (!qc3Var2.b.contains(qk5Var.d) && elapsedRealtime > qc3Var2.r) {
+                        str = (String) qc3Var2.b.iterator().next();
+                        break;
+                    }
+                } else {
+                    str = null;
+                    break;
+                }
             }
         }
-        d();
-    }
-
-    public final wh8 k(th8 th8Var) {
-        wh8 wh8Var = new wh8(this, th8Var);
-        ((ArrayList) this.c).add(wh8Var);
-        e("register " + th8Var);
-        d();
-        return wh8Var;
-    }
-
-    public rc3(n74 n74Var, skb skbVar) {
-        this.d = n74Var;
-        ?? obj = new Object();
-        obj.d = skbVar;
-        obj.e = yi8.d;
-        this.c = obj;
-        this.a = true;
+        if (str == null) {
+            return false;
+        }
+        Uri b = qk5Var.b();
+        u1f.p(qk5Var.b.containsKey(str));
+        qk5Var.d = str;
+        Uri b2 = qk5Var.b();
+        sc3 sc3Var = this.d;
+        if (b.equals(sc3Var.I)) {
+            sc3Var.h(b2, z);
+        }
+        qc3 qc3Var3 = (qc3) hashMap.get(b);
+        qc3Var3.getClass();
+        qc3 qc3Var4 = (qc3) hashMap.get(b2);
+        qc3Var4.getClass();
+        qc3Var4.x = qc3Var3.x;
+        qc3Var3.x = false;
+        return true;
     }
 }

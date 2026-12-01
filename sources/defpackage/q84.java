@@ -1,22 +1,68 @@
 package defpackage;
-public interface q84 extends l73 {
-    void b(int i, int i2, byte[] bArr);
 
-    boolean c(byte[] bArr, int i, int i2, boolean z);
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class q84 extends LinearLayout {
+    public final ImageView a;
+    public final t96 b;
+    public final t96 c;
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    public q84(int i, vsb vsbVar, Context context) {
+        super(context);
+        float f;
+        float f2;
+        setOrientation(0);
+        if (i == 1) {
+            f = 11.0f;
+        } else {
+            f = 32.0f;
+        }
+        int M = gl.M(f);
+        int M2 = gl.M(i == 1 ? 11.0f : 32.0f);
+        if (i == 1) {
+            f2 = 8.0f;
+        } else {
+            f2 = 12.0f;
+        }
+        setPadding(M, 0, M2, gl.M(f2));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        int i2 = zsb.G6;
+        xtb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, rxe.t(24, 24, 51, 0, 6, 16, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        t96 t96Var = new t96(context, null);
+        this.b = t96Var;
+        t96Var.setTypeface(gl.o());
+        t96Var.setTextSize(1, 14.0f);
+        xtb.X(t96Var, i2, vsbVar);
+        int i3 = zsb.Xc;
+        xtb.G(t96Var, i3, vsbVar);
+        linearLayout.addView(t96Var, rxe.t(-1, -2, 7, 0, 0, 0, 3));
+        t96 t96Var2 = new t96(context, null);
+        this.c = t96Var2;
+        t96Var2.setTextSize(1, 14.0f);
+        xtb.X(t96Var2, zsb.z6, vsbVar);
+        xtb.G(t96Var2, i3, vsbVar);
+        linearLayout.addView(t96Var2, rxe.r(-1, -2, 7));
+        addView(linearLayout, rxe.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
+    }
 
-    long e();
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.a.setImageResource(i);
+        this.b.setText(charSequence);
+        this.c.setText(charSequence2);
+    }
 
-    void g(int i);
+    public void setSubtitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
 
-    long getLength();
-
-    long getPosition();
-
-    void h();
-
-    void i(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    public void setTitle(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 }

@@ -1,19 +1,94 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class v9d extends z8d {
+import java.util.Iterator;
+import java.util.Set;
+public final class v9d extends q9d implements Set, j$.util.Set {
+    public static final Object[] w;
+    public static final v9d x;
+    public transient u9d n;
+    public final transient Object[] r;
+    public final transient Object[] s;
+
+    static {
+        Object[] objArr = new Object[0];
+        w = objArr;
+        x = new v9d(objArr, objArr);
+    }
+
+    public v9d(Object[] objArr, Object[] objArr2) {
+        super((byte) 0);
+        this.r = objArr;
+        this.s = objArr2;
+    }
+
     @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            e9d.b(parcel);
-            b((Bundle) e9d.a(parcel));
-            return true;
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            int length = this.s.length;
+            return false;
         }
         return false;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (set.size() == 0) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final int i() {
+        return 0;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        u9d u9dVar = this.n;
+        if (u9dVar == null) {
+            r9d r9dVar = t9d.n;
+            u9dVar = u9d.s;
+            this.n = u9dVar;
+        }
+        return u9dVar.listIterator(0);
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
 }

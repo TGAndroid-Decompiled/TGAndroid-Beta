@@ -1,98 +1,42 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-public final class v01 extends w01 {
-    public static final List c = Arrays.asList(new v01((byte) 2), new v01((byte) 3), new v01((byte) 4), new v01((byte) 1), new v01((byte) 0));
-    public final byte b;
+import android.content.DialogInterface;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+public final class v01 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
 
-    public v01(byte b) {
-        this.b = b;
-    }
-
-    public static v01 o(int i) {
-        List list = c;
-        if (i >= 0 && i <= list.size()) {
-            return (v01) list.get(i);
-        }
-        d85.i("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
-        return null;
+    public v01(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
     @Override
-    public final float a() {
-        return 1.0f;
-    }
-
-    @Override
-    public final int d() {
-        switch (this.b) {
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
             case 0:
-                return 2131232538;
-            case 1:
-                return 2131232261;
-            case 2:
-                return 2131232539;
-            case 3:
-                return 2131232544;
+                ConnectionsManager.getInstance(yfc.t0).cancelRequest(i, true);
+                return;
             default:
-                return 2131232546;
-        }
-    }
-
-    @Override
-    public final String h(int i) {
-        if (i != 0 && i != 1) {
-            if (i != 2) {
-                return null;
-            }
-            return "brush";
-        }
-        return "shape";
-    }
-
-    public final int l() {
-        switch (this.b) {
-            case 0:
-                return 2131232538;
-            case 1:
-                return 2131232262;
-            case 2:
-                return 2131232540;
-            case 3:
-                return 2131232545;
-            default:
-                return 2131232547;
-        }
-    }
-
-    public final String m() {
-        switch (this.b) {
-            case 0:
-                return xd6.M0(2131747395, null);
-            case 1:
-                return xd6.M0(2131747393, null);
-            case 2:
-                return xd6.M0(2131747392, null);
-            case 3:
-                return xd6.M0(2131747381, null);
-            default:
-                return xd6.M0(2131747380, null);
-        }
-    }
-
-    public final int n() {
-        switch (this.b) {
-            case 0:
-                return 4;
-            case 1:
-                return 3;
-            case 2:
-                return 0;
-            case 3:
-                return 1;
-            default:
-                return 2;
+                ue6 D0 = ue6.D0();
+                if (i != 0) {
+                    Iterator it = D0.T.entrySet().iterator();
+                    while (it.hasNext()) {
+                        qe6 qe6Var = (qe6) ((Map.Entry) it.next()).getValue();
+                        if (qe6Var.c == i) {
+                            ConnectionsManager.getInstance(qe6Var.d).cancelRequest(i, true);
+                            it.remove();
+                            qe6Var.a();
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

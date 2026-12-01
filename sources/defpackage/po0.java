@@ -1,124 +1,257 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-public final class po0 extends Drawable {
-    public final RectF a = new RectF();
-    public final int b;
-    public final trb c;
-    public final mob d;
-    public final mob e;
-    public final Drawable f;
-    public final Drawable g;
-    public int h;
-    public int i;
-    public final Paint j;
-    public int k;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import j$.util.Objects;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class po0 extends ka {
+    public final wo0 d;
 
-    public po0(int i, trb trbVar, Context context) {
-        Paint paint = new Paint(1);
-        this.j = paint;
-        this.b = i;
-        this.c = trbVar;
-        mob mobVar = new mob(xd6.M0(2131753053, null), 14.0f, hl.o());
-        this.d = mobVar;
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        mobVar.a();
-        mob mobVar2 = new mob("", 13.0f, null);
-        this.e = mobVar2;
-        mobVar2.l(4);
-        mobVar2.a();
-        this.f = context.getResources().getDrawable(2131231182).mutate();
-        Drawable e = b00.e(context, 2131230874);
-        this.g = e;
-        e.setAlpha(153);
-        paint.setColor(-16777216);
-        paint.setAlpha(30);
+    public po0(wo0 wo0Var) {
+        this.d = wo0Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i;
+    public final boolean D(vc9 vc9Var) {
+        return ((vo0) this.d.d0.get(vc9Var.b())).b;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.d0.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return ((vo0) this.d.d0.get(i)).a;
+    }
+
+    @Override
+    public final void t(vc9 vc9Var, int i) {
+        wo0 wo0Var;
         int i2;
-        boolean b1;
-        trb trbVar = this.c;
-        if (xrb.g1(trbVar)) {
-            int v0 = xrb.v0(xrb.Fa, trbVar);
-            i = xrb.v0(xrb.Ga, trbVar);
-            i2 = v0;
-        } else {
-            i = -1;
-            i2 = -1;
+        vo0 vo0Var;
+        String a0;
+        int i3 = vc9Var.f;
+        if (i3 != 4 && i3 != 14 && i3 != 15) {
+            if (i3 != 1 && i3 != 12 && i3 != 16) {
+                if (i3 == 0) {
+                    m6b m6bVar = (m6b) vc9Var.a;
+                    m6bVar.a(Integer.toString(this.d.U.level), 0, null, ue6.M0(2131753144, null));
+                    wo0 wo0Var2 = this.d;
+                    TL_stats.TL_statsPercentValue tL_statsPercentValue = wo0Var2.U.premium_audience;
+                    int i4 = 2131746760;
+                    if (tL_statsPercentValue != null) {
+                        double d = tL_statsPercentValue.total;
+                        if (d != 0.0d) {
+                            String str = "≈" + ((int) this.d.U.premium_audience.part);
+                            String concat = String.format(Locale.US, "%.1f", Float.valueOf((((float) tL_statsPercentValue.part) / ((float) d)) * 100.0f)).concat("%");
+                            if (ae2.V(this.d.j0)) {
+                                i4 = 2131746650;
+                            }
+                            m6bVar.a(str, 1, concat, ue6.M0(i4, null));
+                            m6bVar.a(String.valueOf(this.d.U.boosts), 2, null, ue6.M0(2131753147, null));
+                            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.d.U;
+                            m6bVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus.next_level_boosts - tL_premium_boostsStatus.boosts)), 3, null, ue6.M0(2131753142, null));
+                            m6bVar.setPadding(gl.M(23.0f), m6bVar.getPaddingTop(), gl.M(23.0f), m6bVar.getPaddingBottom());
+                            return;
+                        }
+                    }
+                    if (ae2.V(wo0Var2.j0)) {
+                        i4 = 2131746650;
+                    }
+                    m6bVar.a("~0", 1, "0%", ue6.M0(i4, null));
+                    m6bVar.a(String.valueOf(this.d.U.boosts), 2, null, ue6.M0(2131753147, null));
+                    TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = this.d.U;
+                    m6bVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus2.next_level_boosts - tL_premium_boostsStatus2.boosts)), 3, null, ue6.M0(2131753142, null));
+                    m6bVar.setPadding(gl.M(23.0f), m6bVar.getPaddingTop(), gl.M(23.0f), m6bVar.getPaddingBottom());
+                    return;
+                } else if (i3 == 5) {
+                    TL_stories.Boost boost = ((vo0) this.d.d0.get(i)).d;
+                    TLRPC.User X1 = fg7.s1(this.d.T).X1(Long.valueOf(boost.user_id));
+                    n05 n05Var = (n05) vc9Var.a;
+                    int i5 = boost.multiplier;
+                    long j = boost.expires;
+                    if (i5 > 1) {
+                        a0 = ue6.a0("BoostsExpireOn", null, 2131753146, ue6.r(j, false));
+                    } else {
+                        a0 = ue6.a0("BoostExpireOn", null, 2131753646, ue6.r(j, false));
+                    }
+                    n05Var.d(X1, pw2.p(X1), a0, !((vo0) this.d.d0.get(i)).f);
+                    n05Var.setStatus(boost);
+                    n05Var.setAvatarPadding(5);
+                    return;
+                } else if (i3 == 6) {
+                    iqb iqbVar = (iqb) vc9Var.a;
+                    iqbVar.setText(((vo0) this.d.d0.get(i)).c);
+                    iqbVar.setTextColor(zsb.p1(0.875f, -1));
+                    return;
+                } else if (i3 == 9) {
+                    om6 om6Var = (om6) vc9Var.a;
+                    wo0 wo0Var3 = this.d;
+                    if (wo0Var3.e0 == 0) {
+                        om6Var.b(2131230874, 5, ue6.G(wo0Var3.a0, "BoostingShowMoreBoosts", new Object[0]), false);
+                        return;
+                    } else {
+                        om6Var.b(2131230874, 5, ue6.G(wo0Var3.c0, "BoostingShowMoreGifts", new Object[0]), false);
+                        return;
+                    }
+                } else if (i3 == 3) {
+                    ((l86) vc9Var.a).setLink(((vo0) this.d.d0.get(i)).c);
+                    return;
+                } else if (i3 == 11) {
+                    TL_stories.PrepaidGiveaway prepaidGiveaway = ((vo0) this.d.d0.get(i)).e;
+                    q05 q05Var = (q05) vc9Var.a;
+                    if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
+                        q05Var.d(prepaidGiveaway, ue6.G(prepaidGiveaway.quantity, "BoostingTelegramPremiumCountPlural", new Object[0]), ue6.G(prepaidGiveaway.quantity, "BoostingSubscriptionsCountPlural", ue6.G(((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months, "PrepaidGiveawayMonths", new Object[0])), !vo0Var.f);
+                    } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
+                        TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
+                        q05Var.d(prepaidGiveaway, ue6.H(',', "BoostingStarsCountPlural", (int) tL_prepaidStarsGiveaway.stars), ue6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]), !vo0Var.f);
+                    }
+                    q05Var.setImage(prepaidGiveaway);
+                    q05Var.setAvatarPadding(5);
+                    return;
+                } else if (i3 == 13) {
+                    if (this.d.W.getTag() == null || ((Integer) this.d.W.getTag()).intValue() != Objects.hash(Integer.valueOf(this.d.p0), Integer.valueOf(this.d.o0))) {
+                        wo0 wo0Var4 = this.d;
+                        wo0Var4.W.setTag(Integer.valueOf(Objects.hash(Integer.valueOf(wo0Var4.p0), Integer.valueOf(this.d.o0))));
+                        this.d.W.f();
+                        wo0 wo0Var5 = this.d;
+                        wo0Var5.W.a(0, ue6.G(wo0Var5.p0, "BoostingBoostsCount", new Object[0]), null);
+                        if (fg7.s1(this.d.T).l4.X1.f && (i2 = (wo0Var = this.d).o0) > 0 && i2 != wo0Var.p0) {
+                            wo0Var.W.a(1, ue6.G(i2, "BoostingGiftsCount", new Object[0]), null);
+                        }
+                        wo0 wo0Var6 = this.d;
+                        wo0Var6.W.setInitialTabId(wo0Var6.e0);
+                        this.d.W.c();
+                        return;
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            }
+            el1 el1Var = (el1) vc9Var.a;
+            el1Var.setTitle(((vo0) this.d.d0.get(i)).c);
+            el1Var.c(false);
+            if (vc9Var.f == 12) {
+                el1Var.setPadding(gl.M(3.0f), el1Var.getPaddingTop(), el1Var.getPaddingRight(), el1Var.getPaddingBottom());
+            }
         }
-        int i3 = this.k;
-        Drawable drawable = this.g;
-        Drawable drawable2 = this.f;
-        if (i3 != i || drawable2.getColorFilter() == null) {
-            this.k = i;
-            int i4 = this.k;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            drawable2.setColorFilter(new PorterDuffColorFilter(i4, mode));
-            drawable.setColorFilter(new PorterDuffColorFilter(this.k, mode));
-        }
-        Paint U0 = xrb.U0("paintChatActionBackground", trbVar);
-        RectF rectF = this.a;
-        canvas.drawRoundRect(rectF, hl.M(16.0f), hl.M(16.0f), U0);
-        if (trbVar != null) {
-            b1 = trbVar.g();
-        } else {
-            b1 = xrb.b1();
-        }
-        if (b1) {
-            canvas.drawRoundRect(rectF, hl.M(16.0f), hl.M(16.0f), xrb.U0("paintChatActionBackgroundDarken", trbVar));
-        }
-        canvas.save();
-        canvas.translate(0.0f, rectF.top + hl.M(17.0f));
-        canvas.drawCircle(rectF.centerX(), hl.M(35.0f), hl.M(35.0f), this.j);
-        int centerX = (int) (rectF.centerX() - hl.M(20.0f));
-        int M = hl.M(15.0f);
-        drawable2.setBounds(centerX, M, hl.M(40.0f) + centerX, hl.M(40.0f) + M);
-        drawable2.draw(canvas);
-        canvas.translate(0.0f, hl.M(70.0f));
-        canvas.translate(0.0f, hl.M(14.0f));
-        float centerX2 = rectF.centerX();
-        mob mobVar = this.d;
-        this.d.c(centerX2 - (mobVar.j() / 2.0f), mobVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, mobVar.h());
-        canvas.translate(0.0f, hl.M(4.0f));
-        float centerX3 = rectF.centerX();
-        mob mobVar2 = this.e;
-        this.e.c(centerX3 - (mobVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, mobVar2.h());
-        canvas.translate(0.0f, hl.M(2.0f));
-        drawable.setBounds((int) (rectF.centerX() - hl.M(10.0f)), 0, (int) (rectF.centerX() + hl.M(10.0f)), hl.M(20.0f));
-        drawable.draw(canvas);
-        canvas.restore();
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.set(rect);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        ViewGroup m6bVar;
+        ViewGroup viewGroup2;
+        vsb vsbVar;
+        int i2;
+        vsb vsbVar2;
+        wo0 wo0Var = this.d;
+        switch (i) {
+            case 0:
+                m6bVar = new m6b(wo0Var.getParentActivity(), 2);
+                viewGroup2 = m6bVar;
+                break;
+            case 1:
+            case 16:
+                ViewGroup el1Var = new el1(wo0Var.getParentActivity(), null);
+                el1Var.setPadding(el1Var.getPaddingLeft(), gl.M(16.0f), el1Var.getRight(), gl.M(16.0f));
+                viewGroup2 = el1Var;
+                break;
+            case 2:
+                viewGroup2 = new lha(viewGroup.getContext(), 0, 0);
+                break;
+            case 3:
+                l86 l86Var = new l86(wo0Var.getParentActivity(), wo0Var, null, false, false);
+                l86Var.d.setVisibility(8);
+                l86Var.a.setGravity(17);
+                l86Var.h.setVisibility(8);
+                l86Var.w.setVisibility(8);
+                l86Var.setPadding(gl.M(11.0f), 0, gl.M(11.0f), gl.M(24.0f));
+                viewGroup2 = l86Var;
+                break;
+            case 4:
+            default:
+                p5d.b();
+                return null;
+            case 5:
+                viewGroup2 = new n05(wo0Var.getParentActivity());
+                break;
+            case 6:
+                Context context = viewGroup.getContext();
+                vsbVar = ((e) wo0Var).resourceProvider;
+                viewGroup2 = new iqb(20, vsbVar, context);
+                break;
+            case 7:
+                viewGroup2 = new yl4(wo0Var.getParentActivity(), 8, (byte) 0);
+                break;
+            case 8:
+                m6bVar = new b6(wo0Var.getParentActivity(), (byte) 2);
+                TextView textView = new TextView(wo0Var.getParentActivity());
+                if (ae2.V(wo0Var.j0)) {
+                    i2 = 2131747957;
+                } else {
+                    i2 = 2131747958;
+                }
+                nf4.v(14.0f, i2, 1, textView, null);
+                xtb.X(textView, zsb.y6, null);
+                textView.setGravity(17);
+                m6bVar.addView(textView, rxe.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
+                viewGroup2 = m6bVar;
+                break;
+            case 9:
+                oo0 oo0Var = new oo0(wo0Var.getParentActivity(), (byte) 0);
+                oo0Var.a(zsb.v6, zsb.u6);
+                viewGroup2 = oo0Var;
+                break;
+            case 10:
+                spb spbVar = new spb(wo0Var.getParentActivity());
+                spbVar.o(2131232180, ue6.a0(null, null, 2131753497, new Object[0]), false);
+                spbVar.s = 64;
+                int i3 = zsb.q6;
+                spbVar.g(i3, i3);
+                viewGroup2 = spbVar;
+                break;
+            case 11:
+                viewGroup2 = new q05(wo0Var.getParentActivity());
+                break;
+            case 12:
+                el1 el1Var2 = new el1(wo0Var.getParentActivity(), null);
+                el1Var2.setPadding(el1Var2.getPaddingLeft(), gl.M(16.0f), el1Var2.getRight(), gl.M(8.0f));
+                viewGroup2 = el1Var2;
+                break;
+            case 13:
+                Activity parentActivity = wo0Var.getParentActivity();
+                vsbVar2 = ((e) wo0Var).resourceProvider;
+                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(parentActivity, vsbVar2);
+                wo0Var.W = scrollSlidingTextTabStrip;
+                int i4 = zsb.wi;
+                int i5 = zsb.vi;
+                scrollSlidingTextTabStrip.M = i4;
+                scrollSlidingTextTabStrip.N = i5;
+                scrollSlidingTextTabStrip.updateColors();
+                rt rtVar = new rt(this, wo0Var.getParentActivity());
+                wo0Var.W.setDelegate(new oed(this));
+                rtVar.addView(wo0Var.W, rxe.c(48.0f, -2));
+                viewGroup2 = rtVar;
+                break;
+            case 14:
+                viewGroup2 = wo0Var.n0(wo0Var.getParentActivity());
+                break;
+            case 15:
+                sb sbVar = new sb((byte) 1, wo0Var.getParentActivity(), this);
+                sbVar.setTag(-33024);
+                viewGroup2 = sbVar;
+                break;
+        }
+        return rw6.h(viewGroup2, viewGroup2, -1, -2);
     }
 }

@@ -1,60 +1,61 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.widget.TextView;
-public final class z10 extends c20 {
-    public final byte E;
-    public final Context F;
-    public final KeyEvent.Callback G;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.PhotoViewer;
+public final class z10 extends yd1 {
+    public final byte b;
+    public final gr7 c;
 
-    public z10(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.E = b;
-        this.G = callback;
-        this.F = context2;
+    public z10(gr7 gr7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
+        super(contextThemeWrapper);
+        this.b = b;
+        this.c = gr7Var;
     }
 
     @Override
-    public final TextView a() {
-        byte b = this.E;
-        KeyEvent.Callback callback = this.G;
-        Context context = this.F;
+    public final void c(boolean z) {
+        boolean z2;
+        int i;
+        byte b = this.b;
+        gr7 gr7Var = this.c;
         switch (b) {
             case 0:
-                pn6 pn6Var = new pn6((Activity) context);
-                vsb.X(pn6Var, xrb.Fj, ((i20) callback).J0);
-                pn6Var.setTextSize(1, 17.0f);
-                pn6Var.setTypeface(hl.o());
-                pn6Var.setEllipsize(TextUtils.TruncateAt.END);
-                pn6Var.setSingleLine(true);
-                return pn6Var;
-            case 1:
-                pn6 pn6Var2 = new pn6((Activity) context);
-                i20 i20Var = (i20) callback;
-                vsb.X(pn6Var2, xrb.Jj, i20Var.J0);
-                pn6Var2.setTextSize(1, 13.0f);
-                pn6Var2.setEllipsize(TextUtils.TruncateAt.END);
-                pn6Var2.setSingleLine(true);
-                pn6Var2.setPadding(hl.M(6.0f), 0, hl.M(6.0f), hl.M(1.0f));
-                int i = xrb.i6;
-                hf0 Y = xrb.Y(xrb.v0(i, i20Var.J0), hl.M(4.0f), hl.M(4.0f));
-                rsb M = vsb.M(i);
-                trb trbVar = i20Var.J0;
-                pn6Var2.setBackground(Y);
-                vsb.j(pn6Var2, Y, null, M, trbVar);
-                pn6Var2.setOnClickListener(new t(this, pn6Var2, (byte) 21));
-                return pn6Var2;
+                s20 s20Var = (s20) gr7Var;
+                s20Var.updateColors();
+                gi2 gi2Var = s20Var.D1;
+                if (gi2Var != null) {
+                    gi2Var.a(fo.w());
+                    return;
+                }
+                return;
             default:
-                pn6 pn6Var3 = new pn6(context);
-                vsb.X(pn6Var3, xrb.Jj, ((m2a) callback).O);
-                pn6Var3.setTextSize(1, 12.0f);
-                pn6Var3.setEllipsize(TextUtils.TruncateAt.END);
-                pn6Var3.setSingleLine(true);
-                pn6Var3.setPadding(hl.M(0.0f), 0, hl.M(0.0f), hl.M(0.0f));
-                return pn6Var3;
+                PhotoViewer photoViewer = (PhotoViewer) gr7Var;
+                a8 a8Var = photoViewer.G0;
+                if (a8Var != null) {
+                    a8Var.f(z);
+                    a8 a8Var2 = photoViewer.G0;
+                    if (z) {
+                        i = 259241196;
+                    } else {
+                        i = 268435455;
+                    }
+                    a8Var2.setSelectorColor(i);
+                }
+                lkc lkcVar = photoViewer.G2;
+                if (lkcVar != null) {
+                    if (!fo.w() && !photoViewer.r) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    lkcVar.s0(z2);
+                }
+                gi2 gi2Var2 = photoViewer.x0;
+                if (gi2Var2 != null) {
+                    gi2Var2.a(fo.w());
+                    return;
+                }
+                return;
         }
     }
 }

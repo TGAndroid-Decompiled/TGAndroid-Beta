@@ -1,25 +1,17 @@
 package defpackage;
-public final class e1f extends g0f {
-    @Override
-    public final void a(uwe uweVar, uwe uweVar2, long j) {
-        rye ryeVar = (rye) p9f.l(uweVar, j);
-        rye ryeVar2 = (rye) p9f.l(uweVar2, j);
-        int size = ryeVar.size();
-        int size2 = ryeVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!ryeVar.zza()) {
-                ryeVar = ryeVar.zza(size2 + size);
-            }
-            ryeVar.addAll(ryeVar2);
-        }
-        if (size > 0) {
-            ryeVar2 = ryeVar;
-        }
-        p9f.d(j, uweVar, ryeVar2);
+public final class e1f implements dv7 {
+    public static final e1f a = new Object();
+
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)));
     }
 
     @Override
-    public final void b(long j, Object obj) {
-        ((rye) p9f.l(obj, j)).zzb();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,53 +1,62 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.List;
-public interface ekc {
-    boolean a();
+import java.nio.ByteBuffer;
+public final class ekc extends o3 {
+    public static final li4 h;
+    public static final li4 n;
+    public static final li4 r;
+    public int e;
+    public int[] f;
 
-    Surface b();
+    static {
+        aa4 aa4Var = new aa4(ekc.class, "VideoMediaHeaderBox.java");
+        h = aa4Var.e(aa4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
+        n = aa4Var.e(aa4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
+        r = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
+        aa4Var.e(aa4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
+        aa4Var.e(aa4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
+    }
 
-    void c(Surface surface, kqa kqaVar);
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = tve.f(byteBuffer);
+        this.f = new int[3];
+        for (int i = 0; i < 3; i++) {
+            this.f[i] = tve.f(byteBuffer);
+        }
+    }
 
-    void d(float f);
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        vve.d(this.e, byteBuffer);
+        for (int i : this.f) {
+            vve.d(i, byteBuffer);
+        }
+    }
 
-    void e();
+    @Override
+    public final long getContentSize() {
+        return 12L;
+    }
 
-    void f();
-
-    void g(zh4 zh4Var);
-
-    void h(np4 np4Var, long j, int i, List list);
-
-    void i(long j);
-
-    void j();
-
-    void k(int i);
-
-    void l();
-
-    boolean m(long j, gp6 gp6Var);
-
-    boolean n(np4 np4Var);
-
-    void o(boolean z);
-
-    void p(List list);
-
-    void q(long j, long j2);
-
-    void r(boolean z);
-
-    void release();
-
-    boolean s(boolean z);
-
-    void t(ric ricVar);
-
-    void u();
-
-    boolean v();
-
-    void w();
+    public final String toString() {
+        a4d b = aa4.b(r, this, this);
+        rg9.a().getClass();
+        rg9.b(b);
+        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
+        pp1.r(aa4.b(h, this, this));
+        sb.append(this.e);
+        sb.append(";opcolor0=");
+        li4 li4Var = n;
+        pp1.r(aa4.b(li4Var, this, this));
+        sb.append(this.f[0]);
+        sb.append(";opcolor1=");
+        pp1.r(aa4.b(li4Var, this, this));
+        sb.append(this.f[1]);
+        sb.append(";opcolor2=");
+        pp1.r(aa4.b(li4Var, this, this));
+        return jm9.k(sb, this.f[2], "]");
+    }
 }

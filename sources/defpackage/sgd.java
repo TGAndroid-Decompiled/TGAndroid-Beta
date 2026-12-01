@@ -1,76 +1,59 @@
 package defpackage;
 
-import java.util.Map;
-public final class sgd extends n3 {
-    public final Object b;
-    public int c;
-    public final vp2 d;
+import java.util.List;
+import java.util.ListIterator;
+public final class sgd extends d3 implements ListIterator {
+    public final m3 e;
 
-    public sgd(vp2 vp2Var, int i) {
-        super((byte) 2, false);
-        this.d = vp2Var;
-        Object[] objArr = vp2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
-    }
-
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        vp2 vp2Var = this.d;
-        if (i != -1 && i < vp2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = vp2Var.d;
-            objArr.getClass();
-            if (vaf.a(obj, objArr[i2])) {
-                return;
-            }
-        }
-        Object obj2 = vp2.w;
-        this.c = vp2Var.s(obj);
+    public sgd(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
+        this.e = m3Var;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        ((rhd) m3Var.h).d++;
+        if (isEmpty) {
+            m3Var.k();
+        }
     }
 
     @Override
-    public final Object getValue() {
-        vp2 vp2Var = this.d;
-        Map m = vp2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = vp2Var.e;
-        objArr.getClass();
-        return objArr[i];
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        vp2 vp2Var = this.d;
-        Map m = vp2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            vp2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = vp2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
+    }
+
+    @Override
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    public sgd(m3 m3Var) {
+        super(m3Var, (byte) 0);
+        this.e = m3Var;
     }
 }

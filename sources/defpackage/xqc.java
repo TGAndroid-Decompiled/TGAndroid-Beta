@@ -1,48 +1,32 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xqc implements ValueAnimator.AnimatorUpdateListener {
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
+public final class xqc implements Runnable {
     public final byte a;
-    public final zqc b;
+    public final VoIPService b;
+    public final HashSet c;
+    public final String d;
 
-    public xqc(zqc zqcVar, byte b) {
+    public xqc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
         this.a = b;
-        this.b = zqcVar;
+        this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        zqc zqcVar = this.b;
+        String str = this.d;
+        HashSet hashSet = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                zqcVar.getClass();
-                zqcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                zqcVar.invalidate();
-                zqcVar.U.c();
-                return;
-            case 1:
-                zqcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zqcVar.invalidate();
-                zqcVar.U.c();
-                return;
-            case 2:
-                zqcVar.getClass();
-                zqcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                zqcVar.invalidate();
-                zqcVar.U.c();
-                return;
-            case 3:
-                zqcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                zqcVar.invalidate();
-                return;
-            case 4:
-                zqcVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                zqcVar.invalidate();
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
                 return;
             default:
-                zqcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                zqcVar.invalidate();
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
                 return;
         }
     }

@@ -1,88 +1,71 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public class w41 {
-    public View a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public byte e;
-    public Runnable f;
-    public ValueAnimator g;
-    public final float h;
-    public boolean i;
-    public float j;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class w41 extends EditTextBoldCursor {
+    public final kl N1;
+    public int O1;
+    public final gn P1;
+    public final vsb Q1;
 
-    public w41(g08 g08Var) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = g08Var;
-        this.b = 1.5f;
-        this.c = 1.0f;
-        this.d = 2.0f;
+    public w41(Activity activity, vsb vsbVar) {
+        super(activity);
+        this.Q1 = vsbVar;
+        this.N1 = new kl(this);
+        gn gnVar = new gn(false, true, true);
+        this.P1 = gnVar;
+        gnVar.n(0.2f, 160L, q53.h);
+        gnVar.w(gl.M(15.33f));
+        gnVar.setCallback(this);
+        gnVar.b = 5;
     }
 
-    public final float a(float f) {
-        return se4.A(1.0f, this.j, f, 1.0f - f) * this.h;
-    }
-
-    public void b() {
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.O1 < 0) {
+            i = zsb.p7;
+        } else {
+            i = zsb.P5;
         }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            runnable.run();
-        }
+        int a = this.N1.a(zsb.v0(i, this.Q1), false);
+        gn gnVar = this.P1;
+        gnVar.u(a);
+        gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        gnVar.draw(canvas);
     }
 
-    public final void c(boolean z) {
-        float f;
-        if (this.i != z) {
-            this.i = z;
-            ValueAnimator valueAnimator = this.g;
-            this.g = null;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            float f2 = this.j;
-            if (z) {
-                f = 1.0f;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), 1073741824));
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        gn gnVar = this.P1;
+        if (gnVar != null) {
+            this.O1 = 32 - charSequence.length();
+            gnVar.a();
+            if (this.O1 > 4) {
+                valueOf = "";
             } else {
-                f = 0.0f;
+                valueOf = String.valueOf(this.O1);
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.g = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, (byte) 22));
-            this.g.addListener(new y7((byte) 9, this, z));
-            boolean z2 = this.i;
-            ValueAnimator valueAnimator2 = this.g;
-            if (z2) {
-                valueAnimator2.setInterpolator(v43.f);
-                this.g.setDuration(this.b * 60.0f);
-                this.g.setStartDelay(0L);
-            } else {
-                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
-                this.g.setDuration(this.c * 350.0f);
-                this.g.setStartDelay(this.e);
-            }
-            this.g.start();
+            gnVar.t(valueOf, true, true);
         }
     }
 
-    public w41(View view, float f, float f2) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = view;
-        this.c = f;
-        this.b = f;
-        this.d = f2;
-    }
-
-    public w41(View view) {
-        this(view, 1.0f, 5.0f);
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

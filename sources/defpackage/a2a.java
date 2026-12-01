@@ -1,45 +1,40 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class a2a extends FrameLayout {
-    private final Path a;
-    public final c2a b;
+import android.text.TextUtils;
+import java.util.ArrayList;
+public final class a2a extends sl3 {
+    public final yk3 g0;
+    public final fk3 h0;
 
-    public a2a(c2a c2aVar, Activity activity) {
-        super(activity);
-        this.b = c2aVar;
-        this.a = new Path();
+    public a2a(fk3 fk3Var, qb9 qb9Var, Activity activity, int i, int i2, yk3 yk3Var) {
+        super(qb9Var, activity, i, i2);
+        this.h0 = fk3Var;
+        this.g0 = yk3Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        c2a c2aVar = this.b;
-        RectF rectF = c2aVar.S;
-        if (view != c2aVar.O && view != c2aVar.y) {
-            if (view == c2aVar.Q) {
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(rectF.centerX() + c2aVar.O.getX(), rectF.centerY() + c2aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                canvas.clipRect(0.0f, hl.S1(c2aVar.U, 0.0f, c2aVar.s), getWidth(), hl.S1(c2aVar.V, getHeight(), c2aVar.s));
-                canvas.translate(-c2aVar.Q.getX(), -c2aVar.Q.getY());
-                canvas.translate(c2aVar.O.getX() + rectF.left, c2aVar.O.getY() + rectF.top);
-                canvas.scale(rectF.width() / c2aVar.Q.getMeasuredWidth(), rectF.height() / c2aVar.Q.getMeasuredHeight(), c2aVar.Q.getX(), c2aVar.Q.getY());
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            }
-            return super.drawChild(canvas, view, j);
+    public final void O(boolean z) {
+        boolean z2;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        super.O(z);
+        s1a s1aVar = this.h0.j0;
+        if (!this.Z && !this.a0 && (arrayList = this.S) != null && arrayList.isEmpty() && (arrayList2 = this.T) != null && arrayList2.isEmpty() && (arrayList3 = this.V) != null && arrayList3.isEmpty() && (arrayList4 = this.U) != null && arrayList4.isEmpty()) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
-        canvas.save();
-        canvas.clipRect(0.0f, hl.S1(c2aVar.U, 0.0f, c2aVar.s), getWidth(), hl.S1(c2aVar.V, getHeight(), c2aVar.s));
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
+        s1aVar.e(z2, z);
+        if (TextUtils.isEmpty(this.e0)) {
+            s1aVar.d.setText(ue6.M0(2131747954, null));
+            s1aVar.e.setVisibility(0);
+            s1aVar.e.setText(ue6.M0(2131747955, null));
+            return;
+        }
+        s1aVar.d.setText(ue6.M0(2131747890, null));
+        s1aVar.e.setVisibility(8);
     }
 }

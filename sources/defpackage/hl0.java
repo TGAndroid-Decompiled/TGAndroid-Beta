@@ -1,141 +1,125 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.os.Build;
-public final class hl0 extends yxd {
-    public final float a = hl.O(0.55f);
-    public final Outline b = new Outline();
-    public final Rect c = new Rect();
-    public final RenderNode d;
-    public final RenderNode e;
-    public final Paint f;
-    public c96 g;
-    public boolean h;
-    public boolean i;
-    public final RectF j;
-    public final jl0 k;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class hl0 {
+    public aq3 a;
+    public final boolean b;
+    public final View c;
+    public final m81 d;
+    public Bitmap[] e;
+    public Bitmap[] f;
+    public Bitmap[] g;
+    public Canvas[] h;
+    public Canvas[] i;
+    public Canvas[] j;
+    public boolean k;
+    public float m;
+    public boolean n;
+    public boolean o;
+    public int q;
+    public int r;
+    public int s;
+    public boolean t;
+    public float u;
+    public final Paint x;
+    public final vsb y;
+    public boolean l = true;
+    public boolean p = true;
+    public gl0 v = new gl0(this);
+    public final Paint w = new Paint(2);
 
-    public hl0(jl0 jl0Var) {
-        this.k = jl0Var;
-        RenderNode renderNode = new RenderNode("BlurredNode");
-        this.d = renderNode;
-        this.e = new RenderNode("BlurredFill");
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = true;
-        this.i = true;
-        this.j = new RectF();
-        renderNode.setClipToOutline(true);
-        renderNode.setClipToBounds(true);
-        paint.setColor(0);
+    public hl0(View view, m81 m81Var, vsb vsbVar) {
+        Paint paint = new Paint();
+        this.x = paint;
+        this.b = true;
+        this.c = view;
+        this.d = m81Var;
+        this.y = vsbVar;
+        paint.setColor(-16777216);
     }
 
-    @Override
     public final void a() {
-        this.d.discardDisplayList();
-        this.e.discardDisplayList();
-        this.h = true;
-    }
-
-    @Override
-    public final void b(Canvas canvas, e15 e15Var) {
-        jl0 jl0Var = this.k;
-        il0 il0Var = jl0Var.S;
-        if (!this.d.hasDisplayList() || this.h) {
-            e();
+        Bitmap[] bitmapArr = this.g;
+        if (bitmapArr == null) {
+            bitmapArr = new Bitmap[2];
+            this.g = bitmapArr;
+            this.h = new Canvas[2];
         }
-        int p1 = xrb.p1(this.d.getAlpha() * jl0Var.X, jl0Var.x);
-        int alpha = Color.alpha(p1);
-        Paint paint = this.f;
-        if (alpha != 0) {
-            paint.setShadowLayer(jl0Var.V, 0.0f, jl0Var.W, p1);
-            il0Var.d(canvas, paint, jl0Var.U);
+        if (this.e == null) {
+            this.e = new Bitmap[2];
+            this.j = new Canvas[2];
         }
-        int p12 = xrb.p1(this.d.getAlpha() * jl0Var.X, jl0Var.G);
-        if (Color.alpha(p12) != 0) {
-            paint.setShadowLayer(this.a, 0.0f, 0.0f, p12);
-            il0Var.d(canvas, paint, jl0Var.U);
-        }
-        Rect rect = il0Var.m;
-        canvas.save();
-        if (il0Var.e()) {
-            canvas.clipPath(il0Var.k);
-        }
-        canvas.translate(rect.left, rect.top);
-        canvas.drawRenderNode(this.d);
-        canvas.restore();
-    }
-
-    public final boolean c() {
-        return this.d.hasDisplayList();
-    }
-
-    public final void d() {
-        il0 il0Var = this.k.S;
-        Rect rect = il0Var.m;
-        int width = rect.width();
-        int height = rect.height();
-        Rect rect2 = this.c;
-        boolean z = false;
-        rect2.set(0, 0, width, height);
-        float[] fArr = il0Var.b;
-        Outline outline = this.b;
-        jl0.l(outline, rect2, fArr);
-        outline.setAlpha(1.0f);
-        if (!rect.isEmpty()) {
-            this.e.setPosition(0, 0, rect.width(), rect.height());
-            this.d.setPosition(0, 0, rect.width(), rect.height());
-            this.d.setOutline(outline);
-            RenderNode renderNode = this.d;
-            if (this.i && !il0Var.e()) {
-                z = true;
+        this.v.a = true;
+        this.v = new gl0(this);
+        for (int i = 0; i < 2; i++) {
+            m81 m81Var = this.d;
+            int measuredHeight = m81Var.getMeasuredHeight();
+            int measuredWidth = m81Var.getMeasuredWidth();
+            int M = gl.M(200.0f) + gl.m;
+            this.s = M;
+            if (i != 0) {
+                M = measuredHeight;
             }
-            renderNode.setClipToOutline(z);
-            this.h = true;
-        }
-    }
-
-    public final void e() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hl0.e():void");
-    }
-
-    public final void f(float f) {
-        this.d.setAlpha(f);
-    }
-
-    public final void g(boolean z) {
-        boolean z2;
-        this.i = z;
-        RenderNode renderNode = this.d;
-        if (z && !this.k.S.e()) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        renderNode.setClipToOutline(z2);
-    }
-
-    public final void h(boolean z) {
-        boolean z2;
-        if (this.g != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z != z2 && Build.VERSION.SDK_INT >= 33) {
-            if (z) {
-                this.g = new c96(this.e);
-            } else {
-                this.g = null;
-                this.e.setRenderEffect(null);
+            Bitmap bitmap = bitmapArr[i];
+            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != m81Var.getMeasuredWidth()) {
+                aq3 aq3Var = this.a;
+                if (aq3Var != null) {
+                    aq3Var.cleanupQueue();
+                }
+                Bitmap[] bitmapArr2 = this.e;
+                int i2 = (int) (measuredWidth / 15.0f);
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
+                vsb vsbVar = this.y;
+                if (i == 1) {
+                    this.e[i].eraseColor(zsb.v0(zsb.d6, vsbVar));
+                }
+                this.j[i] = new Canvas(this.e[i]);
+                if (i == 0) {
+                    measuredHeight = this.s;
+                }
+                this.g[i] = Bitmap.createBitmap(i2, (int) (measuredHeight / 15.0f), config);
+                this.h[i] = new Canvas(this.g[i]);
+                this.h[i].scale(this.g[i].getWidth() / this.e[i].getWidth(), this.g[i].getHeight() / this.e[i].getHeight());
+                this.j[i].save();
+                this.j[i].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
+                View view = this.c;
+                Drawable background = view.getBackground();
+                if (background == null) {
+                    if (vsbVar instanceof mv1) {
+                        background = ((mv1) vsbVar).l();
+                    } else {
+                        background = zsb.s0();
+                    }
+                }
+                view.setTag(67108867, Integer.valueOf(i));
+                if (i == 0) {
+                    this.j[i].translate(0.0f, -this.u);
+                    view.draw(this.j[i]);
+                }
+                if (i == 1) {
+                    Rect bounds = background.getBounds();
+                    background.setBounds(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                    background.draw(this.j[i]);
+                    background.setBounds(bounds);
+                    view.draw(this.j[i]);
+                }
+                view.setTag(67108867, null);
+                this.j[i].restore();
+                Utilities.stackBlurBitmap(this.e[i], 15);
+                Paint paint = this.w;
+                paint.setAlpha(255);
+                if (i == 1) {
+                    this.g[i].eraseColor(zsb.v0(zsb.d6, vsbVar));
+                }
+                this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
             }
-            this.h = true;
         }
     }
 }

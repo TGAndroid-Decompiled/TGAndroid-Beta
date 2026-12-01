@@ -1,47 +1,45 @@
 package defpackage;
 
-import android.content.Intent;
+import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class w62 implements p32 {
-    public final ngc a;
-    public final g41 b;
-    public final e c;
+import java.util.HashMap;
+public final class w62 {
+    public float a;
+    public int b;
+    public int c;
+    public int d;
+    public final Object e;
+    public final Object f;
+    public Object g;
+    public final Object h;
 
-    public w62(g41 g41Var, ngc ngcVar, e eVar) {
-        this.a = ngcVar;
-        this.b = g41Var;
-        this.c = eVar;
+    public w62(Context context, eo3 eo3Var) {
+        this.b = -1;
+        this.c = -1;
+        this.d = -1;
+        this.h = new int[]{Integer.MAX_VALUE, 0};
+        this.e = context;
+        this.f = eo3Var;
     }
 
-    @Override
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new nk8((String) arrayList.get(0)));
+    public static float b(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
-        this.b.a(true);
+        return 1000.0f / f;
     }
 
-    @Override
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new ok8((jba) arrayList.get(0)));
-        }
-        this.b.a(true);
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w62.a():void");
     }
 
-    @Override
-    public final void y() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.c.getParentActivity().startActivityForResult(intent, 28);
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void R() {
+    public w62(c72 c72Var, ArrayList arrayList) {
+        this.h = c72Var;
+        this.e = new ArrayList();
+        this.g = new HashMap();
+        this.f = arrayList;
+        a();
     }
 }

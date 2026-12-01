@@ -1,100 +1,126 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class j61 implements ngc {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+public final class j61 {
+    public float A;
+    public float B;
+    public float C;
+    public float D;
+    public final l61 E;
+    public final Paint a;
+    public Bitmap b;
+    public float c;
+    public float d;
+    public final lm e;
+    public final lm f;
+    public float g;
+    public final lm h;
+    public float i;
+    public final lm j;
+    public final gn k;
+    public float l;
+    public final lm m;
+    public boolean n;
+    public final lm o;
+    Path p;
+    public final Paint q;
+    public final RectF r;
+    public final Paint s;
+    public final Paint t;
+    public final RectF u;
+    public RadialGradient v;
+    public Matrix w;
+    public float x;
+    public float y;
+    public float z;
 
-    public j61(int i, c1 c1Var, vd7 vd7Var) {
-        this.a = (byte) 6;
-        this.b = i;
-        this.c = c1Var;
-        this.d = vd7Var;
+    public j61(l61 l61Var) {
+        this.E = l61Var;
+        Paint paint = new Paint(3);
+        this.a = paint;
+        paint.setColor(-1);
+        q53 q53Var = q53.h;
+        this.e = new lm(650L, l61Var, q53Var);
+        this.f = new lm(650L, l61Var, q53Var);
+        q53 q53Var2 = q53.g;
+        this.h = new lm(l61Var, 0L, 150L, q53Var2);
+        this.i = 1.0f;
+        this.j = new lm(l61Var, 0L, 150L, q53Var2);
+        gn gnVar = new gn(false, true, true);
+        this.k = gnVar;
+        this.m = new lm(l61Var, 0L, 150L, q53Var2);
+        this.o = new lm(l61Var, 0L, 200L, q53Var);
+        gnVar.u(-1);
+        gnVar.n(0.35f, 200L, q53Var);
+        gnVar.x(gl.o());
+        gnVar.w(gl.M(15.0f));
+        gnVar.b = 17;
+        this.p = new Path();
+        Paint paint2 = new Paint(1);
+        this.q = paint2;
+        this.r = new RectF();
+        this.s = new Paint(1);
+        Paint paint3 = new Paint(1);
+        this.t = paint3;
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+        this.u = new RectF();
     }
 
-    @Override
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                ((p) this.c).a(Float.valueOf((xxe.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
-                return;
-            case 1:
-                e eVar = (e) this.c;
-                TLRPC.Chat chat = (TLRPC.Chat) this.d;
-                TLRPC.Chat chat2 = (TLRPC.Chat) obj;
-                eVar.showDialog(new un2(eVar.getContext(), chat, -chat2.id, new jp2(eVar, this.b, chat2, chat, (byte) 0)));
-                return;
-            case 2:
-                so4 so4Var = (so4) this.c;
-                int i = this.b;
-                so4Var.v2 = ((Boolean) obj).booleanValue();
-                so4Var.dismiss();
-                ((ngc) this.d).a(Integer.valueOf(i));
-                return;
-            case 3:
-                tx8 tx8Var = (tx8) this.c;
-                int i2 = this.b;
-                ArrayList arrayList = (ArrayList) obj;
-                e eVar2 = tx8Var.a;
-                t0b t0bVar = tx8Var.e;
-                t0bVar.a(i2, arrayList);
-                ((px8) this.d).f(true);
-                tx8Var.f(true);
-                tx8Var.o();
-                TL_stars.TL_starGiftCollection c = t0bVar.c(i2);
-                if (c != null) {
-                    if (arrayList.size() > 1) {
-                        w21 R = e31.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), hl.T2(xd6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
-                        R.s = false;
-                        R.j();
-                        return;
-                    } else if (arrayList.size() == 1) {
-                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
-                        w21 R2 = e31.b0(eVar2).R(savedStarGift.gift.getDocument(), hl.T2(xd6.a0(null, null, 2131750346, sya.u1(savedStarGift.gift), c.title)));
-                        R2.s = false;
-                        R2.j();
-                        return;
-                    } else {
-                        return;
-                    }
+    public final void a(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10) {
+        double d;
+        if (f10 > 0.0f && mb6.e(360928)) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = l61.c0;
+            if (j < 0) {
+                l61.c0 = currentTimeMillis;
+                j = currentTimeMillis;
+            }
+            float f11 = ((float) (currentTimeMillis - j)) / 10000.0f;
+            Bitmap bitmap = this.b;
+            if (bitmap != null) {
+                int width = bitmap.getWidth();
+                float f12 = width;
+                float O = gl.O(15.0f) / f12;
+                float f13 = 7.0f;
+                int floor = (int) Math.floor((f5 % 360.0f) / 7.0f);
+                int ceil = (int) Math.ceil((f6 % 360.0f) / 7.0f);
+                while (floor <= ceil) {
+                    float f14 = floor * f13;
+                    float sin = (float) (((((Math.sin(2000.0f * f14) + 1.0d) * 0.25d) + 1.0d) * (100.0f + f11)) % 1.0d);
+                    float f15 = 1.4142135f * f12;
+                    float f16 = f11;
+                    double S1 = gl.S1(f7 - f15, f8 + f15, sin);
+                    float d2 = (float) vo8.d(l61.f(f14), S1, f);
+                    float sin2 = (float) ((Math.sin(l61.f(f14)) * S1) + f2);
+                    float A = ksb.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
+                    int i = width;
+                    float f17 = O;
+                    Paint paint = this.a;
+                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, gl.S1(1.0f, Math.min(wye.a(d2, sin2, f3, f4) / gl.O(64.0f), 1.0f), f9) * A)) * 255.0f));
+                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * ksb.A((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
+                    canvas.save();
+                    canvas.translate(d2, sin2);
+                    canvas.scale(sin3, sin3);
+                    float f18 = -(i >> 1);
+                    canvas.drawBitmap(this.b, f18, f18, paint);
+                    canvas.restore();
+                    floor++;
+                    O = f17;
+                    width = i;
+                    f11 = f16;
+                    f13 = 7.0f;
                 }
-                return;
-            case 4:
-                hl.d3(new d66((TLRPC.UserFull) obj, (yt0) this.c, this.b, (TLRPC.User) this.d, (byte) 26));
-                return;
-            case 5:
-                Utilities.i.c(new u97((g7b) this.c, this.b, (List) obj, new ArrayList(), (ld8) this.d, (byte) 28));
-                return;
-            case 6:
-                hl.d3(new lja(this.b, (c1) this.c, (SparseIntArray) obj, (vd7) this.d, (byte) 8));
-                return;
-            default:
-                ((boolean[]) this.c)[this.b] = ((Boolean) obj).booleanValue();
-                ((Runnable) this.d).run();
-                return;
+            }
         }
-    }
-
-    public j61(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-    }
-
-    public j61(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
     }
 }

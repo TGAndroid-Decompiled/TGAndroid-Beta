@@ -1,17 +1,18 @@
 package defpackage;
-public final class v1e implements cu7 {
-    public static final v1e a = new Object();
 
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+import java.io.Closeable;
+public abstract class v1e {
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                eqe.a(th, th2);
+            }
         }
-        throw new ClassCastException();
     }
 }

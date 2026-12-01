@@ -1,119 +1,48 @@
 package defpackage;
+public final class ux implements c19 {
+    public final byte a;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.util.ArrayDeque;
-public final class ux extends MediaCodec.Callback {
-    public final HandlerThread b;
-    public Handler c;
-    public MediaFormat h;
-    public MediaFormat i;
-    public MediaCodec.CodecException j;
-    public MediaCodec.CryptoException k;
-    public long l;
-    public boolean m;
-    public IllegalStateException n;
-    public h44 o;
-    public final Object a = new Object();
-    public final pn d = new pn((byte) 1);
-    public final pn e = new pn((byte) 1);
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
-
-    public ux(HandlerThread handlerThread) {
-        this.b = handlerThread;
+    public ux(int i) {
+        this.a = i;
     }
 
-    public final void a() {
-        ArrayDeque arrayDeque = this.g;
-        if (!arrayDeque.isEmpty()) {
-            this.i = (MediaFormat) arrayDeque.getLast();
-        }
-        pn pnVar = this.d;
-        pnVar.d = pnVar.c;
-        pn pnVar2 = this.e;
-        pnVar2.d = pnVar2.c;
-        this.f.clear();
-        arrayDeque.clear();
+    @Override
+    public final Class annotationType() {
+        return c19.class;
     }
 
-    public final void b() {
-        IllegalStateException illegalStateException = this.n;
-        if (illegalStateException == null) {
-            MediaCodec.CodecException codecException = this.j;
-            if (codecException == null) {
-                MediaCodec.CryptoException cryptoException = this.k;
-                if (cryptoException == null) {
-                    return;
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof c19) {
+                c19 c19Var = (c19) obj;
+                if (this.a == c19Var.tag() && b19.a.equals(c19Var.intEncoding())) {
+                    return true;
                 }
-                this.k = null;
-                throw cryptoException;
+                return false;
             }
-            this.j = null;
-            throw codecException;
+            return false;
         }
-        this.n = null;
-        throw illegalStateException;
-    }
-
-    public final void c(IllegalStateException illegalStateException) {
-        synchronized (this.a) {
-            this.n = illegalStateException;
-        }
-    }
-
-    public final void onCryptoError(MediaCodec mediaCodec, MediaCodec.CryptoException cryptoException) {
-        synchronized (this.a) {
-            this.k = cryptoException;
-        }
+        return true;
     }
 
     @Override
-    public final void onError(MediaCodec mediaCodec, MediaCodec.CodecException codecException) {
-        synchronized (this.a) {
-            this.j = codecException;
-        }
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (b19.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        h74 h74Var;
-        synchronized (this.a) {
-            this.d.a(i);
-            h44 h44Var = this.o;
-            if (h44Var != null && (h74Var = ((xo6) h44Var.b).Y) != null) {
-                h74Var.a();
-            }
-        }
+    public final b19 intEncoding() {
+        return b19.a;
     }
 
     @Override
-    public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        h74 h74Var;
-        synchronized (this.a) {
-            MediaFormat mediaFormat = this.i;
-            if (mediaFormat != null) {
-                this.e.a(-2);
-                this.g.add(mediaFormat);
-                this.i = null;
-            }
-            this.e.a(i);
-            this.f.add(bufferInfo);
-            h44 h44Var = this.o;
-            if (h44Var != null && (h74Var = ((xo6) h44Var.b).Y) != null) {
-                h74Var.a();
-            }
-        }
+    public final int tag() {
+        return this.a;
     }
 
     @Override
-    public final void onOutputFormatChanged(MediaCodec mediaCodec, MediaFormat mediaFormat) {
-        synchronized (this.a) {
-            this.e.a(-2);
-            this.g.add(mediaFormat);
-            this.i = null;
-        }
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + b19.a + ')';
     }
 }

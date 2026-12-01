@@ -1,38 +1,50 @@
 package defpackage;
-public final class a8d {
-    public static final a8d c;
-    public static final a8d d;
-    public static final a8d e;
-    public static final a8d f;
-    public static final a8d[] h;
-    public static final v44 n;
-    public final char a;
-    public final char b;
 
-    static {
-        a8d a8dVar = new a8d("OBJ", 0, '{', '}');
-        c = a8dVar;
-        a8d a8dVar2 = new a8d("LIST", 1, '[', ']');
-        d = a8dVar2;
-        a8d a8dVar3 = new a8d("MAP", 2, '{', '}');
-        e = a8dVar3;
-        a8d a8dVar4 = new a8d("POLY_OBJ", 3, '[', ']');
-        f = a8dVar4;
-        a8d[] a8dVarArr = {a8dVar, a8dVar2, a8dVar3, a8dVar4};
-        h = a8dVarArr;
-        n = new v44(a8dVarArr);
-    }
-
-    public a8d(String str, int i, char c2, char c3) {
-        this.a = c2;
-        this.b = c3;
-    }
-
-    public static a8d valueOf(String str) {
-        return (a8d) Enum.valueOf(a8d.class, str);
-    }
-
-    public static a8d[] values() {
-        return (a8d[]) h.clone();
+import android.view.WindowInsets;
+public abstract class a8d {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 4) {
+                            if (i3 != 8) {
+                                if (i3 != 16) {
+                                    if (i3 != 32) {
+                                        if (i3 != 64) {
+                                            if (i3 != 128) {
+                                                if (i3 == 512) {
+                                                    statusBars = WindowInsets.Type.systemOverlays();
+                                                }
+                                            } else {
+                                                statusBars = WindowInsets.Type.displayCutout();
+                                            }
+                                        } else {
+                                            statusBars = WindowInsets.Type.tappableElement();
+                                        }
+                                    } else {
+                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
+                                    }
+                                } else {
+                                    statusBars = WindowInsets.Type.systemGestures();
+                                }
+                            } else {
+                                statusBars = WindowInsets.Type.ime();
+                            }
+                        } else {
+                            statusBars = WindowInsets.Type.captionBar();
+                        }
+                    } else {
+                        statusBars = WindowInsets.Type.navigationBars();
+                    }
+                } else {
+                    statusBars = WindowInsets.Type.statusBars();
+                }
+                i2 |= statusBars;
+            }
+        }
+        return i2;
     }
 }

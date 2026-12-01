@@ -1,12 +1,21 @@
 package defpackage;
-public final class go5 {
-    public static final kn8 c = new kn8("|S||P|");
-    public static final kn8 d = new kn8("|S|id");
-    public static final String[] e = {"*", "FCM", "GCM", ""};
-    public final ex5 a;
-    public final String b;
 
-    public go5(defpackage.mj4 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.go5.<init>(mj4):void");
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+public abstract class go5 extends j9d {
+    public go5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
+    }
+
+    public abstract void T(Status status);
+
+    @Override
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            kcd.d(parcel);
+            T((Status) kcd.a(parcel, Status.CREATOR));
+            return true;
+        }
+        return false;
     }
 }

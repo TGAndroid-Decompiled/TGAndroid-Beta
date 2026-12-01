@@ -1,10 +1,17 @@
 package defpackage;
-
-import java.util.logging.Logger;
-public abstract class l2e {
-    public static final int a = 0;
+public final class l2e implements dv7 {
+    public static final l2e a = new Object();
 
     static {
-        Logger.getLogger(l2e.class.getName());
+        ksb.z(ksb.o(ohd.class, new lgd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

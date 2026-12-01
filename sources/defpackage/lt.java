@@ -1,35 +1,45 @@
 package defpackage;
 
-import android.view.View;
-public final class lt implements Runnable {
-    public final byte a = 0;
-    public final bw b;
-    public final View c;
+import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.o;
+public final class lt implements RequestDelegate {
+    public final byte a = 1;
+    public final long b;
+    public final int c;
+    public final gr7 d;
 
-    public lt(bw bwVar, View view) {
-        this.b = bwVar;
-        this.c = view;
+    public lt(fg7 fg7Var, long j, int i) {
+        this.d = fg7Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        View view = this.c;
-        bw bwVar = this.b;
+        gr7 gr7Var = this.d;
         switch (b) {
             case 0:
-                view.post(new lt(bwVar, view));
+                gl.d3(new bb7((o) gr7Var, tLObject, this.c, this.b, (byte) 2));
                 return;
             default:
-                bwVar.J.clear();
-                bwVar.L.set(null);
-                view.invalidate();
+                fg7 fg7Var = (fg7) gr7Var;
+                HashMap hashMap = fg7Var.i5;
+                hashMap.remove(this.b + "_" + this.c);
+                if (tL_error == null && tLObject != null) {
+                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
                 return;
         }
     }
 
-    public lt(View view, bw bwVar) {
-        this.c = view;
-        this.b = bwVar;
+    public lt(o oVar, int i, long j) {
+        this.d = oVar;
+        this.c = i;
+        this.b = j;
     }
 }

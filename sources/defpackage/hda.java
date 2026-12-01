@@ -1,88 +1,62 @@
 package defpackage;
 
-import java.util.Map;
-public final class hda {
-    public static final gda Companion = new Object();
-    public static final m46[] d = {null, null, swe.a(new dk8())};
-    public final lda a;
-    public final lvb b;
-    public final Map c;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.logging.Logger;
+public final class hda implements Executor {
+    public static final Logger f = Logger.getLogger(hda.class.getName());
+    public final Executor a;
+    public final ArrayDeque b = new ArrayDeque();
+    public int c = 1;
+    public long d = 0;
+    public final vu4 e = new vu4(this);
 
-    public hda(int i, lda ldaVar, lvb lvbVar, Map map) {
-        if (1 == (i & 1)) {
-            this.a = ldaVar;
-            if ((i & 2) == 0) {
-                this.b = null;
-            } else {
-                this.b = lvbVar;
+    public hda(Executor executor) {
+        t1f.h(executor);
+        this.a = executor;
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        t1f.h(runnable);
+        synchronized (this.b) {
+            int i = this.c;
+            if (i != 4 && i != 3) {
+                long j = this.d;
+                boolean z = true;
+                fx9 fx9Var = new fx9(runnable, (byte) 1);
+                this.b.add(fx9Var);
+                this.c = 2;
+                try {
+                    this.a.execute(this.e);
+                    if (this.c == 2) {
+                        synchronized (this.b) {
+                            if (this.d == j && this.c == 2) {
+                                this.c = 3;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                } catch (Error | RuntimeException e) {
+                    synchronized (this.b) {
+                        int i2 = this.c;
+                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(fx9Var)) {
+                            z = false;
+                        }
+                        if (!(e instanceof RejectedExecutionException) || z) {
+                            throw e;
+                        }
+                    }
+                    return;
+                }
             }
-            if ((i & 4) == 0) {
-                this.c = null;
-                return;
-            } else {
-                this.c = map;
-                return;
-            }
+            this.b.add(runnable);
         }
-        n0f.a(i, 1, fda.a.d());
-        throw null;
-    }
-
-    public static hda a(hda hdaVar, lda ldaVar, lvb lvbVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            ldaVar = hdaVar.a;
-        }
-        if ((i & 2) != 0) {
-            lvbVar = hdaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = hdaVar.c;
-        }
-        hdaVar.getClass();
-        ldaVar.getClass();
-        return new hda(ldaVar, lvbVar, map);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hda)) {
-            return false;
-        }
-        hda hdaVar = (hda) obj;
-        if (xt5.a(this.a, hdaVar.a) && xt5.a(this.b, hdaVar.b) && xt5.a(this.c, hdaVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = this.a.hashCode() * 31;
-        int i = 0;
-        lvb lvbVar = this.b;
-        if (lvbVar == null) {
-            hashCode = 0;
-        } else {
-            hashCode = lvbVar.hashCode();
-        }
-        int i2 = (hashCode2 + hashCode) * 31;
-        Map map = this.c;
-        if (map != null) {
-            i = map.hashCode();
-        }
-        return i2 + i;
     }
 
     public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
-    }
-
-    public hda(lda ldaVar, lvb lvbVar, Map map) {
-        ldaVar.getClass();
-        this.a = ldaVar;
-        this.b = lvbVar;
-        this.c = map;
+        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
     }
 }

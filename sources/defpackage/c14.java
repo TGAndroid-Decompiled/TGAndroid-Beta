@@ -1,26 +1,60 @@
 package defpackage;
-public final class c14 extends yo {
-    public final a34 c;
 
-    public c14(a34 a34Var) {
-        this.c = a34Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class c14 extends FrameLayout {
+    public final boolean a;
+    public final w34 b;
+
+    public c14(w34 w34Var, Context context, boolean z) {
+        super(context);
+        this.b = w34Var;
+        this.a = z;
     }
 
     @Override
-    public final int i(int i) {
-        a34 a34Var = this.c;
-        k14 k14Var = a34Var.S;
-        b14 b14Var = a34Var.R;
-        xa9 adapter = a34Var.Q.getAdapter();
-        a24 a24Var = a34Var.T;
-        if (adapter == a24Var) {
-            int d = a24Var.d(i);
-            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
-                return b14Var.J;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        w34 w34Var = this.b;
+        j14 j14Var = w34Var.C0;
+        e14 e14Var = w34Var.E0;
+        i14 i14Var = w34Var.H0;
+        if (!this.a && (view == e14Var || view == i14Var)) {
+            canvas.save();
+            float y = j14Var.getY() + j14Var.getMeasuredHeight() + 1.0f;
+            if (view == e14Var) {
+                y = Math.max(y, i14Var.getY() + i14Var.getMeasuredHeight() + 1.0f);
             }
-        } else if ((a34Var.e0 && i == 0) || i == k14Var.d || i == k14Var.c || i == k14Var.f || k14Var.r.indexOfKey(i) >= 0 || k14Var.w.indexOfKey(i) >= 0) {
-            return b14Var.J;
+            canvas.clipRect(0.0f, y - (gl.M(16.0f) * w34Var.a.e), getMeasuredWidth(), getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
-        return 1;
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        w34 w34Var = this.b;
+        w34Var.L0 = true;
+        w34Var.Z();
+        p14 p14Var = w34Var.U0;
+        if (p14Var != null) {
+            p14Var.a();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        w34 w34Var = this.b;
+        w34Var.L0 = false;
+        w34Var.Z();
+        p14 p14Var = w34Var.U0;
+        if (p14Var != null) {
+            p14Var.a();
+        }
     }
 }

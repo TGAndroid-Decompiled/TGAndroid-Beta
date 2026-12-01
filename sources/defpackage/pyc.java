@@ -1,25 +1,23 @@
 package defpackage;
-public final class pyc implements Runnable {
-    public final byte a;
-    public final syc b;
 
-    public pyc(syc sycVar, byte b) {
-        this.a = b;
-        this.b = sycVar;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class pyc extends c4 {
+    public static final Parcelable.Creator<pyc> CREATOR = new haf((byte) 9);
+    public String a;
+    public String b;
+    public owb c;
+    public rfc d;
+    public rfc e;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        syc sycVar = this.b;
-        switch (b) {
-            case 0:
-                sycVar.e0 = null;
-                return;
-            default:
-                sycVar.getClass();
-                e31.b0(sycVar).N(xd6.M0(2131745581, null), xd6.M0(2131751062, null)).j();
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.l(parcel, 2, this.a);
+        u3f.l(parcel, 3, this.b);
+        u3f.k(parcel, 4, this.c, i);
+        u3f.k(parcel, 5, this.d, i);
+        u3f.k(parcel, 6, this.e, i);
+        u3f.s(parcel, r);
     }
 }

@@ -1,72 +1,38 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public final class o43 implements Drawable.Callback {
-    public final byte a;
-    public final p43 b;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class o43 extends h53 {
+    public final byte Q;
+    public final FrameLayout R;
 
-    public o43(p43 p43Var, byte b) {
-        this.a = b;
-        this.b = p43Var;
+    public o43(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.Q = b;
+        this.R = frameLayout;
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        p43 p43Var = this.b;
+    public final int getCurrentHeight() {
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
         switch (b) {
             case 0:
-                if (p43Var.c < 1.0f) {
-                    p43Var.invalidateSelf();
-                    return;
-                }
-                return;
+                return r43.a((r43) frameLayout);
             default:
-                if (p43Var.c > 0.0f) {
-                    p43Var.invalidateSelf();
-                    return;
-                }
-                return;
+                return w43.a((w43) frameLayout);
         }
     }
 
     @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        p43 p43Var = this.b;
+    public final int getCurrentWidth() {
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
         switch (b) {
             case 0:
-                if (p43Var.c < 1.0f) {
-                    p43Var.scheduleSelf(runnable, j);
-                    return;
-                }
-                return;
+                return r43.b((r43) frameLayout);
             default:
-                if (p43Var.c > 0.0f) {
-                    p43Var.scheduleSelf(runnable, j);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        p43 p43Var = this.b;
-        switch (b) {
-            case 0:
-                if (p43Var.c < 1.0f) {
-                    p43Var.unscheduleSelf(runnable);
-                    return;
-                }
-                return;
-            default:
-                if (p43Var.c > 0.0f) {
-                    p43Var.unscheduleSelf(runnable);
-                    return;
-                }
-                return;
+                return w43.b((w43) frameLayout);
         }
     }
 }

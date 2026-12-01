@@ -1,51 +1,42 @@
 package defpackage;
 
-import android.app.Notification;
-import android.os.Parcel;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
 public final class mr7 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
+    public final Bundle a;
+    public IconCompat b;
+    public final je9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
 
-    public mr7(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
-    }
-
-    public final void a(cn5 cn5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        an5 an5Var = (an5) cn5Var;
-        an5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(cn5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            an5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    public mr7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, je9[] je9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
         }
+        this.h = xr7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = je9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return b00.k(sb, this.c, "]");
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat == null && (i = this.g) != 0) {
+            IconCompat e = IconCompat.e(null, "", i);
+            this.b = e;
+            return e;
+        }
+        return iconCompat;
     }
 }

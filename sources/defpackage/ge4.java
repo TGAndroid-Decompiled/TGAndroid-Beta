@@ -1,37 +1,42 @@
 package defpackage;
 
+import android.net.Uri;
+import androidx.core.content.FileProvider;
 import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ge4 implements ck2 {
-    public final File a;
-    public final lca b;
-    public final qt5 c;
-    public final ce4 d;
-    public final AtomicBoolean e;
-    public final jm7 f;
+import java.io.IOException;
+import java.util.HashMap;
+public final class ge4 {
+    public final String a;
+    public final HashMap b = new HashMap();
 
-    public ge4(File file, lca lcaVar, qt5 qt5Var, ce4 ce4Var) {
-        lcaVar.getClass();
-        qt5Var.getClass();
-        this.a = file;
-        this.b = lcaVar;
-        this.c = qt5Var;
-        this.d = ce4Var;
-        this.e = new AtomicBoolean(false);
-        this.f = new jm7();
+    public ge4(String str) {
+        this.a = str;
     }
 
-    public final java.lang.Object a(defpackage.j83 r8, defpackage.lx2 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge4.a(j83, lx2):java.lang.Object");
-    }
-
-    public final java.lang.Object b(defpackage.z83 r10, defpackage.lx2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge4.b(z83, lx2):java.lang.Object");
-    }
-
-    @Override
-    public final void close() {
-        this.e.set(true);
-        this.d.invoke();
+    public final File a(Uri uri) {
+        String encodedPath = uri.getEncodedPath();
+        int indexOf = encodedPath.indexOf(47, 1);
+        if (indexOf != -1) {
+            String decode = Uri.decode(encodedPath.substring(1, indexOf));
+            String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
+            File file = (File) this.b.get(decode);
+            if (file != null) {
+                File file2 = new File(file, decode2);
+                try {
+                    File canonicalFile = file2.getCanonicalFile();
+                    if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
+                        return canonicalFile;
+                    }
+                    throw new SecurityException("Resolved path jumped beyond configured root");
+                } catch (IOException unused) {
+                    te6.h(file2, "Failed to resolve canonical path for ");
+                    return null;
+                }
+            }
+            te6.h(uri, "Unable to find configured root for ");
+            return null;
+        }
+        te6.h(uri, "Unable to find path from root: ");
+        return null;
     }
 }

@@ -1,28 +1,49 @@
 package defpackage;
-public final class d61 extends ka {
-    public final v51 c;
 
-    public d61(int i, v51 v51Var) {
-        super(i, false);
-        this.c = v51Var;
+import android.os.Process;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.Date;
+import java.util.Locale;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
+public final class d61 {
+    public static final String b = lo2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
+    public static final AtomicLong c = new AtomicLong(0);
+    public final String a;
+
+    public d61() {
+        long time = new Date().getTime();
+        ByteBuffer allocate = ByteBuffer.allocate(4);
+        allocate.putInt((int) (time / 1000));
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.position(0);
+        byte[] array = allocate.array();
+        byte b2 = array[0];
+        byte b3 = array[1];
+        byte b4 = array[2];
+        byte b5 = array[3];
+        byte[] a = a(time % 1000);
+        byte b6 = a[0];
+        byte b7 = a[1];
+        byte[] a2 = a(c.incrementAndGet());
+        byte b8 = a2[0];
+        byte b9 = a2[1];
+        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
+        String g = lo2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
+        Locale locale = Locale.US;
+        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
     }
 
-    public final boolean equals(Object obj) {
-        v51 v51Var;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || d61.class != obj.getClass()) {
-            return false;
-        }
-        d61 d61Var = (d61) obj;
-        if (this.a != d61Var.a) {
-            return false;
-        }
-        v51 v51Var2 = this.c;
-        if (v51Var2 == null || (v51Var = d61Var.c) == null || v51Var2.a == v51Var.a) {
-            return true;
-        }
-        return false;
+    public static byte[] a(long j) {
+        ByteBuffer allocate = ByteBuffer.allocate(2);
+        allocate.putShort((short) j);
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.position(0);
+        return allocate.array();
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

@@ -1,56 +1,123 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class nt7 implements ThreadFactory {
-    public final byte a;
-    public final ThreadFactory b;
-    public final Serializable c;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+public final class nt7 implements sk3, ed, nz8 {
+    public final NotificationsCustomSettingsActivity a;
 
-    public nt7(vh0 vh0Var) {
-        this.a = (byte) 1;
-        this.b = Executors.defaultThreadFactory();
-        this.c = new AtomicInteger(1);
+    public nt7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
+        this.a = notificationsCustomSettingsActivity;
     }
 
     @Override
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Serializable serializable = this.c;
-        ThreadFactory threadFactory = this.b;
-        switch (b) {
-            case 0:
-                Thread newThread = threadFactory.newThread(new gw9(runnable, (byte) 2));
-                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
-                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
-                sb.append("GAC_Executor[");
-                sb.append(andIncrement);
-                sb.append("]");
-                newThread.setName(sb.toString());
-                return newThread;
-            case 1:
-                Thread newThread2 = threadFactory.newThread(runnable);
-                int andIncrement2 = ((AtomicInteger) serializable).getAndIncrement();
-                newThread2.setName("PlayBillingLibrary-" + andIncrement2);
-                return newThread2;
-            default:
-                Thread newThread3 = threadFactory.newThread(new gw9(runnable, (byte) 2));
-                newThread3.setName((String) serializable);
-                return newThread3;
+    public final boolean F() {
+        return false;
+    }
+
+    @Override
+    public final void e(zt7 zt7Var) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.x.add(0, zt7Var);
+        notificationsCustomSettingsActivity.p0(true);
+    }
+
+    @Override
+    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, t4c t4cVar) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.getClass();
+        int i3 = 0;
+        long j = ((ti7) arrayList.get(0)).a;
+        if (notificationsCustomSettingsActivity.s == 3) {
+            ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
+            if (arrayList2 != null) {
+                Iterator it = arrayList2.iterator();
+                while (it.hasNext()) {
+                    if (((zt7) it.next()).d == j) {
+                        it.remove();
+                    }
+                }
+            }
+            ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
+            if (arrayList3 != null) {
+                Iterator it2 = arrayList3.iterator();
+                while (it2.hasNext()) {
+                    if (((zt7) it2.next()).d == j) {
+                        it2.remove();
+                    }
+                }
+            }
+            ?? obj = new Object();
+            obj.d = j;
+            obj.e = true;
+            Boolean bool = notificationsCustomSettingsActivity.n;
+            if (bool != null && bool.booleanValue()) {
+                i3 = Integer.MAX_VALUE;
+            }
+            obj.c = i3;
+            ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
+            if (arrayList4 == null) {
+                arrayList4 = new ArrayList();
+                notificationsCustomSettingsActivity.x = arrayList4;
+            }
+            arrayList4.add(obj);
+            notificationsCustomSettingsActivity.p0(true);
+            return true;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", j);
+        bundle.putBoolean("exception", true);
+        oz8 oz8Var = new oz8(bundle, notificationsCustomSettingsActivity.getResourceProvider());
+        oz8Var.s = new nt7(notificationsCustomSettingsActivity);
+        notificationsCustomSettingsActivity.presentFragment(oz8Var, true);
+        return true;
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
+        int size = notificationsCustomSettingsActivity.x.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            zt7 zt7Var = (zt7) notificationsCustomSettingsActivity.x.get(i2);
+            if (notificationsCustomSettingsActivity.s == 3) {
+                edit.remove("stories_" + zt7Var.d);
+            } else {
+                edit.remove("notify2_" + zt7Var.d).remove("custom_" + zt7Var.d);
+            }
+            notificationsCustomSettingsActivity.getMessagesStorage().G1(zt7Var.d, 0L);
+            TLRPC.Dialog dialog = (TLRPC.Dialog) notificationsCustomSettingsActivity.getMessagesController().R.f(zt7Var.d);
+            if (dialog != null) {
+                dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
+            }
+        }
+        edit.commit();
+        int size2 = notificationsCustomSettingsActivity.x.size();
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = notificationsCustomSettingsActivity.x;
+            if (i3 < size2) {
+                notificationsCustomSettingsActivity.getNotificationsController().c0(((zt7) arrayList.get(i3)).d, 0L, false);
+                i3++;
+            } else {
+                arrayList.clear();
+                notificationsCustomSettingsActivity.y.clear();
+                notificationsCustomSettingsActivity.p0(true);
+                notificationsCustomSettingsActivity.getNotificationCenter().k(kr7.f0, new Object[0]);
+                return;
+            }
         }
     }
 
-    public nt7() {
-        this.a = (byte) 0;
-        this.c = new AtomicInteger();
-        this.b = Executors.defaultThreadFactory();
+    @Override
+    public final boolean s(yk3 yk3Var) {
+        return false;
     }
 
-    public nt7(String str) {
-        this.a = (byte) 2;
-        this.b = Executors.defaultThreadFactory();
-        this.c = str;
+    @Override
+    public final void m() {
     }
 }

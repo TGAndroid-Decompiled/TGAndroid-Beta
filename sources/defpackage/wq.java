@@ -1,12 +1,15 @@
 package defpackage;
 
 import android.text.StaticLayout;
-import android.text.TextDirectionHeuristic;
-import android.text.TextDirectionHeuristics;
 import android.widget.TextView;
-public class wq extends yq {
+public final class wq extends vq {
     @Override
     public void a(StaticLayout.Builder builder, TextView textView) {
-        builder.setTextDirection((TextDirectionHeuristic) zq.e(textView, TextDirectionHeuristics.FIRSTSTRONG_LTR, "getTextDirectionHeuristic"));
+        builder.setTextDirection(textView.getTextDirectionHeuristic());
+    }
+
+    @Override
+    public boolean b(TextView textView) {
+        return textView.isHorizontallyScrollable();
     }
 }

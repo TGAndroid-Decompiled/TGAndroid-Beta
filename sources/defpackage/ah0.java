@@ -1,55 +1,19 @@
 package defpackage;
+public abstract class ah0 extends kp6 {
+    public int[] E;
+    public final long w;
+    public final long x;
+    public ni2 y;
 
-import java.nio.ByteBuffer;
-public final class ah0 extends ea3 {
-    public long r;
-    public int s;
-    public byte w;
-
-    @Override
-    public final void clear() {
-        super.clear();
-        this.s = 0;
+    public ah0(n83 n83Var, t83 t83Var, jq4 jq4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
+        super(n83Var, t83Var, jq4Var, i, obj, j, j2, j5, null);
+        this.w = j3;
+        this.x = j4;
     }
 
-    public final boolean e(ea3 ea3Var) {
-        ByteBuffer byteBuffer;
-        u0f.f(!ea3Var.getFlag(1073741824));
-        u0f.f(!ea3Var.hasSupplementalData());
-        u0f.f(!ea3Var.isEndOfStream());
-        if (f()) {
-            if (this.s < this.w) {
-                ByteBuffer byteBuffer2 = ea3Var.c;
-                if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
-                    if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
-                        return false;
-                    }
-                }
-            } else {
-                return false;
-            }
-        }
-        int i = this.s;
-        this.s = i + 1;
-        if (i == 0) {
-            this.e = ea3Var.e;
-            if (ea3Var.isKeyFrame()) {
-                setFlags(1);
-            }
-        }
-        ByteBuffer byteBuffer3 = ea3Var.c;
-        if (byteBuffer3 != null) {
-            c(byteBuffer3.remaining());
-            this.c.put(byteBuffer3);
-        }
-        this.r = ea3Var.e;
-        return true;
-    }
-
-    public final boolean f() {
-        if (this.s > 0) {
-            return true;
-        }
-        return false;
+    public final int d(int i) {
+        int[] iArr = this.E;
+        iArr.getClass();
+        return iArr[i];
     }
 }

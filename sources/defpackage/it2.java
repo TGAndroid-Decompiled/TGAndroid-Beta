@@ -1,37 +1,33 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class it2 extends c4 {
-    public static final Parcelable.Creator<it2> CREATOR = new xqe((byte) 24);
-    public final sq9 a;
-    public final boolean b;
-    public final boolean c;
-    public final int[] d;
-    public final int e;
-    public final int[] f;
+import java.util.function.LongSupplier;
+public final class it2 extends ys2 {
+    public long d;
+    public long e;
+    public long f;
 
-    public it2(sq9 sq9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
-        this.a = sq9Var;
-        this.b = z;
-        this.c = z2;
-        this.d = iArr;
-        this.e = i;
-        this.f = iArr2;
+    public final jt2 u(mt2 mt2Var) {
+        boolean z;
+        long j = this.d;
+        if (j >= this.e && j <= this.f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        r(z, Long.valueOf(j));
+        final long j2 = this.d;
+        ?? gl6Var = new gl6(s(), new LongSupplier() {
+            @Override
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(mt2Var, gl6Var);
+        return gl6Var;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.k(parcel, 1, this.a, i);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        u2f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        u2f.g(parcel, 4, this.d);
-        u2f.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        u2f.g(parcel, 6, this.f);
-        u2f.s(parcel, r);
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

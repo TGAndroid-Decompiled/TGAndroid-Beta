@@ -1,65 +1,17 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class hf2 implements RequestDelegate {
-    public final byte a;
+import android.graphics.Bitmap;
+public final class hf2 extends pvb {
+    public final byte m2;
 
-    public hf2(byte b) {
-        this.a = b;
+    public hf2(Object obj, Bitmap bitmap, boolean z, byte b) {
+        super(obj, bitmap, z);
+        this.m2 = b;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                return;
-            case 1:
-                hl.d3(new kc((byte) 10));
-                return;
-            case 2:
-                hl.d3(new vi1(tL_error, (byte) 1));
-                return;
-            case 3:
-                hl.d3(new ma7(tLObject, (byte) 1));
-                return;
-            case 4:
-                RectF rectF = ProfileActivity.Z6;
-                return;
-            case 5:
-                hl.d3(new kc((byte) 10));
-                return;
-            case 6:
-                hl.d3(new kc((byte) 10));
-                return;
-            case 7:
-                hl.d3(new kc((byte) 10));
-                return;
-            case 8:
-                hl.d3(new kc((byte) 10));
-                return;
-            case 9:
-                hl.d3(new kc((byte) 10));
-                return;
-            case 10:
-                hl.d3(new kc((byte) 10));
-                return;
-            case 11:
-                hl.d3(new kc((byte) 10));
-                return;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
-                return;
-            default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
-                return;
-        }
-    }
-
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final boolean V0() {
+        byte b = this.m2;
+        return true;
     }
 }

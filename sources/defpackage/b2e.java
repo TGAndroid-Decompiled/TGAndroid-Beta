@@ -1,15 +1,19 @@
 package defpackage;
 public abstract class b2e {
-    public static final u1e a;
-    public static final u1e b;
-
-    static {
-        u1e u1eVar = null;
-        try {
-            u1eVar = (u1e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
+            }
+            throw new NullPointerException("null value in entry: " + obj + "=null");
         }
-        a = u1eVar;
-        b = new Object();
+        throw new NullPointerException("null key in entry: null=" + obj2);
+    }
+
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
+        }
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

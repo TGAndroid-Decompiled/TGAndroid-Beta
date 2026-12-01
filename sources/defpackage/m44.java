@@ -1,87 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
+import android.animation.ValueAnimator;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public abstract class m44 extends FrameLayout {
-    public boolean a;
-    public final l44 b;
-    public boolean c;
-    public float d;
-    public float e;
-    public boolean f;
+import java.io.Serializable;
+public final class m44 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public m44(Context context, l44 l44Var) {
-        super(context);
-        this.b = l44Var;
+    public m44(dma dmaVar, int i, gla glaVar) {
+        this.a = (byte) 3;
+        this.c = dmaVar;
+        this.b = i;
+        this.d = glaVar;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof g79)) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (view instanceof ppb) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-            view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
-            return;
-        }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        l44 l44Var = this.b;
-        t44 J = l44Var.J();
-        if (J == null) {
-            return false;
-        }
-        if (motionEvent.getPointerCount() == 1) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked == 0) {
-                this.c = false;
-                J.n = false;
-                J.r = false;
-                this.d = motionEvent.getX();
-                this.e = motionEvent.getY();
-                this.f = false;
-                return true;
-            }
-            if (!this.f && actionMasked == 2) {
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                if (this.c || vxe.a(x, y, this.d, this.e) > hl.e) {
-                    this.c = true;
-                    J.n = true;
-                    J.e(x - this.d, y - this.e);
-                    this.d = x;
-                    this.e = y;
-                    return true;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
+        byte b = this.a;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                o44 o44Var = (o44) obj2;
+                float[] fArr = (float[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                for (int i2 = 0; i2 < 3; i2++) {
+                    float[] fArr2 = o44Var.f;
+                    float f2 = fArr[i2];
+                    if (i2 == i) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    fArr2[i2] = gl.S1(f2, f, floatValue);
                 }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                J.n = false;
-                J.r = true;
-                if (!this.c) {
-                    l44Var.d();
+                o44Var.a();
+                return;
+            case 1:
+                y16 y16Var = (y16) obj2;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y16Var.A1.a = yn2.f(floatValue2, ((Integer) obj).intValue(), i);
+                u16 u16Var = y16Var.S0;
+                if (u16Var != null) {
+                    u16Var.invalidate();
+                    return;
                 }
-                invalidate();
-                return false;
-            }
-            return true;
+                return;
+            case 2:
+                i18 i18Var = (i18) obj2;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i18Var.q1.a = yn2.f(floatValue3, ((Integer) obj).intValue(), i);
+                e18 e18Var = i18Var.J0;
+                if (e18Var != null) {
+                    e18Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                ((dma) obj2).e.S1.put(i, (Float) valueAnimator.getAnimatedValue());
+                ((gla) obj).invalidate();
+                return;
         }
-        J.n = false;
-        J.r = true;
-        this.c = false;
-        this.f = true;
-        invalidate();
-        return true;
+    }
+
+    public m44(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.d = serializable;
+        this.b = i;
     }
 }

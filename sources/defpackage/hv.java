@@ -2,147 +2,118 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.text.Layout;
 import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class hv extends View implements xpb, dw {
-    public final al5 a;
-    public final dx b;
-    public bw c;
-    public bw d;
-    public int e;
-    public int f;
-    public int h;
-    public TL_iv.pageBlockPullquote n;
+public final class hv extends View implements arb {
+    public final xl5 a;
+    public final cx b;
+    public aw c;
+    public aw d;
+    public boolean e;
+    public boolean f;
+    public final ImageReceiver h;
+    public yw n;
+    public TLObject r;
+    public final int s;
+    public final int w;
+    public int x;
 
-    public hv(Activity activity, al5 al5Var, dx dxVar) {
+    public hv(Activity activity, xl5 xl5Var, cx cxVar) {
         super(activity);
-        this.a = al5Var;
-        this.b = dxVar;
-    }
-
-    @Override
-    public int getBoundLeft() {
-        int i;
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            i = Math.min(Integer.MAX_VALUE, bwVar.m() + bwVar.s);
-        } else {
-            i = Integer.MAX_VALUE;
-        }
-        bw bwVar2 = this.d;
-        if (bwVar2 != null) {
-            i = Math.min(i, bwVar2.m() + bwVar2.s);
-        }
-        if (i == Integer.MAX_VALUE) {
-            return -1;
-        }
-        return tn8.h(this.a, 18.0f, i);
-    }
-
-    @Override
-    public int getBoundRight() {
-        int i;
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            i = Math.max(Integer.MIN_VALUE, bwVar.n() + bwVar.s);
-        } else {
-            i = Integer.MIN_VALUE;
-        }
-        bw bwVar2 = this.d;
-        if (bwVar2 != null) {
-            i = Math.max(i, bwVar2.n() + bwVar2.s);
-        }
-        if (i == Integer.MIN_VALUE) {
-            return -1;
-        }
-        return tn8.C(this.a, 18.0f, i);
-    }
-
-    @Override
-    public int getLastLineBoundRight() {
-        bw bwVar = this.d;
-        al5 al5Var = this.a;
-        if (bwVar != null) {
-            int o = bwVar.o() + bwVar.s;
-            al5Var.getClass();
-            return hl.M(18.0f) + o;
-        }
-        bw bwVar2 = this.c;
-        if (bwVar2 != null) {
-            int o2 = bwVar2.o() + bwVar2.s;
-            al5Var.getClass();
-            return hl.M(18.0f) + o2;
-        }
-        return -1;
-    }
-
-    public int getMinWidth() {
-        return tn8.a(this);
+        this.s = gl.M(18.0f);
+        this.w = gl.M(10.0f);
+        this.a = xl5Var;
+        this.b = cxVar;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.h = imageReceiver;
+        imageReceiver.q0(gl.M(6.0f));
     }
 
     @Override
     public final void k(ArrayList arrayList) {
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            arrayList.add(bwVar);
+        aw awVar = this.c;
+        if (awVar != null) {
+            arrayList.add(awVar);
         }
-        bw bwVar2 = this.d;
-        if (bwVar2 != null) {
-            arrayList.add(bwVar2);
+        aw awVar2 = this.d;
+        if (awVar2 != null) {
+            arrayList.add(awVar2);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            bwVar.k(this);
+        aw awVar = this.c;
+        if (awVar != null) {
+            awVar.k(this);
         }
-        bw bwVar2 = this.d;
-        if (bwVar2 != null) {
-            bwVar2.k(this);
+        aw awVar2 = this.d;
+        if (awVar2 != null) {
+            awVar2.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            bwVar.h(this);
+        aw awVar = this.c;
+        if (awVar != null) {
+            awVar.h(this);
         }
-        bw bwVar2 = this.d;
-        if (bwVar2 != null) {
-            bwVar2.h(this);
+        aw awVar2 = this.d;
+        if (awVar2 != null) {
+            awVar2.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
+        int i;
         if (this.n != null) {
-            bw bwVar = this.c;
-            al5 al5Var = this.a;
-            int i = 0;
-            if (bwVar != null) {
-                canvas.save();
-                canvas.translate(this.f, this.h);
-                o.s(al5Var, canvas, this, 0);
-                this.c.d(canvas, this);
-                canvas.restore();
-                i = 1;
+            if (this.f) {
+                this.h.h(canvas, null);
             }
+            canvas.save();
+            canvas.translate(this.s, gl.M(10.0f));
+            aw awVar = this.c;
+            xl5 xl5Var = this.a;
+            int i2 = 0;
+            if (awVar != null) {
+                o.s(xl5Var, canvas, this, 0);
+                this.c.d(canvas, this);
+                i = 1;
+            } else {
+                i = 0;
+            }
+            float f = 0.0f;
             if (this.d != null) {
-                canvas.save();
-                canvas.translate(this.f, this.e);
-                o.s(al5Var, canvas, this, i);
+                canvas.translate(0.0f, this.x);
+                o.s(xl5Var, canvas, this, i);
                 this.d.d(canvas, this);
-                canvas.restore();
+            }
+            canvas.restore();
+            if (this.e) {
+                cx cxVar = this.b;
+                if (cxVar == null || !cxVar.H) {
+                    f = gl.M(17.0f);
+                }
+                float f2 = f;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (cxVar != null && cxVar.H) {
+                    i2 = gl.M(17.0f);
+                }
+                canvas.drawLine(f2, measuredHeight, measuredWidth - i2, getMeasuredHeight() - 1, o.t1);
             }
         }
     }
@@ -154,17 +125,15 @@ public final class hv extends View implements xpb, dw {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(false);
-        accessibilityNodeInfo.setLongClickable(false);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        bw bwVar = this.c;
-        dx dxVar = this.b;
-        al5 al5Var = this.a;
-        if (bwVar != null && (g2 = o.g(al5Var, dxVar, bwVar)) != null) {
+        aw awVar = this.c;
+        cx cxVar = this.b;
+        xl5 xl5Var = this.a;
+        if (awVar != null && (g2 = o.g(xl5Var, cxVar, awVar)) != null) {
             spannableStringBuilder.append(g2);
         }
-        bw bwVar2 = this.d;
-        if (bwVar2 != null && (g = o.g(al5Var, dxVar, bwVar2)) != null) {
+        aw awVar2 = this.d;
+        if (awVar2 != null && (g = o.g(xl5Var, cxVar, awVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -173,73 +142,150 @@ public final class hv extends View implements xpb, dw {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) xd6.M0(2131754854, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ue6.M0(2131754853, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        hv hvVar;
+        boolean z;
+        TLRPC.Photo photo;
+        ImageReceiver imageReceiver;
         int i3;
         int i4;
+        int i5;
+        float f;
+        int i6;
+        int i7;
+        String str;
+        Layout.Alignment alignment;
+        int M;
         int size = View.MeasureSpec.getSize(i);
-        al5 al5Var = this.a;
-        al5Var.getClass();
-        this.f = hl.M(18.0f);
-        al5Var.getClass();
-        this.h = hl.M(8.0f);
-        TL_iv.pageBlockPullquote pageblockpullquote = this.n;
-        if (pageblockpullquote != null) {
-            TL_iv.RichText richText = pageblockpullquote.text;
-            al5 al5Var2 = this.a;
-            hvVar = this;
-            bw m = o.m(al5Var2, hvVar, null, richText, tn8.h(al5Var2, 36.0f, size), this.h, this.n, this.b);
-            hvVar.c = m;
-            if (m != null) {
-                al5Var.getClass();
-                i4 = hvVar.c.d.getHeight() + hl.M(8.0f);
-                bw bwVar = hvVar.c;
-                bwVar.s = hvVar.f;
-                bwVar.w = hvVar.h;
+        yw ywVar = this.n;
+        if (ywVar.b != ywVar.a.articles.size() - 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e = z;
+        yw ywVar2 = this.n;
+        TL_iv.pageRelatedArticle pagerelatedarticle = ywVar2.a.articles.get(ywVar2.b);
+        int M2 = gl.M(sja.V0 - 16);
+        long j = pagerelatedarticle.photo_id;
+        int i8 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        cx cxVar = this.b;
+        if (i8 != 0) {
+            if (cxVar != null) {
+                photo = bx.e(cxVar.F, j);
             } else {
-                i4 = 0;
-            }
-            i3 = i4;
-            hvVar.e = hl.M(2.0f) + i3;
-            TL_iv.RichText richText2 = hvVar.n.caption;
-            al5 al5Var3 = hvVar.a;
-            bw m2 = o.m(al5Var3, hvVar, null, richText2, tn8.h(al5Var3, 36.0f, size), hvVar.e, hvVar.n, hvVar.b);
-            hvVar.d = m2;
-            if (m2 != null) {
-                al5Var.getClass();
-                i3 += hvVar.d.d.getHeight() + hl.M(8.0f);
-                bw bwVar2 = hvVar.d;
-                bwVar2.s = hvVar.f;
-                bwVar2.w = hvVar.e;
-            }
-            if (i3 != 0) {
-                i3 = tn8.C(al5Var, 8.0f, i3);
+                photo = bx.d(j, this.r);
             }
         } else {
-            hvVar = this;
-            i3 = 1;
+            photo = null;
         }
-        hvVar.setMeasuredDimension(size, i3);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.f, this.h)) {
-            if (!o.i(this.a, this.b, motionEvent, this, this.d, this.f, this.e) && !super.onTouchEvent(motionEvent)) {
-                return false;
+        ImageReceiver imageReceiver2 = this.h;
+        if (photo != null) {
+            this.f = true;
+            TLRPC.PhotoSize x = ud4.x(photo.sizes, gl.Z0(false), false, null, false);
+            TLRPC.PhotoSize x2 = ud4.x(photo.sizes, 80, true, null, false);
+            if (x == x2) {
+                x2 = null;
             }
-            return true;
+            imageReceiver2.Z(iq5.i(x, photo), "64_64", iq5.i(x2, photo), "64_64_b", null, x.size, null, this.r, 1);
+            imageReceiver = imageReceiver2;
+        } else {
+            imageReceiver = imageReceiver2;
+            this.f = false;
         }
-        return true;
-    }
-
-    public void setBlock(TL_iv.pageBlockPullquote pageblockpullquote) {
-        this.n = pageblockpullquote;
-        requestLayout();
+        int M3 = gl.M(60.0f);
+        int M4 = size - gl.M(36.0f);
+        if (this.f) {
+            float M5 = gl.M(44.0f);
+            imageReceiver.i0((size - M) - gl.M(8.0f), gl.M(8.0f), M5, M5);
+            M4 = (int) (M4 - (imageReceiver.N0 + gl.M(6.0f)));
+        }
+        int M6 = gl.M(18.0f);
+        String str2 = pagerelatedarticle.title;
+        if (str2 != null) {
+            i4 = M4;
+            i5 = 1;
+            i3 = M3;
+            f = 6.0f;
+            this.c = o.n(this.a, this, str2, null, i4, this.w, this.n, Layout.Alignment.ALIGN_NORMAL, 3, this.b);
+        } else {
+            i3 = M3;
+            i4 = M4;
+            i5 = 1;
+            f = 6.0f;
+        }
+        aw awVar = this.c;
+        int i9 = this.s;
+        int i10 = this.w;
+        if (awVar != null) {
+            int lineCount = awVar.d.getLineCount();
+            i6 = 4 - lineCount;
+            this.x = jm9.v(f, this.c.d.getHeight(), M2);
+            M6 = this.c.d.getHeight() + M6;
+            int i11 = 0;
+            while (true) {
+                if (i11 < lineCount) {
+                    if (this.c.d.getLineLeft(i11) != 0.0f) {
+                        i7 = i5;
+                        break;
+                    }
+                    i11++;
+                } else {
+                    i7 = 0;
+                    break;
+                }
+            }
+            aw awVar2 = this.c;
+            awVar2.s = i9;
+            awVar2.w = i10;
+        } else {
+            this.x = 0;
+            i6 = 4;
+            i7 = 0;
+        }
+        int i12 = i6;
+        if (pagerelatedarticle.published_date != 0 && !TextUtils.isEmpty(pagerelatedarticle.author)) {
+            String format = ue6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            String str3 = pagerelatedarticle.author;
+            Object[] objArr = new Object[2];
+            objArr[0] = format;
+            objArr[i5] = str3;
+            str = ue6.a0(null, null, 2131754025, objArr);
+        } else if (!TextUtils.isEmpty(pagerelatedarticle.author)) {
+            Object[] objArr2 = new Object[i5];
+            objArr2[0] = pagerelatedarticle.author;
+            str = ue6.a0(null, null, 2131754041, objArr2);
+        } else if (pagerelatedarticle.published_date != 0) {
+            str = ue6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+        } else if (!TextUtils.isEmpty(pagerelatedarticle.description)) {
+            str = pagerelatedarticle.description;
+        } else {
+            str = pagerelatedarticle.url;
+        }
+        int i13 = this.x + i10;
+        String str4 = str;
+        yw ywVar3 = this.n;
+        if ((cxVar != null && cxVar.H) || i7 != 0) {
+            alignment = j5b.a();
+        } else {
+            alignment = Layout.Alignment.ALIGN_NORMAL;
+        }
+        aw n = o.n(this.a, this, str4, null, i4, i13, ywVar3, alignment, i12, this.b);
+        this.d = n;
+        if (n != null) {
+            int height = n.d.getHeight() + M6;
+            if (this.c != null) {
+                height = jm9.v(f, M2, height);
+            }
+            M6 = height;
+            aw awVar3 = this.d;
+            awVar3.s = i9;
+            awVar3.w = i10 + this.x;
+        }
+        setMeasuredDimension(size, Math.max(i3, M6) + (this.e ? 1 : 0));
     }
 }

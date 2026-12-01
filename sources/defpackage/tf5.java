@@ -1,126 +1,67 @@
 package defpackage;
 
-import android.content.Context;
+import android.location.Location;
 import android.view.View;
-import android.view.ViewGroup;
-public final class tf5 extends qa9 {
-    public final Context c;
-    public final jz9 d;
-    public rf5 e;
-    public int f;
-    public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public final uf5 x;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class tf5 implements fb9, wf6 {
+    public final xf5 a;
 
-    public tf5(uf5 uf5Var, Context context) {
-        this.x = uf5Var;
-        this.c = context;
-        jz9 jz9Var = new jz9(true);
-        this.d = jz9Var;
-        jz9Var.a = new sf5(this);
+    public tf5(xf5 xf5Var) {
+        this.a = xf5Var;
     }
 
     @Override
-    public final void A(ub9 ub9Var) {
-        View view = ub9Var.a;
-        if (view instanceof ul6) {
-            ((ul6) view).a();
-        }
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        xf5 xf5Var = this.a;
+        Location location = xf5Var.V;
+        location.setLatitude(messageMedia.geo.lat);
+        location.setLongitude(messageMedia.geo._long);
+        xf5Var.U = messageMedia.address;
     }
 
     @Override
-    public final boolean D(ub9 ub9Var) {
-        View view = ub9Var.a;
-        if ((!(view instanceof ul6) || !this.x.Z1.contains(Long.valueOf(((ul6) view).getUserId()))) && ub9Var.f == 0) {
-            return true;
-        }
+    public final boolean f0(View view) {
         return false;
     }
 
     @Override
-    public final int b() {
-        return this.f;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 2;
-        }
-        if (i == this.r) {
-            return 3;
-        }
-        if (i != this.w && i != this.s) {
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void f() {
-        this.f = 1;
-        jz9 jz9Var = this.d;
-        int size = jz9Var.g.size();
-        if (size != 0) {
-            int i = this.f;
-            this.s = i;
-            this.f = size + 1 + i;
-        } else {
-            this.s = -1;
-        }
-        int size2 = jz9Var.e.size();
-        if (size2 != 0) {
-            int i2 = this.f;
-            this.w = i2;
-            this.f = size2 + 1 + i2;
-        } else {
-            this.w = -1;
-        }
-        int i3 = this.f;
-        this.f = i3 + 1;
-        this.r = i3;
-        super.f();
-    }
-
-    @Override
-    public final void t(defpackage.ub9 r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tf5.t(ub9, int):void");
-    }
-
-    @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        ul6 ul6Var;
-        if (i != 0) {
-            Context context = this.c;
-            if (i != 1) {
-                if (i != 2) {
-                    ul6Var = new View(context);
-                } else {
-                    ?? view = new View(context);
-                    view.setLayoutParams(new gb9(-1, hl.M(56.0f)));
-                    ul6Var = view;
-                }
+    public final void h(float f, float f2, int i, View view) {
+        boolean z = view instanceof qrb;
+        xf5 xf5Var = this.a;
+        if (z) {
+            if (gl.I1(xf5Var)) {
+                ag6 ag6Var = new ag6(4);
+                ag6Var.m0 = 0L;
+                ag6Var.M0 = new tf5(xf5Var);
+                xf5Var.presentFragment(ag6Var);
             } else {
-                ?? p75Var = new p75(context, null);
-                vsb.h(xrb.ah, null, p75Var);
-                p75Var.setTextColor(xrb.Hh);
-                ul6Var = p75Var;
+                return;
             }
-        } else {
-            ul6 ul6Var2 = new ul6(this.c, 2, 2, false, null);
-            ul6Var2.setCustomRightImage(2131232200);
-            ul6Var2.setNameColor(xrb.w0(null, xrb.eh, false));
-            int w0 = xrb.w0(null, xrb.ch, false);
-            int w02 = xrb.w0(null, xrb.gh, false);
-            ul6Var2.P = true;
-            ul6Var2.I = w0;
-            ul6Var2.J = w02;
-            ul6Var2.setDividerColor(xrb.kh);
-            ul6Var = ul6Var2;
         }
-        return new ub9(ul6Var);
+        if ((view instanceof spb) && xf5Var.Q != 5) {
+            m8 m8Var = xf5Var.x;
+            if (m8Var == null || !m8Var.isShowing()) {
+                k70 k70Var = new k70(xf5Var.getParentActivity(), null, new li4(xf5Var, (byte) 7), true, 1, null);
+                k70Var.u(xf5Var.X);
+                m8 m8Var2 = new m8((ActionBarPopupWindow$ActionBarPopupWindowLayout) k70Var.b, -2, -2);
+                xf5Var.x = m8Var2;
+                m8Var2.e = true;
+                m8Var2.c = (short) 220;
+                m8Var2.setOutsideTouchable(true);
+                xf5Var.x.setClippingEnabled(true);
+                xf5Var.x.setAnimationStyle(2131755192);
+                xf5Var.x.setFocusable(true);
+                ((ActionBarPopupWindow$ActionBarPopupWindowLayout) k70Var.b).measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), Integer.MIN_VALUE));
+                xf5Var.x.setInputMethodMode(2);
+                xf5Var.x.getContentView().setFocusableInTouchMode(true);
+                xf5Var.x.showAtLocation(xf5Var.getFragmentView(), 0, (int) (view.getX() + f), (int) ((((ActionBarPopupWindow$ActionBarPopupWindowLayout) k70Var.b).getMeasuredHeight() / 2.0f) + view.getY() + f2));
+                xf5Var.x.b();
+            }
+        }
+    }
+
+    @Override
+    public final void H(View view, float f, float f2) {
     }
 }

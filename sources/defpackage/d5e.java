@@ -1,23 +1,17 @@
 package defpackage;
+public final class d5e implements dv7 {
+    public static final d5e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class d5e extends c4 {
-    public static final Parcelable.Creator<d5e> CREATOR = new xyd((byte) 25);
-    public final int a;
-    public final String b;
-
-    public d5e(int i, String str) {
-        this.a = i;
-        this.b = str;
+    static {
+        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

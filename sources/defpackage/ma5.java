@@ -1,26 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class ma5 extends dia {
-    public final lb5 U2;
+import android.os.Bundle;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class ma5 implements sc5 {
+    public final jc5 a;
 
-    public ma5(lb5 lb5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.U2 = lb5Var;
+    public ma5(jc5 jc5Var) {
+        this.a = jc5Var;
     }
 
-    @Override
-    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
+    public final void a(GroupCallMessage groupCallMessage) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
             return;
         }
-        int m = ik6Var.m();
-        lb5 lb5Var = this.U2;
-        if (m == 1) {
-            lb5Var.d1().m(((TLRPC.Dialog) ik6Var.n(0)).id, Integer.valueOf(i), 41);
-        } else {
-            lb5Var.d1().k(0L, 41, Integer.valueOf(i), Integer.valueOf(ik6Var.m()), null, null);
+        boolean z = Q instanceof ProfileActivity;
+        jc5 jc5Var = this.a;
+        if (z && ((ProfileActivity) Q).a() == groupCallMessage.fromId) {
+            jc5Var.dismiss();
+            return;
         }
+        int A0 = jc5Var.A0();
+        Bundle bundle = new Bundle();
+        long j = groupCallMessage.fromId;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
+        }
+        boolean z2 = true;
+        if (groupCallMessage.fromId == yfc.h(jc5Var.j1.a).e()) {
+            bundle.putBoolean("my_profile", true);
+        }
+        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
+        if (A0 > 0 && A0 != Integer.MAX_VALUE) {
+            z2 = false;
+        }
+        Q.presentFragment(profileActivity, false, z2);
+        jc5Var.dismiss();
     }
 }

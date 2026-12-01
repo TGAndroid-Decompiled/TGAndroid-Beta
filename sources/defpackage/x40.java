@@ -1,88 +1,160 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class x40 extends c4 {
-    public static final Parcelable.Creator<x40> CREATOR = new opd((byte) 26);
-    public final tb4 a;
-    public final dmf b;
-    public final rfc c;
-    public final brf d;
-    public final ved e;
-    public final hfd f;
-    public final mof h;
-    public final agd n;
-    public final z25 r;
-    public final ehd s;
-    public final pjd w;
-    public final lgd x;
+import android.media.AudioTrack;
+import android.os.Build;
+import android.os.SystemClock;
+import java.lang.reflect.Method;
+import java.math.RoundingMode;
+public final class x40 {
+    public boolean A;
+    public long B;
+    public final l25 a;
+    public final ulb b;
+    public final long[] c;
+    public final AudioTrack d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final l40 h;
+    public float i;
+    public long j;
+    public long k;
+    public long l;
+    public Method m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
+    public long r;
+    public int s;
+    public int t;
+    public long u;
+    public long v;
+    public long w;
+    public long x;
+    public long y;
+    public long z;
 
-    public x40(tb4 tb4Var, dmf dmfVar, rfc rfcVar, brf brfVar, ved vedVar, hfd hfdVar, mof mofVar, agd agdVar, z25 z25Var, ehd ehdVar, pjd pjdVar, lgd lgdVar) {
-        this.a = tb4Var;
-        this.c = rfcVar;
-        this.b = dmfVar;
-        this.d = brfVar;
-        this.e = vedVar;
-        this.f = hfdVar;
-        this.h = mofVar;
-        this.n = agdVar;
-        this.r = z25Var;
-        this.s = ehdVar;
-        this.w = pjdVar;
-        this.x = lgdVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof x40)) {
-            return false;
+    public x40(l25 l25Var, ulb ulbVar, AudioTrack audioTrack, int i, int i2, int i3) {
+        long j;
+        this.a = l25Var;
+        this.b = ulbVar;
+        this.d = audioTrack;
+        try {
+            this.m = AudioTrack.class.getMethod("getLatency", null);
+        } catch (NoSuchMethodException unused) {
         }
-        x40 x40Var = (x40) obj;
-        if (!nze.a(this.a, x40Var.a) || !nze.a(this.b, x40Var.b) || !nze.a(this.c, x40Var.c) || !nze.a(this.d, x40Var.d) || !nze.a(this.e, x40Var.e) || !nze.a(this.f, x40Var.f) || !nze.a(this.h, x40Var.h) || !nze.a(this.n, x40Var.n) || !nze.a(this.r, x40Var.r) || !nze.a(this.s, x40Var.s) || !nze.a(this.w, x40Var.w) || !nze.a(this.x, x40Var.x)) {
-            return false;
+        this.c = new long[10];
+        this.z = -9223372036854775807L;
+        this.y = -9223372036854775807L;
+        this.h = new l40(audioTrack, l25Var);
+        int sampleRate = audioTrack.getSampleRate();
+        this.e = sampleRate;
+        boolean N = ghc.N(i);
+        this.g = N;
+        if (N) {
+            j = ghc.Z(sampleRate, i3 / i2);
+        } else {
+            j = -9223372036854775807L;
         }
-        return true;
+        this.f = j;
+        this.q = 0L;
+        this.r = 0L;
+        this.A = false;
+        this.B = 0L;
+        this.u = -9223372036854775807L;
+        this.v = -9223372036854775807L;
+        this.o = 0L;
+        this.n = 0L;
+        this.i = 1.0f;
+        this.j = -9223372036854775807L;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
+    public final long a() {
+        AudioTrack audioTrack;
+        if (this.u != -9223372036854775807L) {
+            return Math.min(this.x, c());
+        }
+        this.b.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.p >= 5) {
+            int playState = this.d.getPlayState();
+            if (playState != 1) {
+                long playbackHeadPosition = audioTrack.getPlaybackHeadPosition() & 4294967295L;
+                if (Build.VERSION.SDK_INT <= 29) {
+                    if (playbackHeadPosition == 0 && this.q > 0 && playState == 3) {
+                        if (this.v == -9223372036854775807L) {
+                            this.v = elapsedRealtime;
+                        }
+                    } else {
+                        this.v = -9223372036854775807L;
+                    }
+                }
+                long j = this.q;
+                if (j > playbackHeadPosition) {
+                    if (this.A) {
+                        this.B += j;
+                        this.A = false;
+                    } else {
+                        this.r++;
+                    }
+                }
+                this.q = playbackHeadPosition;
+            }
+            this.p = elapsedRealtime;
+        }
+        return this.q + this.B + (this.r << 32);
     }
 
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String valueOf2 = String.valueOf(this.b);
-        String valueOf3 = String.valueOf(this.c);
-        String valueOf4 = String.valueOf(this.d);
-        String valueOf5 = String.valueOf(this.e);
-        String valueOf6 = String.valueOf(this.f);
-        String valueOf7 = String.valueOf(this.h);
-        String valueOf8 = String.valueOf(this.n);
-        String valueOf9 = String.valueOf(this.r);
-        String valueOf10 = String.valueOf(this.s);
-        String valueOf11 = String.valueOf(this.w);
-        StringBuilder m = irb.m("AuthenticationExtensions{\n fidoAppIdExtension=", valueOf, ", \n cableAuthenticationExtension=", valueOf2, ", \n userVerificationMethodExtension=");
-        uv6.v(m, valueOf3, ", \n googleMultiAssertionExtension=", valueOf4, ", \n googleSessionIdExtension=");
-        uv6.v(m, valueOf5, ", \n googleSilentVerificationExtension=", valueOf6, ", \n devicePublicKeyExtension=");
-        uv6.v(m, valueOf7, ", \n googleTunnelServerIdExtension=", valueOf8, ", \n googleThirdPartyPaymentExtension=");
-        uv6.v(m, valueOf9, ", \n prfExtension=", valueOf10, ", \n simpleTransactionAuthorizationExtension=");
-        return b00.k(m, valueOf11, "}");
+    public final long b(long j) {
+        long D;
+        int i = this.t;
+        int i2 = this.e;
+        if (i == 0) {
+            if (this.u != -9223372036854775807L) {
+                D = ghc.Z(i2, c());
+            } else {
+                D = ghc.Z(i2, a());
+            }
+        } else {
+            D = ghc.D(j + this.k, this.i);
+        }
+        long max = Math.max(0L, D - this.n);
+        if (this.u != -9223372036854775807L) {
+            return Math.min(ghc.Z(i2, this.x), max);
+        }
+        return max;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.k(parcel, 2, this.a, i);
-        u2f.k(parcel, 3, this.b, i);
-        u2f.k(parcel, 4, this.c, i);
-        u2f.k(parcel, 5, this.d, i);
-        u2f.k(parcel, 6, this.e, i);
-        u2f.k(parcel, 7, this.f, i);
-        u2f.k(parcel, 8, this.h, i);
-        u2f.k(parcel, 9, this.n, i);
-        u2f.k(parcel, 10, this.r, i);
-        u2f.k(parcel, 11, this.s, i);
-        u2f.k(parcel, 12, this.w, i);
-        u2f.k(parcel, 13, this.x, i);
-        u2f.s(parcel, r);
+    public final long c() {
+        if (this.d.getPlayState() == 2) {
+            return this.w;
+        }
+        this.b.getClass();
+        return this.w + ghc.b0(ghc.D(ghc.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
+    }
+
+    public final void d(long j) {
+        long j2 = this.j;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long H = ghc.H(j - j2, this.i);
+            this.b.getClass();
+            long currentTimeMillis = System.currentTimeMillis() - ghc.i0(H);
+            this.j = -9223372036854775807L;
+            ib6 ib6Var = ((u40) this.a.a).i;
+            ib6Var.getClass();
+            if (Thread.currentThread() == ib6Var.a) {
+                ib6Var.e(-1, new q40((byte) 0, currentTimeMillis));
+            }
+        }
+    }
+
+    public final void e() {
+        this.k = 0L;
+        this.t = 0;
+        this.s = 0;
+        this.l = 0L;
+        this.y = -9223372036854775807L;
+        this.z = -9223372036854775807L;
     }
 }

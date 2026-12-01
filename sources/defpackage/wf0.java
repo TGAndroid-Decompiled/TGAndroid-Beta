@@ -1,27 +1,36 @@
 package defpackage;
-public final class wf0 extends xf0 {
-    public wf0(java.lang.String r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wf0.<init>(java.lang.String, java.lang.String):void");
+
+import android.animation.ValueAnimator;
+public final class wf0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final zf0 b;
+
+    public wf0(zf0 zf0Var, byte b) {
+        this.a = b;
+        this.b = zf0Var;
     }
 
     @Override
-    public final void b(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        u0f.n(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = i2 + 2;
-            i2 += 3;
-            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i4] & 255);
-            uf0 uf0Var = this.a;
-            char[] cArr = uf0Var.b;
-            char[] cArr2 = uf0Var.b;
-            sb.append(cArr[i5 >>> 18]);
-            sb.append(cArr2[(i5 >>> 12) & 63]);
-            sb.append(cArr2[(i5 >>> 6) & 63]);
-            sb.append(cArr2[i5 & 63]);
-        }
-        if (i2 < i) {
-            a(i2, i - i2, sb, bArr);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zf0 zf0Var = this.b;
+        switch (b) {
+            case 0:
+                zf0Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zf0Var.I = true;
+                zf0Var.invalidate();
+                return;
+            case 1:
+                zf0Var.l0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zf0Var.I = true;
+                zf0Var.invalidate();
+                return;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zf0Var.w0 = floatValue;
+                zf0Var.u0.setAlpha(floatValue);
+                zf0Var.invalidate();
+                return;
         }
     }
 }

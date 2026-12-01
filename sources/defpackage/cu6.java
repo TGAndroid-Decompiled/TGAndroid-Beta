@@ -1,88 +1,46 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 public final class cu6 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final byte c;
-    public final Object d;
+    public final nv6 b;
+    public final ArrayList c;
 
-    public cu6(uz9 uz9Var, int i, boolean z) {
-        this.a = (byte) 2;
-        this.d = uz9Var;
-        this.c = i;
-        this.b = z;
+    public cu6(nv6 nv6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = nv6Var;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
-        int i;
-        NativeByteBuffer byteBufferValue;
         byte b = this.a;
-        boolean z = this.b;
-        byte b2 = this.c;
-        Object obj = this.d;
+        ArrayList arrayList = this.c;
+        nv6 nv6Var = this.b;
         switch (b) {
             case 0:
-                qu6 qu6Var = (qu6) obj;
-                if (z) {
-                    i = 2;
-                } else {
-                    i = 3;
-                    if (b2 != 0) {
-                        if (b2 == 1) {
-                            i = 4;
-                        } else if (b2 == 3) {
-                            i = 6;
-                        } else {
-                            i = 7;
-                            if (b2 != 5) {
-                                if (b2 == 7) {
-                                    i = 8;
-                                } else {
-                                    i = 5;
-                                }
-                            }
-                        }
-                    }
-                }
-                try {
-                    SQLiteCursor queryFinalized = qu6Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE type = " + i + " ORDER BY date DESC", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    while (queryFinalized.next()) {
-                        if (!queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
-                            TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                arrayList.add(TLdeserialize);
-                            }
-                            byteBufferValue.reuse();
-                        }
-                    }
-                    queryFinalized.dispose();
-                    hl.d3(new iu6(qu6Var, z, arrayList, b2));
-                    return;
-                } catch (Throwable th) {
-                    qu6Var.getMessagesStorage().p(th, true);
-                    return;
-                }
-            case 1:
-                ((xg8) obj).a.b.M2(b2, z);
+                nv6Var.getNotificationCenter().k(57, Long.valueOf(z77.B0(((z77) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
                 return;
             default:
-                uz9 uz9Var = (uz9) obj;
-                uz9Var.o = null;
-                uz9Var.c(b2, z, true);
-                return;
+                try {
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    fl6 fl6Var = new fl6();
+                    fl6 fl6Var2 = new fl6();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        try {
+                            ui7.c((TLRPC.Message) arrayList.get(i), fl6Var, fl6Var2);
+                        } catch (Exception e) {
+                            nv6Var.getMessagesStorage().p(e, true);
+                        }
+                    }
+                    nv6Var.getMessagesStorage().K0(fl6Var, fl6Var2, arrayList2, arrayList3, 0);
+                    return;
+                } catch (Exception e2) {
+                    zd4.g(e2, true);
+                    return;
+                }
         }
-    }
-
-    public cu6(Object obj, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = i;
     }
 }

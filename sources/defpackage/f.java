@@ -1,19 +1,19 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class f implements ggc {
+public final class f implements ihc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final int d;
     public final Object e;
 
-    public f(int i, e eVar, m01 m01Var, id idVar) {
+    public f(int i, e eVar, x01 x01Var, hd hdVar) {
         this.a = (byte) 6;
         this.d = i;
         this.b = eVar;
-        this.c = m01Var;
-        this.e = idVar;
+        this.c = x01Var;
+        this.e = hdVar;
     }
 
     @Override

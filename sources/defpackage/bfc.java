@@ -1,57 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class bfc extends zbc {
-    public static final int b = 0;
-
-    static {
-        zbc.h(new zbc());
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
+public final class bfc extends cfc {
+    @Override
+    public final boolean h() {
+        if (!super.h()) {
+            return false;
+        }
+        try {
+            Class<?> cls = this.a.getClass();
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getByte", Object.class, cls2);
+            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
+            cls.getMethod("getBoolean", Object.class, cls2);
+            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
+            cls.getMethod("getFloat", Object.class, cls2);
+            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
+            cls.getMethod("getDouble", Object.class, cls2);
+            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
+            return true;
+        } catch (Throwable th) {
+            dfc.i(th);
+            return false;
+        }
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        float f;
-        cfc cfcVar = (cfc) view;
-        int i = accVar.k;
-        CharSequence charSequence = accVar.m;
-        CharSequence charSequence2 = accVar.n;
-        boolean z2 = accVar.r;
-        boolean z3 = accVar.s;
-        int i2 = accVar.A;
-        TextView textView = cfcVar.e;
-        cfcVar.h = z2;
-        cfcVar.n = z3;
-        cfcVar.b.setImageResource(i);
-        ImageView imageView = cfcVar.f;
-        int i3 = 8;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    public final boolean i() {
+        Unsafe unsafe = this.a;
+        if (unsafe != null) {
+            try {
+                Class<?> cls = unsafe.getClass();
+                cls.getMethod("objectFieldOffset", Field.class);
+                Class<?> cls2 = Long.TYPE;
+                cls.getMethod("getLong", Object.class, cls2);
+                if (dfc.c() != null) {
+                    try {
+                        Class<?> cls3 = unsafe.getClass();
+                        cls3.getMethod("getByte", cls2);
+                        cls3.getMethod("putByte", cls2, Byte.TYPE);
+                        cls3.getMethod("getInt", cls2);
+                        cls3.getMethod("putInt", cls2, Integer.TYPE);
+                        cls3.getMethod("getLong", cls2);
+                        cls3.getMethod("putLong", cls2, cls2);
+                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
+                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
+                        return true;
+                    } catch (Throwable th) {
+                        dfc.i(th);
+                        return false;
+                    }
+                }
+            } catch (Throwable th2) {
+                dfc.i(th2);
+            }
         }
-        cfcVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        if (!TextUtils.isEmpty(charSequence2)) {
-            i3 = 0;
-        }
-        textView.setVisibility(i3);
-        if (TextUtils.isEmpty(charSequence2)) {
-            f = 15.0f;
-        } else {
-            f = 10.0f;
-        }
-        int M = hl.M(f);
-        cfcVar.c.setPadding(0, M, 0, M);
-        cfcVar.updateColors();
-    }
-
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new cfc(context, trbVar);
+        return false;
     }
 }

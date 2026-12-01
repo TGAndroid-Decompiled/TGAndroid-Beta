@@ -1,85 +1,63 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.logging.Logger;
-public final class aa3 extends tf0 {
-    public static final Logger m = Logger.getLogger(aa3.class.getName());
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public long h;
-    public long i;
-    public y30 j;
-    public ArrayList k;
-    public byte[] l;
+import android.content.Context;
+public final class aa3 extends l61 {
+    public final ba3 f0;
+
+    public aa3(ba3 ba3Var, Context context, int i, int[] iArr, int[] iArr2) {
+        super(context, i, iArr, 1, iArr2);
+        this.f0 = ba3Var;
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        tf0 a;
-        this.d = tue.a(byteBuffer.get());
-        int a2 = tue.a(byteBuffer.get());
-        this.e = a2 >>> 2;
-        this.f = (a2 >> 1) & 1;
-        this.g = tue.a(byteBuffer.get()) + (tue.f(byteBuffer) << 8);
-        this.h = tue.g(byteBuffer);
-        this.i = tue.g(byteBuffer);
-        int remaining = byteBuffer.remaining();
-        Logger logger = m;
-        if (remaining > 2) {
-            int position = byteBuffer.position();
-            tf0 a3 = bu7.a(this.d, byteBuffer);
-            int position2 = byteBuffer.position() - position;
-            logger.finer(a3 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a3.a()));
-            int a4 = a3.a();
-            if (position2 < a4) {
-                byte[] bArr = new byte[a4 - position2];
-                this.l = bArr;
-                byteBuffer.get(bArr);
+    public final int b() {
+        return 216;
+    }
+
+    @Override
+    public final void c(int i, boolean z) {
+        int i2;
+        da3 da3Var = (da3) this.f0.e;
+        if (!z) {
+            da3Var.s1();
+        } else if (i >= 0 && i < da3Var.o3.length) {
+            int i3 = 0;
+            while (true) {
+                ca3[] ca3VarArr = da3Var.o3;
+                i2 = -1;
+                if (i3 < ca3VarArr.length) {
+                    if (ca3VarArr[i3].d == i) {
+                        break;
+                    }
+                    i3++;
+                } else {
+                    i3 = -1;
+                    break;
+                }
             }
-            if (a3 instanceof y30) {
-                this.j = (y30) a3;
+            int i4 = 0;
+            while (true) {
+                if (i4 < da3Var.k3.size()) {
+                    y93 y93Var = (y93) da3Var.k3.get(i4);
+                    if (y93Var != null && y93Var.a == 2 && y93Var.h == i3) {
+                        i2 = i4;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    break;
+                }
             }
-        }
-        while (byteBuffer.remaining() > 2) {
-            long position3 = byteBuffer.position();
-            logger.finer(bu7.a(this.d, byteBuffer) + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a.a()));
+            if (i2 >= 0) {
+                da3Var.j1(new xd(i2, (byte) 2), 0, true);
+            } else {
+                da3Var.s1();
+            }
         }
     }
 
-    public final String toString() {
-        String obj;
-        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
-        sb.append(this.d);
-        sb.append(", streamType=");
-        sb.append(this.e);
-        sb.append(", upStream=");
-        sb.append(this.f);
-        sb.append(", bufferSizeDB=");
-        sb.append(this.g);
-        sb.append(", maxBitRate=");
-        sb.append(this.h);
-        sb.append(", avgBitRate=");
-        sb.append(this.i);
-        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
-        sb.append(this.j);
-        sb.append(", configDescriptorDeadBytes=");
-        byte[] bArr = this.l;
-        if (bArr == null) {
-            bArr = new byte[0];
-        }
-        sb.append(njd.a(0, bArr));
-        sb.append(", profileLevelIndicationDescriptors=");
-        ArrayList arrayList = this.k;
-        if (arrayList == null) {
-            obj = "null";
-        } else {
-            obj = Arrays.asList(arrayList).toString();
-        }
-        sb.append(obj);
-        sb.append('}');
-        return sb.toString();
+    @Override
+    public final int d() {
+        return 10;
     }
 }

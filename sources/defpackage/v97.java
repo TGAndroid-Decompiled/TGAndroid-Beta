@@ -1,50 +1,130 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class v97 implements Runnable {
-    public final byte a;
-    public final ef7 b;
-    public final y44 c;
-    public final ConcurrentHashMap d;
-    public final ConcurrentHashMap e;
+public final class v97 extends qb9 {
+    public final ArrayList f3;
+    public final lm g3;
+    public final lm h3;
+    public final un3 i3;
+    public final z97 j3;
 
-    public v97(ef7 ef7Var, y44 y44Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
-        this.a = b;
-        this.b = ef7Var;
-        this.c = y44Var;
-        this.d = concurrentHashMap;
-        this.e = concurrentHashMap2;
+    public v97(z97 z97Var, Context context, vsb vsbVar) {
+        super(context, vsbVar);
+        this.j3 = z97Var;
+        this.f3 = new ArrayList(10);
+        q53 q53Var = q53.h;
+        this.g3 = new lm(this, 0L, 360L, q53Var);
+        this.h3 = new lm(this, 0L, 360L, q53Var);
+        this.i3 = new un3((byte) 8);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ConcurrentHashMap concurrentHashMap = this.e;
-        ConcurrentHashMap concurrentHashMap2 = this.d;
-        y44 y44Var = this.c;
-        ef7 ef7Var = this.b;
-        switch (b) {
-            case 0:
-                y44Var.b(ef7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                hl.d3(new wa7(ef7Var, y44Var, (byte) 0));
-                return;
-            case 1:
-                y44Var.b(ef7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                hl.d3(new wa7(ef7Var, y44Var, (byte) 2));
-                return;
-            default:
-                ef7 ef7Var2 = this.b;
-                uh7 messagesStorage = ef7Var2.getMessagesStorage();
-                y44 y44Var2 = this.c;
-                ArrayList arrayList = y44Var2.a;
-                v97 v97Var = new v97(ef7Var2, y44Var2, this.d, this.e, (byte) 1);
-                messagesStorage.getClass();
-                if (!arrayList.isEmpty()) {
-                    messagesStorage.J(new ju6(messagesStorage, arrayList, v97Var, (byte) 3));
-                    return;
-                }
-                return;
+    public final void dispatchDraw(android.graphics.Canvas r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v97.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        yc2 yc2Var;
+        z97 z97Var = this.j3;
+        if (z97Var.w && ((view == (yc2Var = z97Var.Q) && yc2Var != null && yc2Var.getCurrentPosition() == null) || view == z97Var.X)) {
+            return false;
         }
+        if (!(view instanceof yc2)) {
+            return true;
+        }
+        yc2 yc2Var2 = (yc2) view;
+        yc2Var2.setInvalidatesParent(true);
+        yc2Var2.S0(canvas);
+        canvas.save();
+        canvas.translate(yc2Var2.getX(), yc2Var2.getY());
+        canvas.scale(yc2Var2.getScaleX(), yc2Var2.getScaleY(), yc2Var2.getPivotX(), yc2Var2.getPivotY());
+        if (yc2Var2.L0() && yc2Var2.getCurrentPosition() == null) {
+            canvas.save();
+            canvas.translate(0.0f, yc2Var2.getPaddingTop());
+            yc2Var2.M0(canvas, true, false);
+            canvas.restore();
+        }
+        canvas.restore();
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.save();
+        canvas.translate(yc2Var2.getX(), yc2Var2.getY() + yc2Var2.getPaddingTop());
+        canvas.scale(yc2Var2.getScaleX(), yc2Var2.getScaleY(), yc2Var2.getPivotX(), yc2Var2.getPivotY());
+        if (yc2Var2.getCurrentPosition() != null && (((yc2Var2.getCurrentPosition().l & yc2Var2.E()) != 0 && (yc2Var2.getCurrentPosition().l & 1) != 0) || (yc2Var2.getCurrentMessagesGroup() != null && yc2Var2.getCurrentMessagesGroup().i))) {
+            yc2Var2.Q0(yc2Var2.getAlpha(), canvas, false);
+        }
+        if (yc2Var2.getCurrentPosition() != null && (((yc2Var2.getCurrentPosition().l & 8) != 0 && (yc2Var2.getCurrentPosition().l & 1) != 0) || (yc2Var2.getCurrentMessagesGroup() != null && yc2Var2.getCurrentMessagesGroup().i))) {
+            yc2Var2.q1(canvas, yc2Var2.getAlpha(), null);
+            yc2Var2.V0(canvas, yc2Var2.getAlpha());
+        }
+        if (yc2Var2.getCurrentPosition() != null) {
+            yc2Var2.h1(canvas, yc2Var2.getAlpha());
+        }
+        if (yc2Var2.getCurrentPosition() == null || yc2Var2.getCurrentPosition().h) {
+            yc2Var2.A1(yc2Var2.getAlpha(), canvas, true);
+        }
+        yc2Var2.i1(canvas);
+        yc2Var2.getTransitionParams().d();
+        canvas.restore();
+        yc2Var2.setInvalidatesParent(false);
+        return drawChild;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTop() != 0 && (childAt instanceof y97)) {
+                y97 y97Var = (y97) childAt;
+                y97Var.Md = childAt.getTop();
+                y97Var.Nd = childAt.getBottom();
+                y97Var.Od = y97Var.getMessageObject().e1();
+            }
+        }
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int measuredHeight;
+        int l;
+        int i3;
+        z97 z97Var = this.j3;
+        if (z97Var.N.isEmpty()) {
+            f = -6.0f;
+        } else {
+            f = 48.0f;
+        }
+        int M = gl.M(f);
+        ViewGroup viewGroup = z97Var.Z;
+        if (viewGroup == null) {
+            measuredHeight = 0;
+        } else {
+            measuredHeight = viewGroup.getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, ((gl.q.y - (M + measuredHeight)) - gl.M(8.0f)) - z97Var.d.b), Integer.MIN_VALUE));
+        if (z97Var.p0) {
+            l = z97Var.Y;
+        } else {
+            l = z97Var.W.l();
+        }
+        int max = Math.max(gl.M(12.0f) + l, -((gl.M(7.0f) + z97Var.r0[0]) - getMeasuredWidth()));
+        int i4 = z97Var.O;
+        int measuredWidth = getMeasuredWidth() - max;
+        if (z97Var.P.i()) {
+            i3 = 0;
+        } else {
+            i3 = 40;
+        }
+        float max2 = Math.max(1, getMeasuredWidth() - max) / Math.max(1, ((getMeasuredWidth() - max) - gl.M(8.0f)) + Math.max(0, i4 - (measuredWidth - gl.M(i3 + 8))));
+        setPivotX(getMeasuredWidth());
+        setPivotY(getMeasuredHeight());
+        setScaleX(max2);
+        setScaleY(max2);
     }
 }

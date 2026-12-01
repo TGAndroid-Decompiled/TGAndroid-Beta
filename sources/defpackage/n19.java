@@ -1,52 +1,50 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class n19 extends c4 {
-    public static final Parcelable.Creator<n19> CREATOR = new bed((byte) 28);
-    public final q19 a;
-    public final u51 b;
+import android.app.Activity;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class n19 extends LinearLayout {
+    public boolean a;
+    public final q19 b;
 
-    public n19(String str, int i) {
-        r0f.h(str);
-        try {
-            this.a = q19.a(str);
-            try {
-                this.b = u51.a(i);
-            } catch (t51 e) {
-                throw new IllegalArgumentException(e);
-            }
-        } catch (p19 e2) {
-            throw new IllegalArgumentException(e2);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof n19) {
-            n19 n19Var = (n19) obj;
-            if (this.a.equals(n19Var.a) && this.b.equals(n19Var.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        return b00.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    public n19(q19 q19Var, Activity activity) {
+        super(activity);
+        this.b = q19Var;
+        this.a = false;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        this.a.getClass();
-        u2f.l(parcel, 2, "public-key");
-        u2f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
-        u2f.s(parcel, r);
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        q19 q19Var = this.b;
+        lu7 lu7Var = q19Var.I;
+        lu7 lu7Var2 = q19Var.H;
+        this.a = true;
+        Point point = gl.q;
+        if (point.x > point.y) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        lu7Var2.setItemCount(i3);
+        lu7Var.setItemCount(i3);
+        lu7Var2.getLayoutParams().height = gl.M(54.0f) * i3;
+        lu7Var.getLayoutParams().height = gl.M(54.0f) * i3;
+        this.a = false;
+        int size = View.MeasureSpec.getSize(i);
+        q19Var.O = size;
+        if (size != 0) {
+            q19Var.c(false);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

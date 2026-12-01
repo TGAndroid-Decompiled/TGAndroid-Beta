@@ -1,24 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class eq7 implements View.OnAttachStateChangeListener {
-    public final dq7 a;
-    public final int b;
-    public final lq7 c;
+import org.telegram.tgnet.TLRPC;
+public final class eq7 {
+    public final long a;
+    public final TLRPC.TL_sponsoredMessage b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public String i;
+    public boolean j;
+    public boolean k;
 
-    public eq7(lq7 lq7Var, dq7 dq7Var, int i) {
-        this.c = lq7Var;
-        this.a = dq7Var;
-        this.b = i;
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.c.a(this.a, this.b);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.c.n(this.a, this.b);
+    public eq7(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
+        long j = jld.d;
+        jld.d = 1 + j;
+        this.a = j;
+        this.b = tL_sponsoredMessage;
+        String str = tL_sponsoredMessage.title;
+        this.c = str == null ? "" : str;
+        String str2 = tL_sponsoredMessage.message;
+        this.d = str2 == null ? "" : str2;
+        String str3 = tL_sponsoredMessage.button_text;
+        this.e = str3 != null ? str3 : "";
+        this.f = tL_sponsoredMessage.url;
+        this.g = tL_sponsoredMessage.sponsor_info;
+        this.h = tL_sponsoredMessage.additional_info;
     }
 }

@@ -1,3 +1,11 @@
 package defpackage;
-public final class fq5 extends q2 {
+
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class fq5 {
+    public TLRPC.Document a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public boolean e;
 }

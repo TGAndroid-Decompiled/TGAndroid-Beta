@@ -1,50 +1,47 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class n09 extends LinearLayout {
-    public boolean a;
-    public final q09 b;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class n09 extends xq4 {
+    public final ox9 b;
+    public final vp3 c;
+    public final AtomicBoolean d;
 
-    public n09(q09 q09Var, Activity activity) {
-        super(activity);
-        this.b = q09Var;
-        this.a = false;
+    public n09(ox9 ox9Var) {
+        super(ox9Var);
+        this.b = ox9Var;
+        this.c = new vp3();
+        this.d = new AtomicBoolean(false);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        q09 q09Var = this.b;
-        kt7 kt7Var = q09Var.I;
-        kt7 kt7Var2 = q09Var.H;
-        this.a = true;
-        Point point = hl.q;
-        if (point.x > point.y) {
-            i3 = 3;
-        } else {
-            i3 = 5;
-        }
-        kt7Var2.setItemCount(i3);
-        kt7Var.setItemCount(i3);
-        kt7Var2.getLayoutParams().height = hl.M(54.0f) * i3;
-        kt7Var.getLayoutParams().height = hl.M(54.0f) * i3;
-        this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        q09Var.O = size;
-        if (size != 0) {
-            q09Var.c(false);
-        }
-        super.onMeasure(i, i2);
+    public final void a(long j, int i, int i2, int i3, w6c w6cVar) {
+        h().a(j, i, i2, i3, w6cVar);
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    public final void b(j28 j28Var, int i, int i2) {
+        h().b(j28Var, i, i2);
+    }
+
+    @Override
+    public final int c(f83 f83Var, int i, boolean z) {
+        return h().c(f83Var, i, z);
+    }
+
+    @Override
+    public final void e(int i, j28 j28Var) {
+        h().e(i, j28Var);
+    }
+
+    @Override
+    public final int f(f83 f83Var, int i, boolean z) {
+        return h().f(f83Var, i, z);
+    }
+
+    public final x6c h() {
+        if (this.d.get()) {
+            return this.c;
         }
-        super.requestLayout();
+        return this.b;
     }
 }

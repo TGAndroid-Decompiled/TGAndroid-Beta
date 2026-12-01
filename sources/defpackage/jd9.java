@@ -1,50 +1,10 @@
 package defpackage;
-
-import com.google.android.gms.cast.MediaError;
-import java.util.ArrayList;
-public abstract class jd9 {
-    public void a() {
-    }
-
-    public void c() {
-    }
-
-    public void d() {
-    }
-
-    public void e() {
-    }
-
-    public void f() {
-    }
-
-    public void g() {
-    }
-
-    public void o() {
-    }
-
-    public void b(MediaError mediaError) {
-    }
-
-    public void i(int[] iArr) {
-    }
-
-    public void k(lw6[] lw6VarArr) {
-    }
-
-    public void l(int[] iArr) {
-    }
-
-    public void n(int[] iArr) {
-    }
-
-    public void j(int[] iArr, int i) {
-    }
-
-    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
-    }
-
-    public void h(String str, long j, int i, long j2, long j3) {
+public final class jd9 {
+    public static String a(qu4 qu4Var) {
+        String obj = qu4Var.getClass().getGenericInterfaces()[0].toString();
+        if (obj.startsWith("kotlin.jvm.functions.")) {
+            return obj.substring(21);
+        }
+        return obj;
     }
 }

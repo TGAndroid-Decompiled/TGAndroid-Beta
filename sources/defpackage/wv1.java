@@ -1,60 +1,69 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class wv1 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final boolean c;
-    public final long d;
-    public final int e;
-    public final Object f;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public abstract class wv1 extends FrameLayout {
+    public final vv1 a;
+    public final wn5 b;
+    public View c;
+    public int d;
+    public boolean e;
 
-    public wv1(int i, int i2, long j, String str, boolean z) {
-        this.f = str;
-        this.b = i;
-        this.c = z;
-        this.d = j;
-        this.e = i2;
+    public wv1(Context context, wn5 wn5Var, Bundle bundle) {
+        super(context);
+        this.e = true;
+        this.b = wn5Var;
+        vv1 vv1Var = new vv1(this, bundle);
+        this.a = vv1Var;
+        vv1Var.ob = true;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.X7;
-                ((ChatActivityEnterView) obj).F1(this.c, this.b, this.e, this.d, false);
-                return;
-            default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i2 = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                final int i3 = this.e;
-                final long j = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() {
-                    @Override
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        hl.d3(new xv1(tLObject, i2, z, j, i3, str));
-                    }
-                });
-                return;
+    public void a() {
+        int i;
+        vv1 vv1Var = this.a;
+        if (vv1Var.onFragmentCreate()) {
+            this.c = vv1Var.fragmentView;
+            vv1Var.setParentLayout(this.b);
+            View view = this.c;
+            if (view == null) {
+                this.c = vv1Var.createView(getContext());
+            } else {
+                ViewGroup viewGroup = (ViewGroup) view.getParent();
+                if (viewGroup != null) {
+                    vv1Var.onRemoveFromParent();
+                    viewGroup.removeView(this.c);
+                }
+            }
+            jr1 jr1Var = vv1Var.A0;
+            if (jr1Var != null && (i = this.d) != 0) {
+                jr1Var.setPadding(0, i, 0, 0);
+            }
+            vv1Var.Fa();
+            addView(this.c, rxe.c(-1.0f, -1));
+            if (this.e) {
+                vv1Var.onResume();
+            }
         }
     }
 
-    public wv1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.c = z;
-        this.b = i;
-        this.e = i2;
-        this.d = j;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+    }
+
+    public void setTopPadding(int i) {
+        this.d = i;
+    }
+
+    public void b(boolean z) {
     }
 }

@@ -1,192 +1,265 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Point;
+import android.text.TextUtils;
 import android.view.View;
-public final class h78 extends Drawable {
-    public static final int j = 0;
-    public float a = hl.O(10.6665f);
-    public final boolean b;
-    public Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path g;
-    private final Path h;
-    public final ul i;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class h78 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final ne0 d;
 
-    public h78(int i, int i2, int i3, long j2) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        d();
-        ul ulVar = new ul(hl.M(14.0f), null);
-        this.i = ulVar;
-        ulVar.j(j2, false);
-    }
-
-    public static h78 a(int i, int i2) {
-        ue7 ue7Var = null;
-        if (i2 < 7) {
-            int[] iArr = xrb.r8;
-            return new h78(xrb.w0(null, iArr[i2], false), xrb.w0(null, iArr[i2], false), xrb.w0(null, iArr[i2], false));
-        }
-        ve7 ve7Var = ef7.s1(i).F3;
-        if (ve7Var != null) {
-            ue7Var = ve7Var.d(i2);
-        }
-        return b(ue7Var, false);
-    }
-
-    public static h78 b(ue7 ue7Var, boolean z) {
-        int g;
+    public h78(Context context) {
+        super(context);
         int i;
-        if (ue7Var == null) {
-            return new h78(0, 0, 0);
-        }
-        int f = ue7Var.f();
-        if (z && !ue7Var.o(xrb.I.o())) {
-            g = ue7Var.f();
+        int i2;
+        int i3;
+        float f;
+        float f2;
+        int i4;
+        int i5;
+        float f3;
+        float f4;
+        int i6;
+        float f5;
+        float f6;
+        ne0 ne0Var = new ne0(context);
+        this.d = ne0Var;
+        ne0Var.getImageReceiver().q0(gl.M(8.0f));
+        if (ue6.a0) {
+            i = 5;
         } else {
-            g = ue7Var.g();
+            i = 3;
+        }
+        addView(ne0Var, rxe.d(100, 100.0f, i, 10.0f, 10.0f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        int i7 = zsb.G6;
+        xtb.X(textView, i7, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setTypeface(gl.o());
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (ue6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        textView.setGravity(i2 | 48);
+        boolean z = ue6.a0;
+        if (z) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        int i8 = i3 | 48;
+        if (z) {
+            f = 10.0f;
+        } else {
+            f = 123.0f;
         }
         if (z) {
-            i = ue7Var.f();
+            f2 = 123.0f;
         } else {
-            i = ue7Var.i();
+            f2 = 10.0f;
         }
-        return new h78(f, g, i);
-    }
-
-    public static h78 c(int i, int i2) {
-        ue7 d;
-        ve7 ve7Var = ef7.s1(i).G3;
-        if (ve7Var == null) {
-            d = null;
+        addView(textView, rxe.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        xtb.X(textView2, i7, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setMaxLines(3);
+        textView2.setEllipsize(truncateAt);
+        if (ue6.a0) {
+            i4 = 5;
         } else {
-            d = ve7Var.d(i2);
+            i4 = 3;
         }
-        return b(d, true);
+        textView2.setGravity(i4 | 48);
+        boolean z2 = ue6.a0;
+        if (z2) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        int i9 = i5 | 48;
+        if (z2) {
+            f3 = 10.0f;
+        } else {
+            f3 = 123.0f;
+        }
+        if (z2) {
+            f4 = 123.0f;
+        } else {
+            f4 = 10.0f;
+        }
+        addView(textView2, rxe.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.c = textView3;
+        xtb.X(textView3, zsb.z6, null);
+        vo8.w(textView3, 1, 14.0f, 1, 1);
+        textView3.setSingleLine(true);
+        textView3.setEllipsize(truncateAt);
+        if (ue6.a0) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        textView3.setGravity(i6 | 48);
+        boolean z3 = ue6.a0;
+        int i10 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f5 = 10.0f;
+        } else {
+            f5 = 123.0f;
+        }
+        if (z3) {
+            f6 = 123.0f;
+        } else {
+            f6 = 10.0f;
+        }
+        addView(textView3, rxe.d(-1, -2.0f, i10, f5, 90.0f, f6, 9.0f));
     }
 
-    public final void d() {
-        this.h.rewind();
-        Path path = this.h;
-        float f = this.a;
-        path.addCircle(f, f, f, Path.Direction.CW);
-        this.g.rewind();
-        this.g.moveTo(this.a * 2.0f, 0.0f);
-        Path path2 = this.g;
-        float f2 = this.a;
-        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
-        this.g.lineTo(0.0f, this.a * 2.0f);
-        this.g.close();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
-        Paint paint = this.c;
-        if (paint != null) {
-            float f = this.a;
-            canvas.drawCircle(f, f, f, paint);
+    public final void a(String str, String str2, TLRPC.WebDocument webDocument, String str3, Object obj) {
+        int min;
+        int i;
+        int i2;
+        int i3;
+        float f;
+        float f2;
+        int i4;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        TextView textView3 = this.c;
+        textView3.setText(str3);
+        if (gl.P1()) {
+            min = gl.Q0();
+        } else {
+            Point point = gl.q;
+            min = Math.min(point.x, point.y);
         }
-        canvas.clipPath(this.h);
-        canvas.drawPaint(this.d);
-        canvas.drawPath(this.g, this.e);
-        if (this.b) {
-            RectF rectF = hl.P;
-            rectF.set(this.a - hl.M(3.66f), this.a - hl.M(3.66f), this.a + hl.M(3.66f), this.a + hl.M(3.66f));
-            float f2 = this.a;
-            canvas.rotate(45.0f, f2, f2);
-            canvas.drawRoundRect(rectF, hl.M(2.33f), hl.M(2.33f), this.f);
-        }
-        canvas.restore();
-        ul ulVar = this.i;
-        if (ulVar != null) {
-            int M = hl.M(14.0f) / 2;
-            ulVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
-            ulVar.draw(canvas);
-        }
-    }
-
-    public final void e(View view) {
-        ul ulVar = this.i;
-        if (view == null) {
-            if (ulVar != null) {
-                ulVar.b();
-                ulVar.l(null);
-                return;
+        float M = 640.0f / (((int) (min * 0.7f)) - gl.M(2.0f));
+        int i5 = (int) (640.0f / M);
+        int i6 = (int) (360.0f / M);
+        ne0 ne0Var = this.d;
+        int i7 = 3;
+        if (webDocument != null && webDocument.mime_type.startsWith("image/")) {
+            boolean z = ue6.a0;
+            if (z) {
+                i3 = 5;
+            } else {
+                i3 = 3;
             }
+            int i8 = i3 | 48;
+            if (z) {
+                f = 10.0f;
+            } else {
+                f = 123.0f;
+            }
+            if (z) {
+                f2 = 123.0f;
+            } else {
+                f2 = 10.0f;
+            }
+            textView.setLayoutParams(rxe.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
+            boolean z2 = ue6.a0;
+            if (z2) {
+                i4 = 5;
+            } else {
+                i4 = 3;
+            }
+            int i9 = i4 | 48;
+            if (z2) {
+                f3 = 10.0f;
+            } else {
+                f3 = 123.0f;
+            }
+            if (z2) {
+                f4 = 123.0f;
+            } else {
+                f4 = 10.0f;
+            }
+            textView2.setLayoutParams(rxe.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
+            boolean z3 = ue6.a0;
+            if (z3) {
+                i7 = 5;
+            }
+            int i10 = i7 | 48;
+            if (z3) {
+                f5 = 10.0f;
+            } else {
+                f5 = 123.0f;
+            }
+            if (z3) {
+                f6 = 123.0f;
+            } else {
+                f6 = 10.0f;
+            }
+            textView3.setLayoutParams(rxe.d(-1, -2.0f, i10, f5, 90.0f, f6, 0.0f));
+            ne0Var.setVisibility(0);
+            Locale locale = Locale.US;
+            ne0Var.getImageReceiver().Z(iq5.p(y2d.c(webDocument)), nf4.n(i5, i6, "_"), null, null, null, -1L, null, obj, 1);
             return;
         }
-        if (ulVar != null) {
-            ulVar.l(view);
+        if (ue6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        view.addOnAttachStateChangeListener(new xc(this, (byte) 12));
-    }
-
-    public final void f(float f, int i) {
-        if (this.c == null) {
-            Paint paint = new Paint(1);
-            this.c = paint;
-            paint.setStyle(Paint.Style.STROKE);
+        textView.setLayoutParams(rxe.d(-1, -2.0f, i | 48, 17.0f, 9.0f, 17.0f, 0.0f));
+        if (ue6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
         }
-        this.c.setStrokeWidth(f);
-        this.c.setColor(i);
+        textView2.setLayoutParams(rxe.d(-1, -2.0f, i2 | 48, 17.0f, 33.0f, 17.0f, 0.0f));
+        if (ue6.a0) {
+            i7 = 5;
+        }
+        textView3.setLayoutParams(rxe.d(-1, -2.0f, i7 | 48, 17.0f, 90.0f, 17.0f, 9.0f));
+        ne0Var.setVisibility(8);
+    }
+
+    public final void b(TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, String str) {
+        a(tL_messageMediaInvoice.title, tL_messageMediaInvoice.description, tL_messageMediaInvoice.webPhoto, str, tL_messageMediaInvoice);
+    }
+
+    public final void c(TLRPC.PaymentReceipt paymentReceipt, String str) {
+        a(paymentReceipt.title, paymentReceipt.description, paymentReceipt.photo, str, paymentReceipt);
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return (int) (this.a * 2.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return (int) (this.a * 2.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public h78(int i, int i2, int i3) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        this.i = null;
-        d();
+    public final void onMeasure(int i, int i2) {
+        h78 h78Var;
+        int i3;
+        int i4;
+        if (this.d.getVisibility() != 8) {
+            i4 = View.MeasureSpec.makeMeasureSpec(gl.M(120.0f), 1073741824);
+            h78Var = this;
+            i3 = i;
+        } else {
+            TextView textView = this.b;
+            h78Var = this;
+            i3 = i;
+            h78Var.measureChildWithMargins(textView, i3, 0, i2, 0);
+            ((FrameLayout.LayoutParams) h78Var.c.getLayoutParams()).topMargin = gl.M(3.0f) + textView.getMeasuredHeight() + gl.M(33.0f);
+            i4 = 0;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i3), 1073741824), i4);
     }
 }

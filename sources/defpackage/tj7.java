@@ -1,30 +1,16 @@
 package defpackage;
 
-import android.graphics.RuntimeShader;
-import java.util.Arrays;
-public final class tj7 {
-    public final RuntimeShader a;
-    public final float[] b = {1.0f, 1.0f, 0.0f, 0.0f};
-    public final float[] c = {1.0f, 1.0f, 0.0f, 0.0f};
+import java.util.ArrayList;
+public final class tj7 extends lda {
+    public final ArrayList a;
 
-    public tj7(int i) {
-        sn3.c();
-        this.a = sn3.b(hl.w2(null, i));
+    public tj7(java.lang.String r3, java.util.ArrayList r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tj7.<init>(java.lang.String, java.util.ArrayList):void");
     }
 
-    public final void a(float[] fArr) {
-        float[] fArr2 = this.b;
-        if (!Arrays.equals(fArr, fArr2)) {
-            System.arraycopy(fArr, 0, fArr2, 0, 4);
-            this.a.setFloatUniform("transformGradient", fArr2);
-        }
-    }
-
-    public final void b(float[] fArr) {
-        float[] fArr2 = this.c;
-        if (!Arrays.equals(fArr, fArr2)) {
-            System.arraycopy(fArr, 0, fArr2, 0, 4);
-            this.a.setFloatUniform("transformPattern", fArr2);
-        }
+    public tj7(ArrayList arrayList, String str, tj7 tj7Var) {
+        super(str, tj7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

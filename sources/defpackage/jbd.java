@@ -1,73 +1,77 @@
 package defpackage;
 
 import android.os.Bundle;
-import android.os.Parcel;
+import android.os.DeadObjectException;
 import android.os.RemoteException;
-import android.view.View;
-import j$.util.Objects;
-public final class jbd {
-    public final byte a;
-    public final m1c b;
+import com.google.android.gms.common.api.Status;
+import java.util.Set;
+public final class jbd implements vbd {
+    public final xbd a;
 
-    public jbd(m1c m1cVar, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                Objects.requireNonNull(m1cVar);
-                this.b = m1cVar;
-                return;
-            default:
-                Objects.requireNonNull(m1cVar);
-                this.b = m1cVar;
-                return;
+    public jbd(xbd xbdVar) {
+        this.a = xbdVar;
+    }
+
+    @Override
+    public final void I0(int i) {
+        xbd xbdVar = this.a;
+        xbdVar.h();
+        xbdVar.p.C0(i);
+    }
+
+    @Override
+    public final ug0 c(ug0 ug0Var) {
+        xbd xbdVar = this.a;
+        try {
+            sbd sbdVar = xbdVar.o;
+            t07 t07Var = sbdVar.N;
+            ((Set) t07Var.b).add(ug0Var);
+            ug0Var.g.set((qcd) t07Var.c);
+            wn wnVar = ug0Var.o;
+            s25 s25Var = (s25) sbdVar.F.get(wnVar);
+            t1f.i(s25Var, "Appropriate Api was not requested.");
+            if (!s25Var.q() && xbdVar.i.containsKey(wnVar)) {
+                ug0Var.o(new Status(17, null, null, null));
+                return ug0Var;
+            }
+            try {
+                ug0Var.n(s25Var);
+            } catch (DeadObjectException e) {
+                ug0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                ug0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return ug0Var;
+        } catch (DeadObjectException unused) {
+            ibd ibdVar = new ibd(this, this);
+            qbd qbdVar = xbdVar.e;
+            qbdVar.sendMessage(qbdVar.obtainMessage(1, ibdVar));
+            return ug0Var;
         }
     }
 
-    public final int a() {
-        switch (this.a) {
-            case 0:
-                return 1;
-            default:
-                return 5;
-        }
+    @Override
+    public final boolean p1() {
+        xbd xbdVar = this.a;
+        xbdVar.o.getClass();
+        xbdVar.h();
+        return true;
     }
 
-    public final void b() {
-        byte b = this.a;
-        m1c m1cVar = this.b;
-        switch (b) {
-            case 0:
-                er9 er9Var = (er9) m1cVar.b;
-                st stVar = (st) er9Var.b;
-                q5f q5fVar = (q5f) er9Var.c;
-                try {
-                    Bundle bundle = new Bundle();
-                    Parcel R = q5fVar.R();
-                    ypd.b(R, bundle);
-                    q5fVar.V(R, 2);
-                    uqd.b(bundle, null);
-                    Parcel Q = q5fVar.Q(q5fVar.R(), 8);
-                    dn5 T = eu7.T(Q.readStrongBinder());
-                    Q.recycle();
-                    er9Var.d = (View) eu7.U(T);
-                    stVar.removeAllViews();
-                    stVar.addView((View) er9Var.d);
-                    return;
-                } catch (RemoteException e) {
-                    p4d.k(e);
-                    return;
-                }
-            default:
-                er9 er9Var2 = (er9) m1cVar.b;
-                er9Var2.getClass();
-                try {
-                    q5f q5fVar2 = (q5f) er9Var2.c;
-                    q5fVar2.V(q5fVar2.R(), 3);
-                    return;
-                } catch (RemoteException e2) {
-                    p4d.k(e2);
-                    return;
-                }
-        }
+    @Override
+    public final void K1() {
+    }
+
+    @Override
+    public final void a() {
+    }
+
+    @Override
+    public final void J(Bundle bundle) {
+    }
+
+    @Override
+    public final void A1(zt2 zt2Var, yn ynVar, boolean z) {
     }
 }

@@ -1,26 +1,45 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class m13 extends c4 {
-    public static final Parcelable.Creator<m13> CREATOR = new h31((byte) 12);
-    public final String a;
-    public final Bundle b;
+import android.os.Looper;
+public final class m13 extends su4 implements qt4 {
+    public final byte a;
 
-    public m13(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        this.a = str;
-        this.b = bundle;
+    public m13(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
+        this.a = b;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 1, this.a);
-        u2f.b(parcel, 2, this.b);
-        u2f.s(parcel, r);
+    public final Object invoke() {
+        byte b = this.a;
+        boolean z = false;
+        gec gecVar = gec.a;
+        switch (b) {
+            case 0:
+                ((n13) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                if (dib.f(0, 2, name, "Firebase Background Thread #") >= 0) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 1:
+                ((n13) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                if (dib.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 2:
+                ((n13) this.receiver).getClass();
+                return Boolean.valueOf(!Looper.getMainLooper().isCurrentThread());
+            case 3:
+                ((zv7) this.receiver).c();
+                return gecVar;
+            default:
+                ((zv7) this.receiver).c();
+                return gecVar;
+        }
     }
 }

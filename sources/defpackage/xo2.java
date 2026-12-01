@@ -1,42 +1,39 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class xo2 implements Runnable {
-    public final byte a;
-    public final hp2 b;
+import android.view.View;
+import java.io.Serializable;
+public final class xo2 implements nhc, ohc, rv7, mi7 {
+    public final ap2 a;
 
-    public xo2(hp2 hp2Var, byte b) {
-        this.a = b;
-        this.b = hp2Var;
+    public xo2(ap2 ap2Var) {
+        this.a = ap2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hp2 hp2Var = this.b;
-        switch (b) {
-            case 0:
-                hp2Var.u1.d.f3.g1(1, hp2Var.O1.b);
-                hp2Var.l1.a(false, true);
-                hp2Var.r0 = true;
-                tr4 tr4Var = hp2Var.x1;
-                hl.u1(tr4Var.r);
-                tr4Var.r.clearFocus();
-                return;
-            case 1:
-                hp2Var.w1.d.f3.g1(1, hp2Var.O1.b);
-                hp2Var.m1.a(false, true);
-                hp2Var.r0 = true;
-                tr4 tr4Var2 = hp2Var.y1;
-                hl.u1(tr4Var2.r);
-                tr4Var2.r.clearFocus();
-                return;
-            default:
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", hp2Var.o1);
-                hp2Var.t1.presentFragment(new ho2(bundle));
-                hp2Var.dismiss();
-                return;
-        }
+    public final Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.c0(cdcVar, view));
+    }
+
+    @Override
+    public final void i(boolean z) {
+        ap2 ap2Var = this.a;
+        ap2Var.finishFragment();
+        ap2Var.getNotificationCenter().k(kr7.J2, Long.valueOf(-ap2Var.c), null, ap2Var.J, Boolean.valueOf(z));
+    }
+
+    @Override
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.b0((cdc) obj);
+    }
+
+    @Override
+    public final b8d q0(View view, b8d b8dVar) {
+        kt5 f = b8dVar.a.f(519);
+        this.a.e.setPadding(0, f.b, 0, f.d);
+        return b8d.b;
     }
 }

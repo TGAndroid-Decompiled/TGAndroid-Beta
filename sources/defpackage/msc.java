@@ -1,8 +1,7 @@
 package defpackage;
-
-import android.media.VolumeProvider;
-public abstract class msc {
-    public static void a(VolumeProvider volumeProvider, int i) {
-        volumeProvider.setCurrentVolume(i);
-    }
+public final class msc {
+    public int a;
+    public int b;
+    public long c;
+    public float d;
 }

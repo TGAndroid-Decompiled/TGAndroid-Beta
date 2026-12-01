@@ -1,240 +1,232 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class ts1 implements q12 {
-    public final cv1 a;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class ts1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public ts1(cv1 cv1Var) {
-        this.a = cv1Var;
+    public ts1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void E0(TLRPC.User user) {
-        String p = jfc.p(user);
-        cv1 cv1Var = this.a;
-        if (cv1Var.a0 != null && user != null && !TextUtils.isEmpty(p)) {
-            pr1 pr1Var = cv1Var.a0;
-            pr1Var.setFieldText("@" + p + " ");
-            cv1Var.a0.o1();
-        }
-    }
-
-    @Override
-    public final void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        g41 g41Var;
-        HashMap<Object, Object> hashMap;
-        int i4;
-        boolean z5;
-        int i5;
-        int i6;
-        boolean z6;
-        ArrayList arrayList;
-        boolean z7;
-        HashMap<Object, Object> hashMap2;
-        boolean z8;
-        String str;
-        boolean z9;
-        String str2;
-        TLRPC.Message message;
-        cv1 cv1Var = this.a;
-        if (cv1Var.getParentActivity() != null && (g41Var = cv1Var.Y1) != null) {
-            boolean z10 = g41Var.A1;
-            a77 a77Var = g41Var.E3;
-            cv1Var.H5 = a77Var;
-            if (a77Var != null && (message = a77Var.k) != null) {
-                message.invert_media = z3;
-            }
-            if (i != 8 && i != 7 && (i != 4 || g41Var.d2.getSelectedPhotos().isEmpty())) {
-                g41 g41Var2 = cv1Var.Y1;
-                if (g41Var2 != null) {
-                    g41Var2.I(i);
-                }
-                cv1Var.Ra(i);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                us1 us1Var = (us1) obj;
+                us1Var.setBubbleOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                us1Var.invalidate();
                 return;
-            }
-            g41 g41Var3 = cv1Var.Y1;
-            if (g41Var3 != null && i != 8) {
-                g41Var3.a(true);
-            }
-            HashMap<Object, Object> selectedPhotos = cv1Var.Y1.d2.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = cv1Var.Y1.d2.getSelectedPhotosOrder();
-            if (!selectedPhotos.isEmpty()) {
-                int ceil = (int) Math.ceil(selectedPhotos.size() / 10.0f);
-                int i7 = 0;
-                while (i7 < ceil) {
-                    int i8 = i7 * 10;
-                    int min = Math.min(10, selectedPhotos.size() - i8);
-                    ArrayList arrayList2 = new ArrayList();
-                    int i9 = 0;
-                    while (i9 < min) {
-                        int i10 = i8 + i9;
-                        if (i10 >= selectedPhotosOrder.size()) {
-                            hashMap2 = selectedPhotos;
-                            z8 = z10;
-                        } else {
-                            uq6 uq6Var = (uq6) selectedPhotos.get(selectedPhotosOrder.get(i10));
-                            ?? obj = new Object();
-                            obj.b = uq6Var.h;
-                            boolean d = uq6Var.d();
-                            obj.p = d;
-                            boolean z11 = uq6Var.b;
-                            if (z10 && d) {
-                                obj.p = false;
-                                z11 = false;
-                            }
-                            if (!z11 && (str2 = uq6Var.h) != null) {
-                                obj.c = str2;
-                                if (!z10 && uq6Var.c()) {
-                                    obj.y = uq6Var.clone();
-                                }
-                            } else {
-                                String str3 = uq6Var.I;
-                                if (str3 != null) {
-                                    obj.c = str3;
-                                }
-                            }
-                            obj.e = uq6Var.c;
-                            obj.f = uq6Var.g;
-                            obj.g = uq6Var.e;
-                            obj.o = z11;
-                            obj.q = uq6Var.i();
-                            hashMap2 = selectedPhotos;
-                            z8 = z10;
-                            obj.z = uq6Var.m;
-                            obj.A = uq6Var.P;
-                            CharSequence charSequence = uq6Var.a;
-                            if (charSequence != null) {
-                                str = charSequence.toString();
-                            } else {
-                                str = null;
-                            }
-                            obj.d = str;
-                            obj.i = uq6Var.n;
-                            obj.j = uq6Var.r;
-                            obj.h = uq6Var.x;
-                            obj.k = uq6Var.s;
-                            obj.r = uq6Var.L;
-                            obj.t = kba.h(uq6Var.a);
-                            obj.u = uq6Var.M;
-                            obj.w = uq6Var.N;
-                            if (!z8 && uq6Var.c()) {
-                                z9 = true;
-                            } else {
-                                z9 = false;
-                            }
-                            obj.x = z9;
-                            arrayList2.add(obj);
-                            uq6Var.e();
-                        }
-                        i9++;
-                        z10 = z8;
-                        selectedPhotos = hashMap2;
+            case 1:
+                ((pz1) obj).g0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 2:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                j22 j22Var = ((i12) obj).e;
+                d12 d12Var = j22Var.B2;
+                d12Var.setAlpha(1.0f - floatValue);
+                j22Var.I2.setAlpha(floatValue);
+                float M = floatValue * gl.M(36.0f);
+                j22Var.J2 = M;
+                d12Var.setTranslationY(M);
+                return;
+            case 3:
+                d12 d12Var2 = (d12) obj;
+                j22 j22Var2 = d12Var2.b;
+                j22Var2.Z2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                j22Var2.L1.invalidate();
+                j22Var2.M1.invalidate();
+                d12Var2.invalidate();
+                return;
+            case 4:
+                ((e32) obj).T.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 5:
+                ((c52) obj).l0(valueAnimator);
+                return;
+            case 6:
+                z62 z62Var = (z62) obj;
+                z62Var.getClass();
+                z62Var.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z62Var.O.z.invalidate();
+                return;
+            case 7:
+                ((w82) obj).i0(valueAnimator);
+                return;
+            case 8:
+                cc2 cc2Var = (cc2) obj;
+                ov1 ov1Var = cc2Var.F;
+                if (ov1Var != null) {
+                    ov1Var.O7();
+                    if (ov1Var.b9 != null) {
+                        ov1Var.fragmentView.invalidate();
+                        return;
                     }
-                    HashMap<Object, Object> hashMap3 = selectedPhotos;
-                    boolean z12 = z10;
-                    if (i7 == 0) {
-                        cv1Var.E6(((jba) arrayList2.get(0)).d, ((jba) arrayList2.get(0)).i);
-                        z5 = ((jba) arrayList2.get(0)).t;
-                    } else {
-                        z5 = false;
-                    }
-                    a77 a77Var2 = cv1Var.H5;
-                    if (a77Var2 != null && a77Var2.o5()) {
-                        k97 k97Var = cv1Var.y5;
-                        if (k97Var == null) {
-                            k97Var = k97.b(cv1Var.H5.k.suggested_post);
-                        }
-                        k97 k97Var2 = k97Var;
-                        k5 accountInstance = cv1Var.getAccountInstance();
-                        int i11 = ceil;
-                        long j3 = cv1Var.l6;
-                        a77 a77Var3 = cv1Var.H5;
-                        int i12 = i7;
-                        a77 a77Var4 = cv1Var.m4;
-                        ru1 ru1Var = cv1Var.D5;
-                        if (i != 4 && !z4) {
-                            arrayList = arrayList2;
-                            z7 = false;
-                        } else {
-                            arrayList = arrayList2;
-                            z7 = true;
-                        }
-                        i5 = i11;
-                        i6 = i12;
-                        kba.W(accountInstance, arrayList, j3, a77Var3, a77Var4, null, ru1Var, z7, z, null, null, z2, i2, i3, z5, null, cv1Var.W6(), j, z3, j2, cv1Var.i7(), k97Var2, null, false);
-                    } else {
-                        i5 = ceil;
-                        i6 = i7;
-                        k5 accountInstance2 = cv1Var.getAccountInstance();
-                        long j4 = cv1Var.l6;
-                        a77 a77Var5 = cv1Var.F5;
-                        a77 a77Var6 = cv1Var.m4;
-                        ru1 ru1Var2 = cv1Var.D5;
-                        if (i != 4 && !z4) {
-                            z6 = false;
-                        } else {
-                            z6 = true;
-                        }
-                        kba.W(accountInstance2, arrayList2, j4, a77Var5, a77Var6, null, ru1Var2, z6, z, cv1Var.H5, null, z2, i2, i3, z5, null, cv1Var.W6(), j, z3, j2, cv1Var.i7(), cv1Var.y5, null, false);
-                    }
-                    i7 = i6 + 1;
-                    z10 = z12;
-                    selectedPhotos = hashMap3;
-                    ceil = i5;
+                    return;
                 }
-                hashMap = selectedPhotos;
-                i4 = 0;
-                cv1Var.D4();
-                cv1Var.a0.setFieldText("");
-            } else {
-                hashMap = selectedPhotos;
-                i4 = 0;
-            }
-            if (i2 != 0) {
-                int i13 = cv1Var.h4;
-                if (i13 == -1) {
-                    cv1Var.h4 = i4;
-                    i13 = i4;
+                cc2Var.G.invalidate();
+                return;
+            case 9:
+                yc2 yc2Var = (yc2) obj;
+                yc2Var.Z9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yc2Var.invalidate();
+                return;
+            case 10:
+                te2 te2Var = (te2) obj;
+                te2Var.getClass();
+                te2Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                FrameLayout frameLayout = te2Var.e;
+                if (frameLayout != null) {
+                    frameLayout.invalidate();
+                    return;
                 }
-                cv1Var.h4 = hashMap.size() + i13;
-                cv1Var.ld(true);
-            }
+                return;
+            case 11:
+                we2 we2Var = (we2) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                we2Var.d = floatValue2;
+                we2Var.setShown(floatValue2);
+                we2Var.a(false);
+                return;
+            case 12:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ye2 ye2Var = ((ze2) obj).b;
+                if (ye2Var != null) {
+                    ye2Var.setAlpha(floatValue3);
+                    return;
+                }
+                return;
+            case 13:
+                rf2 rf2Var = (rf2) obj;
+                rf2Var.V1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rf2Var.y1.setTranslationY((-gl.M(7.0f)) * rf2Var.V1);
+                return;
+            case 14:
+                rl2 rl2Var = (rl2) obj;
+                rl2Var.getClass();
+                rl2Var.X1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rl2Var.invalidate();
+                if (rl2Var.getParent() != null) {
+                    ((ViewGroup) rl2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            case 15:
+                bl2 bl2Var = (bl2) obj;
+                bl2Var.W1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bl2Var.invalidate();
+                if (bl2Var.getParent() != null) {
+                    ((ViewGroup) bl2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            case 16:
+                hm2 hm2Var = (hm2) obj;
+                hm2Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hm2Var.a.invalidate();
+                return;
+            case 17:
+                fo2 fo2Var = (fo2) obj;
+                fo2Var.h = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                fo2Var.invalidate();
+                return;
+            case 18:
+                hz2 hz2Var = (hz2) obj;
+                hz2Var.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = hz2Var.G;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 19:
+                th3 th3Var = (th3) obj;
+                th3Var.P.e = gl.S1(0.0f, 1.0f - th3Var.c0.e0, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                th3Var.invalidate();
+                return;
+            case 20:
+                ((uk3) obj).setViewsOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 21:
+                ((dn3) obj).a.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 22:
+                tz3 tz3Var = (tz3) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tz3Var.z1 = floatValue4;
+                tz3Var.m1.setAlpha(floatValue4);
+                tz3Var.q1.setAlpha(tz3Var.z1);
+                tz3Var.r1.setAlpha(tz3Var.z1);
+                tz3Var.b.invalidate();
+                return;
+            case 23:
+                mz3 mz3Var = (mz3) obj;
+                mz3Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (mz3Var.getParent() instanceof View) {
+                    ((View) mz3Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            case 24:
+                pz3 pz3Var = (pz3) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pz3Var.w = floatValue5;
+                TextView textView = pz3Var.c;
+                textView.setScaleX(1.0f - floatValue5);
+                textView.setScaleY(1.0f - pz3Var.w);
+                textView.setAlpha(1.0f - pz3Var.w);
+                TextView textView2 = pz3Var.d;
+                textView2.setScaleX(pz3Var.w);
+                textView2.setScaleY(pz3Var.w);
+                textView2.setAlpha(pz3Var.w);
+                return;
+            case 25:
+                c04 c04Var = (c04) obj;
+                c04Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c04Var.d();
+                return;
+            case 26:
+                e04 e04Var = (e04) obj;
+                e04Var.getClass();
+                e04Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e04Var.invalidate();
+                e04Var.requestLayout();
+                e04Var.c();
+                e04Var.s.b.invalidate();
+                return;
+            case 27:
+                f34 f34Var = (f34) obj;
+                f34Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f34Var.invalidate();
+                return;
+            case 28:
+                k34 k34Var = (k34) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k34Var.x = floatValue6;
+                View view2 = k34Var.w;
+                if (view2 != null) {
+                    view2.setAlpha(floatValue6);
+                    return;
+                }
+                rt rtVar = k34Var.s;
+                if (rtVar != null) {
+                    rtVar.invalidate();
+                    return;
+                }
+                return;
+            default:
+                ab4 ab4Var = (ab4) obj;
+                ab4Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ab4Var.b();
+                ab4Var.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final boolean J() {
-        return this.a.da();
-    }
-
-    @Override
-    public final boolean O0() {
-        return false;
-    }
-
-    @Override
-    public final void b1(vq0 vq0Var) {
-        this.a.y6(vq0Var);
-    }
-
-    @Override
-    public final void m0() {
-        this.a.a0.U();
-    }
-
-    @Override
-    public final void f0() {
-    }
-
-    @Override
-    public final void v0(Object obj) {
-    }
-
-    @Override
-    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

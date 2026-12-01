@@ -1,71 +1,37 @@
 package defpackage;
 
-import android.view.View;
-public final class ipa implements f96, hf3 {
-    public final View a;
-    public boolean b;
-    public float c = 1.0f;
-    public float d = 1.0f;
-    public float e = 1.0f;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.concurrent.Callable;
+public final class ipa implements Callable {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
 
-    public ipa(View view) {
-        this.a = view;
+    public ipa(zj7 zj7Var, it5 it5Var) {
+        this.b = zj7Var;
+        this.c = it5Var;
     }
 
     @Override
-    public final void a() {
-        View view = this.a;
-        if (!jpa.g(view)) {
-            if (view instanceof kpa) {
-                ((kpa) view).X();
-            } else {
-                view.setVisibility(8);
-            }
-            c(1.0f, 1.0f);
+    public final Object call() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return (kpa) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
+            default:
+                int i = o9f.a;
+                ncf.O3();
+                int i2 = jcf.a;
+                ncf.O3();
+                int i3 = o9f.a;
+                return ((zj7) obj2).b.e((it5) obj);
         }
     }
 
-    @Override
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final void c(float f, float f2) {
-        float f3 = this.c;
-        if (f3 == f && this.d == f2) {
-            return;
-        }
-        int i = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
-        View view = this.a;
-        if (i == 0) {
-            this.e = view.getAlpha();
-        }
-        this.c = f;
-        this.d = f2;
-        view.setAlpha(this.e * f);
-        float min = Math.min(hl.S1(0.6f, 1.0f, f), f2);
-        view.setScaleX(min);
-        view.setScaleY(min);
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof ipa) && ((ipa) obj).a == this.a) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
-    }
-
-    @Override
-    public final int getWidth() {
-        return jpa.e(this.a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public ipa(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
+        this.c = shortcutInfoCompatSaverImpl;
+        this.b = str;
     }
 }

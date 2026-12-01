@@ -1,3 +1,3 @@
 package defpackage;
-public interface ui9 {
+public final class ui9 implements s29 {
 }

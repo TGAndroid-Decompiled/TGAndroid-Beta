@@ -1,16 +1,13 @@
 package defpackage;
 
-import android.accounts.Account;
-import java.util.HashMap;
-import java.util.HashSet;
+import android.os.Looper;
 public final class v25 {
-    public HashSet a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public String e;
-    public Account f;
-    public String g;
-    public HashMap h;
-    public String i;
+    public static final v25 c = new v25(new iof((byte) 13), Looper.getMainLooper());
+    public final iof a;
+    public final Looper b;
+
+    public v25(iof iofVar, Looper looper) {
+        this.a = iofVar;
+        this.b = looper;
+    }
 }

@@ -1,7 +1,8 @@
 package defpackage;
-public final class grb extends hk0 {
-    @Override
-    public final void a(yud yudVar) {
-        yudVar.p(this);
+public final class grb {
+    public final String a;
+
+    public grb(String str) {
+        this.a = str;
     }
 }

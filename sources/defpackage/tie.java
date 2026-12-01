@@ -1,20 +1,17 @@
 package defpackage;
-public abstract class tie {
-    public static final void a(xx2 xx2Var, Throwable th) {
-        try {
-            ek ekVar = (ek) xx2Var.get(sh5.b);
-            if (ekVar != null) {
-                ekVar.c(th);
-            } else {
-                nie.a(xx2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                epe.a(runtimeException, th);
-                th = runtimeException;
-            }
-            nie.a(xx2Var, th);
+public final class tie implements dv7 {
+    public static final tie a = new Object();
+
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

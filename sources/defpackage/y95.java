@@ -1,43 +1,24 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.RectF;
 import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
 public final class y95 extends TextView {
     public final RectF a;
-    public final Paint b;
+    public final jc5 b;
 
-    public y95(LaunchActivity launchActivity) {
-        super(launchActivity);
+    public y95(jc5 jc5Var, Context context) {
+        super(context);
+        this.b = jc5Var;
         this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(-16711936);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, hl.M(8.0f), hl.M(8.0f), this.b);
-        super.dispatchDraw(canvas);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        paint.setColor(-16711936);
         RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, hl.M(8.0f), hl.M(8.0f), paint);
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), this.b.V2);
         super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
     }
 }

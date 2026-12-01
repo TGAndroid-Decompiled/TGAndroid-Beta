@@ -1,56 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ea7 implements RequestDelegate {
-    public final byte a;
-    public final ef7 b;
-    public final long c;
-    public final long d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+public final class ea7 extends g92 {
+    public final ia7 B0;
 
-    public ea7(ef7 ef7Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = ef7Var;
-        this.c = j;
-        this.d = j2;
+    public ea7(ia7 ia7Var, Context context) {
+        super(context, null, false, null);
+        this.B0 = ia7Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        switch (b) {
-            case 0:
-                ef7 ef7Var = this.b;
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    ef7Var.V3(tL_messages_affectedMessages.pts, tL_messages_affectedMessages.pts_count, j2);
-                }
-                if (j != 0) {
-                    ef7Var.getMessagesStorage().r1(j);
-                    return;
-                }
-                return;
-            default:
-                ef7 ef7Var2 = this.b;
-                if (tLObject != null) {
-                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
-                    if (!tL_messages_peerDialogs.dialogs.isEmpty()) {
-                        TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
-                        tL_messages_dialogs.dialogs.addAll(tL_messages_peerDialogs.dialogs);
-                        tL_messages_dialogs.messages.addAll(tL_messages_peerDialogs.messages);
-                        tL_messages_dialogs.users.addAll(tL_messages_peerDialogs.users);
-                        tL_messages_dialogs.chats.addAll(tL_messages_peerDialogs.chats);
-                        ef7Var2.T3(tL_messages_dialogs, null, null, ((TLRPC.TL_dialog) tL_messages_peerDialogs.dialogs.get(0)).folder_id, 0, 1, ef7Var2.F4, false, false, false);
-                    }
-                }
-                if (j2 != 0) {
-                    ef7Var2.getMessagesStorage().r1(j2);
-                }
-                ef7Var2.T0.e(j);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        ia7 ia7Var = this.B0;
+        ia7Var.X.i0(ia7Var.c0.getAvatarImageView().getX(), ia7Var.c0.getAvatarImageView().getY(), ia7Var.c0.getAvatarImageView().getWidth(), ia7Var.c0.getAvatarImageView().getHeight());
+        if (ia7Var.Z) {
+            canvas.save();
+            canvas.scale(0.9f, 0.9f, ia7Var.X.r(), ia7Var.X.s());
+            ia7Var.X.h(canvas, null);
+            canvas.restore();
         }
+        if (ia7Var.Y) {
+            int r = (int) (ia7Var.X.r() - (zsb.T0.getIntrinsicWidth() / 2));
+            int s = (int) (ia7Var.X.s() - (zsb.T0.getIntrinsicHeight() / 2));
+            Drawable drawable = zsb.T0;
+            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, zsb.T0.getIntrinsicHeight() + s);
+            zsb.T0.draw(canvas);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.B0.X.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.B0.X.K();
     }
 }

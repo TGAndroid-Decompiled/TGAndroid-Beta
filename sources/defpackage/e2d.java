@@ -1,80 +1,88 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class e2d {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public qm1 l;
-    public final ArrayList m = new ArrayList();
+public final class e2d implements Runnable {
+    public final fg7 a;
+    public final TLRPC.User[] b;
+    public final double c;
+    public final double d;
+    public final int[] e;
+    public final ConnectionsManager f;
+    public final b62 h;
+    public final String n;
 
-    public e2d(int i) {
-        this.a = i;
+    public e2d(fg7 fg7Var, TLRPC.User[] userArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, b62 b62Var, String str) {
+        this.a = fg7Var;
+        this.b = userArr;
+        this.c = d;
+        this.d = d2;
+        this.e = iArr;
+        this.f = connectionsManager;
+        this.h = b62Var;
+        this.n = str;
     }
 
-    public final void a() {
-        qm1 qm1Var;
-        if (!this.c) {
-            this.c = true;
-            if (!this.g) {
-                ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+    @Override
+    public final void run() {
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.bot = this.a.q1(this.b[0]);
+        tL_messages_getInlineBotResults.query = "";
+        tL_messages_getInlineBotResults.offset = "";
+        tL_messages_getInlineBotResults.flags |= 1;
+        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+        tL_messages_getInlineBotResults.geo_point = tL_inputGeoPoint;
+        final double d = this.c;
+        tL_inputGeoPoint.lat = d;
+        final double d2 = this.d;
+        tL_inputGeoPoint._long = d2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        final int[] iArr = this.e;
+        final b62 b62Var = this.h;
+        final String str = this.n;
+        iArr[0] = this.f.sendRequest(tL_messages_getInlineBotResults, new RequestDelegate() {
+            @Override
+            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+                final int[] iArr2 = iArr;
+                final b62 b62Var2 = b62Var;
+                final double d3 = d;
+                final double d4 = d2;
+                final String str2 = str;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        iArr2[0] = 0;
+                        TLObject tLObject2 = tLObject;
+                        boolean z = tLObject2 instanceof TLRPC.messages_BotResults;
+                        b62 b62Var3 = b62Var2;
+                        if (z) {
+                            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject2;
+                            if (!messages_botresults.results.isEmpty()) {
+                                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(0);
+                                String str3 = botInlineResult.title;
+                                try {
+                                    float parseFloat = Float.parseFloat(botInlineResult.description);
+                                    ?? tLObject3 = new TLObject();
+                                    tLObject3.a = d3;
+                                    tLObject3.b = d4;
+                                    tLObject3.c = str3;
+                                    tLObject3.d = parseFloat;
+                                    h2d.a = str2;
+                                    h2d.b = tLObject3;
+                                    b62Var3.a(tLObject3);
+                                    return;
+                                } catch (Exception unused) {
+                                    b62Var3.a(null);
+                                    return;
+                                }
+                            }
+                        }
+                        b62Var3.a(null);
+                    }
+                });
             }
-            if (!this.i && (qm1Var = this.l) != null) {
-                qm1Var.run();
-            }
-        }
-    }
-
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!qia.t0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(nv0 nv0Var) {
-        if (this.c) {
-            return;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            g2d.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = nv0Var.getUrl();
-        this.e = nv0Var.getProgress();
-        this.f = nv0Var.b;
-        qm1 qm1Var = this.l;
-        if (qm1Var != null) {
-            qm1Var.run();
-        }
-        this.l = g2d.e(nv0Var, new d2d(this, (byte) 1));
+        });
     }
 }

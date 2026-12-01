@@ -1,19 +1,36 @@
 package defpackage;
-public final class y83 extends lx2 {
-    public cc9 a;
-    public Object b;
-    public final a93 c;
-    public int d;
 
-    public y83(a93 a93Var, lx2 lx2Var) {
-        super(lx2Var);
-        this.c = a93Var;
+import java.io.Serializable;
+import java.util.Iterator;
+public final class y83 extends xkb implements st4 {
+    public Object a;
+    public Serializable b;
+    public Object c;
+    public Object d;
+    public Iterator e;
+    public int f;
+    public byte h;
+    public final u93 n;
+    public final oda r;
+
+    public y83(u93 u93Var, oda odaVar, dy2 dy2Var) {
+        super(1, dy2Var);
+        this.n = u93Var;
+        this.r = odaVar;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.i(null, false, this);
+    public final dy2 create(dy2 dy2Var) {
+        return new y83(this.n, this.r, dy2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        return ((y83) create((dy2) obj)).invokeSuspend(gec.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y83.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

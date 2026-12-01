@@ -1,28 +1,18 @@
 package defpackage;
+public final class a8f implements dv7 {
+    public static final a8f a = new Object();
+    public static final pc4 b = new pc4("width", m00.n(ksb.q(nsd.class, new hqd(1))));
+    public static final pc4 c = new pc4("height", m00.n(ksb.q(nsd.class, new hqd(2))));
+    public static final pc4 d = new pc4("startX", m00.n(ksb.q(nsd.class, new hqd(3))));
+    public static final pc4 e = new pc4("startY", m00.n(ksb.q(nsd.class, new hqd(4))));
 
-import org.xmlpull.v1.XmlPullParser;
-public abstract class a8f {
-    public static String a(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            if (xmlPullParser.getAttributeName(i).equals(str)) {
-                return xmlPullParser.getAttributeValue(i);
-            }
-        }
-        return null;
-    }
-
-    public static boolean b(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str)) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        pmf pmfVar = (pmf) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.a(b, pmfVar.a);
+        ev7Var.a(c, pmfVar.b);
+        ev7Var.a(d, pmfVar.c);
+        ev7Var.a(e, pmfVar.d);
     }
 }

@@ -1,42 +1,64 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class x6b implements Runnable {
-    public final byte a;
-    public final g7b b;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
+public final class x6b implements n83 {
+    public final n83 a;
+    public long b;
+    public Uri c;
+    public Map d;
 
-    public x6b(g7b g7bVar, byte b) {
-        this.a = b;
-        this.b = g7bVar;
+    public x6b(n83 n83Var) {
+        n83Var.getClass();
+        this.a = n83Var;
+        this.c = Uri.EMPTY;
+        this.d = Collections.EMPTY_MAP;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        g7b g7bVar = this.b;
-        switch (b) {
-            case 0:
-                frb frbVar = g7bVar.T;
-                if (frbVar != null) {
-                    g7bVar.T = null;
-                    g7bVar.removeView(frbVar);
-                    return;
-                }
-                return;
-            default:
-                e7b e7bVar = g7bVar.a0;
-                if (e7bVar != null) {
-                    if (e7bVar.r != null) {
-                        MediaController.z().d(g7bVar.a0.r);
-                        zc4.H(g7bVar.a).b(g7bVar.a0.b, false);
-                        g7bVar.a0.getClass();
-                    }
-                    g7bVar.a0.a();
-                    g7bVar.a0 = null;
-                }
-                g7bVar.e0.a();
-                g7bVar.e0 = null;
-                return;
+    public final void addTransferListener(v7c v7cVar) {
+        v7cVar.getClass();
+        this.a.addTransferListener(v7cVar);
+    }
+
+    @Override
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(t83 t83Var) {
+        n83 n83Var = this.a;
+        this.c = t83Var.a;
+        this.d = Collections.EMPTY_MAP;
+        try {
+            return n83Var.open(t83Var);
+        } finally {
+            Uri uri = n83Var.getUri();
+            if (uri != null) {
+                this.c = uri;
+            }
+            this.d = n83Var.getResponseHeaders();
         }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        int read = this.a.read(bArr, i, i2);
+        if (read != -1) {
+            this.b += read;
+        }
+        return read;
     }
 }

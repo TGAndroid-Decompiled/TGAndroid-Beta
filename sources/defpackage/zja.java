@@ -1,49 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-public final class zja extends vy8 {
-    public final yma x;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class zja implements View.OnClickListener {
+    public final byte a;
+    public final coa b;
 
-    public zja(yma ymaVar, Context context, o9b o9bVar, yja yjaVar) {
-        super(context, o9bVar, yjaVar);
-        this.x = ymaVar;
+    public zja(coa coaVar, byte b) {
+        this.a = b;
+        this.b = coaVar;
     }
 
     @Override
-    public final void b() {
-        dka dkaVar;
-        Rect rect = this.s;
-        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
-        setClipBounds(rect);
-        invalidate();
-        yma ymaVar = this.x;
-        tla[] tlaVarArr = ymaVar.n0;
-        if (tlaVarArr != null) {
-            for (tla tlaVar : tlaVarArr) {
-                if (tlaVar != null && (dkaVar = tlaVar.h) != null) {
-                    int paddingTop = dkaVar.getPaddingTop();
-                    dka dkaVar2 = tlaVar.h;
-                    int paddingLeft = dkaVar2.getPaddingLeft();
-                    int T = ymaVar.T(tlaVar.F);
-                    int paddingRight = tlaVar.h.getPaddingRight();
-                    dka dkaVar3 = tlaVar.h;
-                    int S = ymaVar.S(ymaVar.s0());
-                    dkaVar3.i3 = S;
-                    dkaVar2.setPadding(paddingLeft, T, paddingRight, S);
-                    int paddingTop2 = paddingTop - tlaVar.h.getPaddingTop();
-                    if (paddingTop2 != 0) {
-                        hl.K(tlaVar.h, new bja(tlaVar, paddingTop2, (byte) 2));
+    public final void onClick(View view) {
+        byte b = this.a;
+        coa coaVar = this.b;
+        switch (b) {
+            case 0:
+                oqa oqaVar = coaVar.J;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = oqaVar.b;
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
+                }
+                if (coaVar.K(coaVar.getClosestTab(), new tm8(coaVar, (byte) 14))) {
+                    oqaVar.U(null, null);
+                    return;
+                }
+                return;
+            case 1:
+                coaVar.E(true);
+                return;
+            case 2:
+                cla claVar = coaVar.c0;
+                yka ykaVar = coaVar.b0;
+                if (coaVar.t0.getAlpha() >= 0.1f) {
+                    if (ykaVar != null && ykaVar.g()) {
+                        ykaVar.i();
                     }
+                    if (claVar != null && claVar.f) {
+                        boa t1 = coaVar.t1(coaVar.s1(coaVar.getClosestTab()));
+                        wma P = coaVar.P(t1.a);
+                        if (P != null) {
+                            claVar.setReorderingAlbums(false);
+                            gla glaVar = P.h;
+                            for (int i = 0; i < glaVar.getChildCount(); i++) {
+                                View childAt = glaVar.getChildAt(i);
+                                if (childAt instanceof foa) {
+                                    ((foa) childAt).l(false, true);
+                                }
+                            }
+                            aoa aoaVar = t1.c;
+                            if (aoaVar != null && aoaVar.y) {
+                                aoaVar.y = false;
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-                if (tlaVar != null && tlaVar.s != null) {
-                    ymaVar.I1(tlaVar);
+                return;
+            case 3:
+                e eVar = coaVar.y1;
+                eVar.getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
+                rgb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                return;
+            default:
+                int closestTab = coaVar.getClosestTab();
+                hx5 K = hx5.K(coaVar.y1, view);
+                K.O = false;
+                if (coaVar.K(closestTab, new fc9(K, (byte) 11))) {
+                    if (closestTab != 13 && closestTab != 11) {
+                        K.j0 = true;
+                    } else {
+                        K.d0(0.0f, -gl.M(52.0f));
+                    }
+                    K.s = (short) 0;
+                    K.c0();
+                    return;
                 }
-            }
-        }
-        jk3 jk3Var = ymaVar.S0;
-        if (jk3Var != null) {
-            jk3Var.setTranslationY(ymaVar.O1);
+                return;
         }
     }
 }

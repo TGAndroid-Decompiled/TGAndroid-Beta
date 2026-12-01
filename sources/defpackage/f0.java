@@ -9,152 +9,152 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_aicompose;
-public final class f0 extends oy0 implements hq7 {
-    public final TL_aicompose.AiComposeTone S1;
-    public final jc T1;
-    public final ImageView U1;
+public final class f0 extends zy0 implements gr7 {
+    public final TL_aicompose.AiComposeTone O1;
+    public final ic P1;
+    public final ImageView Q1;
+    public final FrameLayout R1;
+    public final TextView S1;
+    public final TextView T1;
+    public final FrameLayout U1;
     public final FrameLayout V1;
-    public final TextView W1;
-    public final TextView X1;
-    public final FrameLayout Y1;
-    public final FrameLayout Z1;
-    public final d51 a2;
-    public jdc b2;
-    public int c2;
-    public final TL_aicompose.aiComposeToneExample[] d2;
-    public int e2;
+    public final o51 W1;
+    public lec X1;
+    public int Y1;
+    public final TL_aicompose.aiComposeToneExample[] Z1;
+    public int a2;
 
-    public f0(Context context, TL_aicompose.AiComposeTone aiComposeTone, trb trbVar) {
-        super(context, null, false, false, 2, trbVar);
+    public f0(Context context, TL_aicompose.AiComposeTone aiComposeTone, vsb vsbVar) {
+        super(context, null, false, false, 2, vsbVar);
         int i;
-        this.c2 = 0;
-        jc Q1 = ef7.s1(this.a).Q1();
-        this.T1 = Q1;
+        this.Y1 = 0;
+        ic Q1 = fg7.s1(this.a).Q1();
+        this.P1 = Q1;
         Q1.b();
-        this.S1 = aiComposeTone;
-        TL_aicompose.aiComposeToneExample[] aicomposetoneexampleArr = new TL_aicompose.aiComposeToneExample[ef7.s1(this.a).l4.a0.f()];
-        this.d2 = aicomposetoneexampleArr;
+        this.O1 = aiComposeTone;
+        TL_aicompose.aiComposeToneExample[] aicomposetoneexampleArr = new TL_aicompose.aiComposeToneExample[fg7.s1(this.a).l4.a0.f()];
+        this.Z1 = aicomposetoneexampleArr;
         if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
             aicomposetoneexampleArr[0] = ((TL_aicompose.TL_aiComposeTone) aiComposeTone).example_english;
         }
         ImageView imageView = new ImageView(context);
-        this.U1 = imageView;
+        this.Q1 = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231275);
-        int i2 = xrb.G6;
-        vsb.s(imageView, i2, trbVar, PorterDuff.Mode.SRC_ATOP);
-        hf0 f0 = xrb.f0(xrb.p1(0.1f, xrb.v0(i2, this.J0)), 1, -1);
-        rsb K = vsb.K(0.1f, i2);
+        int i2 = zsb.G6;
+        xtb.s(imageView, i2, vsbVar, PorterDuff.Mode.SRC_ATOP);
+        rf0 f0 = zsb.f0(zsb.p1(0.1f, zsb.v0(i2, this.H0)), 1, -1);
+        ttb K = xtb.K(0.1f, i2);
         imageView.setBackground(f0);
-        vsb.j(imageView, f0, null, K, trbVar);
-        this.b.addView(imageView, rwe.d(54, 54.0f, 53, 0.0f, 0.0f, 8.0f, 0.0f));
-        c3f.b(imageView, 0.1f, 1.5f);
+        xtb.j(imageView, f0, null, K, vsbVar);
+        this.b.addView(imageView, rxe.d(54, 54.0f, 53, 0.0f, 0.0f, 8.0f, 0.0f));
+        c4f.b(imageView, 0.1f, 1.5f);
         imageView.setOnClickListener(new b0(this, (byte) 0));
         FrameLayout frameLayout = new FrameLayout(context);
-        this.V1 = frameLayout;
+        this.R1 = frameLayout;
         frameLayout.setClipToPadding(false);
         frameLayout.setClipChildren(false);
         FrameLayout frameLayout2 = new FrameLayout(context);
-        int M = hl.M(100.0f);
-        int i3 = xrb.d6;
-        ShapeDrawable K2 = xrb.K(M, xrb.v0(i3, trbVar));
-        rsb M2 = vsb.M(i3);
+        int M = gl.M(100.0f);
+        int i3 = zsb.d6;
+        ShapeDrawable K2 = zsb.K(M, zsb.v0(i3, vsbVar));
+        ttb M2 = xtb.M(i3);
         frameLayout2.setBackground(K2);
-        vsb.j(frameLayout2, K2, M2, null, trbVar);
-        frameLayout.addView(frameLayout2, rwe.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
-        de0 de0Var = new de0(context);
-        de0Var.setAnimatedEmojiDrawable(new wl(4, this.a, aiComposeTone.emoji_id));
-        frameLayout2.addView(de0Var, rwe.e(64, 64, 17));
+        xtb.j(frameLayout2, K2, M2, null, vsbVar);
+        frameLayout.addView(frameLayout2, rxe.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
+        ne0 ne0Var = new ne0(context);
+        ne0Var.setAnimatedEmojiDrawable(new vl(4, this.a, aiComposeTone.emoji_id));
+        frameLayout2.addView(ne0Var, rxe.e(64, 64, 17));
         TextView textView = new TextView(context);
-        this.W1 = textView;
-        se4.x(textView, i2, trbVar, 1, 20.0f);
+        this.S1 = textView;
+        nf4.x(textView, i2, vsbVar, 1, 20.0f);
         textView.setGravity(17);
         textView.setText(aiComposeTone.title);
         TextView textView2 = new TextView(context);
-        this.X1 = textView2;
-        vsb.X(textView2, i2, trbVar);
+        this.T1 = textView2;
+        xtb.X(textView2, i2, vsbVar);
         textView2.setTextSize(1, 14.0f);
-        jl9.p(textView2, 17, null, 2131754963);
-        this.o1.setTitle(aiComposeTone.title);
-        int i4 = xrb.a7;
-        this.b0 = i4;
-        t0(xrb.v0(i4, this.J0));
-        ra9 ra9Var = this.n1;
-        int i5 = this.u0;
-        ra9Var.setPadding(i5, 0, i5, hl.M(66.0f));
-        this.n1.setClipToPadding(false);
-        this.n1.u1();
-        this.n1.setOnItemClickListener(new u(this, (byte) 1));
-        this.F1 = false;
-        this.E1 = hl.M(36.0f);
-        this.u1 = 0.35f;
-        this.I1 = true;
+        jm9.p(textView2, 17, null, 2131754963);
+        this.k1.setTitle(aiComposeTone.title);
+        int i4 = zsb.a7;
+        this.a0 = i4;
+        o0(zsb.v0(i4, this.H0));
+        qb9 qb9Var = this.j1;
+        int i5 = this.s0;
+        qb9Var.setPadding(i5, 0, i5, gl.M(66.0f));
+        this.j1.setClipToPadding(false);
+        this.j1.x1();
+        this.j1.setOnItemClickListener(new u(this, (byte) 1));
+        this.B1 = false;
+        this.A1 = gl.M(36.0f);
+        this.q1 = 0.35f;
+        this.E1 = true;
         e0 e0Var = new e0(this);
         e0Var.m = false;
         e0Var.C = false;
-        e0Var.o(v43.h);
+        e0Var.o(q53.h);
         e0Var.n(350L);
-        this.n1.setItemAnimator(e0Var);
+        this.j1.setItemAnimator(e0Var);
         FrameLayout frameLayout3 = new FrameLayout(context);
-        this.Y1 = frameLayout3;
-        frameLayout3.setPadding(hl.M(16.0f), hl.M(6.0f), hl.M(16.0f), hl.M(12.0f));
-        frameLayout3.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{xrb.p1(0.0f, xrb.v0(i4, this.J0)), xrb.v0(i4, this.J0), xrb.v0(i4, this.J0)}));
-        FrameLayout.LayoutParams e = rwe.e(-1, -2, 80);
+        this.U1 = frameLayout3;
+        frameLayout3.setPadding(gl.M(16.0f), gl.M(6.0f), gl.M(16.0f), gl.M(12.0f));
+        frameLayout3.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{zsb.p1(0.0f, zsb.v0(i4, this.H0)), zsb.v0(i4, this.H0), zsb.v0(i4, this.H0)}));
+        FrameLayout.LayoutParams e = rxe.e(-1, -2, 80);
         int i6 = e.leftMargin;
-        int i7 = this.u0;
+        int i7 = this.s0;
         e.leftMargin = i6 + i7;
         e.rightMargin += i7;
         this.b.addView(frameLayout3, e);
         FrameLayout frameLayout4 = new FrameLayout(context);
-        this.Z1 = frameLayout4;
-        FrameLayout.LayoutParams d = rwe.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 60.0f);
+        this.V1 = frameLayout4;
+        FrameLayout.LayoutParams d = rxe.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 60.0f);
         int i8 = d.leftMargin;
-        int i9 = this.u0;
+        int i9 = this.s0;
         d.leftMargin = i8 + i9;
         d.rightMargin += i9;
         this.b.addView(frameLayout4, d);
-        d51 i10 = irb.i(24, trbVar, context, true);
-        this.a2 = i10;
-        if (Z0()) {
+        o51 i10 = ksb.i(24, vsbVar, context, true);
+        this.W1 = i10;
+        if (T0()) {
             i = 2131754977;
         } else {
             i = 2131755002;
         }
-        i10.setText(xd6.M0(i, null));
-        i10.setOnClickListener(new c0(this, aiComposeTone, trbVar, (byte) 0));
-        frameLayout3.addView(i10, rwe.e(-1, 48, 119));
-        this.b2.O(false);
+        i10.setText(ue6.M0(i, null));
+        i10.setOnClickListener(new c0(this, aiComposeTone, vsbVar, (byte) 0));
+        frameLayout3.addView(i10, rxe.e(-1, 48, 119));
+        this.X1.O(false);
     }
 
-    public static SpannableStringBuilder a1() {
+    public static SpannableStringBuilder U0() {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         for (int i = 0; i < 5; i++) {
             if (i > 0) {
                 spannableStringBuilder.append((CharSequence) "\n");
             }
-            int M = hl.M((int) (Math.random() * 50.0d));
+            int M = gl.M((int) (Math.random() * 50.0d));
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) xd6.M0(2131748525, null));
-            gd6 gd6Var = new gd6(null, M, 0, null);
-            gd6Var.f = hl.M(6.0f);
-            gd6Var.h = 0.5f;
-            gd6Var.n = true;
-            spannableStringBuilder.setSpan(gd6Var, length, spannableStringBuilder.length(), 33);
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131748525, null));
+            de6 de6Var = new de6(null, M, 0, null);
+            de6Var.f = gl.M(6.0f);
+            de6Var.h = 0.5f;
+            de6Var.n = true;
+            spannableStringBuilder.setSpan(de6Var, length, spannableStringBuilder.length(), 33);
         }
         return spannableStringBuilder;
     }
 
     @Override
-    public final qa9 H0(ra9 ra9Var) {
-        jdc jdcVar = new jdc(ra9Var, getContext(), this.a, 0, true, new c(this, (byte) 1), this.J0);
-        this.b2 = jdcVar;
-        jdcVar.r = false;
-        return jdcVar;
+    public final pb9 B0(qb9 qb9Var) {
+        lec lecVar = new lec(qb9Var, getContext(), this.a, 0, true, new c(this, (byte) 1), this.H0);
+        this.X1 = lecVar;
+        lecVar.r = false;
+        return lecVar;
     }
 
     @Override
-    public final CharSequence K0() {
-        TL_aicompose.AiComposeTone aiComposeTone = this.S1;
+    public final CharSequence E0() {
+        TL_aicompose.AiComposeTone aiComposeTone = this.O1;
         if (aiComposeTone == null) {
             return "";
         }
@@ -162,28 +162,28 @@ public final class f0 extends oy0 implements hq7 {
     }
 
     @Override
-    public final void M0(float f) {
-        ky0 ky0Var = this.o1;
-        xpa titleTextView = ky0Var.getTitleTextView();
+    public final void G0(float f) {
+        vy0 vy0Var = this.k1;
+        ara titleTextView = vy0Var.getTitleTextView();
         if (titleTextView != null) {
             titleTextView.setAlpha(f);
         }
-        float translationY = ky0Var.getTranslationY() + hl.m;
-        ImageView imageView = this.U1;
-        imageView.setTranslationY(((1.0f - f) * hl.M(28.0f)) + (((ky0Var.getHeight() - hl.m) - imageView.getHeight()) / 2.0f) + translationY);
+        float translationY = vy0Var.getTranslationY() + gl.m;
+        ImageView imageView = this.Q1;
+        imageView.setTranslationY(((1.0f - f) * gl.M(28.0f)) + (((vy0Var.getHeight() - gl.m) - imageView.getHeight()) / 2.0f) + translationY);
     }
 
-    public final boolean Z0() {
-        TL_aicompose.AiComposeTone aiComposeTone = this.S1;
+    public final boolean T0() {
+        TL_aicompose.AiComposeTone aiComposeTone = this.O1;
         if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
             TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone;
             int i = 0;
             while (true) {
-                jc jcVar = this.T1;
-                if (i >= jcVar.b.size()) {
+                ic icVar = this.P1;
+                if (i >= icVar.b.size()) {
                     break;
                 }
-                TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) jcVar.b.get(i);
+                TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) icVar.b.get(i);
                 if ((aiComposeTone2 instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) aiComposeTone2).id == tL_aiComposeTone.id) {
                     return true;
                 }
@@ -196,40 +196,40 @@ public final class f0 extends oy0 implements hq7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         int i3;
-        if (i == lq7.a4) {
-            if (Z0()) {
+        if (i == kr7.a4) {
+            if (T0()) {
                 i3 = 2131754977;
             } else {
                 i3 = 2131755002;
             }
-            this.a2.setText(xd6.M0(i3, null));
+            this.W1.setText(ue6.M0(i3, null));
         }
     }
 
     @Override
     public final void dismiss() {
         super.dismiss();
-        lq7.f(this.a).n(this, lq7.a4);
+        kr7.f(this.a).n(this, kr7.a4);
     }
 
     @Override
-    public final void q0() {
+    public final void l0() {
         try {
-            super.q0();
-            int v0 = xrb.v0(xrb.a7, this.J0);
-            if (v0 != this.e2) {
-                this.e2 = v0;
-                t0(v0);
-                this.Y1.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{xrb.p1(0.0f, v0), v0, v0}));
+            super.l0();
+            int v0 = zsb.v0(zsb.a7, this.H0);
+            if (v0 != this.a2) {
+                this.a2 = v0;
+                o0(v0);
+                this.U1.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{zsb.p1(0.0f, v0), v0, v0}));
             }
         } catch (Exception e) {
-            ed4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
     @Override
     public final void show() {
         super.show();
-        lq7.f(this.a).b(this, lq7.a4);
+        kr7.f(this.a).b(this, kr7.a4);
     }
 }

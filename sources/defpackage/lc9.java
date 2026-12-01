@@ -1,13 +1,10 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lc9 extends c4 {
-    public static final Parcelable.Creator<lc9> CREATOR = new rz6((byte) 15);
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class lc9 {
+    public void a(RecyclerView recyclerView, int i) {
+    }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        u2f.s(parcel, u2f.r(parcel, 20293));
+    public void b(RecyclerView recyclerView, int i, int i2) {
     }
 }

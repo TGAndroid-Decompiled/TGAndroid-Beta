@@ -1,698 +1,890 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.content.ComponentCallbacks;
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.Intent;
-import android.content.res.Configuration;
-import android.os.Bundle;
-import android.util.Log;
-import android.util.SparseArray;
-import android.view.ContextMenu;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
+import android.text.TextUtils;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
-public abstract class jq4 implements ComponentCallbacks, View.OnCreateContextMenuListener, n56, rlc, rg5, mx9 {
-    public static final Object k0 = new Object();
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public int J;
-    public mr4 K;
-    public lq4 L;
-    public jq4 N;
-    public int O;
-    public int P;
-    public String Q;
-    public boolean R;
-    public boolean S;
-    public boolean T;
-    public boolean V;
-    public ViewGroup W;
-    public boolean X;
-    public iq4 Z;
-    public boolean a0;
-    public Bundle b;
-    public boolean b0;
-    public SparseArray c;
-    public String c0;
-    public Bundle d;
-    public e56 d0;
-    public p56 e0;
-    public Bundle f;
-    public final cm7 f0;
-    public nx9 g0;
-    public jq4 h;
-    public qx h0;
-    public final ArrayList i0;
-    public final gq4 j0;
-    public int r;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public int a = -1;
-    public String e = UUID.randomUUID().toString();
-    public String n = null;
-    public Boolean s = null;
-    public nr4 M = new mr4();
-    public final boolean U = true;
-    public boolean Y = true;
+public final class jq4 {
+    public static final String A0;
+    public static final String B0;
+    public static final String C0;
+    public static final String D0;
+    public static final String E0;
+    public static final String F0;
+    public static final String G0;
+    public static final String H0;
+    public static final String I0;
+    public static final String J0;
+    public static final String K0;
+    public static final String L0;
+    public static final String M0;
+    public static final String N0;
+    public static final String O0;
+    public static final jq4 Z = new jq4(new iq4());
+    public static final String a0 = "0";
+    public static final String b0 = "1";
+    public static final String c0 = "2";
+    public static final String d0 = "3";
+    public static final String e0 = "4";
+    public static final String f0 = "5";
+    public static final String g0 = "6";
+    public static final String h0 = "7";
+    public static final String i0;
+    public static final String j0;
+    public static final String k0;
+    public static final String l0;
+    public static final String m0;
+    public static final String n0;
+    public static final String o0;
+    public static final String p0;
+    public static final String q0;
+    public static final String r0;
+    public static final String s0;
+    public static final String t0;
+    public static final String u0;
+    public static final String v0;
+    public static final String w0;
+    public static final String x0;
+    public static final String y0;
+    public static final String z0;
+    public final int A;
+    public final int B;
+    public final int C;
+    public final int D;
+    public final int E;
+    public final float F;
+    public final int G;
+    public final boolean H;
+    public final float I;
+    public final byte[] J;
+    public final int K;
+    public final en2 L;
+    public final int M;
+    public final int N;
+    public final int O;
+    public final int P;
+    public final int Q;
+    public final int R;
+    public final int S;
+    public final int T;
+    public final int U;
+    public final int V;
+    public final int W;
+    public final int X;
+    public int Y;
+    public final String a;
+    public final String b;
+    public final or5 c;
+    public final String d;
+    public final int e;
+    public final int f;
+    public final float g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final String l;
+    public final fj7 m;
+    public final String n;
+    public boolean o;
+    public long p;
+    public int q;
+    public String r;
+    public final String s;
+    public final String t;
+    public final int u;
+    public final int v;
+    public final List w;
+    public final os3 x;
+    public final long y;
+    public final boolean z;
 
-    public jq4() {
-        new l04(this, (byte) 6);
-        this.d0 = e56.e;
-        this.f0 = new cm7();
-        this.i0 = new ArrayList();
-        this.j0 = new gq4(this);
-        r();
+    static {
+        String str = ghc.a;
+        i0 = "9";
+        j0 = "a";
+        k0 = "b";
+        l0 = "c";
+        m0 = "d";
+        n0 = "e";
+        o0 = "f";
+        p0 = "g";
+        q0 = "h";
+        r0 = "i";
+        s0 = "j";
+        t0 = "k";
+        u0 = "l";
+        v0 = "m";
+        w0 = "n";
+        x0 = "o";
+        y0 = "p";
+        z0 = "q";
+        A0 = "r";
+        B0 = "s";
+        C0 = "t";
+        D0 = "u";
+        E0 = "v";
+        F0 = "w";
+        G0 = "x";
+        H0 = "y";
+        I0 = "z";
+        J0 = "10";
+        K0 = "11";
+        L0 = "12";
+        M0 = "13";
+        N0 = "14";
+        O0 = "15";
     }
 
-    public void A() {
-        this.V = true;
-    }
-
-    public void B() {
-        this.V = true;
-    }
-
-    public void C() {
-        this.V = true;
-    }
-
-    public LayoutInflater D(Bundle bundle) {
-        lq4 lq4Var = this.L;
-        if (lq4Var != null) {
-            mq4 mq4Var = lq4Var.e;
-            LayoutInflater cloneInContext = mq4Var.getLayoutInflater().cloneInContext(mq4Var);
-            cloneInContext.setFactory2(this.M.f);
-            return cloneInContext;
-        }
-        llb.g("onGetLayoutInflater() cannot be executed until the Fragment is attached to the FragmentManager.");
-        return null;
-    }
-
-    public void E() {
-        this.V = true;
-    }
-
-    public void F() {
-        this.V = true;
-    }
-
-    public abstract void H();
-
-    public abstract void I();
-
-    public void J(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        this.M.R();
-        this.I = true;
-        f();
-    }
-
-    public final Context K() {
-        Context n = n();
-        if (n != null) {
-            return n;
-        }
-        oj4.g(this, " not attached to a context.", "Fragment ");
-        return null;
-    }
-
-    public final void L() {
-        Bundle bundle;
-        Bundle bundle2 = this.b;
-        if (bundle2 != null && (bundle = bundle2.getBundle("childFragmentManager")) != null) {
-            this.M.X(bundle);
-            nr4 nr4Var = this.M;
-            nr4Var.H = false;
-            nr4Var.I = false;
-            nr4Var.O.g = false;
-            nr4Var.u(1);
-        }
-    }
-
-    public final void M(int i, int i2, int i3, int i4) {
-        if (this.Z == null && i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
-            return;
-        }
-        j().b = i;
-        j().c = i2;
-        j().d = i3;
-        j().e = i4;
-    }
-
-    public final void N(Bundle bundle) {
-        boolean P;
-        mr4 mr4Var = this.K;
-        if (mr4Var != null) {
-            if (mr4Var == null) {
-                P = false;
-            } else {
-                P = mr4Var.P();
-            }
-            if (P) {
-                llb.g("Fragment already added and state has been saved");
-                return;
-            }
-        }
-        this.f = bundle;
-    }
-
-    @Override
-    public final plc c() {
-        Application application = null;
-        if (this.K != null) {
-            nx9 nx9Var = this.g0;
-            if (nx9Var == null) {
-                Context applicationContext = K().getApplicationContext();
-                while (true) {
-                    if (!(applicationContext instanceof ContextWrapper)) {
+    public jq4(iq4 iq4Var) {
+        boolean z;
+        String str;
+        boolean z2;
+        boolean z3;
+        this.a = iq4Var.a;
+        String U = ghc.U(iq4Var.d);
+        this.d = U;
+        if (iq4Var.c.isEmpty() && iq4Var.b != null) {
+            this.c = or5.u(new z16(U, iq4Var.b));
+            this.b = iq4Var.b;
+        } else if (!iq4Var.c.isEmpty() && iq4Var.b == null) {
+            or5 or5Var = iq4Var.c;
+            this.c = or5Var;
+            int size = or5Var.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    Object obj = or5Var.get(i);
+                    i++;
+                    z16 z16Var = (z16) obj;
+                    if (TextUtils.equals(z16Var.a, U)) {
+                        str = z16Var.b;
                         break;
-                    } else if (applicationContext instanceof Application) {
-                        application = (Application) applicationContext;
-                        break;
-                    } else {
-                        applicationContext = ((ContextWrapper) applicationContext).getBaseContext();
                     }
-                }
-                if (application == null && mr4.K(3)) {
-                    Log.d("FragmentManager", "Could not find Application instance from Context " + K().getApplicationContext() + ", you will need CreationExtras to use AndroidViewModel with the default ViewModelProvider.Factory");
-                }
-                nx9 nx9Var2 = new nx9(application, this, this.f);
-                this.g0 = nx9Var2;
-                return nx9Var2;
-            }
-            return nx9Var;
-        }
-        llb.g("Can't access ViewModels from detached fragment");
-        return null;
-    }
-
-    @Override
-    public final am7 d() {
-        Application application;
-        Context applicationContext = K().getApplicationContext();
-        while (true) {
-            if (applicationContext instanceof ContextWrapper) {
-                if (applicationContext instanceof Application) {
-                    application = (Application) applicationContext;
+                } else {
+                    str = ((z16) or5Var.get(0)).b;
                     break;
                 }
-                applicationContext = ((ContextWrapper) applicationContext).getBaseContext();
+            }
+            this.b = str;
+        } else {
+            if (!iq4Var.c.isEmpty() || iq4Var.b != null) {
+                for (int i2 = 0; i2 < iq4Var.c.size(); i2++) {
+                    if (!((z16) iq4Var.c.get(i2)).b.equals(iq4Var.b)) {
+                    }
+                }
+                z = false;
+                u1f.p(z);
+                this.c = iq4Var.c;
+                this.b = iq4Var.b;
+            }
+            z = true;
+            u1f.p(z);
+            this.c = iq4Var.c;
+            this.b = iq4Var.b;
+        }
+        this.e = iq4Var.e;
+        if (iq4Var.h != 0 && (iq4Var.f & 32768) == 0) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        u1f.o("Auxiliary track type must only be set to a value other than AUXILIARY_TRACK_TYPE_UNDEFINED only when ROLE_FLAG_AUXILIARY is set", z2);
+        this.f = iq4Var.f;
+        this.g = iq4Var.g;
+        this.h = iq4Var.h;
+        int i3 = iq4Var.i;
+        this.i = i3;
+        int i4 = iq4Var.j;
+        this.j = i4;
+        this.k = i4 != -1 ? i4 : i3;
+        this.l = iq4Var.k;
+        this.m = iq4Var.l;
+        this.n = iq4Var.m;
+        this.o = iq4Var.n;
+        this.p = iq4Var.o;
+        this.q = iq4Var.q;
+        this.r = iq4Var.p;
+        this.s = iq4Var.r;
+        this.t = iq4Var.s;
+        this.u = iq4Var.t;
+        this.v = iq4Var.u;
+        List list = iq4Var.v;
+        this.w = list == null ? Collections.EMPTY_LIST : list;
+        os3 os3Var = iq4Var.w;
+        this.x = os3Var;
+        this.y = iq4Var.x;
+        this.z = iq4Var.y;
+        this.A = iq4Var.z;
+        this.B = iq4Var.A;
+        this.C = iq4Var.B;
+        this.D = iq4Var.C;
+        this.E = iq4Var.D;
+        this.F = iq4Var.E;
+        int i5 = iq4Var.F;
+        this.G = i5 == -1 ? 0 : i5;
+        this.H = iq4Var.G;
+        float f = iq4Var.H;
+        this.I = f == -1.0f ? 1.0f : f;
+        this.J = iq4Var.I;
+        this.K = iq4Var.J;
+        this.L = iq4Var.K;
+        this.M = iq4Var.L;
+        int i6 = iq4Var.M;
+        this.N = i6;
+        int i7 = iq4Var.N;
+        this.O = i7;
+        if (i6 != -1 && i7 != -1) {
+            if (Integer.bitCount(i7) == i6) {
+                z3 = true;
             } else {
-                application = null;
-                break;
+                z3 = false;
+            }
+            if (!z3) {
+                nmb.g(y4f.a("channelCount and channelMask are inconsistent. channelCount=%s, channelMask=%s", Integer.valueOf(i6), Integer.valueOf(i7)));
+                throw null;
             }
         }
-        if (application == null && mr4.K(3)) {
-            Log.d("FragmentManager", "Could not find Application instance from Context " + K().getApplicationContext() + ", you will not be able to use AndroidViewModel with the default ViewModelProvider.Factory");
+        this.P = iq4Var.O;
+        this.Q = iq4Var.P;
+        int i8 = iq4Var.Q;
+        this.R = i8 == -1 ? 0 : i8;
+        int i9 = iq4Var.R;
+        this.S = i9 != -1 ? i9 : 0;
+        this.T = iq4Var.S;
+        this.U = iq4Var.T;
+        this.V = iq4Var.U;
+        this.W = iq4Var.V;
+        int i10 = iq4Var.W;
+        if (i10 == 0 && os3Var != null) {
+            this.X = 1;
+        } else {
+            this.X = i10;
         }
-        am7 am7Var = new am7();
-        LinkedHashMap linkedHashMap = (LinkedHashMap) am7Var.a;
-        if (application != null) {
-            linkedHashMap.put(olc.I, application);
-        }
-        linkedHashMap.put(amd.a, this);
-        linkedHashMap.put(amd.b, this);
-        Bundle bundle = this.f;
-        if (bundle != null) {
-            linkedHashMap.put(amd.c, bundle);
-        }
-        return am7Var;
     }
 
-    public final Activity e() {
-        return k();
+    public static String c(jq4 jq4Var) {
+        float f;
+        char c;
+        int i;
+        String str;
+        String str2;
+        String str3;
+        float f2;
+        if (jq4Var == null) {
+            return "null";
+        }
+        int i2 = jq4Var.e;
+        or5 or5Var = jq4Var.c;
+        String str4 = jq4Var.d;
+        int i3 = jq4Var.P;
+        int i4 = jq4Var.O;
+        int i5 = jq4Var.N;
+        int i6 = jq4Var.M;
+        int i7 = jq4Var.G;
+        float f3 = jq4Var.F;
+        int i8 = jq4Var.C;
+        en2 en2Var = jq4Var.L;
+        float f4 = jq4Var.I;
+        int i9 = jq4Var.E;
+        int i10 = jq4Var.D;
+        int i11 = jq4Var.B;
+        int i12 = jq4Var.A;
+        os3 os3Var = jq4Var.x;
+        String str5 = jq4Var.l;
+        float f5 = jq4Var.g;
+        int i13 = jq4Var.k;
+        String str6 = jq4Var.n;
+        String str7 = jq4Var.s;
+        int i14 = jq4Var.f;
+        yd3 yd3Var = new yd3(String.valueOf(','), (byte) 1);
+        StringBuilder s = nf4.s("id=");
+        s.append(jq4Var.a);
+        s.append(", mimeType=");
+        s.append(jq4Var.t);
+        if (str7 != null) {
+            s.append(", container=");
+            s.append(str7);
+        }
+        if (str6 != null) {
+            s.append(", primaryGroupId=");
+            s.append(str6);
+        }
+        if (i13 != -1) {
+            s.append(", bitrate=");
+            s.append(i13);
+        }
+        float f6 = -1.0f;
+        if (f5 != -1.0f) {
+            s.append(", selectionPriority=");
+            s.append(f5);
+        }
+        if (str5 != null) {
+            s.append(", codecs=");
+            s.append(str5);
+        }
+        if (os3Var != null) {
+            LinkedHashSet linkedHashSet = new LinkedHashSet();
+            int i15 = 0;
+            while (i15 < os3Var.d) {
+                UUID uuid = os3Var.a[i15].b;
+                if (uuid.equals(a61.c)) {
+                    linkedHashSet.add("cenc");
+                } else if (uuid.equals(a61.d)) {
+                    linkedHashSet.add("clearkey");
+                } else if (uuid.equals(a61.f)) {
+                    linkedHashSet.add("playready");
+                } else if (uuid.equals(a61.e)) {
+                    linkedHashSet.add("widevine");
+                } else if (uuid.equals(a61.b)) {
+                    linkedHashSet.add("universal");
+                } else {
+                    f2 = f6;
+                    linkedHashSet.add("unknown (" + uuid + ")");
+                    i15++;
+                    f6 = f2;
+                }
+                f2 = f6;
+                i15++;
+                f6 = f2;
+            }
+            f = f6;
+            c = 0;
+            s.append(", drm=[");
+            yd3Var.a(s, linkedHashSet.iterator());
+            s.append(']');
+        } else {
+            f = -1.0f;
+            c = 0;
+        }
+        if (i12 != -1 && i11 != -1) {
+            s.append(", res=");
+            s.append(i12);
+            s.append("x");
+            s.append(i11);
+        }
+        if (i10 != -1 && i9 != -1) {
+            s.append(", decRes=");
+            s.append(i10);
+            s.append("x");
+            s.append(i9);
+        }
+        double d = f4;
+        if (Math.copySign(d - 1.0d, 1.0d) > 0.001d && d != 1.0d) {
+            Double.isNaN(d);
+            s.append(", par=");
+            Object[] objArr = new Object[1];
+            objArr[c] = Float.valueOf(f4);
+            String str8 = ghc.a;
+            s.append(String.format(Locale.US, "%.3f", objArr));
+        }
+        if (en2Var != null) {
+            int i16 = en2Var.f;
+            int i17 = en2Var.e;
+            if ((i17 != -1 && i16 != -1) || en2Var.d()) {
+                s.append(", color=");
+                if (en2Var.d()) {
+                    String b = en2.b(en2Var.a);
+                    String a = en2.a(en2Var.b);
+                    String c2 = en2.c(en2Var.c);
+                    String str9 = ghc.a;
+                    Locale locale = Locale.US;
+                    str2 = m00.j(b, "/", a, "/", c2);
+                } else {
+                    str2 = "NA/NA/NA";
+                }
+                if (i17 != -1 && i16 != -1) {
+                    str3 = nf4.n(i17, i16, "/");
+                } else {
+                    str3 = "NA/NA";
+                }
+                s.append(str2 + "/" + str3);
+            }
+        }
+        if (i8 != -1) {
+            s.append(", pixelFormat=");
+            s.append(i8);
+        }
+        if (f3 != f) {
+            s.append(", fps=");
+            s.append(f3);
+        }
+        if (i7 != 0) {
+            s.append(", rotation=");
+            s.append(i7);
+        }
+        if (jq4Var.H) {
+            s.append(", mirrorHorizontal");
+        }
+        if (i6 != -1) {
+            s.append(", maxSubLayers=");
+            s.append(i6);
+        }
+        if (i5 != -1) {
+            s.append(", channels=");
+            s.append(i5);
+        }
+        if (i4 != -1) {
+            s.append(", channel_mask=");
+            s.append(i4);
+        }
+        if (i3 != -1) {
+            s.append(", sample_rate=");
+            s.append(i3);
+        }
+        if (str4 != null) {
+            s.append(", language=");
+            s.append(str4);
+        }
+        if (!or5Var.isEmpty()) {
+            s.append(", labels=[");
+            yd3Var.a(s, iye.b(or5Var, new b41((byte) 7)).iterator());
+            s.append("]");
+        }
+        if (i2 != 0) {
+            s.append(", selectionFlags=[");
+            String str10 = ghc.a;
+            ArrayList arrayList = new ArrayList();
+            if ((i2 & 4) != 0) {
+                arrayList.add("auto");
+            }
+            if ((i2 & 1) != 0) {
+                arrayList.add("default");
+            }
+            if ((i2 & 2) != 0) {
+                arrayList.add("forced");
+            }
+            yd3Var.a(s, arrayList.iterator());
+            s.append("]");
+        }
+        if (i14 != 0) {
+            s.append(", roleFlags=[");
+            String str11 = ghc.a;
+            ArrayList arrayList2 = new ArrayList();
+            if ((i14 & 1) != 0) {
+                arrayList2.add("main");
+            }
+            if ((i14 & 2) != 0) {
+                arrayList2.add("alt");
+            }
+            if ((i14 & 4) != 0) {
+                arrayList2.add("supplementary");
+            }
+            if ((i14 & 8) != 0) {
+                arrayList2.add("commentary");
+            }
+            if ((i14 & 16) != 0) {
+                arrayList2.add("dub");
+            }
+            if ((i14 & 32) != 0) {
+                arrayList2.add("emergency");
+            }
+            if ((i14 & 64) != 0) {
+                arrayList2.add("caption");
+            }
+            i = i14;
+            if ((i & 128) != 0) {
+                arrayList2.add("subtitle");
+            }
+            if ((i & 256) != 0) {
+                arrayList2.add("sign");
+            }
+            if ((i & 512) != 0) {
+                arrayList2.add("describes-video");
+            }
+            if ((i & 1024) != 0) {
+                arrayList2.add("describes-music");
+            }
+            if ((i & 2048) != 0) {
+                arrayList2.add("enhanced-intelligibility");
+            }
+            if ((i & 4096) != 0) {
+                arrayList2.add("transcribes-dialog");
+            }
+            if ((i & 8192) != 0) {
+                arrayList2.add("easy-read");
+            }
+            if ((i & 16384) != 0) {
+                arrayList2.add("trick-play");
+            }
+            if ((i & 32768) != 0) {
+                arrayList2.add("auxiliary");
+            }
+            yd3Var.a(s, arrayList2.iterator());
+            s.append("]");
+        } else {
+            i = i14;
+        }
+        if ((i & 32768) != 0) {
+            s.append(", auxiliaryTrackType=");
+            int i18 = jq4Var.h;
+            String str12 = ghc.a;
+            if (i18 != 0) {
+                if (i18 != 1) {
+                    if (i18 != 2) {
+                        if (i18 != 3) {
+                            if (i18 == 4) {
+                                str = "depth metadata";
+                            } else {
+                                nmb.g("Unsupported auxiliary track type");
+                                return null;
+                            }
+                        } else {
+                            str = "depth-inverse";
+                        }
+                    } else {
+                        str = "depth-linear";
+                    }
+                } else {
+                    str = "original";
+                }
+            } else {
+                str = "undefined";
+            }
+            s.append(str);
+        }
+        return s.toString();
+    }
+
+    public final iq4 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.i = this.i;
+        obj.j = this.j;
+        obj.k = this.l;
+        obj.l = this.m;
+        obj.m = this.n;
+        obj.r = this.s;
+        obj.s = this.t;
+        obj.t = this.u;
+        obj.u = this.v;
+        obj.v = this.w;
+        obj.w = this.x;
+        obj.x = this.y;
+        obj.y = this.z;
+        obj.z = this.A;
+        obj.A = this.B;
+        obj.B = this.C;
+        obj.C = this.D;
+        obj.D = this.E;
+        obj.E = this.F;
+        obj.F = this.G;
+        obj.G = this.H;
+        obj.H = this.I;
+        obj.I = this.J;
+        obj.J = this.K;
+        obj.K = this.L;
+        obj.L = this.M;
+        obj.M = this.N;
+        obj.N = this.O;
+        obj.O = this.P;
+        obj.P = this.Q;
+        obj.Q = this.R;
+        obj.R = this.S;
+        obj.S = this.T;
+        obj.T = this.U;
+        obj.U = this.V;
+        obj.V = this.W;
+        obj.W = this.X;
+        obj.n = this.o;
+        obj.o = this.p;
+        obj.q = this.q;
+        obj.p = this.r;
+        return obj;
+    }
+
+    public final boolean b(jq4 jq4Var) {
+        List list = this.w;
+        if (list.size() != jq4Var.w.size()) {
+            return false;
+        }
+        for (int i = 0; i < list.size(); i++) {
+            if (!Arrays.equals((byte[]) list.get(i), (byte[]) jq4Var.w.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final jq4 d(jq4 jq4Var) {
+        jq4 jq4Var2;
+        String str;
+        or5 or5Var;
+        String str2;
+        os3 os3Var;
+        int i;
+        float f;
+        if (this == jq4Var) {
+            return this;
+        }
+        int h = oj7.h(this.t);
+        String str3 = jq4Var.a;
+        float f2 = jq4Var.g;
+        int i2 = jq4Var.V;
+        int i3 = jq4Var.W;
+        String str4 = jq4Var.b;
+        if (str4 == null) {
+            str4 = this.b;
+        }
+        if (!jq4Var.c.isEmpty()) {
+            jq4Var2 = jq4Var;
+        } else {
+            jq4Var2 = this;
+        }
+        or5 or5Var2 = jq4Var2.c;
+        if ((h != 3 && h != 1) || (str = jq4Var.d) == null) {
+            str = this.d;
+        }
+        int i4 = this.i;
+        if (i4 == -1) {
+            i4 = jq4Var.i;
+        }
+        int i5 = this.j;
+        if (i5 == -1) {
+            i5 = jq4Var.j;
+        }
+        String str5 = this.l;
+        if (str5 == null) {
+            String w = ghc.w(h, jq4Var.l);
+            if (ghc.e0(w).length == 1) {
+                str5 = w;
+            }
+        }
+        String str6 = this.n;
+        if (str6 == null) {
+            str6 = jq4Var.n;
+        }
+        fj7 fj7Var = jq4Var.m;
+        fj7 fj7Var2 = this.m;
+        if (fj7Var2 != null) {
+            fj7Var = fj7Var2.b(fj7Var);
+        }
+        float f3 = this.F;
+        if (f3 == -1.0f) {
+            or5Var = or5Var2;
+            if (h == 2) {
+                f3 = jq4Var.F;
+            }
+        } else {
+            or5Var = or5Var2;
+        }
+        int i6 = this.e | jq4Var.e;
+        int i7 = this.f | jq4Var.f;
+        os3 os3Var2 = jq4Var.x;
+        ArrayList arrayList = new ArrayList();
+        if (os3Var2 != null) {
+            String str7 = os3Var2.c;
+            ns3[] ns3VarArr = os3Var2.a;
+            int length = ns3VarArr.length;
+            int i8 = 0;
+            while (i8 < length) {
+                int i9 = i8;
+                ns3 ns3Var = ns3VarArr[i9];
+                int i10 = length;
+                if (ns3Var.e != null) {
+                    arrayList.add(ns3Var);
+                }
+                i8 = i9 + 1;
+                length = i10;
+            }
+            str2 = str7;
+        } else {
+            str2 = null;
+        }
+        os3 os3Var3 = this.x;
+        if (os3Var3 != null) {
+            if (str2 == null) {
+                str2 = os3Var3.c;
+            }
+            int size = arrayList.size();
+            ns3[] ns3VarArr2 = os3Var3.a;
+            String str8 = str2;
+            int length2 = ns3VarArr2.length;
+            int i11 = 0;
+            while (i11 < length2) {
+                int i12 = i11;
+                ns3 ns3Var2 = ns3VarArr2[i12];
+                int i13 = length2;
+                if (ns3Var2.e != null) {
+                    UUID uuid = ns3Var2.b;
+                    f = f3;
+                    int i14 = 0;
+                    while (true) {
+                        if (i14 < size) {
+                            i = size;
+                            if (!((ns3) arrayList.get(i14)).b.equals(uuid)) {
+                                i14++;
+                                size = i;
+                            }
+                        } else {
+                            i = size;
+                            arrayList.add(ns3Var2);
+                            break;
+                        }
+                    }
+                } else {
+                    i = size;
+                    f = f3;
+                }
+                i11 = i12 + 1;
+                length2 = i13;
+                f3 = f;
+                size = i;
+            }
+            str2 = str8;
+        }
+        float f4 = f3;
+        if (arrayList.isEmpty()) {
+            os3Var = null;
+        } else {
+            os3Var = new os3(str2, arrayList);
+        }
+        iq4 a = a();
+        a.a = str3;
+        a.b = str4;
+        a.c = or5.q(or5Var);
+        a.d = str;
+        a.e = i6;
+        a.f = i7;
+        a.g = f2;
+        a.i = i4;
+        a.j = i5;
+        a.k = str5;
+        a.l = fj7Var;
+        a.m = str6;
+        a.w = os3Var;
+        a.a(f4);
+        a.U = i2;
+        a.V = i3;
+        return new jq4(a);
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final qlc f() {
-        if (this.K != null) {
-            if (o() != 1) {
-                HashMap hashMap = this.K.O.d;
-                qlc qlcVar = (qlc) hashMap.get(this.e);
-                if (qlcVar == null) {
-                    qlc qlcVar2 = new qlc();
-                    hashMap.put(this.e, qlcVar2);
-                    return qlcVar2;
-                }
-                return qlcVar;
-            }
-            llb.g("Calling getViewModelStore() before a Fragment reaches onCreate() when using setMaxLifecycle(INITIALIZED) is not supported");
-            return null;
-        }
-        llb.g("Can't access ViewModels from detached fragment");
-        return null;
-    }
-
-    @Override
-    public final oo g() {
-        return (oo) this.h0.d;
-    }
-
-    public vre h() {
-        return new eg3(this);
-    }
-
-    public void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        boolean z;
         int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        String str2;
-        printWriter.print(str);
-        printWriter.print("mFragmentId=#");
-        printWriter.print(Integer.toHexString(this.O));
-        printWriter.print(" mContainerId=#");
-        printWriter.print(Integer.toHexString(this.P));
-        printWriter.print(" mTag=");
-        printWriter.println(this.Q);
-        printWriter.print(str);
-        printWriter.print("mState=");
-        printWriter.print(this.a);
-        printWriter.print(" mWho=");
-        printWriter.print(this.e);
-        printWriter.print(" mBackStackNesting=");
-        printWriter.println(this.J);
-        printWriter.print(str);
-        printWriter.print("mAdded=");
-        printWriter.print(this.w);
-        printWriter.print(" mRemoving=");
-        printWriter.print(this.x);
-        printWriter.print(" mFromLayout=");
-        printWriter.print(this.E);
-        printWriter.print(" mInLayout=");
-        printWriter.println(this.F);
-        printWriter.print(str);
-        printWriter.print("mHidden=");
-        printWriter.print(this.R);
-        printWriter.print(" mDetached=");
-        printWriter.print(this.S);
-        printWriter.print(" mMenuVisible=");
-        printWriter.print(this.U);
-        printWriter.print(" mHasMenu=");
-        int i8 = 0;
-        printWriter.println(false);
-        printWriter.print(str);
-        printWriter.print("mRetainInstance=");
-        printWriter.print(this.T);
-        printWriter.print(" mUserVisibleHint=");
-        printWriter.println(this.Y);
-        if (this.K != null) {
-            printWriter.print(str);
-            printWriter.print("mFragmentManager=");
-            printWriter.println(this.K);
-        }
-        if (this.L != null) {
-            printWriter.print(str);
-            printWriter.print("mHost=");
-            printWriter.println(this.L);
-        }
-        if (this.N != null) {
-            printWriter.print(str);
-            printWriter.print("mParentFragment=");
-            printWriter.println(this.N);
-        }
-        if (this.f != null) {
-            printWriter.print(str);
-            printWriter.print("mArguments=");
-            printWriter.println(this.f);
-        }
-        if (this.b != null) {
-            printWriter.print(str);
-            printWriter.print("mSavedFragmentState=");
-            printWriter.println(this.b);
-        }
-        if (this.c != null) {
-            printWriter.print(str);
-            printWriter.print("mSavedViewState=");
-            printWriter.println(this.c);
-        }
-        if (this.d != null) {
-            printWriter.print(str);
-            printWriter.print("mSavedViewRegistryState=");
-            printWriter.println(this.d);
-        }
-        jq4 jq4Var = this.h;
-        if (jq4Var == null) {
-            mr4 mr4Var = this.K;
-            if (mr4Var != null && (str2 = this.n) != null) {
-                jq4Var = mr4Var.c.o(str2);
-            } else {
-                jq4Var = null;
-            }
-        }
-        if (jq4Var != null) {
-            printWriter.print(str);
-            printWriter.print("mTarget=");
-            printWriter.print(jq4Var);
-            printWriter.print(" mTargetRequestCode=");
-            printWriter.println(this.r);
-        }
-        printWriter.print(str);
-        printWriter.print("mPopDirection=");
-        iq4 iq4Var = this.Z;
-        if (iq4Var == null) {
-            z = false;
-        } else {
-            z = iq4Var.a;
-        }
-        printWriter.println(z);
-        iq4 iq4Var2 = this.Z;
-        if (iq4Var2 == null) {
-            i = 0;
-        } else {
-            i = iq4Var2.b;
-        }
-        if (i != 0) {
-            printWriter.print(str);
-            printWriter.print("getEnterAnim=");
-            iq4 iq4Var3 = this.Z;
-            if (iq4Var3 == null) {
-                i7 = 0;
-            } else {
-                i7 = iq4Var3.b;
-            }
-            printWriter.println(i7);
-        }
-        iq4 iq4Var4 = this.Z;
-        if (iq4Var4 == null) {
-            i2 = 0;
-        } else {
-            i2 = iq4Var4.c;
-        }
-        if (i2 != 0) {
-            printWriter.print(str);
-            printWriter.print("getExitAnim=");
-            iq4 iq4Var5 = this.Z;
-            if (iq4Var5 == null) {
-                i6 = 0;
-            } else {
-                i6 = iq4Var5.c;
-            }
-            printWriter.println(i6);
-        }
-        iq4 iq4Var6 = this.Z;
-        if (iq4Var6 == null) {
-            i3 = 0;
-        } else {
-            i3 = iq4Var6.d;
-        }
-        if (i3 != 0) {
-            printWriter.print(str);
-            printWriter.print("getPopEnterAnim=");
-            iq4 iq4Var7 = this.Z;
-            if (iq4Var7 == null) {
-                i5 = 0;
-            } else {
-                i5 = iq4Var7.d;
-            }
-            printWriter.println(i5);
-        }
-        iq4 iq4Var8 = this.Z;
-        if (iq4Var8 == null) {
-            i4 = 0;
-        } else {
-            i4 = iq4Var8.e;
-        }
-        if (i4 != 0) {
-            printWriter.print(str);
-            printWriter.print("getPopExitAnim=");
-            iq4 iq4Var9 = this.Z;
-            if (iq4Var9 != null) {
-                i8 = iq4Var9.e;
-            }
-            printWriter.println(i8);
-        }
-        if (this.W != null) {
-            printWriter.print(str);
-            printWriter.print("mContainer=");
-            printWriter.println(this.W);
-        }
-        if (n() != null) {
-            new ao4(this, f()).v(str, printWriter);
-        }
-        printWriter.print(str);
-        printWriter.println("Child " + this.M + ":");
-        this.M.w(str.concat("  "), fileDescriptor, printWriter, strArr);
-    }
-
-    public final iq4 j() {
-        iq4 iq4Var = this.Z;
-        if (iq4Var == null) {
-            ?? obj = new Object();
-            Object obj2 = k0;
-            obj.f = obj2;
-            obj.g = obj2;
-            obj.h = obj2;
-            obj.i = null;
-            this.Z = obj;
-            return obj;
-        }
-        return iq4Var;
-    }
-
-    public final mq4 k() {
-        lq4 lq4Var = this.L;
-        if (lq4Var == null) {
-            return null;
-        }
-        return (mq4) lq4Var.a;
-    }
-
-    public final mr4 l() {
-        if (this.L != null) {
-            return this.M;
-        }
-        oj4.g(this, " has not been attached yet.", "Fragment ");
-        return null;
-    }
-
-    @Override
-    public final p56 m() {
-        return this.e0;
-    }
-
-    public final Context n() {
-        lq4 lq4Var = this.L;
-        if (lq4Var == null) {
-            return null;
-        }
-        return lq4Var.b;
-    }
-
-    public final int o() {
-        e56 e56Var = this.d0;
-        if (e56Var != e56.b && this.N != null) {
-            return Math.min(e56Var.ordinal(), this.N.o());
-        }
-        return e56Var.ordinal();
-    }
-
-    @Override
-    public void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-    }
-
-    @Override
-    public final void onCreateContextMenu(ContextMenu contextMenu, View view, ContextMenu.ContextMenuInfo contextMenuInfo) {
-        mq4 k = k();
-        if (k != null) {
-            k.onCreateContextMenu(contextMenu, view, contextMenuInfo);
-        } else {
-            oj4.g(this, " not attached to an activity.", "Fragment ");
-        }
-    }
-
-    @Override
-    public final void onLowMemory() {
-        this.V = true;
-    }
-
-    public final mr4 p() {
-        mr4 mr4Var = this.K;
-        if (mr4Var != null) {
-            return mr4Var;
-        }
-        oj4.g(this, " not associated with a fragment manager.", "Fragment ");
-        return null;
-    }
-
-    public final String q(int i) {
-        return K().getResources().getString(i);
-    }
-
-    public final void r() {
-        this.e0 = new p56(this);
-        this.h0 = new qx(this);
-        this.g0 = null;
-        ArrayList arrayList = this.i0;
-        gq4 gq4Var = this.j0;
-        if (!arrayList.contains(gq4Var)) {
-            if (this.a >= 0) {
-                gq4Var.a();
-            } else {
-                arrayList.add(gq4Var);
-            }
-        }
-    }
-
-    public final void s() {
-        r();
-        this.c0 = this.e;
-        this.e = UUID.randomUUID().toString();
-        this.w = false;
-        this.x = false;
-        this.E = false;
-        this.F = false;
-        this.H = false;
-        this.J = 0;
-        this.K = null;
-        this.M = new mr4();
-        this.L = null;
-        this.O = 0;
-        this.P = 0;
-        this.Q = null;
-        this.R = false;
-        this.S = false;
-    }
-
-    public final void startActivityForResult(Intent intent, int i) {
-        if (this.L != null) {
-            mr4 p = p();
-            if (p.C != null) {
-                String str = this.e;
-                ?? obj = new Object();
-                obj.a = str;
-                obj.b = i;
-                p.F.addLast(obj);
-                p.C.a(intent);
-                return;
-            }
-            lq4 lq4Var = p.w;
-            lq4Var.getClass();
-            intent.getClass();
-            if (i == -1) {
-                lq4Var.b.startActivity(intent, null);
-                return;
-            } else {
-                llb.g("Starting activity with a requestCode requires a FragmentActivity host");
-                return;
-            }
-        }
-        oj4.g(this, " not attached to Activity", "Fragment ");
-    }
-
-    public final boolean t() {
-        if (this.L != null && this.w) {
+        if (this == obj) {
             return true;
         }
+        if (obj != null && jq4.class == obj.getClass()) {
+            jq4 jq4Var = (jq4) obj;
+            int i2 = this.Y;
+            if ((i2 == 0 || (i = jq4Var.Y) == 0 || i2 == i) && this.e == jq4Var.e && this.f == jq4Var.f && this.h == jq4Var.h && this.i == jq4Var.i && this.j == jq4Var.j && this.u == jq4Var.u && this.y == jq4Var.y && this.A == jq4Var.A && this.B == jq4Var.B && this.C == jq4Var.C && this.D == jq4Var.D && this.E == jq4Var.E && this.G == jq4Var.G && this.H == jq4Var.H && this.K == jq4Var.K && this.M == jq4Var.M && this.N == jq4Var.N && this.O == jq4Var.O && this.P == jq4Var.P && this.Q == jq4Var.Q && this.R == jq4Var.R && this.S == jq4Var.S && this.T == jq4Var.T && this.V == jq4Var.V && this.W == jq4Var.W && this.X == jq4Var.X && Float.compare(this.F, jq4Var.F) == 0 && Float.compare(this.g, jq4Var.g) == 0 && Float.compare(this.I, jq4Var.I) == 0 && Objects.equals(this.a, jq4Var.a) && Objects.equals(this.b, jq4Var.b) && this.c.equals(jq4Var.c) && Objects.equals(this.l, jq4Var.l) && Objects.equals(this.n, jq4Var.n) && Objects.equals(this.s, jq4Var.s) && Objects.equals(this.t, jq4Var.t) && Objects.equals(this.d, jq4Var.d) && Arrays.equals(this.J, jq4Var.J) && Objects.equals(this.m, jq4Var.m) && Objects.equals(this.L, jq4Var.L) && Objects.equals(this.x, jq4Var.x) && b(jq4Var)) {
+                return true;
+            }
+            return false;
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4;
+        int hashCode5;
+        int hashCode6;
+        int hashCode7;
+        int i = this.Y;
+        if (i == 0) {
+            int i2 = 0;
+            String str = this.a;
+            if (str == null) {
+                hashCode = 0;
+            } else {
+                hashCode = str.hashCode();
+            }
+            int i3 = (527 + hashCode) * 31;
+            String str2 = this.b;
+            if (str2 == null) {
+                hashCode2 = 0;
+            } else {
+                hashCode2 = str2.hashCode();
+            }
+            int hashCode8 = (this.c.hashCode() + ((i3 + hashCode2) * 31)) * 31;
+            String str3 = this.d;
+            if (str3 == null) {
+                hashCode3 = 0;
+            } else {
+                hashCode3 = str3.hashCode();
+            }
+            int floatToIntBits = (((((((Float.floatToIntBits(this.g) + ((((((hashCode8 + hashCode3) * 31) + this.e) * 31) + this.f) * 31)) * 31) + this.h) * 31) + this.i) * 31) + this.j) * 31;
+            String str4 = this.l;
+            if (str4 == null) {
+                hashCode4 = 0;
+            } else {
+                hashCode4 = str4.hashCode();
+            }
+            int i4 = (floatToIntBits + hashCode4) * 31;
+            fj7 fj7Var = this.m;
+            if (fj7Var == null) {
+                hashCode5 = 0;
+            } else {
+                hashCode5 = fj7Var.hashCode();
+            }
+            int i5 = (i4 + hashCode5) * 961;
+            String str5 = this.n;
+            if (str5 == null) {
+                hashCode6 = 0;
+            } else {
+                hashCode6 = str5.hashCode();
+            }
+            int i6 = (i5 + hashCode6) * 31;
+            String str6 = this.s;
+            if (str6 == null) {
+                hashCode7 = 0;
+            } else {
+                hashCode7 = str6.hashCode();
+            }
+            int i7 = (i6 + hashCode7) * 31;
+            String str7 = this.t;
+            if (str7 != null) {
+                i2 = str7.hashCode();
+            }
+            int floatToIntBits2 = ((((((((((((((((((((((((Float.floatToIntBits(this.I) + ((((((Float.floatToIntBits(this.F) + ((((((((((((((((i7 + i2) * 31) + this.u) * 31) + ((int) this.y)) * 31) + this.A) * 31) + this.B) * 31) + this.C) * 31) + this.D) * 31) + this.E) * 31)) * 31) + this.G) * 31) + (this.H ? 1 : 0)) * 31)) * 31) + this.K) * 31) + this.M) * 31) + this.N) * 31) + this.O) * 31) + this.P) * 31) + this.Q) * 31) + this.R) * 31) + this.S) * 31) + this.T) * 31) + this.V) * 31) + this.W) * 31) + this.X;
+            this.Y = floatToIntBits2;
+            return floatToIntBits2;
+        }
+        return i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder(128);
-        sb.append(getClass().getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append("} (");
-        sb.append(this.e);
-        if (this.O != 0) {
-            sb.append(" id=0x");
-            sb.append(Integer.toHexString(this.O));
-        }
-        if (this.Q != null) {
-            sb.append(" tag=");
-            sb.append(this.Q);
-        }
-        sb.append(")");
-        return sb.toString();
-    }
-
-    public final boolean u() {
-        boolean u;
-        if (!this.R) {
-            if (this.K != null) {
-                jq4 jq4Var = this.N;
-                if (jq4Var == null) {
-                    u = false;
-                } else {
-                    u = jq4Var.u();
-                }
-                if (u) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean v() {
-        if (this.J > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public void w() {
-        this.V = true;
-    }
-
-    public void x(int i, int i2, Intent intent) {
-        if (mr4.K(2)) {
-            Log.v("FragmentManager", "Fragment " + this + " received the following in onActivityResult(): requestCode: " + i + " resultCode: " + i2 + " data: " + intent);
-        }
-    }
-
-    public void y(Context context) {
-        Activity activity;
-        this.V = true;
-        lq4 lq4Var = this.L;
-        if (lq4Var == null) {
-            activity = null;
-        } else {
-            activity = lq4Var.a;
-        }
-        if (activity != null) {
-            this.V = true;
-        }
-    }
-
-    public void z(Bundle bundle) {
-        this.V = true;
-        L();
-        nr4 nr4Var = this.M;
-        if (nr4Var.v >= 1) {
-            return;
-        }
-        nr4Var.H = false;
-        nr4Var.I = false;
-        nr4Var.O.g = false;
-        nr4Var.u(1);
-    }
-
-    public void G(Bundle bundle) {
+        StringBuilder sb = new StringBuilder("Format(");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.b);
+        sb.append(", ");
+        sb.append(this.s);
+        sb.append(", ");
+        sb.append(this.t);
+        sb.append(", ");
+        sb.append(this.l);
+        sb.append(", ");
+        sb.append(this.k);
+        sb.append(", ");
+        sb.append(this.d);
+        sb.append(", [");
+        sb.append(this.A);
+        sb.append(", ");
+        sb.append(this.B);
+        sb.append(", ");
+        sb.append(this.F);
+        sb.append(", ");
+        sb.append(this.L);
+        sb.append("], [");
+        sb.append(this.N);
+        sb.append(", ");
+        sb.append(this.O);
+        sb.append(", ");
+        return jm9.k(sb, this.P, "])");
     }
 }

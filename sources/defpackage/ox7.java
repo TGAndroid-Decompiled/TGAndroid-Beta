@@ -1,171 +1,65 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.os.Build;
-import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class ox7 extends Dialog implements vm5 {
-    public final ActionBarLayout a;
-    public final FrameLayout b;
-    public final k28 c;
+import android.widget.TextView;
+import java.util.HashMap;
+public final class ox7 implements View.OnClickListener {
+    public final byte a;
+    public final sx7 b;
 
-    public ox7(Context context) {
-        super(context, 2131755352);
-        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
-        this.a = actionBarLayout;
-        actionBarLayout.setFragmentStack(new ArrayList());
-        wm5 wm5Var = new wm5(new qu0(this, (byte) 7));
-        wm5Var.c = true;
-        actionBarLayout.R(wm5Var);
-        actionBarLayout.setDelegate(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
-        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
-        if (hl.P1() && !hl.E && !hl.O1()) {
-            frameLayout.setBackgroundColor(-1728053248);
-            frameLayout.setOnClickListener(new tt7(this, (byte) 1));
-            actionBarLayout.setRemoveActionBarExtraHeight(true);
-            er9.c(actionBarLayout.getView());
-        }
-        k28 k28Var = new k28(context);
-        this.c = k28Var;
-        frameLayout.addView(k28Var, rwe.c(-1.0f, -1));
-        setContentView(frameLayout);
+    public ox7(sx7 sx7Var, byte b) {
+        this.a = b;
+        this.b = sx7Var;
     }
 
-    public final void c(e eVar) {
+    @Override
+    public final void onClick(View view) {
         boolean z;
-        if (hl.P1() && !hl.E && !hl.O1()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a.T(eVar, z);
-    }
-
-    @Override
-    public final void e(int[] iArr) {
-        if (hl.P1() && !hl.E && !hl.O1()) {
-            iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(hl.M(530.0f), View.MeasureSpec.getSize(iArr[0])), 1073741824);
-            iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(hl.M(528.0f), View.MeasureSpec.getSize(iArr[1])), 1073741824);
-        }
-    }
-
-    @Override
-    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
-        return true;
-    }
-
-    @Override
-    public final boolean j() {
-        return false;
-    }
-
-    @Override
-    public final boolean k(ActionBarLayout actionBarLayout) {
-        if (actionBarLayout.getFragmentStack().size() <= 1) {
-            dismiss();
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean l(ActionBarLayout actionBarLayout, wm5 wm5Var) {
-        e eVar = wm5Var.a;
-        return true;
-    }
-
-    @Override
-    public final void onBackPressed() {
-        if (this.c.getVisibility() == 0) {
-            if (getOwnerActivity() != null) {
-                getOwnerActivity().finish();
+        byte b = this.a;
+        sx7 sx7Var = this.b;
+        switch (b) {
+            case 0:
+                TextView textView = sx7Var.q1;
+                hx5 I = hx5.I(sx7Var.c, sx7Var.H0, textView);
+                int[] iArr = sx7.v1;
+                for (int i = 0; i < 6; i++) {
+                    int i2 = iArr[i];
+                    if (i2 == sx7Var.t1) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    I.h(new yh7(sx7Var, i2, (byte) 4), ue6.G(i2 / 3600, "GiftOfferHours", new Object[0]), z);
+                }
+                I.Y(5);
+                sx7Var.w0(textView, I, true);
                 return;
-            }
-            return;
+            case 1:
+                sx7 sx7Var2 = this.b;
+                o51 o51Var = sx7Var2.r1;
+                if (o51Var.e0 && !o51Var.R) {
+                    if (fg7.s1(sx7Var2.a).x2()) {
+                        i5.b(sx7Var2.a);
+                        return;
+                    }
+                    gl.u1(sx7Var2.n1);
+                    long j = sx7Var2.s1;
+                    int i3 = sx7Var2.t1;
+                    o51Var.setLoading(true);
+                    int i4 = sx7Var2.a;
+                    String str = sx7Var2.h1.slug;
+                    qx7 qx7Var = new qx7(sx7Var2, j, i3, (byte) 0);
+                    HashMap hashMap = zw7.a;
+                    kca.B(i4);
+                    long D = kca.D();
+                    ui7 a0 = ui7.a0(i4);
+                    a0.a.c(new kd2(a0, D, str, j, i3, qx7Var));
+                    return;
+                }
+                return;
+            default:
+                zvc.N0(sx7Var.a, sx7Var.H0, sx7Var.getContext());
+                return;
         }
-        ActionBarLayout actionBarLayout = this.a;
-        actionBarLayout.G();
-        if (actionBarLayout.getFragmentStack().size() <= 1) {
-            dismiss();
-        }
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            window.addFlags(-2147483392);
-        } else {
-            window.addFlags(-2147417856);
-        }
-        window.setWindowAnimations(2131755178);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.gravity = 51;
-        attributes.dimAmount = 0.0f;
-        attributes.flags &= -3;
-        attributes.softInputMode = 16;
-        attributes.height = -1;
-        boolean z = true;
-        if (i >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        FrameLayout frameLayout = this.b;
-        frameLayout.setSystemUiVisibility(1280);
-        frameLayout.setOnApplyWindowInsetsListener(new ts((byte) 2));
-        if (i >= 26) {
-            if (fn2.h(xrb.w0(null, xrb.d6, true)) < 0.9d) {
-                z = false;
-            }
-            hl.j3(this, z);
-        }
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).A0.add(this.c);
-        }
-    }
-
-    @Override
-    public final void onStop() {
-        super.onStop();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).A0.remove(this.c);
-        }
-    }
-
-    @Override
-    public final void a(float f) {
-    }
-
-    @Override
-    public final void b(ActionBarLayout actionBarLayout, boolean z) {
     }
 }

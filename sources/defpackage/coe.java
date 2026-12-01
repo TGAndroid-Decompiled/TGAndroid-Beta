@@ -1,106 +1,105 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Build;
-import android.os.SystemClock;
 import java.io.IOException;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-public abstract class coe {
-    public static uu6 a(t73 t73Var, String str, byte[] bArr, Map map) {
-        Throwable th;
-        Map map2;
-        List list;
-        byte[] b;
-        z73 z73Var;
-        v5b v5bVar = new v5b(t73Var);
-        Map map3 = Collections.EMPTY_MAP;
-        Uri parse = Uri.parse(str);
-        u0f.l(parse, "The uri must be set.");
-        z73 z73Var2 = new z73(parse, 2, bArr, map, 0L, -1L, null, 1);
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class coe extends xpe {
+    public final vvd a;
+    public final int b;
+
+    public coe(vvd vvdVar) {
+        vvdVar.getClass();
+        this.a = vvdVar;
         int i = 0;
-        z73 z73Var3 = z73Var2;
+        int i2 = 0;
         while (true) {
-            try {
-                x73 x73Var = new x73(v5bVar, z73Var3);
-                try {
-                    b = k51.b(x73Var);
-                    z73Var = z73Var2;
-                } catch (qk5 e) {
-                    e = e;
-                }
-                try {
-                    qc6 qc6Var = new qc6(-1L, z73Var, SystemClock.elapsedRealtime());
-                    qc6Var.d = v5bVar.c;
-                    qc6Var.e = v5bVar.d;
-                    qc6Var.g = b.length;
-                    rc6 rc6Var = new rc6(qc6Var);
-                    ao4 ao4Var = new ao4(b);
-                    ao4Var.c = rc6Var;
-                    uu6 uu6Var = new uu6(ao4Var);
-                    String str2 = egc.a;
-                    try {
-                        x73Var.close();
-                    } catch (IOException unused) {
-                    }
-                    return uu6Var;
-                } catch (qk5 e2) {
-                    e = e2;
-                    z73Var2 = z73Var;
-                    try {
-                        int i2 = e.c;
-                        String str3 = null;
-                        if ((i2 == 307 || i2 == 308) && i < 5 && (map2 = e.d) != null && (list = (List) map2.get("Location")) != null && !list.isEmpty()) {
-                            str3 = (String) list.get(0);
-                        }
-                        if (str3 != null) {
-                            i++;
-                            y73 a = z73Var3.a();
-                            a.a = Uri.parse(str3);
-                            z73Var3 = a.a();
-                            String str4 = egc.a;
-                            try {
-                                x73Var.close();
-                            } catch (IOException unused2) {
-                            }
-                        } else {
-                            throw e;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        Throwable th3 = th;
-                        String str5 = egc.a;
-                        try {
-                            x73Var.close();
-                        } catch (IOException unused3) {
-                        }
-                        throw th3;
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    Throwable th32 = th;
-                    String str52 = egc.a;
-                    x73Var.close();
-                    throw th32;
-                }
-            } catch (Exception e3) {
-                throw new vu6(z73Var2, v5bVar.c, v5bVar.a.getResponseHeaders(), v5bVar.b, e3);
+            vvd vvdVar2 = this.a;
+            if (i >= vvdVar2.s) {
+                break;
+            }
+            int a = ((xpe) vvdVar2.get(i)).a();
+            if (i2 < a) {
+                i2 = a;
+            }
+            i++;
+        }
+        int i3 = i2 + 1;
+        this.b = i3;
+        if (i3 <= 8) {
+            return;
+        }
+        throw new IOException("Exceeded cutoff limit for max depth of cbor value");
+    }
+
+    @Override
+    public final int a() {
+        return this.b;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        vvd vvdVar = this.a;
+        int i = vvdVar.s;
+        xpe xpeVar = (xpe) obj;
+        int zza = xpeVar.zza();
+        int c = xpe.c(Byte.MIN_VALUE);
+        if (c != zza) {
+            return c - xpeVar.zza();
+        }
+        vvd vvdVar2 = ((coe) xpeVar).a;
+        int i2 = vvdVar2.s;
+        if (i != i2) {
+            return i - i2;
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            int compareTo = ((xpe) vvdVar.get(i3)).compareTo((xpe) vvdVar2.get(i3));
+            if (compareTo != 0) {
+                return compareTo;
             }
         }
+        return 0;
     }
 
-    public static boolean b(Throwable th) {
-        if (Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/NotProvisionedException;.<init>(")) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        return false;
+        if (obj == null || coe.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((coe) obj).a);
     }
 
-    public static boolean c(Throwable th) {
-        if (Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/ResourceBusyException;.<init>(")) {
-            return true;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(xpe.c(Byte.MIN_VALUE)), this.a});
+    }
+
+    public final String toString() {
+        vvd vvdVar = this.a;
+        if (vvdVar.isEmpty()) {
+            return "[]";
         }
-        return false;
+        ArrayList arrayList = new ArrayList();
+        int i = vvdVar.s;
+        for (int i2 = 0; i2 < i; i2++) {
+            arrayList.add(((xpe) vvdVar.get(i2)).toString().replace("\n", "\n  "));
+        }
+        StringBuilder sb = new StringBuilder("[\n  ");
+        Iterator it = arrayList.iterator();
+        try {
+            if (it.hasNext()) {
+                sb.append(pmd.a(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) ",\n  ");
+                    sb.append(pmd.a(it.next()));
+                }
+            }
+            sb.append("\n]");
+            return sb.toString();
+        } catch (IOException e) {
+            h27.c(e);
+            return null;
+        }
     }
 }

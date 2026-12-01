@@ -1,16 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-public final class efa extends uv8 {
-    public final mfa H;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+public final class efa {
+    public static final String b;
+    public static final String c;
+    public final ffa a;
 
-    public efa(mfa mfaVar, mfa mfaVar2, Context context) {
-        super(mfaVar2, context);
-        this.H = mfaVar;
+    static {
+        jw6.a("media3.session");
+        String str = ghc.a;
+        b = "0";
+        c = "1";
     }
 
-    @Override
-    public final void f() {
-        this.H.c.g3.O(true);
+    public efa(int i, String str, v27 v27Var, Bundle bundle, MediaSession.Token token) {
+        this.a = new ffa(i, str, v27Var, bundle, token);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof efa)) {
+            return false;
+        }
+        return this.a.equals(((efa) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

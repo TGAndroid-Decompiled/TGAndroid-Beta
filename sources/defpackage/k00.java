@@ -1,31 +1,66 @@
 package defpackage;
-public final class k00 {
-    public static final k00 d = new Object().a();
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
 
-    public k00(j00 j00Var) {
-        this.a = j00Var.a;
-        this.b = j00Var.b;
-        this.c = j00Var.c;
+import android.media.AudioManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+public final class k00 implements AudioManager.OnAudioFocusChangeListener {
+    public final byte a;
+    public final Object b;
+
+    public k00(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && k00.class == obj.getClass()) {
-                k00 k00Var = (k00) obj;
-                if (this.a == k00Var.a && this.b == k00Var.b && this.c == k00Var.c) {
-                    return true;
+    @Override
+    public final void onAudioFocusChange(int i) {
+        a00 a00Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                n00 n00Var = (n00) obj;
+                n00Var.getClass();
+                if (i != -3 && i != -2) {
+                    if (i != -1) {
+                        if (i != 1) {
+                            m00.p(i, "Unknown focus change type: ", "AudioFocusManager");
+                            return;
+                        }
+                        n00Var.b(2);
+                        i84 i84Var = n00Var.c;
+                        if (i84Var != null) {
+                            i84Var.h.b(33, 1, 0).b();
+                            return;
+                        }
+                        return;
+                    }
+                    i84 i84Var2 = n00Var.c;
+                    if (i84Var2 != null) {
+                        i84Var2.h.b(33, -1, 0).b();
+                    }
+                    n00Var.a();
+                    n00Var.b(1);
+                    return;
+                } else if (i != -2 && ((a00Var = n00Var.d) == null || a00Var.a != 1)) {
+                    n00Var.b(4);
+                    return;
+                } else {
+                    i84 i84Var3 = n00Var.c;
+                    if (i84Var3 != null) {
+                        i84Var3.h.b(33, 0, 0).b();
+                    }
+                    n00Var.b(3);
+                    return;
                 }
-                return false;
-            }
-            return false;
+            default:
+                MediaController mediaController = (MediaController) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                if (i != 1) {
+                    mediaController.W = false;
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((this.a ? 1 : 0) << 2) + ((this.b ? 1 : 0) << 1) + (this.c ? 1 : 0);
     }
 }

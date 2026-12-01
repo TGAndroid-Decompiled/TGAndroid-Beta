@@ -1,20 +1,25 @@
 package defpackage;
+public final class tt9 {
+    public static final tt9 a;
+    public static final tt9 b;
+    public static final tt9 c;
+    public static final tt9[] d;
 
-import java.util.ArrayList;
-public final class tt9 implements dv9 {
-    public final ut9 a;
-
-    public tt9(ut9 ut9Var) {
-        this.a = ut9Var;
+    static {
+        ?? r0 = new Enum("HIGH", 0);
+        a = r0;
+        ?? r1 = new Enum("MEDIUM", 1);
+        b = r1;
+        ?? r3 = new Enum("LOW", 2);
+        c = r3;
+        d = new tt9[]{r0, r1, r3};
     }
 
-    @Override
-    public final void onRejoinRequested() {
-        hl.d3(new j99(this, (byte) 20));
+    public static tt9 valueOf(String str) {
+        return (tt9) Enum.valueOf(tt9.class, str);
     }
 
-    @Override
-    public final void onStreamChannels(ArrayList arrayList) {
-        hl.d3(new fp9(this, arrayList, (byte) 12));
+    public static tt9[] values() {
+        return (tt9[]) d.clone();
     }
 }

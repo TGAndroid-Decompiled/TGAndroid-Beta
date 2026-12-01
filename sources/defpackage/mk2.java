@@ -1,49 +1,92 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class mk2 implements Runnable {
-    public final byte a = 2;
+public final class mk2 implements qx9 {
+    public final qx9 a;
     public final boolean b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public boolean c;
+    public final nk2 d;
 
-    public mk2(vk2 vk2Var, long j, sk2 sk2Var, int i, int i2, boolean z, wn4 wn4Var) {
-        this.f = vk2Var;
-        this.d = j;
-        this.h = sk2Var;
-        this.c = i;
-        this.e = i2;
+    public mk2(nk2 nk2Var, qx9 qx9Var, boolean z) {
+        this.d = nk2Var;
+        this.a = qx9Var;
         this.b = z;
-        this.n = wn4Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mk2.run():void");
+    public final int a() {
+        int a = this.a.a();
+        if (this.d.r != Long.MIN_VALUE) {
+            a |= 1;
+        }
+        if (this.b) {
+            return (a & (-3)) | 4;
+        }
+        return a;
     }
 
-    public mk2(qu6 qu6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
-        this.f = qu6Var;
-        this.b = z;
-        this.h = arrayList;
-        this.c = i;
-        this.d = j;
-        this.e = i2;
-        this.n = runnable;
+    @Override
+    public final void g() {
+        this.a.g();
     }
 
-    public mk2(ls7 ls7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
-        this.f = ls7Var;
-        this.h = longSparseIntArray;
-        this.n = arrayList;
-        this.d = j;
-        this.c = i;
-        this.e = i2;
-        this.b = z;
+    @Override
+    public final boolean i() {
+        if (!this.d.b() && this.a.i()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int m(long j) {
+        if (this.d.b()) {
+            return -3;
+        }
+        return this.a.m(j);
+    }
+
+    @Override
+    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
+        nk2 nk2Var = this.d;
+        if (nk2Var.b()) {
+            return -3;
+        }
+        if (this.c) {
+            ya3Var.setFlags(4);
+            return -4;
+        }
+        long s = nk2Var.s();
+        int p = this.a.p(jl4Var, ya3Var, i);
+        if (nk2Var.h != -9223372036854775807L && p != -3) {
+            nk2Var.h = -9223372036854775807L;
+        }
+        if (p == -5) {
+            long j = nk2Var.n;
+            long j2 = nk2Var.r;
+            jq4 jq4Var = (jq4) jl4Var.c;
+            jq4Var.getClass();
+            int i2 = jq4Var.S;
+            int i3 = jq4Var.R;
+            if (i3 != 0 || i2 != 0) {
+                if (j != 0) {
+                    i3 = 0;
+                }
+                if (j2 != Long.MIN_VALUE) {
+                    i2 = 0;
+                }
+                iq4 a = jq4Var.a();
+                a.Q = i3;
+                a.R = i2;
+                jl4Var.c = new jq4(a);
+            }
+            return -5;
+        }
+        long j3 = nk2Var.r;
+        if (j3 != Long.MIN_VALUE && ((p == -4 && ya3Var.e >= j3) || (p == -3 && s == Long.MIN_VALUE && !ya3Var.d))) {
+            ya3Var.clear();
+            ya3Var.setFlags(4);
+            this.c = true;
+            return -4;
+        }
+        return p;
     }
 }

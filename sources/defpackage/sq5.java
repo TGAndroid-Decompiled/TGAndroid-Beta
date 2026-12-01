@@ -1,241 +1,196 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class sq5 extends mq5 implements List, RandomAccess, j$.util.List {
-    public static final qq5 b = new qq5(yc9.e, 0);
+import android.graphics.Bitmap;
+import android.os.Trace;
+import java.util.ArrayDeque;
+public final class sq5 extends fh0 {
+    public final gk0 K;
+    public final ya3 L;
+    public final ArrayDeque M;
+    public boolean N;
+    public boolean O;
+    public rq5 P;
+    public long Q;
+    public long R;
+    public byte S;
+    public int T;
+    public jq4 U;
+    public hk0 V;
+    public ya3 W;
+    public b84 X;
+    public Bitmap Y;
+    public boolean Z;
+    public ge1 a0;
+    public ge1 b0;
+    public int c0;
+    public boolean d0;
 
-    public static yc9 o(int i, Object[] objArr) {
-        if (i == 0) {
-            return yc9.e;
-        }
-        return new yc9(i, objArr);
-    }
-
-    public static pq5 p() {
-        return new kq5(4);
-    }
-
-    public static sq5 q(Collection collection) {
-        if (collection instanceof mq5) {
-            sq5 h = ((mq5) collection).h();
-            if (h.m()) {
-                Object[] array = h.toArray(mq5.a);
-                return o(array.length, array);
-            }
-            return h;
-        }
-        Object[] array2 = collection.toArray();
-        jze.a(array2.length, array2);
-        return o(array2.length, array2);
-    }
-
-    public static yc9 r(Object[] objArr) {
-        if (objArr.length == 0) {
-            return yc9.e;
-        }
-        Object[] objArr2 = (Object[]) objArr.clone();
-        jze.a(objArr2.length, objArr2);
-        return o(objArr2.length, objArr2);
-    }
-
-    public static yc9 t(Long l, Long l2, Long l3, Long l4, Long l5) {
-        Object[] objArr = {l, l2, l3, l4, l5};
-        jze.a(5, objArr);
-        return o(5, objArr);
-    }
-
-    public static yc9 u(Object obj) {
-        Object[] objArr = {obj};
-        jze.a(1, objArr);
-        return o(1, objArr);
-    }
-
-    public static yc9 v(Object obj, Object obj2) {
-        Object[] objArr = {obj, obj2};
-        jze.a(2, objArr);
-        return o(2, objArr);
-    }
-
-    public static yc9 w(Comparator comparator, List list) {
-        List list2;
-        comparator.getClass();
-        if (list instanceof Collection) {
-            list2 = list;
-        } else {
-            Iterator it = list.iterator();
-            ArrayList arrayList = new ArrayList();
-            it.getClass();
-            while (it.hasNext()) {
-                arrayList.add(it.next());
-            }
-            list2 = arrayList;
-        }
-        Object[] array = list2.toArray();
-        jze.a(array.length, array);
-        Arrays.sort(array, comparator);
-        return o(array.length, array);
+    public sq5(gk0 gk0Var) {
+        super(4);
+        this.K = gk0Var;
+        this.L = new ya3(0, 0);
+        this.P = rq5.c;
+        this.M = new ArrayDeque();
+        this.R = -9223372036854775807L;
+        this.Q = -9223372036854775807L;
+        this.S = (byte) 0;
+        this.T = 1;
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (mze.a(get(i), list.get(i))) {
-                            }
-                        }
-                    } else {
-                        Iterator it = list.iterator();
-                        for (Object obj2 : this) {
-                            if (it.hasNext()) {
-                                if (!mze.a(obj2, it.next())) {
-                                }
-                            }
-                        }
-                        return !it.hasNext();
-                    }
+    public final void B(long j, long j2) {
+        if (!this.O) {
+            if (this.U == null) {
+                jl4 jl4Var = this.c;
+                jl4Var.g();
+                ya3 ya3Var = this.L;
+                ya3Var.clear();
+                int A = A(jl4Var, ya3Var, 2);
+                if (A == -5) {
+                    jq4 jq4Var = (jq4) jl4Var.c;
+                    jq4Var.getClass();
+                    this.U = jq4Var;
+                    this.d0 = true;
+                } else if (A == -4) {
+                    u1f.p(ya3Var.isEndOfStream());
+                    this.N = true;
+                    this.O = true;
+                    return;
+                } else {
+                    return;
                 }
             }
-            return false;
+            if (this.V == null) {
+                M();
+            }
+            try {
+                Trace.beginSection("drainAndFeedDecoder");
+                do {
+                } while (K(j));
+                do {
+                } while (L(j));
+                Trace.endSection();
+            } catch (ep5 e) {
+                throw e(e, null, false, 4003);
+            }
+        }
+    }
+
+    @Override
+    public final int G(jq4 jq4Var) {
+        return gk0.b(jq4Var);
+    }
+
+    public final boolean K(long r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sq5.K(long):boolean");
+    }
+
+    public final boolean L(long r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sq5.L(long):boolean");
+    }
+
+    public final void M() {
+        if (!this.d0) {
+            return;
+        }
+        jq4 jq4Var = this.U;
+        jq4Var.getClass();
+        int b = gk0.b(jq4Var);
+        if (b != rw6.a(4, 0, 0, 0) && b != rw6.a(3, 0, 0, 0)) {
+            throw e(new Exception("Provided decoder factory can't create decoder for format."), this.U, false, 4005);
+        }
+        hk0 hk0Var = this.V;
+        if (hk0Var != null) {
+            hk0Var.release();
+        }
+        this.V = new hk0(this.K.a);
+        this.d0 = false;
+    }
+
+    public final void N() {
+        this.W = null;
+        this.S = (byte) 0;
+        this.R = -9223372036854775807L;
+        hk0 hk0Var = this.V;
+        if (hk0Var != null) {
+            hk0Var.release();
+            this.V = null;
+        }
+    }
+
+    @Override
+    public final void d(int i, Object obj) {
+        if (i == 15 || i != 23) {
+            return;
+        }
+        this.X = (b84) obj;
+    }
+
+    @Override
+    public final String l() {
+        return "ImageRenderer";
+    }
+
+    @Override
+    public final boolean n() {
+        return this.O;
+    }
+
+    @Override
+    public final boolean o() {
+        int i = this.T;
+        if (i != 3) {
+            if (i != 0 || !this.Z) {
+                return false;
+            }
+            return true;
         }
         return true;
     }
 
     @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = ~(~(get(i2).hashCode() + (i * 31)));
+    public final void q() {
+        this.U = null;
+        this.P = rq5.c;
+        this.M.clear();
+        N();
+    }
+
+    @Override
+    public final void r(boolean z, boolean z2) {
+        this.T = z2 ? 1 : 0;
+    }
+
+    @Override
+    public final void s(long j, boolean z, boolean z2) {
+        this.T = Math.min(this.T, 1);
+        this.O = false;
+        this.N = false;
+        this.Y = null;
+        this.a0 = null;
+        this.b0 = null;
+        this.Z = false;
+        this.W = null;
+        hk0 hk0Var = this.V;
+        if (hk0Var != null) {
+            hk0Var.flush();
         }
-        return i;
+        this.M.clear();
     }
 
     @Override
-    public int i(int i, Object[] objArr) {
-        int size = size();
-        for (int i2 = 0; i2 < size; i2++) {
-            objArr[i + i2] = get(i2);
-        }
-        return i + size;
+    public final void t() {
+        N();
     }
 
     @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
+    public final void v() {
+        N();
+        this.T = Math.min(this.T, 1);
     }
 
     @Override
-    public Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    public ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final tdc n() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final qq5 listIterator(int i) {
-        u0f.m(i, size());
-        if (isEmpty()) {
-            return b;
-        }
-        return new qq5(this, i);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public sq5 subList(int i, int i2) {
-        u0f.n(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return yc9.e;
-        }
-        return new rq5(this, i, i3);
-    }
-
-    @Override
-    public final sq5 h() {
-        return this;
+    public final void y(defpackage.jq4[] r5, long r6, long r8, defpackage.y27 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sq5.y(jq4[], long, long, y27):void");
     }
 }

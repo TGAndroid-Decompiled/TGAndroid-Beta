@@ -1,33 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
 public final class kl4 {
-    public final ArrayList a;
+    public final CountDownLatch a;
+    public xz2 b = null;
 
-    public kl4(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new ArrayList();
-                return;
-            default:
-                this.a = new ArrayList();
-                return;
-        }
+    public kl4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
     }
 
-    public final void a(StringBuilder sb) {
-        String str;
-        if (((Boolean) se4.m(1, this.a)).booleanValue()) {
-            str = "</ol>";
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof kl4) {
+                kl4 kl4Var = (kl4) obj;
+                if (!this.a.equals(kl4Var.a) || !uu5.a(this.b, kl4Var.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 31;
+        xz2 xz2Var = this.b;
+        if (xz2Var == null) {
+            hashCode = 0;
         } else {
-            str = "</ul>";
+            hashCode = xz2Var.hashCode();
         }
-        sb.append(str);
+        return hashCode2 + hashCode;
     }
 
-    public final void b(StringBuilder sb) {
-        while (!this.a.isEmpty()) {
-            a(sb);
-        }
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

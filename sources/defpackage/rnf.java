@@ -1,4 +1,4 @@
 package defpackage;
-public interface rnf {
-    void a(qx qxVar);
+public abstract class rnf {
+    public static final int a = 0;
 }

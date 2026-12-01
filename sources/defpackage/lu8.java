@@ -1,20 +1,37 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class lu8 extends cpa {
-    public final ProfileActivity E0;
+public final class lu8 implements Runnable {
+    public final byte a;
+    public final TLRPC.User b;
 
-    public lu8(ProfileActivity profileActivity, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.E0 = profileActivity;
+    public lu8(TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = user;
     }
 
     @Override
-    public final void B(int i, float f, float f2, e94 e94Var) {
-        super.B(i, f, f2, e94Var);
-        RectF rectF = ProfileActivity.Z6;
-        this.E0.R3();
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.Z6;
+                gl.g("@" + lgc.p(user));
+                return;
+            case 1:
+                nq8.b1(new ArrayList(Arrays.asList(user)));
+                return;
+            case 2:
+                nq8.b1(new ArrayList(Arrays.asList(user)));
+                return;
+            default:
+                nq8.b1(new ArrayList(Arrays.asList(user)));
+                return;
+        }
     }
 }

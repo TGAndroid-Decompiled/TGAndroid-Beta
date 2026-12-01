@@ -1,40 +1,49 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class cla implements uia {
-    public final yma a;
+import android.content.Context;
+import android.graphics.Rect;
+public final class cla extends vz8 {
+    public final coa x;
 
-    public cla(yma ymaVar) {
-        this.a = ymaVar;
+    public cla(coa coaVar, Context context, pab pabVar, bla blaVar) {
+        super(context, pabVar, blaVar);
+        this.x = coaVar;
     }
 
     @Override
-    public final void a(TLRPC.WebPage webPage, a77 a77Var) {
-        yma ymaVar = this.a;
-        uv3.J0(ymaVar.y1, a77Var, ymaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override
-    public final boolean b() {
-        return !this.a.F1;
-    }
-
-    @Override
-    public final void c(String str, boolean z) {
-        yma ymaVar = this.a;
-        e eVar = ymaVar.y1;
-        if (z) {
-            nx0 i = tn8.i(eVar.getParentActivity(), false, 1, null);
-            i.P = str;
-            i.Q = false;
-            CharSequence[] charSequenceArr = {xd6.M0(2131747536, "Open"), xd6.M0(2131751724, "Copy")};
-            oh ohVar = new oh(this, str, (byte) 13);
-            i.M = charSequenceArr;
-            i.L = ohVar;
-            eVar.showDialog(i);
-            return;
+    public final void b() {
+        gla glaVar;
+        Rect rect = this.s;
+        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
+        setClipBounds(rect);
+        invalidate();
+        coa coaVar = this.x;
+        wma[] wmaVarArr = coaVar.n0;
+        if (wmaVarArr != null) {
+            for (wma wmaVar : wmaVarArr) {
+                if (wmaVar != null && (glaVar = wmaVar.h) != null) {
+                    int paddingTop = glaVar.getPaddingTop();
+                    gla glaVar2 = wmaVar.h;
+                    int paddingLeft = glaVar2.getPaddingLeft();
+                    int T = coaVar.T(wmaVar.F);
+                    int paddingRight = wmaVar.h.getPaddingRight();
+                    gla glaVar3 = wmaVar.h;
+                    int S = coaVar.S(coaVar.s0());
+                    glaVar3.i3 = S;
+                    glaVar2.setPadding(paddingLeft, T, paddingRight, S);
+                    int paddingTop2 = paddingTop - wmaVar.h.getPaddingTop();
+                    if (paddingTop2 != 0) {
+                        gl.K(wmaVar.h, new dka(wmaVar, paddingTop2, (byte) 2));
+                    }
+                }
+                if (wmaVar != null && wmaVar.s != null) {
+                    coaVar.I1(wmaVar);
+                }
+            }
         }
-        ymaVar.Y0(str);
+        bl3 bl3Var = coaVar.S0;
+        if (bl3Var != null) {
+            bl3Var.setTranslationY(coaVar.O1);
+        }
     }
 }

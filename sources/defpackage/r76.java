@@ -1,118 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class r76 extends FrameLayout {
-    public final nta a;
-    public final FrameLayout b;
-    public String c;
-    public String d;
-    public final ImageView e;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
+public class r76 {
+    public final bl1 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Path e;
+    public final Path f;
+    public final Path g;
+    public ValueAnimator h;
+    public ValueAnimator i;
+    public int j;
+    public final float[] k;
+    public final float[] l;
+    public int m;
+    public boolean n;
+    public float o;
+    public final vsb p;
 
-    public r76(Context context, trb trbVar) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        nta ntaVar = new nta(context);
-        this.a = ntaVar;
-        ntaVar.setPadding(hl.M(18.0f), hl.M(13.0f), hl.M(50.0f), hl.M(13.0f));
-        ntaVar.setTextSize(1, 16.0f);
-        ntaVar.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        ntaVar.setSingleLine(true);
-        vsb.X(ntaVar, xrb.G6, trbVar);
-        ntaVar.r = false;
-        frameLayout.addView(ntaVar, rwe.e(-2, -2, 17));
-        int M = hl.M(8.0f);
-        int i = xrb.e7;
-        int v0 = xrb.v0(i, trbVar);
-        int i2 = xrb.i6;
-        int o = fn2.o(xrb.v0(i2, trbVar), 76);
-        hf0 i0 = xrb.i0(M, M, M, M, v0, o, o);
-        rsb M2 = vsb.M(i);
-        rsb g = vsb.g(i2, 76);
-        frameLayout.setBackground(i0);
-        vsb.j(frameLayout, i0, M2, g, trbVar);
-        addView(frameLayout, rwe.d(-1, -2.0f, 0, 14.0f, 0.0f, 14.0f, 0.0f));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) {
-            public final r76 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                r76 r76Var = this.b;
-                switch (b) {
-                    case 0:
-                        hl.g(r76Var.d);
-                        return;
-                    default:
-                        hl.g(r76Var.d);
-                        return;
-                }
-            }
-        });
-        ImageView imageView = new ImageView(getContext());
-        this.e = imageView;
-        imageView.setImageResource(2131231789);
-        vsb.s(imageView, xrb.j5, trbVar, PorterDuff.Mode.SRC_ATOP);
-        imageView.setPadding(hl.M(8.0f), hl.M(8.0f), hl.M(8.0f), hl.M(8.0f));
-        int M3 = hl.M(20.0f);
-        int o2 = fn2.o(xrb.v0(i2, trbVar), 76);
-        imageView.setBackground(xrb.i0(M3, M3, M3, M3, 0, o2, o2));
-        addView(imageView, rwe.d(40, 40.0f, 21, 15.0f, 0.0f, 17.0f, 0.0f));
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final r76 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                r76 r76Var = this.b;
-                switch (b) {
-                    case 0:
-                        hl.g(r76Var.d);
-                        return;
-                    default:
-                        hl.g(r76Var.d);
-                        return;
-                }
-            }
-        });
-    }
-
-    public final void a(Runnable runnable) {
-        this.e.setVisibility(4);
-        int M = hl.M(18.0f);
-        int M2 = hl.M(14.0f);
-        int M3 = hl.M(14.0f);
-        int M4 = hl.M(18.0f);
-        nta ntaVar = this.a;
-        ntaVar.setPadding(M, M2, M3, M4);
-        ?? obj = new Object();
-        obj.a |= 256;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("t.me/giftcode/" + this.c);
-        if (this.c == null) {
-            spannableStringBuilder.append((CharSequence) "1234567891011123654897566536223");
+    public r76(bl1 bl1Var, boolean z, vsb vsbVar) {
+        int i;
+        int i2;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = new Path();
+        this.f = new Path();
+        this.g = new Path();
+        this.n = true;
+        this.o = 1.0f;
+        this.p = vsbVar;
+        this.a = bl1Var;
+        paint2.setStrokeWidth(gl.O(2.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        if (!zf0.B1) {
+            paint2.setStrokeJoin(Paint.Join.ROUND);
         }
-        spannableStringBuilder.setSpan(new qqb(obj, 0), 0, spannableStringBuilder.length(), 33);
-        ntaVar.setText(spannableStringBuilder);
-        this.b.setOnClickListener(new ql3(runnable, (byte) 4));
+        paint2.setColor(bl1Var.h);
+        paint.setStrokeWidth(gl.O(1.0f));
+        paint.setStyle(style);
+        paint.setColor(bl1Var.h);
+        paint3.setStrokeWidth(gl.O(10.0f));
+        paint3.setStyle(style);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setColor(bl1Var.h);
+        long[] jArr = bl1Var.a;
+        int length = jArr.length;
+        if (z) {
+            i = length << 3;
+        } else {
+            i = length << 2;
+        }
+        this.k = new float[i];
+        int length2 = jArr.length;
+        if (z) {
+            i2 = length2 << 3;
+        } else {
+            i2 = length2 << 2;
+        }
+        this.l = new float[i2];
     }
 
-    public void setSlug(String str) {
-        this.c = str;
-        this.d = b00.i("https://t.me/giftcode/", str);
-        this.a.setText("t.me/giftcode/" + str);
+    public void a() {
+        int i;
+        bl1 bl1Var = this.a;
+        int i2 = bl1Var.g;
+        vsb vsbVar = this.p;
+        if (i2 >= 0 && zsb.d1(i2)) {
+            i = zsb.v0(bl1Var.g, vsbVar);
+            this.m = i;
+        } else {
+            if (yn2.h(zsb.v0(zsb.d6, vsbVar)) < 0.5d) {
+                i = bl1Var.i;
+            } else {
+                i = bl1Var.h;
+            }
+            this.m = i;
+        }
+        this.c.setColor(i);
+        this.b.setColor(this.m);
+        this.d.setColor(this.m);
     }
 }

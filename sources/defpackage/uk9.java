@@ -1,52 +1,70 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 public final class uk9 implements Runnable {
     public final byte a;
-    public final aq9 b;
+    public final nl9 b;
+    public final xk0 c;
 
-    public uk9(aq9 aq9Var, byte b) {
+    public uk9(nl9 nl9Var, xk0 xk0Var, byte b) {
         this.a = b;
-        this.b = aq9Var;
+        this.b = nl9Var;
+        this.c = xk0Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        xk0 xk0Var = this.c;
+        nl9 nl9Var = this.b;
+        switch (b) {
             case 0:
-                this.b.w();
-                return;
-            default:
-                aq9 aq9Var = this.b;
-                aq9Var.H = null;
-                mk0 mk0Var = aq9Var.y;
-                if (mk0Var != null) {
-                    TL_iv.PageBlock pageBlock = mk0Var.b;
-                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
-                        String obj = aq9Var.f.getText().toString();
-                        if (!obj.equals(aq9Var.I)) {
-                            mk0 mk0Var2 = aq9Var.y;
-                            String str = ((TL_iv.pageBlockPreformatted) mk0Var2.b).language;
-                            int i = aq9Var.J + 1;
-                            aq9Var.J = i;
-                            jp2 jp2Var = new jp2(aq9Var, i, mk0Var2, obj, (byte) 6);
-                            jq8 jq8Var = wk2.a;
-                            SpannableString spannableString = new SpannableString(obj);
-                            String b = jq8.b(str);
-                            if (!b.isEmpty() && spannableString.length() != 0) {
-                                wk2.a.d(spannableString.toString(), b, new x72(spannableString, jp2Var, (byte) 8));
-                                return;
-                            } else {
-                                hl.d3(new ma2(jp2Var, spannableString, (byte) 20));
-                                return;
-                            }
-                        }
-                        return;
-                    }
+                View I1 = nl9Var.Q.I1(xk0Var);
+                boolean z = I1 instanceof vn9;
+                en9 en9Var = nl9Var.Q;
+                if (z) {
+                    ((vn9) I1).g(xk0Var, en9Var.getMapDelegate());
+                    return;
+                } else {
+                    en9Var.g3.O(false);
                     return;
                 }
+            case 1:
+                en9 en9Var2 = nl9Var.Q;
+                ArrayList arrayList = en9.A4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                en9Var2.d5(this.c, pageblockpullquote, 0, 0, false, false);
+                return;
+            case 2:
+                nl9Var.Q.e5(xk0Var, new TL_iv.pageBlockPreformatted());
+                return;
+            case 3:
+                nl9Var.Q.e5(xk0Var, new TL_iv.pageBlockFooter());
+                return;
+            case 4:
+                nl9Var.Q.e5(xk0Var, new TL_iv.pageBlockParagraph());
+                return;
+            case 5:
+                en9 en9Var3 = nl9Var.Q;
+                ArrayList arrayList2 = en9.A4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                en9Var3.d5(this.c, pageblockblockquote, 0, 0, false, false);
+                return;
+            case 6:
+                nl9Var.Q.f5(xk0Var, 0);
+                return;
+            case 7:
+                nl9Var.Q.f5(xk0Var, 1);
+                return;
+            case 8:
+                nl9Var.Q.f5(xk0Var, 2);
+                return;
+            default:
+                nl9Var.Q.f5(xk0Var, 3);
                 return;
         }
     }

@@ -1,18 +1,18 @@
 package defpackage;
-public final class dif extends aof {
+public final class dif extends zof {
     private static final dif zzb;
     private int zzd;
     private int zze;
-    private String zzf = "";
+    private int zzf;
 
     static {
-        dif difVar = new dif();
-        zzb = difVar;
-        aof.e(dif.class, difVar);
+        ?? zofVar = new zof();
+        zzb = zofVar;
+        zof.e(dif.class, zofVar);
     }
 
     @Override
-    public final Object h(int i, aof aofVar) {
+    public final Object h(int i, zof zofVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -23,11 +23,11 @@ public final class dif extends aof {
                         }
                         return zzb;
                     }
-                    return new znf(zzb);
+                    return new yof(zzb);
                 }
-                return new dif();
+                return new zof();
             }
-            return new xpf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            return new wqf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", gpf.s, "zzf"});
         }
         return (byte) 1;
     }

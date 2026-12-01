@@ -1,42 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class n3b extends v3b {
-    public final boolean n0;
-    public final int o0;
-    public final y3b p0;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class n3b extends ReplacementSpan {
+    public final Paint a;
+    public final ppb b;
+    public final int c;
 
-    public n3b(y3b y3bVar, Context context, trb trbVar, boolean z, int i) {
-        super(context, trbVar);
-        this.p0 = y3bVar;
-        this.n0 = z;
-        this.o0 = i;
+    public n3b(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(zsb.p1(0.1f, i));
+        this.b = new ppb(str, 13.0f, gl.o());
     }
 
     @Override
-    public final void e(int i) {
-        long j = i;
-        y3b y3bVar = this.p0;
-        y3bVar.J0(j);
-        d51 d51Var = y3bVar.w1;
-        if (d51Var != null) {
-            d51Var.i(h3b.Y0(false, xd6.a0(null, null, 2131744696, xd6.E(j, ',')), y3bVar.M1), true, true);
-        }
-        if (this.n0) {
-            vb6 vb6Var = y3bVar.A1;
-            vb6Var.g = j;
-            y3bVar.B1.set(vb6Var);
-            int i2 = this.o0;
-            f(gi5.b(i2, i, 3), gi5.b(i2, i, 4), true);
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = gl.P;
+        int i6 = i3 + i5;
+        rectF.set(f, (i6 - gl.M(20.0f)) / 2.0f, gl.M(12.0f) + f + this.b.c, (gl.M(20.0f) + i6) / 2.0f);
+        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), this.a);
+        int i7 = this.c;
+        this.b.c(f + gl.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
     }
 
     @Override
-    public final void setValue(int i) {
-        super.setValue(i);
-        if (this.n0) {
-            int i2 = this.o0;
-            f(gi5.b(i2, i, 3), gi5.b(i2, i, 4), true);
-        }
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (gl.M(12.0f) + this.b.c);
     }
 }

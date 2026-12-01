@@ -1,91 +1,41 @@
 package defpackage;
+public final class x49 {
+    public final Class a;
+    public final Class b;
 
-import android.app.Activity;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-public final class x49 extends View {
-    public final HashMap a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final int d;
-
-    public x49(Activity activity) {
-        super(activity);
-        this.a = new HashMap();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = wec.t0;
+    public x49(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    public static String b(fc2 fc2Var) {
-        a77 messageObject = fc2Var.getMessageObject();
-        if (messageObject == null) {
-            return null;
+    public static x49 a(Class cls) {
+        return new x49(w49.class, cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return messageObject.x0() + "_" + messageObject.e1();
-    }
-
-    public final boolean a() {
-        for (Map.Entry entry : this.a.entrySet()) {
-            if (!((w49) entry.getValue()).P) {
-                return true;
+        if (obj != null && x49.class == obj.getClass()) {
+            x49 x49Var = (x49) obj;
+            if (this.b.equals(x49Var.b)) {
+                return this.a.equals(x49Var.a);
             }
+            return false;
         }
         return false;
     }
 
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        super.invalidateDrawable(drawable);
-        if (drawable instanceof w49) {
-            invalidate();
-        }
+    public final int hashCode() {
+        return this.a.hashCode() + (this.b.hashCode() * 31);
     }
 
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        HashMap hashMap = this.a;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            ((w49) entry.getValue()).e();
+    public final String toString() {
+        Class cls = this.b;
+        Class cls2 = this.a;
+        if (cls2 == w49.class) {
+            return cls.getName();
         }
-        hashMap.clear();
-        this.b.clear();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        HashMap hashMap = this.a;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            ((w49) entry.getValue()).draw(canvas);
-        }
-        ArrayList arrayList = this.b;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                w49 w49Var = (w49) hashMap.remove((String) obj);
-                if (w49Var != null) {
-                    w49Var.e();
-                }
-            }
-            arrayList.clear();
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        for (Map.Entry entry : this.a.entrySet()) {
-            ((w49) entry.getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        }
+        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

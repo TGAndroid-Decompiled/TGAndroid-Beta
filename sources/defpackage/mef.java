@@ -1,30 +1,60 @@
 package defpackage;
-
-import android.content.Context;
-import android.util.Log;
-public abstract class mef {
-    public static final swd a;
-    public static final swd b;
-    public static Context c;
+public final class mef extends zof {
+    private static final mef zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
 
     static {
-        new swd(dwe.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
-        new swd(dwe.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
-        new swd(dwe.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
-        new swd(dwe.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
-        a = new swd(dwe.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
-        b = new swd(dwe.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
+        ?? zofVar = new zof();
+        zzb = zofVar;
+        zof.e(mef.class, zofVar);
     }
 
-    public static synchronized void a(Context context) {
-        synchronized (mef.class) {
-            if (c == null) {
-                if (context != null) {
-                    c = context.getApplicationContext();
+    public static kef l() {
+        return (kef) zzb.j();
+    }
+
+    public static void m(mef mefVar, int i) {
+        mefVar.zzd |= 2;
+        mefVar.zzf = i;
+    }
+
+    public static void n(mef mefVar, int i) {
+        mefVar.zzd |= 4;
+        mefVar.zzg = i;
+    }
+
+    public static void o(mef mefVar, boolean z) {
+        mefVar.zzd |= 8;
+        mefVar.zzh = z;
+    }
+
+    public static void p(mef mefVar, int i) {
+        mefVar.zze = i - 1;
+        mefVar.zzd |= 1;
+    }
+
+    @Override
+    public final Object h(int i, zof zofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new yof(zzb);
                 }
-                return;
+                return new zof();
             }
-            Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
+            return new wqf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", tk2.x, "zzf", "zzg", "zzh"});
         }
+        return (byte) 1;
     }
 }

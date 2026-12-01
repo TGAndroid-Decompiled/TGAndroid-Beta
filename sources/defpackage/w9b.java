@@ -1,24 +1,27 @@
 package defpackage;
 public final class w9b implements Runnable {
-    public final byte a;
-    public final y9b b;
+    public final x9b a;
 
-    public w9b(y9b y9bVar, byte b) {
-        this.a = b;
-        this.b = y9bVar;
+    public w9b(x9b x9bVar) {
+        this.a = x9bVar;
+    }
+
+    public final void a() {
+        x9b x9bVar = this.a;
+        if (x9bVar.R) {
+            return;
+        }
+        x9bVar.R = true;
+        x9bVar.J.clear();
+        x9bVar.K.clear();
+        x9bVar.G.clear();
+        x9bVar.F.clear();
+        x9bVar.H.clear();
+        x9bVar.I.clear();
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        y9b y9bVar = this.b;
-        switch (b) {
-            case 0:
-                y9bVar.e();
-                return;
-            default:
-                y9bVar.b();
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w9b.run():void");
     }
 }

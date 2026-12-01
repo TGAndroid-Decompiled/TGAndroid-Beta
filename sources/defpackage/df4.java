@@ -1,73 +1,158 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.opengl.Matrix;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.io.File;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
-public final class df4 extends FrameLayout implements qrb {
-    public final Paint a;
-    public final float[] b;
-    private Path c;
-    public float d;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+public final class df4 implements i19 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    public df4(Activity activity) {
-        super(activity);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new float[8];
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(xrb.w0(null, xrb.Fi, false));
+    public df4(Set set, os osVar, String str, String str2, wpa wpaVar) {
+        Set unmodifiableSet;
+        if (set == null) {
+            unmodifiableSet = Collections.EMPTY_SET;
+        } else {
+            unmodifiableSet = DesugarCollections.unmodifiableSet(set);
+        }
+        this.b = unmodifiableSet;
+        os osVar2 = osVar == null ? Collections.EMPTY_MAP : osVar;
+        this.d = osVar2;
+        this.a = str;
+        this.e = str2;
+        this.f = wpaVar == null ? wpa.a : wpaVar;
+        HashSet hashSet = new HashSet(unmodifiableSet);
+        Iterator it = osVar2.values().iterator();
+        if (!it.hasNext()) {
+            this.c = DesugarCollections.unmodifiableSet(hashSet);
+            return;
+        }
+        throw rw6.l(it);
     }
 
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        this.c.rewind();
-        RectF rectF = hl.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - hl.V1(this.d, 0, hl.M(4.0f)), getMeasuredHeight());
-        a(hl.M(8.0f), hl.V1(this.d, 0, hl.M(8.0f)));
-        Path path = this.c;
-        Path.Direction direction = Path.Direction.CW;
-        float[] fArr = this.b;
-        path.addRoundRect(rectF, fArr, direction);
-        Path path2 = this.c;
-        Paint paint = this.a;
-        canvas.drawPath(path2, paint);
-        this.c.rewind();
-        rectF.set(measuredWidth + hl.V1(this.d, 0, hl.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(hl.V1(this.d, 0, hl.M(8.0f)), hl.M(8.0f));
-        this.c.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(this.c, paint);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(xrb.w0(null, xrb.Fi, false));
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
+    public static synchronized void c(File file) {
+        synchronized (df4.class) {
+            if (file.exists()) {
+                if (file.isDirectory()) {
+                    return;
+                }
+                String str = "Unexpected non-directory file: " + file + "; deleting file and creating new directory.";
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", str, null);
+                }
+                file.delete();
+            }
+            if (!file.mkdirs()) {
+                Log.e("FirebaseCrashlytics", "Could not create Crashlytics-specific directory: " + file, null);
+            }
         }
     }
 
+    public static boolean f(File file) {
+        File[] listFiles = file.listFiles();
+        if (listFiles != null) {
+            for (File file2 : listFiles) {
+                f(file2);
+            }
+        }
+        return file.delete();
+    }
+
+    public static List g(Object[] objArr) {
+        if (objArr == null) {
+            return Collections.EMPTY_LIST;
+        }
+        return Arrays.asList(objArr);
+    }
+
+    public final void a(String str) {
+        File file = new File((File) this.b, str);
+        if (file.exists() && f(file)) {
+            String str2 = "Deleted previous Crashlytics file system: " + file.getPath();
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", str2, null);
+            }
+        }
+    }
+
+    public final File b(String str, String str2) {
+        File file = new File((File) this.d, str);
+        file.mkdirs();
+        return new File(file, str2);
+    }
+
+    public final void d(int i, int i2, float f, float f2, boolean z, float[] fArr) {
+        float f3;
+        float f4;
+        float[] fArr2 = (float[]) this.d;
+        float[] fArr3 = (float[]) this.c;
+        float[] fArr4 = (float[]) this.b;
+        float[] fArr5 = (float[]) this.a;
+        float f5 = (i - i2) / 0.3902439f;
+        if (f5 <= 0.0f || f5 > i) {
+            f5 = i;
+        }
+        Matrix.perspectiveM(fArr5, 0, (float) Math.toDegrees(Math.atan(0.09100712590841677d * (i2 / Math.max(1.0f, f5 / 1.64f))) * 2.0d), i / Math.max(1, i2), 0.1f, 20.0f);
+        Matrix.setLookAtM(fArr4, 0, 0.0f, 0.0f, 6.7f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.setIdentityM(fArr3, 0);
+        Matrix.rotateM(fArr3, 0, -f, 1.0f, 0.0f, 0.0f);
+        Matrix.rotateM(fArr3, 0, -f2, 0.0f, 1.0f, 0.0f);
+        Matrix.rotateM(fArr3, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.translateM(fArr3, 0, -0.02f, 0.0f, 0.0f);
+        Matrix.scaleM(fArr3, 0, 0.965f, 0.965f, 0.965f);
+        Matrix.multiplyMM(fArr2, 0, fArr4, 0, fArr3, 0);
+        Matrix.multiplyMM((float[]) this.e, 0, fArr5, 0, fArr2, 0);
+        if (z) {
+            f3 = 0.0125f;
+            f4 = 1.0f;
+        } else {
+            f3 = -0.0125f;
+            f4 = -1.0f;
+        }
+        float f6 = -f4;
+        e(f3, 0.618561f, f4, i, i2, fArr, 0);
+        e(f3, 0.618561f, f6, i, i2, fArr, 2);
+        e(f3, -0.593561f, f6, i, i2, fArr, 4);
+        e(f3, -0.593561f, f4, i, i2, fArr, 6);
+    }
+
+    public final float e(float f, float f2, float f3, int i, int i2, float[] fArr, int i3) {
+        float[] fArr2 = (float[]) this.f;
+        fArr2[0] = f;
+        fArr2[1] = f2;
+        fArr2[2] = f3;
+        fArr2[3] = 1.0f;
+        float[] fArr3 = (float[]) this.h;
+        Matrix.multiplyMV(fArr3, 0, (float[]) this.e, 0, fArr2, 0);
+        float f4 = 1.0f / fArr3[3];
+        fArr[i3] = m00.x(fArr3[0], f4, 0.5f, 0.5f) * i;
+        fArr[i3 + 1] = pp1.v(fArr3[1], f4, 0.5f, 0.5f) * i2;
+        return fArr3[2] * f4;
+    }
+
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final Object mo14get() {
+        return new uoa((vfa) ((i19) this.a).mo14get(), (tea) ((i19) this.b).mo14get(), (sea) ((i19) this.c).mo14get(), (rwb) ((i19) this.d).mo14get(), (u83) ((i19) this.e).mo14get(), (zs8) ((i19) this.f).mo14get(), (qy2) ((eo3) this.h).b);
+    }
+
+    public df4() {
+        this.a = new float[16];
+        this.b = new float[16];
+        this.c = new float[16];
+        this.d = new float[16];
+        this.e = new float[16];
+        this.f = new float[4];
+        this.h = new float[4];
     }
 }

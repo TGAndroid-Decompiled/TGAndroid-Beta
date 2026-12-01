@@ -41,7 +41,7 @@ public class VoIPPermissionActivity extends Activity {
                 }
                 requestPermissions(strArr, i);
             } catch (Exception e) {
-                ed4.g(e, true);
+                zd4.g(e, true);
             }
         }
     }
@@ -78,7 +78,7 @@ public class VoIPPermissionActivity extends Activity {
             } else {
                 VoIPPreNotificationService.decline(this, 1);
             }
-            yoc.h(this, new zoc(this, (byte) 2), i);
+            aqc.h(this, new gpc(this, (byte) 5), i);
         } else {
             finish();
         }

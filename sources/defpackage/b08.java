@@ -1,24 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-public final class b08 extends ee9 {
-    public final ueb F;
-
-    public b08(ueb uebVar, Context context, r08 r08Var, Bitmap bitmap, Bitmap bitmap2, tl0 tl0Var) {
-        super(context, r08Var, bitmap, bitmap2, tl0Var);
-        this.F = uebVar;
+import android.view.ViewGroup;
+public final class b08 extends pb9 {
+    @Override
+    public final boolean D(vc9 vc9Var) {
+        return true;
     }
 
     @Override
-    public final void g(w01 w01Var) {
-        int indexOf = w01.a.indexOf(w01Var);
-        int i = indexOf + 1;
-        if (i <= 1) {
-            indexOf = i;
+    public final int b() {
+        return a08.a().size();
+    }
+
+    @Override
+    public final void t(vc9 vc9Var, int i) {
+        qz7 qz7Var = (qz7) vc9Var.a;
+        a08 a08Var = (a08) a08.a().get(i);
+        qz7Var.getClass();
+        qz7Var.setTypeface(a08Var.b());
+        String str = a08Var.c;
+        if (str == null) {
+            str = ue6.N0(a08Var.b);
         }
-        ueb uebVar = this.F;
-        uebVar.a1.b(indexOf);
-        uebVar.s(w01Var);
+        qz7Var.setText(str);
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        qz7 qz7Var = new qz7(viewGroup.getContext());
+        qz7Var.setLayoutParams(new hc9(-1, -2));
+        return new vc9(qz7Var);
     }
 }

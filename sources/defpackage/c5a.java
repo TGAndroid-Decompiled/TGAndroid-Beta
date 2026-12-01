@@ -1,10 +1,12 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class c5a extends TLRPC.Document {
-    public final CharSequence a;
-
-    public c5a(CharSequence charSequence) {
-        this.a = charSequence;
+import android.view.View;
+public final class c5a extends fd3 {
+    @Override
+    public final float A(View view) {
+        if (view instanceof i5a) {
+            return 0.6f;
+        }
+        return 0.0f;
     }
 }

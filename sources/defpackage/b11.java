@@ -1,14 +1,36 @@
 package defpackage;
-public final class b11 extends wt4 implements kt4 {
-    public static final b11 a = new wt4(2, c11.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
+public final class b11 extends h11 {
+    @Override
+    public final float a() {
+        return 1.0f;
+    }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        long longValue = ((Number) obj).longValue();
-        sj1 sj1Var = (sj1) obj2;
-        sj1 sj1Var2 = c11.a;
-        a11 a11Var = sj1Var.g;
-        a11Var.getClass();
-        return new sj1(longValue, sj1Var, a11Var, 0);
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624129;
+    }
+
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMaskBlurer";
+        }
+        return "blitWithMaskBlurer";
     }
 }

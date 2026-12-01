@@ -1,31 +1,20 @@
 package defpackage;
+public abstract class vi2 extends h2 {
+    public static final li4 e;
 
-import java.lang.reflect.Method;
-public final class vi2 {
-    public final byte a;
-    public final Method b;
-
-    public vi2(int i, Method method) {
-        this.a = i;
-        this.b = method;
-        method.setAccessible(true);
+    static {
+        aa4 aa4Var = new aa4(vi2.class, "ChunkOffsetBox.java");
+        e = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof vi2) {
-                vi2 vi2Var = (vi2) obj;
-                if (this.a == vi2Var.a && this.b.getName().equals(vi2Var.b.getName())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.getName().hashCode() + (this.a * 31);
+    public final String toString() {
+        a4d b = aa4.b(e, this, this);
+        rg9.a().getClass();
+        rg9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        i5b i5bVar = (i5b) this;
+        pp1.r(aa4.b(i5b.h, i5bVar, i5bVar));
+        return jm9.k(sb, i5bVar.f.length, "]");
     }
 }

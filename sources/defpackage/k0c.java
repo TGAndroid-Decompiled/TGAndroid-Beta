@@ -1,33 +1,63 @@
 package defpackage;
-public enum k0c extends p0c {
+public enum k0c extends s1c {
     public k0c() {
-        super("CdataSection", 66);
+        super("AttributeValue_unquoted", 39);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        String c;
-        StringBuilder sb = zxbVar.h;
-        String[] strArr = kk1Var.h;
-        char[] cArr = kk1Var.a;
-        int p = kk1Var.p("]]>");
-        if (p != -1) {
-            c = kk1.c(cArr, strArr, kk1Var.e, p);
-            kk1Var.e += p;
-        } else {
-            kk1Var.b();
-            int i = kk1Var.e;
-            c = kk1.c(cArr, strArr, i, kk1Var.c - i);
-            kk1Var.e = kk1Var.c;
+    public final void c(czb czbVar, wk1 wk1Var) {
+        String h = wk1Var.h(s1c.I0);
+        if (h.length() > 0) {
+            czbVar.i.w(h);
         }
-        sb.append(c);
-        if (!kk1Var.k("]]>") && !kk1Var.j()) {
+        char d = wk1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '`') {
+                    nzb nzbVar = s1c.a;
+                    if (d != 65535) {
+                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                            if (d != '&') {
+                                if (d != '\'') {
+                                    switch (d) {
+                                        case '<':
+                                        case '=':
+                                            break;
+                                        case '>':
+                                            czbVar.k();
+                                            czbVar.c = nzbVar;
+                                            return;
+                                        default:
+                                            czbVar.i.v(d);
+                                            return;
+                                    }
+                                }
+                            } else {
+                                int[] c = czbVar.c('>', true);
+                                xyb xybVar = czbVar.i;
+                                if (c != null) {
+                                    xybVar.x(c);
+                                    return;
+                                } else {
+                                    xybVar.v('&');
+                                    return;
+                                }
+                            }
+                        }
+                    } else {
+                        czbVar.l(this);
+                        czbVar.c = nzbVar;
+                        return;
+                    }
+                }
+                czbVar.m(this);
+                czbVar.i.v(d);
+                return;
+            }
+            czbVar.c = s1c.X;
             return;
         }
-        String sb2 = sb.toString();
-        ?? mw5Var = new mw5(5, (byte) 2);
-        mw5Var.e = sb2;
-        zxbVar.g(mw5Var);
-        zxbVar.c = p0c.a;
+        czbVar.m(this);
+        czbVar.i.v((char) 65533);
     }
 }

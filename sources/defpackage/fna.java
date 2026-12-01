@@ -1,10 +1,9 @@
 package defpackage;
 
-import android.content.Context;
-public abstract class fna {
-    public static final boolean a(Context context, String str) {
-        context.getClass();
-        str.getClass();
-        return context.deleteSharedPreferences(str);
+import org.telegram.tgnet.TLRPC;
+public final class fna extends z77 {
+    @Override
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
     }
 }

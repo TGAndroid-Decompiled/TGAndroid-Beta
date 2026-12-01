@@ -1,179 +1,136 @@
 package defpackage;
 
-import android.content.ContentValues;
 import android.content.Context;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.SystemClock;
+import java.io.File;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.webrtc.AudioTrack;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-public final class ps0 implements zac, ce3, fd, NativeLifecycleLock.NativePointerCallable, ga9, se7, sv9, pkb {
-    public final byte a;
+public final class ps0 implements Runnable {
+    public final byte a = 0;
     public final long b;
-    public final Object c;
+    public final int c;
     public final Object d;
+    public final Object e;
+    public final TLObject f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
+    public final Object s;
 
-    public ps0(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
+    public ps0(hd hdVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, File[] fileArr, vsb vsbVar, nu0 nu0Var, p pVar) {
+        this.d = hdVar;
+        this.e = context;
+        this.c = i;
         this.b = j;
-        this.d = obj2;
+        this.f = tL_messages_preparedInlineMessage;
+        this.h = fileArr;
+        this.n = vsbVar;
+        this.r = nu0Var;
+        this.s = pVar;
     }
 
     @Override
-    public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        hl.d3(new us0((ru8) this.c, this.b, tL_chatAdminRights, str, z, (gk3) this.d));
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        boolean z;
-        String str = (String) this.c;
-        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((lg6) this.d).a;
-        Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
-        try {
-            if (rawQuery.getCount() > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            rawQuery.close();
-            long j = this.b;
-            if (!z) {
-                ContentValues contentValues = new ContentValues();
-                contentValues.put("log_source", str);
-                contentValues.put("reason", Integer.valueOf(b));
-                contentValues.put("events_dropped_count", Long.valueOf(j));
-                sQLiteDatabase.insert("log_event_dropped", null, contentValues);
-                return null;
-            }
-            sQLiteDatabase.execSQL(tn8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
-            return null;
-        } catch (Throwable th) {
-            rawQuery.close();
-            throw th;
-        }
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$addTrack$0;
-        lambda$addTrack$0 = ((MediaStream) this.c).lambda$addTrack$0(this.b, (AudioTrack) this.d, j);
-        return lambda$addTrack$0;
-    }
-
-    @Override
-    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((at0) this.c).o0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
-    }
-
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        ProfileActivity profileActivity = (ProfileActivity) this.c;
-        Context context = (Context) this.d;
-        RectF rectF = ProfileActivity.Z6;
-        profileActivity.x2(context, this.b, view, i, f, f2);
-    }
-
-    @Override
-    public final void i(k09 k09Var) {
-        ((kz2) k09Var.get()).d((String) this.c, this.b, (oa0) this.d);
-    }
-
-    @Override
-    public final Object n() {
-        ba0 ba0Var = (ba0) this.c;
-        uv9 uv9Var = (uv9) ba0Var.c;
-        long e = ((yj2) ba0Var.g).e() + this.b;
-        uv9Var.getClass();
-        uv9Var.c(new l02(e, (ta0) this.d));
-        return null;
-    }
-
-    @Override
-    public final boolean r(View view) {
-        return false;
-    }
-
-    @Override
-    public final void u(id idVar, int i) {
+    public final void run() {
+        String h;
+        t75 t75Var;
         byte b = this.a;
-        int i2 = 0;
-        long j = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
+        Object obj = this.s;
+        Object obj2 = this.r;
+        Object obj3 = this.e;
+        Object obj4 = this.n;
+        Object obj5 = this.h;
+        TLObject tLObject = this.f;
+        Object obj6 = this.d;
         switch (b) {
-            case 2:
-                i23 i23Var = (i23) obj2;
-                d51 d51Var = (d51) obj;
-                if (!d51Var.R) {
-                    d51Var.setLoading(true);
-                    TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = new TL_phone.getGroupCallStreamRtmpUrl();
-                    getgroupcallstreamrtmpurl.peer = ef7.s1(i23Var.a).j1(j);
-                    getgroupcallstreamrtmpurl.revoke = true;
-                    ConnectionsManager.getInstance(i23Var.a).sendRequest(getgroupcallstreamrtmpurl, new g23(i23Var, d51Var, (byte) 0));
+            case 0:
+                ((hd) obj6).dismiss();
+                new xs0((Context) obj3, this.c, this.b, (TLRPC.TL_messages_preparedInlineMessage) tLObject, ((File[]) obj5)[0], null, (vsb) obj4, (nu0) obj2, (p) obj).show();
+                return;
+            case 1:
+                x75 x75Var = (x75) obj6;
+                TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj3;
+                TL_wallet.tonConnectRequest tonconnectrequest = (TL_wallet.tonConnectRequest) tLObject;
+                r55 r55Var = (r55) obj5;
+                String str = (String) obj4;
+                byte[] bArr = (byte[]) obj2;
+                tf2 tf2Var = (tf2) obj;
+                x75Var.getClass();
+                try {
+                } catch (Exception e) {
+                    e = e;
+                }
+                try {
+                    JSONObject f = x75.f(r55Var, tonconnectpending.session, str, bArr, tonconnectrequest.body, x75Var.f.getCurrentTime());
+                    r55Var = r55Var;
+                    h = null;
+                    t75Var = new t75(tonconnectpending, tonconnectrequest, f, str, bArr);
+                } catch (Exception e2) {
+                    e = e2;
+                    r55Var = r55Var;
+                    h = x75.h("decode request", e);
+                    t75Var = null;
+                    gl.d3(new pe(x75Var, t75Var, tf2Var, h, this.b, this.c, r55Var, (byte) 1));
+                    return;
+                }
+                gl.d3(new pe(x75Var, t75Var, tf2Var, h, this.b, this.c, r55Var, (byte) 1));
+                return;
+            default:
+                k5 k5Var = (k5) obj5;
+                bz5 bz5Var = (bz5) obj4;
+                Context context = (Context) obj3;
+                e eVar = (e) obj2;
+                TLRPC.Peer peer = (TLRPC.Peer) obj;
+                try {
+                    ((hd) obj6).dismiss();
+                } catch (Exception e3) {
+                    zd4.g(e3, true);
+                }
+                if (tLObject != null) {
+                    TL_phone.joinAsPeers joinaspeers = (TL_phone.joinAsPeers) tLObject;
+                    if (joinaspeers.peers.size() == 1) {
+                        bz5Var.a(fg7.s1(k5Var.a).j1(z77.B1(joinaspeers.peers.get(0))), false, false, false);
+                        return;
+                    }
+                    dz5.y1 = joinaspeers.peers;
+                    long j = this.b;
+                    dz5.A1 = j;
+                    dz5.z1 = SystemClock.elapsedRealtime();
+                    int i = k5Var.a;
+                    dz5.B1 = i;
+                    fg7.s1(i).c4(joinaspeers.chats, false);
+                    fg7.s1(k5Var.a).j4(joinaspeers.users, false);
+                    dz5.A0(context, j, joinaspeers.peers, eVar, this.c, peer, bz5Var);
                     return;
                 }
                 return;
-            case 3:
-                e eVar = (e) obj2;
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                ln1 ln1Var = new ln1(eVar, this.b, twoStepVerificationActivity, (qs0) obj, (byte) 3);
-                twoStepVerificationActivity.a0 = (byte) 1;
-                twoStepVerificationActivity.c0 = ln1Var;
-                twoStepVerificationActivity.w0(new h35(eVar, twoStepVerificationActivity, (byte) 0));
-                return;
-            case 4:
-                lb5 lb5Var = (lb5) obj2;
-                e eVar2 = (e) lb5Var.b2.N().getFragmentStack().get(lb5Var.b2.N().getFragmentStack().size() - 1);
-                ef7.s1(lb5Var.n1.a).k(lb5Var.a1(), (TLRPC.User) obj, null, eVar2, false, new jt(lb5Var, j, (byte) 16), null);
-                return;
-            case 9:
-                sya syaVar = (sya) obj2;
-                m01 g = idVar.g(-1, true, true);
-                g.d();
-                TL_stars.deleteStarGift deletestargift = new TL_stars.deleteStarGift();
-                deletestargift.stargift = (TL_stars.InputSavedStarGift) obj;
-                ConnectionsManager.getInstance(syaVar.a).sendRequest(deletestargift, new za7(syaVar, g, this.b, (byte) 16));
-                return;
-            default:
-                pdb pdbVar = (pdb) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                pdbVar.d.put(Long.valueOf(j), arrayList);
-                int size = arrayList.size();
-                while (i2 < size) {
-                    Object obj3 = arrayList.get(i2);
-                    i2++;
-                    pdbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
-                }
-                pdbVar.j(true);
-                pdbVar.f(true);
-                pdbVar.g(true);
-                idVar.dismiss();
-                pdbVar.y.M = true;
-                return;
         }
     }
 
-    public ps0(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
+    public ps0(hd hdVar, TLObject tLObject, k5 k5Var, bz5 bz5Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
+        this.d = hdVar;
+        this.f = tLObject;
+        this.h = k5Var;
+        this.n = bz5Var;
         this.b = j;
+        this.e = context;
+        this.r = eVar;
+        this.c = i;
+        this.s = peer;
     }
 
-    @Override
-    public final void m(View view, float f, float f2) {
+    public ps0(x75 x75Var, TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, r55 r55Var, String str, byte[] bArr, tf2 tf2Var, long j, int i) {
+        this.d = x75Var;
+        this.e = tonconnectpending;
+        this.f = tonconnectrequest;
+        this.h = r55Var;
+        this.n = str;
+        this.r = bArr;
+        this.s = tf2Var;
+        this.b = j;
+        this.c = i;
     }
 }

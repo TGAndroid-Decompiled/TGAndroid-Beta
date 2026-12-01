@@ -1,50 +1,43 @@
 package defpackage;
-public final class xwe implements k3f {
-    public static final xwe b = new xwe((byte) 0);
-    public final byte a;
 
-    public xwe(byte b2) {
-        this.a = b2;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class xwe extends obf {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
+
+    public xwe(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
     @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return uwe.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    public final void a(daf dafVar, daf dafVar2) {
+        this.b.lazySet(dafVar, dafVar2);
     }
 
     @Override
-    public final y5f zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!uwe.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (y5f) uwe.f(cls.asSubclass(uwe.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    public final void b(daf dafVar, Thread thread) {
+        this.a.lazySet(dafVar, thread);
+    }
+
+    @Override
+    public final boolean c(dff dffVar, lme lmeVar, lme lmeVar2) {
+        return xcf.a(this.d, dffVar, lmeVar, lmeVar2);
+    }
+
+    @Override
+    public final boolean d(dff dffVar, Object obj, Object obj2) {
+        return xcf.a(this.e, dffVar, obj, obj2);
+    }
+
+    @Override
+    public final boolean e(dff dffVar, daf dafVar, daf dafVar2) {
+        return xcf.a(this.c, dffVar, dafVar, dafVar2);
     }
 }

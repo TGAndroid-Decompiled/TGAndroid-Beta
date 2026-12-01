@@ -1,8 +1,14 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
-public interface ooa {
-    void a(Canvas canvas, RectF rectF, RecyclerView recyclerView);
+import android.content.SharedPreferences;
+import java.util.LinkedHashSet;
+public final class ooa {
+    public final SharedPreferences a;
+    public final LinkedHashSet b;
+
+    public ooa(SharedPreferences sharedPreferences, LinkedHashSet linkedHashSet) {
+        sharedPreferences.getClass();
+        this.a = sharedPreferences;
+        this.b = linkedHashSet;
+    }
 }

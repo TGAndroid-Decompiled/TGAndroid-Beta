@@ -1,51 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class t92 extends d6 {
-    public final Context a;
-    public final ca2 b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class t92 extends gm {
+    public final Bitmap a;
 
-    public t92(ca2 ca2Var, Context context) {
-        this.b = ca2Var;
-        this.a = context;
+    public t92(u92 u92Var) {
+        super(-1L, (Paint.FontMetricsInt) null);
+        Bitmap createBitmap = Bitmap.createBitmap(gl.M(24.0f), gl.M(24.0f), Bitmap.Config.ARGB_8888);
+        this.a = createBitmap;
+        Drawable mutate = u92Var.getParentActivity().getResources().getDrawable(2131232778).mutate();
+        mutate.setBounds(0, 0, gl.M(24.0f), gl.M(24.0f));
+        mutate.draw(new Canvas(createBitmap));
     }
 
     @Override
-    public final void b(int i) {
-        int i2;
-        int i3;
-        ca2 ca2Var = this.b;
-        if (i == -1) {
-            ca2Var.finishFragment();
-        } else if (i == 1) {
-            fpa fpaVar = ca2Var.r;
-            if (fpaVar == null || !fpaVar.y.f) {
-                String K = gd2.K(ca2Var.Y, false);
-                if (ca2Var.W && !TextUtils.isEmpty(K)) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ca2Var.getResourceProvider(), this.a);
-                    if (ca2Var.b0) {
-                        i2 = 2131748448;
-                    } else {
-                        i2 = 2131748446;
-                    }
-                    String M0 = xd6.M0(i2, null);
-                    id idVar = alertDialog$Builder.a;
-                    idVar.S = M0;
-                    if (ca2Var.b0) {
-                        i3 = 2131748449;
-                    } else {
-                        i3 = 2131748447;
-                    }
-                    idVar.U = hl.T2(xd6.a0(null, null, i3, uv6.p(ca2Var.getMessagesController().N2, "/", K, new StringBuilder())));
-                    alertDialog$Builder.j(xd6.M0(2131751728, null), new ce1(this, (byte) 21));
-                    alertDialog$Builder.g(xd6.M0(2131752562, null), null);
-                    ca2Var.showDialog(idVar);
-                    return;
-                }
-                ca2Var.d0();
-            }
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.save();
+        canvas.translate(f, ((i3 + i5) / 2.0f) - gl.M(12.0f));
+        float f2 = this.extraScale;
+        canvas.scale(f2, f2, f + gl.M(12.0f), gl.M(12.0f));
+        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return gl.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

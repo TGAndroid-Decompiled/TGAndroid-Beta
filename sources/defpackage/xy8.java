@@ -1,72 +1,320 @@
 package defpackage;
 
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RecordingCanvas;
 import android.graphics.RectF;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class xy8 {
-    public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final mm f;
-    public final mm g;
-    public final mm h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.view.View;
+public final class xy8 implements yy8 {
+    public final float f;
+    public final Paint i;
+    public final RectF j;
+    public final zy8 k;
+    public final Paint a = new Paint(1);
+    public final RenderNode b = new RenderNode("render");
+    public final RenderNode c = new RenderNode("effectNotch");
+    public final RenderNode d = new RenderNode("effect");
+    public final RenderNode e = new RenderNode("blur");
+    public final RectF g = new RectF();
+    public final RectF h = new RectF();
 
-    public xy8(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        rb0 rb0Var = new rb0((trb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        v43 v43Var = v43.h;
-        this.f = new mm(420L, profileStoriesView, v43Var);
-        this.g = new mm(420L, profileStoriesView, v43Var);
-        this.h = new mm(420L, profileStoriesView, v43Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.q0(hl.M(200.0f));
-        imageReceiver.p0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.I();
-        }
-        g35[] g35VarArr = pab.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject b2 = ef7.s1(imageReceiver.d).b2(storyItem.dialogId);
-            rb0Var.k(b2);
-            imageReceiver.U(b2, rb0Var, null);
+    public xy8(zy8 zy8Var, float f) {
+        BlendMode blendMode;
+        this.k = zy8Var;
+        Paint paint = new Paint();
+        this.i = paint;
+        this.j = new RectF();
+        this.f = f;
+        paint.setColor(-16777216);
+        blendMode = BlendMode.SRC_IN;
+        paint.setBlendMode(blendMode);
+    }
+
+    @Override
+    public final void a(float f) {
+        RenderNode renderNode = this.d;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        this.c.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        this.a.setColorFilter(new ColorMatrixColorFilter(new float[]{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 51.0f, -6375.0f}));
+    }
+
+    @Override
+    public final void b(float f) {
+        Shader.TileMode tileMode;
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        RenderNode renderNode = this.e;
+        if (i == 0) {
+            renderNode.setRenderEffect(null);
             return;
         }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.Z(mp5.c(zc4.x(document.thumbs, hl.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, lp5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
-                return;
+        float f2 = (f * this.k.d) / this.f;
+        tileMode = Shader.TileMode.DECAL;
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
+    }
+
+    @Override
+    public final void c(a38 a38Var, Canvas canvas) {
+        Paint paint;
+        float S1;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        Paint paint2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        Path path5;
+        Path path6;
+        Path path7;
+        Path path8;
+        Path path9;
+        Path path10;
+        Path path11;
+        Path path12;
+        Path path13;
+        Path path14;
+        Path path15;
+        Path path16;
+        Path path17;
+        Path path18;
+        Path path19;
+        Path path20;
+        Path path21;
+        Path path22;
+        Path path23;
+        Path path24;
+        zy8 zy8Var = this.k;
+        Paint paint3 = zy8Var.a;
+        if (!canvas.isHardwareAccelerated()) {
+            return;
+        }
+        RectF rectF = this.g;
+        rectF.set(0.0f, 0.0f, zy8Var.getWidth(), zy8Var.getHeight());
+        int childCount = zy8Var.getChildCount();
+        RectF rectF2 = this.j;
+        if (childCount > 0) {
+            View childAt = zy8Var.getChildAt(0);
+            float scaleX = childAt.getScaleX() * childAt.getWidth();
+            float scaleY = childAt.getScaleY() * childAt.getHeight();
+            float x = childAt.getX();
+            float y = childAt.getY();
+            rectF2.set(x, y, scaleX + x, scaleY + y);
+            vq7 vq7Var = zy8Var.n;
+            if (vq7Var != null) {
+                rectF2.union(vq7Var.e);
             }
-            photo = messageMedia.photo;
+            rectF2.inset(-gl.M(20.0f), -gl.M(20.0f));
+            rectF2.intersect(rectF);
+            rectF2.top = 0.0f;
         } else {
-            photo = null;
+            rectF2.set(rectF);
         }
-        if (photo != null && (arrayList = photo.sizes) != null) {
-            imageReceiver.Y(null, null, mp5.i(zc4.x(arrayList, hl.M(25.0f), false, null, true), photo), "25_25", null, null, lp5.i(photo.sizes), 0L, null, storyItem, 0);
+        rectF2.bottom += gl.M(32.0f);
+        int ceil = (int) Math.ceil(rectF2.width());
+        int ceil2 = (int) Math.ceil(rectF2.height());
+        float f5 = rectF2.left;
+        float f6 = rectF2.top;
+        this.b.setPosition(0, 0, ceil, ceil2);
+        this.e.setPosition(0, 0, ceil, ceil2);
+        this.d.setPosition(0, 0, ceil, ceil2);
+        this.c.setPosition(0, 0, ceil, ceil2);
+        float f7 = ceil;
+        float f8 = ceil2;
+        rectF2.set(0.0f, 0.0f, f7, f8);
+        RecordingCanvas beginRecording = this.b.beginRecording();
+        float f9 = -f5;
+        float f10 = -f6;
+        beginRecording.translate(f9, f10);
+        int y1 = (int) ((1.0f - gl.y1(zy8Var.e, 0.5f, 1.0f)) * 255.0f);
+        int b = xye.b(y1, 0, 255);
+        ((zy8) a38Var.b).b(beginRecording);
+        this.b.endRecording();
+        float f11 = this.f;
+        float A = nf4.A(f11, 1.0f, 2.0f, m00.x(zy8Var.f, 0.5f, f11, (f11 / 4.0f) + 1.0f));
+        RecordingCanvas beginRecording2 = this.e.beginRecording();
+        float f12 = 1.0f / A;
+        beginRecording2.scale(f12, f12, 0.0f, 0.0f);
+        beginRecording2.drawRenderNode(this.b);
+        this.e.endRecording();
+        float f13 = f11 + 2.0f;
+        RecordingCanvas beginRecording3 = this.d.beginRecording();
+        float f14 = 1.0f / f13;
+        beginRecording3.scale(f14, f14, 0.0f, 0.0f);
+        Paint paint4 = this.i;
+        if (b < 255) {
+            beginRecording3.saveLayer(rectF2, null);
+            beginRecording3.drawRenderNode(this.b);
+            beginRecording3.drawRect(rectF2, paint4);
+            beginRecording3.restore();
+        }
+        float M = gl.M(7.0f) * f13;
+        float f15 = zy8Var.e;
+        if (f15 < 0.5f) {
+            paint = paint4;
+            S1 = gl.S1(0.0f, M, f15 / 0.5f);
         } else {
-            imageReceiver.f();
+            paint = paint4;
+            S1 = gl.S1(M, 0.0f, (f15 - 0.5f) / 0.5f);
         }
+        float f16 = S1;
+        if (zy8Var.getChildCount() > 0) {
+            View childAt2 = zy8Var.getChildAt(0);
+            float scaleX2 = (((childAt2.getScaleX() * childAt2.getWidth()) / 2.0f) + childAt2.getX()) - f5;
+            float scaleY2 = ((((childAt2.getScaleY() * childAt2.getHeight()) / 2.0f) + childAt2.getY()) + gl.M(32.0f)) - f6;
+            float scaleX3 = childAt2.getScaleX() * (childAt2.getWidth() / 2.0f);
+            path19 = zy8Var.b;
+            path19.rewind();
+            path20 = zy8Var.b;
+            f2 = f16;
+            f = f13;
+            float f17 = scaleY2 - (0.70710677f * scaleX3);
+            path20.moveTo(scaleX2 - scaleX3, f17);
+            path21 = zy8Var.b;
+            path21.lineTo(scaleX2, (scaleY2 - scaleX3) - (0.25f * f2));
+            path22 = zy8Var.b;
+            path22.lineTo(scaleX2 + scaleX3, f17);
+            path23 = zy8Var.b;
+            path23.close();
+            path24 = zy8Var.b;
+            beginRecording3.drawPath(path24, paint3);
+        } else {
+            f = f13;
+            f2 = f16;
+        }
+        if (b > 0) {
+            if (b != 255) {
+                beginRecording3.saveLayerAlpha(rectF2, b);
+            }
+            beginRecording3.drawRenderNode(this.b);
+            if (b != 255) {
+                beginRecording3.restore();
+            }
+        }
+        this.d.endRecording();
+        RecordingCanvas beginRecording4 = this.c.beginRecording();
+        beginRecording4.scale(f14, f14, 0.0f, 0.0f);
+        if (zy8Var.n != null) {
+            beginRecording4.translate(f9, f10);
+            beginRecording4.translate(0.0f, gl.M(32.0f));
+            vq7 vq7Var2 = zy8Var.n;
+            if (vq7Var2.c) {
+                float min = Math.min(vq7Var2.e.width(), zy8Var.n.e.height()) / 2.0f;
+                RectF rectF3 = zy8Var.n.e;
+                float width = rectF3.bottom - (rectF3.width() / 2.0f);
+                beginRecording4.drawCircle(zy8Var.n.e.centerX(), width, min, paint3);
+                path13 = zy8Var.b;
+                path13.rewind();
+                path14 = zy8Var.b;
+                float f18 = f2 / 2.0f;
+                path14.moveTo(zy8Var.n.e.centerX() - f18, width);
+                path15 = zy8Var.b;
+                path15.lineTo(zy8Var.n.e.centerX(), min + width + f2);
+                path16 = zy8Var.b;
+                path16.lineTo(zy8Var.n.e.centerX() + f18, width);
+                path17 = zy8Var.b;
+                path17.close();
+                path18 = zy8Var.b;
+                beginRecording4.drawPath(path18, paint3);
+            } else if (vq7Var2.b) {
+                beginRecording4.drawPath(vq7Var2.d, paint3);
+            } else {
+                float max = Math.max(vq7Var2.e.width(), zy8Var.n.e.height()) / 2.0f;
+                RectF rectF4 = zy8Var.n.e;
+                RectF rectF5 = this.h;
+                rectF5.set(rectF4);
+                beginRecording4.drawRoundRect(rectF5, max, max, paint3);
+                path7 = zy8Var.b;
+                path7.rewind();
+                path8 = zy8Var.b;
+                float f19 = f2 / 2.0f;
+                path8.moveTo(rectF5.centerX() - f19, rectF5.bottom);
+                path9 = zy8Var.b;
+                path9.lineTo(rectF5.centerX(), rectF5.bottom + f2);
+                path10 = zy8Var.b;
+                path10.lineTo(rectF5.centerX() + f19, rectF5.bottom);
+                path11 = zy8Var.b;
+                path11.close();
+                path12 = zy8Var.b;
+                beginRecording4.drawPath(path12, paint3);
+            }
+            f3 = f7;
+            f4 = A;
+            paint2 = paint;
+        } else {
+            f3 = f7;
+            f4 = A;
+            paint2 = paint;
+            beginRecording4.drawRect(0.0f, 0.0f, f3, gl.M(32.0f), paint3);
+            path = zy8Var.b;
+            path.rewind();
+            path2 = zy8Var.b;
+            path2.moveTo((f3 - f2) / 2.0f, gl.M(32.0f));
+            path3 = zy8Var.b;
+            path3.lineTo(f3 / 2.0f, gl.M(32.0f) + f2);
+            path4 = zy8Var.b;
+            path4.lineTo((f3 + f2) / 2.0f, gl.M(32.0f));
+            path5 = zy8Var.b;
+            path5.close();
+            path6 = zy8Var.b;
+            beginRecording4.drawPath(path6, paint3);
+        }
+        this.c.endRecording();
+        canvas.save();
+        canvas.translate(f5, f6 - gl.M(32.0f));
+        vq7 vq7Var3 = zy8Var.n;
+        if (vq7Var3 != null) {
+            canvas.clipRect(0.0f, vq7Var3.e.top, f3, f8);
+        }
+        Paint paint5 = this.a;
+        canvas.saveLayer(rectF2, paint5);
+        float f20 = f;
+        canvas.scale(f20, f20);
+        canvas.drawRenderNode(this.c);
+        canvas.drawRenderNode(this.d);
+        canvas.restore();
+        int b2 = xye.b((y1 * 3) / 4, 0, 255);
+        if (b2 < 255) {
+            canvas.saveLayer(rectF2, null);
+            if (zy8Var.f != 0.0f) {
+                canvas.saveLayer(rectF2, paint5);
+                canvas.scale(f4, f4);
+                canvas.drawRenderNode(this.e);
+                canvas.restore();
+            } else {
+                canvas.drawRenderNode(this.b);
+            }
+            canvas.drawRect(rectF2, paint2);
+            canvas.restore();
+        }
+        if (b2 > 0) {
+            if (b2 != 255) {
+                canvas.saveLayerAlpha(rectF2, b2);
+            }
+            if (zy8Var.f != 0.0f) {
+                canvas.saveLayer(rectF2, paint5);
+                canvas.scale(f4, f4);
+                canvas.drawRenderNode(this.e);
+                canvas.restore();
+            } else {
+                canvas.drawRenderNode(this.b);
+            }
+            if (b2 != 255) {
+                canvas.restore();
+            }
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void d(int i, int i2) {
     }
 }

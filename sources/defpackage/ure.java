@@ -1,15 +1,5 @@
 package defpackage;
-public abstract class ure {
-    public final byte a = 1;
 
-    public abstract Object d();
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return d().toString();
-            default:
-                return super.toString();
-        }
-    }
+import android.os.IInterface;
+public interface ure extends IInterface {
 }

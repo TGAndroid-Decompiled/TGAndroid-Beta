@@ -2,155 +2,206 @@ package defpackage;
 
 import android.app.Activity;
 import android.content.Context;
-import android.text.TextUtils;
-import android.widget.Toast;
-import java.io.File;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.c;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.o;
-public final class qt implements RequestDelegate {
-    public final byte a = 6;
-    public final int b;
+import org.telegram.ui.ProfileActivity;
+public final class qt implements Runnable {
+    public final byte a;
+    public final Object b;
     public final Object c;
-    public final Object d;
+    public final int d;
     public final Object e;
     public final Object f;
-    public final Object g;
+    public final Object h;
+    public final Object n;
 
-    public qt(int i, boolean[] zArr, File file, TL_phone.setCallRating setcallrating, ArrayList arrayList, Activity activity) {
-        this.b = i;
-        this.c = zArr;
-        this.d = file;
-        this.e = setcallrating;
-        this.f = arrayList;
-        this.g = activity;
+    public qt(hd hdVar, x01 x01Var, TLObject tLObject, int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
+        this.a = (byte) 8;
+        this.e = hdVar;
+        this.f = x01Var;
+        this.c = tLObject;
+        this.d = i;
+        this.b = activity;
+        this.h = tL_inputGroupCallSlug;
+        this.n = tL_error;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.g;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
-        switch (b) {
-            case 0:
-                hl.d3(new rt((o) obj5, this.b, (vt) obj4, tLObject, (String) obj3, (pt) obj2, (TLRPC.TL_messages_getWebPage) obj, (byte) 0));
-                return;
-            case 1:
-                hl.d3(new rt(tLObject, (id) obj5, (Context) obj4, this.b, (TL_phone.exportGroupCallInvite) obj3, (trb) obj2, (ie5) obj));
-                return;
-            case 2:
-                String str = LaunchActivity.C1;
-                hl.d3(new rt((LaunchActivity) obj5, tLObject, this.b, (gk3) obj4, (e) obj2, (TLRPC.User) obj, (String) obj3));
-                return;
-            case 3:
-                hl.d3(new l84(tLObject, (e) obj5, (TLRPC.TL_inputStorePaymentPremiumSubscription) obj4, (gp8) obj3, (tod) obj2, this.b, tL_error, (TLRPC.TL_payments_canPurchaseStore) obj));
-                return;
-            case 4:
-                Context context = (Context) obj5;
-                trb trbVar = (trb) obj4;
-                byte[] bArr = (byte[]) obj3;
-                e eVar = (e) obj2;
-                fp9 fp9Var = (fp9) obj;
-                if (tLObject != null) {
-                    if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-                        hl.d3(new ib7((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, context, trbVar, bArr, eVar, fp9Var, (byte) 26));
-                        return;
-                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
-                        hl.e3(new ve9(eVar, context, trbVar, fp9Var, (byte) 0), 200L);
-                        return;
-                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                        hl.e3(new o69(eVar, i, fp9Var, (byte) 1), 200L);
-                        return;
-                    } else {
-                        return;
-                    }
-                } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    hl.e3(new ve9(eVar, context, trbVar, fp9Var, (byte) 1), 200L);
-                    return;
-                } else {
-                    return;
-                }
-            case 5:
-                hl.d3(new rt((kba) obj5, tLObject, (TLRPC.InputFile) obj4, (TLRPC.TL_inputMediaUploadedDocument) obj2, (vaa) obj, this.b, (String) obj3, (byte) 17));
-                return;
-            default:
-                boolean[] zArr = (boolean[]) obj5;
-                File file = (File) obj4;
-                TL_phone.setCallRating setcallrating = (TL_phone.setCallRating) obj3;
-                ArrayList arrayList = (ArrayList) obj2;
-                Activity activity = (Activity) obj;
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    ef7.s1(i).Y3((TLRPC.TL_updates) tLObject, false);
-                }
-                if (zArr[0] && file.exists() && setcallrating.rating < 4) {
-                    kba.S(k5.a(wec.t0), file.getAbsolutePath(), file.getAbsolutePath(), null, TextUtils.join(" ", arrayList), "text/plain", 4244000L, null, null, null, null, true, null, null);
-                    Toast.makeText(activity, xd6.M0(2131752575, null), 1).show();
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qt.run():void");
     }
 
-    public qt(id idVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, trb trbVar, ie5 ie5Var) {
-        this.c = idVar;
-        this.d = context;
-        this.b = i;
-        this.e = exportgroupcallinvite;
-        this.f = trbVar;
-        this.g = ie5Var;
+    public qt(hd hdVar, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet) {
+        this.a = (byte) 18;
+        this.e = hdVar;
+        this.c = tLObject;
+        this.d = i;
+        this.f = document;
+        this.b = tL_error;
+        this.h = obj;
+        this.n = tL_stickers_addStickerToSet;
     }
 
-    public qt(kba kbaVar, TLRPC.InputFile inputFile, TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument, vaa vaaVar, int i, String str) {
-        this.c = kbaVar;
-        this.d = inputFile;
-        this.f = tL_inputMediaUploadedDocument;
-        this.g = vaaVar;
-        this.b = i;
-        this.e = str;
+    public qt(cw0 cw0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, yv0 yv0Var, aw0 aw0Var) {
+        this.a = (byte) 1;
+        this.e = cw0Var;
+        this.b = str;
+        this.c = tLObject;
+        this.f = tL_error;
+        this.d = i;
+        this.h = yv0Var;
+        this.n = aw0Var;
     }
 
-    public qt(Context context, trb trbVar, byte[] bArr, e eVar, fp9 fp9Var, int i) {
+    public qt(fk6 fk6Var, String str, ri0 ri0Var, List list, String str2, String str3, int i) {
+        this.a = (byte) 13;
+        this.e = fk6Var;
+        this.b = str;
+        this.f = ri0Var;
+        this.c = list;
+        this.h = str2;
+        this.n = str3;
+        this.d = i;
+    }
+
+    public qt(r47 r47Var, int i, ArrayList arrayList, fl6 fl6Var, TLRPC.TL_error tL_error, TLObject tLObject, fg7 fg7Var) {
+        this.a = (byte) 14;
+        this.e = r47Var;
+        this.d = i;
+        this.f = arrayList;
+        this.b = fl6Var;
+        this.h = tL_error;
+        this.c = tLObject;
+        this.n = fg7Var;
+    }
+
+    public qt(gr7 gr7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
+        this.a = b;
+        this.e = gr7Var;
+        this.c = tLObject;
+        this.f = obj;
+        this.h = tLObject2;
+        this.n = obj2;
+        this.d = i;
+        this.b = str;
+    }
+
+    public qt(yka ykaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, vsb vsbVar, e eVar) {
+        this.a = (byte) 16;
+        this.e = ykaVar;
+        this.d = i;
+        this.b = str;
+        this.f = tL_starGiftCollection;
         this.c = context;
-        this.d = trbVar;
-        this.e = bArr;
-        this.f = eVar;
-        this.g = fp9Var;
-        this.b = i;
+        this.h = vsbVar;
+        this.n = eVar;
     }
 
-    public qt(e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, gp8 gp8Var, tod todVar, int i, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
-        this.c = eVar;
-        this.d = tL_inputStorePaymentPremiumSubscription;
-        this.e = gp8Var;
-        this.f = todVar;
-        this.b = i;
-        this.g = tL_payments_canPurchaseStore;
+    public qt(Object obj, int i, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.d = i;
+        this.f = obj2;
+        this.c = obj3;
+        this.b = obj4;
+        this.h = obj5;
+        this.n = obj6;
     }
 
-    public qt(o oVar, int i, vt vtVar, String str, pt ptVar, TLRPC.TL_messages_getWebPage tL_messages_getWebPage) {
-        this.c = oVar;
-        this.b = i;
-        this.d = vtVar;
-        this.e = str;
-        this.f = ptVar;
-        this.g = tL_messages_getWebPage;
+    public qt(Object obj, Object obj2, int i, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.f = obj2;
+        this.d = i;
+        this.c = obj3;
+        this.b = obj4;
+        this.h = obj5;
+        this.n = obj6;
     }
 
-    public qt(LaunchActivity launchActivity, int i, gk3 gk3Var, e eVar, TLRPC.User user, String str) {
-        this.c = launchActivity;
-        this.b = i;
-        this.d = gk3Var;
-        this.f = eVar;
-        this.g = user;
-        this.e = str;
+    public qt(TLObject tLObject, hd hdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, vsb vsbVar, gf5 gf5Var) {
+        this.a = (byte) 2;
+        this.c = tLObject;
+        this.e = hdVar;
+        this.f = context;
+        this.d = i;
+        this.b = exportgroupcallinvite;
+        this.h = vsbVar;
+        this.n = gf5Var;
+    }
+
+    public qt(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, co1 co1Var) {
+        this.a = (byte) 5;
+        this.e = tL_error;
+        this.c = tLObject;
+        this.f = arrayList;
+        this.d = i;
+        this.b = atomicInteger;
+        this.h = arrayList2;
+        this.n = co1Var;
+    }
+
+    public qt(c cVar, xsc xscVar, l25 l25Var, ArrayList arrayList, ArrayList arrayList2, int i, rsc rscVar) {
+        this.a = (byte) 4;
+        this.e = cVar;
+        this.f = xscVar;
+        this.c = l25Var;
+        this.b = arrayList;
+        this.h = arrayList2;
+        this.d = i;
+        this.n = rscVar;
+    }
+
+    public qt(LaunchActivity launchActivity, TLObject tLObject, int i, yk3 yk3Var, e eVar, TLRPC.User user, String str) {
+        this.a = (byte) 10;
+        this.e = launchActivity;
+        this.c = tLObject;
+        this.d = i;
+        this.f = yk3Var;
+        this.h = eVar;
+        this.n = user;
+        this.b = str;
+    }
+
+    public qt(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, hd hdVar, tj5 tj5Var, String str) {
+        this.a = (byte) 12;
+        this.e = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.d = i;
+        this.h = hdVar;
+        this.n = tj5Var;
+        this.b = str;
+    }
+
+    public qt(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, tj5 tj5Var, int i, String str) {
+        this.a = (byte) 11;
+        this.e = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.h = tL_inputInvoiceSlug;
+        this.n = tj5Var;
+        this.d = i;
+        this.b = str;
+    }
+
+    public qt(ProfileActivity profileActivity, View view, String str, int i, boolean[] zArr, String[] strArr, String str2) {
+        this.a = (byte) 15;
+        this.e = profileActivity;
+        this.f = view;
+        this.b = str;
+        this.d = i;
+        this.c = zArr;
+        this.h = strArr;
+        this.n = str2;
     }
 }

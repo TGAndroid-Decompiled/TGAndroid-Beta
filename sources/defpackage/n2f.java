@@ -1,9 +1,13 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.SharedPreferences;
 public abstract class n2f {
-    public static boolean a(char c) {
-        if (c != ' ' && c != '\t' && c != '\n' && c != '\r' && c != '\f') {
-            return false;
+    public static SharedPreferences a(Context context) {
+        Context applicationContext = context.getApplicationContext();
+        if (applicationContext != null) {
+            context = applicationContext;
         }
-        return true;
+        return context.getSharedPreferences("com.google.firebase.messaging", 0);
     }
 }

@@ -1,80 +1,147 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class ucc extends TextView {
-    public boolean a;
-    public final mm b;
-    public mi2 c;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+import java.util.List;
+public final class ucc extends l7f {
+    public static final Class a;
+    public static final Constructor b;
+    public static final Method c;
+    public static final Method d;
 
-    public ucc(Activity activity) {
-        super(activity);
-        this.b = new mm(this, 0L, 350L, v43.h);
+    static {
+        Class<?> cls;
+        Method method;
+        Method method2;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            Class<?> cls2 = Integer.TYPE;
+            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e) {
+            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
+            cls = null;
+            method = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.a = z;
-        boolean z3 = true;
-        if (!z2) {
-            this.b.f(z, true);
-        }
-        if (!isPressed() && !z) {
-            z3 = false;
-        }
-        super.setPressed(z3);
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d > 0.0f) {
-            if (d < 1.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-                float f = 1.0f - (0.2f * d);
-                canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-                canvas2.translate(0.0f, hl.M(-12.0f) * d);
-                super.onDraw(canvas2);
-                canvas2.restore();
-            } else {
-                canvas2 = canvas;
-            }
-            if (this.c == null) {
-                mi2 mi2Var = new mi2(hl.M(16.0f), hl.M(2.0f), getCurrentTextColor());
-                this.c = mi2Var;
-                mi2Var.setCallback(this);
-            }
-            this.c.b(getCurrentTextColor());
-            float f2 = 1.0f - d;
-            this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (hl.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * hl.M(12.0f))));
-            this.c.setAlpha((int) (d * 255.0f));
-            this.c.draw(canvas2);
-            invalidate();
-            return;
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        boolean z2;
-        if (!z && !this.a) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        super.setPressed(z2);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.c != drawable && !super.verifyDrawable(drawable)) {
+    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
+        try {
+            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
             return false;
         }
-        return true;
+    }
+
+    public static Typeface g(Object obj) {
+        try {
+            Object newInstance = Array.newInstance(a, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) d.invoke(null, newInstance);
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return null;
+        }
+    }
+
+    @Override
+    public final Typeface a(Context context, bq4 bq4Var, Resources resources, int i) {
+        Object obj;
+        cq4[] cq4VarArr;
+        MappedByteBuffer mappedByteBuffer;
+        try {
+            obj = b.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            for (cq4 cq4Var : bq4Var.a) {
+                int i2 = cq4Var.f;
+                File c2 = o7f.c(context);
+                if (c2 != null) {
+                    try {
+                        if (o7f.a(c2, resources, i2)) {
+                            try {
+                                FileInputStream fileInputStream = new FileInputStream(c2);
+                                try {
+                                    FileChannel channel = fileInputStream.getChannel();
+                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+                                    fileInputStream.close();
+                                } finally {
+                                    break;
+                                }
+                            } catch (IOException unused2) {
+                                mappedByteBuffer = null;
+                            }
+                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, cq4Var.e, cq4Var.b, cq4Var.c)) {
+                            }
+                        }
+                    } finally {
+                        c2.delete();
+                    }
+                }
+                mappedByteBuffer = null;
+                if (mappedByteBuffer != null) {
+                }
+            }
+            return g(obj);
+        }
+        return null;
+    }
+
+    @Override
+    public final Typeface b(Context context, fq4[] fq4VarArr, int i) {
+        Object obj;
+        try {
+            obj = b.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            int i2 = 0;
+            rqa rqaVar = new rqa(0);
+            int length = fq4VarArr.length;
+            while (true) {
+                if (i2 < length) {
+                    fq4 fq4Var = fq4VarArr[i2];
+                    Uri uri = fq4Var.a;
+                    ByteBuffer byteBuffer = (ByteBuffer) rqaVar.get(uri);
+                    if (byteBuffer == null) {
+                        byteBuffer = o7f.d(context, uri);
+                        rqaVar.put(uri, byteBuffer);
+                    }
+                    if (byteBuffer == null || !f(obj, byteBuffer, fq4Var.b, fq4Var.c, fq4Var.d)) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    Typeface g = g(obj);
+                    if (g != null) {
+                        return Typeface.create(g, i);
+                    }
+                }
+            }
+        }
+        return null;
     }
 }

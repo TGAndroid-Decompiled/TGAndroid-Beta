@@ -1,27 +1,30 @@
 package defpackage;
+public final class dw5 implements Runnable {
+    public final byte a;
+    public final l7 b;
 
-import android.view.View;
-import android.view.ViewGroup;
-public final class dw5 extends m8 {
-    public final ViewGroup o;
-    public final jw5 p;
-
-    public dw5(jw5 jw5Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.p = jw5Var;
-        this.o = viewGroup;
+    public dw5(l7 l7Var, byte b) {
+        this.a = b;
+        this.b = l7Var;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.o;
-        jw5 jw5Var = this.p;
-        jw5Var.w(viewGroup);
-        Runnable runnable = jw5Var.p;
-        if (runnable != null) {
-            runnable.run();
-            jw5Var.p = null;
+    public final void run() {
+        byte b = this.a;
+        l7 l7Var = this.b;
+        switch (b) {
+            case 0:
+                gl.F3(l7Var);
+                return;
+            case 1:
+                gl.F3(l7Var);
+                return;
+            case 2:
+                gl.F3(l7Var);
+                return;
+            default:
+                gl.F3(l7Var);
+                return;
         }
     }
 }

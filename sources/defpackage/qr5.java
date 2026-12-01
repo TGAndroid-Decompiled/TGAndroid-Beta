@@ -1,33 +1,62 @@
 package defpackage;
-public final class qr5 extends sq5 {
-    public final br5 c;
 
-    public qr5(br5 br5Var) {
-        this.c = br5Var;
+import java.io.Serializable;
+public final class qr5 implements Serializable {
+    public static final qr5 c = new qr5(0, new long[0]);
+    public final long[] a;
+    public final int b;
+
+    public qr5(int i, long[] jArr) {
+        this.a = jArr;
+        this.b = i;
     }
 
-    @Override
-    public final Object get(int i) {
-        br5 br5Var = this.c;
-        switch (br5Var.d) {
-            case 0:
-                zt7 zt7Var = ((ed9) br5Var.e).e;
-                u0f.j(i, zt7Var.c);
-                return new yt7(zt7Var, i);
-            default:
-                zt7 zt7Var2 = ((ed9) br5Var.e).e;
-                u0f.j(i, zt7Var2.c);
-                return zt7Var2.a[i];
+    public final long a(int i) {
+        u1f.j(i, this.b);
+        return this.a[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof qr5) {
+                qr5 qr5Var = (qr5) obj;
+                int i = qr5Var.b;
+                int i2 = this.b;
+                if (i2 == i) {
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        if (a(i3) == qr5Var.a(i3)) {
+                        }
+                    }
+                    return true;
+                }
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final boolean m() {
-        return this.c.m();
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + pye.b(this.a[i2]);
+        }
+        return i;
     }
 
-    @Override
-    public final int size() {
-        return this.c.size();
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        long[] jArr = this.a;
+        sb.append(jArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(jArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

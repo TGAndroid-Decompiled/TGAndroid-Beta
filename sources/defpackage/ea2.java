@@ -1,41 +1,45 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class ea2 implements rp5 {
-    public boolean a;
-    public final a41 b;
-    public final c41 c;
+import org.telegram.tgnet.TLRPC;
+public final class ea2 extends hh8 {
+    public final ha2 a;
 
-    public ea2(c41 c41Var, a41 a41Var) {
-        this.c = c41Var;
-        this.b = a41Var;
+    public ea2(ha2 ha2Var) {
+        this.a = ha2Var;
     }
 
     @Override
-    public final void G(int i, Drawable drawable) {
-        p59 p59Var;
-        ek0 ek0Var;
-        if (!this.a) {
-            if ((i == 0 || i == 3) && drawable != null) {
-                this.a = true;
-                boolean z = drawable instanceof p59;
-                a41 a41Var = this.b;
-                if (z && (ek0Var = (p59Var = (p59) drawable).C0) != null && ek0Var.g()) {
-                    p59Var.B0 = new gy1(this, a41Var, (byte) 28);
-                    return;
-                }
-                this.c.d();
-                a41Var.run();
-            }
+    public final void F() {
+        this.a.e.getImageReceiver().v0(true, true);
+    }
+
+    @Override
+    public final defpackage.oh8 M(defpackage.z77 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ea2.M(z77, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):oh8");
+    }
+
+    @Override
+    public final boolean N() {
+        ha2 ha2Var = this.a;
+        long j = ha2Var.C0;
+        if (j == 0) {
+            return true;
         }
+        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+        tL_photos_updateProfilePhoto.bot = ha2Var.getMessagesController().o1(j);
+        tL_photos_updateProfilePhoto.flags |= 2;
+        tL_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
+        ha2Var.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new xe(this, (byte) 12));
+        return false;
     }
 
     @Override
-    public final void t(ImageReceiver imageReceiver) {
+    public final void g(String str, String str2, boolean z) {
+        this.a.s.p(str, str2, z);
     }
 
     @Override
-    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public final int x() {
+        return 1;
     }
 }

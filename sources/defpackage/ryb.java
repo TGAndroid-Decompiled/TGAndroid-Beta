@@ -1,22 +1,15 @@
 package defpackage;
-public enum ryb extends p0c {
-    public ryb() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+public class ryb extends kx5 {
+    public String e;
+
+    @Override
+    public final kx5 s() {
+        this.e = null;
+        return this;
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        if (kk1Var.o()) {
-            zxbVar.d(false);
-            uxb uxbVar = zxbVar.i;
-            char i = kk1Var.i();
-            uxbVar.getClass();
-            uxbVar.y(String.valueOf(i));
-            zxbVar.h.append(kk1Var.i());
-            zxbVar.a(p0c.Q);
-            return;
-        }
-        zxbVar.h("</");
-        zxbVar.c = p0c.L;
+    public String toString() {
+        return this.e;
     }
 }

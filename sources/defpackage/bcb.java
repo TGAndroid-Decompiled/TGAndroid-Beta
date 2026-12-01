@@ -1,36 +1,40 @@
 package defpackage;
+public final class bcb implements Runnable {
+    public final byte a;
+    public final ccb b;
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-public final class bcb {
-    public final r98 a;
-    public final mm b;
-    public final TextPaint c;
-    public final StaticLayout d;
-    public final float e;
-    public final float f;
-    public float g;
-    public boolean h;
-    public int i;
+    public bcb(ccb ccbVar, byte b) {
+        this.a = b;
+        this.b = ccbVar;
+    }
 
-    public bcb(t98 t98Var, r98 r98Var) {
-        float f;
-        this.a = r98Var;
-        this.b = new mm(t98Var, 0L, 360L, v43.h);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        textPaint.setTextSize(hl.M(14.0f));
-        textPaint.setColor(-1);
-        textPaint.setShadowLayer(hl.M(3.0f), 0.0f, hl.M(1.0f), 805306368);
-        StaticLayout staticLayout = new StaticLayout(xd6.M0(2131744126, null), textPaint, hl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        if (staticLayout.getLineCount() > 0) {
-            f = staticLayout.getLineLeft(0);
-        } else {
-            f = 0.0f;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ccb ccbVar = this.b;
+        switch (b) {
+            case 0:
+                dcb dcbVar = ccbVar.v;
+                dcbVar.s = 0;
+                dcbVar.requestLayout();
+                ecb ecbVar = dcbVar.L;
+                ecbVar.L(ecbVar.getWidth(), ecbVar.getHeight());
+                ecbVar.requestLayout();
+                return;
+            case 1:
+                dcb dcbVar2 = ccbVar.v;
+                dcbVar2.s = 0;
+                dcbVar2.requestLayout();
+                ecb ecbVar2 = dcbVar2.L;
+                ecbVar2.L(ecbVar2.getWidth(), ecbVar2.getHeight());
+                ecbVar2.requestLayout();
+                return;
+            case 2:
+                ccbVar.v.post(new bcb(ccbVar, (byte) 3));
+                return;
+            default:
+                ccbVar.v.y = true;
+                return;
         }
-        this.e = f;
-        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
     }
 }

@@ -1,58 +1,61 @@
 package defpackage;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class fk9 implements p32 {
-    public final s12 a;
-    public final nk9 b;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class fk9 implements lrb {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final hk9 d;
 
-    public fk9(nk9 nk9Var, s12 s12Var) {
-        this.b = nk9Var;
-        this.a = s12Var;
+    public fk9(hk9 hk9Var, Layout layout, int i, int i2) {
+        this.d = hk9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        String str2;
-        boolean isEmpty = arrayList.isEmpty();
-        nk9 nk9Var = this.b;
-        if (!isEmpty) {
-            nk9Var.Q.a2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            em9 em9Var = nk9Var.Q;
-            a77 a77Var = (a77) arrayList3.get(0);
-            em9Var.getClass();
-            if (a77Var != null && a77Var.F0() != null) {
-                TLRPC.Document F0 = a77Var.F0();
-                TLRPC.Message message = a77Var.k;
-                if (message != null) {
-                    str2 = message.attachPath;
-                } else {
-                    str2 = null;
-                }
-                em9Var.b2(F0, str2);
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        xk0 xk0Var = this.d.f;
+        if (xk0Var != null) {
+            TL_iv.PageBlock pageBlock = xk0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                return cr9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
             }
+            return "";
         }
-        this.a.a(true);
+        return "";
     }
 
     @Override
-    public final void y() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
+    public final int getX() {
+        return this.b;
     }
 
     @Override
-    public final void R() {
-    }
-
-    @Override
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
+    public final int getY() {
+        return this.c;
     }
 }

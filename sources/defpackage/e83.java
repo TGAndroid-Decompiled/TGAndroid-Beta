@@ -1,36 +1,37 @@
 package defpackage;
 
-import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Iterator;
-public final class e83 extends vjb implements ws4 {
-    public Object a;
-    public Serializable b;
+import java.util.List;
+public final class e83 extends xkb implements gu4 {
+    public Iterator a;
+    public koa b;
     public Object c;
-    public Object d;
-    public Iterator e;
-    public int f;
-    public byte h;
-    public final a93 n;
-    public final nca r;
+    public byte d;
+    public Object e;
+    public final List f;
+    public final ArrayList h;
 
-    public e83(a93 a93Var, nca ncaVar, kx2 kx2Var) {
-        super(1, kx2Var);
-        this.n = a93Var;
-        this.r = ncaVar;
+    public e83(List list, ArrayList arrayList, dy2 dy2Var) {
+        super(2, dy2Var);
+        this.f = list;
+        this.h = arrayList;
     }
 
     @Override
-    public final kx2 create(kx2 kx2Var) {
-        return new e83(this.n, this.r, kx2Var);
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        e83 e83Var = new e83(this.f, this.h, dy2Var);
+        e83Var.e = obj;
+        return e83Var;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        return ((e83) create((kx2) obj)).invokeSuspend(edc.a);
+    public final Object invoke(Object obj, Object obj2) {
+        return ((e83) create(obj, (dy2) obj2)).invokeSuspend(gec.a);
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
+    public final java.lang.Object invokeSuspend(java.lang.Object r12) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.e83.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

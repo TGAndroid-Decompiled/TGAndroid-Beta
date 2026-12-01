@@ -1,29 +1,27 @@
 package defpackage;
+public final class i21 implements yt3 {
+    public final byte a;
+    public final l21 b;
+    public final su2 c;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.TextView;
-public class i21 extends r11 {
-    public final de0 a;
-    public final TextView b;
-
-    public i21(Context context, trb trbVar) {
-        super(context, trbVar);
-        de0 de0Var = new de0(getContext());
-        this.a = de0Var;
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        addView(de0Var, rwe.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        textView.setGravity(8388611);
-        textView.setPadding(0, hl.M(8.0f), 0, hl.M(8.0f));
-        vsb.X(textView, xrb.yj, trbVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, rwe.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    public i21(su2 su2Var, l21 l21Var, byte b) {
+        this.a = b;
+        this.c = su2Var;
+        this.b = l21Var;
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    public final void a(qua quaVar, float f, float f2) {
+        byte b = this.a;
+        l21 l21Var = this.b;
+        su2 su2Var = this.c;
+        switch (b) {
+            case 0:
+                ((fw) su2Var).accept(Float.valueOf(l21Var.getTranslationY()));
+                return;
+            default:
+                ((w52) su2Var).accept(Float.valueOf(l21Var.getTranslationY()));
+                return;
+        }
     }
 }

@@ -1,37 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class gfa extends zbc {
-    public static final int b = 0;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.SessionsActivity;
+public final class gfa implements phc {
+    public final byte a;
+    public final SessionsActivity b;
 
-    static {
-        zbc.h(new zbc());
+    public gfa(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ((hfa) view).set(accVar.A);
-    }
-
-    @Override
-    public final boolean c(acc accVar, acc accVar2) {
-        if (accVar.A == accVar2.A) {
-            return true;
+    public final void a(Object obj) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
+                if (connectedbots != null) {
+                    sessionsActivity.f = connectedbots.connected_bots;
+                    if (sessionsActivity.a != null) {
+                        sessionsActivity.q0();
+                        sessionsActivity.a.f();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                sessionsActivity.m0((Boolean) obj);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new hfa(context, trbVar);
-    }
-
-    @Override
-    public final boolean e(acc accVar, acc accVar2) {
-        if (accVar.d == accVar2.d) {
-            return true;
-        }
-        return false;
     }
 }

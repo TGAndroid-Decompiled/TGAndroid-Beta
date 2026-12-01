@@ -1,43 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class vqc implements ValueAnimator.AnimatorUpdateListener {
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class vqc implements RequestDelegate {
     public final byte a;
-    public final wqc b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public vqc(wqc wqcVar, byte b) {
+    public vqc(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = wqcVar;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        wqc wqcVar = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                wqcVar.d = intValue;
-                wqcVar.e = intValue;
-                wqcVar.f = intValue;
-                wqcVar.h = intValue;
-                wqcVar.n = intValue;
-                wqcVar.invalidate();
+                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (sqc) obj, tLObject, tL_error);
                 return;
             default:
-                wqcVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wqcVar.d = hl.V1(floatValue, wqcVar.G, hl.M(56.0f));
-                wqcVar.e = hl.V1(floatValue, wqcVar.G, hl.M(36.0f));
-                wqcVar.f = hl.V1(floatValue, wqcVar.G, hl.M(60.0f));
-                wqcVar.h = hl.V1(floatValue, wqcVar.G, hl.M(36.0f));
-                wqcVar.n = hl.V1(floatValue, wqcVar.G, hl.M(64.0f));
-                wqcVar.r = hl.V1(floatValue, 0, hl.M(50.0f));
-                wqcVar.s = hl.V1(floatValue, 0, hl.M(20.0f));
-                wqcVar.w = hl.V1(floatValue, 0, 0);
-                wqcVar.x = hl.V1(floatValue, 0, hl.M(-20.0f));
-                wqcVar.y = hl.V1(floatValue, 0, hl.M(-40.0f));
-                wqcVar.invalidate();
+                gl.d3(new hz4((Object) ((jc5) obj3), (Object) ((hd) obj2), tLObject, (TLObject) ((TL_phone.exportGroupCallInvite) obj), tL_error, (byte) 5));
                 return;
         }
     }

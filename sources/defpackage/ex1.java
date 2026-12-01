@@ -1,82 +1,181 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ex1 extends ez1 {
-    public final ChatActivityEnterView A0;
-    public final byte z0 = 0;
+import org.telegram.ui.Components.a;
+public final class ex1 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public ex1(ChatActivityEnterView chatActivityEnterView, Context context, trb trbVar) {
-        super(2131231508, trbVar, context, true);
-        this.A0 = chatActivityEnterView;
+    public ex1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final boolean b() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.c();
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 5:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 6:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.g3 = null;
+                    return;
+                }
+                return;
+            case 7:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 8:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.g3 = null;
+                    return;
+                }
+                return;
+            case 9:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 10:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.g3 = null;
+                    return;
+                }
+                return;
             default:
-                return super.b();
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
     @Override
-    public final boolean c() {
-        byte b = this.z0;
-        ChatActivityEnterView chatActivityEnterView = this.A0;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                if (!chatActivityEnterView.c() && chatActivityEnterView.H0 == Integer.MAX_VALUE) {
-                    return true;
+                chatActivityEnterView.W0 = null;
+                mz1 mz1Var = chatActivityEnterView.O3;
+                if (mz1Var != null) {
+                    mz1Var.o(0.0f);
                 }
-                return false;
-            default:
-                return !chatActivityEnterView.f4;
-        }
-    }
-
-    @Override
-    public final boolean d() {
-        switch (this.z0) {
-            case 0:
-                z87 z87Var = this.A0.M0;
-                if ((z87Var != null && !z87Var.u0) || this.w > 0) {
-                    return true;
+                chatActivityEnterView.requestLayout();
+                chatActivityEnterView.z4.e();
+                return;
+            case 1:
+                chatActivityEnterView.q4 = null;
+                chatActivityEnterView.V0.setLayerType(0, null);
+                return;
+            case 2:
+                chatActivityEnterView.q4 = null;
+                chatActivityEnterView.V0.setLayerType(0, null);
+                chatActivityEnterView.z4.e();
+                return;
+            case 3:
+                chatActivityEnterView.c0.setVisibility(8);
+                return;
+            case 4:
+                gx1 gx1Var = chatActivityEnterView.f1;
+                if (gx1Var != null) {
+                    gx1Var.setVisibility(8);
                 }
-                return false;
-            default:
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean j() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.i6;
-            default:
-                return super.j();
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        switch (this.z0) {
-            case 0:
-                super.setAlpha(f);
-                int i = ChatActivityEnterView.X7;
-                this.A0.r2();
+                chatActivityEnterView.A1();
+                iy1 iy1Var = chatActivityEnterView.F0;
+                if (iy1Var != null) {
+                    iy1Var.requestFocus();
+                }
+                chatActivityEnterView.Y0();
+                return;
+            case 5:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.e2.setVisibility(8);
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 6:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.getSendButtonInternal().setVisibility(8);
+                    chatActivityEnterView.Q0.setVisibility(8);
+                    chatActivityEnterView.a1.setVisibility(8);
+                    kx1 kx1Var = chatActivityEnterView.T0;
+                    if (kx1Var != null) {
+                        kx1Var.setVisibility(8);
+                    }
+                    chatActivityEnterView.g3 = null;
+                    chatActivityEnterView.k3 = (byte) 0;
+                    return;
+                }
+                return;
+            case 7:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 8:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.getSendButtonInternal().setVisibility(8);
+                    chatActivityEnterView.Q0.setVisibility(8);
+                    chatActivityEnterView.setSlowModeButtonVisible(false);
+                    chatActivityEnterView.a1.setVisibility(8);
+                    chatActivityEnterView.T0.setVisibility(0);
+                    chatActivityEnterView.g3 = null;
+                    chatActivityEnterView.k3 = (byte) 0;
+                    return;
+                }
+                return;
+            case 9:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 10:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.setSlowModeButtonVisible(false);
+                    chatActivityEnterView.g3 = null;
+                    chatActivityEnterView.k3 = (byte) 0;
+                    a aVar = chatActivityEnterView.a1;
+                    if (aVar != null) {
+                        aVar.setVisibility(0);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 11:
+                ox1 ox1Var = chatActivityEnterView.c1;
+                if (ox1Var != null) {
+                    ox1Var.setScaleX(1.0f);
+                    ox1Var.setScaleY(1.0f);
+                    return;
+                }
                 return;
             default:
-                super.setAlpha(f);
+                super.onAnimationEnd(animator);
+                ox1 ox1Var2 = chatActivityEnterView.c1;
+                if (ox1Var2 != null) {
+                    ox1Var2.setAlpha(1.0f);
+                }
+                a aVar2 = chatActivityEnterView.a1;
+                if (aVar2 != null) {
+                    aVar2.setAlpha(1.0f);
+                    return;
+                }
                 return;
         }
-    }
-
-    public ex1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, trb trbVar) {
-        super(i, trbVar, activity, true);
-        this.A0 = chatActivityEnterView;
     }
 }

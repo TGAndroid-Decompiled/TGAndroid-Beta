@@ -1,23 +1,10 @@
 package defpackage;
 
 import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
+import java.lang.ref.ReferenceQueue;
+import java.util.HashSet;
+import java.util.Set;
 public final class rj2 {
-    public static final int e = 0;
-    public final svb a;
-    public final List b;
-    public final t15 c;
-    public final String d;
-
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
-    }
-
-    public rj2(svb svbVar, List list, t15 t15Var, String str) {
-        this.a = svbVar;
-        this.b = list;
-        this.c = t15Var;
-        this.d = str;
-    }
+    public final ReferenceQueue a = new ReferenceQueue();
+    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
 }

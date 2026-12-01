@@ -1,77 +1,46 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-public final class hkc extends View {
-    public final Paint a;
-    public final hn b;
-    public boolean c;
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+public final class hkc implements n83 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
 
-    public hkc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = true;
-        paint.setColor(Integer.MIN_VALUE);
-        hn hnVar = new hn(false, true, true);
-        this.b = hnVar;
-        hnVar.n(0.2f, 200L, v43.h);
-        hnVar.w(hl.M(13.0f));
-        hnVar.u(-1);
-        hnVar.x(hl.o());
-        hnVar.setCallback(this);
-        hnVar.b = 1;
-        StringBuilder sb = new StringBuilder(8);
-        sb.append("00:00:00");
-        if (!TextUtils.equals(sb, hnVar.i)) {
-            hnVar.a();
-            hnVar.t(sb, false, true);
-        }
-    }
-
-    public final void a(boolean z) {
-        if (!this.c && z) {
-            return;
-        }
-        this.c = false;
-        animate().cancel();
-        if (z) {
-            tn8.t(animate().translationY(hl.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), v43.h, 220L);
-            return;
-        }
-        setTranslationY(hl.M(6.0f));
-        setScaleX(0.8f);
-        setScaleY(0.8f);
-        setAlpha(0.0f);
+    public hkc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        hn hnVar = this.b;
-        float c = hnVar.c();
-        RectF rectF = hl.P;
-        rectF.set(((getWidth() - c) / 2.0f) - hl.M(6.0f), hl.M(2.0f), ((getWidth() + c) / 2.0f) + hl.M(6.0f), hl.M(23.0f));
-        canvas.drawRoundRect(rectF, hl.M(5.0f), hl.M(5.0f), this.a);
-        hnVar.setBounds((int) rectF.left, ((int) rectF.top) - hl.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        hnVar.draw(canvas);
+    public final void addTransferListener(v7c v7cVar) {
+        this.a.addTransferListener(v7cVar);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(25.0f), 1073741824));
+    public final void close() {
+        this.a.close();
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(t83 t83Var) {
+        s83 a = t83Var.a();
+        a.e = t83Var.e + this.b;
+        return this.a.open(a.a());
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
     }
 }

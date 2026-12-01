@@ -1,26 +1,39 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class sqc {
-    public float a;
-    public float b;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+public final class sqc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final String f;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = rqc.a[scalingType.ordinal()];
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    return 0.5625f;
-                }
-                vd8.d();
-                return 0.0f;
-            }
-            return 0.0f;
-        }
-        return 1.0f;
+    public sqc(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = str;
     }
 
-    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sqc.b(boolean, int, int, int, int):android.graphics.Point");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.f;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        ArrayList arrayList3 = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
+                return;
+            default:
+                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
+                return;
+        }
     }
 }

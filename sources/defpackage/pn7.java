@@ -1,12 +1,12 @@
 package defpackage;
+public final class pn7 {
+    public final int a;
+    public final byte b;
+    public final int c;
 
-import android.view.View;
-public interface pn7 {
-    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
-
-    int getMeasuredHeight();
-
-    int getTop();
-
-    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+    public pn7(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
 }

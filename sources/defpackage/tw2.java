@@ -1,22 +1,22 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class tw2 extends m8 {
-    public final yw2 o;
-
-    public tw2(yw2 yw2Var, ViewGroup viewGroup) {
-        super(viewGroup, -2, -2);
-        this.o = yw2Var;
-    }
-
+import android.accounts.Account;
+import android.accounts.OperationCanceledException;
+import android.content.AbstractThreadedSyncAdapter;
+import android.content.ContentProviderClient;
+import android.content.SyncResult;
+import android.os.Bundle;
+import org.telegram.messenger.ContactsSyncAdapterService;
+public final class tw2 extends AbstractThreadedSyncAdapter {
     @Override
-    public final void dismiss() {
-        d(true);
-        cx2 cx2Var = this.o.a;
-        cx2Var.k = null;
-        cx2Var.K = false;
-        if (cx2Var.R) {
-            cx2Var.b();
+    public final void onPerformSync(Account account, Bundle bundle, String str, ContentProviderClient contentProviderClient, SyncResult syncResult) {
+        try {
+            tw2 tw2Var = ContactsSyncAdapterService.a;
+            if (r11.a) {
+                zd4.b("performSync: " + account.toString());
+            }
+        } catch (OperationCanceledException e) {
+            zd4.g(e, true);
         }
     }
 }

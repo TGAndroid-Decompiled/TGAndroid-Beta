@@ -1,72 +1,41 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import org.json.JSONObject;
-public final class ur0 implements SensorEventListener {
-    public long a;
-    public float[] b;
-    public float[] c;
-    public final wr0 d;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
+public final class ur0 extends zy0 {
+    public final int O1;
+    public final String P1;
+    public lec Q1;
 
-    public ur0(wr0 wr0Var) {
-        this.d = wr0Var;
-    }
-
-    public final void a() {
-        if (this.b != null && this.c != null) {
-            wr0 wr0Var = this.d;
-            if (wr0Var.k != null) {
-                this.a = System.currentTimeMillis();
-                float[] fArr = new float[9];
-                if (SensorManager.getRotationMatrix(fArr, new float[9], this.b, this.c)) {
-                    float[] fArr2 = new float[3];
-                    SensorManager.getOrientation(fArr, fArr2);
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("absolute", true);
-                        jSONObject.put("alpha", -fArr2[0]);
-                        jSONObject.put("beta", -fArr2[1]);
-                        jSONObject.put("gamma", fArr2[2]);
-                        nv0 nv0Var = wr0Var.k;
-                        nv0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
-                    } catch (Exception unused) {
-                    }
-                }
-            }
-        }
+    public ur0(e eVar, String str, wf2 wf2Var) {
+        super(eVar, true, false, eVar.getResourceProvider());
+        new FrameLayout(getContext());
+        new ImageView(getContext());
+        this.O1 = eVar.getCurrentAccount();
+        this.P1 = str;
+        R0();
+        this.q1 = 0.6f;
+        this.t1 = true;
+        this.u1 = true;
+        G();
+        O0();
+        qb9 qb9Var = this.j1;
+        int i = this.s0;
+        qb9Var.setPadding(i, 0, i, 0);
+        this.j1.setOnItemClickListener(new l0(this, wf2Var, (byte) 3));
     }
 
     @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        wr0 wr0Var = this.d;
-        oz ozVar = wr0Var.q;
-        if (ozVar != null) {
-            hl.r(ozVar);
-            wr0Var.q = null;
-        }
-        if (!wr0Var.l && wr0Var.k != null) {
-            long currentTimeMillis = System.currentTimeMillis() - this.a;
-            if (sensorEvent.sensor.getType() == 1) {
-                this.b = sensorEvent.values;
-            }
-            if (sensorEvent.sensor.getType() == 2) {
-                this.c = sensorEvent.values;
-            }
-            long j = wr0Var.h;
-            if (currentTimeMillis < j) {
-                oz ozVar2 = new oz(this, (byte) 27);
-                wr0Var.q = ozVar2;
-                hl.e3(ozVar2, j - currentTimeMillis);
-                return;
-            }
-            a();
-        }
+    public final pb9 B0(qb9 qb9Var) {
+        lec lecVar = new lec(qb9Var, getContext(), this.O1, 0, false, new aq0(this, (byte) 1), this.H0);
+        this.Q1 = lecVar;
+        lecVar.r = false;
+        return lecVar;
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final CharSequence E0() {
+        return this.P1;
     }
 }

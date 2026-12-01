@@ -1,14 +1,6 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-public final class mle {
-    public static final mle d = new mle(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public mle c;
-
-    public mle(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+public abstract class mle {
+    public static String a(int i) {
+        return nf4.o(i, "activity with result code: ", " indicating not RESULT_OK");
     }
 }

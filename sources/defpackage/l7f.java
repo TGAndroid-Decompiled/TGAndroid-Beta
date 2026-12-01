@@ -1,38 +1,67 @@
 package defpackage;
-public final class l7f implements cu7 {
-    public static final l7f a = new Object();
-    public static final ub4 b = new ub4("appId", b00.n(irb.q(mrd.class, new hpd(1))));
-    public static final ub4 c = new ub4("appVersion", b00.n(irb.q(mrd.class, new hpd(2))));
-    public static final ub4 d = new ub4("firebaseProjectId", b00.n(irb.q(mrd.class, new hpd(3))));
-    public static final ub4 e = new ub4("mlSdkVersion", b00.n(irb.q(mrd.class, new hpd(4))));
-    public static final ub4 f = new ub4("tfliteSchemaVersion", b00.n(irb.q(mrd.class, new hpd(5))));
-    public static final ub4 g = new ub4("gcmSenderId", b00.n(irb.q(mrd.class, new hpd(6))));
-    public static final ub4 h = new ub4("apiKey", b00.n(irb.q(mrd.class, new hpd(7))));
-    public static final ub4 i = new ub4("languages", b00.n(irb.q(mrd.class, new hpd(8))));
-    public static final ub4 j = new ub4("mlSdkInstanceId", b00.n(irb.q(mrd.class, new hpd(9))));
-    public static final ub4 k = new ub4("isClearcutClient", b00.n(irb.q(mrd.class, new hpd(10))));
-    public static final ub4 l = new ub4("isStandaloneMlkit", b00.n(irb.q(mrd.class, new hpd(11))));
-    public static final ub4 m = new ub4("isJsonLogging", b00.n(irb.q(mrd.class, new hpd(12))));
-    public static final ub4 n = new ub4("buildLevel", b00.n(irb.q(mrd.class, new hpd(13))));
-    public static final ub4 o = new ub4("optionalModuleVersion", b00.n(irb.q(mrd.class, new hpd(14))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        gmf gmfVar = (gmf) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, gmfVar.a);
-        du7Var.a(c, gmfVar.b);
-        du7Var.a(d, null);
-        du7Var.a(e, gmfVar.c);
-        du7Var.a(f, gmfVar.d);
-        du7Var.a(g, null);
-        du7Var.a(h, null);
-        du7Var.a(i, gmfVar.e);
-        du7Var.a(j, gmfVar.f);
-        du7Var.a(k, gmfVar.g);
-        du7Var.a(l, gmfVar.h);
-        du7Var.a(m, gmfVar.i);
-        du7Var.a(n, gmfVar.j);
-        du7Var.a(o, gmfVar.k);
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import java.io.File;
+import java.util.List;
+public abstract class l7f {
+    public static fq4 e(fq4[] fq4VarArr, int i) {
+        int i2;
+        boolean z;
+        int i3;
+        if ((i & 1) == 0) {
+            i2 = 400;
+        } else {
+            i2 = 700;
+        }
+        if ((i & 2) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        fq4 fq4Var = null;
+        int i4 = Integer.MAX_VALUE;
+        for (fq4 fq4Var2 : fq4VarArr) {
+            int abs = Math.abs(fq4Var2.c - i2) << 1;
+            if (fq4Var2.d == z) {
+                i3 = 0;
+            } else {
+                i3 = 1;
+            }
+            int i5 = abs + i3;
+            if (fq4Var == null || i4 > i5) {
+                fq4Var = fq4Var2;
+                i4 = i5;
+            }
+        }
+        return fq4Var;
+    }
+
+    public abstract Typeface a(Context context, bq4 bq4Var, Resources resources, int i);
+
+    public abstract Typeface b(Context context, fq4[] fq4VarArr, int i);
+
+    public Typeface c(Context context, List list, int i) {
+        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
+    }
+
+    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        File c = o7f.c(context);
+        Typeface typeface = null;
+        if (c == null) {
+            return null;
+        }
+        try {
+            if (o7f.a(c, resources, i)) {
+                typeface = Typeface.createFromFile(c.getPath());
+            }
+        } catch (RuntimeException unused) {
+        } catch (Throwable th) {
+            c.delete();
+            throw th;
+        }
+        c.delete();
+        return typeface;
     }
 }

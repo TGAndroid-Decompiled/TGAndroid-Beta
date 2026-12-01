@@ -1,52 +1,36 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.List;
-public final class bn8 implements an8, Serializable {
-    public final List a;
+import java.util.Arrays;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class bn8 implements Comparator {
+    public final in8 a;
 
-    public bn8(List list) {
-        this.a = list;
+    public bn8(in8 in8Var) {
+        this.a = in8Var;
+    }
+
+    public final int a(hn8 hn8Var) {
+        TLRPC.Poll poll = this.a.o1;
+        int size = poll.answers.size();
+        for (int i = 0; i < size; i++) {
+            if (Arrays.equals(poll.answers.get(i).option, hn8Var.d)) {
+                return i;
+            }
+        }
+        return 0;
     }
 
     @Override
-    public final boolean apply(Object obj) {
-        int i = 0;
-        while (true) {
-            List list = this.a;
-            if (i < list.size()) {
-                if (!((an8) list.get(i)).apply(obj)) {
-                    return false;
-                }
-                i++;
-            } else {
-                return true;
-            }
+    public final int compare(Object obj, Object obj2) {
+        int a = a((hn8) obj);
+        int a2 = a((hn8) obj2);
+        if (a > a2) {
+            return 1;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof bn8) {
-            return this.a.equals(((bn8) obj).a);
+        if (a < a2) {
+            return -1;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 306654252;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Predicates.and(");
-        boolean z = true;
-        for (Object obj : this.a) {
-            if (!z) {
-                sb.append(',');
-            }
-            sb.append(obj);
-            z = false;
-        }
-        sb.append(')');
-        return sb.toString();
+        return 0;
     }
 }

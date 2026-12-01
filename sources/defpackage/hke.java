@@ -1,20 +1,17 @@
 package defpackage;
-public interface hke {
-    void a(Object obj, byte[] bArr, int i, int i2, xn6 xn6Var);
+public final class hke implements dv7 {
+    public static final hke a = new Object();
 
-    boolean b(jbe jbeVar, jbe jbeVar2);
+    static {
+        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)), 4)));
+    }
 
-    int c(jbe jbeVar);
-
-    boolean d(Object obj);
-
-    void e(Object obj, eb9 eb9Var);
-
-    int f(jbe jbeVar);
-
-    jbe zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

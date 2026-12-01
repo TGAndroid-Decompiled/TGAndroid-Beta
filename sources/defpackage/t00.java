@@ -1,242 +1,348 @@
 package defpackage;
 
+import android.app.RemoteInput;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.Components.p;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.ThemeActivity;
-public final class t00 implements wsb {
-    public final byte a;
-    public final Object b;
+import android.graphics.drawable.Icon;
+import android.icu.text.DateFormat;
+import android.icu.util.TimeZone;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.Looper;
+import android.view.MenuItem;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.util.Locale;
+import org.json.JSONObject;
+public abstract class t00 {
+    public static AudioManager a;
 
-    public t00(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static void a(AudioManager audioManager, q00 q00Var) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            Object obj = q00Var.f;
+            obj.getClass();
+            audioManager.abandonAudioFocusRequest((AudioFocusRequest) obj);
+            return;
+        }
+        audioManager.abandonAudioFocus(q00Var.b);
     }
 
-    @Override
-    public final void a(float f) {
-        byte b = this.a;
+    public static Icon b(Bitmap bitmap) {
+        return Icon.createWithAdaptiveBitmap(bitmap);
     }
 
-    @Override
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((i20) obj).F0();
-                return;
-            case 1:
-                pf3 pf3Var = ((a71) obj).a0;
-                if (pf3Var != null) {
-                    pf3Var.t0(xrb.w0(null, xrb.h5, false));
-                    return;
+    public static DateFormat c(JSONObject jSONObject, String str, Locale locale) {
+        boolean z;
+        int i;
+        boolean z2;
+        DateFormat dateFormat;
+        String str2;
+        String str3;
+        String str4;
+        String str5;
+        String str6;
+        String str7;
+        String optString = jSONObject.optString("dateStyle");
+        optString.getClass();
+        int i2 = 2;
+        boolean z3 = true;
+        switch (optString.hashCode()) {
+            case -1078030475:
+                if (optString.equals("medium")) {
+                    z = false;
+                    break;
                 }
-                return;
-            case 2:
-                ((cv1) obj).wb();
-                return;
-            case 3:
-                ((x42) obj).P();
-                return;
-            case 4:
-                ((nd2) obj).h.f();
-                return;
-            case 5:
-                p pVar = (p) obj;
-                r7 r7Var = pVar.J;
-                r7Var.setIconColor(xrb.v0(xrb.G6, pVar.e0));
-                xrb.A1(xrb.v0(xrb.I5, pVar.e0), r7Var.getBackground());
-                r7Var.O(xrb.v0(xrb.E8, pVar.e0), false);
-                r7Var.O(xrb.v0(xrb.F8, pVar.e0), true);
-                r7Var.I(xrb.v0(xrb.G8, pVar.e0));
-                return;
-            case 6:
-                gk3 gk3Var = (gk3) obj;
-                mj3 mj3Var = gk3Var.D0;
-                if (mj3Var != null) {
-                    r6 actionMode = mj3Var.getActionMode();
-                    if (actionMode != null) {
-                        vsb.h(xrb.w8, gk3Var.getResourceProvider(), actionMode);
-                    }
-                    r7 speedItem = gk3Var.D0.getSpeedItem();
-                    if (speedItem != null) {
-                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(gk3Var.getThemedColor(xrb.y8), PorterDuff.Mode.SRC_IN));
-                        return;
-                    }
-                    return;
+                z = true;
+                break;
+            case 3154575:
+                if (optString.equals("full")) {
+                    z = true;
+                    break;
                 }
-                return;
-            case 7:
-                ((e35) obj).w0();
-                return;
-            case 8:
-                ((bu5) obj).Z(true);
-                return;
-            case 9:
-                ((ak6) obj).O1();
-                return;
-            case 10:
-                ((lm6) obj).c0();
-                return;
-            case 11:
-                ((i97) obj).b0();
-                return;
-            case 12:
-                ((n78) obj).I0();
-                return;
-            case 13:
-                ((gm8) obj).I0();
-                return;
-            case 14:
-                ((PremiumPreviewFragment) obj).y0();
-                return;
-            case 15:
-                RectF rectF = ProfileActivity.Z6;
-                ((ProfileActivity) obj).F3();
-                return;
-            case 16:
-                ((b89) obj).b.f();
-                return;
-            case 17:
-                d1a d1aVar = ((mj3) obj).A0;
-                if (d1aVar != null) {
-                    d1aVar.setTextColor(xrb.w0(null, xrb.y8, false));
-                    return;
+                z = true;
+                break;
+            case 3327612:
+                if (optString.equals("long")) {
+                    z = true;
+                    break;
                 }
-                return;
-            case 18:
-                ((Runnable) obj).run();
-                return;
-            case 19:
-                ((q5b) obj).r0();
-                return;
-            case 20:
-                ((p8b) obj).S0(false);
-                return;
-            case 21:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                for (int i = 0; i < themeActivity.b.getChildCount(); i++) {
-                    View childAt = themeActivity.b.getChildAt(i);
-                    if (childAt instanceof or) {
-                        ((or) childAt).getAdapter().f();
-                    } else if (childAt instanceof q68) {
-                        ((q68) childAt).updateColors();
-                    }
+                z = true;
+                break;
+            case 109413500:
+                if (optString.equals("short")) {
+                    z = true;
+                    break;
                 }
-                for (int i2 = 0; i2 < themeActivity.b.getCachedChildCount(); i2++) {
-                    View Q = themeActivity.b.Q(i2);
-                    if (Q instanceof or) {
-                        ((or) Q).getAdapter().f();
-                    } else if (Q instanceof q68) {
-                        ((q68) Q).updateColors();
-                    }
-                }
-                for (int i3 = 0; i3 < themeActivity.b.getHiddenChildCount(); i3++) {
-                    View X = themeActivity.b.X(i3);
-                    if (X instanceof or) {
-                        ((or) X).getAdapter().f();
-                    } else if (X instanceof q68) {
-                        ((q68) X).updateColors();
-                    }
-                }
-                for (int i4 = 0; i4 < themeActivity.b.getAttachedScrapChildCount(); i4++) {
-                    View P = themeActivity.b.P(i4);
-                    if (P instanceof or) {
-                        ((or) P).getAdapter().f();
-                    } else if (P instanceof q68) {
-                        ((q68) P).updateColors();
-                    }
-                }
-                return;
-            case 22:
-                ((nub) obj).R0();
-                return;
-            case 23:
-                ((y0c) obj).Y();
-                return;
+                z = true;
+                break;
             default:
-                ((aac) obj).d();
-                return;
+                z = true;
+                break;
+        }
+        switch (z) {
+            case false:
+                i = 2;
+                break;
+            case true:
+                i = 0;
+                break;
+            case true:
+                i = 1;
+                break;
+            case true:
+                i = 3;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        String optString2 = jSONObject.optString("timeStyle");
+        optString2.getClass();
+        switch (optString2.hashCode()) {
+            case -1078030475:
+                if (optString2.equals("medium")) {
+                    z2 = false;
+                    break;
+                }
+                z2 = true;
+                break;
+            case 3154575:
+                if (optString2.equals("full")) {
+                    z2 = true;
+                    break;
+                }
+                z2 = true;
+                break;
+            case 3327612:
+                if (optString2.equals("long")) {
+                    z2 = true;
+                    break;
+                }
+                z2 = true;
+                break;
+            case 109413500:
+                if (optString2.equals("short")) {
+                    z2 = true;
+                    break;
+                }
+                z2 = true;
+                break;
+            default:
+                z2 = true;
+                break;
+        }
+        switch (z2) {
+            case false:
+                break;
+            case true:
+                i2 = 0;
+                break;
+            case true:
+                i2 = 1;
+                break;
+            case true:
+                i2 = 3;
+                break;
+            default:
+                i2 = -1;
+                break;
+        }
+        if (i >= 0) {
+            if (i2 >= 0) {
+                dateFormat = DateFormat.getDateTimeInstance(i, i2, locale);
+            } else {
+                dateFormat = DateFormat.getDateInstance(i, locale);
+            }
+        } else if (i2 >= 0) {
+            dateFormat = DateFormat.getTimeInstance(i2, locale);
+        } else {
+            dateFormat = null;
+        }
+        if (dateFormat == null) {
+            StringBuilder sb = new StringBuilder();
+            String optString3 = jSONObject.optString("era");
+            if (!optString3.isEmpty()) {
+                if (optString3.equals("long")) {
+                    str7 = "GGGG";
+                } else if (optString3.equals("narrow")) {
+                    str7 = "GGGGG";
+                } else {
+                    str7 = "G";
+                }
+                sb.append(str7);
+            }
+            String optString4 = jSONObject.optString("year");
+            if (!optString4.isEmpty()) {
+                if (optString4.equals("2-digit")) {
+                    str6 = "yy";
+                } else {
+                    str6 = "y";
+                }
+                sb.append(str6);
+            }
+            String optString5 = jSONObject.optString("month");
+            if (!optString5.isEmpty()) {
+                if (optString5.equals("long")) {
+                    str5 = "MMMM";
+                } else if (optString5.equals("short")) {
+                    str5 = "MMM";
+                } else if (optString5.equals("narrow")) {
+                    str5 = "MMMMM";
+                } else if (optString5.equals("2-digit")) {
+                    str5 = "MM";
+                } else {
+                    str5 = "M";
+                }
+                sb.append(str5);
+            }
+            String optString6 = jSONObject.optString("weekday");
+            if (!optString6.isEmpty()) {
+                if (optString6.equals("long")) {
+                    str4 = "EEEE";
+                } else if (optString6.equals("narrow")) {
+                    str4 = "EEEEE";
+                } else {
+                    str4 = "EEE";
+                }
+                sb.append(str4);
+            }
+            String optString7 = jSONObject.optString("day");
+            if (!optString7.isEmpty()) {
+                if (optString7.equals("2-digit")) {
+                    str3 = "dd";
+                } else {
+                    str3 = "d";
+                }
+                sb.append(str3);
+            }
+            String optString8 = jSONObject.optString("hour");
+            if (!optString8.isEmpty()) {
+                sb.append(f(jSONObject, optString8.equals("2-digit")));
+            }
+            if (jSONObject.has("minute")) {
+                sb.append("mm");
+            }
+            if (jSONObject.has("second")) {
+                sb.append("ss");
+            }
+            if (sb.length() == 0) {
+                boolean equals = str.equals("toLocaleTimeString");
+                if (!str.equals("toLocaleTimeString") && !str.equals("toLocaleString")) {
+                    z3 = false;
+                }
+                if (!equals) {
+                    sb.append("yMd");
+                }
+                if (z3) {
+                    sb.append(f(jSONObject, false));
+                    sb.append("mmss");
+                }
+            }
+            String optString9 = jSONObject.optString("timeZoneName");
+            if (!optString9.isEmpty()) {
+                if (optString9.equals("long")) {
+                    str2 = "zzzz";
+                } else {
+                    str2 = "z";
+                }
+                sb.append(str2);
+            }
+            dateFormat = DateFormat.getInstanceForSkeleton(sb.toString(), locale);
+        }
+        String optString10 = jSONObject.optString("timeZone");
+        if (!optString10.isEmpty()) {
+            dateFormat.setTimeZone(TimeZone.getTimeZone(optString10));
+        }
+        return dateFormat;
+    }
+
+    public static java.lang.String d(java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t00.d(java.lang.String):java.lang.String");
+    }
+
+    public static synchronized AudioManager e(Context context) {
+        synchronized (t00.class) {
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                a = null;
+            }
+            AudioManager audioManager = a;
+            if (audioManager != null) {
+                return audioManager;
+            }
+            Looper myLooper = Looper.myLooper();
+            if (myLooper != null && myLooper != Looper.getMainLooper()) {
+                rs2 rs2Var = new rs2();
+                be0.a().execute(new yf2(applicationContext, rs2Var, (byte) 28));
+                rs2Var.b();
+                AudioManager audioManager2 = a;
+                audioManager2.getClass();
+                return audioManager2;
+            }
+            AudioManager audioManager3 = (AudioManager) applicationContext.getSystemService("audio");
+            a = audioManager3;
+            audioManager3.getClass();
+            return audioManager3;
         }
     }
 
-    private final void A(float f) {
+    public static java.lang.String f(org.json.JSONObject r4, boolean r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t00.f(org.json.JSONObject, boolean):java.lang.String");
     }
 
-    private final void c(float f) {
+    public static boolean g(File file, File file2) {
+        try {
+            Files.move(file.toPath(), file2.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            return true;
+        } catch (IOException unused) {
+            return false;
+        }
     }
 
-    private final void d(float f) {
+    public static Intent h(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
+        if ((i & 4) != 0) {
+            return context.registerReceiver(broadcastReceiver, intentFilter, qr.l(context), null);
+        }
+        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i & 1);
     }
 
-    private final void e(float f) {
+    public static int i(android.media.AudioManager r4, defpackage.q00 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t00.i(android.media.AudioManager, q00):int");
     }
 
-    private final void f(float f) {
+    public static void j(RemoteInput.Builder builder, String str) {
+        builder.setAllowDataType(str, true);
     }
 
-    private final void g(float f) {
+    public static void k(MenuItem menuItem, char c, int i) {
+        menuItem.setAlphabeticShortcut(c, i);
     }
 
-    private final void h(float f) {
+    public static void l(MenuItem menuItem, CharSequence charSequence) {
+        menuItem.setContentDescription(charSequence);
     }
 
-    private final void i(float f) {
+    public static void m(MenuItem menuItem, ColorStateList colorStateList) {
+        menuItem.setIconTintList(colorStateList);
     }
 
-    private final void j(float f) {
+    public static void n(MenuItem menuItem, PorterDuff.Mode mode) {
+        menuItem.setIconTintMode(mode);
     }
 
-    private final void k(float f) {
+    public static void o(MenuItem menuItem, char c, int i) {
+        menuItem.setNumericShortcut(c, i);
     }
 
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
-    }
-
-    private final void s(float f) {
-    }
-
-    private final void t(float f) {
-    }
-
-    private final void u(float f) {
-    }
-
-    private final void v(float f) {
-    }
-
-    private final void w(float f) {
-    }
-
-    private final void x(float f) {
-    }
-
-    private final void y(float f) {
-    }
-
-    private final void z(float f) {
+    public static void p(MenuItem menuItem, CharSequence charSequence) {
+        menuItem.setTooltipText(charSequence);
     }
 }

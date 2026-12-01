@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class phf {
+public final class phf extends k9d implements flf {
 }

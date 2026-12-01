@@ -1,30 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class sf2 implements wd2 {
-    public final TLObject a;
-    public final lg2 b;
+import java.util.concurrent.Executor;
+public final class sf2 implements Executor {
+    public final byte a;
+    public final Object b;
 
-    public sf2(lg2 lg2Var, TLObject tLObject) {
-        this.b = lg2Var;
-        this.a = tLObject;
+    public sf2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.v0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.D0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((zp3) obj).c(runnable);
+                return;
+            case 1:
+                ((wlb) obj).e(runnable);
+                return;
+            case 2:
+                ((m25) obj).post(runnable);
+                return;
+            case 3:
+                ghc.X(((b17) obj).l, runnable);
+                return;
+            case 4:
+                ((t17) obj).m0(runnable);
+                return;
+            case 5:
+                ((v27) obj).R(runnable);
+                return;
+            case 6:
+                ((iw9) obj).b.post(runnable);
+                return;
+            default:
+                ((aq3) obj).postRunnable(runnable);
+                return;
         }
     }
 }

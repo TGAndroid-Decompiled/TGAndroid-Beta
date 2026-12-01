@@ -1,119 +1,111 @@
 package defpackage;
 
+import android.content.Context;
 import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class v8c extends TLObject {
-    public TLRPC.TL_textWithEntities a;
-    public ArrayList b = new ArrayList();
-    public TLRPC.TL_textWithEntities c;
-
-    public static v8c a(TLRPC.TL_messageMediaPoll tL_messageMediaPoll) {
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        v8c v8cVar = new v8c();
-        v8cVar.a = poll.question;
-        for (int i = 0; i < poll.answers.size(); i++) {
-            TLRPC.PollAnswer pollAnswer = poll.answers.get(i);
-            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
-            tL_pollAnswer.text = pollAnswer.text;
-            tL_pollAnswer.option = pollAnswer.option;
-            v8cVar.b.add(tL_pollAnswer);
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
-            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            v8cVar.c = tL_textWithEntities;
-            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-            tL_textWithEntities.text = pollResults2.solution;
-            tL_textWithEntities.entities = pollResults2.solution_entities;
-        }
-        return v8cVar;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class v8c extends bdc {
+    static {
+        bdc.h(new bdc());
     }
 
-    public static boolean b(a77 a77Var, v8c v8cVar) {
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll;
-        TLRPC.Poll poll;
-        boolean z;
+    public static cdc i(int i, String str, String str2, String str3, t8c t8cVar) {
+        return j(i, str, str2, str3, t8cVar, false, null, null);
+    }
+
+    public static cdc j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
+        cdc K = cdc.K(v8c.class);
+        K.d = i;
+        K.m = str;
+        K.n = str2;
+        K.o = str3;
+        K.E = onClickListener;
+        K.e = z;
+        K.F = onClickListener2;
+        K.H = b0Var;
+        return K;
+    }
+
+    @Override
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        View.OnClickListener onClickListener;
+        int i;
         boolean z2;
-        boolean z3;
-        boolean z4;
-        TLRPC.MessageMedia m1 = a77.m1(a77Var);
-        if (!(m1 instanceof TLRPC.TL_messageMediaPoll) || (poll = (tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) m1).poll) == null) {
-            return true;
-        }
-        if (poll.question != null) {
-            z = true;
+        int i2;
+        w8c w8cVar = (w8c) view;
+        CharSequence charSequence = cdcVar.m;
+        CharSequence charSequence2 = cdcVar.n;
+        CharSequence charSequence3 = cdcVar.o;
+        View.OnClickListener onClickListener2 = cdcVar.E;
+        boolean z3 = cdcVar.e;
+        View.OnClickListener onClickListener3 = cdcVar.F;
+        Object obj = cdcVar.H;
+        if (obj instanceof View.OnClickListener) {
+            onClickListener = (View.OnClickListener) obj;
         } else {
-            z = false;
+            onClickListener = null;
         }
-        if (v8cVar.a != null) {
+        LinearLayout linearLayout = w8cVar.r;
+        LinearLayout linearLayout2 = w8cVar.h;
+        LinearLayout linearLayout3 = w8cVar.b;
+        w8cVar.c.setText(charSequence);
+        w8cVar.d.setText(charSequence2);
+        w8cVar.e.setText(charSequence3);
+        ImageView imageView = w8cVar.f;
+        int i3 = 8;
+        if (onClickListener2 != null) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        imageView.setVisibility(i);
+        linearLayout3.setOnClickListener(onClickListener2);
+        if (onClickListener2 != null) {
             z2 = true;
         } else {
             z2 = false;
         }
-        if (z != z2) {
-            return false;
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && pollResults.solution != null) {
-            z3 = true;
+        linearLayout3.setClickable(z2);
+        w8cVar.n.a(z3, false);
+        if (onClickListener3 != null) {
+            i2 = 0;
         } else {
-            z3 = false;
+            i2 = 8;
         }
-        if (v8cVar.c != null) {
-            z4 = true;
-        } else {
-            z4 = false;
+        linearLayout2.setVisibility(i2);
+        linearLayout2.setOnClickListener(onClickListener3);
+        if (onClickListener != null) {
+            i3 = 0;
         }
-        if (z3 == z4 && poll.answers.size() == v8cVar.b.size()) {
+        linearLayout.setVisibility(i3);
+        linearLayout.setOnClickListener(new dnb(w8cVar, onClickListener, (byte) 6));
+        w8cVar.updateColors();
+    }
+
+    @Override
+    public final boolean c(cdc cdcVar, cdc cdcVar2) {
+        if (TextUtils.equals(cdcVar.m, cdcVar2.m) && TextUtils.equals(cdcVar.n, cdcVar2.n) && TextUtils.equals(cdcVar.o, cdcVar2.o) && cdcVar.F == cdcVar2.F) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        if ((readInt32 & 1) != 0) {
-            this.a = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((readInt32 & 2) != 0) {
-            this.b = Vector.deserialize(inputSerializedData, new llb((byte) 20), z);
-        }
-        if ((readInt32 & 4) != 0) {
-            this.c = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        return new w8c(context, vsbVar);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        outputSerializedData.writeInt32(613759672);
-        if (this.a != null) {
-            i = 1;
-        } else {
-            i = 0;
+    public final boolean e(cdc cdcVar, cdc cdcVar2) {
+        if (cdcVar.d == cdcVar2.d) {
+            return true;
         }
-        ArrayList arrayList = this.b;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            i |= 2;
-        }
-        if (this.c != null) {
-            i |= 4;
-        }
-        outputSerializedData.writeInt32(i);
-        if ((i & 1) != 0) {
-            this.a.serializeToStream(outputSerializedData);
-        }
-        if ((i & 2) != 0) {
-            Vector.serialize(outputSerializedData, this.b);
-        }
-        if ((i & 4) != 0) {
-            this.c.serializeToStream(outputSerializedData);
-        }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

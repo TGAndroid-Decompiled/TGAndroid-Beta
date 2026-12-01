@@ -1,16 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ti7 extends kca {
-    public final ArrayList a;
+import j$.util.Objects;
+public final class ti7 {
+    public long a;
+    public long b;
 
-    public ti7(java.lang.String r3, java.util.ArrayList r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ti7.<init>(java.lang.String, java.util.ArrayList):void");
+    public static ti7 a(long j, long j2) {
+        ?? obj = new Object();
+        obj.a = j;
+        obj.b = j2;
+        return obj;
     }
 
-    public ti7(ArrayList arrayList, String str, ti7 ti7Var) {
-        super(str, ti7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ti7.class == obj.getClass()) {
+            ti7 ti7Var = (ti7) obj;
+            if (this.a == ti7Var.a && this.b == ti7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
+
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

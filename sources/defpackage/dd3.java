@@ -1,20 +1,22 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-import java.util.logging.Logger;
 public final class dd3 {
-    public static final Logger f = Logger.getLogger(f9c.class.getName());
-    public final cn3 a;
-    public final Executor b;
-    public final gi7 c;
-    public final uv9 d;
-    public final uv9 e;
+    public vc9 a;
+    public vc9 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    public dd3(Executor executor, gi7 gi7Var, cn3 cn3Var, uv9 uv9Var, uv9 uv9Var2) {
-        this.b = executor;
-        this.c = gi7Var;
-        this.a = cn3Var;
-        this.d = uv9Var;
-        this.e = uv9Var2;
+    public dd3(vc9 vc9Var, vc9 vc9Var2, int i, int i2, int i3, int i4) {
+        this.a = vc9Var;
+        this.b = vc9Var2;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+    }
+
+    public final String toString() {
+        return "ChangeInfo{oldHolder=" + this.a + ", newHolder=" + this.b + ", fromX=" + this.c + ", fromY=" + this.d + ", toX=" + this.e + ", toY=" + this.f + '}';
     }
 }

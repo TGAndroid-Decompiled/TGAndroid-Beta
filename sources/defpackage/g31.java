@@ -1,84 +1,75 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
-public final class g31 extends Binder {
-    public final sq5 a;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+public final class g31 extends c21 {
+    public final tc0 a;
+    public final t96 b;
+    public final t96 c;
+    public final LinearLayout d;
 
-    public g31(List list) {
-        this.a = sq5.q(list);
-    }
-
-    public static sq5 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof g31) {
-            return ((g31) iBinder).a;
+    public g31(vsb vsbVar, Context context, boolean z) {
+        super(context, vsbVar);
+        n21 n21Var;
+        tc0 tc0Var = new tc0(context, false);
+        this.a = tc0Var;
+        tc0Var.setStyle(11);
+        tc0Var.setAvatarsTextSize(gl.M(18.0f));
+        addView(tc0Var, rxe.i(56.0f, 48.0f, 8388627, 12.0f, 0.0f, 0.0f, 0.0f));
+        if (!z) {
+            n21Var = new n21(context, null, (byte) 1);
+            this.b = n21Var;
+            kr7.i(n21Var);
+            n21Var.setTypeface(Typeface.SANS_SERIF);
+            n21Var.setTextSize(1, 15.0f);
+            n21Var.setEllipsize(TextUtils.TruncateAt.END);
+            n21Var.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
+            n21Var.setGravity(ue6.a0 ? 5 : 3);
+            addView(n21Var, rxe.i(-2.0f, -2.0f, 8388627, 70.0f, 0.0f, 12.0f, 0.0f));
+        } else {
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.d = linearLayout;
+            linearLayout.setOrientation(1);
+            addView(linearLayout, rxe.i(-1.0f, -2.0f, 8388627, 76.0f, 6.0f, 12.0f, 6.0f));
+            n21 n21Var2 = new n21(context, null, (byte) 2);
+            this.b = n21Var2;
+            kr7.i(n21Var2);
+            Typeface typeface = Typeface.SANS_SERIF;
+            n21Var2.setTypeface(typeface);
+            n21Var2.setTextSize(1, 14.0f);
+            n21Var2.setTypeface(gl.o());
+            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+            n21Var2.setEllipsize(truncateAt);
+            n21Var2.setMaxLines(1);
+            linearLayout.addView(n21Var2);
+            t96 t96Var = new t96(context, null);
+            this.c = t96Var;
+            t96Var.setTypeface(typeface);
+            t96Var.setTextSize(1, 12.0f);
+            t96Var.setEllipsize(truncateAt);
+            t96Var.setSingleLine(false);
+            t96Var.setMaxLines(3);
+            xtb.G(t96Var, zsb.xj, vsbVar);
+            linearLayout.addView(t96Var, rxe.t(-2, -2, 0, 0, 0, 0, 0));
+            n21Var = n21Var2;
         }
-        pq5 p = sq5.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
-            }
-        }
-        return p.f();
+        xtb.G(n21Var, zsb.xj, vsbVar);
+        setTextColor(getThemedColor(zsb.yj));
+        setBackground(getThemedColor(zsb.wj));
     }
 
     @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
+    }
+
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
+        t96 t96Var = this.c;
+        if (t96Var != null) {
+            t96Var.setTextColor(i);
         }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
-        }
-        sq5 sq5Var = this.a;
-        int size = sq5Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() < p51.a) {
-                    parcel2.writeInt(1);
-                    parcel2.writeBundle((Bundle) sq5Var.get(readInt));
-                    readInt++;
-                } else {
-                    i3 = 2;
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        parcel2.writeInt(i3);
-        return true;
     }
 }

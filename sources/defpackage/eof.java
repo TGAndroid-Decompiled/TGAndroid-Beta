@@ -1,3 +1,3 @@
 package defpackage;
-public interface eof {
+public abstract class eof {
 }

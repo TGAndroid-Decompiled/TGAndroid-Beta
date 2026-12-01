@@ -1,53 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class t34 extends e {
-    public long a;
-    public TLRPC.Chat b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public p34 f;
-    public qo0 h;
+public final class t34 extends ne0 {
+    public final u34 H;
 
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ug2(this, (byte) 15));
-        this.simpleActionBar.setTitle(xd6.M0(2131743628, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        p34 p34Var = new p34(this, new u82(this, (byte) 27), new yu3(this, (byte) 6), null, (byte) 0);
-        this.f = p34Var;
-        p34Var.u1();
-        this.f.setSectionsDrawBackground(true);
-        frameLayout.addView(this.f, rwe.e(-1, -1, 119));
-        this.fragmentView = frameLayout;
-        return frameLayout;
+    public t34(u34 u34Var, Context context) {
+        super(context);
+        this.H = u34Var;
     }
 
     @Override
-    public final ra9 getListViewForSimpleGlass() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        this.b = getMessagesController().M0(Long.valueOf(-this.a));
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        u34 u34Var = this.H;
+        w34 w34Var = u34Var.d;
+        boolean z = u34Var.c;
+        if (!z) {
+            if (nv6.d0(w34Var.d1).v0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) && w34Var.t1 != null) {
+                canvas.drawCircle(canvas.getWidth() - gl.M(8.0f), gl.M(14.0f), gl.M(3.0f), w34Var.t1);
+            }
+        }
     }
 }

@@ -1,80 +1,35 @@
 package defpackage;
-public final class pk7 implements mv3 {
-    public String e;
-    public v5c f;
-    public boolean i;
-    public int k;
-    public int l;
-    public int n;
-    public int o;
-    public int s;
-    public boolean u;
-    public byte d = 0;
-    public final i18 a = new i18(2, new byte[15]);
-    public final ae1 b = new ae1();
-    public final i18 c = new i18();
-    public final rz0 p = new rz0();
-    public int q = -2147483647;
-    public int r = -1;
-    public long t = -1;
-    public boolean j = true;
-    public boolean m = true;
-    public double g = -9.223372036854776E18d;
-    public double h = -9.223372036854776E18d;
+public final class pk7 {
+    public final float[] a;
+    public final float[] b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final float[] g;
+    public final float[] h;
+    public final float[] i;
+    public final float[] j = new float[3];
 
-    @Override
-    public final void b(defpackage.i18 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk7.b(i18):void");
-    }
-
-    @Override
-    public final void d() {
-        this.d = (byte) 0;
-        this.l = 0;
-        this.a.K(2);
-        this.n = 0;
-        this.o = 0;
-        this.q = -2147483647;
-        this.r = -1;
-        this.s = 0;
-        this.t = -1L;
-        this.u = false;
-        this.i = false;
-        this.m = true;
-        this.j = true;
-        this.g = -9.223372036854776E18d;
-        this.h = -9.223372036854776E18d;
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        this.k = i;
-        if (!this.j && (this.o != 0 || !this.m)) {
-            this.i = true;
+    public pk7(float[] fArr, float[] fArr2, float f, float f2, float f3) {
+        boolean z;
+        this.a = fArr;
+        this.b = fArr2;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        if (f2 > f) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (j != -9223372036854775807L) {
-            if (this.i) {
-                this.h = j;
-            } else {
-                this.g = j;
-            }
-        }
+        this.f = z;
+        this.g = new float[fArr.length];
+        this.h = new float[fArr.length];
+        this.i = new float[fArr.length];
     }
 
-    @Override
-    public final void h(r84 r84Var, iac iacVar) {
-        iacVar.a();
-        iacVar.b();
-        this.e = iacVar.e;
-        iacVar.b();
-        this.f = r84Var.e0(iacVar.d, 1);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void f() {
+    public final void a(int[] r43, int[] r44, float r45, defpackage.qk7 r46, boolean r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk7.a(int[], int[], float, qk7, boolean):void");
     }
 }

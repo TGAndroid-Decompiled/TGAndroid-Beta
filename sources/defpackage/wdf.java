@@ -1,31 +1,57 @@
 package defpackage;
-
-import android.content.Context;
-public final class wdf implements ddf {
-    public final n46 a;
-    public final ncf b;
-
-    public wdf(Context context, ncf ncfVar) {
-        this.b = ncfVar;
-        r51 r51Var = r51.e;
-        f9c.b(context);
-        d9c c = f9c.a().c(r51Var);
-        if (r51.d.contains(new z34("json"))) {
-            new n46(new p7f(c, (byte) 4));
+public abstract class wdf {
+    public static String a(xse xseVar) {
+        StringBuilder sb = new StringBuilder(xseVar.i());
+        for (int i = 0; i < xseVar.i(); i++) {
+            byte h = xseVar.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (h >= 32 && h <= 126) {
+                                    sb.append((char) h);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    sb.append((char) ((h & 7) + 48));
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
+                }
+            } else {
+                sb.append("\\\"");
+            }
         }
-        this.a = new n46(new p7f(c, (byte) 5));
-    }
-
-    @Override
-    public final void a(qx qxVar) {
-        p90 p90Var;
-        this.b.getClass();
-        e9c e9cVar = (e9c) this.a.get();
-        if (qxVar.b) {
-            p90Var = p90.a(qxVar.k());
-        } else {
-            p90Var = new p90(null, qxVar.k(), cq8.b, null);
-        }
-        e9cVar.a(p90Var, new llb((byte) 21));
+        return sb.toString();
     }
 }

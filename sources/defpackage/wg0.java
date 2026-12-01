@@ -1,192 +1,53 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.Arrays;
-import java.util.List;
-public abstract class wg0 implements p74 {
-    public static final ta g = new ta((byte) 7);
-    public final r5c a;
-    public final int b;
-    public final int[] c;
-    public final np4[] d;
-    public final long[] e;
-    public int f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+public abstract class wg0 extends FrameLayout implements az7 {
+    public final vsb a;
+    public final qb9 b;
+    public final a86 c;
 
-    public wg0(int i, r5c r5cVar, int[] iArr) {
-        boolean z;
-        np4[] np4VarArr;
-        int i2 = 0;
-        if (iArr.length > 0) {
-            z = true;
-        } else {
-            z = false;
+    public wg0(Context context, vsb vsbVar) {
+        super(context);
+        this.a = vsbVar;
+        qb9 qb9Var = new qb9(context, vsbVar);
+        this.b = qb9Var;
+        qb9Var.setNestedScrollingEnabled(true);
+        qb9Var.setAdapter(a());
+        a86 a86Var = new a86(1, false);
+        this.c = a86Var;
+        qb9Var.setLayoutManager(a86Var);
+        qb9Var.setClipToPadding(false);
+        addView(qb9Var, rxe.c(-1.0f, -1));
+    }
+
+    public yb9 a() {
+        return new zx0(this, (byte) 2);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Paint U0 = zsb.U0("paintDivider", this.a);
+        if (U0 == null) {
+            U0 = zsb.j0;
         }
-        u0f.p(z);
-        r5cVar.getClass();
-        this.a = r5cVar;
-        int length = iArr.length;
-        this.b = length;
-        this.d = new np4[length];
-        int i3 = 0;
-        while (true) {
-            int length2 = iArr.length;
-            np4VarArr = this.d;
-            if (i3 >= length2) {
-                break;
-            }
-            np4VarArr[i3] = r5cVar.d[iArr[i3]];
-            i3++;
-        }
-        Arrays.sort(np4VarArr, g);
-        this.c = new int[this.b];
-        while (true) {
-            int i4 = this.b;
-            if (i2 < i4) {
-                this.c[i2] = r5cVar.a(this.d[i2]);
-                i2++;
-            } else {
-                this.e = new long[i4];
-                return;
+        canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, U0);
+    }
+
+    @Override
+    public void setOffset(float f) {
+        if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
+            qb9 qb9Var = this.b;
+            if (qb9Var.L(0) == null || qb9Var.L(0).a.getTop() != qb9Var.getPaddingTop()) {
+                qb9Var.z0(0);
             }
         }
     }
 
-    @Override
-    public final boolean a(int i, long j) {
-        if (this.e[i] > j) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final r5c c() {
-        return this.a;
-    }
-
-    @Override
-    public final int e(np4 np4Var) {
-        for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == np4Var) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && getClass() == obj.getClass()) {
-            wg0 wg0Var = (wg0) obj;
-            if (this.a.equals(wg0Var.a) && Arrays.equals(this.c, wg0Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        Arrays.fill(this.e, 0L);
-    }
-
-    @Override
-    public final boolean g(long j, ai2 ai2Var, List list) {
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.f;
-        if (i == 0) {
-            int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
-            this.f = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    @Override
-    public final np4 i(int i) {
-        return this.d[i];
-    }
-
-    @Override
-    public final int j(int i) {
-        return this.c[i];
-    }
-
-    @Override
-    public int k(long j, List list) {
-        return list.size();
-    }
-
-    @Override
-    public final int length() {
-        return this.c.length;
-    }
-
-    @Override
-    public final int m() {
-        return this.c[d()];
-    }
-
-    @Override
-    public final np4 n() {
-        return this.d[d()];
-    }
-
-    @Override
-    public final boolean p(int i, long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean a = a(i, elapsedRealtime);
-        for (int i2 = 0; i2 < this.b && !a; i2++) {
-            if (i2 != i && !a(i2, elapsedRealtime)) {
-                a = true;
-            } else {
-                a = false;
-            }
-        }
-        if (!a) {
-            return false;
-        }
-        long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], egc.a(elapsedRealtime, j));
-        return true;
-    }
-
-    @Override
-    public final int u(int i) {
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if (this.c[i2] == i) {
-                return i2;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public void enable() {
-    }
-
-    @Override
-    public void l() {
-    }
-
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void h(boolean z) {
-    }
-
-    @Override
-    public void q(float f) {
+    public void setTopOffset(int i) {
+        this.b.setPadding(0, i, 0, 0);
     }
 }

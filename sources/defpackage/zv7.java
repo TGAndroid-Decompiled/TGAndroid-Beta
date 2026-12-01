@@ -1,131 +1,203 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class zv7 implements ggc {
-    public final byte a = 1;
-    public final long b;
-    public final TL_stars.TL_starGiftUnique c;
-    public final Context d;
-    public final int e;
-    public final trb f;
-    public final String g;
-    public final Runnable h;
+import android.os.Build;
+import android.util.Log;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.ListIterator;
+public final class zv7 {
+    public final Runnable a;
+    public final js b = new js();
+    public as4 c;
+    public final OnBackInvokedCallback d;
+    public OnBackInvokedDispatcher e;
+    public boolean f;
+    public boolean g;
 
-    public zv7(long j, TL_stars.TL_starGiftUnique tL_starGiftUnique, Context context, int i, trb trbVar, String str, dva dvaVar) {
-        this.b = j;
-        this.c = tL_starGiftUnique;
-        this.d = context;
-        this.e = i;
-        this.f = trbVar;
-        this.g = str;
-        this.h = dvaVar;
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        byte b = this.a;
-        Runnable runnable = this.h;
-        switch (b) {
-            case 0:
-                dva dvaVar = (dva) runnable;
-                s45 s45Var = (s45) obj;
-                Boolean bool = (Boolean) obj2;
-                TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = new TL_wallet.walletOnchainGiftActionChangePrice();
-                pj pjVar = pj.b;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-                long j = tL_starGiftUnique.getResellAmount(pjVar).b;
-                if (j > 0) {
-                    walletonchaingiftactionchangeprice.flags |= 1;
-                    walletonchaingiftactionchangeprice.old_price = j;
-                }
-                long j2 = this.b;
-                walletonchaingiftactionchangeprice.new_price = j2;
-                s45Var.h = walletonchaingiftactionchangeprice;
-                s45Var.i = tL_starGiftUnique;
-                Context context = this.d;
-                int i4 = this.e;
-                trb trbVar = this.f;
-                pv7 pv7Var = new pv7(context, i4, tL_starGiftUnique, trbVar);
-                String M0 = xd6.M0(2131750215, null);
-                String l = lw7.l(j2);
-                String str = this.g;
-                pv7Var.h1(hl.T2(xd6.a0(null, null, 2131749606, str, l)), M0);
-                String M02 = xd6.M0(2131749488, null);
-                SpannableStringBuilder m = lw7.m(j2);
-                fnb fnbVar = pv7Var.Y1;
-                fnbVar.g(M02, m, null, null);
-                lw7.c(pv7Var, j2, lw7.g(tL_starGiftUnique), trbVar);
-                fnbVar.g(xd6.M0(2131749493, null), lw7.j(s45Var.b), null, null);
-                pv7Var.e1(xd6.M0(2131750215, null));
-                pv7Var.p2 = 2131749568;
-                pv7Var.f1(s45Var);
-                pv7Var.d1(new vy(dvaVar, tL_starGiftUnique, str, i4, j2, (byte) 10), new n8c(tL_starGiftUnique, str, j2, (byte) 6), new aw7(context, i4, trbVar, pv7Var, bool, (byte) 2));
-                pv7Var.show();
-                return;
-            default:
-                dva dvaVar2 = (dva) runnable;
-                s45 s45Var2 = (s45) obj;
-                Boolean bool2 = (Boolean) obj2;
-                TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice2 = new TL_wallet.walletOnchainGiftActionChangePrice();
-                long j3 = this.b;
-                walletonchaingiftactionchangeprice2.new_price = j3;
-                s45Var2.h = walletonchaingiftactionchangeprice2;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.c;
-                s45Var2.i = tL_starGiftUnique2;
-                Context context2 = this.d;
-                int i5 = this.e;
-                trb trbVar2 = this.f;
-                pv7 pv7Var2 = new pv7(context2, i5, tL_starGiftUnique2, trbVar2);
-                if (bool2.booleanValue()) {
-                    i = 2131749482;
-                } else {
-                    i = 2131749469;
-                }
-                String M03 = xd6.M0(i, null);
-                if (bool2.booleanValue()) {
-                    i2 = 2131749481;
-                } else {
-                    i2 = 2131749483;
-                }
-                int i6 = i2;
-                String l2 = lw7.l(j3);
-                String str2 = this.g;
-                pv7Var2.h1(hl.T2(xd6.a0(null, null, i6, str2, l2)), M03);
-                String M04 = xd6.M0(2131749488, null);
-                SpannableStringBuilder m2 = lw7.m(j3);
-                fnb fnbVar2 = pv7Var2.Y1;
-                fnbVar2.g(M04, m2, null, null);
-                lw7.c(pv7Var2, j3, lw7.g(tL_starGiftUnique2), trbVar2);
-                fnbVar2.g(xd6.M0(2131749493, null), lw7.j(s45Var2.b), null, null);
-                lw7.b(pv7Var2, tL_starGiftUnique2);
-                if (bool2.booleanValue()) {
-                    i3 = 2131749477;
-                } else {
-                    i3 = 2131749480;
-                }
-                pv7Var2.g1(xd6.M0(i3, null));
-                pv7Var2.e1(xd6.M0(2131749484, null));
-                pv7Var2.p2 = 2131749568;
-                pv7Var2.f1(s45Var2);
-                pv7Var2.d1(new he(dvaVar2, tL_starGiftUnique2, bool2, str2, i5, j3, (byte) 3), new jp7(tL_starGiftUnique2, bool2, str2, (byte) 1), new aw7(context2, i5, trbVar2, pv7Var2, bool2, (byte) 3));
-                pv7Var2.show();
-                return;
+    public zv7(Runnable runnable) {
+        OnBackInvokedCallback a;
+        this.a = runnable;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            if (i >= 34) {
+                a = wv7.a.a(new sv7(this, (byte) 0), new sv7(this, (byte) 1), new tv7(this, (byte) 0), new tv7(this, (byte) 1));
+            } else {
+                a = uv7.a.a(new tv7(this, (byte) 2));
+            }
+            this.d = a;
         }
     }
 
-    public zv7(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Context context, int i, trb trbVar, String str, dva dvaVar) {
-        this.c = tL_starGiftUnique;
-        this.b = j;
-        this.d = context;
-        this.e = i;
-        this.f = trbVar;
-        this.g = str;
-        this.h = dvaVar;
+    public final void a() {
+        ?? r2;
+        as4 as4Var = this.c;
+        if (as4Var == null) {
+            js jsVar = this.b;
+            ListIterator listIterator = jsVar.listIterator(jsVar.c);
+            while (true) {
+                if (listIterator.hasPrevious()) {
+                    r2 = listIterator.previous();
+                    if (((as4) r2).a) {
+                        break;
+                    }
+                } else {
+                    r2 = 0;
+                    break;
+                }
+            }
+            as4Var = r2;
+        }
+        this.c = null;
+        if (as4Var != null) {
+            is4 is4Var = as4Var.d;
+            if (is4.K(3)) {
+                Log.d("FragmentManager", "handleOnBackPressed. PREDICTIVE_BACK = true fragment manager " + is4Var);
+            }
+            as4 as4Var2 = is4Var.j;
+            ArrayList arrayList = is4Var.n;
+            is4Var.i = true;
+            is4Var.A(true);
+            int i = 0;
+            is4Var.i = false;
+            if (is4Var.h != null) {
+                if (!arrayList.isEmpty()) {
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(is4.F(is4Var.h));
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (obj == null) {
+                            Iterator it = linkedHashSet.iterator();
+                            if (it.hasNext()) {
+                                fr4 fr4Var = (fr4) it.next();
+                                throw null;
+                            }
+                        } else {
+                            hic.d();
+                            return;
+                        }
+                    }
+                }
+                ArrayList arrayList2 = is4Var.h.a;
+                int size2 = arrayList2.size();
+                int i3 = 0;
+                while (i3 < size2) {
+                    Object obj2 = arrayList2.get(i3);
+                    i3++;
+                    fr4 fr4Var2 = ((ys4) obj2).b;
+                    if (fr4Var2 != null) {
+                        fr4Var2.y = false;
+                    }
+                }
+                Iterator it2 = is4Var.f(0, 1, new ArrayList(Collections.singletonList(is4Var.h))).iterator();
+                while (it2.hasNext()) {
+                    zd3 zd3Var = (zd3) it2.next();
+                    ArrayList arrayList3 = zd3Var.c;
+                    if (is4.K(3)) {
+                        Log.d("FragmentManager", "SpecialEffectsController: Completing Back ");
+                    }
+                    zd3Var.d(arrayList3);
+                    ArrayList arrayList4 = new ArrayList();
+                    int size3 = arrayList3.size();
+                    int i4 = 0;
+                    while (i4 < size3) {
+                        Object obj3 = arrayList3.get(i4);
+                        i4++;
+                        ((lta) obj3).getClass();
+                        bn2.d(null, arrayList4);
+                    }
+                    List k = vm2.k(vm2.m(arrayList4));
+                    int size4 = k.size();
+                    for (int i5 = 0; i5 < size4; i5++) {
+                        ((kta) k.get(i5)).a(zd3Var.a);
+                    }
+                    int size5 = arrayList3.size();
+                    for (int i6 = 0; i6 < size5; i6++) {
+                        ((lta) arrayList3.get(i6)).getClass();
+                    }
+                    List k2 = vm2.k(arrayList3);
+                    if (k2.size() > 0) {
+                        ((lta) k2.get(0)).getClass();
+                        throw null;
+                    }
+                }
+                ArrayList arrayList5 = is4Var.h.a;
+                int size6 = arrayList5.size();
+                while (i < size6) {
+                    Object obj4 = arrayList5.get(i);
+                    i++;
+                    fr4 fr4Var3 = ((ys4) obj4).b;
+                    if (fr4Var3 != null && fr4Var3.W == null) {
+                        is4Var.g(fr4Var3).j();
+                    }
+                }
+                is4Var.h = null;
+                is4Var.h0();
+                if (is4.K(3)) {
+                    Log.d("FragmentManager", "Op is being set to null");
+                    Log.d("FragmentManager", "OnBackPressedCallback enabled=" + as4Var2.a + " for  FragmentManager " + is4Var);
+                    return;
+                }
+                return;
+            } else if (as4Var2.a) {
+                if (is4.K(3)) {
+                    Log.d("FragmentManager", "Calling popBackStackImmediate via onBackPressed callback");
+                }
+                is4Var.S();
+                return;
+            } else {
+                if (is4.K(3)) {
+                    Log.d("FragmentManager", "Calling onBackPressed via onBackPressed callback");
+                }
+                is4Var.g.a();
+                return;
+            }
+        }
+        this.a.run();
+    }
+
+    public final void b(boolean z) {
+        OnBackInvokedCallback onBackInvokedCallback;
+        OnBackInvokedDispatcher onBackInvokedDispatcher = this.e;
+        if (onBackInvokedDispatcher != null && (onBackInvokedCallback = this.d) != null) {
+            boolean z2 = this.f;
+            uv7 uv7Var = uv7.a;
+            if (z) {
+                if (!z2) {
+                    uv7Var.b(onBackInvokedDispatcher, 0, onBackInvokedCallback);
+                    this.f = true;
+                }
+            } else if (z2) {
+                uv7Var.c(onBackInvokedDispatcher, onBackInvokedCallback);
+                this.f = false;
+            }
+        }
+    }
+
+    public final void c() {
+        boolean z = this.g;
+        boolean z2 = false;
+        js jsVar = this.b;
+        if (jsVar == null || !jsVar.isEmpty()) {
+            Iterator it = jsVar.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                } else if (((as4) it.next()).a) {
+                    z2 = true;
+                    break;
+                }
+            }
+        }
+        this.g = z2;
+        if (z2 != z && Build.VERSION.SDK_INT >= 33) {
+            b(z2);
+        }
     }
 }

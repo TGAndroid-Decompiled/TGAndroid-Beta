@@ -1,43 +1,46 @@
 package defpackage;
-public abstract class smd {
-    public static final sy5 a = new sy5("NO_THREAD_ELEMENTS", (byte) 1);
-    public static final hn2 b = new hn2((byte) 6);
-    public static final hn2 c = new hn2((byte) 7);
-    public static final hn2 d = new hn2((byte) 8);
+public final class smd extends vmd {
+    public final transient int h;
+    public final transient int n;
+    public final vmd r;
 
-    public static final void a(xx2 xx2Var, Object obj) {
-        if (obj != a) {
-            if (obj instanceof cvb) {
-                tx2[] tx2VarArr = ((cvb) obj).b;
-                int length = tx2VarArr.length - 1;
-                if (length < 0) {
-                    return;
-                }
-                tx2 tx2Var = tx2VarArr[length];
-                throw null;
-            }
-            xx2Var.fold(null, c).getClass();
-            fhc.d();
-        }
+    public smd(vmd vmdVar, int i, int i2) {
+        super((byte) 1);
+        this.r = vmdVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public static final Object b(xx2 xx2Var) {
-        Object fold = xx2Var.fold(0, b);
-        fold.getClass();
-        return fold;
+    @Override
+    public final Object get(int i) {
+        wef.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    public static final Object c(xx2 xx2Var, Object obj) {
-        if (obj == null) {
-            obj = b(xx2Var);
-        }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return xx2Var.fold(new cvb(((Number) obj).intValue(), xx2Var), d);
-        }
-        fhc.d();
-        return null;
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final vmd subList(int i, int i2) {
+        wef.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

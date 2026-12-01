@@ -1,21 +1,25 @@
 package defpackage;
-public final class i60 implements cu7 {
+public final class i60 implements dv7 {
     public static final i60 a = new Object();
-    public static final ub4 b = ub4.c("pc");
-    public static final ub4 c = ub4.c("symbol");
-    public static final ub4 d = ub4.c("file");
-    public static final ub4 e = ub4.c("offset");
-    public static final ub4 f = ub4.c("importance");
+    public static final pc4 b = pc4.c("identifier");
+    public static final pc4 c = pc4.c("version");
+    public static final pc4 d = pc4.c("displayVersion");
+    public static final pc4 e = pc4.c("organization");
+    public static final pc4 f = pc4.c("installationUuid");
+    public static final pc4 g = pc4.c("developmentPlatform");
+    public static final pc4 h = pc4.c("developmentPlatformVersion");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        yz2 yz2Var = (yz2) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.g(b, ((c90) yz2Var).a);
-        c90 c90Var = (c90) yz2Var;
-        du7Var.a(c, c90Var.b);
-        du7Var.a(d, c90Var.c);
-        du7Var.g(e, c90Var.d);
-        du7Var.e(f, c90Var.e);
+        m03 m03Var = (m03) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.a(b, ((y80) m03Var).a);
+        y80 y80Var = (y80) m03Var;
+        ev7Var.a(c, y80Var.b);
+        ev7Var.a(d, y80Var.c);
+        ev7Var.a(e, null);
+        ev7Var.a(f, y80Var.d);
+        ev7Var.a(g, y80Var.e);
+        ev7Var.a(h, y80Var.f);
     }
 }

@@ -1,72 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class we2 extends qa9 {
-    public final trb c;
-    public ArrayList d;
-    public WeakReference e;
-    public final int h;
-    public final boolean n;
-    public final long r;
-    public int f = -1;
-    public final HashMap s = new HashMap();
-    public final HashMap w = new HashMap();
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+public abstract class we2 extends FrameLayout {
+    public tnc a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public we2(int i, long j, trb trbVar, int i2) {
-        this.n = i2;
-        this.r = j;
-        this.c = trbVar;
-        this.h = i;
-    }
+    public abstract void a(boolean z);
 
-    @Override
-    public final boolean D(ub9 ub9Var) {
-        return false;
-    }
-
-    public final void E(int i) {
-        xub xubVar;
-        int i2 = this.f;
-        if (i2 == i) {
-            return;
+    public final void b(boolean z) {
+        float f;
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
         }
-        if (i2 >= 0) {
-            g(i2);
-            WeakReference weakReference = this.e;
-            if (weakReference == null) {
-                xubVar = null;
-            } else {
-                xubVar = (xub) weakReference.get();
-            }
-            if (xubVar != null) {
-                xubVar.setSelected(false);
-            }
+        if (z) {
+            setVisibility(0);
         }
-        this.f = i;
-        g(i);
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList == null) {
-            return 0;
+        float f2 = this.d;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        return arrayList.size();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new ts1(this, (byte) 11));
+        this.e.setInterpolator(q53.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new y7((byte) 19, this, z));
+        this.e.start();
+    }
+
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
     }
 
     @Override
-    public final void t(defpackage.ub9 r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.we2.t(ub9, int):void");
+    public final boolean isShown() {
+        return this.c;
     }
 
-    @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        return new ub9(new xub(this.h, this.n ? 1 : 0, this.c, context));
+    public void setShown(float f) {
+        this.b = f;
+        tnc tncVar = this.a;
+        if (tncVar != null) {
+            tncVar.setPivotX(tncVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(gl.S1(0.8f, 1.0f, f));
+            this.a.setScaleY(gl.S1(0.8f, 1.0f, f));
+        }
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(tnc tncVar) {
+        this.a = tncVar;
+        addView(tncVar, rxe.c(-1.0f, -1));
     }
 }

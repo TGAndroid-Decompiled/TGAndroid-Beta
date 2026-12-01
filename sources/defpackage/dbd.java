@@ -1,8 +1,12 @@
 package defpackage;
-public final class dbd extends d25 {
-    public final y15 b;
 
-    public dbd(y15 y15Var) {
-        this.b = y15Var;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class dbd extends j9d {
+    public final TaskCompletionSource b;
+
+    public dbd(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
     }
 }

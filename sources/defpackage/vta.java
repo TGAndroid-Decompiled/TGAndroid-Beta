@@ -1,94 +1,39 @@
 package defpackage;
 
-import android.graphics.Color;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
 public final class vta {
-    public final String a;
-    public final int b;
-    public final Integer c;
-    public final Integer d;
-    public final float e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public final int j;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final wta g;
 
-    public vta(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = num;
-        this.d = num2;
-        this.e = f;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
-        this.j = i2;
+    public vta(wta wtaVar) {
+        this.g = wtaVar;
     }
 
-    public static int a(String str) {
-        boolean z;
-        try {
-            int parseInt = Integer.parseInt(str.trim());
-            switch (parseInt) {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                    z = true;
-                    break;
-                default:
-                    z = false;
-                    break;
-            }
-            if (z) {
-                return parseInt;
-            }
-        } catch (NumberFormatException unused) {
+    public final void a(long j, boolean z) {
+        RectF rectF;
+        wta wtaVar = this.g;
+        RectF rectF2 = wtaVar.a;
+        e9d e9dVar = Utilities.c;
+        this.e = j + 2000 + e9dVar.nextInt(1000);
+        if (z) {
+            rectF = wtaVar.b;
+        } else {
+            rectF = rectF2;
         }
-        dp1.s("Ignoring unknown alignment: ", str, "SsaStyle");
-        return -1;
-    }
-
-    public static boolean b(String str) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            if (parseInt != 1 && parseInt != -1) {
-                return false;
-            }
-            return true;
-        } catch (NumberFormatException e) {
-            xjd.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
-            return false;
-        }
-    }
-
-    public static Integer c(String str) {
-        long parseLong;
-        boolean z;
-        try {
-            if (str.startsWith("&H")) {
-                parseLong = Long.parseLong(str.substring(2), 16);
-            } else {
-                parseLong = Long.parseLong(str);
-            }
-            if (parseLong <= 4294967295L) {
-                z = true;
-            } else {
-                z = false;
-            }
-            u0f.f(z);
-            int b = que.b(((parseLong >> 24) & 255) ^ 255);
-            int b2 = que.b((parseLong >> 16) & 255);
-            return Integer.valueOf(Color.argb(b, que.b(parseLong & 255), que.b((parseLong >> 8) & 255), b2));
-        } catch (IllegalArgumentException e) {
-            xjd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
-            return null;
-        }
+        float abs = Math.abs(((int) e9dVar.nextLong()) % rectF.width()) + rectF.left;
+        float f = rectF.top;
+        this.a = abs;
+        this.b = Math.abs(((int) e9dVar.nextLong()) % rectF.height()) + f;
+        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        e9dVar.nextInt(50);
+        this.f = 0.0f;
     }
 }

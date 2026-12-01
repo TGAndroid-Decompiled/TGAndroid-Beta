@@ -1,23 +1,15 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class su5 extends kb9 {
-    public final e76 a;
-    public final ev5 b;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class su5 extends j9d implements IInterface {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    public su5(ev5 ev5Var, e76 e76Var) {
-        this.b = ev5Var;
-        this.a = e76Var;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ev5 ev5Var = this.b;
-        ev5Var.J0();
-        if (ev5Var.L1 && !ev5Var.K1) {
-            if (ev5Var.M1 - this.a.M0() < 10) {
-                ev5Var.F0();
-            }
-        }
+    public su5(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 7, false);
+        this.b = b;
+        this.c = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
     }
 }

@@ -1,292 +1,304 @@
 package defpackage;
 
-import j$.util.DesugarTimeZone;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.FilterOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.Writer;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.zip.GZIPOutputStream;
-public final class ym7 implements Closeable {
-    public final int a;
-    public final String b;
-    public final InputStream c;
-    public final long d;
-    public final iz1 e = new iz1(this, (byte) 1);
-    public final HashMap f = new HashMap();
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+import android.content.Intent;
+import android.view.KeyEvent;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MusicPlayerService;
+public final class ym7 extends g07 {
+    public final byte g;
+    public final Object h;
 
-    public ym7(int i, String str, InputStream inputStream, long j) {
-        boolean z;
-        this.a = i;
-        this.b = str;
-        this.c = inputStream;
-        this.d = j;
-        if (j < 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.n = z;
-        this.s = true;
-    }
-
-    public static void c(PrintWriter printWriter, String str, String str2) {
-        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
-    }
-
-    public final String a(String str) {
-        return (String) this.f.get(str.toLowerCase());
-    }
-
-    public final boolean b() {
-        return "close".equals(a("connection"));
+    public ym7(Object obj, byte b) {
+        super((byte) 1);
+        this.g = b;
+        this.h = obj;
     }
 
     @Override
-    public final void close() {
-        InputStream inputStream = this.c;
-        if (inputStream != null) {
-            inputStream.close();
-        }
-    }
-
-    public final void d(OutputStream outputStream) {
-        int i;
-        long j;
-        String str;
-        String str2 = this.b;
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
-        int i2 = this.a;
-        try {
-            if (i2 != 0) {
-                String str3 = new um7(str2).b;
-                if (str3 == null) {
-                    str3 = "US-ASCII";
-                }
-                PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str3)), false);
-                PrintWriter append = printWriter.append((CharSequence) "HTTP/1.1 ");
-                StringBuilder sb = new StringBuilder("");
-                switch (i2) {
-                    case 1:
-                        i = 101;
-                        break;
-                    case 2:
-                        i = 200;
-                        break;
-                    case 3:
-                        i = 201;
-                        break;
-                    case 4:
-                        i = 202;
-                        break;
-                    case 5:
-                        i = 204;
-                        break;
-                    case 6:
-                        i = 206;
-                        break;
-                    case 7:
-                        i = 207;
-                        break;
-                    case 8:
-                        i = 301;
-                        break;
-                    case 9:
-                        i = 302;
-                        break;
-                    case 10:
-                        i = 303;
-                        break;
-                    case 11:
-                        i = 304;
-                        break;
-                    case 12:
-                        i = 307;
-                        break;
-                    case 13:
-                        i = 400;
-                        break;
-                    case 14:
-                        i = 401;
-                        break;
-                    case 15:
-                        i = 403;
-                        break;
-                    case 16:
-                        i = 404;
-                        break;
-                    case 17:
-                        i = 405;
-                        break;
-                    case 18:
-                        i = 406;
-                        break;
-                    case 19:
-                        i = 408;
-                        break;
-                    case 20:
-                        i = 409;
-                        break;
-                    case 21:
-                        i = 410;
-                        break;
-                    case 22:
-                        i = 411;
-                        break;
-                    case 23:
-                        i = 412;
-                        break;
-                    case 24:
-                        i = 413;
-                        break;
-                    case 25:
-                        i = 415;
-                        break;
-                    case 26:
-                        i = 416;
-                        break;
-                    case 27:
-                        i = 417;
-                        break;
-                    case 28:
-                        i = 429;
-                        break;
-                    case 29:
-                        i = 500;
-                        break;
-                    case 30:
-                        i = 501;
-                        break;
-                    case 31:
-                        i = 503;
-                        break;
-                    case 32:
-                        i = 505;
-                        break;
-                    default:
-                        throw null;
-                }
-                sb.append(i);
-                sb.append(" ");
-                sb.append(uv6.b(i2));
-                append.append((CharSequence) sb.toString()).append((CharSequence) " \r\n");
-                if (str2 != null) {
-                    c(printWriter, "Content-Type", str2);
-                }
-                if (a("date") == null) {
-                    c(printWriter, "Date", simpleDateFormat.format(new Date()));
-                }
-                for (Map.Entry entry : this.e.entrySet()) {
-                    c(printWriter, (String) entry.getKey(), (String) entry.getValue());
-                }
-                if (a("connection") == null) {
-                    if (this.s) {
-                        str = "keep-alive";
-                    } else {
-                        str = "close";
-                    }
-                    c(printWriter, "Connection", str);
-                }
-                if (a("content-length") != null) {
-                    this.r = false;
-                }
-                if (this.r) {
-                    c(printWriter, "Content-Encoding", "gzip");
-                    this.n = true;
-                }
-                InputStream inputStream = this.c;
-                if (inputStream != null) {
-                    j = this.d;
-                } else {
-                    j = 0;
-                }
-                if (this.h != 5 && this.n) {
-                    c(printWriter, "Transfer-Encoding", "chunked");
-                } else if (!this.r) {
-                    j = f(printWriter, j);
-                }
-                printWriter.append((CharSequence) "\r\n");
-                printWriter.flush();
-                if (this.h != 5 && this.n) {
-                    ?? filterOutputStream = new FilterOutputStream(outputStream);
-                    if (this.r) {
-                        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(filterOutputStream);
-                        e(gZIPOutputStream, -1L);
-                        gZIPOutputStream.finish();
-                    } else {
-                        e(filterOutputStream, -1L);
-                    }
-                    filterOutputStream.a();
-                } else if (this.r) {
-                    GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
-                    e(gZIPOutputStream2, -1L);
-                    gZIPOutputStream2.finish();
-                } else {
-                    e(outputStream, j);
-                }
-                outputStream.flush();
-                an7.c(inputStream);
-                return;
-            }
-            throw new Error("sendResponse(): Status can't be null.");
-        } catch (IOException e) {
-            an7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
-        }
-    }
-
-    public final void e(OutputStream outputStream, long j) {
-        boolean z;
-        byte[] bArr = new byte[16384];
-        if (j == -1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        while (true) {
-            if (j > 0 || z) {
-                long j2 = 16384;
-                if (!z) {
-                    j2 = Math.min(j, 16384L);
-                }
-                int read = this.c.read(bArr, 0, (int) j2);
-                if (read <= 0) {
+    public final void G(long j) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null) {
+                    MediaController.z().k0(z77Var, ((float) (j / 1000)) / ((float) z77Var.L0()));
+                    boolean z = MusicPlayerService.s;
+                    ((MusicPlayerService) obj).f(j);
                     return;
                 }
-                outputStream.write(bArr, 0, read);
-                if (!z) {
-                    j -= read;
-                }
-            } else {
                 return;
-            }
+            default:
+                oqf.v.b("onSeekTo %d", Long.valueOf(j));
+                le9 le9Var = ((oqf) obj).n;
+                if (le9Var != null) {
+                    le9Var.q(new vz6(j));
+                    return;
+                }
+                return;
         }
     }
 
-    public final long f(PrintWriter printWriter, long j) {
-        String a = a("content-length");
-        if (a != null) {
-            try {
-                j = Long.parseLong(a);
-            } catch (NumberFormatException unused) {
-                an7.d.severe("content-length was no number ".concat(a));
-            }
+    @Override
+    public final void M(int i) {
+        switch (this.g) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
+                int i2 = 2;
+                if (i != 1) {
+                    if (i != 2 && i != 3) {
+                        i2 = 0;
+                    } else {
+                        i2 = 1;
+                    }
+                }
+                sja.D(i2);
+                MusicPlayerService.g();
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null) {
+                    musicPlayerService.a(z77Var, false);
+                    return;
+                }
+                return;
+            default:
+                super.M(i);
+                return;
         }
-        printWriter.print("Content-Length: " + j + "\r\n");
-        return j;
+    }
+
+    @Override
+    public final void P(int i) {
+        switch (this.g) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
+                if (i != 1 && i != 2) {
+                    if (sja.J0) {
+                        MediaController.z().n0(0);
+                    }
+                } else if (!sja.J0) {
+                    MediaController.z().n0(2);
+                }
+                u07 u07Var = MusicPlayerService.w;
+                if (u07Var != null) {
+                    u07Var.w0(sja.J0 ? 1 : 0);
+                }
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null) {
+                    musicPlayerService.a(z77Var, false);
+                    return;
+                }
+                return;
+            default:
+                super.P(i);
+                return;
+        }
+    }
+
+    @Override
+    public final void S() {
+        switch (this.g) {
+            case 0:
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null && z77Var.I3()) {
+                    MediaController.z().X(false);
+                    return;
+                }
+                return;
+            default:
+                oqf.v.b("onSkipToNext", new Object[0]);
+                le9 le9Var = ((oqf) this.h).n;
+                if (le9Var != null) {
+                    t1f.e("Must be called from the main thread.");
+                    if (!le9Var.w()) {
+                        le9.t();
+                        return;
+                    } else {
+                        le9.x(new fgd(le9Var, (byte) 2));
+                        return;
+                    }
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void V() {
+        switch (this.g) {
+            case 0:
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null && z77Var.I3()) {
+                    MediaController.z().Y();
+                    return;
+                }
+                return;
+            default:
+                oqf.v.b("onSkipToPrevious", new Object[0]);
+                le9 le9Var = ((oqf) this.h).n;
+                if (le9Var != null) {
+                    t1f.e("Must be called from the main thread.");
+                    if (!le9Var.w()) {
+                        le9.t();
+                        return;
+                    } else {
+                        le9.x(new fgd(le9Var, (byte) 1));
+                        return;
+                    }
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void f(String str) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
+                if ("org.telegram.android.musicplayer.repeat".equals(str)) {
+                    sja.D((sja.O0 + 1) % 3);
+                    MusicPlayerService.g();
+                    s20 s20Var = s20.O2;
+                    if (s20Var != null) {
+                        s20Var.S0();
+                    }
+                } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
+                    if (sja.J0) {
+                        MediaController.z().n0(0);
+                    } else {
+                        MediaController.z().n0(2);
+                    }
+                    u07 u07Var = MusicPlayerService.w;
+                    if (u07Var != null) {
+                        u07Var.w0(sja.J0 ? 1 : 0);
+                    }
+                    s20 s20Var2 = s20.O2;
+                    if (s20Var2 != null) {
+                        s20Var2.S0();
+                    }
+                }
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null) {
+                    boolean z = MusicPlayerService.s;
+                    musicPlayerService.a(z77Var, false);
+                    return;
+                }
+                return;
+            default:
+                oqf oqfVar = (oqf) obj;
+                oqf.v.b("onCustomAction with action = %s", str);
+                switch (str.hashCode()) {
+                    case -1699820260:
+                        if (str.equals("com.google.android.gms.cast.framework.action.REWIND")) {
+                            long j = -oqfVar.e.c;
+                            le9 le9Var = oqfVar.n;
+                            if (le9Var != null) {
+                                long min = Math.min(le9Var.g(), Math.max(0L, le9Var.a() + j));
+                                le9 le9Var2 = oqfVar.n;
+                                if (le9Var2 != null) {
+                                    le9Var2.q(new vz6(min));
+                                    return;
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        break;
+                    case -668151673:
+                        if (str.equals("com.google.android.gms.cast.framework.action.STOP_CASTING")) {
+                            vea veaVar = oqfVar.d;
+                            if (veaVar != null) {
+                                veaVar.b(true);
+                                return;
+                            }
+                            return;
+                        }
+                        break;
+                    case -124479363:
+                        if (str.equals("com.google.android.gms.cast.framework.action.DISCONNECT")) {
+                            vea veaVar2 = oqfVar.d;
+                            if (veaVar2 != null) {
+                                veaVar2.b(false);
+                                return;
+                            }
+                            return;
+                        }
+                        break;
+                    case 1362116196:
+                        if (str.equals("com.google.android.gms.cast.framework.action.FORWARD")) {
+                            long j2 = oqfVar.e.c;
+                            le9 le9Var3 = oqfVar.n;
+                            if (le9Var3 != null) {
+                                long min2 = Math.min(le9Var3.g(), Math.max(0L, le9Var3.a() + j2));
+                                le9 le9Var4 = oqfVar.n;
+                                if (le9Var4 != null) {
+                                    le9Var4.q(new vz6(min2));
+                                    return;
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        break;
+                }
+                Intent intent = new Intent(str);
+                intent.setComponent(oqfVar.g);
+                oqfVar.a.sendBroadcast(intent);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean i(Intent intent) {
+        le9 le9Var;
+        switch (this.g) {
+            case 1:
+                oqf.v.b("onMediaButtonEvent", new Object[0]);
+                KeyEvent keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT");
+                if (keyEvent != null) {
+                    if ((keyEvent.getKeyCode() == 127 || keyEvent.getKeyCode() == 126) && (le9Var = ((oqf) this.h).n) != null) {
+                        le9Var.r();
+                        return true;
+                    }
+                    return true;
+                }
+                return true;
+            default:
+                return super.i(intent);
+        }
+    }
+
+    @Override
+    public final void k() {
+        switch (this.g) {
+            case 0:
+                MediaController.z().U(MediaController.z().v0, true);
+                return;
+            default:
+                oqf.v.b("onPause", new Object[0]);
+                le9 le9Var = ((oqf) this.h).n;
+                if (le9Var != null) {
+                    le9Var.r();
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void n() {
+        switch (this.g) {
+            case 0:
+                MediaController.z().V(MediaController.z().v0);
+                return;
+            default:
+                oqf.v.b("onPlay", new Object[0]);
+                le9 le9Var = ((oqf) this.h).n;
+                if (le9Var != null) {
+                    le9Var.r();
+                    return;
+                }
+                return;
+        }
     }
 }

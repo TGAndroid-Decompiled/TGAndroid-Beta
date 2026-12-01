@@ -1,131 +1,86 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class mq0 extends FrameLayout {
-    public final nta a;
-    public final ImageView b;
-    public final TL_keyboard.KeyboardButton c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final oq0 n;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class mq0 extends bg0 {
+    public static volatile mq0[] b = new mq0[4];
+    public final LongSparseLongArray a;
 
-    public mq0(oq0 oq0Var, Context context, TL_keyboard.KeyboardButton keyboardButton) {
-        super(context);
-        this.n = oq0Var;
-        this.c = keyboardButton;
-        nta ntaVar = new nta(context);
-        this.a = ntaVar;
-        ntaVar.r = false;
-        ntaVar.setTextSize(1, 14.0f);
-        ntaVar.setTypeface(hl.o());
-        lq7.i(ntaVar);
-        addView(ntaVar, rwe.e(-2, -2, 17));
-        lq7.i(ntaVar);
-        setTag(keyboardButton);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = keyboardButton.style;
-        if (keyboardButtonStyle != null && keyboardButtonStyle.icon != 0) {
-            spannableStringBuilder.append((CharSequence) "* ");
-            spannableStringBuilder.setSpan(new hm(keyboardButton.style.icon, ntaVar.getPaint().getFontMetricsInt()), 0, 1, 33);
-        }
-        spannableStringBuilder.append(bw3.m(keyboardButton.text, ntaVar.getPaint().getFontMetricsInt(), false, null, 0));
-        ImageView imageView = new ImageView(getContext());
-        this.b = imageView;
-        vsb.s(imageView, xrb.Pf, oq0Var.a, PorterDuff.Mode.SRC_ATOP);
-        if (blb.b(keyboardButton)) {
-            imageView.setImageResource(2131230902);
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
-        }
-        addView(imageView, rwe.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
-        ntaVar.setText(spannableStringBuilder);
+    public mq0(int i) {
+        super(i);
+        this.a = new LongSparseLongArray();
     }
 
-    public final void a() {
-        int i;
-        int i2;
-        boolean z;
-        int i3;
-        boolean z2;
-        int i4;
-        int i5;
-        int i6;
-        int p1;
-        int k;
-        int M = hl.M(21.0f);
-        int M2 = hl.M(11.0f);
-        int i7 = xrb.Qf;
-        trb trbVar = this.n.a;
-        int v0 = xrb.v0(i7, trbVar);
-        int v02 = xrb.v0(xrb.Rf, trbVar);
-        int v03 = xrb.v0(xrb.Pf, trbVar);
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.c.style;
-        if (keyboardButtonStyle != null) {
-            if (keyboardButtonStyle.bg_primary) {
-                p1 = xrb.p1(0.8f, xrb.v0(xrb.Ul, trbVar));
-                k = fn2.k(xrb.v0(xrb.i6, trbVar), p1);
-            } else if (keyboardButtonStyle.bg_danger) {
-                p1 = xrb.p1(0.8f, xrb.v0(xrb.Vl, trbVar));
-                k = fn2.k(xrb.v0(xrb.i6, trbVar), p1);
-            } else if (keyboardButtonStyle.bg_success) {
-                p1 = xrb.p1(0.8f, xrb.v0(xrb.Wl, trbVar));
-                k = fn2.k(xrb.v0(xrb.i6, trbVar), p1);
+    public static mq0 b(int i) {
+        mq0 mq0Var;
+        mq0 mq0Var2 = b[i];
+        if (mq0Var2 == null) {
+            synchronized (hq0.class) {
+                mq0Var = b[i];
+                if (mq0Var == null) {
+                    mq0[] mq0VarArr = b;
+                    mq0 mq0Var3 = new mq0(i);
+                    mq0VarArr[i] = mq0Var3;
+                    mq0Var = mq0Var3;
+                }
             }
-            i = p1;
-            i2 = k;
-            v03 = -1;
-            this.b.setColorFilter(v03);
-            this.a.setTextColor(v03);
-            z = this.d;
-            if (!z && this.e) {
-                i3 = M;
-            } else {
-                i3 = M2;
-            }
-            z2 = this.f;
-            if (!z2 && this.e) {
-                i4 = M;
-            } else {
-                i4 = M2;
-            }
-            if (!z2 && this.h) {
-                i5 = M;
-            } else {
-                i5 = M2;
-            }
-            if (!z && this.h) {
-                i6 = M;
-            } else {
-                i6 = M2;
-            }
-            setBackground(xrb.i0(i3, i4, i5, i6, i, i2, i2));
+            return mq0Var;
         }
-        i = v0;
-        i2 = v02;
-        this.b.setColorFilter(v03);
-        this.a.setTextColor(v03);
-        z = this.d;
+        return mq0Var2;
+    }
+
+    public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
+        this.a.get(j2, 0L);
+        getNotificationCenter().k(kr7.T5, new lq0(j, joinChatBotResult));
+        HashSet hashSet = ix0.b1;
+        if (hashSet != null) {
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                ix0 ix0Var = (ix0) it.next();
+                u4d u4dVar = ix0Var.x0;
+                if (u4dVar != null && u4dVar.g == 5) {
+                    long j3 = u4dVar.b;
+                    if (j3 == j || j3 == 0) {
+                        TLObject tLObject = u4dVar.q;
+                        if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
+                            ix0Var.m(false);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public final void c(long j, long j2, long j3, boolean z) {
+        e Q;
+        if (LaunchActivity.H1 == null || (Q = LaunchActivity.Q()) == null) {
+            return;
+        }
+        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
         if (!z) {
+            if (!o4f.b(this.currentAccount, j2) && !getMessagesController().T3.contains(Long.valueOf(j2))) {
+                ij.n(Q, X1, new kq0(this, j, j2, j3), new jc((byte) 10));
+                return;
+            } else {
+                c(j, j2, j3, true);
+                return;
+            }
         }
-        i3 = M2;
-        z2 = this.f;
-        if (!z2) {
-        }
-        i4 = M2;
-        if (!z2) {
-        }
-        i5 = M2;
-        if (!z) {
-        }
-        i6 = M2;
-        setBackground(xrb.i0(i3, i4, i5, i6, i, i2, i2));
+        this.a.put(j3, j2);
+        e Q2 = LaunchActivity.Q();
+        u4d b2 = u4d.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
+        b2.d = j3;
+        ix0 ix0Var = new ix0(LaunchActivity.H1, null);
+        ix0Var.B(false);
+        ix0Var.C0 = true;
+        ix0Var.m0 = LaunchActivity.H1;
+        ix0Var.x(Q2, b2);
+        ix0Var.show();
     }
 }

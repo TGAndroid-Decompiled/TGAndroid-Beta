@@ -1,22 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class hj1 {
-    public String b;
-    public String c;
-    public long d;
-    public long e;
-    public String f;
-    public boolean g;
-    public String h;
-    public long j;
-    public boolean a = true;
-    public TL_stars.StarsAmount i = TL_stars.StarsAmount.ofStars(0);
+import org.telegram.tgnet.TLRPC;
+public final class hj1 implements Runnable {
+    public final byte a;
+    public final TLRPC.TL_error b;
 
-    public static hj1 a(String str, String str2) {
-        hj1 hj1Var = new hj1();
-        hj1Var.b = str;
-        hj1Var.c = str2;
-        return hj1Var;
+    public hj1(TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = tL_error;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.b;
+        switch (b) {
+            case 0:
+                p31.e0(tL_error);
+                return;
+            default:
+                if (tL_error != null) {
+                    p31.e0(tL_error);
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,49 +1,66 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class kt5 implements Iterator {
+import android.graphics.Insets;
+public final class kt5 {
+    public static final kt5 e = new kt5(0, 0, 0, 0);
     public final int a;
     public final int b;
-    public boolean c;
-    public int d;
+    public final int c;
+    public final int d;
 
-    public kt5(int i, int i2, int i3) {
-        this.a = i3;
+    public kt5(int i, int i2, int i3, int i4) {
+        this.a = i;
         this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
+        this.c = i3;
+        this.d = i4;
+    }
+
+    public static kt5 a(kt5 kt5Var, kt5 kt5Var2) {
+        return b(Math.max(kt5Var.a, kt5Var2.a), Math.max(kt5Var.b, kt5Var2.b), Math.max(kt5Var.c, kt5Var2.c), Math.max(kt5Var.d, kt5Var2.d));
+    }
+
+    public static kt5 b(int i, int i2, int i3, int i4) {
+        if (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
+            return e;
         }
-        this.c = z;
-        this.d = z ? i : i2;
+        return new kt5(i, i2, i3, i4);
     }
 
-    @Override
-    public final boolean hasNext() {
-        return this.c;
+    public static kt5 c(Insets insets) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        i = insets.left;
+        i2 = insets.top;
+        i3 = insets.right;
+        i4 = insets.bottom;
+        return b(i, i2, i3, i4);
     }
 
-    @Override
-    public final Object next() {
-        return Integer.valueOf(nextInt());
+    public final Insets d() {
+        return qr.m(this.a, this.b, this.c, this.d);
     }
 
-    public final int nextInt() {
-        int i = this.d;
-        if (i == this.b) {
-            if (this.c) {
-                this.c = false;
-                return i;
-            }
-            d85.m();
-            return 0;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.d = this.a + i;
-        return i;
+        if (obj == null || kt5.class != obj.getClass()) {
+            return false;
+        }
+        kt5 kt5Var = (kt5) obj;
+        if (this.d == kt5Var.d && this.a == kt5Var.a && this.c == kt5Var.c && this.b == kt5Var.b) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final int hashCode() {
+        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
     }
 }

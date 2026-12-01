@@ -1,17 +1,13 @@
 package defpackage;
 public final class o56 {
-    public e56 a;
-    public k56 b;
+    public static final o56[] a = {new Enum("SYNCHRONIZED", 0), new Enum("PUBLICATION", 1), new Enum("NONE", 2)};
+    o56 EF5;
 
-    public final void a(n56 n56Var, d56 d56Var) {
-        e56 a = d56Var.a();
-        e56 e56Var = this.a;
-        e56Var.getClass();
-        if (a.compareTo(e56Var) < 0) {
-            e56Var = a;
-        }
-        this.a = e56Var;
-        this.b.b(n56Var, d56Var);
-        this.a = a;
+    public static o56 valueOf(String str) {
+        return (o56) Enum.valueOf(o56.class, str);
+    }
+
+    public static o56[] values() {
+        return (o56[]) a.clone();
     }
 }

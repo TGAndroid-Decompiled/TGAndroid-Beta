@@ -1,12 +1,21 @@
 package defpackage;
 
-import android.view.View;
-public interface sy9 {
-    boolean T0(int i, View view);
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
+public abstract class sy9 {
+    public final String a;
 
-    void a(float f);
+    public sy9(String str) {
+        this.a = str;
+    }
 
-    void c(int i, boolean z);
+    public String a() {
+        return ue6.M0(2131743190, null);
+    }
 
-    void e();
+    public abstract String b();
+
+    public abstract void c(e eVar);
+
+    public abstract void d(ImageReceiver imageReceiver);
 }

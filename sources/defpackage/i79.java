@@ -1,59 +1,44 @@
 package defpackage;
+public final class i79 {
+    public final xw4 a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class i79 implements ngc {
-    public final byte a;
-    public final w79 b;
-
-    public i79(w79 w79Var, byte b) {
-        this.a = b;
-        this.b = w79Var;
+    public i79(xw4 xw4Var, String str, Object[] objArr) {
+        this.a = xw4Var;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            } else {
+                this.d = i | (charAt2 << i2);
+                return;
+            }
+        }
     }
 
-    @Override
-    public final void a(Object obj) {
-        float f;
-        byte b = this.a;
-        w79 w79Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = w79Var.d;
-                w79Var.b.getClass();
-                int S = RecyclerView.S(view);
-                if (S >= 0 && S < arrayList.size() && (view instanceof u79)) {
-                    ((u79) view).f(((m79) arrayList.get(S)).c, true);
-                    return;
-                }
-                return;
-            default:
-                if (view instanceof u79) {
-                    u79 u79Var = (u79) view;
-                    t79 t79Var = u79Var.b;
-                    u79Var.O = false;
-                    float f2 = 1.0f;
-                    t79Var.setAlpha(1.0f);
-                    if (w79Var.O0) {
-                        float f3 = u79Var.J;
-                        if (u79Var.x) {
-                            f = 0.76f;
-                        } else {
-                            f = 1.0f;
-                        }
-                        t79Var.setScaleX(f3 * f);
-                        float f4 = u79Var.J;
-                        if (u79Var.x) {
-                            f2 = 0.76f;
-                        }
-                        t79Var.setScaleY(f4 * f2);
-                        return;
-                    }
-                    u79Var.c();
-                    return;
-                }
-                return;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
+        if ((i & 4) == 4) {
+            return 3;
+        }
+        return 2;
     }
 }

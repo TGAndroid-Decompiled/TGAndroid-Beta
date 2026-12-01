@@ -1,55 +1,28 @@
 package defpackage;
 
-import android.database.ContentObserver;
-import android.database.Cursor;
-import android.os.Handler;
-public final class e53 extends ContentObserver {
-    public final byte a;
-    public final Object b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class e53 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final h53 e;
 
-    public e53(djb djbVar) {
-        super(new Handler());
-        this.a = (byte) 0;
-        this.b = djbVar;
+    public e53(h53 h53Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.e = h53Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
     }
 
     @Override
-    public final boolean deliverSelfNotifications() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.deliverSelfNotifications();
+    public final void onAnimationEnd(Animator animator) {
+        h53 h53Var = this.e;
+        h53Var.G = false;
+        if (!this.a) {
+            h53Var.d(this.b, this.c, this.d, true);
         }
-    }
-
-    @Override
-    public final void onChange(boolean z) {
-        Cursor cursor;
-        switch (this.a) {
-            case 0:
-                djb djbVar = (djb) this.b;
-                if (djbVar.b && (cursor = djbVar.c) != null && !cursor.isClosed()) {
-                    djbVar.a = djbVar.c.requery();
-                    return;
-                }
-                return;
-            case 1:
-                hl.d3(new qm4(this, (byte) 11));
-                return;
-            default:
-                xed xedVar = (xed) this.b;
-                synchronized (xedVar.d) {
-                    xedVar.e = null;
-                }
-                ((xed) this.b).b();
-                return;
-        }
-    }
-
-    public e53(Object obj, byte b) {
-        super(null);
-        this.a = b;
-        this.b = obj;
     }
 }

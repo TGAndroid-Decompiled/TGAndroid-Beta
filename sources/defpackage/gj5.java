@@ -1,42 +1,51 @@
 package defpackage;
-public abstract class gj5 implements Comparable {
-    public final String a;
-    public final fj5 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final ur3 f;
-    public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
 
-    public gj5(String str, fj5 fj5Var, long j, int i, long j2, ur3 ur3Var, String str2, String str3, long j3, long j4, boolean z) {
-        this.a = str;
-        this.b = fj5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = ur3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class gj5 extends View implements om4 {
+    public final gn a;
+
+    public gj5(Activity activity) {
+        super(activity);
+        gn gnVar = new gn(true, true, true);
+        this.a = gnVar;
+        gnVar.n(0.35f, 300L, q53.h);
+        gnVar.u(-1);
+        gnVar.w(gl.M(14.0f));
+        gnVar.s(gl.M(1.4f), gl.M(0.4f), 1275068416);
+        gnVar.b = 1;
+        gnVar.setCallback(this);
+        gnVar.N = gl.q.x;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        gn gnVar = this.a;
+        gnVar.setBounds(0, 0, width, height);
+        gnVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.N = getMeasuredWidth();
+    }
+
+    @Override
+    public void setInvert(float f) {
+        this.a.u(yn2.f(f, -1, -16777216));
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.a && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        if (j < l.longValue()) {
-            return -1;
-        }
-        return 0;
+        return true;
     }
 }

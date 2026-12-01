@@ -1,3 +1,18 @@
 package defpackage;
-public abstract class umf {
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class umf implements IInterface {
+    public final IBinder a;
+    public final String b;
+
+    public umf(IBinder iBinder, String str) {
+        this.a = iBinder;
+        this.b = str;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

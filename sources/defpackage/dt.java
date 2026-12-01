@@ -1,52 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
 import org.telegram.ui.o;
 public final class dt implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final int c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public final byte a;
+    public final o b;
+    public final String c;
 
-    public dt(m01 m01Var, id[] idVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = m01Var;
-        this.f = idVarArr;
-        this.b = tLObject;
-        this.c = i;
-        this.h = uri;
-        this.n = context;
-        this.d = z;
+    public dt(o oVar, String str, byte b) {
+        this.a = b;
+        this.b = oVar;
+        this.c = str;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dt.run():void");
-    }
-
-    public dt(dn3 dn3Var, int[] iArr, String str, String str2, boolean z, int i, Runnable runnable) {
-        this.e = dn3Var;
-        this.b = iArr;
-        this.n = str;
-        this.f = str2;
-        this.d = z;
-        this.c = i;
-        this.h = runnable;
-    }
-
-    public dt(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, a77 a77Var, boolean z, String str) {
-        this.e = oVar;
-        this.b = tLObject;
-        this.c = i;
-        this.f = webPage;
-        this.h = a77Var;
-        this.d = z;
-        this.n = str;
+        byte b = this.a;
+        String str = this.c;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                jt0 jt0Var = oVar.i0.c0;
+                if (TextUtils.isEmpty(str)) {
+                    str = "about:blank";
+                }
+                jt0Var.setText(str);
+                jt0 jt0Var2 = oVar.i0.c0;
+                jt0Var2.setSelection(jt0Var2.getText().length());
+                gl.F3(oVar.i0.c0);
+                return;
+            default:
+                y01.o(oVar.M, str, false, null);
+                return;
+        }
     }
 }

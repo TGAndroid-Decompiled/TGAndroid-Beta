@@ -1,39 +1,31 @@
 package defpackage;
-public final class cq3 implements i09 {
-    public static final Object c = new Object();
-    public volatile i09 a;
-    public volatile Object b;
 
-    public static i09 a(i09 i09Var) {
-        if (i09Var instanceof cq3) {
-            return i09Var;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = i09Var;
-        return obj;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class cq3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final wx2 a;
+
+    public cq3(wx2 wx2Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = wx2Var;
     }
 
     @Override
-    public final Object mo8get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo8get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                zd4.g(e, true);
             }
-            return obj;
         }
-        return obj2;
+    }
+
+    @Override
+    public final void close() {
+        a3.d(this);
     }
 }

@@ -1,42 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class xp3 extends TLRPC.TL_document {
-    public final TLRPC.ThemeSettings a;
-    public final TLRPC.Document b;
-    public final wrb c;
-    public final vrb d;
-
-    public xp3(TLRPC.ThemeSettings themeSettings) {
-        this.a = themeSettings;
-        wrb O0 = xrb.O0(xrb.q0(themeSettings));
-        this.c = O0;
-        O0.getClass();
-        vrb vrbVar = new vrb();
-        wrb.g(vrbVar, themeSettings);
-        vrbVar.b = O0;
-        this.d = vrbVar;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper instanceof TLRPC.TL_wallPaper) {
-            TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
-            this.b = document;
-            this.id = document.id;
-            this.access_hash = document.access_hash;
-            this.file_reference = document.file_reference;
-            this.user_id = document.user_id;
-            this.date = document.date;
-            this.file_name = document.file_name;
-            this.mime_type = document.mime_type;
-            this.size = document.size;
-            this.thumbs = document.thumbs;
-            this.version = document.version;
-            this.dc_id = document.dc_id;
-            this.key = document.key;
-            this.iv = document.iv;
-            this.attributes = document.attributes;
-            return;
-        }
-        this.id = -2147483648L;
-        this.dc_id = Integer.MIN_VALUE;
+import android.os.Handler;
+import android.os.Message;
+public final class xp3 implements Handler.Callback {
+    @Override
+    public final boolean handleMessage(Message message) {
+        return true;
     }
 }

@@ -1,43 +1,41 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class qkb implements m46, Serializable {
-    public us4 a;
-    public volatile Object b;
-    public final Object c;
+import android.view.MenuItem;
+import java.lang.reflect.Method;
+public final class qkb implements MenuItem.OnMenuItemClickListener {
+    public static final Class[] d = {MenuItem.class};
+    public final byte a = 0;
+    public Object b;
+    public Object c;
 
-    public qkb(us4 us4Var) {
-        us4Var.getClass();
-        this.a = us4Var;
-        this.b = sh5.d;
-        this.c = this;
+    public qkb(r57 r57Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c = r57Var;
+        this.b = onMenuItemClickListener;
     }
 
     @Override
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        sh5 sh5Var = sh5.d;
-        if (obj2 != sh5Var) {
-            return obj2;
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        switch (this.a) {
+            case 0:
+                Object obj = this.b;
+                Method method = (Method) this.c;
+                boolean z = false;
+                try {
+                    if (method.getReturnType() == Boolean.TYPE) {
+                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
+                    } else {
+                        method.invoke(obj, menuItem);
+                        z = true;
+                    }
+                } catch (Exception e) {
+                    nmb.h(e);
+                }
+                return z;
+            default:
+                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((r57) this.c).f(menuItem));
         }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == sh5Var) {
-                us4 us4Var = this.a;
-                us4Var.getClass();
-                obj = us4Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
     }
 
-    public final String toString() {
-        if (this.b != sh5.d) {
-            return String.valueOf(getValue());
-        }
-        return "Lazy value not initialized yet.";
+    public qkb() {
     }
 }

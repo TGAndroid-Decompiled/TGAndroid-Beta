@@ -9,85 +9,85 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class vu extends View implements xpb, dw {
-    public final al5 a;
-    public final dx b;
-    public bw c;
-    public int d;
+public final class vu extends View implements arb, cw {
+    public final xl5 a;
+    public final cx b;
+    public aw c;
+    public TL_iv.pageBlockKicker d;
     public int e;
-    public TL_iv.PageBlock f;
+    public int f;
 
-    public vu(Activity activity, al5 al5Var, dx dxVar) {
+    public vu(Activity activity, xl5 xl5Var, cx cxVar) {
         super(activity);
-        this.a = al5Var;
-        this.b = dxVar;
+        this.a = xl5Var;
+        this.b = cxVar;
     }
 
     @Override
     public int getBoundLeft() {
-        bw bwVar = this.c;
-        if (bwVar == null) {
+        aw awVar = this.c;
+        if (awVar == null) {
             return -1;
         }
-        int i = this.d;
-        return tn8.h(this.a, 18.0f, bwVar.m() + i);
+        int i = awVar.s;
+        return vo8.h(this.a, 18.0f, awVar.m() + i);
     }
 
     @Override
     public int getBoundRight() {
-        bw bwVar = this.c;
-        if (bwVar == null) {
+        aw awVar = this.c;
+        if (awVar == null) {
             return -1;
         }
-        int i = this.d;
-        return tn8.C(this.a, 18.0f, bwVar.n() + i);
+        int i = awVar.s;
+        return vo8.C(this.a, 18.0f, awVar.n() + i);
     }
 
     @Override
     public int getLastLineBoundRight() {
-        bw bwVar = this.c;
-        if (bwVar == null) {
+        aw awVar = this.c;
+        if (awVar == null) {
             return -1;
         }
-        int i = this.d;
-        return tn8.C(this.a, 18.0f, bwVar.o() + i);
+        int i = awVar.s;
+        return vo8.C(this.a, 18.0f, awVar.o() + i);
     }
 
     public int getMinWidth() {
-        return tn8.a(this);
+        return vo8.a(this);
     }
 
     @Override
     public final void k(ArrayList arrayList) {
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            arrayList.add(bwVar);
+        aw awVar = this.c;
+        if (awVar != null) {
+            arrayList.add(awVar);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            bwVar.k(this);
+        aw awVar = this.c;
+        if (awVar != null) {
+            awVar.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        bw bwVar = this.c;
-        if (bwVar != null) {
-            bwVar.h(this);
+        aw awVar = this.c;
+        if (awVar != null) {
+            awVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (this.f != null && this.c != null) {
+        if (this.d != null && this.c != null) {
             canvas.save();
-            canvas.translate(this.d, this.e);
+            canvas.translate(this.e, this.f);
             o.s(this.a, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
@@ -97,12 +97,15 @@ public final class vu extends View implements xpb, dw {
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        bw bwVar = this.c;
-        if (bwVar == null) {
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        aw awVar = this.c;
+        if (awVar == null) {
             return;
         }
-        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, bwVar)));
+        accessibilityNodeInfo.setText(o.f(2131754856, o.g(this.a, this.b, awVar)));
     }
 
     @Override
@@ -111,34 +114,38 @@ public final class vu extends View implements xpb, dw {
         int i3;
         Layout.Alignment alignment;
         int size = View.MeasureSpec.getSize(i);
-        al5 al5Var = this.a;
-        al5Var.getClass();
-        this.d = hl.M(18.0f);
-        al5Var.getClass();
-        this.e = hl.M(8.0f);
-        TL_iv.PageBlock pageBlock = this.f;
-        if (pageBlock != null) {
-            TL_iv.RichText richText = pageBlock.text;
-            al5 al5Var2 = this.a;
-            int h = tn8.h(al5Var2, 36.0f, size);
-            TL_iv.PageBlock pageBlock2 = this.f;
-            dx dxVar = this.b;
-            if (dxVar != null && dxVar.H) {
-                alignment = i4b.a();
+        xl5 xl5Var = this.a;
+        xl5Var.getClass();
+        this.e = gl.M(18.0f);
+        TL_iv.pageBlockKicker pageblockkicker = this.d;
+        if (pageblockkicker != null) {
+            if (pageblockkicker.first) {
+                this.f = gl.M(16.0f);
+                i3 = gl.M(8.0f);
+            } else {
+                this.f = gl.M(8.0f);
+                i3 = 0;
+            }
+            TL_iv.RichText richText = this.d.text;
+            xl5 xl5Var2 = this.a;
+            int h = vo8.h(xl5Var2, 36.0f, size);
+            int i4 = this.f;
+            TL_iv.pageBlockKicker pageblockkicker2 = this.d;
+            cx cxVar = this.b;
+            if (cxVar != null && cxVar.H) {
+                alignment = j5b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             vuVar = this;
-            bw n = o.n(al5Var2, vuVar, null, richText, h, 0, pageBlock2, alignment, 0, this.b);
+            aw n = o.n(xl5Var2, vuVar, null, richText, h, i4, pageblockkicker2, alignment, 0, this.b);
             vuVar.c = n;
             if (n != null) {
-                al5Var.getClass();
-                i3 = vuVar.c.d.getHeight() + hl.M(16.0f);
-                bw bwVar = vuVar.c;
-                bwVar.s = vuVar.d;
-                bwVar.w = vuVar.e;
-            } else {
-                i3 = 0;
+                xl5Var.getClass();
+                i3 += vuVar.c.d.getHeight() + gl.M(16.0f);
+                aw awVar = vuVar.c;
+                awVar.s = vuVar.e;
+                awVar.w = vuVar.f;
             }
         } else {
             vuVar = this;
@@ -149,14 +156,14 @@ public final class vu extends View implements xpb, dw {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f) && !super.onTouchEvent(motionEvent)) {
             return false;
         }
         return true;
     }
 
-    public void setBlock(TL_iv.PageBlock pageBlock) {
-        this.f = pageBlock;
+    public void setBlock(TL_iv.pageBlockKicker pageblockkicker) {
+        this.d = pageblockkicker;
         requestLayout();
     }
 }

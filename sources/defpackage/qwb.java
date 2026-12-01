@@ -1,125 +1,145 @@
 package defpackage;
+public final class qwb implements bx6, ax6 {
+    public final bx6 a;
+    public final long b;
+    public ax6 c;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class qwb {
-    public long a;
-    public boolean b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final byte e;
-    public boolean f;
-    public float g;
-    public float h;
-
-    public qwb(int i) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = i;
-        for (int i2 = 0; i2 < i; i2++) {
-            this.d.add(new Object());
-        }
+    public qwb(bx6 bx6Var, long j) {
+        this.a = bx6Var;
+        this.b = j;
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        pwb pwbVar;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
+    @Override
+    public final void a(bx6 bx6Var) {
+        ax6 ax6Var = this.c;
+        ax6Var.getClass();
+        ax6Var.a(this);
+    }
+
+    @Override
+    public final long c(k84[] k84VarArr, boolean[] zArr, qx9[] qx9VarArr, boolean[] zArr2, long j) {
+        qx9[] qx9VarArr2 = new qx9[qx9VarArr.length];
         int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            pwb pwbVar2 = (pwb) arrayList.get(i2);
-            paint.setAlpha((int) (pwbVar2.f * 255.0f * f2));
-            canvas.drawPoint(pwbVar2.a, pwbVar2.b, paint);
+        while (true) {
+            qx9 qx9Var = null;
+            if (i >= qx9VarArr.length) {
+                break;
+            }
+            pwb pwbVar = (pwb) qx9VarArr[i];
+            if (pwbVar != null) {
+                qx9Var = pwbVar.a;
+            }
+            qx9VarArr2[i] = qx9Var;
+            i++;
         }
-        double d = (f - 90.0f) * 0.017453292519943295d;
-        double sin = Math.sin(d);
-        double d2 = -Math.cos(d);
-        double width = rectF.width() / 2.0f;
-        float centerX = (float) (((-d2) * width) + rectF.centerX());
-        float centerY = (float) ((width * sin) + rectF.centerY());
-        ArrayList arrayList2 = this.d;
-        boolean z = true;
-        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
-        int i3 = 0;
-        while (i3 < j) {
-            if (!arrayList2.isEmpty()) {
-                arrayList2.remove(i);
-                pwbVar = (pwb) arrayList2.get(i);
+        bx6 bx6Var = this.a;
+        long j2 = this.b;
+        long c = bx6Var.c(k84VarArr, zArr, qx9VarArr2, zArr2, j - j2);
+        for (int i2 = 0; i2 < qx9VarArr.length; i2++) {
+            qx9 qx9Var2 = qx9VarArr2[i2];
+            if (qx9Var2 == null) {
+                qx9VarArr[i2] = null;
             } else {
-                pwbVar = new Object();
-            }
-            if (this.b && this.f) {
-                float f3 = (i3 + 1) / j;
-                pwbVar.a = hl.S1(this.g, centerX, f3);
-                pwbVar.b = hl.S1(this.h, centerY, f3);
-            } else {
-                pwbVar.a = centerX;
-                pwbVar.b = centerY;
-            }
-            SecureRandom secureRandom = Utilities.b;
-            double d3 = sin;
-            double nextInt = (secureRandom.nextInt(140) - 70) * 0.017453292519943295d;
-            if (nextInt < 0.0d) {
-                nextInt += 6.283185307179586d;
-            }
-            pwbVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
-            double d4 = nextInt;
-            pwb pwbVar3 = pwbVar;
-            pwbVar3.d = (float) tn8.d(d4, d2, Math.sin(nextInt) * d3);
-            pwbVar3.f = 1.0f;
-            pwbVar3.h = 0.0f;
-            if (this.b) {
-                pwbVar3.g = secureRandom.nextInt(200) + 600;
-                pwbVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
-            } else {
-                pwbVar3.g = secureRandom.nextInt(100) + 400;
-                pwbVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
-            }
-            arrayList.add(pwbVar3);
-            i3++;
-            sin = d3;
-            i = 0;
-            z = true;
-        }
-        this.f = z;
-        this.g = centerX;
-        this.h = centerY;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long min = Math.min(20L, elapsedRealtime - this.a);
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            pwb pwbVar4 = (pwb) arrayList.get(i4);
-            float f4 = pwbVar4.h;
-            float f5 = pwbVar4.g;
-            if (f4 >= f5) {
-                if (arrayList2.size() < this.e) {
-                    arrayList2.add(pwbVar4);
+                qx9 qx9Var3 = qx9VarArr[i2];
+                if (qx9Var3 == null || ((pwb) qx9Var3).a != qx9Var2) {
+                    qx9VarArr[i2] = new pwb(qx9Var2, j2);
                 }
-                arrayList.remove(i4);
-                i4--;
-                size2--;
-            } else {
-                pwbVar4.f = 1.0f - hl.F.getInterpolation(f4 / f5);
-                float f6 = pwbVar4.a;
-                float f7 = pwbVar4.c;
-                float f8 = pwbVar4.e;
-                float f9 = (float) min;
-                pwbVar4.a = uv6.d(f7 * f8, f9, 200.0f, f6);
-                pwbVar4.b = (((pwbVar4.d * f8) * f9) / 200.0f) + pwbVar4.b;
-                pwbVar4.h += f9;
             }
-            i4++;
         }
-        this.a = elapsedRealtime;
+        return c + j2;
     }
 
-    public qwb() {
-        this(40);
+    @Override
+    public final void d() {
+        String str = ghc.a;
+        this.a.d();
+    }
+
+    @Override
+    public final long e() {
+        long e = this.a.e();
+        if (e == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return e + this.b;
+    }
+
+    @Override
+    public final boolean f() {
+        return this.a.f();
+    }
+
+    @Override
+    public final long h(long j, r3a r3aVar) {
+        long j2 = this.b;
+        return this.a.h(j - j2, r3aVar) + j2;
+    }
+
+    @Override
+    public final void j() {
+        this.a.j();
+    }
+
+    @Override
+    public final long k(long j) {
+        long j2 = this.b;
+        return this.a.k(j - j2) + j2;
+    }
+
+    @Override
+    public final void l(long j) {
+        this.a.l(j - this.b);
+    }
+
+    @Override
+    public final long n() {
+        long n = this.a.n();
+        if (n == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        return n + this.b;
+    }
+
+    @Override
+    public final void o(ax6 ax6Var, long j) {
+        this.c = ax6Var;
+        this.a.o(this, j - this.b);
+    }
+
+    @Override
+    public final u6c q() {
+        return this.a.q();
+    }
+
+    @Override
+    public final boolean r(ce6 ce6Var) {
+        ?? obj = new Object();
+        long j = ce6Var.a;
+        obj.b = ce6Var.b;
+        obj.c = ce6Var.c;
+        obj.a = j - this.b;
+        return this.a.r(new ce6(obj));
+    }
+
+    @Override
+    public final long s() {
+        long s = this.a.s();
+        if (s == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return s + this.b;
+    }
+
+    @Override
+    public final void t(long j) {
+        this.a.t(j - this.b);
+    }
+
+    @Override
+    public final void z(cda cdaVar) {
+        bx6 bx6Var = (bx6) cdaVar;
+        ax6 ax6Var = this.c;
+        ax6Var.getClass();
+        ax6Var.z(this);
     }
 }

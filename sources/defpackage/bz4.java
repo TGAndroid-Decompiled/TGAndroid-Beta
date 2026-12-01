@@ -1,18 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
-public final class bz4 extends s8a {
-    public final qz4 u2;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class bz4 implements TextWatcher {
+    public final cz4 a;
 
-    public bz4(qz4 qz4Var, Context context, int i, TL_stars.StarGift starGift, long j, wy4 wy4Var, boolean z, boolean z2) {
-        super(context, i, starGift, null, j, wy4Var, z, z2);
-        this.u2 = qz4Var;
+    public bz4(cz4 cz4Var) {
+        this.a = cz4Var;
     }
 
     @Override
-    public final e31 a1() {
-        qz4 qz4Var = this.u2;
-        return new e31(qz4Var.c, qz4Var.J0);
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        nj j;
+        String obj;
+        int indexOf;
+        if (editable != null && !editable.toString().isEmpty() && !".".equals(editable.toString())) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!z && (indexOf = (obj = editable.toString()).indexOf(46)) >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+        }
+        cz4 cz4Var = this.a;
+        if (!z) {
+            j = nj.i(editable.toString(), cz4Var.w1.a);
+        } else {
+            j = nj.j(0L, cz4Var.w1.a);
+        }
+        cz4Var.z0(j, false, false, true);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,46 +1,12 @@
 package defpackage;
-public final class kdd extends ldd {
-    public final transient int r;
-    public final transient int s;
-    public final ldd w;
 
-    public kdd(ldd lddVar, int i, int i2) {
-        super((byte) 1);
-        this.w = lddVar;
-        this.r = i;
-        this.s = i2;
-    }
+import android.app.AlertDialog;
+public final class kdd extends h9f {
+    public final AlertDialog a;
+    public final woa b;
 
-    @Override
-    public final Object get(int i) {
-        i8f.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int m() {
-        return this.w.n() + this.r + this.s;
-    }
-
-    @Override
-    public final int n() {
-        return this.w.n() + this.r;
-    }
-
-    @Override
-    public final Object[] o() {
-        return this.w.o();
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final ldd subList(int i, int i2) {
-        i8f.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public kdd(woa woaVar, AlertDialog alertDialog) {
+        this.a = alertDialog;
+        this.b = woaVar;
     }
 }

@@ -1,121 +1,94 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.text.SpannableStringBuilder;
-import java.util.Arrays;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class qt0 implements ngc {
-    public final byte a = 1;
-    public final int b;
-    public final long c;
-    public final Object d;
-    public final Object e;
+import org.telegram.tgnet.Vector;
+public final class qt0 implements RequestDelegate {
+    public final byte a;
+    public final wt0 b;
 
-    public qt0(int i, long j, ngc ngcVar, TLRPC.WallPaper wallPaper) {
-        this.d = ngcVar;
-        this.e = wallPaper;
-        this.b = i;
-        this.c = j;
+    public qt0(wt0 wt0Var, byte b) {
+        this.a = b;
+        this.b = wt0Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        String str;
-        TLRPC.User user;
-        int i;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        int i2 = this.b;
-        long j = this.c;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        final wt0 wt0Var = this.b;
         switch (b) {
             case 0:
-                r3c r3cVar = (r3c) obj3;
-                gk3 gk3Var = (gk3) obj2;
-                Boolean bool = (Boolean) obj;
-                if (r3cVar != null) {
-                    r3cVar.finishFragment();
-                    gk3Var.removeSelfFromStack();
-                } else {
-                    gk3Var.finishFragment();
-                }
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if (j >= 0) {
-                        TLRPC.User X1 = ef7.s1(i2).X1(Long.valueOf(j));
-                        str = jfc.l(X1);
-                        user = X1;
-                    } else {
-                        TLRPC.Chat M0 = ef7.s1(i2).M0(Long.valueOf(-j));
-                        if (M0 == null) {
-                            str = "";
-                            user = M0;
-                        } else {
-                            str = M0.title;
-                            user = M0;
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        wt0 wt0Var2 = wt0Var;
+                        switch (b2) {
+                            case 0:
+                                wt0Var2.j = new ArrayList();
+                                wt0Var2.i = false;
+                                if (tLObject2 instanceof Vector) {
+                                    Vector vector = (Vector) tLObject2;
+                                    for (int i = 0; i < vector.objects.size(); i++) {
+                                        wt0Var2.j.add((TLRPC.User) vector.objects.get(i));
+                                    }
+                                    fg7.s1(wt0Var2.a).j4(wt0Var2.j, false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                int i2 = wt0Var2.a;
+                                wt0Var2.l = new ArrayList();
+                                wt0Var2.k = false;
+                                if (tLObject2 instanceof TLRPC.messages_Chats) {
+                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
+                                    fg7.s1(i2).c4(messages_chats.chats, false);
+                                    wt0Var2.l.addAll(messages_chats.chats);
+                                }
+                                kr7.f(i2).k(240, new Object[0]);
+                                return;
                         }
                     }
-                    e31 b0 = e31.b0(S);
-                    if (bool.booleanValue()) {
-                        i = 2131752961;
-                    } else {
-                        i = 2131752960;
-                    }
-                    SpannableStringBuilder T2 = hl.T2(xd6.a0(null, null, i, str));
-                    b0.getClass();
-                    b0.V(Arrays.asList(user), T2, null, null).k(false);
-                    return;
-                }
-                return;
-            case 1:
-                ngc ngcVar = (ngc) obj3;
-                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
-                nzc nzcVar = (nzc) obj;
-                if (nzcVar != null) {
-                    ngcVar.a(nzcVar);
-                    return;
-                }
-                mp5 b2 = mp5.b(wallPaper.document);
-                ImageReceiver imageReceiver = new ImageReceiver(null);
-                imageReceiver.A1 = false;
-                Point point = hl.q;
-                int min = Math.min(point.x, point.y);
-                int max = Math.max(point.x, point.y);
-                imageReceiver.d0(b2, (min / hl.p) + "_" + (max / hl.p) + "_f", null, ".jpg", wallPaper, 1);
-                imageReceiver.h1 = new lf(ngcVar, this.b, this.c, (byte) 3);
-                lp5.z().I(imageReceiver, null);
+                });
                 return;
             default:
-                String str2 = (String) obj3;
-                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
-                if (((Boolean) obj).booleanValue()) {
-                    w21 G = yv7.h().G(2131623990, 3, xd6.a0(null, null, 2131749564, str2));
-                    G.u = true;
-                    G.j();
-                    return;
-                }
-                yv7.g(j);
-                yv7.d.remove(yv7.a(i2, j));
-                yv7.c();
-                yv7.s(2131749524, tL_messageActionStarGiftOnchainOffer.gift);
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        wt0 wt0Var2 = wt0Var;
+                        switch (b2) {
+                            case 0:
+                                wt0Var2.j = new ArrayList();
+                                wt0Var2.i = false;
+                                if (tLObject2 instanceof Vector) {
+                                    Vector vector = (Vector) tLObject2;
+                                    for (int i = 0; i < vector.objects.size(); i++) {
+                                        wt0Var2.j.add((TLRPC.User) vector.objects.get(i));
+                                    }
+                                    fg7.s1(wt0Var2.a).j4(wt0Var2.j, false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                int i2 = wt0Var2.a;
+                                wt0Var2.l = new ArrayList();
+                                wt0Var2.k = false;
+                                if (tLObject2 instanceof TLRPC.messages_Chats) {
+                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
+                                    fg7.s1(i2).c4(messages_chats.chats, false);
+                                    wt0Var2.l.addAll(messages_chats.chats);
+                                }
+                                kr7.f(i2).k(240, new Object[0]);
+                                return;
+                        }
+                    }
+                });
                 return;
         }
-    }
-
-    public qt0(r3c r3cVar, gk3 gk3Var, long j, int i) {
-        this.d = r3cVar;
-        this.e = gk3Var;
-        this.c = j;
-        this.b = i;
-    }
-
-    public qt0(String str, long j, int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
-        this.d = str;
-        this.c = j;
-        this.b = i;
-        this.e = tL_messageActionStarGiftOnchainOffer;
     }
 }

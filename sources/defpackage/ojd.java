@@ -1,5 +1,5 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface ojd extends IInterface {
+public abstract class ojd {
+    private static boolean zzey = false;
+    protected int zzex;
 }

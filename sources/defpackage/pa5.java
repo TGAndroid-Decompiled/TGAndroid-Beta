@@ -1,37 +1,47 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class pa5 extends m8 {
-    public final lb5 o;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class pa5 implements TextWatcher {
+    public final jc5 a;
 
-    public pa5(lb5 lb5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = lb5Var;
+    public pa5(jc5 jc5Var) {
+        this.a = jc5Var;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        lb5 lb5Var = this.o;
-        if (lb5Var.U4 != this) {
-            return;
+    public final void afterTextChanged(Editable editable) {
+        String str;
+        int i;
+        jc5 jc5Var = this.a;
+        hn hnVar = jc5Var.B1;
+        jc5Var.l5.a(TextUtils.isEmpty(editable), true);
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        int i2 = jc5Var.S1;
+        if (codePointCount + 25 > i2) {
+            str = String.valueOf(i2 - codePointCount);
+        } else {
+            str = null;
         }
-        lb5Var.U4 = null;
-        AnimatorSet animatorSet = lb5Var.T4;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            lb5Var.T4 = null;
+        hnVar.a();
+        hnVar.setText(str);
+        if (codePointCount >= i2) {
+            i = -1280137;
+        } else {
+            i = -1;
         }
-        lb5Var.R1.X = true;
-        lb5Var.T4 = new AnimatorSet();
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(ObjectAnimator.ofInt(lb5Var.L4, sn.b, 0));
-        lb5Var.T4.playTogether(arrayList);
-        lb5Var.T4.setDuration(220L);
-        lb5Var.T4.addListener(new mn2(this, (byte) 26));
-        lb5Var.T4.start();
+        hnVar.setTextColor(i);
+        if (codePointCount > i2) {
+            jx0.APP_ERROR.a();
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

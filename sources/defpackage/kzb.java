@@ -1,15 +1,24 @@
 package defpackage;
-public enum kzb extends p0c {
+public enum kzb extends s1c {
     public kzb() {
-        super("BogusComment", 42);
+        super("ScriptDataLessthanSign", 16);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        kk1Var.q();
-        pxb pxbVar = new pxb();
-        pxbVar.e.append(kk1Var.f('>'));
-        zxbVar.g(pxbVar);
-        zxbVar.a(p0c.a);
+    public final void c(czb czbVar, wk1 wk1Var) {
+        char d = wk1Var.d();
+        if (d != '!') {
+            if (d != '/') {
+                czbVar.h("<");
+                wk1Var.q();
+                czbVar.c = s1c.f;
+                return;
+            }
+            czbVar.e();
+            czbVar.c = s1c.H;
+            return;
+        }
+        czbVar.h("<!");
+        czbVar.c = s1c.J;
     }
 }

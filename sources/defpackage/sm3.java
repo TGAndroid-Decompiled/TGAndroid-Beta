@@ -1,123 +1,86 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.HashMap;
+import android.content.Context;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class sm3 implements Runnable {
-    public final byte a = 1;
-    public final float[] b;
-    public final cn3 c;
-    public final q6c d;
-    public final boolean[] e;
+public class sm3 extends pb9 {
+    public final Context c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final vsb h;
 
-    public sm3(float[] fArr, cn3 cn3Var, q6c q6cVar, boolean[] zArr) {
-        this.b = fArr;
-        this.c = cn3Var;
-        this.d = q6cVar;
-        this.e = zArr;
+    public sm3(int i, vsb vsbVar, Context context, boolean z, boolean z2) {
+        this.e = z;
+        this.c = context;
+        this.d = i;
+        this.f = z2;
+        this.h = vsbVar;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                final boolean[] zArr = this.e;
-                final cn3 cn3Var = this.c;
-                final q6c q6cVar = this.d;
-                final float[] fArr = this.b;
-                an3[] an3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    if (cn3Var == null) {
-                        a77 a77Var = q6cVar.b;
-                        Integer valueOf = Integer.valueOf(s6c.v(a77Var));
-                        int i = a77Var.K1;
-                        s6c.q(valueOf);
-                        s6c.T.remove(valueOf);
-                        s6c.U.remove(valueOf);
-                        HashMap hashMap = s6c.Q;
-                        if (hashMap != null) {
-                            hashMap.remove(valueOf);
-                        }
-                        if (g11.a) {
-                            ed4.b("local transcription of msg_id=" + a77Var.e1() + ": unknown language, no words");
-                        }
-                        TLRPC.Message message = a77Var.k;
-                        message.voiceTranscription = "";
-                        message.voiceTranscriptionWords = null;
-                        message.voiceTranscriptionLocal = true;
-                        message.voiceTranscriptionFinal = true;
-                        message.voiceTranscriptionOpen = true;
-                        message.voiceTranscriptionId = 0L;
-                        s6c.u(a77Var);
-                        lq7 f = lq7.f(i);
-                        Boolean bool = Boolean.TRUE;
-                        f.k(116, a77Var, null, null, bool, bool);
-                        return;
-                    }
-                    an3 an3Var = (an3) cn3Var.b;
-                    final Runnable[] runnableArr = {null};
-                    if (!DictationAsr.B(an3Var) && !DictationAsr.z(an3Var) && !DictationAsr.Q(an3Var)) {
-                        ib7 ib7Var = new ib7(runnableArr, zArr, cn3Var, q6cVar, on3.t(cn3Var.t()), new long[2]);
-                        runnableArr[0] = ib7Var;
-                        DictationAsr.i(ib7Var);
-                    }
-                    DictationAsr.l0(an3Var, false, new bn3() {
-                        @Override
-                        public final void a(boolean z) {
-                            Runnable[] runnableArr2 = runnableArr;
-                            q6c q6cVar2 = q6cVar;
-                            boolean[] zArr2 = zArr;
-                            cn3 cn3Var2 = cn3Var;
-                            float[] fArr2 = fArr;
-                            an3[] an3VarArr2 = DictationAsr.a;
-                            Runnable runnable = runnableArr2[0];
-                            if (runnable != null) {
-                                DictationAsr.W(runnable);
-                                runnableArr2[0] = null;
-                                q6cVar2.b(false, null, 0L, 0L);
-                            }
-                            if (zArr2[0]) {
-                                return;
-                            }
-                            if (!z) {
-                                if (DictationAsr.Q((an3) cn3Var2.b)) {
-                                    HashMap hashMap2 = s6c.U;
-                                    Integer num = q6cVar2.a;
-                                    hashMap2.remove(num);
-                                    s6c.T.remove(num);
-                                    s6c.s(q6cVar2.b);
-                                    return;
-                                }
-                                q6cVar2.a(null, null, true);
-                                return;
-                            }
-                            new Thread(new sm3(fArr2, cn3Var2, q6cVar2, zArr2), "DictationAsrFile").start();
-                        }
-                    });
-                    return;
-                }
-                return;
-            default:
-                float[] fArr2 = this.b;
-                cn3 cn3Var2 = this.c;
-                q6c q6cVar2 = this.d;
-                boolean[] zArr2 = this.e;
-                try {
-                    DictationAsr.g0(fArr2, cn3Var2, q6cVar2, zArr2);
-                    return;
-                } catch (Throwable th) {
-                    Log.e("Dictation", "tinyasr: transcription failed", th);
-                    hl.d3(new rm3(zArr2, q6cVar2, (byte) 1));
-                    return;
-                }
-        }
+    public final boolean D(vc9 vc9Var) {
+        return true;
     }
 
-    public sm3(boolean[] zArr, cn3 cn3Var, q6c q6cVar, float[] fArr) {
-        this.e = zArr;
-        this.c = cn3Var;
-        this.d = q6cVar;
-        this.b = fArr;
+    @Override
+    public final int b() {
+        return nv6.d0(this.d).j1.size();
+    }
+
+    @Override
+    public void t(vc9 vc9Var, int i) {
+        TLRPC.Chat chat;
+        String str;
+        ej5 ej5Var = (ej5) vc9Var.a;
+        int i2 = this.d;
+        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) nv6.d0(i2).j1.get(i);
+        new TLRPC.TL_dialog();
+        TLRPC.Peer peer = tL_topPeer.peer;
+        long j = peer.user_id;
+        TLRPC.User user = null;
+        if (j != 0) {
+            user = fg7.s1(i2).X1(Long.valueOf(tL_topPeer.peer.user_id));
+            chat = null;
+        } else {
+            long j2 = peer.channel_id;
+            if (j2 != 0) {
+                j = -j2;
+                chat = fg7.s1(i2).M0(Long.valueOf(tL_topPeer.peer.channel_id));
+            } else {
+                long j3 = peer.chat_id;
+                if (j3 != 0) {
+                    j = -j3;
+                    chat = fg7.s1(i2).M0(Long.valueOf(tL_topPeer.peer.chat_id));
+                } else {
+                    j = 0;
+                    chat = null;
+                }
+            }
+        }
+        ej5Var.setTag(Long.valueOf(j));
+        if (user != null) {
+            str = lgc.k(user, true);
+        } else if (chat != null) {
+            if (chat.monoforum) {
+                str = qq4.j(i2, chat, false);
+            } else {
+                str = chat.title;
+            }
+        } else {
+            str = "";
+        }
+        ej5Var.a(j, true, str);
+    }
+
+    @Override
+    public final vc9 x(ViewGroup viewGroup, int i) {
+        ej5 ej5Var = new ej5(this.h, this.c, this.e);
+        if (this.f && !ej5Var.y) {
+            ej5Var.y = true;
+            kr7.f(ej5Var.h).h(ej5Var, kr7.j3, new dl3(ej5Var, (byte) 17));
+        }
+        ej5Var.setLayoutParams(new hc9(gl.M(80.0f), gl.M(86.0f)));
+        return new vc9(ej5Var);
     }
 }

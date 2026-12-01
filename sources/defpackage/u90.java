@@ -1,41 +1,28 @@
 package defpackage;
-public final class u90 extends n84 {
-    public final Integer a;
 
-    public u90(Integer num) {
-        this.a = num;
+import java.util.List;
+public final class u90 extends a13 {
+    public final List a;
+
+    public u90(List list) {
+        this.a = list;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof n84)) {
-            return false;
+        if (obj instanceof a13) {
+            return this.a.equals(((u90) ((a13) obj)).a);
         }
-        Integer num = this.a;
-        u90 u90Var = (u90) ((n84) obj);
-        if (num == null) {
-            if (u90Var.a == null) {
-                return true;
-            }
-            return false;
-        }
-        return num.equals(u90Var.a);
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        Integer num = this.a;
-        if (num == null) {
-            hashCode = 0;
-        } else {
-            hashCode = num.hashCode();
-        }
-        return 1000003 ^ hashCode;
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        return "RolloutsState{rolloutAssignments=" + this.a + "}";
     }
 }

@@ -1,16 +1,16 @@
 package defpackage;
-public abstract class uxd {
-    public static boolean a(int i, int i2) {
-        if ((i & i2) != 0) {
-            return true;
-        }
-        return false;
+public final class uxd extends j9d {
+    public sg0 b;
+    public final int c;
+
+    public uxd(sg0 sg0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = sg0Var;
+        this.c = i;
     }
 
-    public static int b(int i, int i2, boolean z) {
-        if (z) {
-            return i | i2;
-        }
-        return i & (~i2);
+    @Override
+    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uxd.d(int, android.os.Parcel, android.os.Parcel):boolean");
     }
 }

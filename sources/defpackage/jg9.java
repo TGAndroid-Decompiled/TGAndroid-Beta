@@ -1,59 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class jg9 extends zbc {
-    public static final int b = 0;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class jg9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final gac h;
+    public final jl4 i;
+    public int j;
+    public long k;
 
-    static {
-        zbc.h(new zbc());
+    public jg9(gac gacVar, bga bgaVar, jl4 jl4Var) {
+        double d = bgaVar.d;
+        double d2 = bgaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = bgaVar.f * 1000;
+        this.h = gacVar;
+        this.i = jl4Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ig9 ig9Var;
-        kg9 kg9Var = (kg9) view;
-        TL_stars.StarGift starGift = (TL_stars.StarGift) accVar.H;
-        String str = (String) accVar.m;
-        boolean z2 = accVar.e;
-        s59 s59Var = kg9Var.c;
-        TLRPC.Document document = starGift.getDocument();
-        if (document != null && ((ig9Var = kg9Var.b0) == null || kg9Var.a0 != document.id)) {
-            kg9Var.a0 = document.id;
-            if (ig9Var != null) {
-                ig9Var.o(s59Var);
-            }
-            kg9Var.b0 = new wl(3, kg9Var.W, document);
+    public final int a() {
+        int max;
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
         }
-        if (kg9Var.b0 != null && s59Var.isAttachedToWindow()) {
-            kg9Var.b0.b(s59Var);
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        if (size == this.e) {
+            max = Math.min(100, i + currentTimeMillis);
+        } else {
+            max = Math.max(0, i - currentTimeMillis);
         }
-        CharSequence charSequence = starGift.title;
-        if (charSequence == null) {
-            charSequence = "";
+        if (this.j != max) {
+            this.j = max;
+            this.k = System.currentTimeMillis();
         }
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = hl.v1(charSequence, str, kg9Var.P);
-        }
-        SpannableStringBuilder spannableStringBuilder = charSequence;
-        if (starGift.availability_resale > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) xd6.E(starGift.availability_resale, ','));
-            spannableStringBuilder2.setSpan(new xbc(hl.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        kg9Var.j(spannableStringBuilder, 0, kg9Var.b0);
-        kg9Var.setChecked(z2);
+        return max;
     }
 
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new kg9(i, trbVar, context);
+    public final void b(n80 n80Var, TaskCompletionSource taskCompletionSource) {
+        boolean z;
+        String str = "Sending report through Google DataTransport: " + n80Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        if (SystemClock.elapsedRealtime() - this.d < 2000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.h.a(new z90(null, n80Var.a, dr8.c, null), new zf(this, taskCompletionSource, z, n80Var, (byte) 6));
     }
 }

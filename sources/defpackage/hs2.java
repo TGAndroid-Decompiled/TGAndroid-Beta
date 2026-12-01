@@ -1,77 +1,141 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-public final class hs2 extends is2 {
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final int h;
-    public volatile double i;
+import java.util.List;
+public final class hs2 implements cda {
+    public final zd9 a;
+    public long b;
 
-    public hs2(String str, double d, double d2, double d3, double d4, int i) {
-        super(str);
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = i;
-        this.i = d;
+    public hs2(List list, List list2) {
+        boolean z;
+        lr5 p = or5.p();
+        if (list.size() == list2.size()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u1f.f(z);
+        for (int i = 0; i < list.size(); i++) {
+            p.c(new gs2((cda) list.get(i), (List) list2.get(i)));
+        }
+        this.a = p.f();
+        this.b = -9223372036854775807L;
     }
 
     @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-            if (!Double.isNaN(d) && !Double.isInfinite(d)) {
-                double max = Math.max(this.e, Math.min(this.f, d));
-                if (max != this.i && Math.abs(max - this.i) >= this.g) {
-                    this.i = max;
-                    editor.putLong(e(), Double.doubleToRawLongBits(max));
-                    return true;
-                }
+    public final long e() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (true) {
+            zd9 zd9Var = this.a;
+            if (i >= zd9Var.d) {
+                break;
+            }
+            long e = ((gs2) zd9Var.get(i)).a.e();
+            if (e != Long.MIN_VALUE) {
+                j = Math.min(j, e);
+            }
+            i++;
+        }
+        if (j == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return j;
+    }
+
+    @Override
+    public final boolean f() {
+        int i = 0;
+        while (true) {
+            zd9 zd9Var = this.a;
+            if (i >= zd9Var.d) {
                 return false;
             }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h == 2) {
-            double d = this.i;
-            double d2 = this.d;
-            if (d != d2) {
-                this.i = d2;
-                editor.remove(e());
+            if (((gs2) zd9Var.get(i)).a.f()) {
                 return true;
             }
-            return false;
+            i++;
         }
-        return false;
     }
 
     @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        if (!sharedPreferences.contains(e())) {
-            this.i = this.d;
-            return;
-        }
-        try {
-            try {
-                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
-            } catch (ClassCastException e) {
-                ed4.g(e, true);
-                this.i = this.d;
+    public final boolean r(ce6 ce6Var) {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        do {
+            long e = e();
+            if (e == Long.MIN_VALUE) {
+                return z3;
             }
-        } catch (ClassCastException unused) {
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
+            int i = 0;
+            z = false;
+            while (true) {
+                zd9 zd9Var = this.a;
+                if (i < zd9Var.d) {
+                    long e2 = ((gs2) zd9Var.get(i)).a.e();
+                    if (e2 != Long.MIN_VALUE && e2 <= ce6Var.a) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (e2 == e || z2) {
+                        z |= ((gs2) zd9Var.get(i)).a.r(ce6Var);
+                    }
+                    i++;
+                } else {
+                    z3 |= z;
+                }
+            }
+        } while (z);
+        return z3;
+    }
+
+    @Override
+    public final long s() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        long j2 = Long.MAX_VALUE;
+        while (true) {
+            zd9 zd9Var = this.a;
+            if (i >= zd9Var.d) {
+                break;
+            }
+            gs2 gs2Var = (gs2) zd9Var.get(i);
+            long s = gs2Var.a.s();
+            or5 or5Var = gs2Var.b;
+            if ((or5Var.contains(1) || or5Var.contains(2) || or5Var.contains(4)) && s != Long.MIN_VALUE) {
+                j = Math.min(j, s);
+            }
+            if (s != Long.MIN_VALUE) {
+                j2 = Math.min(j2, s);
+            }
+            i++;
+        }
+        if (j != Long.MAX_VALUE) {
+            this.b = j;
+            return j;
+        } else if (j2 == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        } else {
+            long j3 = this.b;
+            if (j3 != -9223372036854775807L) {
+                return j3;
+            }
+            return j2;
         }
     }
 
-    public final String toString() {
-        return this.a + "=" + this.i;
+    @Override
+    public final void t(long j) {
+        int i = 0;
+        while (true) {
+            zd9 zd9Var = this.a;
+            if (i < zd9Var.d) {
+                ((gs2) zd9Var.get(i)).t(j);
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

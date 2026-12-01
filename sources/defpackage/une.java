@@ -1,110 +1,18 @@
 package defpackage;
-
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class une extends AbstractList implements rye {
-    public boolean a = true;
-
-    @Override
-    public boolean add(Object obj) {
-        h();
-        return super.add(obj);
-    }
+public final class une implements dv7 {
+    public static final une a = new Object();
+    public static final pc4 b = new pc4("imageFormat", m00.n(ksb.q(nsd.class, new hqd(1))));
+    public static final pc4 c = new pc4("originalImageSize", m00.n(ksb.q(nsd.class, new hqd(2))));
+    public static final pc4 d = new pc4("compressedImageSize", m00.n(ksb.q(nsd.class, new hqd(3))));
+    public static final pc4 e = new pc4("isOdmlImage", m00.n(ksb.q(nsd.class, new hqd(4))));
 
     @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
-    }
-
-    @Override
-    public void clear() {
-        h();
-        super.clear();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void h() {
-        if (this.a) {
-            return;
-        }
-        p4d.b();
-    }
-
-    @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        h();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public final boolean zza() {
-        return this.a;
-    }
-
-    @Override
-    public final void zzb() {
-        this.a = false;
-    }
-
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
+    public final void a(Object obj, Object obj2) {
+        vdf vdfVar = (vdf) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.a(b, vdfVar.a);
+        ev7Var.a(c, vdfVar.b);
+        ev7Var.a(d, null);
+        ev7Var.a(e, null);
     }
 }

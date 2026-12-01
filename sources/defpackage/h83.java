@@ -1,65 +1,38 @@
 package defpackage;
 
-import android.util.Log;
-public final class h83 extends vjb implements kt4 {
+import org.telegram.ui.DataSettingsActivity;
+public final class h83 implements Runnable {
     public final byte a;
-    public Object b;
+    public final DataSettingsActivity b;
 
-    public h83(eda edaVar, kx2 kx2Var) {
-        super(2, kx2Var);
-        this.a = (byte) 2;
-        this.b = edaVar;
+    public h83(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
     }
 
     @Override
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        switch (this.a) {
-            case 0:
-                h83 h83Var = new h83(2, kx2Var, (byte) 0);
-                h83Var.b = obj;
-                return h83Var;
-            case 1:
-                h83 h83Var2 = new h83(2, kx2Var, (byte) 1);
-                h83Var2.b = obj;
-                return h83Var2;
-            default:
-                return new h83((eda) this.b, kx2Var);
-        }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
+    public final void run() {
+        ?? r9;
         byte b = this.a;
-        edc edcVar = edc.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
         switch (b) {
             case 0:
-                return ((h83) create((c4b) obj, (kx2) obj2)).invokeSuspend(edcVar);
+                dataSettingsActivity.getMediaDataController().G(true);
+                return;
             case 1:
-                ((h83) create((String) obj, (kx2) obj2)).invokeSuspend(edcVar);
-                return edcVar;
+                dataSettingsActivity.X = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.r0(r9 == true ? 1 : 0);
+                    return;
+                }
+                return;
             default:
-                return ((h83) create((eda) obj, (kx2) obj2)).invokeSuspend(edcVar);
+                l71.k0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                h83 h83Var = new h83(dataSettingsActivity2, (byte) 1);
+                gl.e3(h83Var, 100L);
+                l71.c0(new p9c(dataSettingsActivity2, h83Var, System.currentTimeMillis(), (byte) 1));
+                return;
         }
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        switch (this.a) {
-            case 0:
-                e2f.b(obj);
-                return Boolean.valueOf(!(((c4b) this.b) instanceof wi4));
-            case 1:
-                e2f.b(obj);
-                Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return edc.a;
-            default:
-                e2f.b(obj);
-                return (eda) this.b;
-        }
-    }
-
-    public h83(int i, kx2 kx2Var, byte b) {
-        super(i, kx2Var);
-        this.a = b;
     }
 }

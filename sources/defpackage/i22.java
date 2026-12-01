@@ -2,84 +2,69 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import java.util.HashSet;
-public class i22 extends View implements qrb {
-    public final upa a;
-    public final Paint b;
-    public float c;
-    public pta d;
-    public final trb e;
+import java.util.WeakHashMap;
+public final class i22 extends View {
+    public final int a;
+    public final d73 b;
+    public final c45 c;
+    public final c45 d;
+    public int e;
+    public int f;
 
-    public i22(Context context, trb trbVar) {
+    public i22(Context context, int i, d73 d73Var) {
         super(context);
-        upa upaVar = new upa(new h22((byte) 0), new h22((byte) 1));
-        upaVar.c = 100.0f;
-        this.a = upaVar;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = trbVar;
-        paint.setColor(xrb.v0(xrb.Fi, trbVar));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.c = new c45(2);
+        this.d = new c45(2);
+        this.e = -1;
+        this.f = -1;
+        this.b = d73Var;
+        this.a = i;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.c > 0.0f) {
-            Paint paint = this.b;
-            float height = getHeight() - (paint.getStrokeWidth() / 2.0f);
-            canvas.drawLine(0.0f, height, getWidth() * this.c, height, paint);
+    private int getStatusBarInset() {
+        WeakHashMap weakHashMap = imc.a;
+        b8d a = bmc.a(this);
+        if (a != null) {
+            return gl.I0(a, false).b;
         }
+        return gl.m;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pta ptaVar = new pta(this, this.a);
-        qta qtaVar = new qta();
-        qtaVar.b(400.0f);
-        qtaVar.a(1.0f);
-        ptaVar.m = qtaVar;
-        this.d = ptaVar;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.d();
-        this.d = null;
-    }
-
-    public void setLoadProgress(float f) {
-        this.c = f;
-        invalidate();
-    }
-
-    public void setLoadProgressAnimated(float f) {
-        pta ptaVar = this.d;
-        if (ptaVar == null) {
-            setLoadProgress(f);
+    public final void a() {
+        int width = getWidth();
+        int statusBarInset = getStatusBarInset();
+        if (width == this.e && statusBarInset == this.f) {
             return;
         }
-        ptaVar.m.i = f * 100.0f;
-        ptaVar.h();
+        this.e = width;
+        this.f = statusBarInset;
+        c45 c45Var = this.c;
+        c45Var.c(gl.M(12.0f) + statusBarInset, 0);
+        c45Var.setBounds(0, 0, width, gl.M(52.0f) + statusBarInset);
+        c45 c45Var2 = this.d;
+        c45Var2.c(statusBarInset / 3, 0);
+        c45Var2.setBounds(0, 0, width, statusBarInset);
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.b.setColor(xrb.v0(xrb.Fi, this.e));
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
+    public final void onDraw(Canvas canvas) {
+        a();
+        int i = this.a;
+        d73 d73Var = this.b;
+        int p1 = zsb.p1(0.5f, zsb.v0(i, d73Var));
+        c45 c45Var = this.c;
+        c45Var.b(p1);
+        c45Var.draw(canvas);
+        int p12 = zsb.p1(0.95f, zsb.v0(i, d73Var));
+        c45 c45Var2 = this.d;
+        c45Var2.b(p12);
+        c45Var2.draw(canvas);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 }

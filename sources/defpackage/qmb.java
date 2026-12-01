@@ -1,32 +1,59 @@
 package defpackage;
-public final class qmb {
-    public final int a;
-    public final int b;
 
-    public qmb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class qmb extends a0b {
+    public Paint[] r;
+    public final byte s;
+    public final boolean w;
+
+    public qmb(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
-    public final int a() {
-        return this.b - this.a;
+    @Override
+    public final void a() {
+        zza zzaVar = new zza(this.s);
+        this.a = zzaVar;
+        zzaVar.N = 106;
+        int i = 0;
+        zzaVar.L = false;
+        zzaVar.G = false;
+        zzaVar.J = true;
+        zzaVar.H = true;
+        zzaVar.I = false;
+        zzaVar.m = true;
+        zzaVar.h = true;
+        if (this.w) {
+            zzaVar.k = gl.M(24.0f);
+        }
+        this.r = new Paint[20];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i < paintArr.length) {
+                paintArr[i] = new Paint(1);
+                this.r[i].setColorFilter(new PorterDuffColorFilter(yn2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
+                i++;
+            } else {
+                zza zzaVar2 = this.a;
+                zzaVar2.l = new l22(this, (byte) 10);
+                zzaVar2.r = (byte) 17;
+                zzaVar2.s = (byte) 18;
+                zzaVar2.t = (byte) 19;
+                zzaVar2.P = zsb.G6;
+                zzaVar2.c();
+                return;
+            }
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || qmb.class != obj.getClass()) {
-            return false;
-        }
-        qmb qmbVar = (qmb) obj;
-        if (this.b == qmbVar.b && this.a == qmbVar.a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    @Override
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

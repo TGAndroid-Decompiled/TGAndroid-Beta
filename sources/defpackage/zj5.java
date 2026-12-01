@@ -1,67 +1,69 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.ArrayList;
 public final class zj5 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
+    public final String a;
+    public final Uri b;
+    public final Uri c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final ArrayList h;
+    public final boolean i;
+    public final long j;
+    public final long k;
+    public final or5 l;
+    public final or5 m;
+    public final zd9 n;
+    public final boolean o;
+    public final String p;
+    public final String q;
+    public final long r;
+    public final long s;
+    public final String t;
 
-    public zj5(int i, String str, int i2, String str2, String str3, String str4) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
+    public zj5(String str, Uri uri, Uri uri2, long j, long j2, long j3, long j4, ArrayList arrayList, boolean z, long j5, long j6, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, boolean z2, String str2, String str3, long j7, long j8, String str4) {
+        u1f.f(uri == null ? uri2 != null : uri2 == null);
+        this.a = str;
+        this.b = uri;
+        this.c = uri2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = j4;
+        this.h = arrayList;
+        this.i = z;
+        this.j = j5;
+        this.k = j6;
+        this.l = or5.q(arrayList2);
+        this.m = or5.q(arrayList3);
+        this.n = or5.w(new i13((byte) 25), arrayList4);
+        this.o = z2;
+        this.p = str2;
+        this.q = str3;
+        this.r = j7;
+        this.s = j8;
+        this.t = str4;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && zj5.class == obj.getClass()) {
-            zj5 zj5Var = (zj5) obj;
-            if (this.a == zj5Var.a && this.b == zj5Var.b && TextUtils.equals(this.c, zj5Var.c) && TextUtils.equals(this.d, zj5Var.d) && TextUtils.equals(this.e, zj5Var.e) && TextUtils.equals(this.f, zj5Var.f)) {
-                return true;
+        if (this != obj) {
+            if (obj instanceof zj5) {
+                zj5 zj5Var = (zj5) obj;
+                if (this.d == zj5Var.d && this.e == zj5Var.e && this.f == zj5Var.f && this.g == zj5Var.g && this.i == zj5Var.i && this.j == zj5Var.j && this.k == zj5Var.k && this.o == zj5Var.o && this.r == zj5Var.r && this.s == zj5Var.s && this.a.equals(zj5Var.a) && Objects.equals(this.b, zj5Var.b) && Objects.equals(this.c, zj5Var.c) && this.h.equals(zj5Var.h) && Objects.equals(this.l, zj5Var.l) && Objects.equals(this.m, zj5Var.m) && Objects.equals(this.n, zj5Var.n) && Objects.equals(this.p, zj5Var.p) && Objects.equals(this.q, zj5Var.q) && Objects.equals(this.t, zj5Var.t)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4 = ((this.a * 31) + this.b) * 31;
-        int i5 = 0;
-        String str = this.c;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i6 = (i4 + i) * 31;
-        String str2 = this.d;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        String str3 = this.e;
-        if (str3 != null) {
-            i3 = str3.hashCode();
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        String str4 = this.f;
-        if (str4 != null) {
-            i5 = str4.hashCode();
-        }
-        return i8 + i5;
+        return Objects.hash(this.a, this.b, this.c, Long.valueOf(this.d), Long.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), this.h, Boolean.valueOf(this.i), Long.valueOf(this.j), Long.valueOf(this.k), this.l, this.m, this.n, Boolean.valueOf(this.o), this.p, this.q, Long.valueOf(this.r), Long.valueOf(this.s), this.t);
     }
 }

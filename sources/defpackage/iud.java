@@ -1,51 +1,18 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class iud extends qud implements Serializable {
-    public static final iud b = new iud((byte) 0);
-    public static final iud c = new iud((byte) 1);
-    public final byte a;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class iud extends go5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
 
-    public iud(byte b2) {
-        this.a = b2;
+    public iud(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final qud a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
-        }
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
-        }
+    public final void T(Status status) {
+        n5f.a(status, this.b, this.c);
     }
 }

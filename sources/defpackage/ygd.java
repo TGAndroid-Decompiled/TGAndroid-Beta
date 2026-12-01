@@ -1,50 +1,58 @@
 package defpackage;
+public final class ygd extends ihd {
+    public final transient ihd r;
 
-import j$.util.Objects;
-public final class ygd extends igd {
-    public static final ygd w = new ygd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public ygd(int i, Object[] objArr) {
+    public ygd(ihd ihdVar) {
         super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+        this.r = ihdVar;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
     }
 
     @Override
     public final Object get(int i) {
-        mdf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+        ihd ihdVar = this.r;
+        nef.a(i, ihdVar.size());
+        return ihdVar.get((ihdVar.size() - 1) - i);
     }
 
     @Override
-    public final Object[] r() {
-        return this.r;
+    public final int indexOf(Object obj) {
+        ihd ihdVar = this.r;
+        int lastIndexOf = ihdVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
+        }
+        return (ihdVar.size() - 1) - lastIndexOf;
     }
 
     @Override
-    public final int s() {
-        return 0;
+    public final int lastIndexOf(Object obj) {
+        ihd ihdVar = this.r;
+        int indexOf = ihdVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
+        }
+        return (ihdVar.size() - 1) - indexOf;
     }
 
     @Override
     public final int size() {
-        return this.s;
+        return this.r.size();
     }
 
     @Override
-    public final int t() {
-        return this.s;
+    public final ihd y() {
+        return this.r;
     }
 
     @Override
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final ihd subList(int i, int i2) {
+        ihd ihdVar = this.r;
+        nef.b(i, i2, ihdVar.size());
+        return ihdVar.subList(ihdVar.size() - i2, ihdVar.size() - i).y();
     }
 }

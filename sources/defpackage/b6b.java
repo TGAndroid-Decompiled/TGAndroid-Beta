@@ -1,32 +1,46 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.view.View;
 public final class b6b {
-    public final String a;
-    public final String b;
-    public final c6b c;
+    public final qm4 a;
+    public r76 b;
+    public final int c;
+    public final c6b d;
 
-    public b6b(String str, String str2, c6b c6bVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = c6bVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof b6b) {
-                b6b b6bVar = (b6b) obj;
-                if (this.a.equals(b6bVar.a) && this.b.equals(b6bVar.b) && this.c.equals(b6bVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    public b6b(c6b c6bVar, int i) {
+        this.d = c6bVar;
+        this.c = i;
+        ?? view = new View(c6bVar.getContext());
+        view.c = true;
+        TextPaint textPaint = new TextPaint(1);
+        view.e = textPaint;
+        view.f = new Paint(1);
+        Paint paint = new Paint(1);
+        view.h = paint;
+        Paint paint2 = new Paint(1);
+        view.n = paint2;
+        view.x = gl.M(35.0f);
+        view.y = gl.M(22.0f);
+        view.E = gl.M(8.0f);
+        view.F = gl.M(3.5f);
+        view.G = new RectF();
+        view.H = 0.0f;
+        textPaint.setTextSize(gl.M(14.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
+        paint.setStrokeWidth(gl.O(1.5f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(gl.M(2.0f));
+        this.a = view;
+        view.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
+        c6bVar.h.addView(view);
+        c6bVar.n.add(this);
     }
 }

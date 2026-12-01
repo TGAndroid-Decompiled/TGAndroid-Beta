@@ -1,54 +1,49 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class vx0 {
-    public final zx0 a;
-    public final RectF b = new RectF();
-    public final float[] c = new float[8];
-    private final Path d = new Path();
-    public final Paint e = new Paint(1);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class vx0 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final wx0 b;
 
-    public vx0(zx0 zx0Var) {
-        this.a = zx0Var;
+    public vx0(wx0 wx0Var, byte b) {
+        this.a = b;
+        this.b = wx0Var;
     }
 
-    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
-        int i2;
-        zx0 zx0Var = this.a;
-        if (z2) {
-            i2 = 0;
-        } else {
-            i2 = (int) zx0Var.H;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wx0 wx0Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = wx0Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    wx0Var.h = null;
+                }
+                kr7.e().k(100, 512);
+                return;
+            case 1:
+                wx0Var.E = 0.0f;
+                yx0 yx0Var = wx0Var.H;
+                yx0Var.b.setTranslationX(0.0f);
+                yx0Var.c.invalidate();
+                return;
+            case 2:
+                yx0 yx0Var2 = wx0Var.H;
+                yx0Var2.M0 = true;
+                yx0Var2.b.setTranslationX(wx0Var.getMeasuredWidth());
+                yx0Var2.dismiss();
+                yx0Var2.c.invalidate();
+                return;
+            default:
+                yx0 yx0Var3 = wx0Var.H;
+                yx0Var3.b.setTranslationY(0.0f);
+                yx0Var3.b0();
+                yx0Var3.j0(yx0Var3.b.getTranslationY());
+                wx0Var.invalidate();
+                return;
         }
-        int i3 = (int) (i2 * f);
-        int M = hl.M(10.0f) * Math.min(1, i3 / hl.M(60.0f));
-        if (i3 <= 0) {
-            return;
-        }
-        float[] fArr = this.c;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float f2 = M;
-        fArr[7] = f2;
-        fArr[6] = f2;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        this.d.rewind();
-        float y = (zx0Var.getY() + zx0Var.getHeight()) - i3;
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, i, y);
-        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
-        Paint paint = this.e;
-        paint.setAlpha(0);
-        if (z) {
-            paint.setShadowLayer(hl.M(2.0f), 0.0f, hl.M(1.0f), 268435456);
-            canvas.drawPath(this.d, paint);
-        }
-        canvas.clipPath(this.d);
     }
 }

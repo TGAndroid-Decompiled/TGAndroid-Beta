@@ -1,62 +1,48 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.TextPaint;
+import android.graphics.Matrix;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.Locale;
-public final class lm4 extends FrameLayout {
-    public m2a a;
-    public float b;
-    public float c;
-    public float d;
-    public rn e;
-    public String f;
-    public TextPaint h;
-    public int n;
+public final class lm4 extends View {
+    public final byte a;
+    public final pm4 b;
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
+    public lm4(pm4 pm4Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = pm4Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.h;
-        textPaint.setColor(xrb.w0(null, xrb.G6, false));
-        canvas.drawText(this.f, hl.M(24.0f), hl.M(24.0f), textPaint);
-        textPaint.setColor(xrb.w0(null, xrb.I6, false));
-        String format = String.format(Locale.ROOT, "%.2f", Float.valueOf(this.d));
-        canvas.drawText(format, (getMeasuredWidth() - hl.M(8.0f)) - textPaint.measureText(format), this.a.getY() + hl.M(23.0f), textPaint);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        pm4 pm4Var = this.b;
+        switch (b) {
+            case 0:
+                pm4Var.q.reset();
+                pm4Var.b(canvas, true);
+                return;
+            default:
+                Matrix matrix = pm4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + gl.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                pm4Var.b(canvas, false);
+                return;
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        if (this.n != size) {
-            m2a m2aVar = this.a;
-            float floatValue = ((Float) this.e.get(null)).floatValue();
-            float f = this.b;
-            m2aVar.setProgress((floatValue - f) / (this.c - f));
-            this.n = size;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (!super.performAccessibilityAction(i, bundle) && !this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
-            return false;
-        }
-        return true;
     }
 }

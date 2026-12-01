@@ -1,34 +1,28 @@
 package defpackage;
+public final class ke3 extends qe3 implements Comparable {
+    public final int e;
+    public final int f;
 
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class ke3 implements oe3 {
-    public final byte a;
-    public final ne3 b;
-    public final Runnable c;
-    public final long d;
-    public final long e;
-    public final TimeUnit f;
-
-    public ke3(ne3 ne3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
-        this.a = b;
-        this.b = ne3Var;
-        this.c = runnable;
-        this.d = j;
-        this.e = j2;
-        this.f = timeUnit;
+    public ke3(int i, t6c t6cVar, int i2, ne3 ne3Var, int i3) {
+        super(i, t6cVar, i2);
+        int i4;
+        this.e = rw6.c(i3, ne3Var.B0) ? 1 : 0;
+        jq4 jq4Var = this.d;
+        int i5 = jq4Var.A;
+        int i6 = -1;
+        if (i5 != -1 && (i4 = jq4Var.B) != -1) {
+            i6 = i5 * i4;
+        }
+        this.f = i6;
     }
 
     @Override
-    public final ScheduledFuture a(pdd pddVar) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        ne3 ne3Var = this.b;
-        switch (b) {
-            case 0:
-                return ne3Var.b.scheduleAtFixedRate(new le3(ne3Var, runnable, pddVar, (byte) 0), this.d, this.e, this.f);
-            default:
-                return ne3Var.b.scheduleWithFixedDelay(new le3(ne3Var, runnable, pddVar, (byte) 2), this.d, this.e, this.f);
-        }
+    public final int a() {
+        return this.e;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.f, ((ke3) obj).f);
     }
 }

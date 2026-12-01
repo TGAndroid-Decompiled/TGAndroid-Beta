@@ -1,65 +1,57 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class y3a extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final f5a c;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
+public abstract class y3a extends qs2 implements tq7 {
+    public static final AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(y3a.class, "cleanedAndPointers$volatile");
+    public static final long f = dx.a.objectFieldOffset(y3a.class.getDeclaredField("cleanedAndPointers$volatile"));
+    private volatile int cleanedAndPointers$volatile;
+    public final long d;
 
-    public y3a(f5a f5aVar, boolean z, byte b) {
-        this.a = b;
-        this.c = f5aVar;
-        this.b = z;
+    public y3a(long j, y3a y3aVar, int i) {
+        super(y3aVar);
+        this.d = j;
+        this.cleanedAndPointers$volatile = i << 16;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        byte b = this.a;
-        int i2 = 8;
-        boolean z = this.b;
-        f5a f5aVar = this.c;
-        switch (b) {
-            case 0:
-                s3a s3aVar = f5aVar.j0;
-                if (z) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                s3aVar.setVisibility(i);
-                c4a c4aVar = f5aVar.i0;
-                if (!z) {
-                    i2 = 0;
-                }
-                c4aVar.setVisibility(i2);
-                f5aVar.G1 = null;
-                if (!z && (arrayList2 = f5aVar.C1) != null) {
-                    arrayList2.clear();
-                    ArrayList arrayList3 = f5aVar.F1;
-                    if (arrayList3 != null) {
-                        arrayList3.clear();
-                    }
-                    f5aVar.r0.E(false);
-                }
-                if (!z && (arrayList = f5aVar.D1) != null) {
-                    arrayList.clear();
-                    return;
-                }
-                return;
-            default:
-                FrameLayout frameLayout = f5aVar.k0;
-                if (z && f5aVar.j0.getVisibility() == 0) {
-                    i2 = 0;
-                }
-                frameLayout.setVisibility(i2);
-                f5aVar.J1 = null;
-                return;
+    public final boolean d() {
+        if (dx.a.getIntVolatile(this, f) == g() && c() != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean f() {
+        if (e.addAndGet(this, -65536) == g() && c() != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public abstract int g();
+
+    public abstract void h(int i, qy2 qy2Var);
+
+    public final void i() {
+        if (e.incrementAndGet(this) == g()) {
+            e();
+        }
+    }
+
+    public final boolean j() {
+        while (true) {
+            Unsafe unsafe = dx.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == this.g() && this.c() != null) {
+                return false;
+            }
+            y3a y3aVar = this;
+            if (unsafe.compareAndSwapInt(y3aVar, j, intVolatile, intVolatile + 65536)) {
+                return true;
+            }
+            this = y3aVar;
         }
     }
 }

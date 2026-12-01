@@ -1,180 +1,86 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class nw6 extends fy6 {
-    public final String f;
-    public final MediaRouter2.RoutingController g;
-    public final Messenger h;
-    public final Messenger i;
-    public final Handler k;
-    public kx6 o;
-    public final rw6 p;
-    public final SparseArray j = new SparseArray();
-    public final AtomicInteger l = new AtomicInteger(1);
-    public final hb6 m = new hb6(this, (byte) 20);
-    public int n = -1;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class nw6 extends c4 {
+    public final MediaInfo a;
+    public final hx6 b;
+    public final Boolean c;
+    public final long d;
+    public final double e;
+    public final long[] f;
+    public String h;
+    public final JSONObject n;
+    public final String r;
+    public final String s;
+    public final String w;
+    public final String x;
+    public final long y;
+    public static final oh6 E = new oh6("MediaLoadRequestData", null);
+    public static final Parcelable.Creator<nw6> CREATOR = new oqd((byte) 9);
 
-    public nw6(rw6 rw6Var, MediaRouter2.RoutingController routingController, String str) {
-        Messenger messenger;
-        this.p = rw6Var;
-        this.g = routingController;
-        this.f = str;
-        Messenger n = rw6.n(routingController);
-        this.h = n;
-        if (n == null) {
-            messenger = null;
+    public nw6(MediaInfo mediaInfo, hx6 hx6Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
+        this.a = mediaInfo;
+        this.b = hx6Var;
+        this.c = bool;
+        this.d = j;
+        this.e = d;
+        this.f = jArr;
+        this.n = jSONObject;
+        this.r = str;
+        this.s = str2;
+        this.w = str3;
+        this.x = str4;
+        this.y = j2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof nw6)) {
+            return false;
+        }
+        nw6 nw6Var = (nw6) obj;
+        if (b06.a(this.n, nw6Var.n) && o0f.a(this.a, nw6Var.a) && o0f.a(this.b, nw6Var.b) && o0f.a(this.c, nw6Var.c) && this.d == nw6Var.d && this.e == nw6Var.e && Arrays.equals(this.f, nw6Var.f) && o0f.a(this.r, nw6Var.r) && o0f.a(this.s, nw6Var.s) && o0f.a(this.w, nw6Var.w) && o0f.a(this.x, nw6Var.x) && this.y == nw6Var.y) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.n;
+        if (jSONObject2 == null) {
+            jSONObject = null;
         } else {
-            messenger = new Messenger(new d1(this));
+            jSONObject = jSONObject2.toString();
         }
-        this.i = messenger;
-        this.k = new Handler(Looper.getMainLooper());
-    }
-
-    @Override
-    public final void d() {
-        this.g.release();
-    }
-
-    @Override
-    public final void f(int i) {
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController == null) {
-            return;
-        }
-        routingController.setVolume(i);
-        this.n = i;
-        Handler handler = this.k;
-        hb6 hb6Var = this.m;
-        handler.removeCallbacks(hb6Var);
-        handler.postDelayed(hb6Var, 1000L);
-    }
-
-    @Override
-    public final void i(int i) {
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController == null) {
-            return;
-        }
-        int i2 = this.n;
-        if (i2 < 0) {
-            i2 = routingController.getVolume();
-        }
-        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
-        this.n = max;
-        this.g.setVolume(max);
-        Handler handler = this.k;
-        hb6 hb6Var = this.m;
-        handler.removeCallbacks(hb6Var);
-        handler.postDelayed(hb6Var, 1000L);
-    }
-
-    @Override
-    public final void m(String str) {
-        if (str != null && !str.isEmpty()) {
-            MediaRoute2Info o = this.p.o(str);
-            if (o == null) {
-                Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
-                return;
-            } else {
-                this.g.selectRoute(o);
-                return;
-            }
-        }
-        Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
-    }
-
-    @Override
-    public final void n(String str) {
-        if (str != null && !str.isEmpty()) {
-            MediaRoute2Info o = this.p.o(str);
-            if (o == null) {
-                Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
-                return;
-            } else {
-                this.g.deselectRoute(o);
-                return;
-            }
-        }
-        Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
-    }
-
-    @Override
-    public final void o(List list) {
-        if (list != null && !list.isEmpty()) {
-            String str = (String) list.get(0);
-            rw6 rw6Var = this.p;
-            MediaRoute2Info o = rw6Var.o(str);
-            if (o == null) {
-                Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
-                return;
-            }
-            rw6Var.r.transferTo(o);
-            return;
-        }
-        Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
-    }
-
-    public final String p() {
-        kx6 kx6Var = this.o;
-        if (kx6Var != null) {
-            return kx6Var.d();
-        }
-        return this.g.getId();
-    }
-
-    public final void q(int i, String str) {
-        Messenger messenger;
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
-            int andIncrement = this.l.getAndIncrement();
-            Message obtain = Message.obtain();
-            obtain.what = 7;
-            obtain.arg1 = andIncrement;
-            Bundle bundle = new Bundle();
-            bundle.putInt("volume", i);
-            bundle.putString("routeId", str);
-            obtain.setData(bundle);
-            obtain.replyTo = this.i;
-            try {
-                messenger.send(obtain);
-            } catch (DeadObjectException unused) {
-            } catch (RemoteException e) {
-                Log.e("MR2Provider", "Could not send control request to service.", e);
-            }
-        }
-    }
-
-    public final void r(int i, String str) {
-        Messenger messenger;
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
-            int andIncrement = this.l.getAndIncrement();
-            Message obtain = Message.obtain();
-            obtain.what = 8;
-            obtain.arg1 = andIncrement;
-            Bundle bundle = new Bundle();
-            bundle.putInt("volume", i);
-            bundle.putString("routeId", str);
-            obtain.setData(bundle);
-            obtain.replyTo = this.i;
-            try {
-                messenger.send(obtain);
-            } catch (DeadObjectException unused) {
-            } catch (RemoteException e) {
-                Log.e("MR2Provider", "Could not send control request to service.", e);
-            }
-        }
+        this.h = jSONObject;
+        int r = u3f.r(parcel, 20293);
+        u3f.k(parcel, 2, this.a, i);
+        u3f.k(parcel, 3, this.b, i);
+        u3f.a(parcel, 4, this.c);
+        u3f.q(parcel, 5, 8);
+        parcel.writeLong(this.d);
+        u3f.q(parcel, 6, 8);
+        parcel.writeDouble(this.e);
+        u3f.j(parcel, 7, this.f);
+        u3f.l(parcel, 8, this.h);
+        u3f.l(parcel, 9, this.r);
+        u3f.l(parcel, 10, this.s);
+        u3f.l(parcel, 11, this.w);
+        u3f.l(parcel, 12, this.x);
+        u3f.q(parcel, 13, 8);
+        parcel.writeLong(this.y);
+        u3f.s(parcel, r);
     }
 }

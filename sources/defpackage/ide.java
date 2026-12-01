@@ -1,11 +1,17 @@
 package defpackage;
+public final class ide implements dv7 {
+    public static final ide a = new Object();
 
-import java.io.Serializable;
-public final class ide extends nde implements Serializable {
-    public final byte[] b;
+    static {
+        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
+    }
 
-    public ide(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

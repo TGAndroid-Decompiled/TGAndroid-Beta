@@ -1,18 +1,16 @@
 package defpackage;
 
-import android.view.ContextThemeWrapper;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class ye8 extends w6b {
-    public final PhotoViewer c;
-
-    public ye8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        this.c = photoViewer;
-    }
-
+public final class ye8 implements ValueAnimator.AnimatorUpdateListener {
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.c.h0.invalidate();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        l21 l21Var;
+        Drawable[] drawableArr = PhotoViewer.e9;
+        h31 h31Var = h31.x;
+        if (h31Var != null && (l21Var = h31Var.e) != null) {
+            l21Var.updatePosition();
+        }
     }
 }

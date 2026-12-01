@@ -1,7 +1,16 @@
 package defpackage;
 
-import java.io.Closeable;
-import java.util.HashMap;
-public abstract class klf implements Closeable {
-    public static final HashMap a = new HashMap();
+import android.os.Build;
+public abstract class klf {
+    public static final int a;
+
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
+        }
+        a = i;
+    }
 }

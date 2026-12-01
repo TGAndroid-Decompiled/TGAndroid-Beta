@@ -1,48 +1,43 @@
 package defpackage;
+public final class ub4 implements Runnable {
+    public final byte a;
+    public final String b;
+    public final ec4 c;
 
-import java.lang.annotation.Annotation;
-import java.util.Collections;
-import java.util.Map;
-public final class ub4 {
-    public final String a;
-    public final Map b;
-
-    public ub4(String str, Map map) {
-        this.a = str;
-        this.b = map;
+    public ub4(String str, ec4 ec4Var, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = ec4Var;
     }
 
-    public static uh2 a(String str) {
-        return new uh2(str);
-    }
-
-    public static ub4 c(String str) {
-        return new ub4(str, Collections.EMPTY_MAP);
-    }
-
-    public final Annotation b(Class cls) {
-        return (Annotation) this.b.get(cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ub4) {
-                ub4 ub4Var = (ub4) obj;
-                if (this.a.equals(ub4Var.a) && this.b.equals(ub4Var.b)) {
-                    return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ec4 ec4Var = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                gc4 h = bc4.h(str);
+                h.b();
+                ec4 ec4Var2 = h.l;
+                if (ec4Var2 != null && ec4Var2.c == ec4Var.c) {
+                    h.l = null;
                 }
-                return false;
-            }
-            return false;
+                h.b.add(ec4Var);
+                h.c();
+                if (h.h) {
+                    bc4.e.cancelRunnable(h.d);
+                    h.g = false;
+                    h.h = false;
+                }
+                h.d(1000L);
+                return;
+            default:
+                gc4 h2 = bc4.h(str);
+                h2.b();
+                h2.l = ec4Var;
+                h2.c();
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

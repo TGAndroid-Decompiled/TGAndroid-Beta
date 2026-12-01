@@ -1,29 +1,42 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class qq3 implements Runnable {
-    public final byte a;
-    public final rq3 b;
+import org.telegram.tgnet.TLRPC;
+public final class qq3 extends TLRPC.TL_document {
+    public final TLRPC.ThemeSettings a;
+    public final TLRPC.Document b;
+    public final ysb c;
+    public final xsb d;
 
-    public qq3(rq3 rq3Var, byte b) {
-        this.a = b;
-        this.b = rq3Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        rq3 rq3Var = this.b;
-        switch (b) {
-            case 0:
-                if (rq3Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) rq3Var.getParent()).removeView(rq3Var);
-                    return;
-                }
-                return;
-            default:
-                rq3Var.a();
-                return;
+    public qq3(TLRPC.ThemeSettings themeSettings) {
+        this.a = themeSettings;
+        ysb O0 = zsb.O0(zsb.q0(themeSettings));
+        this.c = O0;
+        O0.getClass();
+        xsb xsbVar = new xsb();
+        ysb.g(xsbVar, themeSettings);
+        xsbVar.b = O0;
+        this.d = xsbVar;
+        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+        if (wallPaper instanceof TLRPC.TL_wallPaper) {
+            TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
+            this.b = document;
+            this.id = document.id;
+            this.access_hash = document.access_hash;
+            this.file_reference = document.file_reference;
+            this.user_id = document.user_id;
+            this.date = document.date;
+            this.file_name = document.file_name;
+            this.mime_type = document.mime_type;
+            this.size = document.size;
+            this.thumbs = document.thumbs;
+            this.version = document.version;
+            this.dc_id = document.dc_id;
+            this.key = document.key;
+            this.iv = document.iv;
+            this.attributes = document.attributes;
+            return;
         }
+        this.id = -2147483648L;
+        this.dc_id = Integer.MIN_VALUE;
     }
 }

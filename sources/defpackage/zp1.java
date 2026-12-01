@@ -1,44 +1,25 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class zp1 implements Runnable {
-    public final byte a;
-    public final aq1 b;
-    public final int c;
-    public final boolean d;
-    public final w79 e;
-    public final float f;
-    public final float h;
-    public final k89 n;
+import org.telegram.tgnet.TLRPC;
+public final class zp1 extends hh8 {
+    public final ov1 a;
 
-    public zp1(aq1 aq1Var, int i, boolean z, w79 w79Var, float f, float f2, k89 k89Var, byte b) {
-        this.a = b;
-        this.b = aq1Var;
-        this.c = i;
-        this.d = z;
-        this.e = w79Var;
-        this.f = f;
-        this.h = f2;
-        this.n = k89Var;
+    public zp1(ov1 ov1Var) {
+        this.a = ov1Var;
     }
 
     @Override
-    public final void run() {
-        int i;
-        switch (this.a) {
-            case 0:
-                hl.e3(new zp1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
-                return;
-            default:
-                cv1 cv1Var = this.b.s;
-                jf0 K6 = cv1Var.K6(this.c, true);
-                if (this.d) {
-                    i = ((e) cv1Var).currentAccount;
-                    g89.d(cv1Var, this.e, K6, null, this.f, this.h, this.n, i, 1);
-                    g89.f();
-                    return;
-                }
-                return;
+    public final void L(int i, pjc pjcVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            ov1 ov1Var = this.a;
+            if (i < ov1Var.hb.size()) {
+                ov1Var.yb((TLRPC.BotInlineResult) ov1Var.hb.get(i), z, i2, 0L);
+            }
         }
+    }
+
+    @Override
+    public final defpackage.oh8 M(defpackage.z77 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zp1.M(z77, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):oh8");
     }
 }

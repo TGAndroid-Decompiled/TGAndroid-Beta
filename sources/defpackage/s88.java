@@ -1,68 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class s88 extends dia {
-    public final t98 U2;
+import org.webrtc.MediaConstraints;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+public final class s88 implements NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final SdpObserver c;
+    public final MediaConstraints d;
 
-    public s88(t98 t98Var, Context context, String str, String str2, boolean z, pu0 pu0Var) {
-        super(context, null, null, str, null, false, str2, null, false, false, z, null, pu0Var);
-        this.U2 = t98Var;
+    public s88(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = mediaConstraints;
     }
 
     @Override
-    public final void H() {
-        super.H();
-        this.U2.P2 = null;
-    }
-
-    @Override
-    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String str;
-        if (!z) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        MediaConstraints mediaConstraints = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                return;
+            default:
+                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                return;
         }
-        t98 t98Var = this.U2;
-        e31 e31Var = new e31(t98Var.S0, this.J0);
-        if (ik6Var.m() == 1) {
-            long j = ik6Var.j(0);
-            if (j == wec.h(this.a).n) {
-                w21 G = e31Var.G(2131624187, 5000, hl.T2(xd6.a0(null, null, 2131744109, new Object[0])));
-                G.s = false;
-                G.j();
-            } else {
-                int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                int i3 = this.a;
-                if (i2 < 0) {
-                    TLRPC.Chat M0 = ef7.s1(i3).M0(Long.valueOf(-j));
-                    if (tL_forumTopic != null) {
-                        str = tL_forumTopic.title;
-                    } else {
-                        str = M0.title;
-                    }
-                    w21 G2 = e31Var.G(2131624029, 5000, hl.T2(xd6.a0(null, null, 2131744122, str)));
-                    G2.s = false;
-                    G2.j();
-                } else {
-                    w21 G3 = e31Var.G(2131624029, 5000, hl.T2(xd6.a0(null, null, 2131744122, ef7.s1(i3).X1(Long.valueOf(j)).first_name)));
-                    G3.s = false;
-                    G3.j();
-                }
-            }
-        } else {
-            w21 Q = e31Var.Q(2131624029, 36, hl.T2(xd6.G(ik6Var.m(), "StorySharedToManyChats", Integer.valueOf(ik6Var.m()))));
-            Q.s = false;
-            Q.j();
-        }
-        try {
-            t98Var.performHapticFeedback(3);
-        } catch (Exception unused) {
-        }
-    }
-
-    @Override
-    public final void N0(View view) {
-        this.U2.b1();
     }
 }

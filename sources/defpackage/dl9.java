@@ -1,12 +1,39 @@
 package defpackage;
-public final class dl9 implements kp9, rj9 {
-    public final em9 a;
 
-    public dl9(em9 em9Var) {
-        this.a = em9Var;
+import android.text.Editable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class dl9 implements n52, q22 {
+    public final nl9 a;
+    public final j22 b;
+
+    public dl9(nl9 nl9Var, j22 j22Var) {
+        this.a = nl9Var;
+        this.b = j22Var;
     }
 
-    public final void a(defpackage.tj9 r11, defpackage.sm9 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dl9.a(tj9, sm9, boolean):void");
+    @Override
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        j22 j22Var = this.b;
+        if (messageMedia != null && messageMedia.geo != null) {
+            TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
+            pageblockmap.geo = messageMedia.geo;
+            pageblockmap.zoom = 15;
+            pageblockmap.w = 600;
+            pageblockmap.h = 400;
+            this.a.Q.T1(pageblockmap);
+            j22Var.W(true);
+            return;
+        }
+        j22Var.W(true);
+    }
+
+    @Override
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.Q.c2((z77) arrayList.get(0));
+        }
+        this.b.W(true);
     }
 }

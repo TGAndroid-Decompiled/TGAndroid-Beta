@@ -1,88 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class m32 extends u6b {
-    public final byte L = 1;
-    public final Object M;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class m32 {
+    public final int a;
+    public final long b;
 
-    public m32(r3c r3cVar, Context context, ul4 ul4Var) {
-        super(context, ul4Var, 0, null);
-        this.M = r3cVar;
+    public m32(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final void e(boolean z, boolean z2) {
-        switch (this.L) {
-            case 2:
-                super.e(z, z2);
-                r3c r3cVar = (r3c) this.M;
-                s1c s1cVar = r3cVar.n;
-                float f = 1.0f;
-                if (z2) {
-                    ViewPropertyAnimator animate = ((TextView) s1cVar.d).animate();
-                    if (z) {
-                        f = 0.0f;
-                    }
-                    animate.alpha(f).start();
-                    return;
+    public static m32 a(Object obj) {
+        if (obj instanceof mw2) {
+            return new m32(2, ((mw2) obj).a);
+        }
+        if (obj instanceof TLRPC.User) {
+            return new m32(1, ((TLRPC.User) obj).id);
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && m32.class == obj.getClass()) {
+                m32 m32Var = (m32) obj;
+                if (this.b == m32Var.b && this.a == m32Var.a) {
+                    return true;
                 }
-                ((TextView) s1cVar.d).animate().cancel();
-                TextView textView = (TextView) r3cVar.n.d;
-                if (z) {
-                    f = 0.0f;
-                }
-                textView.setAlpha(f);
-                return;
-            default:
-                super.e(z, z2);
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final float getTranslationY() {
-        switch (this.L) {
-            case 0:
-                return super.getTranslationY() - ((z32) this.M).N;
-            default:
-                return super.getTranslationY();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.L) {
-            case 1:
-                r7a r7aVar = ((n7a) this.M).d;
-                super.onMeasure(i, tn8.f(r7aVar.e, r7aVar.n - r7aVar.r.getPaddingTop(), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.L) {
-            case 0:
-                super.setTranslationY(f + ((z32) this.M).N);
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
-    }
-
-    public m32(int i, j63 j63Var, n7a n7aVar, Context context) {
-        super(context, null, i, j63Var);
-        this.M = n7aVar;
-    }
-
-    public m32(z32 z32Var, Context context, ul4 ul4Var, trb trbVar) {
-        super(context, ul4Var, 1, trbVar);
-        this.M = z32Var;
+    public final int hashCode() {
+        return Objects.hash(vo8.b(this.a), Long.valueOf(this.b));
     }
 }

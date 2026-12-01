@@ -1,93 +1,48 @@
 package defpackage;
+public final class lgd implements ohd {
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class lgd extends c4 {
-    public static final Parcelable.Creator<lgd> CREATOR = new bed((byte) 19);
-    public final wje a;
-    public final wje b;
-    public final wje c;
-    public final int d;
-
-    public lgd(wje wjeVar, wje wjeVar2, wje wjeVar3, int i) {
-        this.a = wjeVar;
-        this.b = wjeVar2;
-        this.c = wjeVar3;
-        this.d = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof lgd) {
-            lgd lgdVar = (lgd) obj;
-            if (nze.a(this.a, lgdVar.a) && nze.a(this.b, lgdVar.b) && nze.a(this.c, lgdVar.c) && this.d == lgdVar.d) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        byte[] p;
-        byte[] p2;
-        byte[] bArr = null;
-        wje wjeVar = this.a;
-        if (wjeVar == null) {
-            p = null;
-        } else {
-            p = wjeVar.p();
-        }
-        String b = hxd.b(p);
-        wje wjeVar2 = this.b;
-        if (wjeVar2 == null) {
-            p2 = null;
-        } else {
-            p2 = wjeVar2.p();
-        }
-        String b2 = hxd.b(p2);
-        wje wjeVar3 = this.c;
-        if (wjeVar3 != null) {
-            bArr = wjeVar3.p();
-        }
-        String b3 = hxd.b(bArr);
-        StringBuilder m = irb.m("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        m.append(b3);
-        m.append(", getPinUvAuthProtocol=");
-        return jl9.k(m, this.d, "}");
+    public lgd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        byte[] p2;
-        int r = u2f.r(parcel, 20293);
-        byte[] bArr = null;
-        wje wjeVar = this.a;
-        if (wjeVar == null) {
-            p = null;
-        } else {
-            p = wjeVar.p();
+    public final Class annotationType() {
+        return ohd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ohd) {
+                ohd ohdVar = (ohd) obj;
+                if (this.a == ohdVar.zza() && ghd.a.equals(ohdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        u2f.c(parcel, 1, p);
-        wje wjeVar2 = this.b;
-        if (wjeVar2 == null) {
-            p2 = null;
-        } else {
-            p2 = wjeVar2.p();
-        }
-        u2f.c(parcel, 2, p2);
-        wje wjeVar3 = this.c;
-        if (wjeVar3 != null) {
-            bArr = wjeVar3.p();
-        }
-        u2f.c(parcel, 3, bArr);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        u2f.s(parcel, r);
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (ghd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ghd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final ghd zzb() {
+        return ghd.a;
     }
 }

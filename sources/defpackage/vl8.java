@@ -1,109 +1,40 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.SparseArray;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class vl8 {
-    public final TLRPC.TL_messageMediaPoll a;
-    public final TLRPC.TL_inputMediaPoll b;
-    public final long c;
-    public final String d;
-    public final ArrayList e;
+public final class vl8 extends ll8 {
+    public final TLRPC.Document b;
+    public final Object c;
 
-    public vl8(tk8 tk8Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, long j, String str, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = j;
-        this.d = str;
-        this.e = arrayList;
-        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
-        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
-        tL_inputMediaPoll.poll = tL_poll;
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        tL_poll.id = poll.id;
-        tL_poll.flags = poll.flags;
-        tL_poll.closed = poll.closed;
-        tL_poll.public_voters = poll.public_voters;
-        tL_poll.multiple_choice = poll.multiple_choice;
-        tL_poll.open_answers = poll.open_answers;
-        tL_poll.revoting_disabled = poll.revoting_disabled;
-        tL_poll.shuffle_answers = poll.shuffle_answers;
-        tL_poll.subscribers_only = poll.subscribers_only;
-        tL_poll.countries_iso2 = poll.countries_iso2;
-        tL_poll.hide_results_until_close = poll.hide_results_until_close;
-        tL_poll.creator = poll.creator;
-        tL_poll.quiz = poll.quiz;
-        tL_poll.answers = new ArrayList<>(tL_messageMediaPoll.poll.answers);
-        ArrayList<TLRPC.PollAnswer> arrayList3 = tL_messageMediaPoll.poll.answers;
-        int size = arrayList3.size();
-        int i = 0;
-        while (i < size) {
-            TLRPC.PollAnswer pollAnswer = arrayList3.get(i);
-            i++;
-            new TLRPC.TL_inputPollAnswer().text = pollAnswer.text;
+    public vl8(Object obj, TLRPC.Document document) {
+        boolean z;
+        String str;
+        this.b = document;
+        this.c = obj;
+        z77.H2(document);
+        ImageReceiver imageReceiver = this.a;
+        if (!z77.t4(document) && !z77.M4(document)) {
+            z = false;
+        } else {
+            z = true;
         }
-        TLRPC.Poll poll2 = tL_inputMediaPoll.poll;
-        TLRPC.Poll poll3 = tL_messageMediaPoll.poll;
-        poll2.question = poll3.question;
-        poll2.close_period = poll3.close_period;
-        poll2.close_date = poll3.close_date;
-        poll2.hash = poll3.hash;
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
-            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-            tL_inputMediaPoll.solution = pollResults2.solution;
-            tL_inputMediaPoll.solution_entities = pollResults2.solution_entities;
-            tL_inputMediaPoll.flags |= 2;
+        z77.K2(document, true);
+        flb f = rq3.f(document, zsb.cd, 1.0f, null);
+        iq5 b = iq5.b(document);
+        long j = document.size;
+        if (z) {
+            str = "webp";
+        } else {
+            str = null;
         }
-        if (arrayList2 != null && !arrayList2.isEmpty()) {
-            tL_inputMediaPoll.correct_answers = new ArrayList<>(arrayList2);
-            tL_inputMediaPoll.flags |= 1;
-        }
-        if (tk8Var != null) {
-            SparseArray sparseArray = tk8Var.a;
-            int size2 = sparseArray.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                int keyAt = sparseArray.keyAt(i2);
-                kk8 kk8Var = (kk8) sparseArray.valueAt(i2);
-                if (kk8Var instanceof pk8) {
-                    TLRPC.TL_inputMediaWebPage tL_inputMediaWebPage = new TLRPC.TL_inputMediaWebPage();
-                    tL_inputMediaWebPage.url = ((pk8) kk8Var).b;
-                    tL_inputMediaWebPage.optional = true;
-                    tk8.k(tL_inputMediaPoll, keyAt, tL_inputMediaWebPage);
-                } else if (kk8Var instanceof rk8) {
-                    tk8.k(tL_inputMediaPoll, keyAt, ywb.h(((rk8) kk8Var).b));
-                } else if (kk8Var instanceof uk8) {
-                    TLRPC.TL_inputMediaDocument tL_inputMediaDocument = new TLRPC.TL_inputMediaDocument();
-                    TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                    TLRPC.Document document = ((uk8) kk8Var).b;
-                    tL_inputDocument.id = document.id;
-                    tL_inputDocument.access_hash = document.access_hash;
-                    tL_inputDocument.file_reference = document.file_reference;
-                    tL_inputMediaDocument.id = tL_inputDocument;
-                    tk8.k(tL_inputMediaPoll, keyAt, tL_inputMediaDocument);
-                }
-            }
-            int size3 = sparseArray.size();
-            for (int i3 = 0; i3 < size3; i3++) {
-                int keyAt2 = sparseArray.keyAt(i3);
-                kk8 kk8Var2 = (kk8) sparseArray.valueAt(i3);
-                if (kk8Var2 instanceof pk8) {
-                    TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
-                    TLRPC.TL_webPage tL_webPage = new TLRPC.TL_webPage();
-                    tL_messageMediaWebPage.webpage = tL_webPage;
-                    String str2 = ((pk8) kk8Var2).b;
-                    tL_webPage.display_url = str2;
-                    tL_webPage.url = str2;
-                    tk8.l(tL_messageMediaPoll, keyAt2, tL_messageMediaWebPage);
-                } else if (kk8Var2 instanceof rk8) {
-                    tk8.l(tL_messageMediaPoll, keyAt2, ((rk8) kk8Var2).b);
-                } else if (kk8Var2 instanceof uk8) {
-                    TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-                    tL_messageMediaDocument.document = ((uk8) kk8Var2).b;
-                    tk8.l(tL_messageMediaPoll, keyAt2, tL_messageMediaDocument);
-                }
-            }
-        }
-        this.a = tL_messageMediaPoll;
-        this.b = tL_inputMediaPoll;
+        imageReceiver.c0(b, "38_38", f, j, str, obj, 0);
+    }
+
+    @Override
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

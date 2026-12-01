@@ -1,82 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class apc extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final jnc e;
-    public final RectF f;
+import org.telegram.messenger.voip.VoIPService;
+public final class apc implements View.OnClickListener {
+    public final byte a;
+    public final ppc b;
 
-    public apc(Context context, jnc jncVar, int i) {
-        super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = jncVar;
-        jncVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, rwe.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, rwe.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+    public apc(ppc ppcVar, byte b) {
+        this.a = b;
+        this.b = ppcVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint b;
-        Paint b2;
-        Paint b3;
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        jnc jncVar = this.e;
-        jncVar.d(x, y);
-        Paint paint = jncVar.l;
-        if (this.d) {
-            b = paint;
-        } else {
-            b = jncVar.b();
+    public final void onClick(View view) {
+        VoIPService sharedInstance;
+        byte b = this.a;
+        int i = 1;
+        ppc ppcVar = this.b;
+        switch (b) {
+            case 0:
+                if (VoIPService.getSharedInstance() != null) {
+                    gl.r(ppcVar.S0);
+                    ppcVar.R0 = false;
+                    VoIPService.getSharedInstance().hangUp();
+                    return;
+                }
+                return;
+            case 1:
+                if (ppcVar.n0 && ppcVar.m0 && System.currentTimeMillis() - ppcVar.K0 > 500) {
+                    gl.r(ppcVar.S0);
+                    ppcVar.R0 = false;
+                    ppcVar.K0 = System.currentTimeMillis();
+                    ppcVar.a0.setRelativePosition(ppcVar.Z);
+                    ppcVar.b0 = true;
+                    ppcVar.H0 = true;
+                    ppcVar.q0 = ppcVar.p0;
+                    ppcVar.y();
+                    return;
+                }
+                return;
+            case 2:
+                if (ppcVar.H0 && System.currentTimeMillis() - ppcVar.K0 > 500) {
+                    gl.r(ppcVar.S0);
+                    ppcVar.R0 = false;
+                    ppcVar.K0 = System.currentTimeMillis();
+                    ppcVar.Z.setRelativePosition(ppcVar.a0);
+                    ppcVar.b0 = false;
+                    ppcVar.H0 = false;
+                    ppcVar.q0 = ppcVar.p0;
+                    ppcVar.y();
+                    return;
+                }
+                return;
+            case 3:
+                if (System.currentTimeMillis() - ppcVar.K0 >= 500) {
+                    ppcVar.K0 = System.currentTimeMillis();
+                    boolean z = ppcVar.C0;
+                    if (!z && ppcVar.B0) {
+                        ppcVar.c(!z);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                if (System.currentTimeMillis() - ppcVar.K0 >= 500) {
+                    ppcVar.K0 = System.currentTimeMillis();
+                    if (ppcVar.B0) {
+                        ppcVar.c(!ppcVar.C0);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 5:
+                if (ppcVar.L.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
+                    ppcVar.s();
+                    if (sharedInstance.isBluetoothOn()) {
+                        i = 2;
+                    } else if (sharedInstance.isSpeakerphoneOn()) {
+                        i = 0;
+                    }
+                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(ppcVar.b, false, Integer.valueOf(i));
+                    return;
+                }
+                return;
+            default:
+                ppcVar.g();
+                return;
         }
-        int alpha = b.getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        if (this.d) {
-            b2 = paint;
-        } else {
-            b2 = jncVar.b();
-        }
-        b2.setAlpha(255);
-        float M = hl.M(16.0f);
-        float M2 = hl.M(16.0f);
-        if (this.d) {
-            b3 = paint;
-        } else {
-            b3 = jncVar.b();
-        }
-        canvas.drawRoundRect(rectF, M, M2, b3);
-        if (!this.d) {
-            paint = jncVar.b();
-        }
-        paint.setAlpha(alpha);
-        if (jncVar.e) {
-            int alpha2 = ((Paint) jncVar.d.a).getAlpha();
-            ((Paint) jncVar.d.a).setAlpha(255);
-            canvas.drawRoundRect(rectF, hl.M(16.0f), hl.M(16.0f), (Paint) jncVar.d.a);
-            ((Paint) jncVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-        super.dispatchDraw(canvas);
     }
 }

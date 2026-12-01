@@ -1,59 +1,22 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-public final class px2 implements Iterable {
-    public final Object a = new Object();
-    public final HashMap b = new HashMap();
-    public Set c = Collections.EMPTY_SET;
-    public List d = Collections.EMPTY_LIST;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class px2 extends m8 {
+    public final rx2 o;
 
-    public final int h(zr3 zr3Var) {
-        int i;
-        synchronized (this.a) {
-            if (this.b.containsKey(zr3Var)) {
-                i = ((Integer) this.b.get(zr3Var)).intValue();
-            } else {
-                i = 0;
-            }
-        }
-        return i;
-    }
-
-    public final void i(zr3 zr3Var) {
-        synchronized (this.a) {
-            Integer num = (Integer) this.b.get(zr3Var);
-            if (num == null) {
-                return;
-            }
-            ArrayList arrayList = new ArrayList(this.d);
-            arrayList.remove(zr3Var);
-            this.d = DesugarCollections.unmodifiableList(arrayList);
-            int intValue = num.intValue();
-            HashMap hashMap = this.b;
-            if (intValue == 1) {
-                hashMap.remove(zr3Var);
-                HashSet hashSet = new HashSet(this.c);
-                hashSet.remove(zr3Var);
-                this.c = DesugarCollections.unmodifiableSet(hashSet);
-            } else {
-                hashMap.put(zr3Var, Integer.valueOf(num.intValue() - 1));
-            }
-        }
+    public px2(rx2 rx2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = rx2Var;
     }
 
     @Override
-    public final Iterator iterator() {
-        Iterator it;
-        synchronized (this.a) {
-            it = this.d.iterator();
+    public final void dismiss() {
+        d(true);
+        vx2 vx2Var = this.o.a;
+        vx2Var.k = null;
+        vx2Var.K = false;
+        if (vx2Var.R) {
+            vx2Var.b();
         }
-        return it;
     }
 }

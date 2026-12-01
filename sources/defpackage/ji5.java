@@ -1,51 +1,40 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class ji5 extends View implements rl4 {
-    public final hn a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ji5 extends AnimatorListenerAdapter {
+    public final float[] a;
+    public final float b;
+    public final float c;
+    public final boolean d;
+    public final ki5 e;
 
-    public ji5(Activity activity) {
-        super(activity);
-        hn hnVar = new hn(true, true, true);
-        this.a = hnVar;
-        hnVar.n(0.35f, 300L, v43.h);
-        hnVar.u(-1);
-        hnVar.w(hl.M(14.0f));
-        hnVar.s(hl.M(1.4f), hl.M(0.4f), 1275068416);
-        hnVar.b = 1;
-        hnVar.setCallback(this);
-        hnVar.N = hl.q.x;
+    public ji5(ki5 ki5Var, float[] fArr, float f, float f2, boolean z) {
+        this.e = ki5Var;
+        this.a = fArr;
+        this.b = f;
+        this.c = f2;
+        this.d = z;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        hn hnVar = this.a;
-        hnVar.setBounds(0, 0, width, height);
-        hnVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.N = getMeasuredWidth();
-    }
-
-    @Override
-    public void setInvert(float f) {
-        this.a.u(fn2.f(f, -1, -16777216));
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        float[] fArr = this.a;
+        fArr[0] = 1.0f;
+        this.e.a.b.l = gl.S1(this.b, this.c, 1.0f);
+        wu4 wu4Var = this.e.a.b;
+        float f = wu4Var.f;
+        float f2 = (1.0f - fArr[0]) * 360.0f;
+        if (this.d) {
+            i = 1;
+        } else {
+            i = -1;
         }
-        return true;
+        wu4Var.f = (f2 * i) + f;
+        this.e.a.b.b();
+        ki5 ki5Var = this.e;
+        ki5Var.a(ki5Var.a.b.l);
+        this.e.a.j(750L);
     }
 }

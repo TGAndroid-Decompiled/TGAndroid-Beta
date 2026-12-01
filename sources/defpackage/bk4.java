@@ -1,70 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class bk4 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
+import android.hardware.fingerprint.FingerprintManager;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public final class bk4 extends FingerprintManager.AuthenticationCallback {
+    public final oed a;
 
-    public bk4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
-        boolean z;
-        int i = ahb.a;
-        if (str != null && !str.trim().isEmpty()) {
-            z = false;
-        } else {
-            z = true;
-        }
-        r0f.j("ApplicationId must be set.", !z);
-        this.b = str;
-        this.a = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.f = str6;
-        this.g = str7;
-        this.h = str8;
+    public bk4(oed oedVar) {
+        this.a = oedVar;
     }
 
-    public static bk4 a(Context context) {
-        ao4 ao4Var = new ao4(context, (byte) 27);
-        String B = ao4Var.B("google_app_id");
-        if (TextUtils.isEmpty(B)) {
-            return null;
-        }
-        return new bk4(B, ao4Var.B("google_api_key"), ao4Var.B("firebase_database_url"), ao4Var.B("ga_trackingId"), ao4Var.B("gcm_defaultSenderId"), ao4Var.B("google_storage_bucket"), ao4Var.B("recaptcha_site_key"), ao4Var.B("project_id"));
+    @Override
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        ((f50) this.a.a).c.a(i, charSequence);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof bk4)) {
-            return false;
+    @Override
+    public final void onAuthenticationFailed() {
+        WeakReference weakReference = ((f50) this.a.a).c.a;
+        if (weakReference.get() != null && ((xj0) weakReference.get()).l) {
+            xj0 xj0Var = (xj0) weakReference.get();
+            bn7 bn7Var = xj0Var.s;
+            if (bn7Var == null) {
+                bn7Var = new bn7();
+                xj0Var.s = bn7Var;
+            }
+            xj0.f(bn7Var, Boolean.TRUE);
         }
-        bk4 bk4Var = (bk4) obj;
-        if (!Objects.equals(this.b, bk4Var.b) || !Objects.equals(this.a, bk4Var.a) || !Objects.equals(this.c, bk4Var.c) || !Objects.equals(this.d, bk4Var.d) || !Objects.equals(this.e, bk4Var.e) || !Objects.equals(this.f, bk4Var.f) || !Objects.equals(this.g, bk4Var.g) || !Objects.equals(this.h, bk4Var.h)) {
-            return false;
-        }
-        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a, this.c, this.d, this.e, this.f, this.g, this.h);
+    @Override
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        WeakReference weakReference = ((f50) this.a.a).c.a;
+        if (weakReference.get() != null) {
+            xj0 xj0Var = (xj0) weakReference.get();
+            bn7 bn7Var = xj0Var.r;
+            if (bn7Var == null) {
+                bn7Var = new bn7();
+                xj0Var.r = bn7Var;
+            }
+            xj0.f(bn7Var, charSequence);
+        }
     }
 
-    public final String toString() {
-        wn4 wn4Var = new wn4(this);
-        wn4Var.a(this.b, "applicationId");
-        wn4Var.a(this.a, "apiKey");
-        wn4Var.a(this.c, "databaseUrl");
-        wn4Var.a(this.e, "gcmSenderId");
-        wn4Var.a(this.f, "storageBucket");
-        wn4Var.a(this.g, "recaptchaSiteKey");
-        wn4Var.a(this.h, "projectId");
-        return wn4Var.toString();
+    @Override
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        oed oedVar = this.a;
+        un3 f = ck4.f(ck4.b(authenticationResult));
+        oedVar.getClass();
+        sj0 sj0Var = null;
+        if (f != null) {
+            Cipher cipher = (Cipher) f.c;
+            if (cipher != null) {
+                sj0Var = new sj0(cipher);
+            } else {
+                Signature signature = (Signature) f.b;
+                if (signature != null) {
+                    sj0Var = new sj0(signature);
+                } else {
+                    Mac mac = (Mac) f.d;
+                    if (mac != null) {
+                        sj0Var = new sj0(mac);
+                    }
+                }
+            }
+        }
+        ((f50) oedVar.a).c.b(new rj0(sj0Var, 2));
     }
 }

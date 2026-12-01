@@ -1,12 +1,11 @@
 package defpackage;
-public final class xn5 {
-    public final short a;
-    public final boolean b;
-    public final int c;
 
-    public xn5(int i, int i2, boolean z) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
+import android.os.IBinder;
+public final class xn5 implements zn5 {
+    public IBinder a;
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

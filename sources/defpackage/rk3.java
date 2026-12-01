@@ -1,579 +1,396 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.util.SparseIntArray;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public class rk3 extends qa9 implements wf3 {
-    public boolean E;
-    public boolean F;
-    public final int G;
-    public boolean H;
-    public boolean I;
-    public long J;
-    public boolean K;
-    public ck3 L;
-    public ji3 M;
-    public Drawable P;
-    public final ok3 Q;
-    public boolean R;
-    public final gk3 S;
-    public boolean T;
-    public final TLRPC.RequestPeerType U;
-    public boolean V;
-    public final long W;
-    public boolean a0;
-    public final Context c;
-    public ArrayList d;
-    public boolean e;
-    public int f;
-    public int h;
-    public boolean n;
-    public final int r;
-    public long s;
-    public int w;
-    public final boolean x;
-    public final ArrayList y;
-    public ArrayList N = new ArrayList();
-    public ArrayList O = new ArrayList();
-    public int X = 10;
-    public final LongSparseIntArray Y = new LongSparseIntArray();
-    public final HashMap Z = new HashMap();
-    public int b0 = -1;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class rk3 extends sra {
+    public final Paint m0;
+    public int n0;
+    public int o0;
+    public int p0;
+    public VelocityTracker q0;
+    public final Rect r0;
+    public boolean s0;
+    public final fk2 t0;
+    public final yk3 u0;
 
-    static {
-        boolean z = g11.a;
-    }
-
-    public rk3(gk3 gk3Var, Context context, int i, int i2, boolean z, ArrayList arrayList, int i3, TLRPC.RequestPeerType requestPeerType) {
-        boolean z2;
-        this.c = context;
-        this.S = gk3Var;
-        this.h = i;
-        this.r = i2;
-        this.x = z;
-        if (i2 == 0 && i == 0 && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.E = z2;
-        this.y = arrayList;
-        this.G = i3;
-        this.W = gk3Var.a3;
-        if (i2 == 0) {
-            ?? obj = new Object();
-            obj.a = new HashSet();
-            obj.b = new HashSet();
-            obj.c = new HashSet();
-            obj.d = new ArrayList();
-            obj.e = new kc(obj, (byte) 29);
-            this.Q = obj;
-        }
-        this.U = requestPeerType;
-    }
-
-    public static void E(View view, Drawable drawable) {
-        if (drawable != null) {
-            try {
-                vsb.x(view, drawable, xrb.b7, null, PorterDuff.Mode.MULTIPLY);
-            } catch (Exception e) {
-                ed4.g(e, true);
-                return;
-            }
-        }
-        int i = xrb.a7;
-        pa3 pa3Var = new pa3((byte) 19);
-        pa3 pa3Var2 = new pa3((byte) 20);
-        int P = vsb.P(i, -1, 0, 0.0f, null);
-        pa3Var2.a(P, view);
-        psb w = vsb.w(101, view);
-        w.c(i, -1, 0, 0.0f, null);
-        w.n = pa3Var;
-        w.o = pa3Var2;
-        w.m = false;
-        w.g = P;
+    public rk3(yk3 yk3Var, Context context) {
+        super(context, null);
+        this.u0 = yk3Var;
+        this.m0 = new Paint(1);
+        this.r0 = new Rect();
+        this.t0 = new fk2(new l25(this));
     }
 
     @Override
-    public final boolean D(ub9 ub9Var) {
-        int i = ub9Var.f;
-        if (i != 1 && i != 5 && i != 3 && i != 8 && i != 7 && i != 10 && i != 11 && i != 13 && i != 15 && i != 16 && i != 18 && i != 19 && i != 20) {
+    public final void H(android.graphics.Canvas r9, float r10, android.graphics.Rect r11, android.graphics.Paint r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk3.H(android.graphics.Canvas, float, android.graphics.Rect, android.graphics.Paint, boolean):void");
+    }
+
+    @Override
+    public final void J(Canvas canvas, ArrayList arrayList) {
+        fk3 fk3Var;
+        qb9 m;
+        yk3 yk3Var = this.u0;
+        if (yk3Var.s3 && (fk3Var = yk3Var.D0) != null && fk3Var.getVisibility() == 0) {
+            fk3 fk3Var2 = yk3Var.D0;
+            View[] viewArr = fk3Var2.e;
+            for (int i = 0; i < viewArr.length; i++) {
+                View view = viewArr[i];
+                if (view != null && view.getVisibility() == 0 && (m = unc.m(viewArr[i])) != null) {
+                    for (int i2 = 0; i2 < m.getChildCount(); i2++) {
+                        View childAt = m.getChildAt(i2);
+                        if (childAt.getY() < gl.M(100.0f) + gl.M(203.0f)) {
+                            int save = canvas.save();
+                            canvas.translate(viewArr[i].getX(), childAt.getY() + m.getY() + viewArr[i].getY() + fk3Var2.getY());
+                            childAt.draw(canvas);
+                            canvas.restoreToCount(save);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void K() {
+        j15 j15Var;
+        super.K();
+        j15Var = ((e) this.u0).glassEngine;
+        j15Var.g();
+    }
+
+    @Override
+    public final boolean N() {
+        return true;
+    }
+
+    public final boolean X() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk3.X():boolean");
+    }
+
+    public final int Y() {
+        a aVar;
+        float f;
+        yk3 yk3Var = this.u0;
+        aVar = ((e) yk3Var).actionBar;
+        float height = aVar.getHeight();
+        qj3 qj3Var = yk3Var.H3;
+        if (qj3Var != null && qj3Var.c()) {
+            f = yk3Var.H3.e;
+        } else {
+            f = 0.0f;
+        }
+        if (yk3Var.L) {
+            height = nf4.A(1.0f, yk3Var.w3, (1.0f - f) * (1.0f - yk3Var.z1) * gl.M(81.0f), height);
+        }
+        return (int) nf4.A(1.0f, f, (1.0f - yk3Var.z1) * (1.0f - yk3Var.w3) * gl.M(48.0f), height + yk3Var.U);
+    }
+
+    public final int Z() {
+        float f;
+        yk3 yk3Var = this.u0;
+        float f2 = yk3Var.O;
+        qj3 qj3Var = yk3Var.H3;
+        if (qj3Var != null && qj3Var.c()) {
+            f = yk3Var.H3.e;
+        } else {
+            f = 0.0f;
+        }
+        return (int) nf4.A(1.0f, yk3Var.z1, nf4.z(1.0f, f, 1.0f - yk3Var.w3, f2), -getY());
+    }
+
+    public final boolean a0(MotionEvent motionEvent, boolean z) {
+        int i;
+        a aVar;
+        yk3 yk3Var = this.u0;
+        mk3 mk3Var = yk3Var.A0;
+        SparseIntArray sparseIntArray = mk3Var.l0;
+        int i2 = mk3Var.L;
+        if (z) {
+            i = 1;
+        } else {
+            i = -1;
+        }
+        int i3 = sparseIntArray.get(i2 + i, -1);
+        if (i3 < 0) {
+            return false;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        yk3Var.p3 = false;
+        yk3Var.o3 = true;
+        this.o0 = (int) (motionEvent.getX() + yk3Var.l3);
+        aVar = ((e) yk3Var).actionBar;
+        aVar.setEnabled(false);
+        yk3Var.A0.setEnabled(false);
+        xk3 xk3Var = yk3Var.f0[1];
+        xk3Var.h = i3;
+        xk3Var.setVisibility(0);
+        yk3Var.k3 = z;
+        yk3Var.i5(false);
+        yk3Var.m5(true);
+        xk3[] xk3VarArr = yk3Var.f0;
+        if (z) {
+            xk3VarArr[1].setTranslationX(xk3VarArr[0].getMeasuredWidth());
+            return true;
+        }
+        xk3VarArr[1].setTranslationX(-xk3VarArr[0].getMeasuredWidth());
+        return true;
+    }
+
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk3.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!this.t0.a(this, motionEvent) && !super.dispatchTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar;
+        a aVar2;
+        yk3 yk3Var = this.u0;
+        if (view == yk3Var.L0) {
+            return true;
+        }
+        if (sra.l0) {
+            return super.drawChild(canvas, view, j);
+        }
+        xk3[] xk3VarArr = yk3Var.f0;
+        int i = 0;
+        if (view != xk3VarArr[0] && ((xk3VarArr.length <= 1 || view != xk3VarArr[1]) && view != yk3Var.L1 && view != yk3Var.A0)) {
+            aVar = ((e) yk3Var).actionBar;
+            if (view == aVar && yk3Var.d4 != 1.0f) {
+                canvas.save();
+                if (yk3Var.e4) {
+                    canvas.translate((1.0f - yk3Var.d4) * gl.M(40.0f) * (-1), 0.0f);
+                } else {
+                    float B = rw6.B(1.0f, yk3Var.d4, 0.05f, 1.0f);
+                    canvas.translate((1.0f - yk3Var.d4) * (-gl.M(4.0f)), 0.0f);
+                    aVar2 = ((e) yk3Var).actionBar;
+                    if (aVar2.getOccupyStatusBar()) {
+                        i = gl.m;
+                    }
+                    canvas.scale(B, B, 0.0f, (a.getCurrentActionBarHeight() / 2.0f) + i);
+                }
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            }
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        if (view != yk3Var.L1 && view != yk3Var.A0) {
+            canvas.clipRect(0.0f, (-getY()) + Z() + Y(), getMeasuredWidth(), getMeasuredHeight());
+        }
+        float f = yk3Var.d4;
+        if (f != 1.0f) {
+            if (yk3Var.e4) {
+                canvas.translate((1.0f - yk3Var.d4) * gl.M(40.0f) * (-1), 0.0f);
+            } else {
+                float B2 = rw6.B(1.0f, f, 0.05f, 1.0f);
+                canvas.translate((1.0f - yk3Var.d4) * (-gl.M(4.0f)), 0.0f);
+                canvas.scale(B2, B2, 0.0f, (-getY()) + yk3Var.O + Y());
+            }
+        }
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        tl tlVar = this.u0.F3;
+        if (tlVar != null) {
+            tlVar.a();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        tl tlVar = this.u0.F3;
+        if (tlVar != null) {
+            tlVar.b();
+        }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        mk3 mk3Var;
+        int actionMasked = motionEvent.getActionMasked();
+        yk3 yk3Var = this.u0;
+        if (actionMasked == 1 || actionMasked == 3) {
+            aVar = ((e) yk3Var).actionBar;
+            if (aVar.C()) {
+                yk3Var.a1 = true;
+            }
+        }
+        if (X() || (((mk3Var = yk3Var.A0) != null && mk3Var.Q) || onTouchEvent(motionEvent))) {
             return true;
         }
         return false;
     }
 
-    public final int F() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk3.F():int");
+    @Override
+    public final void onLayout(boolean r17, int r18, int r19, int r20, int r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk3.onLayout(boolean, int, int, int, int):void");
     }
 
-    public final int G(long j) {
-        for (int i = 0; i < this.N.size(); i++) {
-            if (((pk3) this.N.get(i)).c != null && ((pk3) this.N.get(i)).c.id == j) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int H(int i) {
-        if (this.F) {
-            i--;
-        }
-        if (this.E) {
-            i = ls2.k(2, i, ef7.s1(this.G).s);
-        }
-        if (this.n && this.h == 3) {
-            i--;
-        }
-        int i2 = this.h;
-        if (i2 != 11 && i2 != 13) {
-            if (i2 == 12) {
-                return i - 1;
-            }
-            return i;
-        }
-        return i - 2;
-    }
-
-    public final ke7 I() {
-        int i = this.h;
-        if (i != 7 && i != 8) {
-            return null;
-        }
-        return ef7.s1(this.G).N[this.h - 7];
-    }
-
-    public final Object J(int i) {
-        if (i >= 0 && i < this.N.size()) {
-            pk3 pk3Var = (pk3) this.N.get(i);
-            String str = pk3Var.l;
-            TLRPC.TL_contact tL_contact = pk3Var.e;
-            if (str != null) {
-                return str;
-            }
-            TLRPC.Chat chat = pk3Var.m;
-            if (chat != null) {
-                return chat;
-            }
-            TLRPC.User user = pk3Var.n;
-            if (user != null) {
-                return user;
-            }
-            TLRPC.Dialog dialog = pk3Var.c;
-            if (dialog != null) {
-                return dialog;
-            }
-            if (tL_contact != null) {
-                return ef7.s1(this.G).X1(Long.valueOf(tL_contact.user_id));
-            }
-            TLRPC.RecentMeUrl recentMeUrl = pk3Var.d;
-            if (recentMeUrl != null) {
-                return recentMeUrl;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final void N(ra9 ra9Var, boolean z) {
-        this.K = z;
-        for (int i = 0; i < ra9Var.getChildCount(); i++) {
-            if (ra9Var.getChildAt(i) instanceof ag3) {
-                ((ag3) ra9Var.getChildAt(i)).f = z;
-            }
-        }
-        for (int i2 = 0; i2 < ra9Var.getCachedChildCount(); i2++) {
-            if (ra9Var.Q(i2) instanceof ag3) {
-                ((ag3) ra9Var.Q(i2)).f = z;
-            }
-        }
-        for (int i3 = 0; i3 < ra9Var.getHiddenChildCount(); i3++) {
-            if (ra9Var.X(i3) instanceof ag3) {
-                ((ag3) ra9Var.X(i3)).f = z;
-            }
-        }
-        for (int i4 = 0; i4 < ra9Var.getAttachedScrapChildCount(); i4++) {
-            if (ra9Var.P(i4) instanceof ag3) {
-                ((ag3) ra9Var.P(i4)).f = z;
-            }
-        }
-    }
-
-    public boolean O() {
-        return false;
-    }
-
-    public final void P(boolean z) {
-        int i = this.G;
-        if (this.d != null) {
-            if (!z || SystemClock.elapsedRealtime() - this.J >= 2000) {
-                this.J = SystemClock.elapsedRealtime();
-                try {
-                    int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-                    Collections.sort(this.d, new xu2(ef7.s1(i), currentTime, (byte) 1));
-                    if (z) {
-                        f();
-                    }
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                }
-            }
-        }
-    }
-
-    public final void Q() {
+    @Override
+    public final void onMeasure(int i, int i2) {
         boolean z;
-        if (this.r == 0 && this.h == 0 && !this.x && !ef7.s1(this.G).s.isEmpty()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.E = z;
-    }
-
-    public final void R() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk3.R():void");
-    }
-
-    public final void S(fi3 fi3Var) {
-        if (this.a0) {
-            return;
-        }
-        this.a0 = true;
-        ArrayList arrayList = new ArrayList();
-        this.O = arrayList;
-        arrayList.addAll(this.N);
-        R();
-        ArrayList arrayList2 = new ArrayList(this.N);
-        ArrayList arrayList3 = this.O;
-        this.N = arrayList3;
-        p52 p52Var = new p52(this, arrayList2, (byte) 1);
-        arrayList3.size();
-        kn2 a = g18.a(p52Var, true);
-        this.a0 = false;
-        if (fi3Var != null) {
-            fi3Var.run();
-        }
-        this.N = arrayList2;
-        a.c(this);
-    }
-
-    @Override
-    public final int b() {
-        int size = this.N.size();
-        this.w = size;
-        return size;
-    }
-
-    @Override
-    public final long c(int i) {
-        return ((pk3) this.N.get(i)).k;
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((pk3) this.N.get(i)).a;
-    }
-
-    @Override
-    public void f() {
-        if (this.a0) {
-            this.N = new ArrayList();
-        }
-        this.a0 = false;
-        R();
-        super.f();
-    }
-
-    @Override
-    public final void k(ag3 ag3Var) {
-        int i = this.G;
-        ef7.s1(i);
-        if (ef7.s1(i).O1().J(ag3Var.getDialogId())) {
-            gk3 gk3Var = this.S;
-            gk3Var.getOrCreateStoryViewer().getClass();
-            gk3Var.getOrCreateStoryViewer().H(gk3Var.getParentActivity(), ag3Var.getDialogId(), hab.a((ra9) ag3Var.getParent()));
-        }
-    }
-
-    @Override
-    public final boolean m() {
-        return this.y.isEmpty();
-    }
-
-    @Override
-    public final void r() {
-        boolean z;
-        z9b O1 = ef7.s1(this.G).O1();
-        ArrayList arrayList = O1.h;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        if (O1.D(0, ig3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = ig3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
-            if (!z || O1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
-            }
-        }
-        this.S.getOrCreateStoryViewer().K(this.c, null, arrayList2, 0, null, null, new hab(this.L, true), false);
-    }
-
-    @Override
-    public final void t(defpackage.ub9 r29, int r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk3.t(ub9, int):void");
-    }
-
-    @Override
-    public final void u(ag3 ag3Var) {
-        this.S.b5(ag3Var);
-    }
-
-    @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        trb trbVar;
-        View view;
-        ?? ul4Var;
-        int i2;
-        ag3 ag3Var;
+        a aVar;
+        a aVar2;
         int i3;
-        int i4 = 7;
-        gk3 gk3Var = this.S;
-        long j = this.W;
-        Context context = this.c;
-        switch (i) {
-            case 0:
-            case 21:
-                int i5 = this.h;
-                if (i5 != 2 && i5 != 15) {
-                    trbVar = null;
-                    ?? ag3Var2 = new ag3(gk3Var, this.c, false, this.G, null);
-                    if (O()) {
-                        lk3 lk3Var = new lk3(this, (byte) 0);
-                        ag3Var2.K1 = true;
-                        ag3Var2.L1 = lk3Var;
-                    }
-                    ag3Var2.setArchivedPullAnimation(this.M);
-                    ag3Var2.setPreloader(this.Q);
-                    ag3Var2.setDialogCellDelegate(this);
-                    ag3Var2.setIsTransitionSupport(this.T);
-                    if (i == 21) {
-                        ag3Var2.H = new fia(ag3Var2.getContext(), ag3Var2, false, 2131231214, ag3Var2.K4);
-                        ag3Var2.G = true;
-                    }
-                    if (j != 0) {
-                        ag3Var2.P0 = true;
-                    }
-                    view = ag3Var2;
-                } else {
-                    trbVar = null;
-                    view = new qy8(context, null);
-                }
-                ag3Var = view;
-                if (this.h == 15) {
-                    vsb.h(xrb.d6, trbVar, view);
-                    ag3Var = view;
-                    break;
-                }
-                break;
-            case 1:
-            case 13:
-                ul4Var = new ul4(context, null);
-                ul4Var.setIsSingleCell(true);
-                if (i == 13) {
-                    i4 = 18;
-                }
-                ul4Var.setViewType(i4);
-                if (i4 == 18) {
-                    ul4Var.setIgnoreHeightCheck(true);
-                }
-                if (i == 13) {
-                    ul4Var.setItemsCount((int) ((hl.q.y * 0.5f) / hl.M(64.0f)));
-                }
-                ag3Var = ul4Var;
-                break;
-            case 2:
-                ?? oh5Var = new oh5(context);
-                oh5Var.setText(xd6.M0(2131746079, null));
-                TextView textView = new TextView(context);
-                ls2.s(textView, 1, 15.0f);
-                tn8.x(textView, xrb.L6, null, null, 2131746078);
-                int i6 = 3;
-                if (xd6.a0) {
-                    i2 = 3;
-                } else {
-                    i2 = 5;
-                }
-                textView.setGravity(i2 | 16);
-                if (!xd6.a0) {
-                    i6 = 5;
-                }
-                oh5Var.addView(textView, rwe.d(-1, -1.0f, i6 | 48, 17.0f, 15.0f, 17.0f, 0.0f));
-                textView.setOnClickListener(new yh3(this, (byte) 1));
-                ag3Var = oh5Var;
-                break;
-            case 3:
-                ViewGroup b6Var = new b6(context, (byte) 11);
-                vsb.h(xrb.a7, null, b6Var);
-                View view2 = new View(context);
-                vsb.Z(view2, context, 2131231235, xrb.b7);
-                b6Var.addView(view2, rwe.c(-1.0f, -1));
-                ag3Var = b6Var;
-                break;
-            case 4:
-                ?? jf0Var = new jf0(context);
-                ImageReceiver imageReceiver = new ImageReceiver(jf0Var);
-                jf0Var.h = imageReceiver;
-                jf0Var.n = new rb0((trb) null);
-                jf0Var.x = hl.M(40.0f);
-                jf0Var.G = hl.M(10.0f);
-                jf0Var.I = wec.t0;
-                xrb.S(context);
-                imageReceiver.q0(hl.M(26.0f));
-                ag3Var = jf0Var;
-                break;
-            case 5:
-                ag3Var = new el3(context);
-                break;
-            case 6:
-                ag3Var = new tec(context, 8, 0, false);
-                break;
-            case 7:
-                View oh5Var2 = new oh5(context);
-                ag3Var = oh5Var2;
-                if (!gk3Var.O0) {
-                    oh5Var2.setPadding(0, 0, 0, hl.M(12.0f));
-                    ag3Var = oh5Var2;
-                    break;
-                }
-                break;
-            case 8:
-                View kgaVar = new kga(context, (jl9) null);
-                Drawable W0 = xrb.W0(context, 2131231235, xrb.b7);
-                jn2 jn2Var = new jn2(new ColorDrawable(xrb.w0(null, xrb.a7, false)), W0);
-                jn2Var.x = true;
-                kgaVar.setBackgroundDrawable(jn2Var);
-                E(kgaVar, W0);
-                ag3Var = kgaVar;
-                break;
-            case 9:
-            case 12:
-            default:
-                View pobVar = new pob(context);
-                ag3Var = pobVar;
-                if (this.h == 15) {
-                    vsb.h(xrb.d6, null, pobVar);
-                    ag3Var = pobVar;
-                    break;
-                }
-                break;
-            case 10:
-                ag3Var = new qk3(this, context);
-                break;
-            case 11:
-                View nk3Var = new nk3(this, context);
-                Drawable W02 = xrb.W0(context, 2131231235, xrb.b7);
-                jn2 jn2Var2 = new jn2(new ColorDrawable(xrb.w0(null, xrb.a7, false)), W02);
-                jn2Var2.x = true;
-                nk3Var.setBackgroundDrawable(jn2Var2);
-                E(nk3Var, W02);
-                ag3Var = nk3Var;
-                break;
-            case 14:
-                oh5 oh5Var3 = new oh5(this.c, xrb.f7, 16, 0, false, null);
-                oh5Var3.setHeight(32);
-                oh5Var3.setClickable(false);
-                ag3Var = oh5Var3;
-                break;
-            case 15:
-                ?? linearLayout = new LinearLayout(context);
-                linearLayout.b = new ArrayList();
-                linearLayout.setOrientation(1);
-                vsb.h(xrb.a7, null, linearLayout);
-                ag3Var = linearLayout;
-                break;
-            case 16:
-                ag3Var = new mk3(this, context);
-                break;
-            case 17:
-                ag3Var = new fl3(context);
-                break;
-            case 18:
-                ul4Var = new a72(context, (byte) 7);
-                ag3Var = ul4Var;
-                break;
-            case 19:
-                ViewGroup qk3Var = new qk3(this, context);
-                qk3Var.addView(new yr(this.c, this.G, null, new kk3(this, (byte) 1), null), rwe.d(-1, -1.0f, 17, 0.0f, -40.0f, 0.0f, 0.0f));
-                ag3Var = qk3Var;
-                break;
-            case 20:
-                ag3Var = new p75(context, null);
-                break;
-            case 22:
-                ag3Var = new oh5(context);
-                break;
-            case 23:
-                ag3 ag3Var3 = new ag3(gk3Var, this.c, false, this.G, null);
-                if (j != 0) {
-                    ag3Var3.P0 = true;
-                    ag3Var3.Q0 = true;
-                }
-                ag3Var = ag3Var3;
-                break;
-        }
-        if (i != 5 && i != 19) {
-            i3 = -2;
+        a aVar3;
+        int i4;
+        a aVar4;
+        a aVar5;
+        int i5;
+        yk3 yk3Var = this.u0;
+        byte b = yk3Var.a;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        if (size2 > size) {
+            z = true;
         } else {
-            i3 = -1;
+            z = false;
         }
-        ag3Var.setLayoutParams(new gb9(-1, i3));
-        return new ub9(ag3Var);
+        setMeasuredDimension(size, size2);
+        r7 r7Var = yk3Var.n0;
+        if (r7Var != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) r7Var.getLayoutParams();
+            aVar5 = ((e) yk3Var).actionBar;
+            if (aVar5.getOccupyStatusBar()) {
+                i5 = gl.m;
+            } else {
+                i5 = 0;
+            }
+            layoutParams.topMargin = i5;
+            layoutParams.height = a.getCurrentActionBarHeight();
+        }
+        aVar = ((e) yk3Var).actionBar;
+        measureChildWithMargins(aVar, i, 0, i2, 0);
+        int Q = Q();
+        int childCount = getChildCount();
+        for (int i6 = 0; i6 < childCount; i6++) {
+            View childAt = getChildAt(i6);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                aVar2 = ((e) yk3Var).actionBar;
+                if (childAt != aVar2) {
+                    if (childAt instanceof ja3) {
+                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                        int size3 = View.MeasureSpec.getSize(i2);
+                        int M = gl.M(10.0f);
+                        int M2 = gl.M(2.0f) + size3;
+                        aVar4 = ((e) yk3Var).actionBar;
+                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.max(M, M2 - aVar4.getMeasuredHeight()), 1073741824));
+                    } else if (childAt instanceof xk3) {
+                        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                        int M3 = gl.M(2.0f) + size2;
+                        if (yk3Var.H3.c()) {
+                            if (yk3Var.x) {
+                                M3 = gl.M(50.0f) + M3;
+                            }
+                            if (yk3Var.L) {
+                                M3 = gl.M(81.0f) + M3;
+                            }
+                            M3 = gl.M(48.0f) + M3;
+                        }
+                        int i7 = M3 + yk3Var.Q;
+                        if (yk3Var.x3 == null) {
+                            childAt.setTranslationY(0.0f);
+                        }
+                        if (yk3Var.f4) {
+                            i4 = (int) (i7 * 0.05f);
+                        } else {
+                            i4 = 0;
+                        }
+                        childAt.setPadding(childAt.getPaddingLeft(), childAt.getPaddingTop(), childAt.getPaddingRight(), i4);
+                        childAt.measure(makeMeasureSpec2, View.MeasureSpec.makeMeasureSpec(Math.max(gl.M(10.0f), i7 + i4), 1073741824));
+                        childAt.setPivotX(childAt.getMeasuredWidth() / 2.0f);
+                    } else {
+                        fk3 fk3Var = yk3Var.D0;
+                        if (childAt == fk3Var) {
+                            fk3Var.setTranslationY(yk3Var.J0);
+                            yk3Var.D0.s0.setKeyboardHeight(Q);
+                            int makeMeasureSpec3 = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                            int makeMeasureSpec4 = View.MeasureSpec.makeMeasureSpec(gl.M(b) + View.MeasureSpec.getSize(i2), 1073741824);
+                            yk3Var.b3(true);
+                            childAt.measure(makeMeasureSpec3, makeMeasureSpec4);
+                            childAt.setPivotX(childAt.getMeasuredWidth() / 2.0f);
+                            Rect rect = gl.Q;
+                            aVar3 = ((e) yk3Var).actionBar;
+                            rect.set(0, (gl.M(b) + aVar3.getMeasuredHeight()) - gl.M(2.0f), childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+                        } else {
+                            gj3 gj3Var = yk3Var.D1;
+                            if (gj3Var != null && gj3Var.V0(childAt)) {
+                                if (gl.E) {
+                                    if (gl.P1()) {
+                                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(320.0f), getPaddingTop() + (size2 - gl.m)), 1073741824));
+                                    } else {
+                                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (size2 - gl.m), 1073741824));
+                                    }
+                                } else {
+                                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
+                                }
+                            } else if (childAt == yk3Var.H3) {
+                                int size4 = View.MeasureSpec.getSize(i2);
+                                if (yk3Var.f4) {
+                                    i3 = (int) (size4 * 0.05f);
+                                } else {
+                                    i3 = 0;
+                                }
+                                yk3Var.H3.setTransitionPaddingBottom(i3);
+                                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(Math.max(gl.M(10.0f), size4 + i3), 1073741824));
+                            } else {
+                                measureChildWithMargins(childAt, i, 0, i2, 0);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (z != this.s0) {
+            post(new qk3(this, (byte) 1));
+            this.s0 = z;
+        }
     }
 
     @Override
-    public final void y(ub9 ub9Var) {
-        View view = ub9Var.a;
-        if (view instanceof ag3) {
-            ag3 ag3Var = (ag3) view;
-            ag3Var.c0(this.I, false);
-            ag3Var.e0(this.y.contains(Long.valueOf(ag3Var.getDialogId())), false);
+    public final boolean onTouchEvent(android.view.MotionEvent r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk3.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        yk3 yk3Var = this.u0;
+        if (yk3Var.p3 && !yk3Var.o3) {
+            onTouchEvent(null);
         }
-    }
-
-    public void K() {
-    }
-
-    public void L() {
-    }
-
-    public void M(TLRPC.User user) {
-    }
-
-    public void o(ag3 ag3Var) {
-    }
-
-    public void v(ag3 ag3Var) {
+        super.requestDisallowInterceptTouchEvent(z);
     }
 }

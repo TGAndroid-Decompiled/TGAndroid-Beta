@@ -1,84 +1,51 @@
 package defpackage;
 
-import java.util.Locale;
-import java.util.concurrent.TimeUnit;
-public final class omd {
-    public final ujd a;
-    public boolean b;
-    public long c;
-    public long d;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+public final class omd implements ymd, dpf, ie9 {
+    public static final whe a(Object obj, Object obj2) {
+        whe wheVar = (whe) obj;
+        whe wheVar2 = (whe) obj2;
+        if (!wheVar2.isEmpty()) {
+            if (!wheVar.a) {
+                if (wheVar.isEmpty()) {
+                    wheVar = new whe();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(wheVar);
+                    linkedHashMap.a = true;
+                    wheVar = linkedHashMap;
+                }
+            }
+            wheVar.c();
+            if (!wheVar2.isEmpty()) {
+                wheVar.putAll(wheVar2);
+            }
+        }
+        return wheVar;
+    }
 
-    public omd(ujd ujdVar) {
-        if (ujdVar != null) {
-            this.a = ujdVar;
-        } else {
-            p4d.j("ticker");
-            throw null;
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        rme rmeVar = (rme) ((erf) obj).k();
+        b9e b9eVar = new b9e((TaskCompletionSource) obj2, (byte) 2);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        int i = prd.a;
+        obtain.writeStrongBinder(b9eVar);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            rmeVar.a.transact(1, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
     }
 
-    public final void a() {
-        if (!this.b) {
-            this.b = true;
-            this.d = this.a.a();
-            return;
-        }
-        llb.g("This stopwatch is already running.");
-    }
-
-    public final String toString() {
-        long j;
-        TimeUnit timeUnit;
-        String str;
-        if (this.b) {
-            j = (this.a.a() - this.d) + this.c;
-        } else {
-            j = this.c;
-        }
-        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
-        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
-        if (i > 0) {
-            timeUnit = TimeUnit.DAYS;
-        } else if (j / 3600000000000L > 0) {
-            timeUnit = TimeUnit.HOURS;
-        } else if (j / 60000000000L > 0) {
-            timeUnit = TimeUnit.MINUTES;
-        } else if (j / 1000000000 > 0) {
-            timeUnit = TimeUnit.SECONDS;
-        } else if (j / 1000000 > 0) {
-            timeUnit = TimeUnit.MILLISECONDS;
-        } else if (j / 1000 > 0) {
-            timeUnit = TimeUnit.MICROSECONDS;
-        } else {
-            timeUnit = timeUnit2;
-        }
-        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
-        switch (jmd.a[timeUnit.ordinal()]) {
-            case 1:
-                str = "ns";
-                break;
-            case 2:
-                str = "μs";
-                break;
-            case 3:
-                str = "ms";
-                break;
-            case 4:
-                str = "s";
-                break;
-            case 5:
-                str = "min";
-                break;
-            case 6:
-                str = "h";
-                break;
-            case 7:
-                str = "d";
-                break;
-            default:
-                d85.g();
-                return null;
-        }
-        return uv6.o(format, " ", str);
+    @Override
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 }

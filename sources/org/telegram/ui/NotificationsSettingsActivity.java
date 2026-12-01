@@ -17,7 +17,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
-public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e implements hq7 {
+public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e implements gr7 {
     public int E;
     public int F;
     public int G;
@@ -39,13 +39,13 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
     public boolean W;
     public boolean X;
     public boolean Y;
-    public ra9 a;
+    public qb9 a;
     private int accountsAllRow;
     public boolean b;
     private int badgeNumberMessagesRow;
     private int badgeNumberMutedRow;
     private int badgeNumberShowRow;
-    public s20 c;
+    public c30 c;
     private int channelsRow;
     private int contactJoinedRow;
     public ArrayList d;
@@ -86,7 +86,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
             return;
         }
         this.b = true;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.resetNotifySettings(), new o35(this, (byte) 15));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.resetNotifySettings(), new l45(this, (byte) 15));
     }
 
     public final void B0(int i, int i2) {
@@ -106,109 +106,109 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
                 i3 = 0;
             }
         }
-        ef7.s1(this.currentAccount).X3.edit().putInt("repeat_messages", i3).commit();
+        fg7.s1(this.currentAccount).X3.edit().putInt("repeat_messages", i3).commit();
         this.Y = true;
         this.c.g(i);
     }
 
-    public final void C0(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, lv2 lv2Var) {
-        ef7.s1(this.currentAccount).j4(arrayList, true);
-        ef7.s1(this.currentAccount).c4(arrayList2, true);
-        ef7.s1(this.currentAccount).g4(arrayList3);
+    public final void C0(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, ew2 ew2Var) {
+        fg7.s1(this.currentAccount).j4(arrayList, true);
+        fg7.s1(this.currentAccount).c4(arrayList2, true);
+        fg7.s1(this.currentAccount).g4(arrayList3);
         this.d = arrayList4;
         this.e = arrayList5;
         this.f = arrayList6;
         this.h = arrayList7;
         this.n = arrayList8;
-        s20 s20Var = this.c;
-        if (s20Var != null) {
-            s20Var.g(this.privateRow);
+        c30 c30Var = this.c;
+        if (c30Var != null) {
+            c30Var.g(this.privateRow);
             this.c.g(this.groupRow);
             this.c.g(this.channelsRow);
             this.c.g(this.storiesRow);
         }
-        if (lv2Var != null) {
-            lv2Var.run();
+        if (ew2Var != null) {
+            ew2Var.run();
         }
     }
 
-    public final void D0(java.util.ArrayList r29, defpackage.lv2 r30) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.NotificationsSettingsActivity.D0(java.util.ArrayList, lv2):void");
+    public final void D0(java.util.ArrayList r29, defpackage.ew2 r30) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.NotificationsSettingsActivity.D0(java.util.ArrayList, ew2):void");
     }
 
-    public final void E0(lv2 lv2Var) {
-        qu6.d0(this.currentAccount).P0(true);
-        uh7.a0(this.currentAccount).a.c(new qf7(this, new ArrayList(qu6.d0(this.currentAccount).j1), lv2Var, (byte) 18));
+    public final void E0(ew2 ew2Var) {
+        nv6.d0(this.currentAccount).P0(true);
+        ui7.a0(this.currentAccount).a.c(new yg7(this, new ArrayList(nv6.d0(this.currentAccount).j1), ew2Var, (byte) 17));
     }
 
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xrb.J6));
-        hashSet.add(Integer.valueOf(xrb.B6));
-        hashSet.add(Integer.valueOf(xrb.z6));
-        hashSet.add(Integer.valueOf(xrb.G6));
-        hashSet.add(Integer.valueOf(xrb.I6));
-        hashSet.add(Integer.valueOf(xrb.L6));
-        hashSet.add(Integer.valueOf(xrb.d7));
-        hashSet.add(Integer.valueOf(xrb.i6));
-        hashSet.add(Integer.valueOf(xrb.t8));
-        hashSet.add(Integer.valueOf(xrb.A8));
-        hashSet.add(Integer.valueOf(xrb.v8));
-        hashSet.add(Integer.valueOf(xrb.s8));
+        hashSet.add(Integer.valueOf(zsb.J6));
+        hashSet.add(Integer.valueOf(zsb.B6));
+        hashSet.add(Integer.valueOf(zsb.z6));
+        hashSet.add(Integer.valueOf(zsb.G6));
+        hashSet.add(Integer.valueOf(zsb.I6));
+        hashSet.add(Integer.valueOf(zsb.L6));
+        hashSet.add(Integer.valueOf(zsb.d7));
+        hashSet.add(Integer.valueOf(zsb.i6));
+        hashSet.add(Integer.valueOf(zsb.t8));
+        hashSet.add(Integer.valueOf(zsb.A8));
+        hashSet.add(Integer.valueOf(zsb.v8));
+        hashSet.add(Integer.valueOf(zsb.s8));
     }
 
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(xd6.M0(2131747641, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new co5(this, (byte) 14));
-        zm5 zm5Var = this.parentLayout;
-        if (zm5Var != null && ((ActionBarLayout) zm5Var).U0) {
+        this.simpleActionBar.setTitle(ue6.M0(2131747641, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 13));
+        wn5 wn5Var = this.parentLayout;
+        if (wn5Var != null && ((ActionBarLayout) wn5Var).U0) {
             this.simpleActionBar.setBackButtonImage(2131231247);
         }
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        ra9 ra9Var = new ra9(context, null);
-        this.a = ra9Var;
-        ra9Var.u1();
+        qb9 qb9Var = new qb9(context, null);
+        this.a = qb9Var;
+        qb9Var.x1();
         this.a.setItemAnimator(null);
         this.a.setSectionsDrawBackground(true);
         this.a.setLayoutAnimation(null);
-        this.a.setLayoutManager(new zr((byte) 9, 1, false));
+        this.a.setLayoutManager(new yr((byte) 9, 1, false));
         this.a.setVerticalScrollBarEnabled(false);
-        frameLayout.addView(this.a, rwe.c(-1.0f, -1));
-        ra9 ra9Var2 = this.a;
-        s20 s20Var = new s20(this, context, (byte) 8);
-        this.c = s20Var;
-        ra9Var2.setAdapter(s20Var);
-        this.a.setOnItemClickListener(new ws7(this));
+        frameLayout.addView(this.a, rxe.c(-1.0f, -1));
+        qb9 qb9Var2 = this.a;
+        c30 c30Var = new c30(this, context, (byte) 8);
+        this.c = c30Var;
+        qb9Var2.setAdapter(c30Var);
+        this.a.setOnItemClickListener(new xt7(this));
         return this.fragmentView;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == lq7.f0) {
+        if (i == kr7.f0) {
             this.c.f();
         }
     }
 
     @Override
-    public final ra9 getListViewForSimpleGlass() {
+    public final qb9 getListViewForSimpleGlass() {
         return this.a;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new xsb(this.a, 16, new Class[]{oh5.class, tob.class, apb.class, oqb.class, wr7.class}, (Paint) null, (Drawable[]) null, (wsb) null, xrb.d6));
-        int i = xrb.M6;
-        arrayList.add(new xsb(this.a, 0, new Class[]{wr7.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, i));
-        int i2 = xrb.N6;
-        arrayList.add(new xsb(this.a, 0, new Class[]{wr7.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, i2));
-        arrayList.add(new xsb(this.a, 0, new Class[]{tob.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, i));
-        arrayList.add(new xsb(this.a, 0, new Class[]{tob.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, i2));
+        arrayList.add(new ztb(this.a, 16, new Class[]{li5.class, wpb.class, dqb.class, qrb.class, ws7.class}, (Paint) null, (Drawable[]) null, (ytb) null, zsb.d6));
+        int i = zsb.M6;
+        arrayList.add(new ztb(this.a, 0, new Class[]{ws7.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i));
+        int i2 = zsb.N6;
+        arrayList.add(new ztb(this.a, 0, new Class[]{ws7.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i2));
+        arrayList.add(new ztb(this.a, 0, new Class[]{wpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i));
+        arrayList.add(new ztb(this.a, 0, new Class[]{wpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i2));
         return arrayList;
     }
 
@@ -226,12 +226,12 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
             if (uri != null && (ringtone = RingtoneManager.getRingtone(getParentActivity(), uri)) != null) {
                 if (i == this.J) {
                     if (uri.equals(Settings.System.DEFAULT_RINGTONE_URI)) {
-                        str = xd6.M0(2131751556, "DefaultRingtone");
+                        str = ue6.M0(2131751556, "DefaultRingtone");
                     } else {
                         str = ringtone.getTitle(getParentActivity());
                     }
                 } else if (uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI)) {
-                    str = xd6.M0(2131745000, "SoundDefault");
+                    str = ue6.M0(2131745000, "SoundDefault");
                 } else {
                     str = ringtone.getTitle(getParentActivity());
                 }
@@ -239,7 +239,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
             } else {
                 str = null;
             }
-            SharedPreferences.Editor edit = ef7.s1(this.currentAccount).X3.edit();
+            SharedPreferences.Editor edit = fg7.s1(this.currentAccount).X3.edit();
             if (i == this.J) {
                 if (str != null && uri != null) {
                     edit.putString("CallsRingtone", str);
@@ -257,13 +257,13 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
 
     @Override
     public final boolean onFragmentCreate() {
-        ef7 s1 = ef7.s1(this.currentAccount);
+        fg7 s1 = fg7.s1(this.currentAccount);
         if (!s1.l2) {
             s1.l2 = true;
-            s1.getConnectionsManager().sendRequest(new TL_account.getContactSignUpNotification(), new q97(s1, (byte) 13));
+            s1.getConnectionsManager().sendRequest(new TL_account.getContactSignUpNotification(), new ra7(s1, (byte) 13));
         }
         E0(null);
-        if (wec.c() > 1) {
+        if (yfc.c() > 1) {
             int i = this.V;
             this.r = i;
             this.accountsAllRow = i + 1;
@@ -312,24 +312,24 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
         this.resetNotificationsRow = i2 + 33;
         this.V = i2 + 35;
         this.U = i2 + 34;
-        lq7.f(this.currentAccount).b(this, lq7.f0);
-        ef7 messagesController = getMessagesController();
-        messagesController.getConnectionsManager().sendRequest(new TL_account.getReactionsNotifySettings(), new q97(messagesController, (byte) 16));
+        kr7.f(this.currentAccount).b(this, kr7.f0);
+        fg7 messagesController = getMessagesController();
+        messagesController.getConnectionsManager().sendRequest(new TL_account.getReactionsNotifySettings(), new ra7(messagesController, (byte) 16));
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        lq7.f(this.currentAccount).n(this, lq7.f0);
+        kr7.f(this.currentAccount).n(this, kr7.f0);
     }
 
     @Override
     public final void onResume() {
         super.onResume();
-        s20 s20Var = this.c;
-        if (s20Var != null) {
-            s20Var.f();
+        c30 c30Var = this.c;
+        if (c30Var != null) {
+            c30Var.f();
         }
     }
 
@@ -345,16 +345,16 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
     public final void z0() {
         getMessagesController().getClass();
         this.b = false;
-        SharedPreferences.Editor edit = ef7.s1(this.currentAccount).X3.edit();
+        SharedPreferences.Editor edit = fg7.s1(this.currentAccount).X3.edit();
         edit.clear();
         edit.commit();
         this.e.clear();
         this.d.clear();
         this.c.f();
         if (getParentActivity() != null) {
-            Toast.makeText(getParentActivity(), xd6.M0(2131745813, "ResetNotificationsText"), 0).show();
+            Toast.makeText(getParentActivity(), ue6.M0(2131745813, "ResetNotificationsText"), 0).show();
         }
-        uh7 messagesStorage = getMessagesStorage();
-        messagesStorage.a.c(new rf7(messagesStorage, (byte) 12));
+        ui7 messagesStorage = getMessagesStorage();
+        messagesStorage.a.c(new rg7(messagesStorage, (byte) 12));
     }
 }

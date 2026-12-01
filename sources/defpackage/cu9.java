@@ -1,110 +1,107 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.os.SystemClock;
-import android.provider.Settings;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class cu9 implements Runnable {
-    public final byte a;
-    public final vu9 b;
+import android.content.SharedPreferences;
+import java.lang.reflect.Array;
+import org.telegram.messenger.a;
+public abstract class cu9 {
+    public static final String[] a = {"round_video_switch_back_to_front_ms", "round_video_switch_front_to_back_ms"};
+    public static final int[][] b = (int[][]) Array.newInstance(Integer.TYPE, 2, 8);
+    public static final int[] c = new int[2];
+    public static final int[] d = new int[2];
+    public static boolean e;
 
-    public cu9(vu9 vu9Var, byte b) {
-        this.a = b;
-        this.b = vu9Var;
+    public static int a(int i) {
+        int i2 = c[i];
+        if (i2 == 0) {
+            if (i == 0) {
+                return 680;
+            }
+            return 630;
+        }
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            i3 += b[i][i4];
+        }
+        return Math.round(i3 / i2);
     }
 
-    @Override
-    public final void run() {
-        String str;
-        Bitmap bitmap;
-        byte b = this.a;
-        vu9 vu9Var = this.b;
-        switch (b) {
-            case 0:
-                vu9Var.e();
-                return;
-            case 1:
-                LaunchActivity launchActivity = vu9Var.a;
-                Typeface typeface = hl.a;
-                if (Settings.canDrawOverlays(launchActivity) && !av9.d()) {
-                    av9.e(launchActivity);
-                    return;
-                }
-                return;
-            case 2:
-                TextView textView = vu9Var.x;
-                if (!vu9Var.u0 && !vu9Var.J0) {
-                    if (gd2.w(14, vu9Var.d)) {
-                        textView.setText(hl.T2(xd6.M0(2131747886, null)));
-                    } else {
-                        TLRPC.Chat chat = vu9Var.d;
-                        if (chat != null) {
-                            str = chat.title;
-                        } else {
-                            str = "";
-                        }
-                        textView.setText(xd6.a0(null, null, 2131747885, str));
-                    }
-                    vu9Var.w.setVisibility(8);
-                    textView.setAlpha(0.0f);
-                    textView.setVisibility(0);
-                    tn8.s(textView.animate(), 1.0f, 150L);
-                    return;
-                }
-                return;
-            case 3:
-                if (!vu9Var.J0) {
-                    hl.e3(vu9Var.N0, 2000L);
-                    if (vu9Var.u0 && !vu9Var.T && !vu9Var.I0 && vu9Var.s0 && oa6.e(512) && (bitmap = vu9Var.n.getBitmap(4, 4)) != null) {
-                        int b2 = vu9.b(0, bitmap);
-                        int b3 = vu9.b(2, bitmap);
-                        bitmap.recycle();
-                        int i = vu9Var.z0;
-                        int i2 = vu9Var.A0;
-                        if (i != b2 || i2 != b3) {
-                            if (i == 0) {
-                                i = b2 & 16777215;
+    public static void b() {
+        int[] iArr = c;
+        if (!e) {
+            e = true;
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
+            int i = 0;
+            while (true) {
+                String[] strArr = a;
+                if (i < 2) {
+                    String string = sharedPreferences.getString(strArr[i], null);
+                    if (string != null && !string.isEmpty()) {
+                        String[] split = string.split(",");
+                        for (int max = Math.max(0, split.length - 8); max < split.length; max++) {
+                            try {
+                                int max2 = Math.max(200, Math.min(2000, Integer.parseInt(split[max])));
+                                int[] iArr2 = b[i];
+                                int i2 = iArr[i];
+                                iArr[i] = i2 + 1;
+                                iArr2[i2] = max2;
+                            } catch (NumberFormatException unused) {
                             }
-                            vu9Var.B0 = i;
-                            if (i2 == 0) {
-                                i2 = b3 & 16777215;
-                            }
-                            vu9Var.C0 = i2;
-                            vu9Var.D0 = b2;
-                            vu9Var.E0 = b3;
-                            vu9Var.F0 = SystemClock.uptimeMillis();
-                            return;
                         }
-                        return;
+                        d[i] = iArr[i] % 8;
                     }
-                    return;
-                }
-                return;
-            case 4:
-                vu9Var.q();
-                return;
-            case 5:
-                vu9Var.dismiss();
-                return;
-            case 6:
-                vu9Var.a0 = false;
-                vu9Var.k(!vu9Var.n0, true);
-                return;
-            case 7:
-                if (vu9Var.K.I) {
-                    vu9Var.j();
-                    return;
+                    i++;
                 } else {
-                    vu9Var.k(false, true);
                     return;
                 }
-            default:
-                vu9 vu9Var2 = vu9.Q0;
-                vu9Var.u();
-                return;
+            }
         }
+    }
+
+    public static void c(int i) {
+        int i2;
+        int i3 = c[i];
+        if (i3 == 8) {
+            i2 = d[i];
+        } else {
+            i2 = 0;
+        }
+        StringBuilder sb = new StringBuilder(i3 * 5);
+        for (int i4 = 0; i4 < i3; i4++) {
+            if (i4 > 0) {
+                sb.append(',');
+            }
+            sb.append(b[i][(i2 + i4) % 8]);
+        }
+        a.b.getSharedPreferences("mainconfig", 0).edit().putString(a[i], sb.toString()).apply();
+    }
+
+    public static synchronized int d(st9 st9Var, st9 st9Var2, int i) {
+        int i2;
+        int a2;
+        synchronized (cu9.class) {
+            b();
+            if (st9Var != st9Var2) {
+                if (st9Var == st9.b) {
+                    i2 = 0;
+                } else {
+                    i2 = 1;
+                }
+                int max = Math.max(200, Math.min(2000, i));
+                int[] iArr = b[i2];
+                int[] iArr2 = d;
+                iArr[iArr2[i2]] = max;
+                iArr2[i2] = (iArr2[i2] + 1) % 8;
+                int[] iArr3 = c;
+                int i3 = iArr3[i2];
+                if (i3 < 8) {
+                    iArr3[i2] = i3 + 1;
+                }
+                c(i2);
+                a2 = a(i2);
+            } else {
+                throw new IllegalArgumentException("Camera switch direction must change");
+            }
+        }
+        return a2;
     }
 }

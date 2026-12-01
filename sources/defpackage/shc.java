@@ -1,8 +1,6 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.Map;
-import java.util.WeakHashMap;
-public abstract class shc {
-    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
+import org.telegram.tgnet.TLObject;
+public interface shc {
+    void b(int i, TLObject tLObject);
 }

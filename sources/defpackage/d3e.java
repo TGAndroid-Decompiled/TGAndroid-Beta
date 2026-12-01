@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class d3e {
-    public static final Object a(Object obj) {
-        if (obj instanceof iq2) {
-            return e2f.a(((iq2) obj).a);
+public final class d3e implements dv7 {
+    public static final d3e a = new Object();
+
+    static {
+        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

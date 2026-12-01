@@ -1,80 +1,60 @@
 package defpackage;
 
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
-import android.widget.RelativeLayout;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-public final class nn4 {
-    public static final an4 p = new Object();
-    public static final List q = Arrays.asList(2131296505, 2131296493, 2131296499, 2131296511, 2131296501, 2131296514, 2131296510, 2131296500, 2131296504, 2131296495);
-    public static final List r = Arrays.asList(2131296493, 2131296499, 2131296511, 2131296500, 2131296501, 2131296514, 2131296510, 2131296504);
-    public final View a;
-    public final ln4 b;
-    public Menu e;
-    public final int i;
-    public Runnable j;
-    public yf0 k;
-    public final trb n;
-    public final ll0 o;
-    public final Rect c = new Rect();
-    public final Rect d = new Rect();
-    public ArrayList f = new ArrayList();
-    public MenuItem.OnMenuItemClickListener g = p;
-    public boolean h = true;
-    public final xk0 l = new xk0(this);
-    public final p03 m = new p03((byte) 18);
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class nn4 extends FrameLayout {
+    public final byte a;
+    public final wn4 b;
 
-    public nn4(Context context, View view, int i, trb trbVar, ll0 ll0Var) {
-        this.a = view;
-        this.i = i;
-        this.o = ll0Var;
-        this.n = trbVar;
-        this.b = new ln4(this, context, view);
+    public nn4(wn4 wn4Var, Activity activity, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = wn4Var;
     }
 
-    public static AnimatorSet a(RelativeLayout relativeLayout, int i, AnimatorListenerAdapter animatorListenerAdapter) {
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playTogether(ObjectAnimator.ofFloat(relativeLayout, View.ALPHA, 1.0f, 0.0f).setDuration(100L));
-        animatorSet.setStartDelay(i);
-        animatorSet.addListener(animatorListenerAdapter);
-        return animatorSet;
-    }
-
-    public static void e(android.view.View r4, android.view.MenuItem r5, boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nn4.e(android.view.View, android.view.MenuItem, boolean):void");
-    }
-
-    public final android.widget.LinearLayout b(android.content.Context r22, android.view.MenuItem r23, boolean r24, boolean r25, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nn4.b(android.content.Context, android.view.MenuItem, boolean, boolean, boolean):android.widget.LinearLayout");
-    }
-
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nn4.c():void");
-    }
-
-    public final ArrayList d(Menu menu) {
-        yf0 yf0Var;
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; menu != null && i < menu.size(); i++) {
-            MenuItem item = menu.getItem(i);
-            if (item.isVisible() && item.isEnabled()) {
-                SubMenu subMenu = item.getSubMenu();
-                if (subMenu != null) {
-                    arrayList.addAll(d(subMenu));
-                } else if ((item.getItemId() != 2131296504 || (yf0Var = this.k) == null || ((Boolean) yf0Var.run()).booleanValue()) && item.getItemId() != 16908353 && item.getItemId() != 16909808 && (item.getItemId() != 2131296505 || this.j == null)) {
-                    arrayList.add(item);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.dispatchDraw(canvas);
+                wn4 wn4Var = this.b;
+                t3a t3aVar = wn4Var.J;
+                if (t3aVar != null && t3aVar.a()) {
+                    wn4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    wn4Var.J.draw(canvas);
+                    return;
                 }
-            }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        return arrayList;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nn4.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                wn4 wn4Var = this.b;
+                sjc sjcVar = wn4Var.I;
+                if (sjcVar.j) {
+                    sjcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    sjcVar.draw(canvas);
+                }
+                canvas.save();
+                canvas.translate(getLeft(), getTop());
+                wn4Var.b.w0(canvas, getRight() - getLeft(), getBottom() - getTop());
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 }

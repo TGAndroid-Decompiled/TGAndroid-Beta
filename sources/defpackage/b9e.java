@@ -1,126 +1,41 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.util.logging.Logger;
-import sun.misc.Unsafe;
-public abstract class b9e {
-    public static final Logger a = Logger.getLogger(b9e.class.getName());
-    public static final Unsafe b;
-    public static final Class c;
-    public static final aec d;
-    public static final boolean e;
-    public static final boolean f;
-    public static final long g;
-    public static final boolean h;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class b9e extends Binder implements IInterface {
+    public final byte a;
+    public final TaskCompletionSource b;
 
-    static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b9e.<clinit>():void");
-    }
-
-    public static byte a(long j, byte[] bArr) {
-        return d.B(g + j, bArr);
-    }
-
-    public static void b(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int j3 = j(j2, obj);
-        int i = ((~((int) j)) & 3) << 3;
-        c(j2, obj, (j3 & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static void c(long j, Object obj, int i) {
-        d.a.putInt(obj, j, i);
-    }
-
-    public static void d(long j, Object obj, Object obj2) {
-        d.a.putObject(obj, j, obj2);
-    }
-
-    public static void e(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        c(j2, obj, (j(j2, obj) & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static Field f() {
-        Field field;
-        Field field2;
-        if (rjd.a()) {
-            try {
-                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
-                field2.setAccessible(true);
-            } catch (Throwable unused) {
-                field2 = null;
-            }
-            if (field2 != null) {
-                return field2;
-            }
-        }
-        try {
-            field = Buffer.class.getDeclaredField("address");
-            field.setAccessible(true);
-        } catch (Throwable unused2) {
-            field = null;
-        }
-        if (field == null || field.getType() != Long.TYPE) {
-            return null;
-        }
-        return field;
-    }
-
-    public static int g(Class cls) {
-        if (f) {
-            return d.a.arrayBaseOffset(cls);
-        }
-        return -1;
-    }
-
-    public static void h(Class cls) {
-        if (f) {
-            d.a.arrayIndexScale(cls);
+    public b9e(TaskCompletionSource taskCompletionSource, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
+                return;
+            default:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
+                return;
         }
     }
 
-    public static boolean i(Class cls) {
-        if (!rjd.a()) {
-            return false;
-        }
-        try {
-            Class cls2 = c;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
+    @Override
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
     }
 
-    public static int j(long j, Object obj) {
-        return d.a.getInt(obj, j);
+    @Override
+    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b9e.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
     }
 
-    public static long k(long j, Object obj) {
-        return d.a.getLong(obj, j);
-    }
-
-    public static Object l(long j, Object obj) {
-        return d.a.getObject(obj, j);
-    }
-
-    public static byte m(long j, Object obj) {
-        return (byte) (j((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
-    }
-
-    public static byte n(long j, Object obj) {
-        return (byte) (j((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
+    public b9e(nc4 nc4Var, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 1;
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
     }
 }

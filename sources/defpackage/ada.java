@@ -1,75 +1,91 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class ada {
-    public static final yc9 d;
-    public static final yc9 e;
-    public static final yc9 f;
-    public static final yc9 g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+public final class ada implements Iterator, dy2 {
+    public byte a;
+    public Object b;
+    public dy2 c;
 
-    static {
-        qq5 qq5Var = sq5.b;
-        yc9 yc9Var = yc9.e;
-        d = yc9Var;
-        e = sq5.u(40010);
-        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        jze.a(7, objArr);
-        f = sq5.o(7, objArr);
-        g = yc9Var;
-        String str = egc.a;
-        h = "0";
-        i = "1";
-        j = "2";
-    }
-
-    public ada(int i2) {
-        boolean z;
-        if (i2 != 0) {
-            z = true;
-        } else {
-            z = false;
+    public final RuntimeException a() {
+        byte b = this.a;
+        if (b != 4) {
+            if (b != 5) {
+                return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
+            }
+            return new IllegalStateException("Iterator has failed.");
         }
-        u0f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", z);
-        this.a = i2;
-        this.b = "";
-        this.c = Bundle.EMPTY;
+        return new NoSuchElementException();
     }
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h, this.a);
-        bundle.putString(i, this.b);
-        bundle.putBundle(j, this.c);
-        return bundle;
+    public final void c(Object obj, xi9 xi9Var) {
+        this.b = obj;
+        this.a = (byte) 3;
+        this.c = xi9Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ada) {
-            ada adaVar = (ada) obj;
-            if (this.a == adaVar.a && TextUtils.equals(this.b, adaVar.b)) {
+    @Override
+    public final qy2 getContext() {
+        return c44.a;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        byte b;
+        while (true) {
+            b = this.a;
+            if (b != 0) {
+                break;
+            }
+            this.a = (byte) 5;
+            dy2 dy2Var = this.c;
+            dy2Var.getClass();
+            this.c = null;
+            dy2Var.resumeWith(gec.a);
+        }
+        if (b != 1) {
+            if (b == 2 || b == 3) {
                 return true;
             }
-            return false;
+            if (b == 4) {
+                return false;
+            }
+            throw a();
         }
-        return false;
+        throw null;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.b, Integer.valueOf(this.a));
+    @Override
+    public final Object next() {
+        byte b = this.a;
+        if (b != 0 && b != 1) {
+            if (b != 2) {
+                if (b == 3) {
+                    this.a = (byte) 0;
+                    Object obj = this.b;
+                    this.b = null;
+                    return obj;
+                }
+                throw a();
+            }
+            this.a = (byte) 1;
+            throw null;
+        } else if (hasNext()) {
+            return next();
+        } else {
+            a95.m();
+            return null;
+        }
     }
 
-    public ada(String str, Bundle bundle) {
-        this.a = 0;
-        this.b = str;
-        bundle.getClass();
-        this.c = new Bundle(bundle);
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        i3f.b(obj);
+        this.a = (byte) 4;
     }
 }

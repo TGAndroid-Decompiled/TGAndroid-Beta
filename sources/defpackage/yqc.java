@@ -1,26 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class yqc extends Drawable {
-    public final int a = -15130842;
+import org.telegram.messenger.voip.VoIPService;
+public final class yqc implements ihc {
+    public final byte a;
+    public final VoIPService b;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.drawColor(this.a);
+    public yqc(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        switch (b) {
+            case 0:
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                return;
+            default:
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                return;
+        }
     }
 }

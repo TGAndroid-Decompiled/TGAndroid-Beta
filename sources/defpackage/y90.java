@@ -1,141 +1,62 @@
 package defpackage;
-public final class y90 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final sa0 d;
-    public final int e;
 
-    public y90(String str, String str2, String str3, sa0 sa0Var, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = sa0Var;
-        this.e = i;
+import android.content.Context;
+public final class y90 extends e33 {
+    public final Context a;
+    public final rk2 b;
+    public final rk2 c;
+    public final String d;
+
+    public y90(Context context, rk2 rk2Var, rk2 rk2Var2, String str) {
+        if (context != null) {
+            this.a = context;
+            if (rk2Var != null) {
+                this.b = rk2Var;
+                if (rk2Var2 != null) {
+                    this.c = rk2Var2;
+                    if (str != null) {
+                        this.d = str;
+                        return;
+                    } else {
+                        p5d.j("Null backendName");
+                        throw null;
+                    }
+                }
+                p5d.j("Null monotonicClock");
+                throw null;
+            }
+            p5d.j("Null wallClock");
+            throw null;
+        }
+        p5d.j("Null applicationContext");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof y90) {
-                y90 y90Var = (y90) obj;
-                String str = y90Var.a;
-                String str2 = this.a;
-                if (str2 == null) {
-                    if (str != null) {
-                        return false;
-                    }
-                } else if (!str2.equals(str)) {
-                    return false;
-                }
-                String str3 = y90Var.b;
-                String str4 = this.b;
-                if (str4 == null) {
-                    if (str3 != null) {
-                        return false;
-                    }
-                } else if (!str4.equals(str3)) {
-                    return false;
-                }
-                String str5 = y90Var.c;
-                String str6 = this.c;
-                if (str6 == null) {
-                    if (str5 != null) {
-                        return false;
-                    }
-                } else if (!str6.equals(str5)) {
-                    return false;
-                }
-                sa0 sa0Var = y90Var.d;
-                sa0 sa0Var2 = this.d;
-                if (sa0Var2 == null) {
-                    if (sa0Var != null) {
-                        return false;
-                    }
-                } else if (!sa0Var2.equals(sa0Var)) {
-                    return false;
-                }
-                int i = y90Var.e;
-                int i2 = this.e;
-                if (i2 == 0) {
-                    if (i == 0) {
-                        return true;
-                    }
-                    return false;
-                } else if (tn8.c(i2, i)) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof e33) {
+            y90 y90Var = (y90) ((e33) obj);
+            if (this.a.equals(y90Var.a) && this.b.equals(y90Var.b) && this.c.equals(y90Var.c) && this.d.equals(y90Var.d)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
-        int i = 0;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        String str2 = this.b;
-        if (str2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str2.hashCode();
-        }
-        int i3 = (i2 ^ hashCode2) * 1000003;
-        String str3 = this.c;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
-        }
-        int i4 = (i3 ^ hashCode3) * 1000003;
-        sa0 sa0Var = this.d;
-        if (sa0Var == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = sa0Var.hashCode();
-        }
-        int i5 = (i4 ^ hashCode4) * 1000003;
-        int i6 = this.e;
-        if (i6 != 0) {
-            i = tn8.F(i6);
-        }
-        return i5 ^ i;
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
     }
 
     public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("InstallationResponse{uri=");
+        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
         sb.append(this.a);
-        sb.append(", fid=");
+        sb.append(", wallClock=");
         sb.append(this.b);
-        sb.append(", refreshToken=");
+        sb.append(", monotonicClock=");
         sb.append(this.c);
-        sb.append(", authToken=");
-        sb.append(this.d);
-        sb.append(", responseCode=");
-        int i = this.e;
-        if (i != 1) {
-            if (i != 2) {
-                str = "null";
-            } else {
-                str = "BAD_CONFIG";
-            }
-        } else {
-            str = "OK";
-        }
-        sb.append(str);
-        sb.append("}");
-        return sb.toString();
+        sb.append(", backendName=");
+        return m00.k(sb, this.d, "}");
     }
 }

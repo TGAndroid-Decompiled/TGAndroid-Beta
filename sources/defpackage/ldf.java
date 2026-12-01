@@ -1,3 +1,3 @@
 package defpackage;
-public final class ldf extends znf {
+public final class ldf extends yof {
 }

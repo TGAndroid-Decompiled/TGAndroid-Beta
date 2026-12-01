@@ -1,14 +1,12 @@
 package defpackage;
-public final class us3 {
-    public final int a;
-    public final int[] b;
-    public final int[] c;
-    public final int[] d;
+public interface us3 {
+    void I(int i, y27 y27Var);
 
-    public us3(int i, int[] iArr, int[] iArr2, int[] iArr3) {
-        this.a = i;
-        this.b = iArr;
-        this.c = iArr2;
-        this.d = iArr3;
-    }
+    void N(int i, y27 y27Var, tk2 tk2Var);
+
+    void h(int i, y27 y27Var, Exception exc);
+
+    void n(int i, y27 y27Var, int i2);
+
+    void y(int i, y27 y27Var);
 }

@@ -1,7 +1,5 @@
 package defpackage;
-public final class rx8 extends odc {
-    @Override
-    public final Integer Z0(int i) {
-        return 0;
-    }
+
+import android.view.View;
+public final class rx8 extends View {
 }

@@ -1,22 +1,26 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class ov4 implements qv4 {
-    public final WeakReference a;
-    public final pv4 b;
+import android.animation.ValueAnimator;
+public final class ov4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final nm0 b;
 
-    public ov4(WeakReference weakReference, pv4 pv4Var) {
-        this.a = weakReference;
-        this.b = pv4Var;
+    public ov4(nm0 nm0Var, byte b) {
+        this.a = b;
+        this.b = nm0Var;
     }
 
     @Override
-    public final void a(nv4 nv4Var, int[] iArr) {
-        Object obj = this.a.get();
-        if (obj == null) {
-            rv4.a().c(this);
-        } else {
-            this.b.b(obj, nv4Var, iArr);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nm0 nm0Var = this.b;
+        switch (b) {
+            case 0:
+                ((yv4) nm0Var.c).invalidate();
+                return;
+            default:
+                ((yv4) nm0Var.c).invalidate();
+                return;
         }
     }
 }

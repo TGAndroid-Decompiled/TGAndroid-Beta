@@ -1,16 +1,22 @@
 package defpackage;
-public final class nbd {
-    public final ga6 a;
-    public final l94[] b;
-    public final boolean c;
-    public final short d;
-    public final vc9 e;
 
-    public nbd(vc9 vc9Var, ga6 ga6Var, l94[] l94VarArr, boolean z, int i) {
-        this.e = vc9Var;
-        this.a = ga6Var;
-        this.b = l94VarArr;
-        this.c = z;
-        this.d = i;
+import java.lang.ref.WeakReference;
+public final class nbd extends fbd {
+    public final WeakReference c;
+
+    public nbd(pbd pbdVar) {
+        super((byte) 1);
+        this.c = new WeakReference(pbdVar);
+    }
+
+    @Override
+    public final void U(idd iddVar) {
+        pbd pbdVar = (pbd) this.c.get();
+        if (pbdVar == null) {
+            return;
+        }
+        lbd lbdVar = new lbd(this, pbdVar, pbdVar, iddVar);
+        qbd qbdVar = pbdVar.a.e;
+        qbdVar.sendMessage(qbdVar.obtainMessage(1, lbdVar));
     }
 }

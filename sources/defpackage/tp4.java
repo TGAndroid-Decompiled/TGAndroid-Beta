@@ -1,58 +1,49 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class tp4 extends Drawable {
-    public Drawable a;
-    public float b;
-    public int c;
+import android.util.Base64;
+import java.util.List;
+public final class tp4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final List d;
+    public final String e;
 
-    public final void a(int i) {
-        if (this.c != i) {
-            this.c = i;
-            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    public tp4(String str, String str2, String str3, List list) {
+        str.getClass();
+        this.a = str;
+        str2.getClass();
+        this.b = str2;
+        this.c = str3;
+        list.getClass();
+        this.d = list;
+        this.e = m00.j(str, "-", str2, "-", str3);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FontRequest {mProviderAuthority: ");
+        sb.append(this.a);
+        sb.append(", mProviderPackage: ");
+        sb.append(this.b);
+        sb.append(", mQuery: ");
+        StringBuilder sb2 = new StringBuilder(m00.k(sb, this.c, ", mCertificates:"));
+        int i = 0;
+        while (true) {
+            List list = this.d;
+            if (i < list.size()) {
+                sb2.append(" [");
+                List list2 = (List) list.get(i);
+                for (int i2 = 0; i2 < list2.size(); i2++) {
+                    sb2.append(" \"");
+                    sb2.append(Base64.encodeToString((byte[]) list2.get(i2), 0));
+                    sb2.append("\"");
+                }
+                sb2.append(" ]");
+                i++;
+            } else {
+                sb2.append("}mCertificatesArray: 0");
+                return sb2.toString();
+            }
         }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float f = this.b;
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        Drawable drawable = this.a;
-        if (i == 0) {
-            drawable.setBounds(bounds);
-        } else {
-            drawable.setBounds((int) jl9.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) jl9.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) b00.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) b00.B(bounds.height(), 2.0f, f, bounds.centerY()));
-        }
-        drawable.draw(canvas);
-    }
-
-    @Override
-    public final ColorFilter getColorFilter() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getColorFilter();
-        }
-        return null;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

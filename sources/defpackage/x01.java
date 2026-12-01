@@ -1,51 +1,33 @@
 package defpackage;
-public abstract class x01 {
-    private int flags;
+public class x01 {
+    public Runnable a;
+    public Runnable b;
+    public Runnable c;
 
-    public final void addFlag(int i) {
-        this.flags |= i;
-    }
-
-    public void clear() {
-        this.flags = 0;
-    }
-
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
-    }
-
-    public final boolean getFlag(int i) {
-        if ((this.flags & i) == i) {
-            return true;
+    public final void a(boolean z) {
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
         }
-        return false;
+        c(z);
     }
 
-    public final boolean hasSupplementalData() {
-        return getFlag(268435456);
+    public void b() {
+        c(false);
     }
 
-    public final boolean isEndOfStream() {
-        return getFlag(4);
+    public void c(boolean z) {
+        Runnable runnable = this.c;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 
-    public final boolean isFirstSample() {
-        return getFlag(134217728);
-    }
-
-    public final boolean isKeyFrame() {
-        return getFlag(1);
-    }
-
-    public final boolean isLastSample() {
-        return getFlag(536870912);
-    }
-
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
-    }
-
-    public final void setFlags(int i) {
-        this.flags = i;
+    public void d() {
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
+            this.a = null;
+        }
     }
 }

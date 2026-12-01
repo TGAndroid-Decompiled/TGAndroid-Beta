@@ -1,19 +1,23 @@
 package defpackage;
-public final class ps5 extends lx2 {
-    public Object a;
-    public Object b;
-    public final hof c;
-    public int d;
 
-    public ps5(hof hofVar, lx2 lx2Var) {
-        super(lx2Var);
-        this.c = hofVar;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ps5 extends c4 {
+    public static final Parcelable.Creator<ps5> CREATOR = new w8e((byte) 7);
+
+    public final boolean equals(Object obj) {
+        if (this == obj || (obj instanceof ps5)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 0;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.y(null, this);
+    public final void writeToParcel(Parcel parcel, int i) {
+        u3f.s(parcel, u3f.r(parcel, 20293));
     }
 }

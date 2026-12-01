@@ -1,26 +1,52 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public abstract class po {
-    public static final int a = -100;
-    public static final rs b = new rs(0);
-    public static final Object c = new Object();
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+public final class po implements Runnable {
+    public final byte a;
+    public final ap b;
 
-    public static void b(bp bpVar) {
-        synchronized (c) {
-            rs rsVar = b;
-            rsVar.getClass();
-            ms msVar = new ms(rsVar);
-            while (msVar.hasNext()) {
-                po poVar = (po) ((WeakReference) msVar.next()).get();
-                if (poVar == bpVar || poVar == null) {
-                    msVar.remove();
-                }
-            }
-        }
+    public po(ap apVar, byte b) {
+        this.a = b;
+        this.b = apVar;
     }
 
-    public abstract void a();
-
-    public abstract boolean c(int i);
+    @Override
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        ap apVar = this.b;
+        switch (b) {
+            case 0:
+                if ((apVar.j0 & 1) != 0) {
+                    apVar.j(0);
+                }
+                if ((apVar.j0 & 4096) != 0) {
+                    apVar.j(108);
+                }
+                apVar.i0 = false;
+                apVar.j0 = 0;
+                return;
+            default:
+                apVar.F.showAtLocation(apVar.E, 55, 0, 0);
+                znc zncVar = apVar.H;
+                if (zncVar != null) {
+                    zncVar.b();
+                }
+                if (apVar.J && (viewGroup = apVar.K) != null) {
+                    WeakHashMap weakHashMap = imc.a;
+                    if (viewGroup.isLaidOut()) {
+                        apVar.E.setAlpha(0.0f);
+                        znc a = imc.a(apVar.E);
+                        a.a(1.0f);
+                        apVar.H = a;
+                        a.d(new qo(this, (byte) 0));
+                        return;
+                    }
+                }
+                apVar.E.setAlpha(1.0f);
+                apVar.E.setVisibility(0);
+                return;
+        }
+    }
 }

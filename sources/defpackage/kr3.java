@@ -1,31 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.view.ViewGroup;
 public final class kr3 implements Runnable {
     public final byte a;
-    public final ngc b;
-    public final ArrayList c;
+    public final lr3 b;
 
-    public kr3(ngc ngcVar, ArrayList arrayList, byte b) {
+    public kr3(lr3 lr3Var, byte b) {
         this.a = b;
-        this.b = ngcVar;
-        this.c = arrayList;
+        this.b = lr3Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        ngc ngcVar = this.b;
+        lr3 lr3Var = this.b;
         switch (b) {
             case 0:
-                ngcVar.a(arrayList);
-                return;
-            default:
-                if (ngcVar != null) {
-                    ngcVar.a(arrayList);
+                if (lr3Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) lr3Var.getParent()).removeView(lr3Var);
                     return;
                 }
+                return;
+            default:
+                lr3Var.a();
                 return;
         }
     }

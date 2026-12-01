@@ -1,3 +1,3 @@
 package defpackage;
-public final class f1 extends ohb {
+public final class f1 extends qib {
 }

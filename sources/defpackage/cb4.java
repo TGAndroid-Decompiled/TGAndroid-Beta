@@ -1,19 +1,24 @@
 package defpackage;
+public final class cb4 implements Runnable {
+    public final byte a;
+    public final mb4 b;
 
-import android.os.SystemClock;
-public final class cb4 implements lp4 {
-    @Override
-    public final void a() {
-        gb4.b = SystemClock.elapsedRealtime();
+    public cb4(mb4 mb4Var, byte b) {
+        this.a = b;
+        this.b = mb4Var;
     }
 
     @Override
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = gb4.b;
-        if (j != 0 && elapsedRealtime - j > 300000) {
-            gb4.c = elapsedRealtime;
+    public final void run() {
+        byte b = this.a;
+        mb4 mb4Var = this.b;
+        switch (b) {
+            case 0:
+                mb4Var.s();
+                return;
+            default:
+                mb4Var.requestLayout();
+                return;
         }
-        gb4.b = 0L;
     }
 }

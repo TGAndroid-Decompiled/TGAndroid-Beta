@@ -1,57 +1,78 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class a48 implements TextWatcher {
-    public final int a;
-    public final c48 b;
+public final class a48 implements ed, nz2 {
+    public final byte a;
+    public final h58 b;
 
-    public a48(c48 c48Var, int i) {
-        this.b = c48Var;
-        this.a = i;
+    public a48(h58 h58Var, byte b) {
+        this.a = b;
+        this.b = h58Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        int length;
-        String code;
-        c48 c48Var = this.b;
-        if (!c48Var.I && (length = editable.length()) >= 1) {
-            int i = this.a;
-            if (length > 1) {
-                String obj = editable.toString();
-                c48Var.I = true;
-                for (int i2 = 0; i2 < Math.min(c48Var.P - i, length); i2++) {
-                    if (i2 == 0) {
-                        editable.replace(0, length, obj.substring(i2, i2 + 1));
+    public final void l(kz2 kz2Var) {
+        String str;
+        byte b = this.a;
+        h58 h58Var = this.b;
+        switch (b) {
+            case 2:
+                h58Var.Z[5].setText(kz2Var.a);
+                h58Var.s = kz2Var.d;
+                return;
+            default:
+                h58Var.Z[0].setText(kz2Var.a);
+                if (h58Var.V0.indexOf(kz2Var.a) != -1) {
+                    h58Var.a1 = true;
+                    String str2 = (String) h58Var.W0.get(kz2Var.a);
+                    h58Var.Z[1].setText(str2);
+                    String str3 = (String) h58Var.Y0.get(str2);
+                    EditTextBoldCursor editTextBoldCursor = h58Var.Z[2];
+                    if (str3 != null) {
+                        str = str3.replace('X', (char) 8211);
                     } else {
-                        c48Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+                        str = null;
                     }
+                    editTextBoldCursor.setHintText(str);
+                    h58Var.a1 = false;
                 }
-                c48Var.I = false;
-            }
-            if (i != c48Var.P - 1) {
-                int i3 = i + 1;
-                EditTextBoldCursor editTextBoldCursor = c48Var.d[i3];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                c48Var.d[i3].requestFocus();
-            }
-            int i4 = c48Var.P;
-            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
-                code = c48Var.getCode();
-                if (code.length() == c48Var.P) {
-                    c48Var.h(null);
-                }
-            }
+                gl.e3(new x38(h58Var, (byte) 3), 300L);
+                h58Var.Z[2].requestFocus();
+                EditTextBoldCursor editTextBoldCursor2 = h58Var.Z[2];
+                editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
+                return;
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        h58 h58Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    h58Var.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    return;
+                }
+            case 1:
+                h58Var.finishFragment();
+                return;
+            case 2:
+            case 3:
+            default:
+                h58Var.p1();
+                return;
+            case 4:
+                h58Var.q1();
+                return;
+        }
     }
 }

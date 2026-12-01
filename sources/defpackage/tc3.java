@@ -1,33 +1,28 @@
 package defpackage;
-public final class tc3 implements jjb {
-    public final byte a;
-    public final Object b;
 
-    public tc3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+import java.util.Map;
+public final class tc3 implements co8 {
+    public final byte a;
 
     @Override
-    public final Object get() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final boolean apply(Object obj) {
+        switch (this.a) {
             case 0:
-                try {
-                    return (z17) ((Class) obj).getConstructor(null).newInstance(null);
-                } catch (Exception e) {
-                    qja.k(e);
-                    return null;
+                if (((Map.Entry) obj).getKey() == null) {
+                    return false;
                 }
+                return true;
             case 1:
-                return (qc3) obj;
-            case 2:
-                return (xd3) obj;
-            case 3:
-                return (ad3) obj;
+                if (((String) obj) == null) {
+                    return false;
+                }
+                return true;
             default:
-                return (gv9) obj;
+                qu5 qu5Var = (qu5) obj;
+                if (!qu5Var.b.equals("com.apple.iTunes") || !qu5Var.c.equals("iTunSMPB")) {
+                    return false;
+                }
+                return true;
         }
     }
 }

@@ -1,61 +1,51 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.util.Property;
 import android.view.View;
-public final class ey1 implements View.OnKeyListener {
+public final class ey1 extends Property {
     public final byte a;
-    public final rx4 b;
 
-    public ey1(rx4 rx4Var, byte b) {
+    public ey1(Class cls, String str, byte b) {
+        super(cls, str);
         this.a = b;
-        this.b = rx4Var;
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        rx4 rx4Var = this.b;
-        switch (b) {
+    public final Object get(Object obj) {
+        switch (this.a) {
             case 0:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1 && !rx4Var.d()) {
-                    rx4Var.c(null);
-                }
-                return true;
+                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
             case 1:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1 && !rx4Var.d()) {
-                    rx4Var.c(null);
-                }
-                return true;
+                return Float.valueOf(((yc2) obj).xd);
             case 2:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1 && !rx4Var.d()) {
-                    rx4Var.c(null);
-                }
-                return true;
+                return Float.valueOf(((th8) obj).a);
             case 3:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1) {
-                    rx4Var.c(null);
-                }
-                return true;
+                return Float.valueOf(((w89) obj).w);
             default:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1) {
-                    rx4Var.c(null);
-                }
-                return true;
+                return Float.valueOf(((tvb) obj).h);
+        }
+    }
+
+    @Override
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setTranslationY(((Integer) obj2).intValue());
+                return;
+            case 1:
+                ((yc2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
+                return;
+            case 2:
+                ((th8) obj).b(((Float) obj2).floatValue());
+                return;
+            case 3:
+                ((w89) obj).setTransitionProgress(((Float) obj2).floatValue());
+                return;
+            default:
+                tvb tvbVar = (tvb) obj;
+                tvbVar.h = ((Float) obj2).floatValue();
+                tvbVar.invalidate();
+                return;
         }
     }
 }

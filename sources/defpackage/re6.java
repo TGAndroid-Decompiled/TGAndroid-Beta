@@ -1,47 +1,141 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
-public final class re6 extends d6 {
-    public final df6 a;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public final class re6 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public boolean g;
+    public int h;
+    public int i;
+    public boolean j;
+    public int k;
 
-    public re6(df6 df6Var) {
-        this.a = df6Var;
-    }
-
-    @Override
-    public final void b(int i) {
-        df6 df6Var = this.a;
-        if (i == -1) {
-            df6Var.finishFragment();
-            return;
-        }
-        int i2 = 1;
-        if (i == 1) {
-            try {
-                TLRPC.GeoPoint geoPoint = df6Var.J0.k.media.geo;
-                double d = geoPoint.lat;
-                double d2 = geoPoint._long;
-                df6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-        } else if (i == 5) {
-            df6Var.B0(false);
-        } else if (i == 6) {
-            df6Var.A0(null);
-        } else if ((i == 2 || i == 3 || i == 4) && df6Var.F != null) {
-            df6Var.C0();
-            p25 p25Var = df6Var.F;
-            if (i != 3) {
-                if (i == 4) {
-                    i2 = 2;
+    public static re6 a(String str) {
+        String str2;
+        String str3;
+        re6 re6Var = null;
+        re6Var = null;
+        re6Var = null;
+        if (str != null && str.length() != 0) {
+            String[] split = str.split("\\|");
+            if (split.length >= 4) {
+                ?? obj = new Object();
+                boolean z = false;
+                obj.a = split[0];
+                obj.b = split[1];
+                obj.c = split[2].toLowerCase();
+                obj.d = split[3];
+                if (split.length >= 5) {
+                    obj.h = Utilities.z(split[4]).intValue();
+                }
+                if (split.length >= 6) {
+                    str2 = split[5];
                 } else {
-                    i2 = 0;
+                    str2 = "";
+                }
+                obj.e = str2;
+                if (split.length >= 7) {
+                    str3 = split[6];
+                } else {
+                    str3 = obj.c;
+                }
+                obj.f = str3;
+                if (split.length >= 8) {
+                    if (Utilities.z(split[7]).intValue() == 1) {
+                        z = true;
+                    }
+                    obj.g = z;
+                }
+                if (split.length >= 9) {
+                    obj.i = Utilities.z(split[8]).intValue();
+                }
+                if (split.length >= 10) {
+                    obj.k = Utilities.z(split[9]).intValue();
+                } else {
+                    obj.k = Integer.MAX_VALUE;
+                }
+                boolean isEmpty = TextUtils.isEmpty(obj.e);
+                re6Var = obj;
+                if (!isEmpty) {
+                    obj.e = obj.e.replace("-", "_");
+                    re6Var = obj;
                 }
             }
-            p25Var.j(i2);
         }
+        return re6Var;
+    }
+
+    public final String b() {
+        if (this.d != null && !i() && !j()) {
+            return "local_" + this.c;
+        }
+        boolean j = j();
+        String str = this.c;
+        if (j) {
+            return m00.i("unofficial_", str);
+        }
+        return str;
+    }
+
+    public final String c() {
+        return this.c.replace("_", "-");
+    }
+
+    public final File d() {
+        if (j()) {
+            return new File(a.h(), m00.k(new StringBuilder("unofficial_base_"), this.c, ".xml"));
+        }
+        return null;
+    }
+
+    public final File e() {
+        if (i()) {
+            return new File(a.h(), m00.k(new StringBuilder("remote_"), this.c, ".xml"));
+        }
+        if (j()) {
+            return new File(a.h(), m00.k(new StringBuilder("unofficial_"), this.c, ".xml"));
+        }
+        if (!TextUtils.isEmpty(this.d)) {
+            return new File(this.d);
+        }
+        return null;
+    }
+
+    public final String f() {
+        String str = this.e;
+        if (str == null) {
+            str = "";
+        }
+        TextUtils.isEmpty(this.f);
+        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
+    }
+
+    public final boolean g() {
+        if (j() && !TextUtils.isEmpty(this.e) && !this.e.equals(this.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean h() {
+        if (!TextUtils.isEmpty(this.d) && !i() && !j()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean i() {
+        return "remote".equals(this.d);
+    }
+
+    public final boolean j() {
+        return "unofficial".equals(this.d);
     }
 }

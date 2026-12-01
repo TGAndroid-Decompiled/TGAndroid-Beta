@@ -1,3 +1,3 @@
 package defpackage;
-public interface lt4 {
+public final class lt4 extends Exception {
 }

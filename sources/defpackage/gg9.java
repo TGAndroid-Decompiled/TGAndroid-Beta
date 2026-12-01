@@ -1,13 +1,30 @@
 package defpackage;
 
-import android.view.View;
-public final class gg9 extends a8 {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = hl.M(250.0f);
+import android.app.Activity;
+import android.app.Fragment;
+import android.app.FragmentManager;
+import android.os.Build;
+import defpackage.ig9;
+public abstract class gg9 {
+    public static void a(Activity activity, a66 a66Var) {
+        a66Var.getClass();
+        if (activity instanceof k66) {
+            m66 m = ((k66) activity).m();
+            if (vo8.A(m)) {
+                m.e(a66Var);
+            }
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+    }
+
+    public static void b(Activity activity) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            ig9.a.Companion.getClass();
+            hg9.a(activity);
+        }
+        FragmentManager fragmentManager = activity.getFragmentManager();
+        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
+            fragmentManager.beginTransaction().add(new Fragment(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
+            fragmentManager.executePendingTransactions();
+        }
     }
 }

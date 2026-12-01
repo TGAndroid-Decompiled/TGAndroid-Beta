@@ -1,15 +1,22 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-public final class t84 {
-    public final int a;
-    public final List b;
-    public final List c;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class t84 extends c4 {
+    public static final Parcelable.Creator<t84> CREATOR = new s31((byte) 17);
+    public final Bundle a;
 
-    public t84(int i, g16[] g16VarArr, jnf[] jnfVarArr) {
-        this.a = i;
-        this.b = Arrays.asList(g16VarArr);
-        this.c = Arrays.asList(jnfVarArr);
+    public t84(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u3f.r(parcel, 20293);
+        u3f.b(parcel, 1, this.a);
+        u3f.s(parcel, r);
     }
 }

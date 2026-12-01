@@ -1,33 +1,66 @@
 package defpackage;
-public final class db0 extends d6 {
-    public final byte a;
-    public final ob0 b;
 
-    public db0(ob0 ob0Var, byte b) {
-        this.a = b;
-        this.b = ob0Var;
+import android.util.Base64;
+import java.util.Arrays;
+public final class db0 {
+    public final String a;
+    public final byte[] b;
+    public final dr8 c;
+
+    public db0(String str, byte[] bArr, dr8 dr8Var) {
+        this.a = str;
+        this.b = bArr;
+        this.c = dr8Var;
     }
 
-    @Override
-    public final void b(int i) {
-        byte b = this.a;
-        ob0 ob0Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == -1) {
-                    ob0Var.h0();
-                    return;
-                }
-                return;
-            default:
-                if (i == -1) {
-                    ob0Var.h0();
-                }
-                if (i == 1) {
-                    ob0Var.j0();
-                    return;
-                }
-                return;
+    public static u07 a() {
+        u07 u07Var = new u07((byte) 8);
+        u07Var.d = dr8.a;
+        return u07Var;
+    }
+
+    public final db0 b(dr8 dr8Var) {
+        u07 a = a();
+        a.o0(this.a);
+        if (dr8Var != null) {
+            a.d = dr8Var;
+            a.c = this.b;
+            return a.v();
         }
+        p5d.j("Null priority");
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof db0) {
+            db0 db0Var = (db0) obj;
+            if (this.a.equals(db0Var.a) && Arrays.equals(this.b, db0Var.b) && this.c.equals(db0Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        String encodeToString;
+        byte[] bArr = this.b;
+        if (bArr == null) {
+            encodeToString = "";
+        } else {
+            encodeToString = Base64.encodeToString(bArr, 2);
+        }
+        StringBuilder sb = new StringBuilder("TransportContext(");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.c);
+        sb.append(", ");
+        return m00.k(sb, encodeToString, ")");
     }
 }

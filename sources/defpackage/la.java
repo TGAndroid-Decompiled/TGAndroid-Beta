@@ -1,16 +1,28 @@
 package defpackage;
+public final class la {
+    public final long a;
+    public final long b;
 
-import java.util.ArrayList;
-public abstract class la extends qa9 {
-    public final ja c = new ja();
+    public la(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
 
-    public final void E(ArrayList arrayList, ArrayList arrayList2) {
-        if (arrayList2 == null) {
-            arrayList2 = new ArrayList();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ja jaVar = this.c;
-        jaVar.b = arrayList;
-        jaVar.c = arrayList2;
-        g18.a(jaVar, true).c(this);
+        if (!(obj instanceof la)) {
+            return false;
+        }
+        la laVar = (la) obj;
+        if (this.a == laVar.a && this.b == laVar.b) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

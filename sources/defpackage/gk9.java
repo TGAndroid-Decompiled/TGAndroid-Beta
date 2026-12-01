@@ -1,193 +1,67 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-public final class gk9 implements b24 {
-    public final nk9 a;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.AnimatedArrowDrawable;
+public final class gk9 extends bdc {
+    public static final int b = 0;
 
-    public gk9(nk9 nk9Var) {
-        this.a = nk9Var;
+    static {
+        bdc.h(new bdc());
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        tj9 focusedEditTextOrNull;
-        boolean z = false;
-        nk9 nk9Var = this.a;
-        if (i != 0 && (focusedEditTextOrNull = nk9Var.Q.getFocusedEditTextOrNull()) != null) {
-            nk9Var.S0 = focusedEditTextOrNull;
-            nk9Var.T0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        boolean z2;
+        float f;
+        hk9 hk9Var = (hk9) view;
+        xk0 xk0Var = (xk0) cdcVar.H;
+        nm9 nm9Var = (nm9) cdcVar.I;
+        tk9 tk9Var = hk9Var.d;
+        boolean z3 = false;
+        if (hk9Var.f != xk0Var) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        if (i != 0) {
-            z = true;
-        }
-        nk9Var.D0 = z;
-        nk9Var.a0(z);
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        tj9 s0 = this.a.s0();
-        if (s0 == null || s0.length() == 0) {
-            return false;
-        }
-        s0.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        nk9 nk9Var = this.a;
-        tj9 s0 = nk9Var.s0();
-        if (s0 != null) {
-            int t0 = nk9Var.t0(s0);
-            try {
-                CharSequence m = bw3.m(str, s0.getPaint().getFontMetricsInt(), false, null, 0);
-                s0.setText(s0.getText().insert(t0, m));
-                int length = t0 + m.length();
-                s0.setSelection(length, length);
-                if (s0 == nk9Var.S0) {
-                    nk9Var.T0 = length;
-                }
-            } catch (Exception unused) {
+        hk9Var.f = xk0Var;
+        hk9Var.h = nm9Var;
+        TL_iv.PageBlock pageBlock = xk0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockDetails) {
+            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+            AnimatedArrowDrawable animatedArrowDrawable = hk9Var.c;
+            if (pageblockdetails.open) {
+                f = 0.0f;
+            } else {
+                f = 1.0f;
             }
-        }
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-        this.a.presentFragment(new StickersActivity(5, arrayList));
-    }
-
-    @Override
-    public final void v() {
-        this.a.presentFragment(new StickersActivity(0, null));
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        hm hmVar;
-        nk9 nk9Var = this.a;
-        tj9 s0 = nk9Var.s0();
-        if (s0 != null) {
-            int t0 = nk9Var.t0(s0);
-            try {
-                if (str == null) {
-                    str = "😀";
+            animatedArrowDrawable.a(f);
+            SpannableStringBuilder r = cr9.r(pageblockdetails.title, null, true);
+            if (!xk0Var.s) {
+                xk0Var.s = true;
+                if (r.length() == 0 || (cr9.q(0, r.length(), r) & 1) != 0) {
+                    z3 = true;
                 }
-                SpannableString spannableString = new SpannableString(str);
-                if (document != null) {
-                    hmVar = new hm(document, s0.getPaint().getFontMetricsInt());
-                } else {
-                    hmVar = new hm(j, s0.getPaint().getFontMetricsInt());
-                }
-                hmVar.cacheType = wl.f();
-                spannableString.setSpan(hmVar, 0, spannableString.length(), 33);
-                s0.setText(s0.getText().insert(t0, spannableString));
-                int length = t0 + spannableString.length();
-                s0.setSelection(length, length);
-                if (s0 == nk9Var.S0) {
-                    nk9Var.T0 = length;
-                }
-            } catch (Exception unused) {
+                xk0Var.r = z3;
             }
+            tk9Var.setAutoBold(xk0Var.r);
+            if (!z2 && String.valueOf(tk9Var.getText()).equals(cr9.l(pageblockdetails.title))) {
+                return;
+            }
+            tk9Var.setTextSilently(r);
+            tk9Var.f();
         }
     }
 
     @Override
-    public final boolean z() {
-        return this.a.D0;
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        return new hk9(context, vsbVar);
     }
 
     @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void g(aac aacVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, w67 w67Var, boolean z, int i) {
+    public final boolean f() {
+        return false;
     }
 }

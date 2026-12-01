@@ -1,73 +1,37 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.os.Parcel;
-import android.os.ResultReceiver;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.Set;
-import java.util.concurrent.Executor;
-public abstract class b33 {
-    public static final w23 a = new Object();
-    public static final Set b;
-    public static final boolean c;
-    public static final int d = 0;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+public final class b33 extends bdc {
+    public static final int b = 0;
 
     static {
-        Set set;
-        Integer[] numArr = {7, 20};
-        int length = numArr.length;
-        if (length != 0) {
-            if (length != 1) {
-                set = new LinkedHashSet(dn6.b(numArr.length));
-                for (Integer num : numArr) {
-                    set.add(num);
-                }
-            } else {
-                set = Collections.singleton(numArr[0]);
-                set.getClass();
-            }
-        } else {
-            set = m34.a;
-        }
-        b = set;
-        c = true;
+        bdc.h(new bdc());
     }
 
-    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
-        resultReceiver.getClass();
-        intent.putExtra("TYPE", str);
-        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
-        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
-        intent.setFlags(65536);
+    @Override
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        cqb cqbVar = (cqb) view;
+        cqbVar.c(cdcVar.m, cdcVar.o, !cdcVar.j);
+        oua ouaVar = cqbVar.a;
+        if (cdcVar.m instanceof SpannableStringBuilder) {
+            ouaVar.setTextSize(1, 13.0f);
+            ouaVar.setTranslationY(gl.M(2.0f));
+            ouaVar.setTypeface(gl.o1("fonts/rmono.ttf"));
+        }
     }
 
-    public static boolean b(Bundle bundle, kt4 kt4Var, Executor executor, s23 s23Var, CancellationSignal cancellationSignal) {
-        executor.getClass();
-        s23Var.getClass();
-        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
-            return false;
-        }
-        Object invoke = kt4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (!o33.a(cancellationSignal)) {
-            executor.execute(new mv2(s23Var, invoke, (byte) 18));
-            return true;
-        }
-        return true;
-    }
-
-    public static ResultReceiver c(ResultReceiver resultReceiver) {
-        Parcel obtain = Parcel.obtain();
-        obtain.getClass();
-        resultReceiver.getClass();
-        resultReceiver.writeToParcel(obtain, 0);
-        obtain.setDataPosition(0);
-        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
-        obtain.recycle();
-        return resultReceiver2;
+    @Override
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        cqb cqbVar = new cqb(vsbVar, context, true);
+        xtb.h(zsb.d6, vsbVar, cqbVar);
+        Drawable mutate = context.getDrawable(2131232111).mutate();
+        xtb.x(cqbVar, mutate, zsb.L6, vsbVar, PorterDuff.Mode.MULTIPLY);
+        cqbVar.setImage(mutate);
+        cqbVar.setImageClickListener(new fc1(this, context, cqbVar));
+        return cqbVar;
     }
 }

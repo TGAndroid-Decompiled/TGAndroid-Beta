@@ -1,47 +1,71 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class s95 implements TextWatcher {
-    public final lb5 a;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+public final class s95 extends r69 {
+    public final jc5 r;
 
-    public s95(lb5 lb5Var) {
-        this.a = lb5Var;
+    public s95(jc5 jc5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.r = jc5Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String str;
-        int i;
-        lb5 lb5Var = this.a;
-        in inVar = lb5Var.F1;
-        lb5Var.p5.a(TextUtils.isEmpty(editable), true);
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        int i2 = lb5Var.W1;
-        if (codePointCount + 25 > i2) {
-            str = String.valueOf(i2 - codePointCount);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        jc5 jc5Var = this.r;
+        byte b = jc5Var.v3;
+        if (b != 0 && b != 1) {
+            z = false;
         } else {
-            str = null;
+            z = true;
         }
-        inVar.a();
-        inVar.setText(str);
-        if (codePointCount >= i2) {
-            i = -1280137;
-        } else {
-            i = -1;
-        }
-        inVar.setTextColor(i);
-        if (codePointCount > i2) {
-            yw0.APP_ERROR.a();
+        accessibilityNodeInfo.setEnabled(z);
+        if (jc5Var.v3 == 1) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131742937, null)));
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        jc5 jc5Var = this.r;
+        w85 w85Var = jc5Var.m4;
+        ArrayList arrayList = jc5Var.O3;
+        if (motionEvent.getAction() == 0 && jc5Var.v3 == 0 && jc5Var.P2 != null) {
+            gl.e3(w85Var, 300L);
+            jc5Var.G3 = true;
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (jc5Var.G3) {
+                gl.r(w85Var);
+                jc5Var.G3 = false;
+            } else if (jc5Var.H3) {
+                gl.r(jc5Var.l4);
+                jc5Var.C1(0, true);
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(true, true, false);
+                    try {
+                        jc5Var.r1.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                }
+                arrayList.clear();
+                arrayList.addAll(jc5Var.N3);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((kd5) arrayList.get(i)).j(true);
+                }
+                jc5Var.H3 = false;
+                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                super.onTouchEvent(obtain);
+                obtain.recycle();
+                return true;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

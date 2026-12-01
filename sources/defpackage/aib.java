@@ -1,8 +1,22 @@
 package defpackage;
+public final class aib implements i06 {
+    public static final aib a = new Object();
+    public static final cr8 b = new cr8("kotlin.String", br8.f);
 
-import java.io.Closeable;
-public interface aib extends Closeable, m56, bx7 {
     @Override
-    @hv7(d56.ON_DESTROY)
-    void close();
+    public final void b(m30 m30Var, Object obj) {
+        String str = (String) obj;
+        str.getClass();
+        m30Var.k(str);
+    }
+
+    @Override
+    public final Object c(mqf mqfVar) {
+        return mqfVar.m();
+    }
+
+    @Override
+    public final ida d() {
+        return b;
+    }
 }

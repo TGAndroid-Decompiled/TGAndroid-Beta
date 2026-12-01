@@ -1,105 +1,254 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class s0d implements r0d {
-    public final r84 a;
-    public final v5c b;
-    public final yr9 c;
-    public final np4 d;
-    public final int e;
-    public long f;
-    public int g;
-    public long h;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+public final class s0d extends View {
+    public ObjectAnimator E;
+    public final View F;
+    public int[] G;
+    public final f20 H;
+    public final Paint I;
+    public float J;
+    public final vsb a;
+    public final Paint b;
+    public final Paint c;
+    public final TextPaint d;
+    public final Paint e;
+    public String f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public boolean s;
+    public final Canvas w;
+    public final Bitmap x;
+    public float y;
 
-    public s0d(r84 r84Var, v5c v5cVar, yr9 yr9Var, String str, int i) {
-        int i2;
-        this.a = r84Var;
-        this.b = v5cVar;
-        this.c = yr9Var;
-        int i3 = yr9Var.a;
-        int i4 = yr9Var.b;
-        int i5 = (yr9Var.d * i3) / 8;
-        int i6 = yr9Var.c;
-        if (i6 == i5) {
-            int i7 = i4 * i5;
-            int i8 = i7 << 3;
-            int max = Math.max(i5, i7 / 10);
-            this.e = max;
-            mp4 mp4Var = new mp4();
-            mp4Var.r = oi7.n("audio/wav");
-            mp4Var.s = oi7.n(str);
-            mp4Var.i = i8;
-            mp4Var.j = i8;
-            mp4Var.t = max;
-            mp4Var.M = i3;
-            int i9 = yr9Var.e;
-            if (i9 == 0) {
-                i2 = -1;
-            } else {
-                i2 = i9 << 2;
-            }
-            mp4Var.N = i2;
-            mp4Var.O = i4;
-            mp4Var.P = i;
-            this.d = new np4(mp4Var);
+    public s0d(Context context, boolean z, View view, vsb vsbVar) {
+        super(context);
+        this.G = new int[4];
+        this.H = new f20(this);
+        this.I = new Paint(1);
+        this.a = vsbVar;
+        this.r = new RectF();
+        if (z) {
+            Bitmap createBitmap = Bitmap.createBitmap(gl.M(18.0f), gl.M(18.0f), Bitmap.Config.ARGB_4444);
+            this.x = createBitmap;
+            this.w = new Canvas(createBitmap);
+        }
+        this.F = view;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        textPaint.setTextSize(gl.M(14.0f));
+        textPaint.setTypeface(gl.o());
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setColor(0);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(0);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.e = new Paint(1);
+    }
+
+    private void setProgress(float f) {
+        if (this.y == f) {
             return;
         }
-        throw l18.a("Expected block size: " + i5 + "; got: " + i6, null);
+        this.y = f;
+        invalidate();
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (z == this.s) {
+            return;
+        }
+        this.s = z;
+        float f = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.H, f);
+            this.E = ofFloat;
+            ofFloat.setDuration(300L);
+            this.E.start();
+            return;
+        }
+        ObjectAnimator objectAnimator = this.E;
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.y = f;
+        invalidate();
+    }
+
+    public final void b(int i, int i2) {
+        int[] iArr = this.G;
+        if (iArr == null) {
+            iArr = new int[4];
+            this.G = iArr;
+        }
+        iArr[i] = i2;
+        invalidate();
+    }
+
+    public TextPaint getTextPaint() {
+        return this.d;
     }
 
     @Override
-    public final boolean a(ob3 ob3Var, long j) {
-        int i;
-        int i2;
-        int i3;
-        long j2 = j;
-        while (true) {
-            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
-                break;
-            }
-            int f = this.b.f(ob3Var, (int) Math.min(i3 - i2, j2), true);
-            if (f == -1) {
-                j2 = 0;
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        boolean h;
+        float f;
+        float f2;
+        Paint paint2;
+        Canvas canvas2 = canvas;
+        RectF rectF = this.r;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        View view = this.F;
+        vsb vsbVar = this.a;
+        zsb.s(this, view, vsbVar);
+        float measuredHeight = getMeasuredHeight() / 2;
+        float measuredHeight2 = getMeasuredHeight() / 2;
+        if (vsbVar != null) {
+            paint = vsbVar.e("paintChatActionBackground");
+        } else {
+            paint = null;
+        }
+        if (paint == null) {
+            paint = zsb.T0("paintChatActionBackground");
+        }
+        canvas2.drawRoundRect(rectF, measuredHeight, measuredHeight2, paint);
+        if (vsbVar == null) {
+            h = zsb.b1();
+        } else {
+            h = vsbVar.h();
+        }
+        if (h) {
+            float measuredHeight3 = getMeasuredHeight() / 2;
+            float measuredHeight4 = getMeasuredHeight() / 2;
+            if (vsbVar != null) {
+                paint2 = vsbVar.e("paintChatActionBackgroundDarken");
             } else {
-                this.g += f;
-                j2 -= f;
+                paint2 = null;
             }
+            if (paint2 == null) {
+                paint2 = zsb.T0("paintChatActionBackgroundDarken");
+            }
+            canvas2.drawRoundRect(rectF, measuredHeight3, measuredHeight4, paint2);
         }
-        yr9 yr9Var = this.c;
-        int i4 = yr9Var.c;
-        int i5 = this.g / i4;
-        if (i5 > 0) {
-            long j3 = this.f;
-            long j4 = this.h;
-            long j5 = yr9Var.b;
-            String str = egc.a;
-            int i6 = i5 * i4;
-            int i7 = this.g - i6;
-            this.b.a(j3 + egc.b0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
-            this.h += i5;
-            this.g = i7;
+        if (this.J > 0.0f) {
+            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.I);
         }
-        if (i <= 0) {
-            return true;
+        int i = zsb.Zc;
+        int v0 = zsb.v0(i, vsbVar);
+        TextPaint textPaint = this.d;
+        textPaint.setColor(v0);
+        int D = vo8.D(28.0f, getMeasuredWidth() - this.h, 2);
+        canvas2.drawText(this.f, gl.M(28.0f) + D, gl.M(21.0f), textPaint);
+        canvas2.save();
+        canvas2.translate(D, gl.M(7.0f));
+        Bitmap bitmap = this.x;
+        int i2 = 0;
+        Paint paint3 = this.e;
+        if (bitmap != null) {
+            float f3 = this.y;
+            int i3 = (f3 > 0.5f ? 1 : (f3 == 0.5f ? 0 : -1));
+            float f4 = f3 / 0.5f;
+            if (i3 <= 0) {
+                f = f4;
+            } else {
+                f4 = 2.0f - f4;
+                f = 1.0f;
+            }
+            float M = gl.M(1.0f) * f4;
+            rectF.set(M, M, gl.M(18.0f) - M, gl.M(18.0f) - M);
+            bitmap.eraseColor(0);
+            paint3.setColor(zsb.v0(i, vsbVar));
+            Canvas canvas3 = this.w;
+            canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint3);
+            if (f != 1.0f) {
+                float min = Math.min(gl.M(7.0f), (gl.M(7.0f) * f) + M);
+                rectF.set(gl.M(2.0f) + min, gl.M(2.0f) + min, gl.M(16.0f) - min, gl.M(16.0f) - min);
+                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.b);
+            }
+            if (this.y > 0.5f) {
+                Paint paint4 = this.c;
+                canvas3.drawLine(gl.M(7.3f), gl.M(13.0f), (int) (gl.M(7.3f) - (gl.M(2.5f) * f2)), (int) (gl.M(13.0f) - (gl.M(2.5f) * (1.0f - f4))), paint4);
+                canvas3.drawLine(gl.M(7.3f), gl.M(13.0f), (int) ((gl.M(6.0f) * f2) + gl.M(7.3f)), (int) (gl.M(13.0f) - (gl.M(6.0f) * f2)), paint4);
+            }
+            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        } else {
+            rectF.set(0.0f, 0.0f, gl.M(18.0f), gl.M(18.0f));
+            int[] iArr = this.G;
+            if (iArr[3] != 0) {
+                while (i2 < 4) {
+                    paint3.setColor(this.G[i2]);
+                    RectF rectF2 = rectF;
+                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint3);
+                    i2++;
+                    rectF = rectF2;
+                    canvas2 = canvas;
+                }
+            } else {
+                RectF rectF3 = rectF;
+                if (iArr[2] != 0) {
+                    while (i2 < 3) {
+                        paint3.setColor(this.G[i2]);
+                        RectF rectF4 = rectF3;
+                        canvas.drawArc(rectF4, (i2 * 120) - 90, 120.0f, true, paint3);
+                        rectF3 = rectF4;
+                        i2++;
+                    }
+                } else if (iArr[1] != 0) {
+                    while (i2 < 2) {
+                        paint3.setColor(this.G[i2]);
+                        RectF rectF5 = rectF3;
+                        canvas.drawArc(rectF5, (i2 * 180) - 90, 180.0f, true, paint3);
+                        i2++;
+                        rectF3 = rectF5;
+                    }
+                } else {
+                    canvas2 = canvas;
+                    paint3.setColor(iArr[0]);
+                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint3);
+                }
+            }
+            canvas2 = canvas;
         }
-        return false;
+        canvas2.restore();
     }
 
     @Override
-    public final void b(long j) {
-        this.f = j;
-        this.g = 0;
-        this.h = 0L;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
     }
 
     @Override
-    public final void c(int i, long j) {
-        v0d v0dVar = new v0d(this.c, 1, i, j);
-        this.a.m0(v0dVar);
-        np4 np4Var = this.d;
-        v5c v5cVar = this.b;
-        v5cVar.g(np4Var);
-        v5cVar.d(v0dVar.e);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(vo8.E(56.0f, this.n, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), 1073741824));
+    }
+
+    public void setDimAmount(float f) {
+        this.J = f;
+        this.I.setColor(yn2.o(-16777216, (int) (f * 255.0f)));
+        invalidate();
     }
 }

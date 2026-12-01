@@ -1,81 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RadialGradient;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.media.session.MediaSession;
-import android.os.Build;
-import android.os.Bundle;
-import android.text.style.LineHeightSpan;
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class xk1 {
-    public static void a(oib oibVar, View view) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            oibVar.a(view.getUniqueDrawingId());
-        } else {
-            oibVar.b = true;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+public enum xk1 {
+    Cp437(new int[]{0, 2}, new String[0]),
+    ISO8859_1(new int[]{1, 3}, "ISO-8859-1"),
+    ISO8859_2(4, "ISO-8859-2"),
+    ISO8859_3(5, "ISO-8859-3"),
+    ISO8859_4(6, "ISO-8859-4"),
+    ISO8859_5(7, "ISO-8859-5"),
+    ISO8859_6(8, "ISO-8859-6"),
+    ISO8859_7(9, "ISO-8859-7"),
+    ISO8859_8(10, "ISO-8859-8"),
+    ISO8859_9(11, "ISO-8859-9"),
+    ISO8859_10(12, "ISO-8859-10"),
+    ISO8859_11(13, "ISO-8859-11"),
+    ISO8859_13(15, "ISO-8859-13"),
+    ISO8859_14(16, "ISO-8859-14"),
+    ISO8859_15(17, "ISO-8859-15"),
+    ISO8859_16(18, "ISO-8859-16"),
+    SJIS(20, "Shift_JIS"),
+    Cp1250(21, "windows-1250"),
+    Cp1251(22, "windows-1251"),
+    Cp1252(23, "windows-1252"),
+    Cp1256(24, "windows-1256"),
+    UnicodeBigUnmarked(25, "UTF-16BE", "UnicodeBig"),
+    UTF8(26, "UTF-8"),
+    ASCII(new int[]{27, 170}, "US-ASCII"),
+    Big5(new int[]{28}, new String[0]),
+    GB18030(29, "GB2312", "EUC_CN", "GBK"),
+    EUC_KR(30, "EUC-KR");
+    
+    public static final HashMap c = new HashMap();
+    public static final HashMap d = new HashMap();
+    public final int[] a;
+    public final String[] b;
+
+    static {
+        xk1[] values;
+        for (xk1 xk1Var : values()) {
+            if (Charset.isSupported(xk1Var.name())) {
+                for (int i : xk1Var.a) {
+                    c.put(Integer.valueOf(i), xk1Var);
+                }
+                d.put(xk1Var.name(), xk1Var);
+                for (String str : xk1Var.b) {
+                    d.put(str, xk1Var);
+                }
+            }
         }
     }
 
-    public static RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
-        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
+    xk1(int i, String... strArr) {
+        this.a = new int[]{i};
+        this.b = strArr;
     }
 
-    public static RenderNode c() {
-        return new RenderNode("WebViewSwipeContainer");
+    public static xk1 a(Charset charset) {
+        return (xk1) d.get(charset.name());
     }
 
-    public static RenderNode d(String str) {
-        return new RenderNode(str);
-    }
-
-    public static MediaSession e(Context context, String str) {
-        return new MediaSession(context, str, null);
-    }
-
-    public static MediaSession f(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str, bundle);
-    }
-
-    public static LineHeightSpan.Standard g(int i) {
-        return new LineHeightSpan.Standard(i);
-    }
-
-    public static WindowInsets.Builder h() {
-        return new WindowInsets.Builder();
-    }
-
-    public static WindowInsets.Builder i(WindowInsets windowInsets) {
-        return new WindowInsets.Builder(windowInsets);
-    }
-
-    public static void j() {
-    }
-
-    public static RenderNode k() {
-        return new RenderNode(null);
-    }
-
-    public static void l() {
-    }
-
-    public static RenderNode m() {
-        return new RenderNode("debug");
-    }
-
-    public static void n() {
-    }
-
-    public static RenderNode o() {
-        return new RenderNode("glass-fade-overlay-only");
-    }
-
-    public static void p() {
-    }
-
-    public static RenderNode q() {
-        return new RenderNode("glass-fade-content");
+    xk1(int[] iArr, String... strArr) {
+        this.a = iArr;
+        this.b = strArr;
     }
 }

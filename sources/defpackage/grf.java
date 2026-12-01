@@ -1,47 +1,29 @@
 package defpackage;
+public final class grf {
+    public static final grf e = new grf(new int[0], new Object[0], false);
+    public final int[] a;
+    public final Object[] b;
+    public int c = -1;
+    public boolean d;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class grf extends c4 {
-    public static final Parcelable.Creator<grf> CREATOR = new bed((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-
-    public grf(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    public grf(int[] iArr, Object[] objArr, boolean z) {
+        this.a = iArr;
+        this.b = objArr;
+        this.d = z;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (this == obj) {
             return true;
         }
-        if (!(obj instanceof grf)) {
+        if (obj == null || !(obj instanceof grf)) {
             return false;
         }
         grf grfVar = (grf) obj;
-        if (this.a == grfVar.a && this.b == grfVar.b && this.c == grfVar.c) {
-            return true;
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u2f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        u2f.s(parcel, r);
+        return 506991;
     }
 }

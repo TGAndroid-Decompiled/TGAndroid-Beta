@@ -1,62 +1,100 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Point;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.messenger.a;
-public final class rc5 extends FrameLayout {
-    public float a;
-    public float b;
-    public boolean c;
-    public AnimatorSet d;
-    public final qc5 e;
-    public final wm3 f;
-    public final float h;
-    public final tc5 n;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public abstract class rc5 extends FrameLayout implements ssb {
+    public ne0 a;
+    public ara b;
+    public ara c;
+    public ImageView d;
+    public bc0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public rc5(tc5 tc5Var, Context context, float f) {
-        super(context);
-        this.n = tc5Var;
-        this.h = f;
-        this.e = new qc5(this);
-        this.f = new wm3((byte) 15);
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        zsb.F1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Point point = hl.q;
-        int i3 = point.x;
-        tc5 tc5Var = this.n;
-        if (i3 != tc5Var.K || tc5Var.L != point.y) {
-            tc5Var.K = i3;
-            tc5Var.L = point.y;
-            if (tc5Var.M < 0.0f) {
-                SharedPreferences sharedPreferences = a.b.getSharedPreferences("groupcallpipconfig", 0);
-                this.n.M = sharedPreferences.getFloat("relativeX", 1.0f);
-                this.n.N = sharedPreferences.getFloat("relativeY", 0.4f);
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M;
+        int i;
+        if (this.r) {
+            if (ue6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(68.0f);
             }
-            tc5 tc5Var2 = tc5.f0;
-            if (tc5Var2 != null) {
-                tc5 tc5Var3 = this.n;
-                float f = tc5Var3.M;
-                float f2 = tc5Var3.N;
-                float f3 = -hl.M(36.0f);
-                tc5Var2.s.x = (int) se4.A(point.x - (2.0f * f3), hl.M(105.0f), f, f3);
-                tc5Var2.s.y = (int) ((point.y - hl.M(105.0f)) * f2);
-                tc5Var2.i();
-                rc5 rc5Var = tc5Var2.a;
-                if (rc5Var.getParent() != null) {
-                    tc5Var2.n.updateViewLayout(rc5Var, tc5Var2.s);
-                }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ue6.a0) {
+                i = gl.M(68.0f);
+            } else {
+                i = 0;
             }
+            canvas2 = canvas;
+            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+    }
+
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(58.0f), 1073741824));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        int w0;
+        try {
+            this.h.setColor(zsb.w0(null, zsb.Xg, false));
+            if (this.d != null && this.c != null && (w0 = zsb.w0(null, this.n, false)) != this.s) {
+                this.s = w0;
+                a(this.n, w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rc5.onTouchEvent(android.view.MotionEvent):boolean");
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

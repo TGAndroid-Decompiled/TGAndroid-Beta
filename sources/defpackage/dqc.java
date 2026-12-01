@@ -1,37 +1,32 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class dqc implements Runnable {
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
+public final class dqc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final VoIPService b;
+    public final gqc b;
 
-    public dqc(VoIPService voIPService, byte b) {
+    public dqc(gqc gqcVar, byte b) {
         this.a = b;
-        this.b = voIPService;
+        this.b = gqcVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        VoIPService voIPService = this.b;
+        gqc gqcVar = this.b;
         switch (b) {
             case 0:
-                voIPService.destroyConverting();
-                return;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                return;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                return;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                return;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = gqcVar.d;
+                layoutParams.x = (int) floatValue;
+                gl.O3(gqcVar.c, gqcVar.a, layoutParams);
                 return;
             default:
-                voIPService.lambda$onConnectionStateChanged$115();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = gqcVar.d;
+                layoutParams2.y = (int) floatValue2;
+                gl.O3(gqcVar.c, gqcVar.a, layoutParams2);
                 return;
         }
     }

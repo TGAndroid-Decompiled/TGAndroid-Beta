@@ -1,21 +1,16 @@
 package defpackage;
-public final class ab3 extends qg0 {
-    public final za3 d;
-
-    public ab3(za3 za3Var, long j, long j2) {
-        super(j, j2);
-        this.d = za3Var;
-    }
+public abstract class ab3 extends i11 {
+    public boolean shouldBeSkipped;
+    public int skippedOutputBufferCount;
+    public long timeUs;
 
     @Override
-    public final long a() {
-        b();
-        return this.d.e(this.c);
+    public void clear() {
+        super.clear();
+        this.timeUs = 0L;
+        this.skippedOutputBufferCount = 0;
+        this.shouldBeSkipped = false;
     }
 
-    @Override
-    public final long g() {
-        b();
-        return this.d.d(this.c);
-    }
+    public abstract void release();
 }

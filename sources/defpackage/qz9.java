@@ -1,27 +1,47 @@
 package defpackage;
 
-import android.view.View;
-public final class qz9 implements View.OnClickListener {
-    public final ox0 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class qz9 extends fm {
+    public final lm d;
+    public final int e;
+    public final ScrollSlidingTextTabStrip f;
 
-    public qz9(ox0 ox0Var) {
-        this.a = ox0Var;
+    public qz9(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
+        super(context);
+        this.f = scrollSlidingTextTabStrip;
+        this.e = i;
+        this.d = new lm(360L, this, q53.h);
     }
 
     @Override
-    public final void onClick(View view) {
-        rz9 rz9Var = (rz9) this.a.d;
-        for (int i = 0; i < rz9Var.e.size(); i++) {
-            a77 a77Var = (a77) rz9Var.e.get(i);
-            boolean z = rz9Var.I;
-            int i2 = wec.t0;
-            if (z) {
-                zc4.H(k5.a(i2).a).g(a77Var.F0());
-            } else {
-                zc4.H(k5.a(i2).a).Y(a77Var.F0(), a77Var, 0, 0);
-                yq3.q(rz9Var.d).y();
-            }
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.d.d(this.f.o0);
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (gl.S1(1.0f, 0.5f, d) * 255.0f));
+        } else {
+            canvas2 = canvas;
         }
-        rz9Var.d(true);
+        super.onDraw(canvas2);
+        if (i > 0) {
+            canvas2.restore();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f.r == this.e) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setSelected(z);
     }
 }

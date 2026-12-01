@@ -1,36 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 public final class iu6 implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final boolean c;
-    public final ArrayList d;
-    public final byte e;
+    public final nv6 a;
+    public final long b;
+    public final byte c;
 
-    public iu6(qu6 qu6Var, boolean z, int i, ArrayList arrayList) {
-        this.b = qu6Var;
-        this.c = z;
-        this.e = i;
-        this.d = arrayList;
+    public iu6(nv6 nv6Var, long j, int i) {
+        this.a = nv6Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iu6.run():void");
-    }
-
-    public iu6(qu6 qu6Var, boolean z, ArrayList arrayList, int i) {
-        this.b = qu6Var;
-        this.c = z;
-        this.d = arrayList;
-        this.e = i;
-    }
-
-    public iu6(g48 g48Var, ArrayList arrayList, int i, boolean z) {
-        this.b = g48Var;
-        this.d = arrayList;
-        this.e = i;
-        this.c = z;
+        nv6 nv6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        try {
+            SQLiteDatabase sQLiteDatabase = nv6Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 }

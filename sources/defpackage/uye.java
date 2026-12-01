@@ -1,17 +1,16 @@
 package defpackage;
-public final class uye implements cu7 {
-    public static final uye a = new Object();
-
-    static {
-        irb.z(irb.q(mrd.class, new hpd(1)));
+public abstract class uye {
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
+        }
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public static void b(boolean z) {
+        if (z) {
+            return;
         }
-        throw new ClassCastException();
+        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
     }
 }

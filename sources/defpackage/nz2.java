@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class nz2 {
+public interface nz2 {
+    void l(kz2 kz2Var);
 }

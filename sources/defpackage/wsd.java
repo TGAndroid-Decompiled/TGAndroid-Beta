@@ -1,184 +1,245 @@
 package defpackage;
-public abstract class wsd {
-    public static final gi0 a;
-    public static final gi0 b;
-    public static final gi0 c;
-    public static final gi0 d;
-    public static final gi0 e;
-    public static final gi0 f;
-    public static final gi0 g;
-    public static final gi0 h;
-    public static final gi0 i;
-    public static final gi0 j;
-    public static final gi0 k;
-    public static final gi0 l;
-    public static final gi0 m;
-    public static final gi0 n;
-    public static final gi0 o;
-    public static final gi0 p;
 
-    static {
-        h1 a2 = gi0.a();
-        a2.a = 3;
-        a2.c = "Google Play In-app Billing API version is less than 3";
-        a2.a();
-        h1 a3 = gi0.a();
-        a3.a = 3;
-        a3.c = "Google Play In-app Billing API version is less than 9";
-        a3.a();
-        h1 a4 = gi0.a();
-        a4.a = 3;
-        a4.c = "Billing service unavailable on device.";
-        a = a4.a();
-        h1 a5 = gi0.a();
-        a5.a = 2;
-        a5.c = "Billing service unavailable on device.";
-        b = a5.a();
-        h1 a6 = gi0.a();
-        a6.a = 5;
-        a6.c = "Client is already in the process of connecting to billing service.";
-        c = a6.a();
-        h1 a7 = gi0.a();
-        a7.a = 5;
-        a7.c = "The list of SKUs can't be empty.";
-        a7.a();
-        h1 a8 = gi0.a();
-        a8.a = 5;
-        a8.c = "SKU type can't be empty.";
-        a8.a();
-        h1 a9 = gi0.a();
-        a9.a = 5;
-        a9.c = "Product type can't be empty.";
-        d = a9.a();
-        h1 a10 = gi0.a();
-        a10.a = -2;
-        a10.c = "Client does not support extra params.";
-        e = a10.a();
-        h1 a11 = gi0.a();
-        a11.a = 5;
-        a11.c = "Invalid purchase token.";
-        a11.a();
-        h1 a12 = gi0.a();
-        a12.a = 6;
-        a12.c = "An internal error occurred.";
-        f = a12.a();
-        h1 a13 = gi0.a();
-        a13.a = 5;
-        a13.c = "SKU can't be null.";
-        a13.a();
-        h1 a14 = gi0.a();
-        a14.a = 0;
-        g = a14.a();
-        h1 a15 = gi0.a();
-        a15.a = -1;
-        a15.c = "Service connection is disconnected.";
-        h = a15.a();
-        h1 a16 = gi0.a();
-        a16.a = 2;
-        a16.c = "Timeout communicating with service.";
-        i = a16.a();
-        h1 a17 = gi0.a();
-        a17.a = -2;
-        a17.c = "Client does not support subscriptions.";
-        j = a17.a();
-        h1 a18 = gi0.a();
-        a18.a = -2;
-        a18.c = "Client does not support subscriptions update.";
-        a18.a();
-        h1 a19 = gi0.a();
-        a19.a = -2;
-        a19.c = "Client does not support get purchase history.";
-        a19.a();
-        h1 a20 = gi0.a();
-        a20.a = -2;
-        a20.c = "Client does not support price change confirmation.";
-        a20.a();
-        h1 a21 = gi0.a();
-        a21.a = -2;
-        a21.c = "Play Store version installed does not support cross selling products.";
-        a21.a();
-        h1 a22 = gi0.a();
-        a22.a = -2;
-        a22.c = "Client does not support multi-item purchases.";
-        k = a22.a();
-        h1 a23 = gi0.a();
-        a23.a = -2;
-        a23.c = "Client does not support offer_id_token.";
-        l = a23.a();
-        h1 a24 = gi0.a();
-        a24.a = -2;
-        a24.c = "Client does not support ProductDetails.";
-        m = a24.a();
-        h1 a25 = gi0.a();
-        a25.a = -2;
-        a25.c = "Client does not support in-app messages.";
-        a25.a();
-        h1 a26 = gi0.a();
-        a26.a = -2;
-        a26.c = "Client does not support user choice billing.";
-        a26.a();
-        h1 a27 = gi0.a();
-        a27.a = -2;
-        a27.c = "Play Store version installed does not support external offer.";
-        a27.a();
-        h1 a28 = gi0.a();
-        a28.a = -2;
-        a28.c = "Play Store version installed does not support multi-item purchases with season pass in one cart.";
-        a28.a();
-        h1 a29 = gi0.a();
-        a29.a = -2;
-        a29.c = "Play Store version installed does not support querying AutoPay plan purchase.";
-        a29.a();
-        h1 a30 = gi0.a();
-        a30.a = -2;
-        a30.c = "Play Store version installed does not support including suspended subscriptions.";
-        a30.a();
-        h1 a31 = gi0.a();
-        a31.a = 5;
-        a31.c = "Unknown feature";
-        a31.a();
-        h1 a32 = gi0.a();
-        a32.a = -2;
-        a32.c = "Play Store version installed does not support get billing config.";
-        a32.a();
-        h1 a33 = gi0.a();
-        a33.a = -2;
-        a33.c = "Query product details with serialized docid is not supported.";
-        a33.a();
-        h1 a34 = gi0.a();
-        a34.a = -2;
-        a34.c = "Play Store version installed does not support launching external offer flow.";
-        a34.a();
-        h1 a35 = gi0.a();
-        a35.a = 4;
-        a35.c = "Item is unavailable for purchase.";
-        n = a35.a();
-        h1 a36 = gi0.a();
-        a36.a = -2;
-        a36.c = "Query product details with developer specified account is not supported.";
-        a36.a();
-        h1 a37 = gi0.a();
-        a37.a = -2;
-        a37.c = "Play Store version installed does not support alternative billing only.";
-        a37.a();
-        h1 a38 = gi0.a();
-        a38.a = 5;
-        a38.c = "To use this API you must specify a PurchasesUpdateListener when initializing a BillingClient.";
-        o = a38.a();
-        h1 a39 = gi0.a();
-        a39.a = 6;
-        a39.c = "An error occurred while retrieving billing override.";
-        p = a39.a();
-        h1 a40 = gi0.a();
-        a40.a = -2;
-        a40.c = "Play Store version installed does not support the provided billing program.";
-        a40.a();
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+public final class wsd implements ev7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final pc4 f = new pc4("key", m00.n(ksb.q(nsd.class, new hqd(1))));
+    public static final pc4 g = new pc4("value", m00.n(ksb.q(nsd.class, new hqd(2))));
+    public static final aid h = aid.f;
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final h19 d = new h19(this, (byte) 3);
+
+    public wsd(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 
-    public static gi0 a(int i2, String str) {
-        h1 a2 = gi0.a();
-        a2.a = i2;
-        a2.c = str;
-        return a2.a();
+    public static int j(pc4 pc4Var) {
+        nsd nsdVar = (nsd) pc4Var.b(nsd.class);
+        if (nsdVar != null) {
+            return nsdVar.zza();
+        }
+        throw new RuntimeException("Field has no @Protobuf config");
+    }
+
+    @Override
+    public final ev7 a(pc4 pc4Var, Object obj) {
+        c(pc4Var, obj, true);
+        return this;
+    }
+
+    public final void b(pc4 pc4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
+            return;
+        }
+        l((j(pc4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
+    }
+
+    public final void c(pc4 pc4Var, Object obj, boolean z) {
+        if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (!z || charSequence.length() != 0) {
+                    l((j(pc4Var) << 3) | 2);
+                    byte[] bytes = charSequence.toString().getBytes(e);
+                    l(bytes.length);
+                    this.a.write(bytes);
+                }
+            } else if (obj instanceof Collection) {
+                for (Object obj2 : (Collection) obj) {
+                    c(pc4Var, obj2, false);
+                }
+            } else if (obj instanceof Map) {
+                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                    k(h, pc4Var, entry, false);
+                }
+            } else if (obj instanceof Double) {
+                b(pc4Var, ((Double) obj).doubleValue(), z);
+            } else if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (!z || floatValue != 0.0f) {
+                    l((j(pc4Var) << 3) | 5);
+                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                }
+            } else if (obj instanceof Number) {
+                i(pc4Var, ((Number) obj).longValue(), z);
+            } else if (obj instanceof Boolean) {
+                h(pc4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+            } else if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((j(pc4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+            } else {
+                dv7 dv7Var = (dv7) this.b.get(obj.getClass());
+                if (dv7Var != null) {
+                    k(dv7Var, pc4Var, obj, z);
+                    return;
+                }
+                yhc yhcVar = (yhc) this.c.get(obj.getClass());
+                if (yhcVar != null) {
+                    h19 h19Var = this.d;
+                    h19Var.b = false;
+                    h19Var.d = pc4Var;
+                    h19Var.c = z;
+                    yhcVar.a(obj, h19Var);
+                } else if (obj instanceof zrd) {
+                    h(pc4Var, ((zrd) obj).zza(), true);
+                } else if (obj instanceof Enum) {
+                    h(pc4Var, ((Enum) obj).ordinal(), true);
+                } else {
+                    k(aid.g, pc4Var, obj, z);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final ev7 d(pc4 pc4Var, boolean z) {
+        h(pc4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override
+    public final ev7 e(pc4 pc4Var, int i) {
+        h(pc4Var, i, true);
+        return this;
+    }
+
+    @Override
+    public final ev7 f(pc4 pc4Var, double d) {
+        b(pc4Var, d, true);
+        return this;
+    }
+
+    @Override
+    public final ev7 g(pc4 pc4Var, long j) {
+        i(pc4Var, j, true);
+        return this;
+    }
+
+    public final void h(pc4 pc4Var, int i, boolean z) {
+        if (!z || i != 0) {
+            nsd nsdVar = (nsd) pc4Var.b(nsd.class);
+            if (nsdVar != null) {
+                int ordinal = nsdVar.zzb().ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            return;
+                        }
+                        l((nsdVar.zza() << 3) | 5);
+                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+                        return;
+                    }
+                    l(nsdVar.zza() << 3);
+                    l((i << 1) ^ (i >> 31));
+                    return;
+                }
+                l(nsdVar.zza() << 3);
+                l(i);
+                return;
+            }
+            throw new RuntimeException("Field has no @Protobuf config");
+        }
+    }
+
+    public final void i(pc4 pc4Var, long j, boolean z) {
+        if (!z || j != 0) {
+            nsd nsdVar = (nsd) pc4Var.b(nsd.class);
+            if (nsdVar != null) {
+                int ordinal = nsdVar.zzb().ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            return;
+                        }
+                        l((nsdVar.zza() << 3) | 1);
+                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+                        return;
+                    }
+                    l(nsdVar.zza() << 3);
+                    m((j << 1) ^ (j >> 63));
+                    return;
+                }
+                l(nsdVar.zza() << 3);
+                m(j);
+                return;
+            }
+            throw new RuntimeException("Field has no @Protobuf config");
+        }
+    }
+
+    public final void k(dv7 dv7Var, pc4 pc4Var, Object obj, boolean z) {
+        t56 t56Var = new t56((byte) 3);
+        t56Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = t56Var;
+            dv7Var.a(obj, this);
+            this.a = outputStream;
+            long j = t56Var.b;
+            t56Var.close();
+            if (z && j == 0) {
+                return;
+            }
+            l((j(pc4Var) << 3) | 2);
+            m(j);
+            dv7Var.a(obj, this);
+        } catch (Throwable th) {
+            try {
+                t56Var.close();
+            } catch (Throwable th2) {
+                try {
+                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
+                } catch (Exception unused) {
+                }
+            }
+            throw th;
+        }
+    }
+
+    public final void l(int i) {
+        while (true) {
+            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
+            int i3 = i & 127;
+            OutputStream outputStream = this.a;
+            if (i2 != 0) {
+                outputStream.write(i3 | 128);
+                i >>>= 7;
+            } else {
+                outputStream.write(i3);
+                return;
+            }
+        }
+    }
+
+    public final void m(long j) {
+        while (true) {
+            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
+            int i2 = ((int) j) & 127;
+            OutputStream outputStream = this.a;
+            if (i != 0) {
+                outputStream.write(i2 | 128);
+                j >>>= 7;
+            } else {
+                outputStream.write(i2);
+                return;
+            }
+        }
     }
 }

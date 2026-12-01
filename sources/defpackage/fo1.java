@@ -1,37 +1,46 @@
 package defpackage;
 
-import android.text.style.URLSpan;
 import android.view.View;
-public final class fo1 implements ogc {
+public final class fo1 implements View.OnLongClickListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final ov1 b;
 
-    public fo1(Object obj, Object obj2, byte b) {
+    public fo1(ov1 ov1Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = ov1Var;
     }
 
     @Override
-    public final Object a(Object obj) {
+    public final boolean onLongClick(View view) {
+        z77 z77Var;
+        z77 z77Var2;
         byte b = this.a;
-        fc2 fc2Var = null;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                cv1 cv1Var = (cv1) obj3;
-                View view = (View) obj2;
-                URLSpan uRLSpan = (URLSpan) obj;
-                a77 a77Var = cv1Var.v5;
-                if (view instanceof fc2) {
-                    fc2Var = (fc2) view;
+                return ov1Var.L9();
+            case 1:
+                ov1 ov1Var2 = this.b;
+                byte b2 = ov1Var2.hc;
+                if (b2 == 1 && (z77Var2 = ov1Var2.H5) != null) {
+                    ov1Var2.J(z77Var2.e1(), 0, 0, 0, true, true);
+                    return true;
+                } else if (ov1Var2.x5 == null || b2 != 2 || (z77Var = ov1Var2.F5) == null) {
+                    return false;
+                } else {
+                    ov1Var2.J(z77Var.e1(), 0, 0, 0, true, true);
+                    return true;
                 }
-                cv1Var.l6(uRLSpan, false, a77Var, fc2Var);
-                return Boolean.TRUE;
             default:
-                return nk8.d((View) obj, (String) obj3, (String) obj2, null, null);
+                z77 z77Var3 = ov1Var.v5;
+                if (z77Var3 == null) {
+                    return false;
+                }
+                if (!gl.g(z77Var3.T0)) {
+                    return true;
+                }
+                new p31(a21.a(ov1Var.getParentActivity()), ov1Var.Da).k(false).j();
+                return true;
         }
     }
 }

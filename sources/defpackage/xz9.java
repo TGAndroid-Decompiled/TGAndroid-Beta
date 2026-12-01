@@ -1,55 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class xz9 extends TextView {
-    private final Path a;
-    public final RectF b;
-    public final Paint c;
-    public final g0a d;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.util.Log;
+public final class xz9 implements ServiceConnection {
+    public fo5 a;
+    public final yz9 b;
 
-    public xz9(g0a g0aVar, Context context) {
-        super(context);
-        this.d = g0aVar;
-        this.a = new Path();
-        this.b = new RectF();
-        this.c = new Paint();
+    public xz9(yz9 yz9Var) {
+        this.b = yz9Var;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = xrb.p1(0.15f, xrb.v0(xrb.o6, this.d.c));
-        Paint paint = this.c;
-        paint.setColor(p1);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        Path path = this.a;
-        Paint paint2 = l89.S;
-        l89.h(rectF, hl.P, path);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
+    public final boolean a() {
+        if (this.a != null) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int width = getWidth();
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            g0a g0aVar = this.d;
-            if (i5 < g0aVar.getChildCount()) {
-                width = Math.min(width, g0aVar.getChildAt(i5).getLeft());
-                i6 = Math.max(i6, g0aVar.getChildAt(i5).getRight());
-                i5++;
+    public final boolean b(Intent intent, Bundle bundle) {
+        boolean z;
+        fo5 fo5Var = this.a;
+        if (fo5Var != null) {
+            do5 do5Var = (do5) fo5Var;
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
+            int i = vl2.a;
+            if (intent == null) {
+                obtain.writeInt(0);
             } else {
-                setPivotX((width + i6) / 2.0f);
-                return;
+                obtain.writeInt(1);
+                intent.writeToParcel(obtain, 0);
             }
+            obtain.writeInt(1);
+            bundle.writeToParcel(obtain, 0);
+            Parcel a = do5Var.a(obtain, 1);
+            if (a.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            a.recycle();
+            if (z) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        fo5 do5Var;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceConnected");
+        }
+        int i = eo5.a;
+        if (iBinder == null) {
+            do5Var = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
+            if (queryLocalInterface instanceof fo5) {
+                do5Var = (fo5) queryLocalInterface;
+            } else {
+                do5Var = new do5(iBinder);
+            }
+        }
+        this.a = do5Var;
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.a = null;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceDisconnected");
         }
     }
 }

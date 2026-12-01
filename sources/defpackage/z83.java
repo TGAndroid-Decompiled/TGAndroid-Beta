@@ -1,35 +1,36 @@
 package defpackage;
-public final class z83 extends vjb implements kt4 {
-    public cc9 a;
-    public byte b;
-    public Object c;
-    public final cc9 d;
-    public final a93 e;
-    public final Object f;
-    public final boolean h;
 
-    public z83(cc9 cc9Var, a93 a93Var, Object obj, boolean z, kx2 kx2Var) {
-        super(2, kx2Var);
-        this.d = cc9Var;
-        this.e = a93Var;
-        this.f = obj;
-        this.h = z;
+import java.io.File;
+import java.util.LinkedHashSet;
+public final class z83 extends c26 implements qt4 {
+    public final byte b;
+    public final u93 c;
+
+    public z83(u93 u93Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = u93Var;
     }
 
     @Override
-    public final kx2 create(Object obj, kx2 kx2Var) {
-        z83 z83Var = new z83(this.d, this.e, this.f, this.h, kx2Var);
-        z83Var.c = obj;
-        return z83Var;
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((z83) create((re4) obj, (kx2) obj2)).invokeSuspend(edc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z83.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final Object invoke() {
+        switch (this.b) {
+            case 0:
+                return ((bf4) this.c.j.getValue()).c;
+            default:
+                ye4 ye4Var = this.c.a;
+                File canonicalFile = ((File) ye4Var.c.invoke()).getCanonicalFile();
+                synchronized (ye4.e) {
+                    String absolutePath = canonicalFile.getAbsolutePath();
+                    LinkedHashSet linkedHashSet = ye4.d;
+                    if (!linkedHashSet.contains(absolutePath)) {
+                        absolutePath.getClass();
+                        linkedHashSet.add(absolutePath);
+                    } else {
+                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
+                    }
+                }
+                return new bf4(canonicalFile, ye4Var.a, (nu5) ye4Var.b.invoke(canonicalFile), new xe4(canonicalFile, (byte) 0));
+        }
     }
 }

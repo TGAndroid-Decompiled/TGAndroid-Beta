@@ -1,4 +1,4 @@
 package defpackage;
-public interface ws4 extends lt4 {
-    Object invoke(Object obj);
+public final class ws4 {
+    public static final ws4 a = new Object();
 }

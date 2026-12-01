@@ -1,34 +1,36 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class dr5 extends kq5 {
+import java.util.Set;
+public final class dr5 extends jp {
+    public final yd9 D() {
+        if (this.b == 0) {
+            return yd9.r;
+        }
+        return new yd9(this.b, (Object[]) this.c);
+    }
+
+    public final void E(t6c t6cVar, String str) {
+        super.x(t6cVar, str);
+    }
+
+    public final void F(Set set) {
+        super.y(set);
+    }
+
     @Override
-    public final lq5 a(Object obj) {
-        f(obj);
+    public final sr5 f() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
+    }
+
+    @Override
+    public final jp x(Object obj, Object obj2) {
+        super.x(obj, obj2);
         return this;
     }
 
-    public final void f(Object obj) {
-        obj.getClass();
-        c(obj);
-    }
-
-    public final er5 g() {
-        int i = this.b;
-        if (i != 0) {
-            Object[] objArr = this.a;
-            if (i != 1) {
-                er5 p = er5.p(i, objArr);
-                this.b = p.size();
-                this.c = true;
-                return p;
-            }
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            int i2 = er5.c;
-            return new hqa(obj);
-        }
-        int i3 = er5.c;
-        return fd9.s;
+    @Override
+    public final jp y(Set set) {
+        super.y(set);
+        return this;
     }
 }

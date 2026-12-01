@@ -1,16 +1,42 @@
 package defpackage;
+public final class ar2 implements dy2 {
+    public static final ar2 b = new ar2((byte) 0);
+    public static final ar2 c = new ar2((byte) 1);
+    public final byte a;
 
-import java.util.Set;
-public interface ar2 {
-    Object a(Class cls);
+    public ar2(byte b2) {
+        this.a = b2;
+    }
 
-    Set c(y39 y39Var);
+    @Override
+    public final qy2 getContext() {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return c44.a;
+        }
+    }
 
-    k09 d(Class cls);
+    @Override
+    public final void resumeWith(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return;
+        }
+    }
 
-    dx7 f(y39 y39Var);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "This continuation is already complete";
+            default:
+                return super.toString();
+        }
+    }
 
-    k09 g(y39 y39Var);
-
-    Object h(y39 y39Var);
+    private final void a(Object obj) {
+    }
 }

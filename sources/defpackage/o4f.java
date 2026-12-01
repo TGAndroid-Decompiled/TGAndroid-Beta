@@ -1,22 +1,27 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
+import android.content.SharedPreferences;
 public abstract class o4f {
-    public static final Object a(Task task, ps5 ps5Var) {
-        if (task.isComplete()) {
-            Exception exception = task.getException();
-            if (exception == null) {
-                if (!task.isCanceled()) {
-                    return task.getResult();
+    public static SharedPreferences a;
+
+    public static void a(int i) {
+        SharedPreferences sharedPreferences = a;
+        if (sharedPreferences != null) {
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            for (String str : a.getAll().keySet()) {
+                if (str.startsWith("confirm_shown_" + i + "_")) {
+                    edit.remove(str);
                 }
-                throw new CancellationException("Task " + task + " was cancelled normally.");
             }
-            throw exception;
+            edit.apply();
         }
-        xa1 xa1Var = new xa1(1, pue.a(ps5Var));
-        xa1Var.s();
-        task.addOnCompleteListener(ap3.b, new r23(xa1Var));
-        return xa1Var.q();
+    }
+
+    public static boolean b(int i, long j) {
+        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
+    }
+
+    public static void c(int i, long j) {
+        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
     }
 }

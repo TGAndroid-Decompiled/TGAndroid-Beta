@@ -1,37 +1,29 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class fic implements Runnable {
-    public final byte a = 0;
-    public final VideoCapturerDevice b;
-    public final long c;
-    public final int d;
+import org.telegram.tgnet.InputSerializedData;
+public final class fic implements qhc {
+    public final byte a;
+    public final InputSerializedData b;
 
-    public fic(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    public fic(InputSerializedData inputSerializedData, byte b) {
+        this.a = b;
+        this.b = inputSerializedData;
     }
 
     @Override
-    public final void run() {
+    public final Object a(Object obj) {
         byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
+        InputSerializedData inputSerializedData = this.b;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
         switch (b) {
             case 0:
-                VideoCapturerDevice.j(videoCapturerDevice, i, j);
-                return;
+                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+            case 1:
+                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+            case 2:
+                return inputSerializedData.readString(booleanValue);
             default:
-                VideoCapturerDevice.i(videoCapturerDevice, i, j);
-                return;
+                return inputSerializedData.readByteArray(booleanValue);
         }
-    }
-
-    public fic(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
     }
 }

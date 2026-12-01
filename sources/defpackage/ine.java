@@ -1,55 +1,17 @@
 package defpackage;
+public final class ine implements dv7 {
+    public static final ine a = new Object();
 
-import java.util.Arrays;
-public final class ine extends yoe {
-    public final boolean a;
-
-    public ine(boolean z) {
-        this.a = z;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        int i;
-        yoe yoeVar = (yoe) obj;
-        int zza = yoeVar.zza();
-        int c = yoe.c((byte) -32);
-        if (c != zza) {
-            return c - yoeVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        ine ineVar = (ine) yoeVar;
-        int i2 = 21;
-        if (true != this.a) {
-            i = 20;
-        } else {
-            i = 21;
-        }
-        if (true != ineVar.a) {
-            i2 = 20;
-        }
-        return i - i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ine.class == obj.getClass() && this.a == ((ine) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(yoe.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        return yoe.c((byte) -32);
+        throw new ClassCastException();
     }
 }

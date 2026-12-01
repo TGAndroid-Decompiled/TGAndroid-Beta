@@ -1,13 +1,11 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kc9 extends c4 {
-    public static final Parcelable.Creator<kc9> CREATOR = new rz6((byte) 14);
+import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public interface kc9 {
+    void a(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        u2f.s(parcel, u2f.r(parcel, 20293));
-    }
+    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
+
+    void c(boolean z);
 }

@@ -1,32 +1,25 @@
 package defpackage;
-public final class dyd implements vzd {
-    public vzd[] a;
-
+public final class dyd extends zwd {
     @Override
-    public final boolean zza(Class cls) {
-        for (vzd vzdVar : this.a) {
-            if (vzdVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    public final void a(long j, Object obj) {
+        ((lkd) ((tud) aae.l(j, obj))).a = false;
     }
 
     @Override
-    public final l3e zzb(Class cls) {
-        vzd[] vzdVarArr;
-        String str;
-        for (vzd vzdVar : this.a) {
-            if (vzdVar.zza(cls)) {
-                return vzdVar.zzb(cls);
+    public final void b(ctd ctdVar, ctd ctdVar2, long j) {
+        tud tudVar = (tud) aae.l(j, ctdVar);
+        tud tudVar2 = (tud) aae.l(j, ctdVar2);
+        int size = tudVar.size();
+        int size2 = tudVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((lkd) tudVar).a) {
+                tudVar = tudVar.f(size2 + size);
             }
+            tudVar.addAll(tudVar2);
         }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
+        if (size > 0) {
+            tudVar2 = tudVar;
         }
-        throw new UnsupportedOperationException(str);
+        aae.d(j, ctdVar, tudVar2);
     }
 }

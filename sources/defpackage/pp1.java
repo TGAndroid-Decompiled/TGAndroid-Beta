@@ -1,64 +1,137 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.drawable.Drawable;
+import java.io.File;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ProfileActivity;
-public final class pp1 implements View.OnClickListener {
-    public final j87 a;
-    public final ra9 b;
-    public final LinearLayout c;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final int[] e;
-    public final cv1 f;
-
-    public pp1(cv1 cv1Var, j87 j87Var, ra9 ra9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.f = cv1Var;
-        this.a = j87Var;
-        this.b = ra9Var;
-        this.c = linearLayout;
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.e = iArr;
+public abstract class pp1 {
+    public static int A(int i, int i2, Drawable drawable) {
+        return i2 - (drawable.getIntrinsicWidth() / i);
     }
 
-    @Override
-    public final void onClick(View view) {
-        j87 j87Var = this.a;
-        ArrayList arrayList = j87Var.b;
-        ArrayList arrayList2 = j87Var.c;
-        cv1 cv1Var = this.f;
-        if (cv1Var.i9 != null && !arrayList2.isEmpty()) {
-            if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-                TLObject tLObject = (TLObject) arrayList2.get(0);
-                if (tLObject != null) {
-                    Bundle bundle = new Bundle();
-                    if (tLObject instanceof TLRPC.User) {
-                        bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-                    } else if (tLObject instanceof TLRPC.Chat) {
-                        bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-                    }
-                    cv1Var.presentFragment(new ProfileActivity(bundle, null));
-                    cv1Var.L5(true);
-                    return;
-                }
-                return;
-            }
-            if (qia.Y0 > 0 && cv1Var.m1.getKeyboardHeight() < hl.M(20.0f)) {
-                w21 t = new e31(p11.a(cv1Var.getParentActivity()), cv1Var.Da).t(hl.T2(xd6.M0(2131748234, null)), null);
-                cv1Var.C1 = t;
-                t.j = 4000;
-                t.j();
-                qia.P(qia.Y0 - 1);
-            }
-            ra9 ra9Var = this.b;
-            ra9Var.requestLayout();
-            this.c.requestLayout();
-            ra9Var.getAdapter().f();
-            this.d.getSwipeBack().e(this.e[0]);
+    public static boolean a(z77 z77Var) {
+        if (z77Var != null && z77.B0(z77Var.k) == 1271266957) {
+            return true;
         }
+        return false;
+    }
+
+    public static ws2 b() {
+        return new ys2();
+    }
+
+    public static zs2 c() {
+        ?? ys2Var = new ys2();
+        ys2Var.e = -1.7976931348623157E308d;
+        ys2Var.f = Double.MAX_VALUE;
+        return ys2Var;
+    }
+
+    public static ct2 d() {
+        return new ys2();
+    }
+
+    public static float e(float f, float f2, float f3) {
+        return (gl.O(f) * f2) + f3;
+    }
+
+    public static float f(float f, float f2, float f3, float f4) {
+        return Math.max(f4, (f - f2) / f3);
+    }
+
+    public static float g(float f, float f2, float f3, float f4, float f5) {
+        return (((f * f2) + f3) * f4) + f5;
+    }
+
+    public static int h(int i, int i2, int i3, int i4) {
+        return ((i - i2) * i3) + i4;
+    }
+
+    public static int i(int i, int i2, Drawable drawable) {
+        return (drawable.getIntrinsicHeight() / i) + i2;
+    }
+
+    public static rua j(float f, float f2, float f3) {
+        rua ruaVar = new rua(f);
+        ruaVar.b(f2);
+        ruaVar.a(f3);
+        return ruaVar;
+    }
+
+    public static SharedPreferences k(StringBuilder sb, int i, Context context, int i2) {
+        sb.append(i);
+        return context.getSharedPreferences(sb.toString(), i2);
+    }
+
+    public static Integer l(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
+        arrayList.add(ue6.M0(i, null));
+        arrayList2.add(Integer.valueOf(i2));
+        return Integer.valueOf(i3);
+    }
+
+    public static Object m(int i, List list) {
+        return list.get(list.size() - i);
+    }
+
+    public static String n(int i, String str) {
+        return i + str;
+    }
+
+    public static void o(int i, String str, ArrayList arrayList) {
+        arrayList.add(cdc.u(ue6.M0(i, str)));
+    }
+
+    public static void p(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
+        arrayList.add(ue6.M0(i, null));
+        arrayList2.add(num);
+    }
+
+    public static void q(int i, HashMap hashMap, String str, int i2, String str2) {
+        hashMap.put(str, Integer.valueOf(i));
+        hashMap.put(str2, Integer.valueOf(i2));
+    }
+
+    public static void r(a4d a4dVar) {
+        rg9.a().getClass();
+        rg9.b(a4dVar);
+    }
+
+    public static void s(String str, String str2, String str3) {
+        xkd.f(str3, str + str2);
+    }
+
+    public static boolean t(String str) {
+        return new File(str).exists();
+    }
+
+    public static boolean u(TLRPC.TL_game tL_game) {
+        if (tL_game != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public static float v(float f, float f2, float f3, float f4) {
+        return f4 - ((f * f2) * f3);
+    }
+
+    public static int w(int i, int i2, Drawable drawable) {
+        return (drawable.getIntrinsicWidth() / i) + i2;
+    }
+
+    public static float x(float f, float f2, float f3, float f4) {
+        return Math.max(f4, f3 - (f / f2));
+    }
+
+    public static int y(int i, int i2, Drawable drawable) {
+        return i2 - (drawable.getIntrinsicHeight() / i);
+    }
+
+    public static float z(float f, float f2, float f3, float f4) {
+        return ((f - f2) / f3) + f4;
     }
 }

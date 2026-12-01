@@ -1,33 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class rba extends FrameLayout {
-    public final uba a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class rba implements Runnable {
+    public final byte a;
+    public final kca b;
+    public final TLRPC.TL_error c;
+    public final e d;
+    public final TLRPC.TL_messages_editMessage e;
 
-    public rba(uba ubaVar, Context context) {
-        super(context);
-        this.a = ubaVar;
+    public rba(kca kcaVar, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_messages_editMessage tL_messages_editMessage, byte b) {
+        this.a = b;
+        this.b = kcaVar;
+        this.c = tL_error;
+        this.d = eVar;
+        this.e = tL_messages_editMessage;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        uba ubaVar = this.a;
-        View contentView = ubaVar.getContentView();
-        contentView.getLocationInWindow(r3);
-        int[] iArr = {iArr[0] + ubaVar.E, iArr[1] + ubaVar.F};
-        int[] iArr2 = new int[2];
-        getLocationInWindow(iArr2);
-        if ((motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) && motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1] && motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-            motionEvent.offsetLocation(iArr2[0] - iArr[0], (hl.m + iArr2[1]) - iArr[1]);
-            return contentView.dispatchTouchEvent(motionEvent);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_messages_editMessage tL_messages_editMessage = this.e;
+        e eVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        kca kcaVar = this.b;
+        switch (b) {
+            case 0:
+                ij.c0(kcaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
+                return;
+            default:
+                ij.c0(kcaVar.currentAccount, tL_error, eVar, tL_messages_editMessage, new Object[0]);
+                return;
         }
-        if (!ubaVar.A && !ubaVar.D) {
-            ubaVar.D = true;
-            ubaVar.l(new pta[0]);
-        }
-        return true;
     }
 }

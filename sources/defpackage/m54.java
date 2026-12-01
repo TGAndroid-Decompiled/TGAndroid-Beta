@@ -1,19 +1,30 @@
 package defpackage;
-public final class m54 extends n54 {
-    public final kwb c;
+public interface m54 {
+    void A(o54 o54Var);
 
-    public m54(long j, kwb kwbVar) {
-        super(j);
-        this.c = kwbVar;
-    }
+    void B(boolean z);
 
-    @Override
-    public final void run() {
-        this.c.run();
-    }
+    void C();
 
-    @Override
-    public final String toString() {
-        return super.toString() + this.c;
-    }
+    void d(boolean z);
+
+    void e(boolean z);
+
+    void f();
+
+    void g();
+
+    boolean i(o54 o54Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(o54 o54Var);
+
+    void x();
 }

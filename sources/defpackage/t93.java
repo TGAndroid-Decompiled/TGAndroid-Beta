@@ -1,31 +1,35 @@
 package defpackage;
+public final class t93 extends xkb implements gu4 {
+    public dd9 a;
+    public byte b;
+    public Object c;
+    public final dd9 d;
+    public final u93 e;
+    public final Object f;
+    public final boolean h;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class t93 implements RequestDelegate {
-    public final byte a;
-    public final w93 b;
-
-    public t93(w93 w93Var, byte b) {
-        this.a = b;
-        this.b = w93Var;
+    public t93(dd9 dd9Var, u93 u93Var, Object obj, boolean z, dy2 dy2Var) {
+        super(2, dy2Var);
+        this.d = dd9Var;
+        this.e = u93Var;
+        this.f = obj;
+        this.h = z;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        w93 w93Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                w93Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new t93(w93Var, (byte) 1));
-                return;
-            default:
-                w93Var.getMessagesController().a3(true);
-                return;
-        }
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        t93 t93Var = new t93(this.d, this.e, this.f, this.h, dy2Var);
+        t93Var.c = obj;
+        return t93Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((t93) create((mf4) obj, (dy2) obj2)).invokeSuspend(gec.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t93.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

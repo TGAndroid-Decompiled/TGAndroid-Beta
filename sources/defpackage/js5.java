@@ -1,6 +1,9 @@
 package defpackage;
+public final class js5 extends sk0 {
+    public String g;
 
-import android.os.Bundle;
-public interface js5 {
-    boolean e(bj4 bj4Var, int i, Bundle bundle);
+    @Override
+    public final void a(yvd yvdVar) {
+        yvdVar.j(this);
+    }
 }

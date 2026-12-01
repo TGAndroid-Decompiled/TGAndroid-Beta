@@ -1,138 +1,72 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import android.view.animation.LinearInterpolator;
-public final class ync implements Runnable {
+import android.view.View;
+public final class ync implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final noc b;
+    public final Object b;
+    public final Object c;
 
-    public ync(noc nocVar, byte b) {
-        this.a = b;
-        this.b = nocVar;
+    public ync(View view, View view2) {
+        this.a = (byte) 1;
+        this.b = view;
+        this.c = view2;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        boolean z = true;
-        noc nocVar = this.b;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                nocVar.u0.b();
+                ((View) ((f7d) ((tm8) obj2).b).d.getParent()).invalidate();
                 return;
             case 1:
-                nocVar.u0.b();
+                View view = (View) obj;
+                View view2 = (View) obj2;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = 1.0f - floatValue;
+                view.setTranslationY(gl.M(8.0f) * f);
+                view.setAlpha(floatValue);
+                view2.setTranslationY((-gl.M(6.0f)) * floatValue);
+                view2.setAlpha(f);
                 return;
             case 2:
-                nocVar.u0.b();
-                return;
-            case 3:
-                vnc vncVar = nocVar.a0;
-                vncVar.d0 = false;
-                vncVar.invalidate();
-                return;
-            case 4:
-                nocVar.u0.b();
-                return;
-            case 5:
-                nocVar.q0 = nocVar.p0;
-                nocVar.y();
-                return;
-            case 6:
-                nocVar.s();
-                return;
-            case 7:
-                int[] iArr = new int[2];
-                nocVar.f0.getLocationOnScreen(iArr);
-                int i = iArr[0];
-                int i2 = iArr[1];
-                nocVar.e.getLocationOnScreen(iArr);
-                nocVar.e.setTranslationX(hl.M(42.0f) + (i - iArr[0]));
-                nocVar.e.setTranslationY(hl.M(44.0f) + (i2 - iArr[1]));
-                nocVar.h.getLocationOnScreen(iArr);
-                nocVar.h.setTranslationX(hl.M(42.0f) + (i - iArr[0]));
-                nocVar.h.setTranslationY(hl.M(44.0f) + (i2 - iArr[1]));
-                nocVar.f.getLocationOnScreen(iArr);
-                nocVar.f.setTranslationX(hl.M(42.0f) + (i - iArr[0]));
-                nocVar.f.setTranslationY(hl.M(44.0f) + (i2 - iArr[1]));
-                nocVar.n.getLocationOnScreen(iArr);
-                nocVar.n.setTranslationX((((nocVar.f0.getWidth() + i) - iArr[0]) - hl.M(49.0f)) - hl.M(60.0f));
-                nocVar.n.setTranslationY(hl.M(44.0f) + (i2 - iArr[1]));
-                nocVar.n.setAlpha(1.0f);
-                nocVar.e.setAlpha(1.0f);
-                nocVar.h.setAlpha(1.0f);
-                nocVar.f.setAlpha(1.0f);
-                nocVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                nocVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                nocVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                nocVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                return;
-            case 8:
-                nocVar.u0.b();
-                return;
-            case 9:
-                int i3 = qia.b1;
-                if (i3 < 2) {
-                    qia.b1 = i3 + 1;
-                    SharedPreferences.Editor edit = ef7.e1().edit();
-                    edit.putInt("callEncryptionHintDisplayedCount", qia.b1);
-                    edit.apply();
-                    nocVar.O0.setTranslationY(nocVar.O.getY() + hl.M(36.0f));
-                    nocVar.O0.w();
-                    return;
-                }
-                return;
-            case 10:
-                nocVar.u0.b();
-                return;
-            case 11:
-                nocVar.u0.setAlpha(1.0f);
-                nocVar.u0.invalidate();
-                ValueAnimator a = nocVar.a(true);
-                nocVar.I.setAlpha(0.0f);
-                nocVar.J.setAlpha(0.0f);
-                nocVar.O.setAlpha(0.0f);
-                nocVar.Y.setAlpha(0.0f);
-                nocVar.j0.setAlpha(0.0f);
-                nocVar.h0.setAlpha(0.0f);
-                nocVar.i0.setAlpha(0.0f);
-                nocVar.L.setAlpha(0.0f);
-                nocVar.M0.setAlpha(0.0f);
-                nocVar.Z.c0 = true;
-                hl.e3(new nnc(nocVar, a, (byte) 4), 32L);
-                return;
-            case 12:
-                nocVar.R0 = false;
-                arc arcVar = nocVar.N0;
-                if (arcVar == null || !arcVar.W) {
-                    z = false;
-                }
-                if (nocVar.z0 && nocVar.x0 && !nocVar.C0 && !z) {
-                    nocVar.K0 = System.currentTimeMillis();
-                    nocVar.r(false);
-                    nocVar.q0 = nocVar.p0;
-                    nocVar.y();
-                    return;
-                }
-                return;
-            case 13:
-                if (nocVar.p0 == 3) {
-                    nocVar.E.b(true, false);
-                    zqc zqcVar = nocVar.w;
-                    if (!zqcVar.S) {
-                        zqcVar.S = true;
+                zrc zrcVar = (zrc) obj2;
+                koc kocVar = (koc) obj;
+                kocVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                kocVar.c();
+                int i = kocVar.h;
+                if (((i >= 0 && i <= 2) || (i >= 180 && i <= 182)) && zrcVar.S) {
+                    zrcVar.R.pause();
+                    AnimatorSet animatorSet = zrcVar.Q;
+                    if (animatorSet != null) {
+                        animatorSet.pause();
                         return;
                     }
                     return;
                 }
                 return;
+            case 3:
+                ((ctc) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((a77) obj).invalidate();
+                return;
             default:
-                if (!nocVar.G0 && !nocVar.E0) {
-                    nocVar.g();
-                    return;
-                }
+                jtc jtcVar = (jtc) obj2;
+                int i2 = jtcVar.e;
+                jtcVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (jtcVar.c - i2)) + i2);
+                int i3 = jtcVar.f;
+                jtcVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (jtcVar.d - i3)) + i3);
+                ((wrc) obj).invalidate();
                 return;
         }
+    }
+
+    public ync(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 }

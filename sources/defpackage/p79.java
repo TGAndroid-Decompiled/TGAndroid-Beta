@@ -1,170 +1,141 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import androidx.recyclerview.widget.RecyclerView;
-public final class p79 extends kb9 {
-    public boolean a;
-    public boolean b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final w79 e;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class p79 extends FrameLayout {
+    public final rm4 a;
+    public final TextView b;
+    public final tc0 c;
+    public final ImageView d;
+    public final ne0 e;
+    public final int f;
+    public boolean h;
+    public final ArrayList n;
+    public final ArrayList r;
+    public final z77 s;
+    public int w;
+    public su2 x;
 
-    public p79(w79 w79Var) {
-        this.e = w79Var;
+    public p79(Context context, int i, z77 z77Var) {
+        super(context);
+        this.n = new ArrayList();
+        this.r = new ArrayList();
+        this.f = i;
+        this.s = z77Var;
+        rm4 rm4Var = new rm4(context, null);
+        this.a = rm4Var;
+        rm4Var.e(zsb.G8, zsb.i6, -1);
+        rm4Var.setViewType(13);
+        rm4Var.setIsSingleCell(false);
+        addView(rm4Var, rxe.c(-1.0f, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        xtb.X(textView, zsb.E8, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, rxe.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
+        tc0 tc0Var = new tc0(context, false);
+        this.c = tc0Var;
+        tc0Var.setStyle(11);
+        tc0Var.setAvatarsTextSize(gl.M(22.0f));
+        addView(tc0Var, rxe.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        addView(imageView, rxe.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
+        Drawable mutate = context.getDrawable(2131232331).mutate();
+        xtb.x(this, mutate, zsb.F8, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setImageDrawable(mutate);
+        imageView.setVisibility(8);
+        ne0 ne0Var = new ne0(context);
+        this.e = ne0Var;
+        addView(ne0Var, rxe.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
+        textView.setAlpha(0.0f);
+        tc0Var.setAlpha(0.0f);
+        setBackground(zsb.L0(false));
     }
 
-    public static ValueAnimator c(float f, float f2, yt2 yt2Var, Runnable runnable) {
-        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration(Math.abs(f2 - f) * 150.0f);
-        duration.addUpdateListener(new p18(yt2Var, (byte) 29));
-        duration.addListener(new sb8(runnable, (byte) 26));
-        duration.start();
-        return duration;
+    public final void a() {
+        int i = this.f;
+        fg7 s1 = fg7.s1(i);
+        TLRPC.TL_messages_getMessageReactionsList tL_messages_getMessageReactionsList = new TLRPC.TL_messages_getMessageReactionsList();
+        z77 z77Var = this.s;
+        tL_messages_getMessageReactionsList.peer = s1.j1(z77.B0(z77Var.k));
+        tL_messages_getMessageReactionsList.id = z77Var.e1();
+        tL_messages_getMessageReactionsList.limit = 3;
+        tL_messages_getMessageReactionsList.reaction = null;
+        tL_messages_getMessageReactionsList.offset = null;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReactionsList, new l45(this, (byte) 24), 64);
+    }
+
+    public List<o79> getSeenUsers() {
+        return this.n;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        float f;
-        w79 w79Var = this.e;
-        yf2 yf2Var = w79Var.a0;
-        boolean z2 = false;
-        if (yf2Var.K0() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        float f2 = 0.0f;
-        if (z != this.a) {
-            ValueAnimator valueAnimator = this.c;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            float f3 = w79Var.r;
-            if (z) {
-                f = 1.0f;
+    public final void onAttachedToWindow() {
+        long j;
+        super.onAttachedToWindow();
+        int i = this.f;
+        fg7 s1 = fg7.s1(i);
+        z77 z77Var = this.s;
+        TLRPC.Chat M0 = s1.M0(Long.valueOf(z77Var.x0()));
+        TLRPC.ChatFull N0 = s1.N0(z77Var.x0());
+        if (M0 != null && z77Var.O3() && z77Var.p4() && !z77Var.Y2() && !z77Var.n4() && !z77Var.m4() && !z77Var.k.media_unread && !z77Var.E4() && ConnectionsManager.getInstance(i).getCurrentTime() - z77Var.k.date < 604800 && ((ae2.n0(M0) || !ae2.T(M0)) && N0 != null && N0.participants_count <= fg7.s1(i).l4.W0.f() && !(z77Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
+            TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
+            tL_messages_getMessageReadParticipants.msg_id = z77Var.e1();
+            tL_messages_getMessageReadParticipants.peer = fg7.s1(i).j1(z77.B0(z77Var.k));
+            TLRPC.Peer peer = z77Var.k.from_id;
+            if (peer != null) {
+                j = peer.user_id;
             } else {
-                f = 0.0f;
+                j = 0;
             }
-            this.c = c(f3, f, new yt2(this) {
-                public final p79 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void accept(Object obj) {
-                    byte b = r2;
-                    p79 p79Var = this.b;
-                    Float f4 = (Float) obj;
-                    switch (b) {
-                        case 0:
-                            w79 w79Var2 = p79Var.e;
-                            Paint paint = w79Var2.h;
-                            float floatValue = f4.floatValue();
-                            w79Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            w79Var2.invalidate();
-                            return;
-                        default:
-                            w79 w79Var3 = p79Var.e;
-                            Paint paint2 = w79Var3.n;
-                            float floatValue2 = f4.floatValue();
-                            w79Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            w79Var3.invalidate();
-                            return;
-                    }
-                }
-            }, new Runnable(this) {
-                public final p79 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r2;
-                    p79 p79Var = this.b;
-                    switch (b) {
-                        case 0:
-                            p79Var.c = null;
-                            return;
-                        default:
-                            p79Var.d = null;
-                            return;
-                    }
-                }
-            });
-            this.a = z;
+            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new zb7(this, j, M0, (byte) 14), 64);
+            return;
         }
-        if (yf2Var.M0() != w79Var.b0.b() - 1) {
-            z2 = true;
+        a();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3 = this.w;
+        if (i3 > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
         }
-        if (z2 != this.b) {
-            ValueAnimator valueAnimator2 = this.d;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-            }
-            float f4 = w79Var.s;
-            if (z2) {
-                f2 = 1.0f;
-            }
-            this.d = c(f4, f2, new yt2(this) {
-                public final p79 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void accept(Object obj) {
-                    byte b = r2;
-                    p79 p79Var = this.b;
-                    Float f42 = (Float) obj;
-                    switch (b) {
-                        case 0:
-                            w79 w79Var2 = p79Var.e;
-                            Paint paint = w79Var2.h;
-                            float floatValue = f42.floatValue();
-                            w79Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            w79Var2.invalidate();
-                            return;
-                        default:
-                            w79 w79Var3 = p79Var.e;
-                            Paint paint2 = w79Var3.n;
-                            float floatValue2 = f42.floatValue();
-                            w79Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            w79Var3.invalidate();
-                            return;
-                    }
-                }
-            }, new Runnable(this) {
-                public final p79 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r2;
-                    p79 p79Var = this.b;
-                    switch (b) {
-                        case 0:
-                            p79Var.c = null;
-                            return;
-                        default:
-                            p79Var.d = null;
-                            return;
-                    }
-                }
-            });
-            this.b = z2;
+        rm4 rm4Var = this.a;
+        if (rm4Var.getVisibility() == 0) {
+            this.h = true;
+            rm4Var.setVisibility(8);
+            super.onMeasure(i, i2);
+            rm4Var.getLayoutParams().width = getMeasuredWidth();
+            rm4Var.setVisibility(0);
+            this.h = false;
+            super.onMeasure(i, i2);
+            return;
         }
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.h) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setSeenCallback(su2 su2Var) {
+        this.x = su2Var;
     }
 }

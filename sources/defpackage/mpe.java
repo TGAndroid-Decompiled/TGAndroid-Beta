@@ -1,17 +1,50 @@
 package defpackage;
-public final class mpe implements cu7 {
-    public static final mpe a = new Object();
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)));
+import java.util.Arrays;
+public final class mpe extends xpe {
+    public final String a;
+
+    public mpe(String str) {
+        this.a = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public final int compareTo(Object obj) {
+        xpe xpeVar = (xpe) obj;
+        int zza = xpeVar.zza();
+        int c = xpe.c((byte) 96);
+        if (c != zza) {
+            return c - xpeVar.zza();
         }
-        throw new ClassCastException();
+        String str = ((mpe) xpeVar).a;
+        int length = str.length();
+        String str2 = this.a;
+        if (str2.length() != length) {
+            return str2.length() - str.length();
+        }
+        return str2.compareTo(str);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || mpe.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((mpe) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(xpe.c((byte) 96)), this.a});
+    }
+
+    public final String toString() {
+        return m00.k(new StringBuilder("\""), this.a, "\"");
+    }
+
+    @Override
+    public final int zza() {
+        return xpe.c((byte) 96);
     }
 }

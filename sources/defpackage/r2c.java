@@ -1,54 +1,125 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class r2c implements rz1, qe7, qu7, ia9 {
-    public final r3c a;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+public final class r2c extends LinearLayout implements ssb {
+    public final vsb a;
+    public final ne0 b;
+    public final t96 c;
+    public final t96 d;
+    public int e;
+    public int f;
 
-    public r2c(r3c r3cVar) {
-        this.a = r3cVar;
+    public r2c(Context context, vsb vsbVar) {
+        super(context);
+        this.e = 90;
+        this.a = vsbVar;
+        setOrientation(1);
+        ne0 ne0Var = new ne0(context);
+        this.b = ne0Var;
+        ne0Var.getImageReceiver().N(1);
+        ne0Var.getImageReceiver().M(1);
+        ne0Var.setOnClickListener(new jxa(this, (byte) 21));
+        addView(ne0Var, rxe.t(90, 90, 17, 0, 9, 0, 9));
+        t96 t96Var = new t96(context, null);
+        this.c = t96Var;
+        t96Var.setTextSize(1, 20.0f);
+        t96Var.setGravity(17);
+        t96Var.setTypeface(gl.o());
+        t96Var.setTextAlignment(4);
+        addView(t96Var, rxe.t(-1, -2, 17, 48, 0, 48, 10));
+        t96 t96Var2 = new t96(context, null);
+        this.d = t96Var2;
+        t96Var2.setTextSize(1, 14.0f);
+        t96Var2.setGravity(17);
+        t96Var2.setTextAlignment(4);
+        addView(t96Var2, rxe.t(-1, -2, 17, 48, 0, 48, 17));
+        updateColors();
+    }
+
+    public final void a(CharSequence charSequence, CharSequence charSequence2) {
+        t96 t96Var = this.c;
+        t96Var.setText(charSequence);
+        t96Var.setVisibility(0);
+        t96 t96Var2 = this.d;
+        t96Var2.setText(charSequence2);
+        t96Var2.setMaxWidth(kj5.a(charSequence2, t96Var2.getPaint()));
+        t96Var2.requestLayout();
+        updateColors();
     }
 
     @Override
-    public final a7d O(View view, a7d a7dVar) {
-        int i = a7dVar.a.f(519).d;
-        r3c r3cVar = this.a;
-        r3cVar.h1 = i;
-        m3c m3cVar = r3cVar.s0;
-        if (m3cVar != null) {
-            m3cVar.setPadding(0, 0, 0, i);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(zsb.G6));
+        hashSet.add(Integer.valueOf(zsb.Xc));
+        hashSet.add(Integer.valueOf(zsb.B6));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setEmoji(int i) {
+        if (this.f != i) {
+            this.f = i;
+            o69 o69Var = new o69(i, gl.M(90.0f), gl.M(90.0f));
+            ne0 ne0Var = this.b;
+            ne0Var.setImageDrawable(o69Var);
+            ne0Var.getImageReceiver().M(2);
         }
-        s1c s1cVar = r3cVar.n;
-        if (s1cVar != null) {
-            ((TextView) s1cVar.d).setTranslationY((-r3cVar.h1) - r3cVar.g1);
+    }
+
+    public void setEmojiSize(int i) {
+        if (this.e != i) {
+            this.e = i;
+            updateColors();
         }
-        r3cVar.h.setTranslationY(((-r3cVar.Y0) - r3cVar.h1) - r3cVar.g1);
-        r3cVar.B0();
-        return a7d.b;
+    }
+
+    public void setEmojiStatic(int i) {
+        if (this.f != i) {
+            ne0 ne0Var = this.b;
+            ne0Var.b();
+            this.f = i;
+            ne0Var.setImageResource(i);
+        }
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.c.setVisibility(8);
+        t96 t96Var = this.d;
+        t96Var.setText(charSequence);
+        t96Var.setMaxWidth(kj5.a(charSequence, t96Var.getPaint()));
+        t96Var.requestLayout();
+        updateColors();
     }
 
     @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
-        return this.a.J0(tL_error);
-    }
-
-    @Override
-    public final void e(boolean z, boolean z2) {
-        r3c r3cVar = this.a;
-        r3cVar.V0.j(r3cVar.S0.b(), z, z2);
-    }
-
-    @Override
-    public final boolean mo20h(float f, float f2, int i, View view) {
-        return this.a.I0(view, f);
-    }
-
-    @Override
-    public final void g() {
-    }
-
-    @Override
-    public final void i(float f) {
+    public final void updateColors() {
+        int i;
+        int i2 = zsb.G6;
+        vsb vsbVar = this.a;
+        int v0 = zsb.v0(i2, vsbVar);
+        t96 t96Var = this.c;
+        t96Var.setTextColor(v0);
+        int i3 = zsb.Xc;
+        t96Var.setLinkTextColor(zsb.v0(i3, vsbVar));
+        if (t96Var.getVisibility() != 0) {
+            i2 = zsb.B6;
+        }
+        int v02 = zsb.v0(i2, vsbVar);
+        t96 t96Var2 = this.d;
+        t96Var2.setTextColor(v02);
+        t96Var2.setLinkTextColor(zsb.v0(i3, vsbVar));
+        int i4 = this.e;
+        if (t96Var.getVisibility() == 0) {
+            i = 0;
+        } else {
+            i = 9;
+        }
+        this.b.setLayoutParams(rxe.t(i4, i4, 17, 0, i, 0, 9));
     }
 }

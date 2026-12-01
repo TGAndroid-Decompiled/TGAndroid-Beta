@@ -1,99 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.Set;
 public final class c00 {
-    public final jjb a;
-    public final Handler b;
-    public n74 c;
-    public nz d;
-    public byte f;
-    public f00 h;
-    public float g = 1.0f;
-    public byte e = 0;
+    public static final c00 d;
+    public final int a;
+    public final int b;
+    public final as5 c;
 
-    public c00(Context context, Looper looper, n74 n74Var) {
-        this.a = g4f.a(new a00(context, (byte) 0));
-        this.c = n74Var;
-        this.b = new Handler(looper);
+    static {
+        c00 c00Var;
+        if (Build.VERSION.SDK_INT >= 33) {
+            ?? gr5Var = new gr5(4);
+            for (int i = 1; i <= 10; i++) {
+                gr5Var.c(Integer.valueOf(ghc.t(i)));
+            }
+            c00Var = new c00(2, gr5Var.g());
+        } else {
+            c00Var = new c00(2, 10);
+        }
+        d = c00Var;
     }
 
-    public final void a() {
-        byte b = this.e;
-        if (b != 1 && b != 0 && this.h != null) {
-            i00.a((AudioManager) this.a.get(), this.h);
+    public c00(int i, Set set) {
+        this.a = i;
+        as5 q = as5.q(set);
+        this.c = q;
+        vec n = q.n();
+        int i2 = 0;
+        while (n.hasNext()) {
+            i2 = Math.max(i2, Integer.bitCount(((Integer) n.next()).intValue()));
         }
+        this.b = i2;
     }
 
-    public final void b(int i) {
-        float f;
-        if (this.e != i) {
-            this.e = i;
-            if (i == 4) {
-                f = 0.2f;
-            } else {
-                f = 1.0f;
-            }
-            if (this.g != f) {
-                this.g = f;
-                n74 n74Var = this.c;
-                if (n74Var != null) {
-                    n74Var.h.h(34);
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof c00)) {
+            return false;
+        }
+        c00 c00Var = (c00) obj;
+        if (this.a == c00Var.a && this.b == c00Var.b && Objects.equals(this.c, c00Var.c)) {
+            return true;
+        }
+        return false;
     }
 
-    public final int c(int i, boolean z) {
-        byte b;
-        d00 d00Var;
-        boolean z2;
-        if (i != 1 && (b = this.f) == 1) {
-            byte b2 = this.e;
-            if (z) {
-                if (b2 != 2) {
-                    f00 f00Var = this.h;
-                    if (f00Var == null) {
-                        if (f00Var == null) {
-                            ?? obj = new Object();
-                            nz nzVar = nz.i;
-                            obj.a = b;
-                            d00Var = obj;
-                        } else {
-                            ?? obj2 = new Object();
-                            obj2.a = f00Var.a;
-                            d00Var = obj2;
-                        }
-                        nz nzVar2 = this.d;
-                        if (nzVar2 != null && nzVar2.a == 1) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        nzVar2.getClass();
-                        this.h = new f00(d00Var.a, new zz(this, (byte) 0), this.b, nzVar2, z2, true);
-                    }
-                    int i2 = i00.i((AudioManager) this.a.get(), this.h);
-                    if (i2 != 1 && i2 != 2) {
-                        b(1);
-                        return -1;
-                    }
-                    b(2);
-                    return 1;
-                }
-            } else if (b2 == 1) {
-                return -1;
-            } else {
-                if (b2 == 3) {
-                    return 0;
-                }
-            }
-            return 1;
+    public final int hashCode() {
+        int hashCode;
+        int i = ((this.a * 31) + this.b) * 31;
+        as5 as5Var = this.c;
+        if (as5Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = as5Var.hashCode();
         }
-        a();
-        b(0);
-        return 1;
+        return i + hashCode;
+    }
+
+    public final String toString() {
+        return "AudioProfile[format=" + this.a + ", maxChannelCount=" + this.b + ", channelMasks=" + this.c + "]";
+    }
+
+    public c00(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = null;
     }
 }

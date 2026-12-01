@@ -1,106 +1,123 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.util.Log;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Dictation.DictationAsr;
-public final class kn3 implements View.OnClickListener {
+public final class kn3 implements Runnable {
     public final byte a = 1;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public final float[] b;
+    public final un3 c;
+    public final s7c d;
+    public final boolean[] e;
 
-    public kn3(d51 d51Var, boolean z, int i, r61 r61Var, Runnable runnable, Context context, trb trbVar) {
-        this.d = d51Var;
-        this.b = z;
-        this.c = i;
-        this.e = r61Var;
-        this.f = runnable;
-        this.h = context;
-        this.n = trbVar;
+    public kn3(float[] fArr, un3 un3Var, s7c s7cVar, boolean[] zArr) {
+        this.b = fArr;
+        this.c = un3Var;
+        this.d = s7cVar;
+        this.e = zArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean z;
-        byte b = this.a;
-        boolean z2 = false;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        boolean z3 = this.b;
-        Object obj5 = this.d;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                on3 on3Var = (on3) obj5;
-                String str = (String) obj3;
-                String[] strArr = (String[]) obj2;
-                rx4 rx4Var = (rx4) obj;
-                on3Var.getClass();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                String j0 = DictationAsr.j0((an3) obj4, str);
-                int length = strArr.length;
-                int i = 0;
-                while (i < length) {
-                    String str2 = strArr[i];
-                    Context context = on3Var.h;
-                    String R = on3.R(str2);
-                    if (z3 && str2.equals(j0)) {
-                        z = true;
-                    } else {
-                        z = z2;
+                final boolean[] zArr = this.e;
+                final un3 un3Var = this.c;
+                final s7c s7cVar = this.d;
+                final float[] fArr = this.b;
+                sn3[] sn3VarArr = DictationAsr.a;
+                if (!zArr[0]) {
+                    if (un3Var == null) {
+                        z77 z77Var = s7cVar.b;
+                        Integer valueOf = Integer.valueOf(u7c.v(z77Var));
+                        int i = z77Var.K1;
+                        u7c.q(valueOf);
+                        u7c.T.remove(valueOf);
+                        u7c.U.remove(valueOf);
+                        HashMap hashMap = u7c.Q;
+                        if (hashMap != null) {
+                            hashMap.remove(valueOf);
+                        }
+                        if (r11.a) {
+                            zd4.b("local transcription of msg_id=" + z77Var.e1() + ": unknown language, no words");
+                        }
+                        TLRPC.Message message = z77Var.k;
+                        message.voiceTranscription = "";
+                        message.voiceTranscriptionWords = null;
+                        message.voiceTranscriptionLocal = true;
+                        message.voiceTranscriptionFinal = true;
+                        message.voiceTranscriptionOpen = true;
+                        message.voiceTranscriptionId = 0L;
+                        u7c.u(z77Var);
+                        kr7 f = kr7.f(i);
+                        Boolean bool = Boolean.TRUE;
+                        f.k(116, z77Var, null, null, bool, bool);
+                        return;
                     }
-                    arrayList.add(new k7(context, R, null, this.c, z));
-                    arrayList2.add(new nv2(on3Var, str, str2, (byte) 11));
-                    i++;
-                    z2 = false;
-                }
-                rx4Var.h(arrayList, arrayList2);
-                return;
-            default:
-                d51 d51Var = (d51) obj5;
-                r61 r61Var = (r61) obj4;
-                Runnable runnable = (Runnable) obj3;
-                Context context2 = (Context) obj2;
-                trb trbVar = (trb) obj;
-                d51Var.setLoading(true);
-                int i2 = this.c;
-                if (z3) {
-                    TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
-                    setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
-                    setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new n85(d51Var, r61Var, runnable, (byte) 13));
+                    sn3 sn3Var = (sn3) un3Var.b;
+                    final Runnable[] runnableArr = {null};
+                    if (!DictationAsr.B(sn3Var) && !DictationAsr.z(sn3Var) && !DictationAsr.Q(sn3Var)) {
+                        jc7 jc7Var = new jc7(runnableArr, zArr, un3Var, s7cVar, ho3.t(un3Var.u()), new long[2]);
+                        runnableArr[0] = jc7Var;
+                        DictationAsr.i(jc7Var);
+                    }
+                    DictationAsr.l0(sn3Var, false, new tn3() {
+                        @Override
+                        public final void a(boolean z) {
+                            Runnable[] runnableArr2 = runnableArr;
+                            s7c s7cVar2 = s7cVar;
+                            boolean[] zArr2 = zArr;
+                            un3 un3Var2 = un3Var;
+                            float[] fArr2 = fArr;
+                            sn3[] sn3VarArr2 = DictationAsr.a;
+                            Runnable runnable = runnableArr2[0];
+                            if (runnable != null) {
+                                DictationAsr.W(runnable);
+                                runnableArr2[0] = null;
+                                s7cVar2.b(false, null, 0L, 0L);
+                            }
+                            if (zArr2[0]) {
+                                return;
+                            }
+                            if (!z) {
+                                if (DictationAsr.Q((sn3) un3Var2.b)) {
+                                    HashMap hashMap2 = u7c.U;
+                                    Integer num = s7cVar2.a;
+                                    hashMap2.remove(num);
+                                    u7c.T.remove(num);
+                                    u7c.s(s7cVar2.b);
+                                    return;
+                                }
+                                s7cVar2.a(null, null, true);
+                                return;
+                            }
+                            new Thread(new kn3(fArr2, un3Var2, s7cVar2, zArr2), "DictationAsrFile").start();
+                        }
+                    });
                     return;
                 }
-                TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
-                TLRPC.GlobalPrivacySettings globalPrivacySettings = wv2.r(i2).Y;
-                setglobalprivacysettings.settings = globalPrivacySettings;
-                if (globalPrivacySettings == null) {
-                    globalPrivacySettings = new TLRPC.TL_globalPrivacySettings();
-                    setglobalprivacysettings.settings = globalPrivacySettings;
-                }
-                globalPrivacySettings.hide_read_marks = false;
-                ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new in0(context2, trbVar, d51Var, r61Var, runnable, (byte) 9));
                 return;
+            default:
+                float[] fArr2 = this.b;
+                un3 un3Var2 = this.c;
+                s7c s7cVar2 = this.d;
+                boolean[] zArr2 = this.e;
+                try {
+                    DictationAsr.g0(fArr2, un3Var2, s7cVar2, zArr2);
+                    return;
+                } catch (Throwable th) {
+                    Log.e("Dictation", "tinyasr: transcription failed", th);
+                    gl.d3(new jn3(zArr2, s7cVar2, (byte) 1));
+                    return;
+                }
         }
     }
 
-    public kn3(on3 on3Var, an3 an3Var, String str, String[] strArr, int i, boolean z, rx4 rx4Var) {
-        this.d = on3Var;
-        this.e = an3Var;
-        this.f = str;
-        this.h = strArr;
-        this.c = i;
-        this.b = z;
-        this.n = rx4Var;
+    public kn3(boolean[] zArr, un3 un3Var, s7c s7cVar, float[] fArr) {
+        this.e = zArr;
+        this.c = un3Var;
+        this.d = s7cVar;
+        this.b = fArr;
     }
 }

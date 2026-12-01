@@ -1,109 +1,61 @@
 package defpackage;
 
-import android.net.Uri;
-import android.util.Log;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URI;
-import org.json.JSONArray;
-import org.json.JSONTokener;
-public final class e7c extends Thread {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final ggc d;
+import java.util.Arrays;
+public final class e7c {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public final int a;
+    public final t6c b;
+    public final boolean c;
+    public final int[] d;
+    public final boolean[] e;
 
-    public e7c(String str, String str2, String str3, ggc ggcVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = ggcVar;
+    static {
+        String str = ghc.a;
+        f = "0";
+        g = "1";
+        h = "3";
+        i = "4";
     }
 
-    @Override
-    public final void run() {
-        HttpURLConnection httpURLConnection;
-        Integer num;
-        String str;
-        ggc ggcVar = this.d;
-        String str2 = this.c;
-        boolean z = false;
-        String str3 = null;
-        try {
-            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
-        } catch (Exception e) {
-            e = e;
-            httpURLConnection = null;
+    public e7c(t6c t6cVar, boolean z, int[] iArr, boolean[] zArr) {
+        boolean z2;
+        int i2 = t6cVar.a;
+        this.a = i2;
+        boolean z3 = false;
+        if (i2 == iArr.length && i2 == zArr.length) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        try {
-            httpURLConnection.setRequestMethod("GET");
-            httpURLConnection.setRequestProperty("User-Agent", p7c.R1[(int) Math.round(Math.random() * 5.0d)]);
-            httpURLConnection.setRequestProperty("Content-Type", "application/json");
-            StringBuilder sb = new StringBuilder();
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), nk1.a));
-            while (true) {
-                int read = bufferedReader.read();
-                if (read == -1) {
-                    break;
-                }
-                sb.append((char) read);
-            }
-            bufferedReader.close();
-            JSONArray jSONArray = new JSONArray(new JSONTokener(sb.toString()));
-            JSONArray jSONArray2 = jSONArray.getJSONArray(0);
-            try {
-                str = jSONArray.getString(2);
-            } catch (Exception unused) {
-                str = null;
-            }
-            if (str != null && str.contains("-")) {
-                str.substring(0, str.indexOf("-"));
-            }
-            String str4 = "";
-            for (int i = 0; i < jSONArray2.length(); i++) {
-                String string = jSONArray2.getJSONArray(i).getString(0);
-                if (string != null && !string.equals("null")) {
-                    str4 = str4 + string;
-                }
-            }
-            if (str2.length() > 0 && str2.charAt(0) == '\n') {
-                str4 = "\n" + str4;
-            }
-            hl.d3(new d7c(ggcVar, str4, (byte) 0));
-        } catch (Exception e2) {
-            e = e2;
-            try {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append("failed to translate a text ");
-                if (httpURLConnection != null) {
-                    num = Integer.valueOf(httpURLConnection.getResponseCode());
-                } else {
-                    num = null;
-                }
-                sb2.append(num);
-                sb2.append(" ");
-                if (httpURLConnection != null) {
-                    str3 = httpURLConnection.getResponseMessage();
-                }
-                sb2.append(str3);
-                Log.e("translate", sb2.toString());
-            } catch (IOException e3) {
-                e3.printStackTrace();
-            }
-            e.printStackTrace();
-            if (httpURLConnection != null) {
-                try {
-                    if (httpURLConnection.getResponseCode() == 429) {
-                        z = true;
-                    }
-                } catch (Exception unused2) {
-                    hl.d3(new y35(ggcVar, (byte) 7));
-                    return;
-                }
-            }
-            hl.d3(new x68((byte) 23, ggcVar, z));
+        u1f.f(z2);
+        this.b = t6cVar;
+        if (z && i2 > 1) {
+            z3 = true;
         }
+        this.c = z3;
+        this.d = (int[]) iArr.clone();
+        this.e = (boolean[]) zArr.clone();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && e7c.class == obj.getClass()) {
+                e7c e7cVar = (e7c) obj;
+                if (this.c == e7cVar.c && this.b.equals(e7cVar.b) && Arrays.equals(this.d, e7cVar.d) && Arrays.equals(this.e, e7cVar.e)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = Arrays.hashCode(this.d);
+        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
     }
 }

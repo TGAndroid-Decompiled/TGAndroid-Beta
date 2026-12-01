@@ -1,15 +1,48 @@
 package defpackage;
-public final class tf9 implements ngc {
+public final class tf9 implements Runnable {
     public final byte a;
-    public final eh9 b;
+    public final boolean[] b;
+    public final phc c;
 
-    public tf9(eh9 eh9Var, byte b) {
-        this.a = b;
-        this.b = eh9Var;
+    public tf9(f2b f2bVar, boolean[] zArr, phc phcVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = phcVar;
     }
 
     @Override
-    public final void a(java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tf9.a(java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        phc phcVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0] && phcVar != null) {
+                    zArr[0] = true;
+                    phcVar.a(Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0] && phcVar != null) {
+                    zArr[0] = true;
+                    phcVar.a(Boolean.TRUE);
+                }
+                gl.e3(new wj6((byte) 19), 220L);
+                return;
+            default:
+                if (!zArr[0] && phcVar != null) {
+                    phcVar.a("cancelled");
+                    zArr[0] = true;
+                    return;
+                }
+                return;
+        }
+    }
+
+    public tf9(byte b, phc phcVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = phcVar;
     }
 }

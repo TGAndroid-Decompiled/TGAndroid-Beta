@@ -1,7 +1,14 @@
 package defpackage;
+public abstract class tof {
+    public static final sof a = new Object();
+    public static final sof b;
 
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class tof extends Binder implements uof, IInterface {
-    public static final int a = 0;
+    static {
+        sof sofVar = null;
+        try {
+            sofVar = (sof) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        b = sofVar;
+    }
 }

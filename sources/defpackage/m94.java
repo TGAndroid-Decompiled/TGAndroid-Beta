@@ -1,32 +1,10 @@
 package defpackage;
+public interface m94 {
+    public static final ncf v = new ncf((byte) 19);
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
-public final class m94 extends AnimatorListenerAdapter {
-    public final o94 a;
+    void B();
 
-    public m94(o94 o94Var) {
-        this.a = o94Var;
-    }
+    x6c c0(int i, int i2);
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        o94 o94Var = this.a;
-        zn8 zn8Var = o94Var.n;
-        TextView textView = o94Var.h;
-        jz8 jz8Var = o94Var.f;
-        if (o94Var.x) {
-            jz8Var.setVisibility(4);
-            textView.setVisibility(4);
-            zn8Var.setVisibility(0);
-            return;
-        }
-        if (o94Var.w) {
-            jz8Var.setVisibility(4);
-        } else {
-            textView.setVisibility(4);
-        }
-        zn8Var.setVisibility(8);
-    }
+    void f0(q3a q3aVar);
 }

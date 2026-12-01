@@ -1,37 +1,6 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-public final class ohc extends Drawable.ConstantState {
-    public int a;
-    public nhc b;
-    public ColorStateList c;
-    public PorterDuff.Mode d;
-    public boolean e;
-    public Bitmap f;
-    public ColorStateList g;
-    public PorterDuff.Mode h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public Paint l;
-
-    @Override
-    public int getChangingConfigurations() {
-        return this.a;
-    }
-
-    @Override
-    public final Drawable newDrawable() {
-        return new qhc(this);
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources) {
-        return new qhc(this);
-    }
+import android.view.View;
+public interface ohc {
+    Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2);
 }

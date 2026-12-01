@@ -1,26 +1,44 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class n62 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final h72 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.TextView;
+public final class n62 extends TextView {
+    public float a;
+    public boolean b;
+    public final Paint c;
 
-    public n62(h72 h72Var, byte b) {
-        this.a = b;
-        this.b = h72Var;
+    public n62(Context context, Paint paint) {
+        super(context);
+        this.c = paint;
+        this.a = 0.0f;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h72 h72Var = this.b;
-        switch (b) {
-            case 0:
-                h72Var.F.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                h72Var.F.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final void onDraw(Canvas canvas) {
+        int i = (int) ((this.a * 130.0f) + 125.0f);
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        boolean z = this.b;
+        float f = this.a;
+        if (!z) {
+            float f2 = f - 0.026666667f;
+            this.a = f2;
+            if (f2 <= 0.0f) {
+                this.a = 0.0f;
+                this.b = true;
+            }
+        } else {
+            float f3 = f + 0.026666667f;
+            this.a = f3;
+            if (f3 >= 1.0f) {
+                this.a = 1.0f;
+                this.b = false;
+            }
         }
+        super.onDraw(canvas);
+        canvas.drawCircle(gl.M(14.0f), getMeasuredHeight() / 2, gl.M(4.0f), paint);
+        invalidate();
     }
 }

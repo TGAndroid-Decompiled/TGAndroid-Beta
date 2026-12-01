@@ -1,10 +1,6 @@
 package defpackage;
+public @interface c19 {
+    b19 intEncoding() default b19.a;
 
-import android.graphics.Canvas;
-public final class c19 extends f2a {
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        invalidate();
-    }
+    int tag();
 }

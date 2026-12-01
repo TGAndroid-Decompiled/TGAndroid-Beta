@@ -1,36 +1,19 @@
 package defpackage;
 
-import java.util.Arrays;
+import java.util.concurrent.Executor;
 public final class tlf {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+    public static final tlf d = new tlf();
+    public final Runnable a;
+    public final Executor b;
+    public tlf c;
 
-    public tlf(km2 km2Var) {
-        this.a = (Boolean) km2Var.b;
-        this.b = (Boolean) km2Var.c;
-        this.c = (Boolean) km2Var.d;
-        this.d = (Boolean) km2Var.e;
-        this.e = (Boolean) km2Var.f;
+    public tlf() {
+        this.a = null;
+        this.b = null;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof tlf)) {
-            return false;
-        }
-        tlf tlfVar = (tlf) obj;
-        if (nze.a(this.a, tlfVar.a) && nze.a(this.b, tlfVar.b) && nze.a(this.c, tlfVar.c) && nze.a(this.d, tlfVar.d) && nze.a(this.e, tlfVar.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+    public tlf(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

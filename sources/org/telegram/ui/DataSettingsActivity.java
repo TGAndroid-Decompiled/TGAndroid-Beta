@@ -33,8 +33,8 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     public boolean W;
     public boolean X;
     public long Y;
-    public s20 a;
-    public fu b;
+    public c30 a;
+    public eu b;
     public ArrayList c;
     private int clearDraftsRow;
     public int d;
@@ -66,65 +66,65 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xrb.B6));
-        hashSet.add(Integer.valueOf(xrb.z6));
-        hashSet.add(Integer.valueOf(xrb.G6));
-        hashSet.add(Integer.valueOf(xrb.L6));
-        hashSet.add(Integer.valueOf(xrb.I6));
-        hashSet.add(Integer.valueOf(xrb.d7));
-        hashSet.add(Integer.valueOf(xrb.i6));
-        hashSet.add(Integer.valueOf(xrb.t8));
-        hashSet.add(Integer.valueOf(xrb.A8));
-        hashSet.add(Integer.valueOf(xrb.v8));
-        hashSet.add(Integer.valueOf(xrb.s8));
+        hashSet.add(Integer.valueOf(zsb.B6));
+        hashSet.add(Integer.valueOf(zsb.z6));
+        hashSet.add(Integer.valueOf(zsb.G6));
+        hashSet.add(Integer.valueOf(zsb.L6));
+        hashSet.add(Integer.valueOf(zsb.I6));
+        hashSet.add(Integer.valueOf(zsb.d7));
+        hashSet.add(Integer.valueOf(zsb.i6));
+        hashSet.add(Integer.valueOf(zsb.t8));
+        hashSet.add(Integer.valueOf(zsb.A8));
+        hashSet.add(Integer.valueOf(zsb.v8));
+        hashSet.add(Integer.valueOf(zsb.s8));
     }
 
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(xd6.M0(2131751634, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ug2(this, (byte) 10));
-        zm5 zm5Var = this.parentLayout;
-        if (zm5Var != null && ((ActionBarLayout) zm5Var).U0) {
+        this.simpleActionBar.setTitle(ue6.M0(2131751634, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 9));
+        wn5 wn5Var = this.parentLayout;
+        if (wn5Var != null && ((ActionBarLayout) wn5Var).U0) {
             this.simpleActionBar.setBackButtonImage(2131231247);
         }
-        this.a = new s20(this, context, (byte) 3);
+        this.a = new c30(this, context, (byte) 3);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        fu fuVar = new fu((byte) 14, context, this);
-        this.b = fuVar;
-        fuVar.u1();
+        eu euVar = new eu((byte) 14, context, this);
+        this.b = euVar;
+        euVar.x1();
         this.b.setVerticalScrollBarEnabled(false);
-        this.b.setLayoutManager(new e76(1, false));
-        frameLayout.addView(this.b, rwe.e(-1, -1, 51));
+        this.b.setLayoutManager(new a86(1, false));
+        frameLayout.addView(this.b, rxe.e(-1, -1, 51));
         this.b.setAdapter(this.a);
         this.b.setSectionsDrawBackground(true);
-        this.b.setOnItemClickListener(new x72(this, context, (byte) 18));
-        lc3 lc3Var = new lc3();
-        lc3Var.n(350L);
-        lc3Var.o(v43.h);
-        lc3Var.C = false;
-        lc3Var.m = false;
-        this.b.setItemAnimator(lc3Var);
+        this.b.setOnItemClickListener(new r82(this, context, (byte) 18));
+        fd3 fd3Var = new fd3();
+        fd3Var.n(350L);
+        fd3Var.o(q53.h);
+        fd3Var.C = false;
+        fd3Var.m = false;
+        this.b.setItemAnimator(fd3Var);
         return this.fragmentView;
     }
 
     @Override
-    public final ra9 getListViewForSimpleGlass() {
+    public final qb9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new xsb(this.b, 16, new Class[]{oqb.class, tob.class, oh5.class, wr7.class}, (Paint) null, (Drawable[]) null, (wsb) null, xrb.d6));
-        int i = xrb.M6;
-        arrayList.add(new xsb(this.b, 0, new Class[]{wr7.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, i));
-        int i2 = xrb.N6;
-        arrayList.add(new xsb(this.b, 0, new Class[]{wr7.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, i2));
-        arrayList.add(new xsb(this.b, 0, new Class[]{tob.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, i));
-        arrayList.add(new xsb(this.b, 0, new Class[]{tob.class}, new String[]{"checkBox"}, (Drawable[]) null, (wsb) null, i2));
+        arrayList.add(new ztb(this.b, 16, new Class[]{qrb.class, wpb.class, li5.class, ws7.class}, (Paint) null, (Drawable[]) null, (ytb) null, zsb.d6));
+        int i = zsb.M6;
+        arrayList.add(new ztb(this.b, 0, new Class[]{ws7.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i));
+        int i2 = zsb.N6;
+        arrayList.add(new ztb(this.b, 0, new Class[]{ws7.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i2));
+        arrayList.add(new ztb(this.b, 0, new Class[]{wpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i));
+        arrayList.add(new ztb(this.b, 0, new Class[]{wpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i2));
         return arrayList;
     }
 
@@ -135,13 +135,13 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
 
     @Override
     public final void onDialogDismiss(Dialog dialog) {
-        yq3.q(this.currentAccount).g();
+        sr3.q(this.currentAccount).g();
     }
 
     @Override
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        yq3.q(this.currentAccount).s(true);
+        sr3.q(this.currentAccount).s(true);
         s0(true);
         return true;
     }
@@ -149,23 +149,23 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        a71.i0 = true;
+        l71.i0 = true;
     }
 
     @Override
     public final void onResume() {
         super.onResume();
-        n73 n73Var = new n73(this, (byte) 1);
-        hl.e3(n73Var, 100L);
-        a71.c0(new n8c(this, n73Var, System.currentTimeMillis(), (byte) 1));
+        h83 h83Var = new h83(this, (byte) 1);
+        gl.e3(h83Var, 100L);
+        l71.c0(new p9c(this, h83Var, System.currentTimeMillis(), (byte) 1));
         if (this.b != null && this.a != null) {
             for (int i = 0; i < this.b.getChildCount(); i++) {
                 View childAt = this.b.getChildAt(i);
-                ub9 U = this.b.U(childAt);
+                vc9 U = this.b.U(childAt);
                 if (U != null) {
-                    s20 s20Var = this.a;
+                    c30 c30Var = this.a;
                     this.b.getClass();
-                    s20Var.t(U, RecyclerView.S(childAt));
+                    c30Var.t(U, RecyclerView.S(childAt));
                 }
             }
         }
@@ -173,39 +173,39 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     }
 
     public final void p0() {
-        xq3 xq3Var;
-        xq3 xq3Var2;
+        rr3 rr3Var;
+        rr3 rr3Var2;
         String str;
-        SharedPreferences.Editor edit = ef7.s1(this.currentAccount).Y3.edit();
+        SharedPreferences.Editor edit = fg7.s1(this.currentAccount).Y3.edit();
         for (int i = 0; i < 3; i++) {
             int i2 = this.currentAccount;
             if (i == 0) {
-                xq3Var = yq3.q(i2).N;
-                xq3Var2 = yq3.q(this.currentAccount).L;
+                rr3Var = sr3.q(i2).N;
+                rr3Var2 = sr3.q(this.currentAccount).L;
                 str = "mobilePreset";
             } else if (i == 1) {
-                xq3Var = yq3.q(i2).O;
-                xq3Var2 = yq3.q(this.currentAccount).M;
+                rr3Var = sr3.q(i2).O;
+                rr3Var2 = sr3.q(this.currentAccount).M;
                 str = "wifiPreset";
             } else {
-                xq3Var = yq3.q(i2).P;
-                xq3Var2 = yq3.q(this.currentAccount).K;
+                rr3Var = sr3.q(i2).P;
+                rr3Var2 = sr3.q(this.currentAccount).K;
                 str = "roamingPreset";
             }
-            xq3Var.c(xq3Var2);
-            xq3Var.g = xq3Var2.b();
-            yq3.q(this.currentAccount).Q = 3;
+            rr3Var.c(rr3Var2);
+            rr3Var.g = rr3Var2.b();
+            sr3.q(this.currentAccount).Q = 3;
             edit.putInt("currentMobilePreset", 3);
-            yq3.q(this.currentAccount).R = 3;
+            sr3.q(this.currentAccount).R = 3;
             edit.putInt("currentWifiPreset", 3);
-            yq3.q(this.currentAccount).S = 3;
+            sr3.q(this.currentAccount).S = 3;
             edit.putInt("currentRoamingPreset", 3);
-            edit.putString(str, xq3Var.toString());
+            edit.putString(str, rr3Var.toString());
         }
         edit.commit();
-        yq3.q(this.currentAccount).g();
+        sr3.q(this.currentAccount).g();
         for (int i3 = 0; i3 < 3; i3++) {
-            yq3.q(this.currentAccount).w(i3);
+            sr3.q(this.currentAccount).w(i3);
         }
         this.a.l(this.e, 4);
         s0(false);
@@ -218,7 +218,7 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     public final void r0(int i) {
         if (this.b != null && this.a != null) {
             for (int i2 = 0; i2 < this.b.getChildCount(); i2++) {
-                ub9 U = this.b.U(this.b.getChildAt(i2));
+                vc9 U = this.b.U(this.b.getChildAt(i2));
                 if (U != null && U.b() == i) {
                     this.a.t(U, i);
                     return;
@@ -234,7 +234,7 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
         this.U = 3;
         this.w = 2;
         this.n = -1;
-        ArrayList d1 = hl.d1();
+        ArrayList d1 = gl.d1();
         this.c = d1;
         if (d1.size() > 1) {
             int i2 = this.U;
@@ -248,11 +248,11 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
         this.h = i3 + 3;
         this.U = i3 + 5;
         this.f = i3 + 4;
-        yq3 downloadController = getDownloadController();
-        xq3 xq3Var = downloadController.K;
-        xq3 xq3Var2 = downloadController.M;
-        xq3 xq3Var3 = downloadController.L;
-        if (xq3Var.a(downloadController.o()) && downloadController.K.b() == downloadController.P.g && xq3Var3.a(downloadController.n()) && xq3Var3.b() == downloadController.N.g && xq3Var2.a(downloadController.p()) && xq3Var2.b() == downloadController.O.g) {
+        sr3 downloadController = getDownloadController();
+        rr3 rr3Var = downloadController.K;
+        rr3 rr3Var2 = downloadController.M;
+        rr3 rr3Var3 = downloadController.L;
+        if (rr3Var.a(downloadController.o()) && downloadController.K.b() == downloadController.P.g && rr3Var3.a(downloadController.n()) && rr3Var3.b() == downloadController.N.g && rr3Var2.a(downloadController.p()) && rr3Var2.b() == downloadController.O.g) {
             z2 = true;
         } else {
             z2 = false;
@@ -265,17 +265,17 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
             this.U = i + 1;
         }
         this.resetDownloadRow = i;
-        s20 s20Var = this.a;
-        if (s20Var != null && !z) {
+        c30 c30Var = this.a;
+        if (c30Var != null && !z) {
             if (i4 < 0) {
                 if (i >= 0) {
-                    s20Var.g(this.f);
+                    c30Var.g(this.f);
                     this.a.i(this.resetDownloadRow);
                 }
                 z = true;
             } else {
                 if (i < 0) {
-                    s20Var.g(this.f);
+                    c30Var.g(this.f);
                     this.a.s(i4);
                 }
                 z = true;
@@ -292,7 +292,7 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
         int i6 = i5 + 8;
         this.U = i6;
         this.E = i5 + 7;
-        boolean z3 = g11.a;
+        boolean z3 = r11.a;
         this.H = i6;
         this.G = i5 + 9;
         this.I = i5 + 10;
@@ -306,9 +306,9 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
         this.clearDraftsRow = i5 + 17;
         this.U = i5 + 19;
         this.R = i5 + 18;
-        s20 s20Var2 = this.a;
-        if (s20Var2 != null && z) {
-            s20Var2.f();
+        c30 c30Var2 = this.a;
+        if (c30Var2 != null && z) {
+            c30Var2.f();
         }
     }
 

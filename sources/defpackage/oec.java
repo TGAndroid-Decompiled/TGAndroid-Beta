@@ -1,126 +1,104 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
 import android.view.View;
-import android.widget.TextView;
-public final class oec extends ReplacementSpan {
-    public View a;
-    public float d;
-    public boolean e;
-    public long f;
-    public boolean n;
-    public boolean r;
-    public int b = 1;
-    public int c = 2;
-    public final v43 h = new v43(0.0f, 0.5f, 0.5f, 1.0f);
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class oec extends w84 {
+    public final byte X;
+    public final Object Y;
 
-    public static CharSequence a(TextView textView, String str) {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = null;
-        int i3 = 0;
-        while (i3 < str.length()) {
-            if (str.charAt(i3) == 8230) {
-                i2 = 1;
-            } else {
-                i2 = (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') ? 3 : 3;
-                i3++;
-            }
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = new SpannableStringBuilder(str);
-            }
-            oec oecVar = new oec();
-            oecVar.a = textView;
-            oecVar.n = false;
-            spannableStringBuilder.setSpan(oecVar, i3, i3 + i2, 33);
-            i3 += i2 - 1;
-            i3++;
-        }
-        if (spannableStringBuilder == null) {
-            return str;
-        }
-        return spannableStringBuilder;
-    }
-
-    public final void b(fl1 fl1Var) {
-        this.a = fl1Var;
-        this.n = false;
+    public oec() {
+        super(100, false);
+        this.X = (byte) 2;
+        this.Y = new Object();
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        float f3;
-        float f4;
-        float y;
-        TextPaint textPaint = (TextPaint) paint;
-        float measureText = paint.measureText("…") / 3.0f;
-        if (this.r) {
-            f2 = textPaint.getFontMetrics().ascent;
-        } else {
-            f2 = textPaint.getFontMetrics().top;
+    public final mra B1(int i) {
+        switch (this.X) {
+            case 2:
+                mra mraVar = (mra) this.Y;
+                mraVar.b = 100.0f;
+                mraVar.a = 100.0f;
+                return mraVar;
+            default:
+                return super.B1(i);
         }
-        float f5 = -f2;
-        float f6 = textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top;
-        if (this.n) {
-            f3 = 0.05f;
-        } else {
-            f3 = 0.0365f;
-        }
-        float f7 = f6 * f3;
-        float f8 = f5 - f7;
-        if (this.e) {
-            if (System.currentTimeMillis() - this.f > 1000) {
-                this.e = false;
-            }
-        } else {
-            float f9 = this.d + 0.053333335f;
-            this.d = f9;
-            if (f9 > 1.0f) {
-                this.d = 0.0f;
-                int i6 = this.b - 1;
-                this.b = i6;
-                this.c--;
-                if (i6 < 0) {
-                    this.b = 1;
-                    this.c = 2;
-                    this.e = true;
-                    this.f = System.currentTimeMillis();
-                }
-            }
-        }
-        for (int i7 = 0; i7 < 3; i7++) {
-            float f10 = measureText / 2.0f;
-            float f11 = (i7 * measureText) + f + f10;
-            if (i7 == this.b) {
-                f11 = hl.S1(f11, ls2.i(measureText, i7 + 1, f, f10), this.d);
-                float f12 = this.d;
-                if (f12 < 0.5f) {
-                    y = f12 / 0.5f;
+    }
+
+    @Override
+    public final void S(qi2 qi2Var, sc9 sc9Var, View view, v4 v4Var) {
+        l25 l25Var;
+        switch (this.X) {
+            case 2:
+                super.S(qi2Var, sc9Var, view, v4Var);
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+                if (collectionItemInfo != null) {
+                    l25Var = new l25(collectionItemInfo);
                 } else {
-                    y = se4.y(f12, 0.5f, 0.5f, 1.0f);
+                    l25Var = null;
                 }
-                f4 = hl.S1(f8, f8 - f10, this.h.getInterpolation(y));
-            } else {
-                if (i7 == this.c) {
-                    f11 = hl.S1(f11, ls2.i(measureText, i7 - 1, f, f10), this.d);
+                if (l25Var != null) {
+                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) l25Var.a;
+                    if (collectionItemInfo2.isHeading()) {
+                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
+                        return;
+                    }
+                    return;
                 }
-                f4 = f8;
-            }
-            canvas.drawCircle(f11, f4, f7, paint);
-        }
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
+                return;
+            default:
+                super.S(qi2Var, sc9Var, view, v4Var);
+                return;
         }
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) paint.measureText("…");
+    public final int V0(sc9 sc9Var) {
+        byte b = this.X;
+        Object obj = this.Y;
+        switch (b) {
+            case 0:
+                if (((qec) obj).i3) {
+                    return gl.q.y;
+                }
+                return super.V0(sc9Var);
+            case 1:
+                if (((qec) obj).i3) {
+                    return gl.q.y;
+                }
+                return super.V0(sc9Var);
+            default:
+                return super.V0(sc9Var);
+        }
+    }
+
+    @Override
+    public final void y0(sc9 sc9Var, int[] iArr) {
+        switch (this.X) {
+            case 2:
+                super.y0(sc9Var, iArr);
+                iArr[1] = Math.max(iArr[1], goa.a(1) << 1);
+                return;
+            default:
+                super.y0(sc9Var, iArr);
+                return;
+        }
+    }
+
+    @Override
+    public final int z() {
+        switch (this.X) {
+            case 2:
+                return 0;
+            default:
+                return super.z();
+        }
+    }
+
+    public oec(qec qecVar, int i, byte b) {
+        super(i, false);
+        this.X = b;
+        this.Y = qecVar;
     }
 }

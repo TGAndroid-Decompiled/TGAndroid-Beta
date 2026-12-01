@@ -1,44 +1,45 @@
 package defpackage;
+public abstract class yof implements Cloneable {
+    public final zof a;
+    public zof b;
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class yof extends c4 {
-    public static final Parcelable.Creator<yof> CREATOR = new i9f((byte) 29);
-    public final ArrayList a;
-    public final float[] b;
-    public final Bitmap c;
-    public final ArrayList d;
-
-    public yof(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = fArr;
-        this.c = bitmap;
-        this.d = arrayList2;
+    public yof(zof zofVar) {
+        this.a = zofVar;
+        if (!zofVar.g()) {
+            this.b = (zof) zofVar.h(4, null);
+        } else {
+            te6.j("Default instance must be immutable.");
+            throw null;
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.p(parcel, 1, this.a);
-        float[] fArr = this.b;
-        if (fArr != null) {
-            int r2 = u2f.r(parcel, 2);
-            parcel.writeFloatArray(fArr);
-            u2f.s(parcel, r2);
+    public final defpackage.zof a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yof.a():zof");
+    }
+
+    public final zof b() {
+        boolean g = this.b.g();
+        zof zofVar = this.b;
+        if (!g) {
+            return zofVar;
         }
-        u2f.k(parcel, 3, this.c, i);
-        ArrayList arrayList = this.d;
-        if (arrayList != null) {
-            int r3 = u2f.r(parcel, 4);
-            int size = arrayList.size();
-            parcel.writeInt(size);
-            for (int i2 = 0; i2 < size; i2++) {
-                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
-            }
-            u2f.s(parcel, r3);
+        zofVar.getClass();
+        uqf.c.a(zofVar.getClass()).a(zofVar);
+        zofVar.d();
+        return this.b;
+    }
+
+    public final void c() {
+        if (!this.b.g()) {
+            zof zofVar = (zof) this.a.h(4, null);
+            uqf.c.a(zofVar.getClass()).c(zofVar, this.b);
+            this.b = zofVar;
         }
-        u2f.s(parcel, r);
+    }
+
+    public final Object clone() {
+        yof yofVar = (yof) this.a.h(5, null);
+        yofVar.b = b();
+        return yofVar;
     }
 }

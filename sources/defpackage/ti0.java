@@ -1,58 +1,57 @@
 package defpackage;
-public final class ti0 implements fu7 {
-    public final byte a;
-    public final bj0 b;
 
-    public ti0(bj0 bj0Var, byte b) {
-        this.a = b;
-        this.b = bj0Var;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Iterator;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+public abstract class ti0 {
+    public static void a(HashMap hashMap) {
+        if (!hashMap.isEmpty()) {
+            return;
+        }
+        try {
+            InputStream open = a.b.getAssets().open("currencies.json");
+            String str = ghc.a;
+            JSONObject jSONObject = new JSONObject(new String(v51.b(open), zk1.a));
+            Iterator<String> keys = jSONObject.keys();
+            while (keys.hasNext()) {
+                String next = keys.next();
+                hashMap.put(next, Integer.valueOf(jSONObject.optJSONObject(next).optInt("exp")));
+            }
+            open.close();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 
-    @Override
-    public final void d1(Object obj) {
-        byte b = this.a;
-        String str = null;
-        bj0 bj0Var = this.b;
-        switch (b) {
-            case 0:
-                gj0 gj0Var = (gj0) obj;
-                if (gj0Var != null) {
-                    bj0Var.W(gj0Var);
-                    mj0 mj0Var = bj0Var.m0;
-                    cm7 cm7Var = mj0Var.p;
-                    if (cm7Var == null) {
-                        cm7Var = new cm7();
-                        mj0Var.p = cm7Var;
-                    }
-                    mj0.f(cm7Var, null);
-                    return;
-                }
-                return;
-            default:
-                if (((Boolean) obj).booleanValue()) {
-                    if (bj0Var.R()) {
-                        bj0Var.T();
-                    } else {
-                        mj0 mj0Var2 = bj0Var.m0;
-                        String str2 = mj0Var2.i;
-                        if (str2 != null) {
-                            str = str2;
-                        } else {
-                            ij0 ij0Var = mj0Var2.d;
-                            if (ij0Var != null && (str = ij0Var.c) == null) {
-                                str = "";
-                            }
-                        }
-                        if (str == null) {
-                            str = bj0Var.q(2131689578);
-                        }
-                        bj0Var.U(13, str);
-                        bj0Var.O(2);
-                    }
-                    bj0Var.m0.e(false);
-                    return;
-                }
-                return;
+    public static TLRPC.InputStorePaymentPurpose b(String str) {
+        zd4.b("BillingUtilities.getPurpose " + str);
+        SerializedData serializedData = new SerializedData(Utilities.v(str));
+        si0 a = si0.a(serializedData.readInt32(true), serializedData);
+        serializedData.cleanup();
+        if (a.c != null) {
+            zd4.b("BillingUtilities.getPurpose: got purpose from received obfuscated profile id");
+            return a.c;
         }
+        SerializedData serializedData2 = new SerializedData(8);
+        serializedData2.writeInt64(a.b);
+        String f = Utilities.f(serializedData2.toByteArray());
+        serializedData2.cleanup();
+        zd4.b("BillingUtilities.getPurpose: searching purpose under ".concat(f));
+        String string = a.b.getSharedPreferences("purchases", 0).getString(f, null);
+        if (string != null) {
+            zd4.b("BillingUtilities.getPurpose: got {" + string + "} under " + f);
+            SerializedData serializedData3 = new SerializedData(Utilities.v(string));
+            si0 a2 = si0.a(serializedData3.readInt32(true), serializedData3);
+            serializedData3.cleanup();
+            return a2.c;
+        }
+        zd4.b("BillingUtilities.getPurpose: purpose under " + f + " not found");
+        kk4.j(rw6.o("no purpose under ", f, " found :("));
+        return null;
     }
 }

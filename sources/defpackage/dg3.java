@@ -1,38 +1,193 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class dg3 implements DialogInterface.OnDismissListener {
-    public final byte a;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.content.res.AssetManager;
+import android.os.Build;
+import android.os.Handler;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.concurrent.Executor;
+public final class dg3 {
+    public boolean a;
     public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public final Serializable f;
+    public final Object g;
+    public Object h;
 
-    public dg3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dg3(AssetManager assetManager, Executor executor, bz8 bz8Var, String str, File file) {
+        this.a = false;
+        this.b = executor;
+        this.c = bz8Var;
+        this.g = str;
+        this.f = file;
+        int i = Build.VERSION.SDK_INT;
+        byte[] bArr = null;
+        if (i >= 24 && i <= 34) {
+            switch (i) {
+                case 24:
+                case 25:
+                    bArr = tmd.e;
+                    break;
+                case 26:
+                    bArr = tmd.d;
+                    break;
+                case 27:
+                    bArr = tmd.c;
+                    break;
+                case 28:
+                case 29:
+                case 30:
+                    bArr = tmd.b;
+                    break;
+                case 31:
+                case 32:
+                case 33:
+                case 34:
+                    bArr = tmd.a;
+                    break;
+            }
+        }
+        this.d = bArr;
     }
 
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                fg3 fg3Var = (fg3) obj;
-                Dialog dialog = fg3Var.w0;
-                if (dialog != null) {
-                    fg3Var.onDismiss(dialog);
-                    return;
-                }
-                return;
-            default:
-                ImageView imageView = ((PhotoViewer) obj).E3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new a68(this, (byte) 13)).setDuration(150L).start();
-                    return;
-                }
-                return;
+    public final FileInputStream a(AssetManager assetManager, String str) {
+        try {
+            return assetManager.openFd(str).createInputStream();
+        } catch (FileNotFoundException e) {
+            String message = e.getMessage();
+            if (message != null && message.contains("compressed")) {
+                ((bz8) this.c).D();
+                return null;
+            }
+            return null;
         }
+    }
+
+    public final void b(int i, Serializable serializable) {
+        ((Executor) this.b).execute(new pd4(this, i, serializable, (byte) 1));
+    }
+
+    public final void c() {
+        boolean f;
+        int i;
+        p25 p25Var = (p25) this.c;
+        PackageManager packageManager = (PackageManager) this.e;
+        ArrayList arrayList = (ArrayList) this.f;
+        if (this.a) {
+            ArrayList arrayList2 = new ArrayList();
+            if (Build.VERSION.SDK_INT >= 30) {
+                Intent intent = new Intent("android.media.MediaRoute2ProviderService");
+                ArrayList arrayList3 = new ArrayList();
+                for (ResolveInfo resolveInfo : packageManager.queryIntentServices(intent, 0)) {
+                    arrayList3.add(resolveInfo.serviceInfo);
+                }
+                arrayList2 = arrayList3;
+            }
+            int i2 = 0;
+            for (ResolveInfo resolveInfo2 : packageManager.queryIntentServices(new Intent("android.media.MediaRouteProviderService"), 0)) {
+                ServiceInfo serviceInfo = resolveInfo2.serviceInfo;
+                if (serviceInfo != null) {
+                    if (oz6.c == null) {
+                        f = false;
+                    } else {
+                        f = oz6.c().f();
+                    }
+                    if (f && !arrayList2.isEmpty()) {
+                        int size = arrayList2.size();
+                        int i3 = 0;
+                        while (i3 < size) {
+                            Object obj = arrayList2.get(i3);
+                            i3++;
+                            ServiceInfo serviceInfo2 = (ServiceInfo) obj;
+                            if (!serviceInfo.packageName.equals(serviceInfo2.packageName) || !serviceInfo.name.equals(serviceInfo2.name)) {
+                            }
+                        }
+                    }
+                    String str = serviceInfo.packageName;
+                    String str2 = serviceInfo.name;
+                    int size2 = arrayList.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size2) {
+                            ComponentName componentName = ((vd9) arrayList.get(i4)).r;
+                            if (componentName.getPackageName().equals(str) && componentName.getClassName().equals(str2)) {
+                                break;
+                            }
+                            i4++;
+                        } else {
+                            i4 = -1;
+                            break;
+                        }
+                    }
+                    if (i4 < 0) {
+                        vd9 vd9Var = new vd9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
+                        vd9Var.G = new a38(this, vd9Var);
+                        if (!vd9Var.x) {
+                            vd9Var.x = true;
+                            vd9Var.r();
+                        }
+                        i = i2 + 1;
+                        arrayList.add(i2, vd9Var);
+                        p25Var.a(vd9Var, false);
+                    } else if (i4 >= i2) {
+                        vd9 vd9Var2 = (vd9) arrayList.get(i4);
+                        if (!vd9Var2.x) {
+                            vd9Var2.x = true;
+                            vd9Var2.r();
+                        }
+                        if (vd9Var2.E == null && vd9Var2.x && (((jy6) vd9Var2.h) != null || !vd9Var2.w.isEmpty())) {
+                            vd9Var2.q();
+                            vd9Var2.n();
+                        }
+                        i = i2 + 1;
+                        Collections.swap(arrayList, i4, i2);
+                    }
+                    i2 = i;
+                }
+            }
+            if (i2 < arrayList.size()) {
+                for (int size3 = arrayList.size() - 1; size3 >= i2; size3--) {
+                    vd9 vd9Var3 = (vd9) arrayList.get(size3);
+                    lz6 d = p25Var.d(vd9Var3);
+                    if (d != null) {
+                        vd9Var3.getClass();
+                        oz6.b();
+                        vd9Var3.f = null;
+                        vd9Var3.h(null);
+                        p25Var.m(d, null);
+                        p25Var.a.b(514, d);
+                        p25Var.l.remove(d);
+                    }
+                    arrayList.remove(vd9Var3);
+                    vd9Var3.G = null;
+                    if (vd9Var3.x) {
+                        vd9Var3.x = false;
+                        vd9Var3.r();
+                    }
+                }
+            }
+        }
+    }
+
+    public dg3(Context context, p25 p25Var) {
+        this.f = new ArrayList();
+        this.g = new zj(this, (byte) 11);
+        this.h = new f87(this, (byte) 17);
+        this.b = context;
+        this.c = p25Var;
+        this.d = new Handler();
+        this.e = context.getPackageManager();
     }
 }

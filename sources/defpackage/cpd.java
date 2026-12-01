@@ -1,37 +1,26 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class cpd extends imd {
-    public final transient mpd h;
-    public final transient gpd n;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class cpd implements Serializable {
+    public final Object a;
 
-    public cpd(mpd mpdVar, gpd gpdVar) {
-        super((byte) 1);
-        this.h = mpdVar;
-        this.n = gpdVar;
+    public cpd(Object obj) {
+        this.a = obj;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final boolean equals(Object obj) {
+        if (obj instanceof cpd) {
+            return raf.a(this.a, ((cpd) obj).a);
         }
         return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final String toString() {
+        return rw6.o("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

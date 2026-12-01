@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class afe {
-    public static final int a = 0;
+public final class afe implements dv7 {
+    public static final afe a = new Object();
 
     static {
-        pje pjeVar = pje.c;
+        ksb.z(ksb.q(nsd.class, new hqd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

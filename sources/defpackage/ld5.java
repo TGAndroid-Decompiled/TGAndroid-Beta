@@ -1,41 +1,77 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ld5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final od5 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+public final class ld5 extends AnimatorListenerAdapter {
+    public final byte a = 1;
+    public final View b;
+    public final ViewGroup c;
+    public final FrameLayout d;
+    public final Object e;
+    public final Object f;
 
-    public ld5(od5 od5Var, byte b) {
-        this.a = b;
-        this.b = od5Var;
+    public ld5(kqb kqbVar, a77 a77Var, yc2 yc2Var, as1 as1Var, ov1 ov1Var) {
+        this.f = kqbVar;
+        this.b = a77Var;
+        this.c = yc2Var;
+        this.d = as1Var;
+        this.e = ov1Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        od5 od5Var = this.b;
+        Object obj = this.e;
+        FrameLayout frameLayout = this.d;
+        ViewGroup viewGroup = this.c;
+        View view = this.b;
+        Object obj2 = this.f;
         switch (b) {
             case 0:
-                od5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                od5Var.invalidate();
+                yc ycVar = (yc) viewGroup;
+                WindowManager windowManager = (WindowManager) obj;
+                pd5 pd5Var = (pd5) view;
+                if (pd5Var.getParent() != null) {
+                    pd5Var.setVisibility(8);
+                    ycVar.setVisibility(8);
+                    frameLayout.setVisibility(8);
+                    windowManager.removeView(pd5Var);
+                    windowManager.removeView(ycVar);
+                    windowManager.removeView(frameLayout);
+                    windowManager.removeView((l81) obj2);
+                    return;
+                }
                 return;
             default:
-                od5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                od5Var.c = floatValue;
-                lb5 lb5Var = od5Var.k0;
-                lb5Var.u3.setAlpha(1.0f - floatValue);
-                fa5 fa5Var = lb5Var.H1;
-                if (fa5Var.getTag() != null) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                fa5Var.setAlpha((1.0f - lb5Var.T3.c) * f);
-                lb5Var.z1(lb5Var.s2);
-                od5Var.j();
+                kqb kqbVar = (kqb) obj2;
+                kqbVar.E.e();
+                a77 a77Var = (a77) view;
+                a77Var.a.remove(kqbVar);
+                a77Var.a();
+                a77Var.c.invalidate();
+                yc2 yc2Var = (yc2) viewGroup;
+                yc2Var.setEnterTransitionInProgress(false);
+                yc2Var.getTransitionParams().E0.set(yc2Var.getBackgroundDrawableLeft(), yc2Var.getBackgroundDrawableTop(), yc2Var.getBackgroundDrawableRight(), yc2Var.getBackgroundDrawableBottom());
+                as1 as1Var = (as1) frameLayout;
+                as1Var.setTextTransitionIsRunning(false);
+                as1Var.getEditField().setAlpha(1.0f);
+                ov1 ov1Var = (ov1) obj;
+                ((je2[]) ov1Var.c0.b)[0].c.setAlpha(1.0f);
+                ((je2[]) ov1Var.c0.b)[0].d.setAlpha(1.0f);
+                gm.release((View) null, kqbVar.I);
                 return;
         }
+    }
+
+    public ld5(pd5 pd5Var, yc ycVar, FrameLayout frameLayout, WindowManager windowManager, l81 l81Var) {
+        this.b = pd5Var;
+        this.c = ycVar;
+        this.d = frameLayout;
+        this.e = windowManager;
+        this.f = l81Var;
     }
 }

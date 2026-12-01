@@ -1,15 +1,17 @@
 package defpackage;
-public final class qsd extends Throwable {
-    public final byte a;
+public final class qsd implements dv7 {
+    public static final qsd a = new Object();
 
-    public qsd(String str, byte b) {
-        super(str);
-        this.a = b;
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,224 +1,165 @@
 package defpackage;
 
-import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.view.ActionMode;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.CheckedTextView;
-public final class no extends CheckedTextView implements xwb {
-    public final oo a;
-    public final sv4 b;
-    public final pq c;
-    public ip d;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.widget.CompoundButton;
+import android.widget.TextView;
+import java.util.Iterator;
+import java.util.Map;
+public final class no {
+    public Parcelable a;
+    public Object b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public final Object f;
 
-    public no(android.content.Context r8, android.util.AttributeSet r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.no.<init>(android.content.Context, android.util.AttributeSet):void");
+    public no(TextView textView) {
+        this.a = null;
+        this.b = null;
+        this.c = false;
+        this.d = false;
+        this.f = textView;
     }
 
-    private ip getEmojiTextViewHelper() {
-        ip ipVar = this.d;
-        if (ipVar == null) {
-            ip ipVar2 = new ip(this);
-            this.d = ipVar2;
-            return ipVar2;
-        }
-        return ipVar;
-    }
-
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        pq pqVar = this.c;
-        if (pqVar != null) {
-            pqVar.b();
-        }
-        sv4 sv4Var = this.b;
-        if (sv4Var != null) {
-            sv4Var.b();
-        }
-        oo ooVar = this.a;
-        if (ooVar != null) {
-            ooVar.b();
-        }
-    }
-
-    @Override
-    public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return t4f.d(super.getCustomSelectionActionModeCallback());
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        sv4 sv4Var = this.b;
-        if (sv4Var != null) {
-            return sv4Var.f();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        sv4 sv4Var = this.b;
-        if (sv4Var != null) {
-            return sv4Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCheckMarkTintList() {
-        oo ooVar = this.a;
-        if (ooVar != null) {
-            return (ColorStateList) ooVar.a;
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportCheckMarkTintMode() {
-        oo ooVar = this.a;
-        if (ooVar != null) {
-            return (PorterDuff.Mode) ooVar.b;
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.c.d();
-    }
-
-    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.c.e();
-    }
-
-    @Override
-    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        rvd.a(editorInfo, onCreateInputConnection, this);
-        return onCreateInputConnection;
-    }
-
-    @Override
-    public void setAllCaps(boolean z) {
-        super.setAllCaps(z);
-        getEmojiTextViewHelper().b(z);
-    }
-
-    @Override
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        sv4 sv4Var = this.b;
-        if (sv4Var != null) {
-            sv4Var.i();
-        }
-    }
-
-    @Override
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        sv4 sv4Var = this.b;
-        if (sv4Var != null) {
-            sv4Var.j(i);
-        }
-    }
-
-    @Override
-    public void setCheckMarkDrawable(Drawable drawable) {
-        super.setCheckMarkDrawable(drawable);
-        oo ooVar = this.a;
-        if (ooVar != null) {
-            if (ooVar.e) {
-                ooVar.e = false;
-                return;
+    public final void a() {
+        CompoundButton compoundButton = (CompoundButton) this.f;
+        Drawable buttonDrawable = compoundButton.getButtonDrawable();
+        if (buttonDrawable != null) {
+            if (this.c || this.d) {
+                Drawable mutate = buttonDrawable.mutate();
+                if (this.c) {
+                    mutate.setTintList((ColorStateList) this.a);
+                }
+                if (this.d) {
+                    mutate.setTintMode((PorterDuff.Mode) this.b);
+                }
+                if (mutate.isStateful()) {
+                    mutate.setState(compoundButton.getDrawableState());
+                }
+                compoundButton.setButtonDrawable(mutate);
             }
-            ooVar.e = true;
-            ooVar.b();
         }
     }
 
-    @Override
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        pq pqVar = this.c;
-        if (pqVar != null) {
-            pqVar.b();
+    public final void b() {
+        mo moVar = (mo) this.f;
+        Drawable checkMarkDrawable = moVar.getCheckMarkDrawable();
+        if (checkMarkDrawable != null) {
+            if (this.c || this.d) {
+                Drawable mutate = checkMarkDrawable.mutate();
+                if (this.c) {
+                    mutate.setTintList((ColorStateList) this.a);
+                }
+                if (this.d) {
+                    mutate.setTintMode((PorterDuff.Mode) this.b);
+                }
+                if (mutate.isStateful()) {
+                    mutate.setState(moVar.getDrawableState());
+                }
+                moVar.setCheckMarkDrawable(mutate);
+            }
         }
     }
 
-    @Override
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        pq pqVar = this.c;
-        if (pqVar != null) {
-            pqVar.b();
+    public final Bundle c(String str) {
+        if (this.d) {
+            Bundle bundle = (Bundle) this.a;
+            if (bundle == null) {
+                return null;
+            }
+            Bundle bundle2 = bundle.getBundle(str);
+            Bundle bundle3 = (Bundle) this.a;
+            if (bundle3 != null) {
+                bundle3.remove(str);
+            }
+            Bundle bundle4 = (Bundle) this.a;
+            if (bundle4 != null && !bundle4.isEmpty()) {
+                return bundle2;
+            }
+            this.a = null;
+            return bundle2;
         }
+        nmb.g("You can consumeRestoredStateForKey only after super.onCreate of corresponding component");
+        return null;
     }
 
-    @Override
-    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(t4f.e(callback, this));
+    public final ky9 d() {
+        Map.Entry entry;
+        ky9 ky9Var;
+        Iterator it = ((ex9) this.f).iterator();
+        do {
+            ax9 ax9Var = (ax9) it;
+            if (ax9Var.hasNext()) {
+                entry = (Map.Entry) ax9Var.next();
+                entry.getClass();
+                ky9Var = (ky9) entry.getValue();
+            } else {
+                return null;
+            }
+        } while (!uu5.a((String) entry.getKey(), "androidx.lifecycle.internal.SavedStateHandlesProvider"));
+        return ky9Var;
     }
 
-    public void setEmojiCompatEnabled(boolean z) {
-        getEmojiTextViewHelper().c(z);
+    public final void e(android.util.AttributeSet r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.no.e(android.util.AttributeSet, int):void");
     }
 
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        sv4 sv4Var = this.b;
-        if (sv4Var != null) {
-            sv4Var.p(colorStateList);
+    public final void f(String str, ky9 ky9Var) {
+        Object obj;
+        ky9Var.getClass();
+        ex9 ex9Var = (ex9) this.f;
+        bx9 h = ex9Var.h(str);
+        if (h != null) {
+            obj = h.b;
+        } else {
+            bx9 bx9Var = new bx9(str, ky9Var);
+            ex9Var.d++;
+            bx9 bx9Var2 = ex9Var.b;
+            if (bx9Var2 == null) {
+                ex9Var.a = bx9Var;
+                ex9Var.b = bx9Var;
+            } else {
+                bx9Var2.c = bx9Var;
+                bx9Var.d = bx9Var2;
+                ex9Var.b = bx9Var;
+            }
+            obj = null;
         }
-    }
-
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        sv4 sv4Var = this.b;
-        if (sv4Var != null) {
-            sv4Var.q(mode);
+        if (((ky9) obj) == null) {
+            return;
         }
+        te6.j("SavedStateProvider with the given key is already registered");
     }
 
-    public void setSupportCheckMarkTintList(ColorStateList colorStateList) {
-        oo ooVar = this.a;
-        if (ooVar != null) {
-            ooVar.a = colorStateList;
-            ooVar.c = true;
-            ooVar.b();
+    public final void g() {
+        if (this.e) {
+            la9 la9Var = (la9) this.b;
+            if (la9Var == null) {
+                la9Var = new la9(this);
+            }
+            this.b = la9Var;
+            try {
+                q56.class.getDeclaredConstructor(null);
+                la9 la9Var2 = (la9) this.b;
+                if (la9Var2 != null) {
+                    la9Var2.a.add(q56.class.getName());
+                    return;
+                }
+                return;
+            } catch (NoSuchMethodException e) {
+                String simpleName = q56.class.getSimpleName();
+                throw new IllegalArgumentException("Class " + simpleName + " must have default constructor in order to be automatically recreated", e);
+            }
         }
+        nmb.g("Can not perform this action after onSaveInstanceState");
     }
 
-    public void setSupportCheckMarkTintMode(PorterDuff.Mode mode) {
-        oo ooVar = this.a;
-        if (ooVar != null) {
-            ooVar.b = mode;
-            ooVar.d = true;
-            ooVar.b();
-        }
-    }
-
-    @Override
-    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        pq pqVar = this.c;
-        pqVar.l(colorStateList);
-        pqVar.b();
-    }
-
-    @Override
-    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        pq pqVar = this.c;
-        pqVar.m(mode);
-        pqVar.b();
-    }
-
-    @Override
-    public final void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        pq pqVar = this.c;
-        if (pqVar != null) {
-            pqVar.g(context, i);
-        }
-    }
-
-    @Override
-    public void setCheckMarkDrawable(int i) {
-        setCheckMarkDrawable(svd.a(getContext(), i));
+    public no() {
+        this.f = new ex9();
+        this.e = true;
     }
 }

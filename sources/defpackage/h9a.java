@@ -1,35 +1,15 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class h9a implements Runnable {
+public final class h9a implements ihc {
     public final byte a;
-    public final kba b;
-    public final long c;
-    public final ArrayList d;
+    public final s9a b;
 
-    public h9a(kba kbaVar, long j, ArrayList arrayList, byte b) {
+    public h9a(s9a s9aVar, byte b) {
         this.a = b;
-        this.b = kbaVar;
-        this.c = j;
-        this.d = arrayList;
+        this.b = s9aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        kba kbaVar = this.b;
-        switch (b) {
-            case 0:
-                kbaVar.getMessagesController().t3(arrayList, j);
-                return;
-            case 1:
-                kbaVar.getMessagesController().t3(arrayList, j);
-                return;
-            default:
-                kbaVar.getMessagesController().t3(arrayList, j);
-                return;
-        }
+    public final void a(java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h9a.a(java.lang.Object, java.lang.Object):void");
     }
 }

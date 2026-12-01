@@ -1,23 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.Scroller;
-public final class do8 extends Scroller {
-    public final eo8 a;
+import java.io.Serializable;
+import java.util.List;
+public final class do8 implements co8, Serializable {
+    public final List a;
 
-    public do8(eo8 eo8Var, Context context) {
-        super(context);
-        this.a = eo8Var;
+    public do8(List list) {
+        this.a = list;
     }
 
     @Override
-    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
-        int i6;
-        if (this.a.y0) {
-            i6 = 3;
-        } else {
-            i6 = 1;
+    public final boolean apply(Object obj) {
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i < list.size()) {
+                if (!((co8) list.get(i)).apply(obj)) {
+                    return false;
+                }
+                i++;
+            } else {
+                return true;
+            }
         }
-        super.startScroll(i, i2, i3, i4, i5 * i6);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof do8) {
+            return this.a.equals(((do8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

@@ -1,6 +1,10 @@
 package defpackage;
 
-import android.os.Parcelable;
-public interface hw9 extends Parcelable {
-    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
+import android.view.Surface;
+public interface hw9 {
+    void a(int i, int i2);
+
+    boolean b();
+
+    Surface getSurface();
 }

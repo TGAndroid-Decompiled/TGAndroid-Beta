@@ -1,67 +1,68 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class y76 implements TextWatcher {
-    public final byte a;
-    public final c86 b;
+import android.view.View;
+import java.util.List;
+public final class y76 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    public y76(c86 c86Var, byte b) {
-        this.a = b;
-        this.b = c86Var;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        c86 c86Var = this.b;
-        switch (b) {
-            case 0:
-                if (!c86Var.O) {
-                    if (editable.toString().equals("0")) {
-                        c86Var.G.setText("");
-                        return;
-                    }
-                    try {
-                        int parseInt = Integer.parseInt(editable.toString());
-                        if (parseInt > 100000) {
-                            c86Var.b0();
-                            return;
-                        } else {
-                            c86Var.a0(parseInt);
-                            return;
-                        }
-                    } catch (NumberFormatException unused) {
-                        c86Var.b0();
-                        return;
-                    }
+    public final void a(View view) {
+        int b;
+        int size = this.k.size();
+        View view2 = null;
+        int i = Integer.MAX_VALUE;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((vc9) this.k.get(i2)).a;
+            hc9 hc9Var = (hc9) view3.getLayoutParams();
+            if (view3 != view && !hc9Var.a.j() && (b = (hc9Var.b() - this.d) * this.e) >= 0 && b < i) {
+                view2 = view3;
+                if (b == 0) {
+                    break;
                 }
-                return;
-            default:
-                bw3.l(editable, c86Var.L.getPaint().getFontMetricsInt(), false);
-                return;
+                i = b;
+            }
+        }
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((hc9) view2.getLayoutParams()).b();
         }
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final boolean b(sc9 sc9Var) {
+        int i = this.d;
+        if (i >= 0 && i < sc9Var.b()) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final View c(qi2 qi2Var) {
+        List list = this.k;
+        if (list != null) {
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                View view = ((vc9) this.k.get(i)).a;
+                hc9 hc9Var = (hc9) view.getLayoutParams();
+                if (!hc9Var.a.j() && this.d == hc9Var.b()) {
+                    a(view);
+                    return view;
+                }
+            }
+            return null;
+        }
+        View view2 = qi2Var.k(this.d, Long.MAX_VALUE).a;
+        this.d += this.e;
+        return view2;
     }
 }

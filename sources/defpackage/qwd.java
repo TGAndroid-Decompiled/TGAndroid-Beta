@@ -1,13 +1,17 @@
 package defpackage;
-public final class qwd {
-    public final q2e a;
-    public final b64 b;
-    public final fdf c;
+public final class qwd implements dv7 {
+    public static final qwd a = new Object();
 
-    public qwd(q2e q2eVar, b64 b64Var) {
-        fdf c = ref.c();
-        this.a = q2eVar;
-        this.b = b64Var;
-        this.c = c;
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

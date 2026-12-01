@@ -1,85 +1,211 @@
 package defpackage;
 
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.SQLite.SQLitePreparedStatement;
-public final class rl2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final Object e;
+import android.animation.ValueAnimator;
+import android.content.ClipData;
+import android.content.ClipDescription;
+import android.content.ClipboardManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class rl2 extends EditTextBoldCursor {
+    public static final xqa e2;
+    public static final xqa f2;
+    public static final xqa g2;
+    public static final xqa h2;
+    public float N1;
+    public float O1;
+    public float P1;
+    public float Q1;
+    public qua R1;
+    public qua S1;
+    public qua T1;
+    public qua U1;
+    public boolean V1;
+    public float W1;
+    public float X1;
+    public boolean Y1;
+    public Bitmap Z1;
+    public Canvas a2;
+    public ValueAnimator b2;
+    public ValueAnimator c2;
+    public boolean d2;
 
-    public rl2(Object obj, int i, int i2, int i3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    static {
+        xqa xqaVar = new xqa(new x22((byte) 17), new x22((byte) 18));
+        xqaVar.c = 100.0f;
+        e2 = xqaVar;
+        xqa xqaVar2 = new xqa(new x22((byte) 19), new x22((byte) 20));
+        xqaVar2.c = 100.0f;
+        f2 = xqaVar2;
+        xqa xqaVar3 = new xqa(new x22((byte) 21), new x22((byte) 22));
+        xqaVar3.c = 100.0f;
+        g2 = xqaVar3;
+        xqa xqaVar4 = new xqa(new x22((byte) 23), new x22((byte) 24));
+        xqaVar4.c = 100.0f;
+        h2 = xqaVar4;
+    }
+
+    public static void C(qua quaVar, float f) {
+        rua ruaVar = quaVar.m;
+        if (ruaVar != null && f == ((float) ruaVar.i)) {
+            return;
+        }
+        quaVar.d();
+        rua ruaVar2 = new rua(f);
+        ruaVar2.b(400.0f);
+        ruaVar2.a(1.0f);
+        ruaVar2.i = f;
+        quaVar.m = ruaVar2;
+        quaVar.h();
+    }
+
+    public final void A(float f) {
+        C(this.S1, f * 100.0f);
+    }
+
+    public final void B(float f) {
+        C(this.R1, f * 100.0f);
+    }
+
+    public final void D(float f) {
+        C(this.T1, f * 100.0f);
+        qua quaVar = this.U1;
+        quaVar.d();
+        if (f != 0.0f) {
+            rua j = pp1.j(1.0f, 500.0f, 0.75f);
+            j.i = 100.0d;
+            quaVar.m = j;
+            quaVar.b = 100.0f;
+            quaVar.c = true;
+            quaVar.a = 4000.0f;
+            quaVar.h();
+            return;
+        }
+        this.Q1 = 1.0f;
+    }
+
+    public final void E() {
+        if (getMeasuredHeight() != 0 && getMeasuredWidth() != 0 && getLayout() != null) {
+            Bitmap bitmap = this.Z1;
+            if (bitmap == null || bitmap.getHeight() != getMeasuredHeight() || this.Z1.getWidth() != getMeasuredWidth()) {
+                Bitmap bitmap2 = this.Z1;
+                if (bitmap2 != null) {
+                    bitmap2.recycle();
+                }
+                this.Z1 = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                this.a2 = new Canvas(this.Z1);
+            }
+            this.Z1.eraseColor(0);
+            CharSequence transformation = getTransformationMethod().getTransformation(getText(), this);
+            StaticLayout staticLayout = new StaticLayout(transformation, getLayout().getPaint(), (int) Math.ceil(getLayout().getPaint().measureText(transformation, 0, transformation.length())), Layout.Alignment.ALIGN_NORMAL, getLineSpacingMultiplier(), getLineSpacingExtra(), getIncludeFontPadding());
+            this.a2.save();
+            this.a2.translate((getMeasuredWidth() - staticLayout.getWidth()) / 2.0f, (getMeasuredHeight() - staticLayout.getHeight()) / 2.0f);
+            staticLayout.draw(this.a2);
+            this.a2.restore();
+            this.X1 = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.c2 = ofFloat;
+            ofFloat.addUpdateListener(new ts1(this, (byte) 14));
+            this.c2.setDuration(220L);
+            this.c2.start();
+        }
+    }
+
+    public float getErrorProgress() {
+        return this.O1;
+    }
+
+    public float getFocusedProgress() {
+        return this.N1;
+    }
+
+    public float getSuccessProgress() {
+        return this.P1;
+    }
+
+    public float getSuccessScaleProgress() {
+        return this.Q1;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        int i3 = this.b;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                tl2 tl2Var = (tl2) ((sl2) obj).b;
-                zbb zbbVar = tl2Var.n;
-                if (zbbVar != null) {
-                    if (zbbVar.k0 != i3 || zbbVar.l0 != i2 || zbbVar.Q != i) {
-                        zbbVar.k0 = i3;
-                        zbbVar.l0 = i2;
-                        zbbVar.Q = i;
-                        TextureView textureView = tl2Var.e;
-                        if (textureView != null) {
-                            textureView.requestLayout();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                uh7 uh7Var = (uh7) obj;
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLitePreparedStatement = uh7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        sQLitePreparedStatement.bindInteger(1, i3);
-                        sQLitePreparedStatement.bindInteger(2, i2);
-                        sQLitePreparedStatement.bindInteger(3, i);
-                        sQLitePreparedStatement.step();
-                    } catch (Exception e) {
-                        uh7Var.p(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    sQLitePreparedStatement.dispose();
-                    return;
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-            case 2:
-                em9 em9Var = (em9) obj;
-                View F4 = em9Var.F4(i3);
-                if (F4 instanceof xpb) {
-                    em9Var.v3.a0(i2, i, (xpb) F4);
-                    return;
-                }
-                return;
-            default:
-                ((ul9) obj).b.B4(i3, i2, i);
-                return;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.R1.d();
+        this.S1.d();
+    }
+
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        super.onFocusChanged(z, i, rect);
+        if (!isFocused()) {
+            m();
         }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        dl2 dl2Var;
+        ClipDescription primaryClipDescription;
+        String str;
+        int i;
+        if (motionEvent.getAction() == 0) {
+            this.d2 = true;
+            motionEvent.getX();
+            motionEvent.getY();
+        }
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (getParent() instanceof dl2) {
+                dl2Var = (dl2) getParent();
+            } else {
+                dl2Var = null;
+            }
+            if (motionEvent.getAction() == 1 && this.d2) {
+                if (isFocused() && dl2Var != null) {
+                    ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(ClipboardManager.class);
+                    if (clipboardManager == null || clipboardManager.getPrimaryClipDescription() == null || (primaryClipDescription = clipboardManager.getPrimaryClipDescription()) == null) {
+                        return false;
+                    }
+                    primaryClipDescription.hasMimeType("text/plain");
+                    ClipData.Item itemAt = clipboardManager.getPrimaryClip().getItemAt(0);
+                    if (itemAt != null && itemAt.getText() != null) {
+                        str = itemAt.getText().toString();
+                    } else {
+                        str = "";
+                    }
+                    try {
+                        i = Integer.parseInt(str);
+                    } catch (Exception unused) {
+                        i = -1;
+                    }
+                    if (i > 0) {
+                        startActionMode(new ql2(this, (byte) 0));
+                    }
+                } else {
+                    requestFocus();
+                }
+                setSelection(0);
+                if (this.V1) {
+                    gl.F3(this);
+                }
+            }
+            this.d2 = false;
+        }
+        return this.d2;
+    }
+
+    @Override
+    public final boolean requestFocus(int i, Rect rect) {
+        ((ViewGroup) getParent()).invalidate();
+        return super.requestFocus(i, rect);
+    }
+
+    public void setShowSoftInputOnFocusCompat(boolean z) {
+        this.V1 = z;
+        setShowSoftInputOnFocus(z);
     }
 }

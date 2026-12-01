@@ -1,28 +1,37 @@
 package defpackage;
-public final class g1c extends cnc {
-    public boolean a = false;
-    public final byte b;
-    public final h1c c;
-
-    public g1c(h1c h1cVar, int i) {
-        this.c = h1cVar;
-        this.b = i;
+public enum g1c extends s1c {
+    public g1c() {
+        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
     }
 
     @Override
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override
-    public final void c() {
-        if (!this.a) {
-            this.c.a.setVisibility(this.b);
+    public final void c(czb czbVar, wk1 wk1Var) {
+        char d = wk1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    nzb nzbVar = s1c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            czbVar.m(this);
+                            czbVar.c = s1c.D0;
+                            return;
+                        }
+                        czbVar.l(this);
+                        czbVar.j();
+                        czbVar.c = nzbVar;
+                        return;
+                    }
+                    czbVar.j();
+                    czbVar.c = nzbVar;
+                    return;
+                }
+                czbVar.m(this);
+                czbVar.c = s1c.B0;
+                return;
+            }
+            czbVar.m(this);
+            czbVar.c = s1c.A0;
         }
     }
 }

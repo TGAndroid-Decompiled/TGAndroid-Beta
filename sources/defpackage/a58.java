@@ -1,45 +1,57 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class a58 extends c4 {
-    public static final Parcelable.Creator<a58> CREATOR = new bed((byte) 9);
-    public boolean a;
-    public boolean b;
-    public ed1 c;
-    public boolean d;
-    public xna e;
-    public ArrayList f;
-    public j68 h;
-    public k6c n;
-    public boolean r;
-    public String s;
-    public Bundle w;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class a58 implements TextWatcher {
+    public final int a;
+    public final d58 b;
+
+    public a58(d58 d58Var, int i) {
+        this.b = d58Var;
+        this.a = i;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        boolean z = this.a;
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.b;
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        u2f.k(parcel, 3, this.c, i);
-        boolean z3 = this.d;
-        u2f.q(parcel, 4, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        u2f.k(parcel, 5, this.e, i);
-        u2f.h(parcel, 6, this.f);
-        u2f.k(parcel, 7, this.h, i);
-        u2f.k(parcel, 8, this.n, i);
-        boolean z4 = this.r;
-        u2f.q(parcel, 9, 4);
-        parcel.writeInt(z4 ? 1 : 0);
-        u2f.l(parcel, 10, this.s);
-        u2f.b(parcel, 11, this.w);
-        u2f.s(parcel, r);
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        d58 d58Var = this.b;
+        if (!d58Var.I && (length = editable.length()) >= 1) {
+            int i = this.a;
+            if (length > 1) {
+                String obj = editable.toString();
+                d58Var.I = true;
+                for (int i2 = 0; i2 < Math.min(d58Var.P - i, length); i2++) {
+                    if (i2 == 0) {
+                        editable.replace(0, length, obj.substring(i2, i2 + 1));
+                    } else {
+                        d58Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+                    }
+                }
+                d58Var.I = false;
+            }
+            if (i != d58Var.P - 1) {
+                int i3 = i + 1;
+                EditTextBoldCursor editTextBoldCursor = d58Var.d[i3];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                d58Var.d[i3].requestFocus();
+            }
+            int i4 = d58Var.P;
+            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+                code = d58Var.getCode();
+                if (code.length() == d58Var.P) {
+                    d58Var.h(null);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

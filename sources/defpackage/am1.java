@@ -1,93 +1,36 @@
 package defpackage;
 
-import j$.util.function.Predicate$CC;
-import java.util.function.Predicate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class am1 implements Predicate {
+import android.animation.ValueAnimator;
+public final class am1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Object b;
+    public final ov1 b;
+    public final rl1 c;
 
-    public am1(Object obj, byte b) {
+    public am1(ov1 ov1Var, rl1 rl1Var, byte b) {
         this.a = b;
-        this.b = obj;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+        this.b = ov1Var;
+        this.c = rl1Var;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        boolean z;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj2 = this.b;
+        rl1 rl1Var = this.c;
+        ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                return ((cv1) obj2).m8((TLRPC.MessageEntity) obj);
-            case 1:
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
-                TLRPC.Peer peer = ((a77) obj).k.from_id;
-                if (inputPeer == null) {
-                    if (peer != null) {
-                        return false;
-                    }
-                } else if (peer == null) {
-                    return false;
-                } else {
-                    if ((inputPeer instanceof TLRPC.TL_inputPeerChat) && (peer instanceof TLRPC.TL_peerChat)) {
-                        if (inputPeer.chat_id != peer.chat_id) {
-                            return false;
-                        }
-                    } else if ((inputPeer instanceof TLRPC.TL_inputPeerChannel) && (peer instanceof TLRPC.TL_peerChannel)) {
-                        if (inputPeer.channel_id != peer.channel_id) {
-                            return false;
-                        }
-                    } else if (!(inputPeer instanceof TLRPC.TL_inputPeerUser) || !(peer instanceof TLRPC.TL_peerUser) || inputPeer.user_id != peer.user_id) {
-                        return false;
-                    }
-                }
-                return true;
-            case 2:
-                TLObject tLObject = (TLObject) obj2;
-                a77 a77Var = (a77) obj;
-                if (tLObject instanceof TLRPC.User) {
-                    if (a77Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
-                        return false;
-                    }
-                } else if (!(tLObject instanceof TLRPC.Chat) || a77Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
-                    return false;
-                }
-                return true;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ov1Var.Z9 = gl.M(30.0f) * floatValue;
+                ov1Var.M7();
+                rl1Var.setAlpha(floatValue);
+                return;
             default:
-                qz4 qz4Var = (qz4) obj2;
-                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-                if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                    z = qz4Var.V1.disallow_unique_stargifts;
-                } else {
-                    boolean z2 = starGift.limited;
-                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = qz4Var.V1;
-                    if (z2) {
-                        if (disallowedGiftsSettings.disallow_limited_stargifts && (!starGift.can_upgrade || disallowedGiftsSettings.disallow_unique_stargifts)) {
-                            return false;
-                        }
-                        return true;
-                    }
-                    z = disallowedGiftsSettings.disallow_unlimited_stargifts;
-                }
-                return !z;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ov1Var.Z9 = gl.M(30.0f) * floatValue2;
+                ov1Var.M7();
+                ov1Var.O7();
+                rl1Var.setAlpha(floatValue2);
+                return;
         }
     }
 }

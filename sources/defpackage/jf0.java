@@ -1,102 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-public abstract class jf0 extends ViewGroup implements oqa {
-    public boolean a;
-    public gf0 b;
-    public int c;
-    public p1 d;
-    public Runnable e;
-
-    public jf0(Context context) {
-        super(context);
-        this.a = false;
-        this.b = null;
-        this.c = 0;
-        this.d = null;
-        setWillNotDraw(false);
-        setFocusable(true);
-        setHapticFeedbackEnabled(true);
-    }
-
-    public static float r(Drawable drawable, float f, float f2, float f3) {
-        float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
-        int i = (int) f;
-        int i2 = (int) f2;
-        drawable.setBounds(i, i2, ((int) intrinsicWidth) + i, ((int) f3) + i2);
-        return intrinsicWidth;
-    }
-
-    public static void s(int i, int i2, Drawable drawable) {
-        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
-    }
-
-    public static void u(Drawable drawable, float f, float f2) {
-        int i = (int) f;
-        int i2 = (int) f2;
-        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
-    }
+import android.graphics.Point;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jf0 extends c4 {
+    public static final Parcelable.Creator<jf0> CREATOR = new rjd((byte) 14);
+    public bf0 E;
+    public byte[] F;
+    public boolean G;
+    public int a;
+    public String b;
+    public String c;
+    public int d;
+    public Point[] e;
+    public cf0 f;
+    public ff0 h;
+    public gf0 n;
+    public if0 r;
+    public hf0 s;
+    public df0 w;
+    public ze0 x;
+    public af0 y;
 
     @Override
-    public final void d(Runnable runnable) {
-        this.e = runnable;
-    }
-
-    public int getBoundsLeft() {
-        return 0;
-    }
-
-    public int getBoundsRight() {
-        return getWidth();
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public void invalidate() {
-        Runnable runnable = this.e;
-        if (runnable != null) {
-            runnable.run();
-        }
-        super.invalidate();
-    }
-
-    public final void o() {
-        this.a = false;
-        gf0 gf0Var = this.b;
-        if (gf0Var != null) {
-            removeCallbacks(gf0Var);
-        }
-        p1 p1Var = this.d;
-        if (p1Var != null) {
-            removeCallbacks(p1Var);
-        }
-    }
-
-    public void p() {
-        super.invalidate();
-    }
-
-    public boolean q() {
-        return true;
-    }
-
-    public final void v() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        p1 p1Var = this.d;
-        if (p1Var == null) {
-            p1Var = new p1(this, (byte) 7);
-            this.d = p1Var;
-        }
-        postDelayed(p1Var, ViewConfiguration.getTapTimeout());
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        int i2 = this.a;
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        u3f.l(parcel, 3, this.b);
+        u3f.l(parcel, 4, this.c);
+        int i3 = this.d;
+        u3f.q(parcel, 5, 4);
+        parcel.writeInt(i3);
+        u3f.o(parcel, 6, this.e, i);
+        u3f.k(parcel, 7, this.f, i);
+        u3f.k(parcel, 8, this.h, i);
+        u3f.k(parcel, 9, this.n, i);
+        u3f.k(parcel, 10, this.r, i);
+        u3f.k(parcel, 11, this.s, i);
+        u3f.k(parcel, 12, this.w, i);
+        u3f.k(parcel, 13, this.x, i);
+        u3f.k(parcel, 14, this.y, i);
+        u3f.k(parcel, 15, this.E, i);
+        u3f.c(parcel, 16, this.F);
+        boolean z = this.G;
+        u3f.q(parcel, 17, 4);
+        parcel.writeInt(z ? 1 : 0);
+        u3f.s(parcel, r);
     }
 }

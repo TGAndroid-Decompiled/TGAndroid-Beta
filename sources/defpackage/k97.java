@@ -1,37 +1,41 @@
 package defpackage;
+public final class k97 implements Runnable {
+    public final byte a;
+    public final z97 b;
 
-import org.telegram.tgnet.TLRPC;
-public final class k97 {
-    public final oj a;
-    public final long b;
-
-    public k97(oj ojVar, long j) {
-        this.a = ojVar;
-        this.b = j;
+    public k97(z97 z97Var, byte b) {
+        this.a = b;
+        this.b = z97Var;
     }
 
-    public static k97 a() {
-        return new k97(oj.h(0L, pj.a), 0L);
-    }
-
-    public static k97 b(TLRPC.SuggestedPost suggestedPost) {
-        if (suggestedPost == null) {
-            return a();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        z97 z97Var = this.b;
+        switch (b) {
+            case 0:
+                z97Var.l();
+                return;
+            case 1:
+                z97Var.getClass();
+                hua.f(false);
+                hua huaVar = z97Var.i0;
+                if (huaVar != null) {
+                    huaVar.b(z97Var.F);
+                }
+                gl.d3(new k97(z97Var, (byte) 0));
+                return;
+            case 2:
+                hua.f(false);
+                hua huaVar2 = z97Var.i0;
+                if (huaVar2 != null) {
+                    huaVar2.b(z97Var.F);
+                }
+                gl.d3(new k97(z97Var, (byte) 3));
+                return;
+            default:
+                z97Var.k();
+                return;
         }
-        return new k97(oj.m(suggestedPost.price), suggestedPost.schedule_date);
-    }
-
-    public final TLRPC.SuggestedPost c() {
-        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
-        oj ojVar = this.a;
-        if (ojVar != null && !ojVar.l()) {
-            suggestedPost.price = ojVar.q();
-        }
-        long j = this.b;
-        if (j > 0) {
-            suggestedPost.schedule_date = (int) j;
-            suggestedPost.flags |= 1;
-        }
-        return suggestedPost;
     }
 }

@@ -1,20 +1,16 @@
 package defpackage;
-public interface bz6 {
-    void a(int i, ada adaVar);
+public final class bz6 {
+    public final hy6 a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    void b(int i);
-
-    void c(int i, int i2, int i3);
-
-    void d(int i, z46 z46Var);
-
-    void e();
-
-    void f(int i, jj8 jj8Var);
-
-    void g(int i, zda zdaVar);
-
-    void h(int i, uj8 uj8Var, jj8 jj8Var, boolean z, boolean z2);
-
-    void i(int i, wda wdaVar, boolean z, boolean z2, int i2);
+    public bz6(hy6 hy6Var, int i, boolean z, boolean z2, boolean z3) {
+        this.a = hy6Var;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
+    }
 }

@@ -1,29 +1,34 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class hr0 extends zbc {
-    public static final int b = 0;
+public final class hr0 implements View.OnClickListener {
+    public final byte a;
+    public final rr0 b;
 
-    static {
-        zbc.h(new zbc());
+    public hr0(rr0 rr0Var, byte b) {
+        this.a = b;
+        this.b = rr0Var;
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ir0 ir0Var = (ir0) view;
-        r8c r8cVar = (r8c) accVar.H;
-        ir0Var.a.setText(r8cVar.b);
-        ir0Var.b.setText(r8cVar.c);
-        if (ir0Var.c != z) {
-            ir0Var.invalidate();
+    public final void onClick(View view) {
+        String str;
+        byte b = this.a;
+        rr0 rr0Var = this.b;
+        switch (b) {
+            case 0:
+                xka xkaVar = rr0Var.a0;
+                nab nabVar = rr0Var.a;
+                if (nabVar == null) {
+                    str = "";
+                } else {
+                    str = nabVar.E;
+                }
+                xkaVar.a(str);
+                return;
+            default:
+                rr0Var.a0.b(rr0Var.a.E);
+                return;
         }
-        ir0Var.c = z;
-        ir0Var.setWillNotDraw(!z);
-    }
-
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new ir0(context);
     }
 }

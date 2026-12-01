@@ -1,36 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-public final class v73 implements xj0 {
-    public static final jjb d = g4f.a(new l40((byte) 1));
-    public final lj7 a;
-    public final uh2 b;
-    public final int c;
+import android.content.SharedPreferences;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class v73 {
+    public final SharedPreferences a;
+    public final ik4 b;
+    public final Object c;
+    public TaskCompletionSource d;
+    public boolean e;
+    public boolean f;
+    public Boolean g;
+    public final TaskCompletionSource h;
 
-    public v73(ed edVar) {
-        this.b = new uh2((Context) edVar.c);
-        lj7 lj7Var = (lj7) d.get();
-        lj7Var.getClass();
-        this.a = lj7Var;
-        this.c = edVar.b;
+    public v73(defpackage.ik4 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v73.<init>(ik4):void");
     }
 
-    @Override
-    public final da6 I(tv6 tv6Var) {
-        byte[] bArr = tv6Var.k;
-        if (bArr != null) {
-            return R(bArr);
+    public final synchronized boolean a() {
+        boolean z;
+        String str;
+        String str2;
+        Boolean bool = this.g;
+        if (bool != null) {
+            z = bool.booleanValue();
+        } else {
+            try {
+                z = this.b.h();
+            } catch (IllegalStateException unused) {
+                z = false;
+            }
         }
-        Uri uri = tv6Var.n;
-        if (uri != null) {
-            return this.a.a(new u73(this, uri, (byte) 1));
+        if (z) {
+            str = "ENABLED";
+        } else {
+            str = "DISABLED";
         }
-        return null;
-    }
-
-    @Override
-    public final da6 R(byte[] bArr) {
-        return this.a.a(new u73(this, bArr, (byte) 0));
+        if (this.g == null) {
+            str2 = "global Firebase setting";
+        } else if (this.f) {
+            str2 = "firebase_crashlytics_collection_enabled manifest flag";
+        } else {
+            str2 = "API";
+        }
+        String j = m00.j("Crashlytics automatic data collection ", str, " by ", str2, ".");
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", j, null);
+        }
+        return z;
     }
 }

@@ -1,50 +1,17 @@
 package defpackage;
+public final class d8e implements dv7 {
+    public static final d8e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class d8e extends c4 {
-    public static final Parcelable.Creator<d8e> CREATOR = new w7e((byte) 12);
-    public final wje a;
-    public final wje b;
-
-    public d8e(wje wjeVar, wje wjeVar2) {
-        this.a = wjeVar;
-        this.b = wjeVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof d8e) {
-            d8e d8eVar = (d8e) obj;
-            if (nze.a(this.a, d8eVar.a) && nze.a(this.b, d8eVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        int r = u2f.r(parcel, 20293);
-        byte[] bArr = null;
-        wje wjeVar = this.a;
-        if (wjeVar == null) {
-            p = null;
-        } else {
-            p = wjeVar.p();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        u2f.c(parcel, 1, p);
-        wje wjeVar2 = this.b;
-        if (wjeVar2 != null) {
-            bArr = wjeVar2.p();
-        }
-        u2f.c(parcel, 2, bArr);
-        u2f.s(parcel, r);
+        throw new ClassCastException();
     }
 }

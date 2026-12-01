@@ -1,22 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaController;
-import java.util.ArrayList;
-import java.util.HashMap;
-public class er6 {
+import android.telephony.PhoneStateListener;
+import org.telegram.messenger.MediaController;
+public final class er6 extends PhoneStateListener {
     public final MediaController a;
-    public final Object b = new Object();
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final uz6 e;
 
-    public er6(Context context, uz6 uz6Var) {
-        this.e = uz6Var;
-        MediaController mediaController = new MediaController(context, uz6Var.b);
+    public er6(MediaController mediaController) {
         this.a = mediaController;
-        if (uz6Var.a() == null) {
-            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new a23(this));
-        }
+    }
+
+    @Override
+    public final void onCallStateChanged(int i, String str) {
+        gl.d3(new lm3(this, i, (byte) 22));
     }
 }

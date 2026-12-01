@@ -1,56 +1,74 @@
 package defpackage;
-public final class cp7 {
-    public float a;
-    public float b;
-    public pta c;
-    public boolean d;
-    public boolean e;
-    public final ep7 f;
 
-    public cp7(ep7 ep7Var, float f, float f2) {
-        this.f = ep7Var;
-        this.a = f;
-        this.b = f2;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.KeyEvent;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+public final class cp7 extends AnimatedPhoneNumberEditText {
+    public final byte d2;
+    public final dp7 e2;
+
+    public cp7(dp7 dp7Var, Context context, byte b) {
+        super(context);
+        this.d2 = b;
+        this.e2 = dp7Var;
     }
 
-    public final void a(float f) {
-        float f2;
-        this.b = f;
-        if (this.c == null) {
-            pta ptaVar = new pta(new yl4(this.a));
-            this.c = ptaVar;
-            ptaVar.m = dp1.j(f, 460.0f, 1.0f);
-            this.c.f(0.001f);
-            this.c.b(new h10(this, (byte) 8));
-            this.c.a(new iw0(this, (byte) 5));
-        }
-        pta ptaVar2 = this.c;
-        boolean z = true;
-        if (!ptaVar2.f) {
-            float f3 = this.a;
-            if (f3 == f) {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.d2) {
+            case 1:
+                this.N1.setColor(zsb.w0(null, zsb.H6, false));
+                super.onDraw(canvas);
                 return;
-            }
-            ptaVar2.b = f3;
-            ptaVar2.c = true;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        if (f <= this.a) {
-            z = false;
-        }
-        this.d = z;
-        if (z) {
-            f2 = f + 0.004f;
-        } else {
-            f2 = f - 0.004f;
-        }
-        ptaVar2.c(f2);
     }
 
-    public final boolean b() {
-        pta ptaVar = this.c;
-        if (ptaVar != null && ptaVar.f) {
-            return true;
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.d2;
+        float f = 1.0f;
+        dp7 dp7Var = this.e2;
+        switch (b) {
+            case 0:
+                super.onFocusChanged(z, i, rect);
+                oy7 oy7Var = dp7Var.o1;
+                if (!z && !dp7Var.F1.isFocused()) {
+                    f = 0.0f;
+                }
+                oy7Var.b(f, f, true);
+                return;
+            default:
+                super.onFocusChanged(z, i, rect);
+                oy7 oy7Var2 = dp7Var.o1;
+                if (!z && !dp7Var.D1.isFocused()) {
+                    f = 0.0f;
+                }
+                oy7Var2.b(f, f, true);
+                return;
         }
-        return false;
+    }
+
+    @Override
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        switch (this.d2) {
+            case 1:
+                if (i == 67) {
+                    dp7 dp7Var = this.e2;
+                    if (dp7Var.F1.length() == 0) {
+                        dp7Var.D1.requestFocus();
+                        cp7 cp7Var = dp7Var.D1;
+                        cp7Var.setSelection(cp7Var.length());
+                        dp7Var.D1.dispatchKeyEvent(keyEvent);
+                    }
+                }
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
+        }
     }
 }

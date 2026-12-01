@@ -1,17 +1,50 @@
 package defpackage;
 
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VoIPService;
-public final class wc5 extends FrameLayout {
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+import org.telegram.tgnet.TLRPC;
+public abstract class wc5 extends yb9 implements GroupCallMessagesController.CallMessageListener {
+    public List c;
+    public boolean d;
+    public int e;
+    public TLRPC.InputGroupCall f;
+
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && gd2.W(sharedInstance.getChat())) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, xd6.M0(2131743111, null)));
-        } else {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, xd6.M0(2131742994, null)));
+    public final int b() {
+        List list = this.c;
+        if (list != null) {
+            return list.size();
+        }
+        return 0;
+    }
+
+    @Override
+    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
+        if (this.c == null) {
+            this.c = new ArrayList();
+        }
+        this.c.add(0, groupCallMessage);
+        i(0);
+    }
+
+    @Override
+    public final void onPopGroupCallMessage() {
+        List list = this.c;
+        if (list != null && !list.isEmpty()) {
+            int size = this.c.size() - 1;
+            this.c.remove(size);
+            s(size);
+        }
+    }
+
+    @Override
+    public final void t(vc9 vc9Var, int i) {
+        uc5 uc5Var = (uc5) vc9Var;
+        List list = this.c;
+        if (list != null && list.size() > i) {
+            ((vc5) uc5Var.a).set((GroupCallMessage) this.c.get(i));
         }
     }
 }

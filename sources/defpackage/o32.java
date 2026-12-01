@@ -1,22 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class o32 extends f76 {
-    public final v22 r;
+import java.util.ArrayList;
+public final class o32 implements u32 {
+    public final byte a;
+    public final mw2 b;
 
-    public o32(v22 v22Var, Context context) {
-        super(context);
-        this.r = v22Var;
+    public o32(mw2 mw2Var, byte b) {
+        this.a = b;
+        this.b = mw2Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        return jl9.f(56.0f, ((z32) this.r.V).r.getPaddingTop() - hl.m, super.k(i, view));
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final String run() {
+        byte b = this.a;
+        mw2 mw2Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = mw2Var.e;
+                if (arrayList.isEmpty()) {
+                    return "";
+                }
+                return lb8.f().e((String) arrayList.get(0));
+            default:
+                ArrayList arrayList2 = mw2Var.e;
+                if (arrayList2.isEmpty()) {
+                    return "";
+                }
+                return lb8.f().e((String) arrayList2.get(0));
+        }
     }
 }

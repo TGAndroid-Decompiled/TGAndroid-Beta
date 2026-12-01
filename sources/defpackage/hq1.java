@@ -1,120 +1,47 @@
 package defpackage;
+public final class hq1 extends m8 {
+    public final w89 o;
+    public final ov1 p;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class hq1 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final boolean b;
-    public int c;
-    public final Object d;
-    public final hq7 e;
-
-    public hq1(yma ymaVar, boolean z, int i, tla tlaVar) {
-        this.e = ymaVar;
-        this.b = z;
-        this.c = i;
-        this.d = tlaVar;
+    public hq1(ov1 ov1Var, vf1 vf1Var, w89 w89Var) {
+        super(vf1Var, -2, -2);
+        this.p = ov1Var;
+        this.o = w89Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        a aVar;
-        View m;
-        int i;
-        xa9 adapter;
-        byte b = this.a;
-        Object obj = this.d;
-        boolean z = this.b;
-        hq7 hq7Var = this.e;
-        switch (b) {
-            case 0:
-                cv1 cv1Var = (cv1) hq7Var;
-                cv1Var.g6 = true;
-                ((e) cv1Var).fragmentBeginToShow = true;
-                cv1Var.ua = null;
-                if (z) {
-                    cv1Var.Ja = false;
-                }
-                aVar = ((e) cv1Var).actionBar;
-                aVar.invalidate();
-                cv1Var.m1.invalidate();
-                hl.e3(new io1(this, (byte) 3), 32L);
-                ((Runnable) obj).run();
-                return;
-            default:
-                int i2 = this.c;
-                yma ymaVar = (yma) hq7Var;
-                int[] iArr = ymaVar.p1;
-                tla[] tlaVarArr = ymaVar.n0;
-                ymaVar.r1 = false;
-                if (z) {
-                    int i3 = ymaVar.t1;
-                    iArr[i2] = i3;
-                    if (i2 == 0) {
-                        qia.A(i3);
-                    } else if (ymaVar.W(((tla) obj).F) >= 5) {
-                        qia.E(ymaVar.t1);
-                    }
-                }
-                for (int i4 = 0; i4 < tlaVarArr.length; i4++) {
-                    tla tlaVar = tlaVarArr[i4];
-                    if (tlaVar != null && tlaVar.h != null && (((i = tlaVar.F) == 0 || yma.j0(i)) && (adapter = tlaVarArr[i4].h.getAdapter()) != null)) {
-                        int b2 = adapter.b();
-                        if (i4 == 0) {
-                            ymaVar.w1[0].g(false);
-                        }
-                        if (z) {
-                            tlaVarArr[i4].x.x1(iArr[i2]);
-                            tlaVarArr[i4].h.c0();
-                            if (adapter.b() == b2) {
-                                hl.W3(tlaVarArr[i4].h);
-                            } else {
-                                adapter.f();
-                            }
-                        }
-                        tlaVarArr[i4].n.setVisibility(8);
-                    }
-                }
-                if (ymaVar.s >= 0) {
-                    for (int i5 = 0; i5 < tlaVarArr.length; i5++) {
-                        tla tlaVar2 = tlaVarArr[i5];
-                        if (tlaVar2.F == ymaVar.s1) {
-                            if (z && (m = tlaVar2.r.m(ymaVar.s)) != null) {
-                                ymaVar.w = m.getTop();
-                            }
-                            tla tlaVar3 = tlaVarArr[i5];
-                            tlaVar3.x.g1(ymaVar.s, (-tlaVar3.h.getPaddingTop()) + ymaVar.w);
-                        }
-                    }
-                } else {
-                    ymaVar.e1();
-                }
-                super.onAnimationEnd(animator);
-                return;
+    public final void d(boolean z) {
+        super.d(z);
+        w89 w89Var = this.o;
+        if (w89Var != null) {
+            w89Var.a(z);
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        switch (this.a) {
-            case 0:
-                super.onAnimationStart(animator);
-                i = ((e) ((cv1) this.e)).currentAccount;
-                this.c = lq7.f(i).p(null, this.c, true);
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final void dismiss() {
+        d(true);
+        ov1 ov1Var = this.p;
+        if (ov1Var.i9 == this) {
+            h31 h31Var = h31.x;
+            h31 h31Var2 = ov1Var.C1;
+            if (h31Var == h31Var2 && h31Var2 != null) {
+                h31Var2.b();
+                ov1Var.C1 = null;
+            }
+            ov1Var.i9 = null;
+            ov1Var.n9 = null;
+            ov1Var.m9 = null;
+            ov1Var.C0.R = true;
+            if (ov1Var.j9) {
+                ov1Var.x6(false, true, 0.0f);
+            } else {
+                ov1Var.j9 = true;
+            }
+            as1 as1Var = ov1Var.a0;
+            if (as1Var != null && as1Var.getEditField() != null) {
+                ov1Var.a0.getEditField().setAllowDrawCursor(true);
+            }
         }
-    }
-
-    public hq1(cv1 cv1Var, boolean z, Runnable runnable) {
-        this.e = cv1Var;
-        this.b = z;
-        this.d = runnable;
     }
 }

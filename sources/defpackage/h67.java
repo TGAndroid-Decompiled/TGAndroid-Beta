@@ -1,170 +1,188 @@
 package defpackage;
 
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
 import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-public final class h67 extends v75 {
-    public final byte S;
-    public final KeyEvent.Callback T;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+public final class h67 extends xo implements Menu {
+    public final j57 c;
 
-    public h67(KeyEvent.Callback callback, byte b) {
-        super(true);
-        this.S = b;
-        this.T = callback;
+    public h67(Context context, j57 j57Var) {
+        super(context);
+        if (j57Var != null) {
+            this.c = j57Var;
+        } else {
+            te6.j("Wrapped Object can not be null.");
+            throw null;
+        }
     }
 
     @Override
-    public final boolean A1(View view) {
-        switch (this.S) {
-            case 0:
-                if (!(view instanceof fc2)) {
-                    return false;
+    public final MenuItem add(CharSequence charSequence) {
+        return f(this.c.a(0, 0, 0, charSequence));
+    }
+
+    @Override
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        MenuItem[] menuItemArr2;
+        if (menuItemArr != null) {
+            menuItemArr2 = new MenuItem[menuItemArr.length];
+        } else {
+            menuItemArr2 = null;
+        }
+        MenuItem[] menuItemArr3 = menuItemArr2;
+        int addIntentOptions = this.c.addIntentOptions(i, i2, i3, componentName, intentArr, intent, i4, menuItemArr3);
+        if (menuItemArr3 != null) {
+            int length = menuItemArr3.length;
+            for (int i5 = 0; i5 < length; i5++) {
+                menuItemArr[i5] = f(menuItemArr3[i5]);
+            }
+        }
+        return addIntentOptions;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(CharSequence charSequence) {
+        return this.c.addSubMenu(0, 0, 0, charSequence);
+    }
+
+    @Override
+    public final void clear() {
+        rqa rqaVar = (rqa) this.b;
+        if (rqaVar != null) {
+            rqaVar.clear();
+        }
+        this.c.clear();
+    }
+
+    @Override
+    public final void close() {
+        this.c.close();
+    }
+
+    @Override
+    public final MenuItem findItem(int i) {
+        return f(this.c.findItem(i));
+    }
+
+    @Override
+    public final MenuItem getItem(int i) {
+        return f(this.c.getItem(i));
+    }
+
+    @Override
+    public final boolean hasVisibleItems() {
+        return this.c.hasVisibleItems();
+    }
+
+    @Override
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return this.c.isShortcutKey(i, keyEvent);
+    }
+
+    @Override
+    public final boolean performIdentifierAction(int i, int i2) {
+        return this.c.performIdentifierAction(i, i2);
+    }
+
+    @Override
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        return this.c.performShortcut(i, keyEvent, i2);
+    }
+
+    @Override
+    public final void removeGroup(int i) {
+        if (((rqa) this.b) != null) {
+            int i2 = 0;
+            while (true) {
+                rqa rqaVar = (rqa) this.b;
+                if (i2 >= rqaVar.c) {
+                    break;
                 }
-                return !((fc2) view).getMessageObject().O3();
-            case 1:
-                return false;
-            default:
-                if (!(view instanceof fc2)) {
-                    return false;
+                if (((tkb) rqaVar.f(i2)).getGroupId() == i) {
+                    ((rqa) this.b).g(i2);
+                    i2--;
                 }
-                return !((fc2) view).getMessageObject().O3();
+                i2++;
+            }
         }
+        this.c.removeGroup(i);
     }
 
     @Override
-    public final void a0(xh2 xh2Var, rb9 rb9Var) {
-        switch (this.S) {
-            case 1:
-                boolean z = g11.a;
-                try {
-                    super.a0(xh2Var, rb9Var);
-                    return;
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                    hl.d3(new hb6(this, (byte) 25));
-                    return;
+    public final void removeItem(int i) {
+        if (((rqa) this.b) != null) {
+            int i2 = 0;
+            while (true) {
+                rqa rqaVar = (rqa) this.b;
+                if (i2 >= rqaVar.c) {
+                    break;
+                } else if (((tkb) rqaVar.f(i2)).getItemId() == i) {
+                    ((rqa) this.b).g(i2);
+                    break;
+                } else {
+                    i2++;
                 }
-            default:
-                super.a0(xh2Var, rb9Var);
-                return;
+            }
         }
+        this.c.removeItem(i);
     }
 
     @Override
-    public final int j(rb9 rb9Var) {
-        switch (this.S) {
-            case 2:
-                return A0(rb9Var);
-            default:
-                return super.j(rb9Var);
-        }
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+        this.c.setGroupCheckable(i, z, z2);
     }
 
     @Override
-    public final int k(rb9 rb9Var) {
-        switch (this.S) {
-            case 2:
-                return B0(rb9Var);
-            default:
-                return super.k(rb9Var);
-        }
+    public final void setGroupEnabled(int i, boolean z) {
+        this.c.setGroupEnabled(i, z);
     }
 
     @Override
-    public final int l(rb9 rb9Var) {
-        switch (this.S) {
-            case 2:
-                return C0(rb9Var);
-            default:
-                return super.l(rb9Var);
-        }
+    public final void setGroupVisible(int i, boolean z) {
+        this.c.setGroupVisible(i, z);
     }
 
     @Override
-    public final boolean x0() {
-        switch (this.S) {
-            case 0:
-                return false;
-            case 1:
-            default:
-                return super.x0();
-            case 2:
-                return true;
-        }
+    public final void setQwertyMode(boolean z) {
+        this.c.setQwertyMode(z);
     }
 
     @Override
-    public final boolean z1(int i) {
-        s67 d;
-        byte b;
-        byte b2;
-        byte b3;
-        byte b4 = this.S;
-        KeyEvent.Callback callback = this.T;
-        switch (b4) {
-            case 0:
-                yz7 yz7Var = (yz7) callback;
-                ArrayList arrayList = yz7Var.u0;
-                int size = (arrayList.size() - 1) - i;
-                v67 v67Var = yz7Var.v0;
-                if (v67Var != null && size >= 0 && size < arrayList.size() && (d = v67Var.d((a77) arrayList.get(size))) != null && d.a != d.b && (b = d.c) == d.d && b != 0) {
-                    int size2 = v67Var.e.size();
-                    for (int i2 = 0; i2 < size2; i2++) {
-                        s67 s67Var = (s67) v67Var.e.get(i2);
-                        if (s67Var != d) {
-                            byte b5 = s67Var.c;
-                            byte b6 = d.c;
-                            if (b5 <= b6 && s67Var.d >= b6) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-                return false;
-            case 1:
-                v77 v77Var = (v77) callback;
-                a77 a77Var = (a77) v77Var.r.f.get(i);
-                v67 c = v77Var.c(a77Var);
-                if (c != null) {
-                    ArrayList arrayList2 = c.e;
-                    s67 d2 = c.d(a77Var);
-                    if (d2.a != d2.b && (b2 = d2.c) == d2.d && b2 != 0) {
-                        int size3 = arrayList2.size();
-                        for (int i3 = 0; i3 < size3; i3++) {
-                            s67 s67Var2 = (s67) arrayList2.get(i3);
-                            if (s67Var2 != d2) {
-                                byte b7 = s67Var2.c;
-                                byte b8 = d2.c;
-                                if (b7 <= b8 && s67Var2.d >= b8) {
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                }
-                return false;
-            default:
-                z87 z87Var = (z87) callback;
-                a77 a77Var2 = (a77) z87Var.N.get((A() - 1) - i);
-                v67 j = z87Var.j(a77Var2);
-                if (j != null) {
-                    ArrayList arrayList3 = j.e;
-                    s67 d3 = j.d(a77Var2);
-                    if (d3.a != d3.b && (b3 = d3.c) == d3.d && b3 != 0) {
-                        int size4 = arrayList3.size();
-                        for (int i4 = 0; i4 < size4; i4++) {
-                            s67 s67Var3 = (s67) arrayList3.get(i4);
-                            if (s67Var3 != d3) {
-                                byte b9 = s67Var3.c;
-                                byte b10 = d3.c;
-                                if (b9 <= b10 && s67Var3.d >= b10) {
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                }
-                return false;
-        }
+    public final int size() {
+        return this.c.f.size();
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i) {
+        return this.c.addSubMenu(i);
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        return this.c.addSubMenu(i, i2, i3, charSequence);
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return this.c.addSubMenu(i, i2, i3, i4);
+    }
+
+    @Override
+    public final MenuItem add(int i) {
+        return f(this.c.add(i));
+    }
+
+    @Override
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        return f(this.c.a(i, i2, i3, charSequence));
+    }
+
+    @Override
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        return f(this.c.add(i, i2, i3, i4));
     }
 }

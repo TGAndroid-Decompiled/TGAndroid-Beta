@@ -1,32 +1,15 @@
 package defpackage;
 
-import java.util.Set;
+import org.telegram.tgnet.RequestTimeDelegate;
 public final class z3d {
-    public String a;
-    public String b;
-    public Set c;
-    public String d;
-    public String e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public float o;
-    public int p;
-    public boolean q;
+    public final ku2 a;
+    public final y19 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    public static int a(int i, int i2, String str, String str2) {
-        if (!str.isEmpty() && i != -1) {
-            if (!str.equals(str2)) {
-                return -1;
-            }
-            return i + i2;
-        }
-        return i;
+    public z3d(ku2 ku2Var, y19 y19Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = ku2Var;
+        this.b = y19Var;
+        this.c = requestTimeDelegate;
     }
 }

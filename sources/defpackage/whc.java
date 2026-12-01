@@ -1,59 +1,74 @@
 package defpackage;
-public final class whc {
-    public static final int[] e = {31892, 34236, 39577, 42195, 48118, 51042, 55367, 58893, 63784, 68472, 70749, 76311, 79154, 84390, 87683, 92361, 96236, 102084, 102881, 110507, 110734, 117786, 119615, 126325, 127568, 133589, 136944, 141498, 145311, 150283, 152622, 158308, 161089, 167017};
-    public static final whc[] f = a();
-    public final byte a;
-    public final int[] b;
-    public final tod[] c;
-    public final int d;
 
-    public whc(int i, int[] iArr, tod... todVarArr) {
-        vhc[] vhcVarArr;
-        this.a = i;
-        this.b = iArr;
-        this.c = todVarArr;
-        tod todVar = todVarArr[0];
-        byte b = todVar.a;
-        int i2 = 0;
-        for (vhc vhcVar : (vhc[]) todVar.b) {
-            i2 += (vhcVar.b + b) * vhcVar.a;
-        }
-        this.d = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
+public final class whc extends c4 {
+    public static final Parcelable.Creator<whc> CREATOR = new rjd((byte) 22);
+    public final ArrayList a;
+
+    public whc(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    public static whc[] a() {
-        return new whc[]{new whc(1, new int[0], new tod(7, new vhc[]{new vhc(1, 19)}), new tod(10, new vhc[]{new vhc(1, 16)}), new tod(13, new vhc[]{new vhc(1, 13)}), new tod(17, new vhc[]{new vhc(1, 9)})), new whc(2, new int[]{6, 18}, new tod(10, new vhc[]{new vhc(1, 34)}), new tod(16, new vhc[]{new vhc(1, 28)}), new tod(22, new vhc[]{new vhc(1, 22)}), new tod(28, new vhc[]{new vhc(1, 16)})), new whc(3, new int[]{6, 22}, new tod(15, new vhc[]{new vhc(1, 55)}), new tod(26, new vhc[]{new vhc(1, 44)}), new tod(18, new vhc[]{new vhc(2, 17)}), new tod(22, new vhc[]{new vhc(2, 13)})), new whc(4, new int[]{6, 26}, new tod(20, new vhc[]{new vhc(1, 80)}), new tod(18, new vhc[]{new vhc(2, 32)}), new tod(26, new vhc[]{new vhc(2, 24)}), new tod(16, new vhc[]{new vhc(4, 9)})), new whc(5, new int[]{6, 30}, new tod(26, new vhc[]{new vhc(1, 108)}), new tod(24, new vhc[]{new vhc(2, 43)}), new tod(18, new vhc[]{new vhc(2, 15), new vhc(2, 16)}), new tod(22, new vhc[]{new vhc(2, 11), new vhc(2, 12)})), new whc(6, new int[]{6, 34}, new tod(18, new vhc[]{new vhc(2, 68)}), new tod(16, new vhc[]{new vhc(4, 27)}), new tod(24, new vhc[]{new vhc(4, 19)}), new tod(28, new vhc[]{new vhc(4, 15)})), new whc(7, new int[]{6, 22, 38}, new tod(20, new vhc[]{new vhc(2, 78)}), new tod(18, new vhc[]{new vhc(4, 31)}), new tod(18, new vhc[]{new vhc(2, 14), new vhc(4, 15)}), new tod(26, new vhc[]{new vhc(4, 13), new vhc(1, 14)})), new whc(8, new int[]{6, 24, 42}, new tod(24, new vhc[]{new vhc(2, 97)}), new tod(22, new vhc[]{new vhc(2, 38), new vhc(2, 39)}), new tod(22, new vhc[]{new vhc(4, 18), new vhc(2, 19)}), new tod(26, new vhc[]{new vhc(4, 14), new vhc(2, 15)})), new whc(9, new int[]{6, 26, 46}, new tod(30, new vhc[]{new vhc(2, 116)}), new tod(22, new vhc[]{new vhc(3, 36), new vhc(2, 37)}), new tod(20, new vhc[]{new vhc(4, 16), new vhc(4, 17)}), new tod(24, new vhc[]{new vhc(4, 12), new vhc(4, 13)})), new whc(10, new int[]{6, 28, 50}, new tod(18, new vhc[]{new vhc(2, 68), new vhc(2, 69)}), new tod(26, new vhc[]{new vhc(4, 43), new vhc(1, 44)}), new tod(24, new vhc[]{new vhc(6, 19), new vhc(2, 20)}), new tod(28, new vhc[]{new vhc(6, 15), new vhc(2, 16)})), new whc(11, new int[]{6, 30, 54}, new tod(20, new vhc[]{new vhc(4, 81)}), new tod(30, new vhc[]{new vhc(1, 50), new vhc(4, 51)}), new tod(28, new vhc[]{new vhc(4, 22), new vhc(4, 23)}), new tod(24, new vhc[]{new vhc(3, 12), new vhc(8, 13)})), new whc(12, new int[]{6, 32, 58}, new tod(24, new vhc[]{new vhc(2, 92), new vhc(2, 93)}), new tod(22, new vhc[]{new vhc(6, 36), new vhc(2, 37)}), new tod(26, new vhc[]{new vhc(4, 20), new vhc(6, 21)}), new tod(28, new vhc[]{new vhc(7, 14), new vhc(4, 15)})), new whc(13, new int[]{6, 34, 62}, new tod(26, new vhc[]{new vhc(4, 107)}), new tod(22, new vhc[]{new vhc(8, 37), new vhc(1, 38)}), new tod(24, new vhc[]{new vhc(8, 20), new vhc(4, 21)}), new tod(22, new vhc[]{new vhc(12, 11), new vhc(4, 12)})), new whc(14, new int[]{6, 26, 46, 66}, new tod(30, new vhc[]{new vhc(3, 115), new vhc(1, 116)}), new tod(24, new vhc[]{new vhc(4, 40), new vhc(5, 41)}), new tod(20, new vhc[]{new vhc(11, 16), new vhc(5, 17)}), new tod(24, new vhc[]{new vhc(11, 12), new vhc(5, 13)})), new whc(15, new int[]{6, 26, 48, 70}, new tod(22, new vhc[]{new vhc(5, 87), new vhc(1, 88)}), new tod(24, new vhc[]{new vhc(5, 41), new vhc(5, 42)}), new tod(30, new vhc[]{new vhc(5, 24), new vhc(7, 25)}), new tod(24, new vhc[]{new vhc(11, 12), new vhc(7, 13)})), new whc(16, new int[]{6, 26, 50, 74}, new tod(24, new vhc[]{new vhc(5, 98), new vhc(1, 99)}), new tod(28, new vhc[]{new vhc(7, 45), new vhc(3, 46)}), new tod(24, new vhc[]{new vhc(15, 19), new vhc(2, 20)}), new tod(30, new vhc[]{new vhc(3, 15), new vhc(13, 16)})), new whc(17, new int[]{6, 30, 54, 78}, new tod(28, new vhc[]{new vhc(1, 107), new vhc(5, 108)}), new tod(28, new vhc[]{new vhc(10, 46), new vhc(1, 47)}), new tod(28, new vhc[]{new vhc(1, 22), new vhc(15, 23)}), new tod(28, new vhc[]{new vhc(2, 14), new vhc(17, 15)})), new whc(18, new int[]{6, 30, 56, 82}, new tod(30, new vhc[]{new vhc(5, 120), new vhc(1, 121)}), new tod(26, new vhc[]{new vhc(9, 43), new vhc(4, 44)}), new tod(28, new vhc[]{new vhc(17, 22), new vhc(1, 23)}), new tod(28, new vhc[]{new vhc(2, 14), new vhc(19, 15)})), new whc(19, new int[]{6, 30, 58, 86}, new tod(28, new vhc[]{new vhc(3, 113), new vhc(4, 114)}), new tod(26, new vhc[]{new vhc(3, 44), new vhc(11, 45)}), new tod(26, new vhc[]{new vhc(17, 21), new vhc(4, 22)}), new tod(26, new vhc[]{new vhc(9, 13), new vhc(16, 14)})), new whc(20, new int[]{6, 34, 62, 90}, new tod(28, new vhc[]{new vhc(3, 107), new vhc(5, 108)}), new tod(26, new vhc[]{new vhc(3, 41), new vhc(13, 42)}), new tod(30, new vhc[]{new vhc(15, 24), new vhc(5, 25)}), new tod(28, new vhc[]{new vhc(15, 15), new vhc(10, 16)})), new whc(21, new int[]{6, 28, 50, 72, 94}, new tod(28, new vhc[]{new vhc(4, 116), new vhc(4, 117)}), new tod(26, new vhc[]{new vhc(17, 42)}), new tod(28, new vhc[]{new vhc(17, 22), new vhc(6, 23)}), new tod(30, new vhc[]{new vhc(19, 16), new vhc(6, 17)})), new whc(22, new int[]{6, 26, 50, 74, 98}, new tod(28, new vhc[]{new vhc(2, 111), new vhc(7, 112)}), new tod(28, new vhc[]{new vhc(17, 46)}), new tod(30, new vhc[]{new vhc(7, 24), new vhc(16, 25)}), new tod(24, new vhc[]{new vhc(34, 13)})), new whc(23, new int[]{6, 30, 54, 78, 102}, new tod(30, new vhc[]{new vhc(4, 121), new vhc(5, 122)}), new tod(28, new vhc[]{new vhc(4, 47), new vhc(14, 48)}), new tod(30, new vhc[]{new vhc(11, 24), new vhc(14, 25)}), new tod(30, new vhc[]{new vhc(16, 15), new vhc(14, 16)})), new whc(24, new int[]{6, 28, 54, 80, 106}, new tod(30, new vhc[]{new vhc(6, 117), new vhc(4, 118)}), new tod(28, new vhc[]{new vhc(6, 45), new vhc(14, 46)}), new tod(30, new vhc[]{new vhc(11, 24), new vhc(16, 25)}), new tod(30, new vhc[]{new vhc(30, 16), new vhc(2, 17)})), new whc(25, new int[]{6, 32, 58, 84, 110}, new tod(26, new vhc[]{new vhc(8, 106), new vhc(4, 107)}), new tod(28, new vhc[]{new vhc(8, 47), new vhc(13, 48)}), new tod(30, new vhc[]{new vhc(7, 24), new vhc(22, 25)}), new tod(30, new vhc[]{new vhc(22, 15), new vhc(13, 16)})), new whc(26, new int[]{6, 30, 58, 86, 114}, new tod(28, new vhc[]{new vhc(10, 114), new vhc(2, 115)}), new tod(28, new vhc[]{new vhc(19, 46), new vhc(4, 47)}), new tod(28, new vhc[]{new vhc(28, 22), new vhc(6, 23)}), new tod(30, new vhc[]{new vhc(33, 16), new vhc(4, 17)})), new whc(27, new int[]{6, 34, 62, 90, 118}, new tod(30, new vhc[]{new vhc(8, 122), new vhc(4, 123)}), new tod(28, new vhc[]{new vhc(22, 45), new vhc(3, 46)}), new tod(30, new vhc[]{new vhc(8, 23), new vhc(26, 24)}), new tod(30, new vhc[]{new vhc(12, 15), new vhc(28, 16)})), new whc(28, new int[]{6, 26, 50, 74, 98, 122}, new tod(30, new vhc[]{new vhc(3, 117), new vhc(10, 118)}), new tod(28, new vhc[]{new vhc(3, 45), new vhc(23, 46)}), new tod(30, new vhc[]{new vhc(4, 24), new vhc(31, 25)}), new tod(30, new vhc[]{new vhc(11, 15), new vhc(31, 16)})), new whc(29, new int[]{6, 30, 54, 78, 102, 126}, new tod(30, new vhc[]{new vhc(7, 116), new vhc(7, 117)}), new tod(28, new vhc[]{new vhc(21, 45), new vhc(7, 46)}), new tod(30, new vhc[]{new vhc(1, 23), new vhc(37, 24)}), new tod(30, new vhc[]{new vhc(19, 15), new vhc(26, 16)})), new whc(30, new int[]{6, 26, 52, 78, 104, 130}, new tod(30, new vhc[]{new vhc(5, 115), new vhc(10, 116)}), new tod(28, new vhc[]{new vhc(19, 47), new vhc(10, 48)}), new tod(30, new vhc[]{new vhc(15, 24), new vhc(25, 25)}), new tod(30, new vhc[]{new vhc(23, 15), new vhc(25, 16)})), new whc(31, new int[]{6, 30, 56, 82, 108, 134}, new tod(30, new vhc[]{new vhc(13, 115), new vhc(3, 116)}), new tod(28, new vhc[]{new vhc(2, 46), new vhc(29, 47)}), new tod(30, new vhc[]{new vhc(42, 24), new vhc(1, 25)}), new tod(30, new vhc[]{new vhc(23, 15), new vhc(28, 16)})), new whc(32, new int[]{6, 34, 60, 86, 112, 138}, new tod(30, new vhc[]{new vhc(17, 115)}), new tod(28, new vhc[]{new vhc(10, 46), new vhc(23, 47)}), new tod(30, new vhc[]{new vhc(10, 24), new vhc(35, 25)}), new tod(30, new vhc[]{new vhc(19, 15), new vhc(35, 16)})), new whc(33, new int[]{6, 30, 58, 86, 114, 142}, new tod(30, new vhc[]{new vhc(17, 115), new vhc(1, 116)}), new tod(28, new vhc[]{new vhc(14, 46), new vhc(21, 47)}), new tod(30, new vhc[]{new vhc(29, 24), new vhc(19, 25)}), new tod(30, new vhc[]{new vhc(11, 15), new vhc(46, 16)})), new whc(34, new int[]{6, 34, 62, 90, 118, 146}, new tod(30, new vhc[]{new vhc(13, 115), new vhc(6, 116)}), new tod(28, new vhc[]{new vhc(14, 46), new vhc(23, 47)}), new tod(30, new vhc[]{new vhc(44, 24), new vhc(7, 25)}), new tod(30, new vhc[]{new vhc(59, 16), new vhc(1, 17)})), new whc(35, new int[]{6, 30, 54, 78, 102, 126, 150}, new tod(30, new vhc[]{new vhc(12, 121), new vhc(7, 122)}), new tod(28, new vhc[]{new vhc(12, 47), new vhc(26, 48)}), new tod(30, new vhc[]{new vhc(39, 24), new vhc(14, 25)}), new tod(30, new vhc[]{new vhc(22, 15), new vhc(41, 16)})), new whc(36, new int[]{6, 24, 50, 76, 102, 128, 154}, new tod(30, new vhc[]{new vhc(6, 121), new vhc(14, 122)}), new tod(28, new vhc[]{new vhc(6, 47), new vhc(34, 48)}), new tod(30, new vhc[]{new vhc(46, 24), new vhc(10, 25)}), new tod(30, new vhc[]{new vhc(2, 15), new vhc(64, 16)})), new whc(37, new int[]{6, 28, 54, 80, 106, 132, 158}, new tod(30, new vhc[]{new vhc(17, 122), new vhc(4, 123)}), new tod(28, new vhc[]{new vhc(29, 46), new vhc(14, 47)}), new tod(30, new vhc[]{new vhc(49, 24), new vhc(10, 25)}), new tod(30, new vhc[]{new vhc(24, 15), new vhc(46, 16)})), new whc(38, new int[]{6, 32, 58, 84, 110, 136, 162}, new tod(30, new vhc[]{new vhc(4, 122), new vhc(18, 123)}), new tod(28, new vhc[]{new vhc(13, 46), new vhc(32, 47)}), new tod(30, new vhc[]{new vhc(48, 24), new vhc(14, 25)}), new tod(30, new vhc[]{new vhc(42, 15), new vhc(32, 16)})), new whc(39, new int[]{6, 26, 54, 82, 110, 138, 166}, new tod(30, new vhc[]{new vhc(20, 117), new vhc(4, 118)}), new tod(28, new vhc[]{new vhc(40, 47), new vhc(7, 48)}), new tod(30, new vhc[]{new vhc(43, 24), new vhc(22, 25)}), new tod(30, new vhc[]{new vhc(10, 15), new vhc(67, 16)})), new whc(40, new int[]{6, 30, 58, 86, 114, 142, 170}, new tod(30, new vhc[]{new vhc(19, 118), new vhc(6, 119)}), new tod(28, new vhc[]{new vhc(18, 47), new vhc(31, 48)}), new tod(30, new vhc[]{new vhc(34, 24), new vhc(34, 25)}), new tod(30, new vhc[]{new vhc(20, 15), new vhc(61, 16)}))};
-    }
-
-    public static whc b(int i) {
-        int i2 = Integer.MAX_VALUE;
-        int i3 = 0;
-        for (int i4 = 0; i4 < 34; i4++) {
-            int i5 = e[i4];
-            if (i5 == i) {
-                return c(i4 + 7);
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    xhc xhcVar = (xhc) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) xhcVar.c);
+                    jSONArray2.put((int) xhcVar.b);
+                    jSONArray2.put((int) xhcVar.c);
+                    jSONArray.put(i, jSONArray2);
+                }
             }
-            int bitCount = Integer.bitCount(i5 ^ i);
-            if (bitCount < i2) {
-                i3 = i4 + 7;
-                i2 = bitCount;
+            return jSONArray;
+        } catch (JSONException e) {
+            hic.g("Error encoding UvmEntries to JSON object", e);
+            return null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof whc) {
+            ArrayList arrayList = ((whc) obj).a;
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                if (arrayList == null) {
+                    return true;
+                }
+                return false;
+            } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                return true;
+            } else {
+                return false;
             }
         }
-        if (i2 <= 3) {
-            return c(i3);
-        }
-        return null;
+        return false;
     }
 
-    public static whc c(int i) {
-        if (i >= 1 && i <= 40) {
-            return f[i - 1];
+    public final int hashCode() {
+        HashSet hashSet;
+        ArrayList arrayList = this.a;
+        if (arrayList == null) {
+            hashSet = null;
+        } else {
+            hashSet = new HashSet(arrayList);
         }
-        vd8.d();
-        return null;
+        return Arrays.hashCode(new Object[]{hashSet});
     }
 
-    public final String toString() {
-        return String.valueOf((int) this.a);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.p(parcel, 1, this.a);
+        u3f.s(parcel, r);
     }
 }

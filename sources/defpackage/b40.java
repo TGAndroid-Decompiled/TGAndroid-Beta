@@ -1,47 +1,48 @@
 package defpackage;
 
-import android.media.AudioTrack;
+import j$.util.Objects;
 public final class b40 {
-    public final a40 a;
-    public final int b;
-    public final o15 c;
-    public byte d;
-    public long e;
-    public int f;
-    public long g;
-    public long h;
-    public long i;
+    public final jq4 a;
+    public final kr5 b;
+    public final zwb c;
+    public final y27 d;
 
-    public b40(AudioTrack audioTrack, o15 o15Var) {
-        this.a = new a40(audioTrack);
-        this.b = audioTrack.getSampleRate();
-        this.c = o15Var;
-        a(0);
+    public b40(oda odaVar) {
+        this.a = (jq4) odaVar.a;
+        this.b = (kr5) odaVar.b;
+        this.c = (zwb) odaVar.c;
+        this.d = (y27) odaVar.d;
     }
 
-    public final void a(int i) {
-        this.d = i;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2 && i != 3) {
-                    if (i == 4) {
-                        this.f = 500000;
-                        return;
-                    } else {
-                        llb.c();
-                        return;
-                    }
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof b40) {
+                b40 b40Var = (b40) obj;
+                if (this.a.equals(b40Var.a) && Objects.equals(this.b, b40Var.b) && this.c.equals(b40Var.c) && Objects.equals(this.d, b40Var.d)) {
+                    return true;
                 }
-                this.f = 10000000;
-                return;
+                return false;
             }
-            this.f = 10000;
-            return;
+            return false;
         }
-        this.g = 0L;
-        this.h = -1L;
-        this.i = -9223372036854775807L;
-        this.e = System.nanoTime() / 1000;
-        this.f = 10000;
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 961;
+        int i = 0;
+        kr5 kr5Var = this.b;
+        if (kr5Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = kr5Var.hashCode();
+        }
+        int hashCode3 = (this.c.hashCode() + ((hashCode2 + hashCode) * 31)) * 31;
+        y27 y27Var = this.d;
+        if (y27Var != null) {
+            i = y27Var.hashCode();
+        }
+        return hashCode3 + i;
     }
 }

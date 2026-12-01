@@ -1,11 +1,11 @@
 package defpackage;
-public enum c0c extends p0c {
+public enum c0c extends s1c {
     public c0c() {
-        super("Rawtext", 4);
+        super("ScriptDataDoubleEscapeEnd", 32);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        p0c.d(zxbVar, kk1Var, this, p0c.y);
+    public final void c(czb czbVar, wk1 wk1Var) {
+        s1c.a(czbVar, wk1Var, s1c.L, s1c.S);
     }
 }

@@ -1,114 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.View;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-public final class nvc implements SensorEventListener {
-    public static nvc H;
-    public float E;
-    public float F;
-    public final SensorManager a;
-    public final Sensor b;
-    public final WindowManager c;
-    public boolean r;
-    public boolean s;
-    public float w;
-    public float x;
-    public final Handler d = new Handler(Looper.getMainLooper());
-    public final WeakHashMap e = new WeakHashMap();
-    public final float[] f = new float[9];
-    public final float[] h = new float[9];
-    public final float[] n = new float[3];
-    public int y = -1;
-    public final mvc G = new mvc(this);
+public final class nvc extends lwc {
+    public final zvc m0;
 
-    public nvc(Context context) {
-        Sensor defaultSensor;
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.a = sensorManager;
-        this.c = (WindowManager) context.getSystemService("window");
-        if (sensorManager == null) {
-            defaultSensor = null;
-        } else {
-            defaultSensor = sensorManager.getDefaultSensor(15);
-        }
-        if (defaultSensor == null && sensorManager != null) {
-            defaultSensor = sensorManager.getDefaultSensor(11);
-        }
-        this.b = defaultSensor;
-    }
-
-    public final void a() {
-        if (this.r) {
-            this.a.unregisterListener(this);
-        }
-        this.s = false;
-        this.r = false;
-        this.d.removeCallbacks(this.G);
-        this.F = 0.0f;
-        this.E = 0.0f;
+    public nvc(zvc zvcVar, Context context) {
+        super(context);
+        this.m0 = zvcVar;
     }
 
     @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        int i;
-        float[] fArr = sensorEvent.values;
-        float[] fArr2 = this.f;
-        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
-        int rotation = this.c.getDefaultDisplay().getRotation();
-        int i2 = this.y;
-        if (i2 != rotation) {
-            this.s = false;
-            this.y = rotation;
-        } else {
-            rotation = i2;
-        }
-        int i3 = 129;
-        if (rotation == 1) {
-            i = 129;
-            i3 = 2;
-        } else {
-            i = 130;
-            if (rotation != 2) {
-                if (rotation == 3) {
-                    i3 = 130;
-                    i = 1;
-                } else {
-                    i = 2;
-                    i3 = 1;
-                }
-            }
-        }
-        float[] fArr3 = this.h;
-        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
-        float[] fArr4 = this.n;
-        SensorManager.getOrientation(fArr3, fArr4);
-        if (!Float.isNaN(fArr4[1]) && !Float.isNaN(fArr4[2])) {
-            if (!this.s) {
-                this.w = fArr4[1];
-                this.x = fArr4[2];
-                this.s = true;
-            }
-            float x = uv6.x((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-            float x2 = uv6.x((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-            float f = this.E;
-            this.E = se4.A(x, f, 0.12f, f);
-            float f2 = this.F;
-            this.F = se4.A(x2, f2, 0.12f, f2);
-            for (View view : this.e.keySet()) {
-                view.invalidate();
-            }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        zvc zvcVar = this.m0;
+        if (zvcVar.r > 0 && getMeasuredHeight() > zvcVar.r) {
+            int paddingRight = getPaddingRight() + getPaddingLeft();
+            int paddingBottom = getPaddingBottom() + getPaddingTop();
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, zvcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
         }
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        zvc zvcVar = this.m0;
+        zvcVar.b1(zvcVar.F0);
+        zvcVar.c1(fArr);
     }
 }

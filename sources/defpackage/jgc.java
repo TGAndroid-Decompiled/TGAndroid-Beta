@@ -1,6 +1,9 @@
 package defpackage;
+public final class jgc {
+    public final long a;
+    public final long b = System.currentTimeMillis();
 
-import org.telegram.tgnet.TLRPC;
-public interface jgc {
-    void g(Object obj, TLRPC.Document document, Boolean bool);
+    public jgc(long j) {
+        this.a = j;
+    }
 }

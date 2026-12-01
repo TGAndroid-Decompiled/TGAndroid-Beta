@@ -1,59 +1,52 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-public final class dw8 implements e15, o05 {
-    public final ll0 a;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.ui.ProfileActivity;
+public final class dw8 extends ClickableSpan {
+    public final TLRPC.TL_username a;
+    public final String b;
+    public final lw8 c;
 
-    public dw8(ll0 ll0Var) {
-        this.a = ll0Var;
+    public dw8(lw8 lw8Var, TLRPC.TL_username tL_username, String str) {
+        this.c = lw8Var;
+        this.a = tL_username;
+        this.b = str;
     }
 
     @Override
-    public final int a() {
-        return ((o05) b()).a();
-    }
-
-    public final e15 b() {
-        d15 f = n05.f();
-        boolean z = f.a;
-        ll0 ll0Var = this.a;
+    public final void onClick(View view) {
+        TLRPC.TL_username tL_username = this.a;
+        boolean z = tL_username.editable;
+        ProfileActivity profileActivity = this.c.e;
         if (!z) {
-            return ll0Var.c;
+            if (profileActivity.o5 != this) {
+                profileActivity.v3(this);
+                TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
+                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
+                tL_inputCollectibleUsername.username = tL_username.username;
+                tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
+                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tL_getCollectibleInfo, new ap7(this, tL_username, (byte) 15)), profileActivity.getClassGuid());
+                return;
+            }
+            return;
         }
-        if (f.b && Build.VERSION.SDK_INT >= 33) {
-            return ll0Var.a;
+        profileActivity.v3(null);
+        String str = profileActivity.getMessagesController().N2 + "/" + this.b;
+        TLRPC.Chat chat = profileActivity.F2;
+        if (chat != null && chat.noforwards) {
+            return;
         }
-        return ll0Var.b;
+        gl.g(str);
+        profileActivity.M.j(56, 0L, null);
     }
 
     @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((o05) b()).d(f, f2, i, canvas, rectF);
-    }
-
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().e(f, f2, f3, f4, canvas);
-    }
-
-    @Override
-    public final int f() {
-        return ((o05) b()).f();
-    }
-
-    @Override
-    public final int g() {
-        return ((o05) b()).g();
-    }
-
-    @Override
-    public final boolean h() {
-        e15 b = b();
-        if ((b instanceof o05) && ((o05) b).h()) {
-            return true;
-        }
-        return false;
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(textPaint.linkColor);
     }
 }

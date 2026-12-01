@@ -1,16 +1,46 @@
 package defpackage;
+public final class cff extends khf {
+    public final transient int h;
+    public final transient int n;
+    public final khf r;
 
-import android.util.Log;
-public abstract class cff {
-    public static void a(String str) {
-        boolean isLoggable;
-        if (Log.isLoggable("FirebaseAppIndex", 3)) {
-            isLoggable = true;
-        } else {
-            isLoggable = Log.isLoggable("FirebaseAppIndex", 3);
-        }
-        if (isLoggable) {
-            Log.d("FirebaseAppIndex", str);
-        }
+    public cff(khf khfVar, int i, int i2) {
+        super((byte) 2);
+        this.r = khfVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        acf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final khf subList(int i, int i2) {
+        acf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

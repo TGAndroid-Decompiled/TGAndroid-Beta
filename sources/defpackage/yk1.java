@@ -1,15 +1,17 @@
 package defpackage;
-public final class yk1 implements Runnable {
-    public final byte a;
-    public final fl1 b;
 
-    public yk1(fl1 fl1Var, byte b) {
-        this.a = b;
-        this.b = fl1Var;
-    }
+import java.nio.charset.Charset;
+public abstract class yk1 {
+    public static final Charset a;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yk1.run():void");
+    static {
+        Charset forName = Charset.forName("UTF-8");
+        forName.getClass();
+        a = forName;
+        Charset.forName("UTF-16").getClass();
+        Charset.forName("UTF-16BE").getClass();
+        Charset.forName("UTF-16LE").getClass();
+        Charset.forName("US-ASCII").getClass();
+        Charset.forName("ISO-8859-1").getClass();
     }
 }

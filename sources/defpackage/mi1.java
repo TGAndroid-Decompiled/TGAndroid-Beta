@@ -1,146 +1,280 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public final class mi1 extends ef0 {
-    public oq5 i;
-    public oq5 j;
+import android.graphics.RectF;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class mi1 implements Runnable {
+    public final byte a;
+    public final TLRPC.PhotoSize b;
+    public final TLRPC.InputFile c;
+    public final TLRPC.InputFile d;
+    public final TLRPC.VideoSize e;
+    public final TLRPC.PhotoSize f;
+    public final double h;
+    public final String n;
+    public final xq5 r;
+
+    public mi1(e eVar, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, String str, double d, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, byte b) {
+        this.a = b;
+        this.r = (xq5) eVar;
+        this.c = inputFile;
+        this.d = inputFile2;
+        this.e = videoSize;
+        this.n = str;
+        this.h = d;
+        this.b = photoSize;
+        this.f = photoSize2;
+    }
 
     @Override
-    public final void d(ByteBuffer byteBuffer) {
-        int i;
-        boolean z;
-        int i2;
-        int i3;
-        oq5 oq5Var = this.j;
-        oq5Var.getClass();
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
-        while (position < limit) {
-            for (int i4 = 0; i4 < oq5Var.b; i4++) {
-                int u = (egc.u(this.b.c) * oq5Var.b(i4)) + position;
-                int i5 = this.b.c;
-                if (i5 != 2) {
-                    if (i5 != 3) {
-                        if (i5 != 4) {
-                            if (i5 != 21) {
-                                if (i5 != 22) {
-                                    if (i5 != 268435456) {
-                                        if (i5 != 1342177280) {
-                                            if (i5 != 1610612736) {
-                                                if (i5 != 1879048192) {
-                                                    if (i5 != 1895825408) {
-                                                        if (i5 != 1912602624) {
-                                                            p4d.g(this.b.c, "Unexpected encoding: ");
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                                l.putDouble(byteBuffer.getDouble(u));
-                                            }
-                                        }
-                                    }
-                                }
-                                l.putInt(byteBuffer.getInt(u));
-                            }
-                            ByteOrder order = byteBuffer.order();
-                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-                            if (order == byteOrder) {
-                                i = u;
-                            } else {
-                                i = u + 2;
-                            }
-                            byte b = byteBuffer.get(i);
-                            byte b2 = byteBuffer.get(u + 1);
-                            if (byteBuffer.order() == byteOrder) {
-                                u += 2;
-                            }
-                            int i6 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
-                            boolean z2 = true;
-                            if (((-16777216) & i6) != 0 && (i6 & (-8388608)) != -8388608) {
-                                z = false;
-                            } else {
-                                z = true;
-                            }
-                            u0f.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
-                            if (l.remaining() < 3) {
-                                z2 = false;
-                            }
-                            u0f.f(z2);
-                            if (l.order() == byteOrder) {
-                                i2 = (i6 & 16711680) >> 16;
-                            } else {
-                                i2 = i6 & 255;
-                            }
-                            byte b3 = (byte) i2;
-                            byte b4 = (byte) ((65280 & i6) >> 8);
-                            if (l.order() == byteOrder) {
-                                i3 = i6 & 255;
-                            } else {
-                                i3 = (i6 & 16711680) >> 16;
-                            }
-                            l.put(b3).put(b4).put((byte) i3);
+    public final void run() {
+        long j;
+        byte b = this.a;
+        double d = this.h;
+        String str = this.n;
+        TLRPC.VideoSize videoSize = this.e;
+        TLRPC.InputFile inputFile = this.d;
+        TLRPC.InputFile inputFile2 = this.c;
+        TLRPC.PhotoSize photoSize = this.f;
+        TLRPC.PhotoSize photoSize2 = this.b;
+        xq5 xq5Var = this.r;
+        switch (b) {
+            case 0:
+                ui1 ui1Var = (ui1) xq5Var;
+                if (inputFile2 == null && inputFile == null) {
+                    TLRPC.FileLocation fileLocation = photoSize2.location;
+                    ui1Var.E = fileLocation;
+                    ui1Var.F = photoSize.location;
+                    ui1Var.f.n(iq5.e(fileLocation), "50_50", ui1Var.w, null);
+                    ui1Var.i0(true, false);
+                    return;
+                }
+                ui1Var.n0 = inputFile2;
+                ui1Var.o0 = inputFile;
+                ui1Var.p0 = videoSize;
+                ui1Var.q0 = str;
+                ui1Var.r0 = d;
+                if (ui1Var.s0) {
+                    hd hdVar = ui1Var.w0;
+                    if (hdVar != null) {
+                        try {
+                            hdVar.dismiss();
+                            ui1Var.w0 = null;
+                        } catch (Exception e) {
+                            zd4.g(e, true);
                         }
-                        l.putFloat(byteBuffer.getFloat(u));
-                    } else {
-                        l.put(byteBuffer.get(u));
                     }
+                    ui1Var.l0(false);
+                    ui1Var.t0 = false;
+                    ui1Var.a.performClick();
                 }
-                l.putShort(byteBuffer.getShort(u));
-            }
-            position += this.b.d;
-        }
-        byteBuffer.position(limit);
-        l.flip();
-    }
-
-    @Override
-    public final l20 h(l20 l20Var) {
-        boolean z;
-        boolean z2;
-        int i = l20Var.c;
-        oq5 oq5Var = this.i;
-        if (oq5Var == null) {
-            return l20.e;
-        }
-        int i2 = l20Var.b;
-        if (egc.N(i)) {
-            int i3 = oq5Var.b;
-            if (i2 != i3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            for (int i4 = 0; i4 < i3; i4++) {
-                int b = oq5Var.b(i4);
-                if (b < i2) {
-                    if (b != i4) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
+                ui1Var.i0(false, true);
+                ui1Var.n.setImageDrawable(null);
+                return;
+            case 1:
+                ha2 ha2Var = (ha2) xq5Var;
+                TLRPC.FileLocation fileLocation2 = photoSize2.location;
+                ha2Var.v0 = fileLocation2;
+                TLRPC.InputFile inputFile3 = this.c;
+                TLRPC.InputFile inputFile4 = this.d;
+                TLRPC.VideoSize videoSize2 = this.e;
+                if (inputFile3 == null && inputFile4 == null && videoSize2 == null) {
+                    wb0 wb0Var = ha2Var.e;
+                    iq5 e2 = iq5.e(fileLocation2);
+                    bc0 bc0Var = ha2Var.r;
+                    Object obj = ha2Var.D0;
+                    if (obj == null) {
+                        obj = ha2Var.x0;
                     }
-                    z |= z2;
+                    wb0Var.n(e2, "50_50", bc0Var, obj);
+                    ha2Var.c0.o(2131232055, ue6.M0(2131752170, "ChatSetNewPhoto"), true);
+                    if (ha2Var.S0 == null) {
+                        ha2Var.S0 = new o69(2131623965, gl.M(50.0f), gl.M(50.0f), false, null);
+                    }
+                    ha2Var.c0.e.setTranslationX(-gl.M(8.0f));
+                    ha2Var.c0.e.setAnimation(ha2Var.S0);
+                    ha2Var.r0(true, false);
+                    return;
+                }
+                int i = (ha2Var.C0 > 0L ? 1 : (ha2Var.C0 == 0L ? 0 : -1));
+                double d2 = this.h;
+                if (i != 0) {
+                    TLRPC.User user = ha2Var.D0;
+                    if (user != null) {
+                        user.photo = new TLRPC.TL_userProfilePhoto();
+                        TLRPC.UserProfilePhoto userProfilePhoto = ha2Var.D0.photo;
+                        if (inputFile3 != null) {
+                            j = inputFile3.id;
+                        } else if (inputFile4 != null) {
+                            j = inputFile4.id;
+                        } else {
+                            j = 0;
+                        }
+                        userProfilePhoto.photo_id = j;
+                        userProfilePhoto.photo_big = photoSize.location;
+                        userProfilePhoto.photo_small = photoSize2.location;
+                        ha2Var.getMessagesController().i4(ha2Var.D0, true, false);
+                    }
+                    TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
+                    if (inputFile3 != null) {
+                        tL_photos_uploadProfilePhoto.file = inputFile3;
+                        tL_photos_uploadProfilePhoto.flags |= 1;
+                    }
+                    if (inputFile4 != null) {
+                        tL_photos_uploadProfilePhoto.video = inputFile4;
+                        int i2 = tL_photos_uploadProfilePhoto.flags;
+                        tL_photos_uploadProfilePhoto.video_start_ts = d2;
+                        tL_photos_uploadProfilePhoto.flags = i2 | 6;
+                    }
+                    if (videoSize2 != null) {
+                        tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize2;
+                        tL_photos_uploadProfilePhoto.flags |= 16;
+                    }
+                    tL_photos_uploadProfilePhoto.bot = ha2Var.getMessagesController().q1(ha2Var.D0);
+                    tL_photos_uploadProfilePhoto.flags |= 32;
+                    ha2Var.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new aa2(ha2Var, (byte) 1));
                 } else {
-                    throw new o20("Channel map (" + oq5Var + ") trying to access non-existent input channel.", l20Var);
+                    ha2Var.getMessagesController().z(ha2Var.w0, null, inputFile3, inputFile4, videoSize2, d2, this.n, photoSize2.location, photoSize.location, null);
                 }
-            }
-            if (z) {
-                return new l20(l20Var.a, i3, i);
-            }
-            return l20.e;
+                if (ha2Var.N0) {
+                    try {
+                        hd hdVar2 = ha2Var.b;
+                        if (hdVar2 != null && hdVar2.isShowing()) {
+                            ha2Var.b.dismiss();
+                            ha2Var.b = null;
+                        }
+                    } catch (Exception e3) {
+                        zd4.g(e3, true);
+                    }
+                    ha2Var.O0 = false;
+                    ha2Var.a.performClick();
+                }
+                ha2Var.r0(false, true);
+                return;
+            case 2:
+                ap2 ap2Var = (ap2) xq5Var;
+                TLRPC.FileLocation fileLocation3 = photoSize2.location;
+                ap2Var.H = fileLocation3;
+                TLRPC.InputFile inputFile5 = this.c;
+                TLRPC.InputFile inputFile6 = this.d;
+                TLRPC.VideoSize videoSize3 = this.e;
+                if (inputFile5 == null && inputFile6 == null && videoSize3 == null) {
+                    ap2Var.x.n(iq5.e(fileLocation3), "50_50", ap2Var.F, ap2Var.J);
+                    ap2Var.e0(true, false);
+                } else {
+                    ap2Var.getMessagesController().z(ap2Var.c, null, inputFile5, inputFile6, videoSize3, this.h, this.n, photoSize2.location, photoSize.location, null);
+                    ap2Var.e0(false, true);
+                }
+                ap2Var.e.g3.O(true);
+                return;
+            case 3:
+                ub5 ub5Var = (ub5) xq5Var;
+                long j2 = ub5Var.e;
+                jc5 jc5Var = ub5Var.f;
+                k5 k5Var = jc5Var.j1;
+                TLRPC.InputFile inputFile7 = this.c;
+                TLRPC.InputFile inputFile8 = this.d;
+                TLRPC.VideoSize videoSize4 = this.e;
+                if (inputFile7 == null && inputFile8 == null && videoSize4 == null) {
+                    ub5Var.c = photoSize2.location;
+                    TLRPC.FileLocation fileLocation4 = photoSize.location;
+                    ub5Var.b = fileLocation4;
+                    iq5 e4 = iq5.e(fileLocation4);
+                    ub5Var.d = e4;
+                    jc5Var.h1.A(e4, iq5.e(ub5Var.c));
+                    gl.W3(jc5Var.F1);
+                    return;
+                }
+                int i3 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+                double d3 = this.h;
+                String str2 = this.n;
+                if (i3 > 0) {
+                    TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto2 = new TLRPC.TL_photos_uploadProfilePhoto();
+                    if (inputFile7 != null) {
+                        tL_photos_uploadProfilePhoto2.file = inputFile7;
+                        tL_photos_uploadProfilePhoto2.flags |= 1;
+                    }
+                    if (inputFile8 != null) {
+                        tL_photos_uploadProfilePhoto2.video = inputFile8;
+                        int i4 = tL_photos_uploadProfilePhoto2.flags;
+                        tL_photos_uploadProfilePhoto2.video_start_ts = d3;
+                        tL_photos_uploadProfilePhoto2.flags = i4 | 6;
+                    }
+                    if (videoSize4 != null) {
+                        tL_photos_uploadProfilePhoto2.video_emoji_markup = videoSize4;
+                        tL_photos_uploadProfilePhoto2.flags |= 16;
+                    }
+                    ConnectionsManager.getInstance(k5Var.a).sendRequest(tL_photos_uploadProfilePhoto2, new vx3(ub5Var, str2, (byte) 9));
+                    return;
+                }
+                fg7.s1(k5Var.a).z(-j2, null, inputFile7, inputFile8, videoSize4, d3, str2, photoSize2.location, photoSize.location, new tb5(ub5Var, (byte) 0));
+                return;
+            case 4:
+                xf5 xf5Var = (xf5) xq5Var;
+                if (inputFile2 == null && inputFile == null && videoSize == null) {
+                    TLRPC.FileLocation fileLocation5 = photoSize2.location;
+                    xf5Var.E = fileLocation5;
+                    xf5Var.F = photoSize.location;
+                    xf5Var.d.n(iq5.e(fileLocation5), "50_50", xf5Var.r, null);
+                    xf5Var.d0(true, false);
+                    return;
+                }
+                xf5Var.G = inputFile2;
+                xf5Var.H = inputFile;
+                xf5Var.I = videoSize;
+                xf5Var.J = str;
+                xf5Var.K = d;
+                if (xf5Var.M) {
+                    xf5Var.getMessagesController().S(xf5Var.c.getText().toString(), xf5Var.L, null, xf5Var.Q, xf5Var.T, xf5Var.V, xf5Var.U, xf5Var.X, xf5Var);
+                }
+                xf5Var.d0(false, true);
+                xf5Var.f.setImageDrawable(null);
+                return;
+            case 5:
+                RectF rectF = ProfileActivity.Z6;
+                ((ProfileActivity) xq5Var).B2(this.c, this.d, this.e, this.h, this.n, this.b, this.f);
+                return;
+            default:
+                ((nga) xq5Var).e0(this.c, this.d, this.e, this.h, this.n, this.b, this.f);
+                return;
         }
-        throw new o20(l20Var);
     }
 
-    @Override
-    public final void i() {
-        this.j = this.i;
+    public mi1(ap2 ap2Var, TLRPC.PhotoSize photoSize, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.PhotoSize photoSize2) {
+        this.a = (byte) 2;
+        this.r = ap2Var;
+        this.b = photoSize;
+        this.c = inputFile;
+        this.d = inputFile2;
+        this.e = videoSize;
+        this.h = d;
+        this.n = str;
+        this.f = photoSize2;
     }
 
-    @Override
-    public final void k() {
-        this.j = null;
-        this.i = null;
+    public mi1(xq5 xq5Var, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, byte b) {
+        this.a = b;
+        this.r = xq5Var;
+        this.c = inputFile;
+        this.d = inputFile2;
+        this.e = videoSize;
+        this.h = d;
+        this.n = str;
+        this.b = photoSize;
+        this.f = photoSize2;
+    }
+
+    public mi1(ha2 ha2Var, TLRPC.PhotoSize photoSize, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, TLRPC.PhotoSize photoSize2, double d, String str) {
+        this.a = (byte) 1;
+        this.r = ha2Var;
+        this.b = photoSize;
+        this.c = inputFile;
+        this.d = inputFile2;
+        this.e = videoSize;
+        this.f = photoSize2;
+        this.h = d;
+        this.n = str;
     }
 }

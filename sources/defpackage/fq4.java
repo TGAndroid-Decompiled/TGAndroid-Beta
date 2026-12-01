@@ -1,11 +1,19 @@
 package defpackage;
+
+import android.net.Uri;
 public final class fq4 {
-    public float[] a;
-    public byte b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+    public final Uri a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final int e;
+
+    public fq4(Uri uri, int i, int i2, boolean z, int i3) {
+        uri.getClass();
+        this.a = uri;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = i3;
+    }
 }

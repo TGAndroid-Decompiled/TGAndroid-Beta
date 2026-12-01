@@ -1,13 +1,35 @@
 package defpackage;
-public final class tkf {
-    public final Throwable a;
+public final class tkf extends zof {
+    private static final tkf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private gdf zzg;
 
     static {
-        new tkf(new j2("Failure occurred while trying to finish a future.", (byte) 5));
+        ?? zofVar = new zof();
+        zzb = zofVar;
+        zof.e(tkf.class, zofVar);
     }
 
-    public tkf(Throwable th) {
-        th.getClass();
-        this.a = th;
+    @Override
+    public final Object h(int i, zof zofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new yof(zzb);
+                }
+                return new zof();
+            }
+            return new wqf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", iof.w, "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

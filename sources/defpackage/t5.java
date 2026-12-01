@@ -25,15 +25,15 @@ public final class t5 extends AnimatorListenerAdapter {
                 if (z) {
                     f = 1.0f;
                 }
-                aVar.F1 = f;
-                aVar.j();
+                aVar.G1 = f;
+                aVar.m();
                 return;
             default:
                 if (z) {
                     f = 1.0f;
                 }
-                aVar.F1 = f;
-                aVar.j();
+                aVar.G1 = f;
+                aVar.m();
                 return;
         }
     }

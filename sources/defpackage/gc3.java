@@ -1,88 +1,178 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class gc3 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final ub9 b;
-    public final View c;
-    public final ViewPropertyAnimator d;
-    public final lc3 e;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
+import sun.misc.Unsafe;
+public final class gc3 extends k64 implements Runnable {
+    private static volatile Thread _thread;
+    private static volatile int debugStatus;
+    public static final gc3 w;
+    public static final long x;
 
-    public gc3(lc3 lc3Var, ub9 ub9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = lc3Var;
-        this.b = ub9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
+    static {
+        Long l;
+        ?? k64Var = new k64();
+        w = k64Var;
+        k64Var.g(false);
+        try {
+            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
+        } catch (SecurityException unused) {
+            l = 1000L;
+        }
+        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (this.e.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                    return;
+    public final kq3 a(long j, nxb nxbVar, qy2 qy2Var) {
+        long j2 = 0;
+        if (j > 0) {
+            if (j >= 9223372036854L) {
+                j2 = Long.MAX_VALUE;
+            } else {
+                j2 = 1000000 * j;
+            }
+        }
+        if (j2 < 4611686018427387903L) {
+            long nanoTime = System.nanoTime();
+            h64 h64Var = new h64(j2 + nanoTime, nxbVar);
+            p(nanoTime, h64Var);
+            return h64Var;
+        }
+        return sq7.a;
+    }
+
+    @Override
+    public final void j(Runnable runnable) {
+        if (debugStatus != 4) {
+            super.j(runnable);
+            return;
+        }
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    @Override
+    public final Thread m() {
+        Thread thread;
+        Thread thread2 = _thread;
+        if (thread2 == null) {
+            synchronized (this) {
+                thread = _thread;
+                if (thread == null) {
+                    thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
+                    _thread = thread;
+                    thread.setContextClassLoader(w.getClass().getClassLoader());
+                    thread.setDaemon(true);
+                    thread.start();
                 }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+            }
+            return thread;
+        }
+        return thread2;
+    }
+
+    @Override
+    public final void o(long j, i64 i64Var) {
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    public final synchronized void q() {
+        boolean z;
+        int i = debugStatus;
+        if (i != 2 && i != 3) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!z) {
+            return;
+        }
+        debugStatus = 3;
+        Unsafe unsafe = dx.a;
+        unsafe.putObjectVolatile(this, k64.r, (Object) null);
+        unsafe.putObjectVolatile(this, k64.h, (Object) null);
+        notifyAll();
+    }
+
+    @Override
+    public final void run() {
+        boolean z;
+        boolean z2;
+        boolean n;
+        cwb.a.set(this);
+        try {
+            synchronized (this) {
+                int i = debugStatus;
+                if (i != 2 && i != 3) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                if (z) {
+                    _thread = null;
+                    q();
+                    if (n()) {
+                    }
+                } else {
+                    debugStatus = 1;
+                    notifyAll();
+                    long j = Long.MAX_VALUE;
+                    while (true) {
+                        Thread.interrupted();
+                        long h = h();
+                        if (h == Long.MAX_VALUE) {
+                            long nanoTime = System.nanoTime();
+                            if (j == Long.MAX_VALUE) {
+                                j = x + nanoTime;
+                            }
+                            long j2 = j - nanoTime;
+                            if (j2 <= 0) {
+                                _thread = null;
+                                q();
+                                if (n()) {
+                                    return;
+                                }
+                            } else if (h > j2) {
+                                h = j2;
+                            }
+                        } else {
+                            j = Long.MAX_VALUE;
+                        }
+                        if (h > 0) {
+                            int i2 = debugStatus;
+                            if (i2 != 2 && i2 != 3) {
+                                z2 = false;
+                            } else {
+                                z2 = true;
+                            }
+                            if (z2) {
+                                if (n) {
+                                    return;
+                                }
+                            } else {
+                                LockSupport.parkNanos(this, h);
+                            }
+                        }
+                    }
+                }
+            }
+        } finally {
+            _thread = null;
+            q();
+            if (!n()) {
+                m();
+            }
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ub9 ub9Var = this.b;
-        lc3 lc3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (lc3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                lc3Var.Q();
-                lc3Var.d(ub9Var);
-                lc3Var.A.remove(ub9Var);
-                lc3Var.G();
-                return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                lc3Var.M();
-                lc3Var.u(ub9Var);
-                lc3Var.y.remove(ub9Var);
-                lc3Var.G();
-                return;
-        }
+    public final void shutdown() {
+        debugStatus = 4;
+        super.shutdown();
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-    }
-
-    public gc3(lc3 lc3Var, ub9 ub9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = lc3Var;
-        this.b = ub9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
-    }
-
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
+    public final String toString() {
+        return "DefaultExecutor";
     }
 }

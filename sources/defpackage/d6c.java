@@ -1,57 +1,49 @@
 package defpackage;
-public final class d6c {
-    public static final d6c b;
-    public static final String c;
-    public final sq5 a;
 
-    static {
-        qq5 qq5Var = sq5.b;
-        b = new d6c(yc9.e);
-        String str = egc.a;
-        c = "0";
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class d6c extends Drawable {
+    public final Drawable a;
+    public final Paint b = new Paint(1);
+    public final RectF c = new RectF();
+
+    public d6c(Context context) {
+        this.a = m00.e(context, 2131231911);
     }
 
-    public d6c(yc9 yc9Var) {
-        this.a = sq5.q(yc9Var);
+    @Override
+    public final void draw(Canvas canvas) {
+        Paint paint = this.b;
+        canvas.drawRoundRect(this.c, gl.M(10.0f), gl.M(10.0f), paint);
+        this.a.draw(canvas);
     }
 
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            sq5 sq5Var = this.a;
-            if (i2 >= sq5Var.size()) {
-                return false;
-            }
-            c6c c6cVar = (c6c) sq5Var.get(i2);
-            boolean[] zArr = c6cVar.e;
-            int length = zArr.length;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
-                    break;
-                } else if (zArr[i3]) {
-                    if (c6cVar.b.c == i) {
-                        return true;
-                    }
-                } else {
-                    i3++;
-                }
-            }
-            i2++;
-        }
+    @Override
+    public final int getOpacity() {
+        return 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && d6c.class == obj.getClass()) {
-            return this.a.equals(((d6c) obj).a);
-        }
-        return false;
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.c.set(rect);
+        int centerX = rect.centerX() - gl.M(12.0f);
+        int centerY = rect.centerY() - gl.M(12.0f);
+        this.a.setBounds(centerX, centerY, gl.M(24.0f) + centerX, gl.M(24.0f) + centerY);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

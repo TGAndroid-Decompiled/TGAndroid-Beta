@@ -1,32 +1,34 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class hh0 extends c4 {
-    public static final Parcelable.Creator<hh0> CREATOR = new had((byte) 22);
-    public final boolean a;
+import j$.util.Objects;
+public final class hh0 {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
 
-    public hh0(boolean z) {
-        this.a = z;
+    public hh0(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof hh0) || this.a != ((hh0) obj).a) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof hh0)) {
             return false;
         }
-        return true;
+        hh0 hh0Var = (hh0) obj;
+        if (this.c == hh0Var.c && this.d == hh0Var.d && Objects.equals(this.a, hh0Var.a) && Objects.equals(this.b, hh0Var.b)) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u2f.s(parcel, r);
+        return Objects.hash(this.a, this.b, Integer.valueOf(this.c), Integer.valueOf(this.d));
     }
 }

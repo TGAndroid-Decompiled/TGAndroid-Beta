@@ -1,26 +1,8 @@
 package defpackage;
+public final class wm9 implements uj9 {
+    public final en9 a;
 
-import android.content.Context;
-import android.view.View;
-public final class wm9 extends zbc {
-    public static final int b = 0;
-
-    static {
-        zbc.h(new zbc());
-    }
-
-    @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ((xm9) view).g((mk0) accVar.H, (kl9) accVar.I);
-    }
-
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new xm9(context, trbVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public wm9(en9 en9Var) {
+        this.a = en9Var;
     }
 }

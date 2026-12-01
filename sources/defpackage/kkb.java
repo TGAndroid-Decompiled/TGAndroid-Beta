@@ -1,3 +1,7 @@
 package defpackage;
-public interface kkb {
+public final class kkb extends iy5 {
+    @Override
+    public final boolean m(Throwable th) {
+        return false;
+    }
 }

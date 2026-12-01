@@ -1,29 +1,43 @@
 package defpackage;
-public final class ea8 implements hq7 {
-    public final int a;
-    public final ngc b;
-    public final hq7[] c;
+public final class ea8 implements Runnable {
+    public final byte a;
+    public final oa8 b;
 
-    public ea8(int i, ngc ngcVar, hq7[] hq7VarArr) {
-        this.a = i;
-        this.b = ngcVar;
-        this.c = hq7VarArr;
+    public ea8(oa8 oa8Var, byte b) {
+        this.a = b;
+        this.b = oa8Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = lq7.s5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            String[] strArr = (String[]) objArr[1];
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                ngc ngcVar = this.b;
-                if (ngcVar != null) {
-                    ngcVar.a(iArr);
+    public final void run() {
+        byte b = this.a;
+        oa8 oa8Var = this.b;
+        switch (b) {
+            case 0:
+                ua8 ua8Var = oa8Var.x;
+                pa8 pa8Var = ua8Var.G1;
+                if (pa8Var != null) {
+                    khb khbVar = ((bhb) pa8Var).d;
+                    khbVar.Z0 = false;
+                    khbVar.U();
                 }
-                lq7.e().n(this.c[0], i3);
-            }
+                ua8Var.c1(false);
+                ua8Var.X2 = true;
+                ua8Var.A0.E(true);
+                return;
+            case 1:
+                ua8 ua8Var2 = oa8Var.x;
+                ua8Var2.J3 = true;
+                ua8Var2.setActive(false);
+                return;
+            case 2:
+                ua8 ua8Var3 = oa8Var.x;
+                ua8Var3.J3 = true;
+                ua8Var3.setActive(false);
+                return;
+            default:
+                ((bhb) oa8Var.x.G1).g(false);
+                return;
         }
     }
 }

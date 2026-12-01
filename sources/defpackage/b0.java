@@ -21,22 +21,22 @@ public final class b0 implements View.OnClickListener {
                 f0Var.dismiss();
                 return;
             default:
-                TL_aicompose.AiComposeTone aiComposeTone = f0Var.S1;
+                TL_aicompose.AiComposeTone aiComposeTone = f0Var.O1;
                 if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
-                    int i = f0Var.c2 + 1;
-                    f0Var.c2 = i;
-                    TL_aicompose.aiComposeToneExample[] aicomposetoneexampleArr = f0Var.d2;
+                    int i = f0Var.Y1 + 1;
+                    f0Var.Y1 = i;
+                    TL_aicompose.aiComposeToneExample[] aicomposetoneexampleArr = f0Var.Z1;
                     if (i >= aicomposetoneexampleArr.length) {
-                        f0Var.c2 = 0;
+                        f0Var.Y1 = 0;
                         i = 0;
                     }
                     if (aicomposetoneexampleArr[i] == null) {
                         TL_aicompose.getToneExample gettoneexample = new TL_aicompose.getToneExample();
                         gettoneexample.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
                         gettoneexample.num = i;
-                        ConnectionsManager.getInstance(f0Var.a).sendRequestTyped(gettoneexample, new ic((byte) 0), new d0(f0Var, i, (byte) 0));
+                        ConnectionsManager.getInstance(f0Var.a).sendRequestTyped(gettoneexample, new hc((byte) 0), new d0(f0Var, i, (byte) 0));
                     }
-                    f0Var.b2.O(true);
+                    f0Var.X1.O(true);
                     return;
                 }
                 return;

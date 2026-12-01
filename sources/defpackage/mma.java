@@ -1,183 +1,163 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class mma extends ma9 {
-    public final Context r;
-    public final yma s;
+import org.telegram.messenger.Utilities;
+public final class mma extends kx5 {
+    public gla e;
+    public final coa f;
 
-    public mma(yma ymaVar, Context context) {
-        this.s = ymaVar;
-        this.r = context;
+    public mma(coa coaVar) {
+        this.f = coaVar;
     }
 
     @Override
-    public final String F(int i) {
-        return null;
+    public final void a(RecyclerView recyclerView, vc9 vc9Var) {
+        super.a(recyclerView, vc9Var);
+        vc9Var.a.setPressed(false);
     }
 
     @Override
-    public final void G(ra9 ra9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override
-    public final int M(int i) {
-        nma[] nmaVarArr = this.s.w1;
-        int i2 = 1;
-        if ((nmaVarArr[3].c.size() == 0 && !nmaVarArr[3].g) || i >= nmaVarArr[3].c.size()) {
-            return 1;
+    public final int f(RecyclerView recyclerView, vc9 vc9Var) {
+        zna znaVar;
+        yb9 adapter = recyclerView.getAdapter();
+        gla glaVar = null;
+        if (adapter instanceof zna) {
+            znaVar = (zna) adapter;
+        } else {
+            znaVar = null;
         }
-        nma nmaVar = nmaVarArr[3];
-        int size = ((ArrayList) nmaVar.d.get(nmaVar.c.get(i))).size();
-        if (i == 0) {
-            i2 = 0;
-        }
-        return size + i2;
-    }
-
-    @Override
-    public final Object O(int i, int i2) {
-        return null;
-    }
-
-    @Override
-    public final int P(int i, int i2) {
-        nma[] nmaVarArr = this.s.w1;
-        if (nmaVarArr[3].c.size() == 0 && !nmaVarArr[3].g) {
-            return 5;
-        }
-        if (i < nmaVarArr[3].c.size()) {
-            if (i != 0 && i2 == 0) {
-                return 3;
+        if (l() && znaVar != null && znaVar.L(vc9Var.b())) {
+            wma wmaVar = this.f.n0[0];
+            if (wmaVar != null) {
+                glaVar = wmaVar.h;
             }
-            return 4;
+            this.e = glaVar;
+            if (glaVar != null) {
+                glaVar.setItemAnimator(wmaVar.d);
+            }
+            return kx5.m(15, 0);
         }
-        return 6;
+        return kx5.m(0, 0);
     }
 
     @Override
-    public final int R() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mma.R():int");
-    }
-
-    @Override
-    public final View T(int i, View view) {
-        yma ymaVar = this.s;
-        nma[] nmaVarArr = ymaVar.w1;
-        if (view == null) {
-            view = new p75(28, ymaVar.I1, this.r);
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < nmaVarArr[3].c.size()) {
-            view.setAlpha(1.0f);
-            ((p75) view).setText(xd6.e0(((a77) ((ArrayList) nmaVarArr[3].d.get((String) nmaVarArr[3].c.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override
-    public final boolean V(int i, int i2, ub9 ub9Var) {
-        nma[] nmaVarArr = this.s.w1;
-        if (nmaVarArr[3].c.size() != 0 || nmaVarArr[3].g) {
-            if (i != 0 && i2 == 0) {
+    public final boolean l() {
+        coa coaVar = this.f;
+        if (!coaVar.F1) {
+            cla claVar = coaVar.c0;
+            if (claVar == null || !claVar.f) {
                 return false;
             }
             return true;
         }
-        return false;
+        return true;
     }
 
     @Override
-    public final void W(int i, int i2, ub9 ub9Var) {
-        boolean z;
-        char c;
-        yma ymaVar = this.s;
-        nma[] nmaVarArr = ymaVar.w1;
-        int i3 = ub9Var.f;
-        View view = ub9Var.a;
-        if (i3 != 6 && i3 != 5) {
-            ArrayList arrayList = (ArrayList) nmaVarArr[3].d.get((String) nmaVarArr[3].c.get(i));
-            int i4 = ub9Var.f;
-            boolean z2 = false;
-            if (i4 != 3) {
-                if (i4 == 4) {
-                    if (i != 0) {
-                        i2--;
-                    }
-                    if ((view instanceof via) && i2 >= 0 && i2 < arrayList.size()) {
-                        via viaVar = (via) view;
-                        a77 a77Var = (a77) arrayList.get(i2);
-                        if (i2 == arrayList.size() - 1 && (i != nmaVarArr[3].c.size() - 1 || !nmaVarArr[3].g)) {
-                            z = false;
-                        } else {
-                            z = true;
-                        }
-                        viaVar.E = z;
-                        viaVar.e();
-                        viaVar.c0 = a77Var;
-                        viaVar.requestLayout();
-                        if (ymaVar.F1) {
-                            SparseArray[] sparseArrayArr = ymaVar.c1;
-                            if (a77.B0(a77Var.k) == ymaVar.m1) {
-                                c = 0;
-                            } else {
-                                c = 1;
-                            }
-                            if (sparseArrayArr[c].indexOfKey(a77Var.e1()) >= 0) {
-                                z2 = true;
-                            }
-                            viaVar.f(z2, !ymaVar.e1);
-                            return;
-                        }
-                        viaVar.f(false, !ymaVar.e1);
-                        return;
-                    }
-                    return;
+    public final boolean o(RecyclerView recyclerView, vc9 vc9Var, vc9 vc9Var2) {
+        zna znaVar;
+        tab tabVar;
+        ArrayList arrayList;
+        yb9 adapter = recyclerView.getAdapter();
+        if (adapter instanceof zna) {
+            znaVar = (zna) adapter;
+        } else {
+            znaVar = null;
+        }
+        if (znaVar == null || !znaVar.L(vc9Var.b()) || !znaVar.L(vc9Var2.b())) {
+            return false;
+        }
+        int b = vc9Var.b();
+        int b2 = vc9Var2.b();
+        ArrayList arrayList2 = znaVar.E;
+        if (!znaVar.h && (tabVar = znaVar.s) != null && b >= 0 && b < tabVar.i.size() && b2 >= 0 && b2 < znaVar.s.i.size()) {
+            if (!(znaVar.s instanceof nab) && znaVar.n <= 0) {
+                arrayList = new ArrayList(znaVar.s.g);
+            } else {
+                arrayList = new ArrayList();
+                for (int i = 0; i < znaVar.s.i.size(); i++) {
+                    arrayList.add(Integer.valueOf(((z77) znaVar.s.i.get(i)).e1()));
                 }
+            }
+            if (!znaVar.F) {
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+                znaVar.F = true;
+            }
+            z77 z77Var = (z77) znaVar.s.i.get(b);
+            z77 z77Var2 = (z77) znaVar.s.i.get(b2);
+            arrayList.remove(Integer.valueOf(z77Var.e1()));
+            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(z77Var.e1()));
+            znaVar.s.C(arrayList, false);
+            znaVar.j(b, b2);
+        }
+        return true;
+    }
+
+    @Override
+    public final void q(vc9 vc9Var, int i) {
+        tab tabVar;
+        ArrayList arrayList;
+        boolean z;
+        gla glaVar = this.e;
+        if (glaVar != null && vc9Var != null) {
+            glaVar.i1(false);
+        }
+        gla glaVar2 = this.e;
+        if (i == 0) {
+            if (glaVar2 != null && (glaVar2.getAdapter() instanceof zna)) {
+                zna znaVar = (zna) this.e.getAdapter();
+                ArrayList arrayList2 = znaVar.E;
+                if (!znaVar.h && (tabVar = znaVar.s) != null && znaVar.F) {
+                    if (!(tabVar instanceof nab) && znaVar.n <= 0) {
+                        arrayList = tabVar.g;
+                    } else {
+                        arrayList = new ArrayList();
+                        for (int i2 = 0; i2 < znaVar.s.i.size(); i2++) {
+                            arrayList.add(Integer.valueOf(((z77) znaVar.s.i.get(i2)).e1()));
+                        }
+                    }
+                    if (arrayList2.size() != arrayList.size()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (!z) {
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= arrayList2.size()) {
+                                break;
+                            } else if (arrayList2.get(i3) != arrayList.get(i3)) {
+                                z = true;
+                                break;
+                            } else {
+                                i3++;
+                            }
+                        }
+                    }
+                    if (z) {
+                        znaVar.s.C(arrayList, true);
+                    }
+                    znaVar.F = false;
+                }
+            }
+            gla glaVar3 = this.e;
+            if (glaVar3 != null) {
+                glaVar3.setItemAnimator(null);
                 return;
             }
-            a77 a77Var2 = (a77) arrayList.get(0);
-            if (view instanceof p75) {
-                ((p75) view).setText(xd6.e0(a77Var2.k.date, false));
-            }
+            return;
+        }
+        if (glaVar2 != null) {
+            glaVar2.M0(false);
+        }
+        if (vc9Var != null) {
+            vc9Var.a.setPressed(true);
         }
     }
 
     @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        p75 p75Var;
-        yma ymaVar = this.s;
-        trb trbVar = ymaVar.I1;
-        Context context = this.r;
-        if (i != 3) {
-            if (i != 4) {
-                if (i != 5) {
-                    ul4 ul4Var = new ul4(context, trbVar);
-                    ul4Var.setIsSingleCell(true);
-                    ul4Var.x = false;
-                    ul4Var.setViewType(5);
-                    p75Var = ul4Var;
-                } else {
-                    ci G = yma.G(3, ymaVar.m1, trbVar, context);
-                    G.setLayoutParams(new gb9(-1, -1));
-                    return new ub9(G);
-                }
-            } else {
-                via viaVar = new via(0, trbVar, context);
-                viaVar.setDelegate(ymaVar.W1);
-                p75Var = viaVar;
-            }
-        } else {
-            p75Var = new p75(28, trbVar, context);
-        }
-        return uv6.h(p75Var, p75Var, -1, -2);
+    public final void r(vc9 vc9Var) {
     }
 }

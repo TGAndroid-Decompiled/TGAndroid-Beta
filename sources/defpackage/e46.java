@@ -1,23 +1,35 @@
 package defpackage;
 
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.LaunchActivity;
-public final class e46 implements View.OnAttachStateChangeListener {
-    public final LaunchActivity a;
+public final class e46 implements RequestDelegate {
+    public final byte a;
+    public final LaunchActivity b;
 
-    public e46(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public e46(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        LaunchActivity launchActivity = this.a;
-        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        LaunchActivity launchActivity = this.a;
-        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                if (tLObject != null) {
+                    gl.d3(new tj5(launchActivity, (TL_account.Password) tLObject, (byte) 21));
+                    return;
+                }
+                return;
+            default:
+                String str2 = LaunchActivity.C1;
+                gl.d3(new tj5(launchActivity, tLObject, (byte) 27));
+                return;
+        }
     }
 }

@@ -1,21 +1,17 @@
 package defpackage;
-public abstract class eje {
-    public static nge a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            return null;
-                        }
-                        return nge.NEVER;
-                    }
-                    return nge.FAST_IF_RADIO_AWAKE;
-                }
-                return nge.UNMETERED_OR_DAILY;
-            }
-            return nge.UNMETERED_ONLY;
+public final class eje implements dv7 {
+    public static final eje a = new Object();
+
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        return nge.DEFAULT;
+        throw new ClassCastException();
     }
 }

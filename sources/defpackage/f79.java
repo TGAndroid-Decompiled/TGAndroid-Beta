@@ -1,162 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class f79 extends s44 {
-    public final byte n;
-    public RectF r;
+import android.os.Bundle;
+public abstract class f79 {
+    public static final String a;
 
-    public f79(gt9 gt9Var, Context context) {
-        super(gt9Var, context);
-        this.n = (byte) 1;
-        this.r = new RectF();
+    static {
+        String str = ghc.a;
+        a = "0";
     }
 
-    @Override
-    public final int a(float f, float f2) {
-        float measuredWidth;
-        float measuredWidth2;
-        float measuredWidth3;
-        switch (this.n) {
-            case 0:
-                float M = hl.M(19.5f);
-                float M2 = hl.M(1.0f) + M;
-                float f3 = M2 * 2.0f;
-                float z = dp1.z(getMeasuredHeight(), f3, 2.0f, M2);
-                if (f > M2 - M && f2 > z - M && f < M2 + M && f2 < z + M) {
-                    return 1;
+    public static f79 a(Bundle bundle) {
+        String str = a;
+        int i = bundle.getInt(str, -1);
+        boolean z = false;
+        boolean z2 = true;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i == 3) {
+                        String str2 = jwb.d;
+                        if (bundle.getInt(str, -1) != 3) {
+                            z2 = false;
+                        }
+                        u1f.f(z2);
+                        if (bundle.getBoolean(jwb.d, false)) {
+                            return new jwb(bundle.getBoolean(jwb.e, false));
+                        }
+                        return new jwb();
+                    }
+                    te6.j(jm9.j(i, "Unknown RatingType: "));
+                    return null;
                 }
-                if (f > ((getMeasuredWidth() - f3) + M2) - M && f2 > z - M && f < (getMeasuredWidth() - f3) + M2 + M && f2 < z + M) {
-                    return 2;
+                String str3 = b0b.d;
+                if (bundle.getInt(str, -1) == 2) {
+                    z = true;
                 }
-                if (Math.pow(f2 - measuredWidth, 2.0d) + Math.pow(f - measuredWidth, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                    return 3;
+                u1f.f(z);
+                int i2 = bundle.getInt(b0b.d, 5);
+                float f = bundle.getFloat(b0b.e, -1.0f);
+                if (f == -1.0f) {
+                    return new b0b(i2);
                 }
-                return 0;
-            case 1:
-                float M3 = hl.M(19.5f);
-                float M4 = hl.M(1.0f) + M3;
-                float f4 = M4 * 2.0f;
-                float z2 = dp1.z(getMeasuredHeight(), f4, 2.0f, M4);
-                if (f > M4 - M3 && f2 > z2 - M3 && f < M4 + M3 && f2 < z2 + M3) {
-                    return 1;
-                }
-                if (f > ((getMeasuredWidth() - f4) + M4) - M3 && f2 > z2 - M3 && f < (getMeasuredWidth() - f4) + M4 + M3 && f2 < z2 + M3) {
-                    return 2;
-                }
-                if (Math.pow(f2 - measuredWidth2, 2.0d) + Math.pow(f - measuredWidth2, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                    return 3;
-                }
-                return 0;
-            default:
-                float M5 = hl.M(19.5f);
-                float M6 = hl.M(1.0f) + M5;
-                float f5 = M6 * 2.0f;
-                float z3 = dp1.z(getMeasuredHeight(), f5, 2.0f, M6);
-                if (f > M6 - M5 && f2 > z3 - M5 && f < M6 + M5 && f2 < z3 + M5) {
-                    return 1;
-                }
-                if (f > ((getMeasuredWidth() - f5) + M6) - M5 && f2 > z3 - M5 && f < (getMeasuredWidth() - f5) + M6 + M5 && f2 < z3 + M5) {
-                    return 2;
-                }
-                if (Math.pow(f2 - measuredWidth3, 2.0d) + Math.pow(f - measuredWidth3, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                    return 3;
-                }
-                return 0;
+                return new b0b(i2, f);
+            }
+            String str4 = ab8.c;
+            if (bundle.getInt(str, -1) == 1) {
+                z = true;
+            }
+            u1f.f(z);
+            float f2 = bundle.getFloat(ab8.c, -1.0f);
+            if (f2 == -1.0f) {
+                return new ab8();
+            }
+            return new ab8(f2);
         }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.n;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = this.r;
-                super.onDraw(canvas);
-                int saveCount = canvas.getSaveCount();
-                float showAlpha = getShowAlpha();
-                if (showAlpha > 0.0f) {
-                    if (showAlpha < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha * 255.0f), 31);
-                    }
-                    float O = hl.O(5.66f);
-                    float M = hl.M(1.0f) + O + hl.M(15.0f);
-                    float measuredWidth = (getMeasuredWidth() / 2) - M;
-                    float f = (2.0f * measuredWidth) + M;
-                    rectF.set(M, M, f, f);
-                    Paint paint3 = this.a;
-                    canvas.drawArc(rectF, 0.0f, 180.0f, false, paint3);
-                    canvas.drawArc(rectF, 180.0f, 180.0f, false, paint3);
-                    float f2 = measuredWidth + M;
-                    canvas.drawCircle(M, f2, O, paint);
-                    canvas.drawCircle(M, f2, O - hl.M(1.0f), paint2);
-                    canvas.drawCircle(f, f2, O, paint);
-                    canvas.drawCircle(f, f2, O - hl.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount);
-                    return;
-                }
-                return;
-            case 1:
-                RectF rectF2 = this.r;
-                super.onDraw(canvas);
-                int saveCount2 = canvas.getSaveCount();
-                float showAlpha2 = getShowAlpha();
-                if (showAlpha2 > 0.0f) {
-                    if (showAlpha2 < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha2 * 255.0f), 31);
-                    }
-                    float O2 = hl.O(5.66f);
-                    float M2 = hl.M(1.0f) + O2 + hl.M(15.0f);
-                    float measuredWidth2 = (getMeasuredWidth() / 2.0f) - M2;
-                    float f3 = (2.0f * measuredWidth2) + M2;
-                    rectF2.set(M2, M2, f3, f3);
-                    Paint paint4 = this.a;
-                    canvas.drawArc(rectF2, 0.0f, 180.0f, false, paint4);
-                    canvas.drawArc(rectF2, 180.0f, 180.0f, false, paint4);
-                    float f4 = measuredWidth2 + M2;
-                    canvas.drawCircle(M2, f4, O2, paint);
-                    canvas.drawCircle(M2, f4, O2 - hl.M(1.0f), paint2);
-                    canvas.drawCircle(f3, f4, O2, paint);
-                    canvas.drawCircle(f3, f4, O2 - hl.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount2);
-                    return;
-                }
-                return;
-            default:
-                RectF rectF3 = this.r;
-                super.onDraw(canvas);
-                int saveCount3 = canvas.getSaveCount();
-                float showAlpha3 = getShowAlpha();
-                if (showAlpha3 > 0.0f) {
-                    if (showAlpha3 < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha3 * 255.0f), 31);
-                    }
-                    float O3 = hl.O(5.66f);
-                    float M3 = hl.M(1.0f) + O3 + hl.M(15.0f);
-                    float measuredWidth3 = (getMeasuredWidth() / 2) - M3;
-                    float f5 = (2.0f * measuredWidth3) + M3;
-                    rectF3.set(M3, M3, f5, f5);
-                    Paint paint5 = this.a;
-                    canvas.drawArc(rectF3, 0.0f, 180.0f, false, paint5);
-                    canvas.drawArc(rectF3, 180.0f, 180.0f, false, paint5);
-                    float f6 = measuredWidth3 + M3;
-                    canvas.drawCircle(M3, f6, O3, paint);
-                    canvas.drawCircle(M3, f6, O3 - hl.M(1.0f), paint2);
-                    canvas.drawCircle(f5, f6, O3, paint);
-                    canvas.drawCircle(f5, f6, O3 - hl.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount3);
-                    return;
-                }
-                return;
+        String str5 = ui5.d;
+        if (bundle.getInt(str, -1) != 0) {
+            z2 = false;
         }
+        u1f.f(z2);
+        if (bundle.getBoolean(ui5.d, false)) {
+            return new ui5(bundle.getBoolean(ui5.e, false));
+        }
+        return new ui5();
     }
 
-    public f79(t44 t44Var, Context context, byte b) {
-        super(t44Var, context);
-        this.n = b;
-    }
+    public abstract boolean b();
+
+    public abstract Bundle c();
 }

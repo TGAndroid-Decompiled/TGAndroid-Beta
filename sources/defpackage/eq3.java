@@ -1,35 +1,88 @@
 package defpackage;
+public final class eq3 extends gq3 implements az2, dy2 {
+    public static final long n = dx.a.objectFieldOffset(eq3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
+    private volatile Object _reusableCancellableContinuation$volatile;
+    public final ty2 d;
+    public final ey2 e;
+    public Object f;
+    public final Object h;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class eq3 extends lg0 {
-    public jq3 d;
-
-    @Override
-    public final xa9 a() {
-        jq3 jq3Var = new jq3(wec.t0, this.a);
-        this.d = jq3Var;
-        jq3Var.r = this;
-        return jq3Var;
+    public eq3(ty2 ty2Var, ey2 ey2Var) {
+        super(-1);
+        this.d = ty2Var;
+        this.e = ey2Var;
+        this.f = rcc.a;
+        this.h = tnd.b(ey2Var.getContext());
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        jq3 jq3Var = this.d;
-        Context context = getContext();
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        ArrayList arrayList = jq3Var.f;
-        lq3 lq3Var = new lq3(context, jq3Var.c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            lq3Var.a((kq3) arrayList.get(i4));
-            lq3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(measuredHeight, Integer.MIN_VALUE));
-            ((kq3) arrayList.get(i4)).e = i3;
-            i3 += lq3Var.getMeasuredHeight();
+    public final az2 getCallerFrame() {
+        return this.e;
+    }
+
+    @Override
+    public final qy2 getContext() {
+        return this.e.getContext();
+    }
+
+    @Override
+    public final Object i() {
+        Object obj = this.f;
+        this.f = rcc.a;
+        return obj;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        Object br2Var;
+        Throwable a = zi9.a(obj);
+        if (a == null) {
+            br2Var = obj;
+        } else {
+            br2Var = new br2(a, false);
         }
-        jq3Var.n = i3;
+        ey2 ey2Var = this.e;
+        qy2 context = ey2Var.getContext();
+        ty2 ty2Var = this.d;
+        if (ty2Var.d(context)) {
+            this.f = br2Var;
+            this.c = 0;
+            ty2Var.c(ey2Var.getContext(), this);
+            return;
+        }
+        f64 a2 = cwb.a();
+        if (a2.c >= 4294967296L) {
+            this.f = br2Var;
+            this.c = 0;
+            js jsVar = a2.e;
+            if (jsVar == null) {
+                jsVar = new js();
+                a2.e = jsVar;
+            }
+            jsVar.addLast(this);
+            return;
+        }
+        a2.g(true);
+        try {
+            qy2 context2 = ey2Var.getContext();
+            Object c = tnd.c(context2, this.h);
+            ey2Var.resumeWith(obj);
+            tnd.a(context2, c);
+            do {
+            } while (a2.i());
+        } finally {
+            try {
+            } finally {
+            }
+        }
+    }
+
+    public final String toString() {
+        return "DispatchedContinuation[" + this.d + ", " + ra3.d(this.e) + ']';
+    }
+
+    @Override
+    public final dy2 d() {
+        return this;
     }
 }

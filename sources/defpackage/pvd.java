@@ -1,17 +1,13 @@
 package defpackage;
-public final class pvd implements cu7 {
-    public static final pvd a = new Object();
-
-    static {
-        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+public abstract class pvd {
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
+            }
+            te6.j(m00.h(i, i2, "fromIndex: ", " > toIndex: "));
+            return;
         }
-        throw new ClassCastException();
+        te6.g(i3, et2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

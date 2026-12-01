@@ -1,30 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class r06 extends r7b {
-    public final b16 A0;
+import android.view.View;
+import android.view.ViewTreeObserver;
+public final class r06 implements View.OnAttachStateChangeListener {
+    public final boolean a;
+    public final View b;
+    public final s06 c;
 
-    public r06(b16 b16Var, Context context, PointF pointF, float f, float f2, jqa jqaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, jqaVar, document, obj);
-        this.A0 = b16Var;
+    public r06(s06 s06Var, boolean z, View view) {
+        this.c = s06Var;
+        this.a = z;
+        this.b = view;
     }
 
     @Override
-    public final void q(p59 p59Var) {
-        PhotoViewer photoViewer = ((pf8) this.A0).j2;
-        jjc jjcVar = photoViewer.G2;
-        if (jjcVar == null) {
-            return;
+    public final void onViewAttachedToWindow(View view) {
+        boolean z = this.a;
+        s06 s06Var = this.c;
+        if (z) {
+            s06Var.b = view.getRootView();
         }
-        long S = jjcVar.S();
-        long j = photoViewer.s8;
-        long j2 = 0;
-        if (j > 0) {
-            j2 = j / 1000;
-        }
-        p59Var.P(S - j2);
+        View view2 = this.b;
+        view2.getViewTreeObserver().addOnGlobalLayoutListener(s06Var.j);
+        view2.addOnLayoutChangeListener(s06Var.i);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        View view2 = this.b;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        s06 s06Var = this.c;
+        viewTreeObserver.removeOnGlobalLayoutListener(s06Var.j);
+        view2.removeOnLayoutChangeListener(s06Var.i);
     }
 }

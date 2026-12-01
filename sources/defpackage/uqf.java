@@ -1,104 +1,88 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.Parcelable;
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Matcher;
-public final class uqf extends qc9 {
-    public final lt9 a;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
+public final class uqf {
+    public static final uqf c = new uqf();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final oed a = new oed((byte) 2);
 
-    public uqf(lt9 lt9Var, Looper looper) {
-        super(looper);
-        this.a = lt9Var;
-        Looper.getMainLooper();
-    }
-
-    @Override
-    public final void handleMessage(Message message) {
-        lt9 lt9Var = this.a;
-        lt9Var.getClass();
-        if (message != null) {
-            Object obj = message.obj;
-            if (obj instanceof Intent) {
-                Intent intent = (Intent) obj;
-                intent.setExtrasClassLoader(new iqd());
-                if (intent.hasExtra("google.messenger")) {
-                    Parcelable parcelableExtra = intent.getParcelableExtra("google.messenger");
-                    if (parcelableExtra instanceof owd) {
-                        lt9Var.g = (owd) parcelableExtra;
-                    }
-                    if (parcelableExtra instanceof Messenger) {
-                        lt9Var.f = (Messenger) parcelableExtra;
-                    }
+    public final xqf a(Class cls) {
+        boolean z;
+        xqf j;
+        Class cls2;
+        Charset charset = ipf.a;
+        if (cls != null) {
+            ConcurrentHashMap concurrentHashMap = this.b;
+            xqf xqfVar = (xqf) concurrentHashMap.get(cls);
+            if (xqfVar == null) {
+                Class cls3 = yqf.a;
+                if (!zof.class.isAssignableFrom(cls) && (cls2 = yqf.a) != null && !cls2.isAssignableFrom(cls)) {
+                    te6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                    return null;
                 }
-                Intent intent2 = (Intent) message.obj;
-                String action = intent2.getAction();
-                if (!Objects.equals(action, "com.google.android.c2dm.intent.REGISTRATION")) {
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Unexpected response action: ".concat(String.valueOf(action)));
-                        return;
-                    }
-                    return;
+                wqf zzb = ((eqf) this.a.a).zzb(cls);
+                if ((zzb.d & 2) == 2) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                String stringExtra = intent2.getStringExtra("registration_id");
-                if (stringExtra == null) {
-                    stringExtra = intent2.getStringExtra("unregistered");
-                }
-                if (stringExtra == null) {
-                    String stringExtra2 = intent2.getStringExtra("error");
-                    if (stringExtra2 == null) {
-                        Log.w("Rpc", "Unexpected response, no error or registration id ".concat(String.valueOf(intent2.getExtras())));
-                        return;
-                    }
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Received InstanceID error ".concat(stringExtra2));
-                    }
-                    if (stringExtra2.startsWith("|")) {
-                        String[] split = stringExtra2.split("\\|");
-                        if (split.length > 2 && Objects.equals(split[1], "ID")) {
-                            String str = split[2];
-                            String str2 = split[3];
-                            if (str2.startsWith(":")) {
-                                str2 = str2.substring(1);
-                            }
-                            lt9Var.b(str, intent2.putExtra("error", str2).getExtras());
-                            return;
-                        }
-                        Log.w("Rpc", "Unexpected structured response ".concat(stringExtra2));
-                        return;
-                    }
-                    npa npaVar = lt9Var.a;
-                    synchronized (npaVar) {
-                        for (int i = 0; i < npaVar.c; i++) {
-                            lt9Var.b((String) npaVar.f(i), intent2.getExtras());
+                if (z) {
+                    if (zof.class.isAssignableFrom(cls)) {
+                        j = new qqf(yqf.c, tof.a, zzb.a);
+                    } else {
+                        hrf hrfVar = yqf.b;
+                        sof sofVar = tof.b;
+                        if (sofVar != null) {
+                            j = new qqf(hrfVar, sofVar, zzb.a);
+                        } else {
+                            nmb.g("Protobuf runtime is not correctly loaded.");
+                            return null;
                         }
                     }
-                    return;
-                }
-                Matcher matcher = lt9.j.matcher(stringExtra);
-                if (!matcher.matches()) {
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Unexpected response string: ".concat(stringExtra));
-                        return;
+                } else if (zof.class.isAssignableFrom(cls)) {
+                    if (zzb.a() - 1 != 1) {
+                        int i = sqf.a;
+                        aqf aqfVar = cqf.b;
+                        hrf hrfVar2 = yqf.c;
+                        sof sofVar2 = tof.a;
+                        int i2 = gqf.a;
+                        j = pqf.j(zzb, aqfVar, hrfVar2, sofVar2);
+                    } else {
+                        int i3 = sqf.a;
+                        aqf aqfVar2 = cqf.b;
+                        hrf hrfVar3 = yqf.c;
+                        int i4 = gqf.a;
+                        j = pqf.j(zzb, aqfVar2, hrfVar3, null);
                     }
-                    return;
+                } else if (zzb.a() - 1 != 1) {
+                    int i5 = sqf.a;
+                    ypf ypfVar = cqf.a;
+                    hrf hrfVar4 = yqf.b;
+                    sof sofVar3 = tof.b;
+                    if (sofVar3 != null) {
+                        int i6 = gqf.a;
+                        j = pqf.j(zzb, ypfVar, hrfVar4, sofVar3);
+                    } else {
+                        nmb.g("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    int i7 = sqf.a;
+                    ypf ypfVar2 = cqf.a;
+                    hrf hrfVar5 = yqf.b;
+                    int i8 = gqf.a;
+                    j = pqf.j(zzb, ypfVar2, hrfVar5, null);
                 }
-                String group = matcher.group(1);
-                String group2 = matcher.group(2);
-                if (group != null) {
-                    Bundle extras = intent2.getExtras();
-                    extras.putString("registration_id", group2);
-                    lt9Var.b(group, extras);
-                    return;
+                xqf xqfVar2 = (xqf) concurrentHashMap.putIfAbsent(cls, j);
+                if (xqfVar2 == null) {
+                    return j;
                 }
-                return;
+                return xqfVar2;
             }
+            return xqfVar;
         }
-        Log.w("Rpc", "Dropping invalid message");
+        p5d.j("messageType");
+        return null;
     }
 }

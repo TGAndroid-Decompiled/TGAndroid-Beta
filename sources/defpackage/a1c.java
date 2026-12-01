@@ -1,36 +1,40 @@
 package defpackage;
-
-import androidx.appcompat.widget.Toolbar;
-public final class a1c implements Runnable {
-    public final byte a;
-    public final Toolbar b;
-
-    public a1c(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+public enum a1c extends s1c {
+    public a1c() {
+        super("AfterDoctypePublicKeyword", 54);
     }
 
     @Override
-    public final void run() {
-        p47 p47Var;
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                c1c c1cVar = toolbar.f0;
-                if (c1cVar == null) {
-                    p47Var = null;
-                } else {
-                    p47Var = c1cVar.b;
-                }
-                if (p47Var != null) {
-                    p47Var.collapseActionView();
+    public final void c(czb czbVar, wk1 wk1Var) {
+        char d = wk1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    nzb nzbVar = s1c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            czbVar.m(this);
+                            czbVar.c = s1c.D0;
+                            return;
+                        }
+                        czbVar.l(this);
+                        czbVar.j();
+                        czbVar.c = nzbVar;
+                        return;
+                    }
+                    czbVar.m(this);
+                    czbVar.j();
+                    czbVar.c = nzbVar;
                     return;
                 }
+                czbVar.m(this);
+                czbVar.c = s1c.v0;
                 return;
-            default:
-                toolbar.m();
-                return;
+            }
+            czbVar.m(this);
+            czbVar.c = s1c.u0;
+            return;
         }
+        czbVar.c = s1c.t0;
     }
 }

@@ -1,21 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-public final class brc extends View {
-    public rra a;
-    public boolean b;
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
+public final class brc implements Runnable {
+    public final byte a;
+    public final AudioManager b;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        rra rraVar;
-        if (!this.b && (rraVar = this.a) != null) {
-            rraVar.b(canvas, this);
-        }
+    public brc(AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = audioManager;
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.E(audioManager);
+                return;
+            default:
+                VoipAudioManager.a(audioManager);
+                return;
+        }
     }
 }

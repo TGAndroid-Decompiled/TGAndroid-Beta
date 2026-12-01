@@ -1,22 +1,44 @@
 package defpackage;
-public abstract class ywe {
-    public static final void a(mlc mlcVar, oo ooVar, f56 f56Var) {
-        AutoCloseable autoCloseable;
-        ooVar.getClass();
-        f56Var.getClass();
-        nlc nlcVar = mlcVar.a;
-        synchronized (nlcVar.a) {
-            autoCloseable = (AutoCloseable) nlcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class ywe extends j9d {
+    public final byte b;
+    public final TaskCompletionSource c;
+
+    public ywe(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
+    }
+
+    @Override
+    public final void P(Status status, ps5 ps5Var) {
+        switch (this.b) {
+            case 0:
+                return;
+            default:
+                status.getClass();
+                n5f.a(status, ps5Var, this.c);
+                return;
         }
-        gx9 gx9Var = (gx9) autoCloseable;
-        if (gx9Var != null && !gx9Var.c) {
-            gx9Var.a(ooVar, f56Var);
-            e56 e56Var = ((p56) f56Var).b;
-            if (e56Var != e56.b && e56Var.compareTo(e56.d) < 0) {
-                f56Var.a(new nc3(f56Var, ooVar, (byte) 1));
-            } else {
-                ooVar.g();
-            }
+    }
+
+    @Override
+    public final void f(Status status, t64 t64Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                n5f.a(status, t64Var, this.c);
+                return;
+            default:
+                return;
         }
+    }
+
+    private final void T(Status status, t64 t64Var) {
+    }
+
+    private final void U(Status status, ps5 ps5Var) {
     }
 }

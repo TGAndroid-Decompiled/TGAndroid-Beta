@@ -1,19 +1,17 @@
 package defpackage;
-public final class t5f {
-    public static final rg6 k = new rg6("ApplicationAnalyticsSession", null);
-    public static long l = System.currentTimeMillis();
-    public final xfd a;
-    public String b;
-    public String c;
-    public long d = l;
-    public int e = 1;
-    public String f;
-    public int g;
-    public String h;
-    public boolean i;
-    public int j;
+public final class t5f implements dv7 {
+    public static final t5f a = new Object();
 
-    public t5f(xfd xfdVar) {
-        this.a = xfdVar;
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

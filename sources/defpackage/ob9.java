@@ -1,19 +1,25 @@
 package defpackage;
+public final class ob9 {
+    public static final ob9 a;
+    public static final ob9 b;
+    public static final ob9[] c;
+    ob9 EF0;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ob9 extends x1 {
-    public static final Parcelable.Creator<ob9> CREATOR = new w1((byte) 1);
-    public Parcelable c;
-
-    public ob9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readParcelable(classLoader == null ? fb9.class.getClassLoader() : classLoader);
+    static {
+        Enum r0 = new Enum("FULL_BACKGROUND", 0);
+        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
+        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
+        a = r3;
+        ?? r5 = new Enum("DRAW_VERTICES", 3);
+        b = r5;
+        c = new ob9[]{r0, r1, r3, r5};
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeParcelable(this.c, 0);
+    public static ob9 valueOf(String str) {
+        return (ob9) Enum.valueOf(ob9.class, str);
+    }
+
+    public static ob9[] values() {
+        return (ob9[]) c.clone();
     }
 }

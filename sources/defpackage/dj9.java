@@ -1,10 +1,46 @@
 package defpackage;
-public final class dj9 {
-    public static long a = 1;
 
-    public static long a() {
-        long j = a;
-        a = 1 + j;
-        return j;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dj9 extends Binder implements co5 {
+    public static final int b = 0;
+    public final ej9 a;
+
+    public dj9(ej9 ej9Var) {
+        this.a = ej9Var;
+        attachInterface(this, co5.h);
+    }
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        Object obj;
+        String str = co5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
+        }
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        } else if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        } else {
+            int readInt = parcel.readInt();
+            Parcelable.Creator creator = Bundle.CREATOR;
+            if (parcel.readInt() != 0) {
+                obj = creator.createFromParcel(parcel);
+            } else {
+                obj = null;
+            }
+            this.a.a(readInt, (Bundle) obj);
+            return true;
+        }
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

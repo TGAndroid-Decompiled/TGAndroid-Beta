@@ -1,82 +1,159 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class ifa extends zbc {
-    static {
-        zbc.h(new zbc());
-    }
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
+public final class ifa implements RequestDelegate {
+    public final byte a;
+    public final SessionsActivity b;
 
-    public static acc i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        acc K = acc.K(ifa.class);
-        K.d = i;
-        K.k = i4;
-        K.m = charSequence;
-        K.n = charSequence2;
-        K.o = charSequence3;
-        K.C = (i3 << 32) | (i2 & 4294967295L);
-        return K;
+    public ifa(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        boolean z2;
-        int i;
-        float f;
-        long j = accVar.C;
-        int i2 = (int) j;
-        int i3 = (int) (j >>> 32);
-        jfa jfaVar = (jfa) view;
-        int i4 = accVar.k;
-        CharSequence charSequence = accVar.m;
-        CharSequence charSequence2 = accVar.n;
-        CharSequence charSequence3 = accVar.o;
-        TextView textView = jfaVar.e;
-        TextView textView2 = jfaVar.f;
-        int i5 = 0;
-        if (i2 == 0 && i3 == 0) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new j0a(sessionsActivity, (byte) 22));
+                return;
+            case 1:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b2) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        et2.u(null, 2131754270, p31.b0(sessionsActivity2), 2131623990, 36);
+                                    } else {
+                                        et2.u(null, 2131743526, p31.b0(sessionsActivity2), 2131624012, 36);
+                                    }
+                                    sessionsActivity2.o0(false);
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.o0(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.o0(false);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                for (int i = 0; i < 4; i++) {
+                    yfc h = yfc.h(i);
+                    if (h.o()) {
+                        h.d = false;
+                        h.u(false);
+                        fg7.s1(i).k4(sja.e, sja.f);
+                        ConnectionsManager.getInstance(i).setUserId(h.e());
+                    }
+                }
+                return;
+            case 2:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b2) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        et2.u(null, 2131754270, p31.b0(sessionsActivity2), 2131623990, 36);
+                                    } else {
+                                        et2.u(null, 2131743526, p31.b0(sessionsActivity2), 2131624012, 36);
+                                    }
+                                    sessionsActivity2.o0(false);
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.o0(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.o0(false);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                for (int i2 = 0; i2 < 4; i2++) {
+                    yfc h2 = yfc.h(i2);
+                    if (h2.o()) {
+                        h2.d = false;
+                        h2.u(false);
+                        fg7.s1(i2).k4(sja.e, sja.f);
+                        ConnectionsManager.getInstance(i2).setUserId(h2.e());
+                    }
+                }
+                return;
+            default:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b2) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        et2.u(null, 2131754270, p31.b0(sessionsActivity2), 2131623990, 36);
+                                    } else {
+                                        et2.u(null, 2131743526, p31.b0(sessionsActivity2), 2131624012, 36);
+                                    }
+                                    sessionsActivity2.o0(false);
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.o0(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    et2.u(null, 2131754275, p31.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.o0(false);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        jfaVar.n = z2;
-        FrameLayout frameLayout = jfaVar.c;
-        if (i4 != 0) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        frameLayout.setVisibility(i);
-        float f2 = 0.0f;
-        if (i4 == 0) {
-            f = hl.M(2.0f);
-        } else {
-            f = 0.0f;
-        }
-        textView.setTranslationX(f);
-        if (i4 == 0) {
-            f2 = hl.M(2.0f);
-        }
-        textView2.setTranslationX(f2);
-        jfaVar.b.b(i2, i3);
-        jfaVar.d.setImageResource(i4);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        jfaVar.r = !isEmpty;
-        if (isEmpty) {
-            i5 = 8;
-        }
-        textView2.setVisibility(i5);
-        textView2.setText(charSequence2);
-        jfaVar.setValue(charSequence3);
-        jfaVar.updateColors();
-    }
-
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new jfa(context, trbVar);
     }
 }

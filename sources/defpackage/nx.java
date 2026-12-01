@@ -1,52 +1,41 @@
 package defpackage;
 
+import android.media.MediaCodec;
+import android.os.Build;
 import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class nx implements Runnable {
-    public static Handler f;
-    public final cdd e;
-    public volatile int b = 1;
-    public final AtomicBoolean c = new AtomicBoolean();
-    public final AtomicBoolean d = new AtomicBoolean();
-    public final fj7 a = new fj7(this, new ej7(this, (byte) 0));
+import android.os.Message;
+public final class nx implements MediaCodec.OnFrameRenderedListener {
+    public final byte a;
+    public final fq6 b;
 
-    public nx(cdd cddVar) {
-        this.e = cddVar;
-    }
-
-    public final void a() {
-        cdd cddVar = this.e;
-        int i = 0;
-        for (d25 d25Var : cddVar.j) {
-            if (d25Var.a(cddVar)) {
-                i++;
-            }
-        }
-        try {
-            cddVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final void b(Object obj) {
-        Handler handler;
-        synchronized (nx.class) {
-            handler = f;
-            if (handler == null) {
-                handler = new Handler(Looper.getMainLooper());
-                f = handler;
-            }
-        }
-        handler.post(new avd((Object) this, obj, false, (byte) 7));
+    public nx(op6 op6Var, fq6 fq6Var, byte b) {
+        this.a = b;
+        this.b = fq6Var;
     }
 
     @Override
-    public final void run() {
-        this.e.a();
+    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+        byte b = this.a;
+        fq6 fq6Var = this.b;
+        switch (b) {
+            case 0:
+                Handler handler = fq6Var.a;
+                if (Build.VERSION.SDK_INT < 30) {
+                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
+                    return;
+                } else {
+                    fq6Var.a(j);
+                    return;
+                }
+            default:
+                Handler handler2 = fq6Var.a;
+                if (Build.VERSION.SDK_INT < 30) {
+                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
+                    return;
+                } else {
+                    fq6Var.a(j);
+                    return;
+                }
+        }
     }
 }

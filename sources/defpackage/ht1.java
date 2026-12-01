@@ -1,18 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-public final class ht1 extends eq0 {
-    public final lt1 M;
+import org.telegram.tgnet.TLRPC;
+public final class ht1 extends hh8 {
+    public final ov1 a;
 
-    public ht1(lt1 lt1Var, Context context, int i, trb trbVar) {
-        super(i, trbVar, context);
-        this.M = lt1Var;
+    public ht1(ov1 ov1Var) {
+        this.a = ov1Var;
     }
 
     @Override
-    public final int getSideMenuWidth() {
-        cv1 cv1Var = this.M.R;
-        int i = cv1.Ed;
-        return cv1Var.m7();
+    public final oh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.b7(z77Var, fileLocation, i, z, false);
     }
 }

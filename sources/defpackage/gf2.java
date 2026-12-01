@@ -1,28 +1,30 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class gf2 implements Runnable {
+import org.telegram.tgnet.TLRPC;
+public final class gf2 implements ovb {
     public final byte a;
-    public final long b;
-    public final Bitmap c;
+    public final j22 b;
+    public final oh1 c;
 
-    public gf2(long j, Bitmap bitmap, byte b) {
+    public gf2(j22 j22Var, oh1 oh1Var, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = bitmap;
+        this.b = j22Var;
+        this.c = oh1Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(TLRPC.WallPaper wallPaper) {
         byte b = this.a;
-        Bitmap bitmap = this.c;
-        long j = this.b;
+        oh1 oh1Var = this.c;
+        j22 j22Var = this.b;
         switch (b) {
             case 0:
-                n7f.d(n7f.c(j), bitmap);
+                j22Var.d();
+                oh1Var.a(wallPaper);
                 return;
             default:
-                n7f.d("thumb_" + j, bitmap);
+                j22Var.d();
+                oh1Var.a(wallPaper);
                 return;
         }
     }

@@ -1,26 +1,48 @@
 package defpackage;
+public final class bod extends ikd {
+    public static final bod r = new bod(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public final class bod implements Serializable {
-    public final Object a;
-
-    public bod(Object obj) {
-        this.a = obj;
+    public bod(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof bod) {
-            return r9f.a(this.a, ((bod) obj).a);
-        }
-        return false;
+    @Override
+    public final Object get(int i) {
+        wcf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    public final String toString() {
-        return uv6.o("Suppliers.ofInstance(", this.a.toString(), ")");
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

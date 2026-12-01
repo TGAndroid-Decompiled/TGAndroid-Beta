@@ -2,34 +2,100 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class wxa extends FrameLayout {
-    public final int[] a;
-    public final xxa b;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.LaunchActivity;
+public final class wxa extends fja {
+    public final tza Q2;
 
-    public wxa(xxa xxaVar, Context context) {
-        super(context);
-        this.b = xxaVar;
-        this.a = new int[2];
+    public wxa(tza tzaVar, Context context, String str, String str2, vsb vsbVar) {
+        super(context, null, null, str, null, false, str2, null, false, false, true, null, vsbVar);
+        this.Q2 = tzaVar;
+        this.R1 = true;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        FrameLayout frameLayout;
-        super.onLayout(z, i, i2, i3, i4);
-        xxa xxaVar = this.b;
-        ck5 ck5Var = xxaVar.i;
-        if (ck5Var != null && ck5Var.d.getChildCount() >= 2 && xxaVar.u != null && (frameLayout = xxaVar.n) != null) {
-            int[] iArr = this.a;
-            frameLayout.getLocationInWindow(iArr);
-            float translationX = iArr[0] - xxaVar.n.getTranslationX();
-            float translationY = iArr[1] - xxaVar.n.getTranslationY();
-            View childAt = ck5Var.d.getChildAt(1);
-            childAt.getLocationInWindow(iArr);
-            float translationY2 = iArr[1] - childAt.getTranslationY();
-            ni5 ni5Var = xxaVar.u;
-            ni5Var.setTranslationY(((translationY2 - translationY) - ni5Var.getMeasuredHeight()) - ck5Var.getMeasuredHeight());
-            xxaVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + ((iArr[0] - childAt.getTranslationX()) - translationX)) - hl.M(12.0f));
+    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String str;
+        if (z) {
+            p31 j = j();
+            if (fl6Var.m() == 1) {
+                long j2 = fl6Var.j(0);
+                if (j2 == yfc.h(this.a).n) {
+                    h31 G = j.G(2131624187, 5000, gl.T2(ue6.a0(null, null, 2131748632, new Object[0])));
+                    G.s = false;
+                    G.u = true;
+                    G.j();
+                } else {
+                    int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+                    int i3 = this.a;
+                    if (i2 < 0) {
+                        TLRPC.Chat M0 = fg7.s1(i3).M0(Long.valueOf(-j2));
+                        if (tL_forumTopic != null) {
+                            str = tL_forumTopic.title;
+                        } else {
+                            str = M0.title;
+                        }
+                        h31 G2 = j.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131748636, str)));
+                        G2.s = false;
+                        G2.u = true;
+                        G2.j();
+                    } else {
+                        h31 G3 = j.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131748636, fg7.s1(i3).X1(Long.valueOf(j2)).first_name)));
+                        G3.s = false;
+                        G3.u = true;
+                        G3.j();
+                    }
+                }
+            } else {
+                h31 Q = j.Q(2131624029, 36, gl.T2(ue6.G(fl6Var.m(), "LinkSharedToManyChats", Integer.valueOf(fl6Var.m()))));
+                Q.s = false;
+                Q.u = true;
+                Q.j();
+            }
+            try {
+                this.c.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final void H0(View view) {
+        kgb kgbVar;
+        LaunchActivity launchActivity = LaunchActivity.H1;
+        if (launchActivity != null) {
+            if (view instanceof ija) {
+                kgbVar = mgb.b((ija) view);
+            } else {
+                kgbVar = null;
+            }
+            ArrayList arrayList = new ArrayList();
+            tza tzaVar = this.Q2;
+            z77 z77Var = tzaVar.y2;
+            if (z77Var != null) {
+                arrayList.add(z77Var);
+            } else if (tzaVar.m1() instanceof TL_stars.TL_starGiftUnique) {
+                long e = yfc.h(tzaVar.a).e();
+                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+                tL_messageService.peer_id = fg7.s1(tzaVar.a).y1(e);
+                tL_messageService.from_id = fg7.s1(tzaVar.a).y1(e);
+                tL_messageService.date = ConnectionsManager.getInstance(tzaVar.a).getCurrentTime();
+                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = new TLRPC.TL_messageActionStarGiftUnique();
+                tL_messageActionStarGiftUnique.gift = (TL_stars.TL_starGiftUnique) tzaVar.m1();
+                tL_messageActionStarGiftUnique.upgrade = true;
+                tL_messageService.action = tL_messageActionStarGiftUnique;
+                z77 z77Var2 = new z77(tzaVar.a, tL_messageService, false, false);
+                z77Var2.K5();
+                arrayList.add(z77Var2);
+            } else {
+                return;
+            }
+            rgb D = rgb.D(launchActivity, tzaVar.a);
+            D.S = new nu1(tzaVar, D, view, (byte) 1);
+            D.U(kgbVar, zcb.x(arrayList));
         }
     }
 }

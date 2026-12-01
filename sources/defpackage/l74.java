@@ -1,24 +1,112 @@
 package defpackage;
-public final class l74 {
-    public final a27 a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final byte i;
 
-    public l74(a27 a27Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
-        this.a = a27Var;
-        this.b = j;
-        this.c = j2;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.g = z4;
-        this.h = z5;
-        this.i = i;
+import android.content.Context;
+import android.os.Build;
+import android.os.Looper;
+public final class l74 {
+    public static final short E;
+    public static final boolean F;
+    public boolean A;
+    public final String B;
+    public final boolean C;
+    public final boolean D;
+    public final Context a;
+    public final ulb b;
+    public lkb c;
+    public final lkb d;
+    public lkb e;
+    public lkb f;
+    public final l00 g;
+    public final b41 h;
+    public Looper i;
+    public final int j;
+    public final a00 k;
+    public final boolean l;
+    public final boolean m;
+    public final r3a n;
+    public final vz9 o;
+    public final short p;
+    public final short q;
+    public final short r;
+    public final id3 s;
+    public final short t;
+    public final short u;
+    public final int v;
+    public final int w;
+    public final int x;
+    public final int y;
+    public final boolean z;
+
+    static {
+        short s;
+        String str = ghc.a;
+        String c = dxd.c(Build.DEVICE);
+        if (!c.contains("emulator") && !c.contains("emu64a") && !c.contains("emu64x") && !c.contains("generic") && !c.contains("vsoc")) {
+            s = 10000;
+        } else {
+            s = 30000;
+        }
+        E = s;
+        F = true;
+    }
+
+    public l74(Context context, lkb lkbVar, lkb lkbVar2) {
+        short s;
+        l00 l00Var = new l00(context, (byte) 4);
+        v40 v40Var = new v40((byte) 3);
+        l00 l00Var2 = new l00(context, (byte) 5);
+        b41 b41Var = new b41((byte) 6);
+        context.getClass();
+        this.a = context;
+        this.c = lkbVar;
+        this.d = lkbVar2;
+        this.e = l00Var;
+        this.f = v40Var;
+        this.g = l00Var2;
+        this.h = b41Var;
+        this.i = ghc.z();
+        this.k = a00.i;
+        this.l = true;
+        this.m = true;
+        this.n = r3a.f;
+        this.p = (short) 5000;
+        this.q = (short) 15000;
+        this.r = (short) 3000;
+        this.o = vz9.b;
+        this.s = new id3(ghc.T(20L), ghc.T(500L));
+        this.b = ulb.a;
+        this.t = (short) 500;
+        this.u = (short) 2000;
+        this.v = 600000;
+        boolean z = F;
+        if (z) {
+            s = E;
+        } else {
+            s = 2147483647;
+        }
+        this.w = s;
+        this.x = z ? 60000 : Integer.MAX_VALUE;
+        this.y = 600000;
+        this.z = true;
+        this.B = "";
+        this.j = -1000;
+        new tk2();
+        this.C = true;
+        this.D = true;
+    }
+
+    public final y74 a() {
+        u1f.p(!this.A);
+        this.A = true;
+        return new y74(this);
+    }
+
+    public final void b(kd3 kd3Var) {
+        u1f.p(!this.A);
+        this.f = new nd3(kd3Var, (byte) 1);
+    }
+
+    public l74(Context context) {
+        this(context, new l00(context, (byte) 2), new l00(context, (byte) 3));
     }
 }

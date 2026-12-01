@@ -2,164 +2,116 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.os.Bundle;
+import android.text.TextPaint;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-public final class qtb extends FrameLayout {
-    public final byte a;
-    public final hq7 b;
-    public final Object c;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
+public final class qtb extends FrameLayout implements ssb {
+    public final svb a;
+    public final l3a b;
+    public final wpb c;
+    public final byte d;
+    public final byte e;
+    public final TextPaint f;
+    public int h;
+    public int n;
+    public final ThemeActivity r;
 
-    public qtb(nub nubVar, Context context, byte b) {
+    public qtb(ThemeActivity themeActivity, Context context) {
         super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = nubVar;
-                super(context);
-                this.c = new int[2];
-                return;
-            default:
-                this.b = nubVar;
-                this.c = new Paint();
-                return;
-        }
+        wn5 wn5Var;
+        this.r = themeActivity;
+        this.d = (byte) 12;
+        this.e = (byte) 30;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        textPaint.setTextSize(gl.M(16.0f));
+        l3a l3aVar = new l3a(context);
+        this.b = l3aVar;
+        l3aVar.setReportChanges(true);
+        l3aVar.setSeparatorsCount(19);
+        l3aVar.setDelegate(new tm8(this, (byte) 21));
+        l3aVar.setImportantForAccessibility(2);
+        addView(l3aVar, rxe.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        boolean z = r11.a;
+        wpb wpbVar = new wpb(context);
+        this.c = wpbVar;
+        wpbVar.setBackground(zsb.L0(false));
+        wpbVar.f(ue6.M0(2131751789, null), sja.D0, false);
+        wpbVar.setOnClickListener(new jxa(this, (byte) 16));
+        wn5Var = ((e) themeActivity).parentLayout;
+        svb svbVar = new svb(context, wn5Var, 0);
+        this.a = svbVar;
+        svbVar.setImportantForAccessibility(4);
+        addView(svbVar, rxe.d(-1, -2.0f, 51, 0.0f, 53.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 3:
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 3:
-                zuc zucVar = (zuc) this.b;
-                if (view == zucVar.A0 && zucVar.G) {
-                    int save = canvas.save();
-                    canvas.concat(zucVar.J);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restoreToCount(save);
-                    return drawChild;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(zsb.Mj));
     }
 
     @Override
     public final void invalidate() {
-        switch (this.a) {
-            case 1:
-                super.invalidate();
-                k7 k7Var = ((nub) this.b).v0;
-                if (k7Var != null) {
-                    k7Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 3:
-                super.onAttachedToWindow();
-                getViewTreeObserver().addOnPreDrawListener((gs1) this.c);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 3:
-                getViewTreeObserver().removeOnPreDrawListener((gs1) this.c);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
+        super.invalidate();
+        this.a.invalidate();
+        this.b.invalidate();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.c;
-        hq7 hq7Var = this.b;
-        switch (b) {
-            case 0:
-                int intrinsicHeight = xrb.i3.getIntrinsicHeight();
-                xrb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                xrb.i3.draw(canvas);
-                Paint paint = (Paint) obj;
-                paint.setColor(((nub) hq7Var).getThemedColor(xrb.Je));
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
-                return;
-            case 1:
-                int[] iArr = (int[]) obj;
-                nub nubVar = (nub) hq7Var;
-                if (!hl.D) {
-                    getLocationInWindow(iArr);
-                    float translationY = nubVar.u0.getTranslationY();
-                    int i = iArr[1];
-                    if (translationY != i) {
-                        nubVar.u0.setTranslationY(-i);
-                        nubVar.v0.invalidate();
-                    }
-                    if (SystemClock.elapsedRealtime() < nubVar.R) {
-                        invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                canvas.save();
-                epc epcVar = ((fpc) hq7Var).b;
-                canvas.scale(epcVar.getScaleX(), epcVar.getScaleY(), epcVar.getPivotX() + epcVar.getLeft(), epcVar.getPivotY() + epcVar.getTop());
-                Drawable drawable = (Drawable) obj;
-                drawable.setBounds(epcVar.getLeft() - hl.M(2.0f), epcVar.getTop() - hl.M(2.0f), hl.M(2.0f) + epcVar.getRight(), hl.M(2.0f) + epcVar.getBottom());
-                drawable.draw(canvas);
-                canvas.restore();
-                super.onDraw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+        int w0 = zsb.w0(null, zsb.I6, false);
+        TextPaint textPaint = this.f;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(sja.S0), getMeasuredWidth() - gl.M(39.0f), gl.M(28.0f), textPaint);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.b.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.h != size) {
+            int i3 = sja.S0;
+            byte b = this.d;
+            this.b.setProgress((i3 - b) / (this.e - b));
+            this.h = size;
         }
     }
 
-    public qtb(zuc zucVar, Context context) {
-        super(context);
-        this.a = (byte) 3;
-        this.b = zucVar;
-        this.c = new gs1(this, (byte) 7);
+    @Override
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (!super.performAccessibilityAction(i, bundle) && !this.b.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
+            return false;
+        }
+        return true;
     }
 
-    public qtb(fpc fpcVar, Context context, Drawable drawable) {
-        super(context);
-        this.a = (byte) 2;
-        this.b = fpcVar;
-        this.c = drawable;
+    @Override
+    public final void updateColors() {
+        l3a l3aVar = this.b;
+        if (l3aVar == null) {
+            return;
+        }
+        try {
+            int w0 = zsb.w0(null, zsb.Mj, false);
+            if (w0 != this.n) {
+                this.n = w0;
+                l3aVar.setOuterColor(w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 }

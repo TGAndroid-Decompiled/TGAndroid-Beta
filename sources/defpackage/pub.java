@@ -1,92 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class pub extends fc2 {
-    public final GestureDetector Md;
-    public final ll Nd;
-    public final ll Od;
-    public final int Pd;
-    public final qub Qd;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.Components.p;
+public final class pub implements View.OnClickListener {
+    public final byte a;
+    public int b = 0;
+    public final pvb c;
 
-    public pub(qub qubVar, Context context, int i, trb trbVar, Context context2, int i2) {
-        super(context, i, false, null, trbVar);
-        this.Qd = qubVar;
-        this.Pd = i2;
-        this.Md = new GestureDetector(context2, new km3(this, (byte) 2));
-        v43 v43Var = v43.g;
-        this.Nd = new ll(this, 180L, v43Var, 0);
-        this.Od = new ll(this, 180L, v43Var, 0);
+    public pub(pvb pvbVar, byte b) {
+        this.a = b;
+        this.c = pvbVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        int v0;
-        int v02;
-        ue7 ue7Var;
-        a77 messageObject = getMessageObject();
-        ll llVar = this.Od;
-        ll llVar2 = this.Nd;
-        rb0 rb0Var = this.B7;
-        if (messageObject != null && getMessageObject().e1 >= 0) {
-            int i2 = getMessageObject().e1;
-            if (i2 >= 14) {
-                ve7 ve7Var = ef7.s1(wec.t0).F3;
-                if (ve7Var != null) {
-                    ue7Var = ve7Var.d(i2);
-                } else {
-                    ue7Var = null;
+    public final void onClick(View view) {
+        byte b = this.a;
+        pvb pvbVar = this.c;
+        switch (b) {
+            case 0:
+                pvbVar.H0.setRotation(this.b);
+                this.b -= 45;
+                pvbVar.H0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(q53.g).start();
+                fvb[] fvbVarArr = pvbVar.y0;
+                fvb fvbVar = fvbVarArr[0];
+                if (fvbVar != null) {
+                    Drawable background = fvbVar.getBackground();
+                    if (background instanceof sk7) {
+                        ((sk7) background).v(false);
+                    } else {
+                        xsb xsbVar = pvbVar.w;
+                        if (pvbVar.b == 2) {
+                            pvbVar.j1 += 45;
+                            while (true) {
+                                int i = pvbVar.j1;
+                                if (i >= 360) {
+                                    pvbVar.j1 = i - 360;
+                                } else {
+                                    pvbVar.e1(pvbVar.b1, 0, true);
+                                }
+                            }
+                        } else if (xsbVar != null) {
+                            xsbVar.n += 45;
+                            while (true) {
+                                int i2 = xsbVar.n;
+                                if (i2 >= 360) {
+                                    xsbVar.n = i2 - 360;
+                                } else {
+                                    zsb.r1(false, false);
+                                }
+                            }
+                        }
+                    }
                 }
-                if (ue7Var != null) {
-                    int f = ue7Var.f();
-                    v0 = xrb.v0(xrb.p8[rb0.e(f)], this.dc);
-                    v02 = xrb.v0(xrb.q8[rb0.e(f)], this.dc);
-                } else {
-                    long j = i2;
-                    v0 = xrb.v0(xrb.p8[rb0.d(j)], this.dc);
-                    v02 = xrb.v0(xrb.q8[rb0.d(j)], this.dc);
+                fvb fvbVar2 = fvbVarArr[1];
+                if (fvbVar2 != null) {
+                    Drawable background2 = fvbVar2.getBackground();
+                    if (background2 instanceof sk7) {
+                        ((sk7) background2).v(false);
+                        return;
+                    }
+                    return;
                 }
-            } else {
-                long j2 = i2;
-                v0 = xrb.v0(xrb.p8[rb0.d(j2)], this.dc);
-                v02 = xrb.v0(xrb.q8[rb0.d(j2)], this.dc);
-            }
-            rb0Var.h(llVar2.a(v0, false), llVar.a(v02, false));
-        } else {
-            llVar2.a(rb0Var.b(), false);
-            boolean z = rb0Var.g;
-            int i3 = rb0Var.e;
-            if (z) {
-                vrb i4 = xrb.I.i(false);
-                wrb wrbVar = xrb.I;
-                if (i4 != null) {
-                    i = i4.c;
-                } else {
-                    i = 0;
+                return;
+            default:
+                nsb nsbVar = pvbVar.T;
+                pvbVar.I0.setRotation(this.b);
+                this.b -= 45;
+                pvbVar.I0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(q53.g).start();
+                xsb xsbVar2 = pvbVar.w;
+                if (xsbVar2.i) {
+                    if (nsbVar.j() != null) {
+                        nsbVar.j().v(false);
+                        return;
+                    }
+                    return;
                 }
-                i3 = xrb.B(wrbVar, i, i3);
-            }
-            llVar.a(i3, false);
+                int i3 = xsbVar2.h;
+                int i4 = xsbVar2.e;
+                if (i3 != 0) {
+                    if (i4 == 0) {
+                        i4 = xsbVar2.c;
+                    }
+                    xsbVar2.e = xsbVar2.f;
+                    xsbVar2.f = xsbVar2.g;
+                    xsbVar2.g = i3;
+                    xsbVar2.h = i4;
+                    i3 = i4;
+                } else {
+                    if (i4 == 0) {
+                        i4 = xsbVar2.c;
+                    }
+                    xsbVar2.e = xsbVar2.f;
+                    xsbVar2.f = xsbVar2.g;
+                    xsbVar2.g = i4;
+                }
+                pvbVar.X.e(i3, 3);
+                pvbVar.X.e(xsbVar2.g, 2);
+                pvbVar.X.e(xsbVar2.f, 1);
+                p pVar = pvbVar.X;
+                int i5 = xsbVar2.e;
+                if (i5 == 0) {
+                    i5 = xsbVar2.c;
+                }
+                pVar.e(i5, 0);
+                pvbVar.M0[1].b(0, xsbVar2.e);
+                pvbVar.M0[1].b(1, xsbVar2.f);
+                pvbVar.M0[1].b(2, xsbVar2.g);
+                pvbVar.M0[1].b(3, xsbVar2.h);
+                zsb.r1(true, true);
+                pvbVar.w0.l1();
+                return;
         }
-        if (getAvatarImage() != null && getAvatarImage().O0 != 0.0f) {
-            getAvatarImage().i0(getAvatarImage().L0, (getMeasuredHeight() - getAvatarImage().O0) - hl.M(4.0f), getAvatarImage().N0, getAvatarImage().O0);
-            getAvatarImage().q0((int) (getAvatarImage().O0 / 2.0f));
-            getAvatarImage().h(canvas, null);
-        } else if (this.Pd == 2) {
-            invalidate();
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.Qd.a()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        this.Md.onTouchEvent(motionEvent);
-        return true;
     }
 }

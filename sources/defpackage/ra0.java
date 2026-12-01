@@ -1,56 +1,29 @@
 package defpackage;
-
-import android.os.Build;
 public final class ra0 {
-    public final boolean a;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public ra0(boolean z) {
-        String str = Build.VERSION.RELEASE;
-        String str2 = Build.VERSION.CODENAME;
-        if (str != null) {
-            if (str2 != null) {
-                this.a = z;
-                return;
-            } else {
-                p4d.j("Null osCodeName");
-                throw null;
-            }
+    public final sa0 a() {
+        if (this.h == 3 && this.b != 0) {
+            return new sa0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        p4d.j("Null osRelease");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ra0) {
-                ra0 ra0Var = (ra0) obj;
-                String str = Build.VERSION.RELEASE;
-                if (str.equals(str)) {
-                    String str2 = Build.VERSION.CODENAME;
-                    if (str2.equals(str2) && this.a == ra0Var.a) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.b == 0) {
+            sb.append(" registrationStatus");
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int hashCode = (((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003;
-        if (this.a) {
-            i = 1231;
-        } else {
-            i = 1237;
+        if ((this.h & 1) == 0) {
+            sb.append(" expiresInSecs");
         }
-        return hashCode ^ i;
-    }
-
-    public final String toString() {
-        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
+        if ((this.h & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
+        }
+        nmb.g(et2.n("Missing required properties:", sb));
+        return null;
     }
 }

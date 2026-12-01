@@ -1,21 +1,162 @@
 package defpackage;
 
-import android.util.Log;
-public final class g9d {
-    static {
-        String[] strArr = {"TestSessionManager"};
-        if (strArr.length != 0) {
-            StringBuilder sb = new StringBuilder();
-            sb.append('[');
-            for (String str : strArr) {
-                if (sb.length() > 1) {
-                    sb.append(",");
-                }
-                sb.append(str);
-            }
-            sb.append("] ");
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class g9d extends View {
+    public int E;
+    public float F;
+    public boolean G;
+    public boolean H;
+    public float I;
+    public float J;
+    public float K;
+    public AnimatorSet L;
+    public f9d M;
+    public boolean N;
+    public final f20 O;
+    public final Drawable a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final Drawable f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
+
+    public g9d(Context context) {
+        super(context);
+        this.N = true;
+        this.O = new f20(this);
+        this.a = context.getResources().getDrawable(2131232892);
+        this.b = context.getResources().getDrawable(2131232893);
+        this.c = context.getResources().getDrawable(2131232896);
+        this.d = context.getResources().getDrawable(2131232897);
+        this.e = context.getResources().getDrawable(2131232894);
+        this.f = context.getResources().getDrawable(2131232895);
+    }
+
+    public final boolean a(float f) {
+        if (f < 0.0f || f > 1.0f) {
+            return false;
         }
-        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        AnimatorSet animatorSet = this.L;
+        if (animatorSet != null) {
+            animatorSet.cancel();
         }
+        this.K = f;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.L = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.O, f));
+        this.L.setDuration(180L);
+        this.L.addListener(new exc(this, (byte) 5));
+        this.L.start();
+        return true;
+    }
+
+    public final void b(boolean r3, float r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g9d.b(boolean, float):void");
+    }
+
+    public float getZoom() {
+        if (this.L != null) {
+            return this.K;
+        }
+        return this.F;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        Drawable drawable;
+        int measuredWidth = getMeasuredWidth() / 2;
+        int measuredHeight = getMeasuredHeight() / 2;
+        if (getMeasuredWidth() > getMeasuredHeight()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            this.h = gl.M(41.0f);
+            this.n = measuredHeight;
+            this.r = getMeasuredWidth() - gl.M(41.0f);
+            this.s = measuredHeight;
+            this.w = gl.M(18.0f) + this.h;
+            this.x = measuredHeight;
+            this.y = this.r - gl.M(18.0f);
+            this.E = measuredHeight;
+        } else {
+            this.h = measuredWidth;
+            this.n = gl.M(41.0f);
+            this.r = measuredWidth;
+            this.s = getMeasuredHeight() - gl.M(41.0f);
+            this.w = measuredWidth;
+            this.x = gl.M(18.0f) + this.n;
+            this.y = measuredWidth;
+            this.E = this.s - gl.M(18.0f);
+        }
+        int M = this.h - gl.M(7.0f);
+        int M2 = this.n - gl.M(7.0f);
+        int M3 = gl.M(7.0f) + this.h;
+        int M4 = gl.M(7.0f) + this.n;
+        Drawable drawable2 = this.a;
+        drawable2.setBounds(M, M2, M3, M4);
+        drawable2.draw(canvas);
+        int M5 = this.r - gl.M(7.0f);
+        int M6 = this.s - gl.M(7.0f);
+        int M7 = gl.M(7.0f) + this.r;
+        int M8 = gl.M(7.0f) + this.s;
+        Drawable drawable3 = this.b;
+        drawable3.setBounds(M5, M6, M7, M8);
+        drawable3.draw(canvas);
+        int i = this.y;
+        int i2 = this.w;
+        int i3 = this.E;
+        int i4 = this.x;
+        float f = this.F;
+        int i5 = (int) (((i - i2) * f) + i2);
+        int i6 = (int) (((i3 - i4) * f) + i4);
+        Drawable drawable4 = this.c;
+        Drawable drawable5 = this.d;
+        if (z) {
+            drawable4.setBounds(i2, i4 - gl.M(3.0f), this.y, gl.M(3.0f) + this.x);
+            drawable5.setBounds(this.w, this.x - gl.M(3.0f), i5, gl.M(3.0f) + this.x);
+        } else {
+            drawable4.setBounds(i4, 0, i3, gl.M(6.0f));
+            drawable5.setBounds(this.x, 0, i6, gl.M(6.0f));
+            canvas.save();
+            canvas.rotate(90.0f);
+            canvas.translate(0.0f, (-this.w) - gl.M(3.0f));
+        }
+        drawable4.draw(canvas);
+        drawable5.draw(canvas);
+        if (!z) {
+            canvas.restore();
+        }
+        if (this.H) {
+            drawable = this.f;
+        } else {
+            drawable = this.e;
+        }
+        int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
+        drawable.setBounds(i5 - intrinsicWidth, i6 - intrinsicWidth, i5 + intrinsicWidth, i6 + intrinsicWidth);
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g9d.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setDelegate(f9d f9dVar) {
+        this.M = f9dVar;
     }
 }

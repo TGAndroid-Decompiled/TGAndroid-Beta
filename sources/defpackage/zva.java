@@ -1,144 +1,141 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class zva implements Runnable {
-    public final byte a = 0;
-    public final sya b;
-    public final TLObject c;
-    public final long d;
-    public final long e;
-    public final TLRPC.TL_error f;
-    public final long h;
-    public final Object n;
+public final class zva extends FrameLayout implements y94, ssb {
+    public final vsb a;
+    public final FrameLayout b;
+    public final d05 c;
+    public final ne0 d;
+    public final TextView e;
+    public final TextView f;
+    public Integer h;
+    public TLRPC.Document n;
+    public final qm0 r;
+    public boolean s;
+    public xva w;
 
-    public zva(sya syaVar, id idVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
-        this.b = syaVar;
-        this.n = idVar;
-        this.c = tLObject;
-        this.d = j;
-        this.e = j2;
-        this.h = j3;
-        this.f = tL_error;
+    public zva(Context context, vsb vsbVar) {
+        super(context);
+        this.r = new qm0(0, this, q53.h, 320L, false);
+        this.a = vsbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        d05 d05Var = new d05(frameLayout, vsbVar, true);
+        this.c = d05Var;
+        frameLayout.setBackground(d05Var);
+        d05Var.x = true;
+        addView(frameLayout, rxe.e(-1, -1, 119));
+        ne0 ne0Var = new ne0(context);
+        this.d = ne0Var;
+        ne0Var.getImageReceiver().M(0);
+        addView(ne0Var, rxe.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 13.0f);
+        textView.setGravity(17);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTextColor(-1);
+        addView(textView, rxe.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setClickable(false);
+        textView2.setTypeface(gl.o());
+        textView2.setTextSize(1, 11.0f);
+        textView2.setPadding(gl.M(5.0f), gl.M(1.0f), gl.M(5.0f), gl.M(1.0f));
+        textView2.setBackground(zsb.b0(gl.M(10.0f), 285212671));
+        addView(textView2, rxe.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                sya syaVar = this.b;
-                TLObject tLObject = this.c;
-                long j = this.d;
-                long j2 = this.e;
-                long j3 = this.h;
-                TLRPC.TL_error tL_error = this.f;
-                syaVar.getClass();
-                ((id) this.n).b(400L);
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if (tLObject instanceof TLRPC.TL_boolTrue) {
-                        syaVar.dismiss();
-                        e1b.v(syaVar.a, false).M(j);
-                        if (j >= 0) {
-                            TLRPC.UserFull Y1 = ef7.s1(syaVar.a).Y1(j2);
-                            if (Y1 != null) {
-                                int max = Math.max(0, Y1.stargifts_count - 1);
-                                Y1.stargifts_count = max;
-                                if (max <= 0) {
-                                    Y1.flags2 &= -257;
-                                }
-                            }
-                            e1b.v(syaVar.a, false).L();
-                            e1b.v(syaVar.a, false).Q(true);
-                            if (!(S instanceof h3b)) {
-                                h3b h3bVar = new h3b();
-                                h3bVar.whenFullyVisible(new jua(h3bVar, j3, (byte) 1));
-                                S.presentFragment(h3bVar);
-                                return;
-                            }
-                            e31.b0(S).I(2131624223, xd6.M0(2131750172, null), xd6.H(',', "Gift2Converted", (int) j3)).k(true);
-                            return;
-                        }
-                        Bundle bundle = new Bundle();
-                        bundle.putLong("chat_id", -j);
-                        bundle.putBoolean("start_from_monetization", true);
-                        q5b q5bVar = new q5b(bundle);
-                        kt0.g(syaVar.a).h(j, true);
-                        kt0.g(syaVar.a).l(j);
-                        q5bVar.whenFullyVisible(new jua(q5bVar, j3, (byte) 2));
-                        S.presentFragment(q5bVar);
-                        return;
-                    } else if (tL_error != null) {
-                        syaVar.j().t(e31.W(tL_error.text), null).k(false);
-                        return;
-                    } else {
-                        syaVar.j().t(xd6.M0(2131743526, null), null).k(false);
-                        return;
-                    }
-                }
-                return;
-            default:
-                sya syaVar2 = this.b;
-                TLObject tLObject2 = this.c;
-                long j4 = this.d;
-                long j5 = this.e;
-                ngc ngcVar = (ngc) this.n;
-                TLRPC.TL_error tL_error2 = this.f;
-                long j6 = this.h;
-                if (tLObject2 instanceof TLRPC.TL_payments_paymentResult) {
-                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
-                    ef7.s1(syaVar2.a).j4(tL_payments_paymentResult.updates.users, false);
-                    ef7.s1(syaVar2.a).c4(tL_payments_paymentResult.updates.chats, false);
-                    e1b.v(syaVar2.a, false).Q(false);
-                    e1b.v(syaVar2.a, false).M(j4);
-                    e1b.v(syaVar2.a, false).M(j5);
-                    e1b.v(syaVar2.a, false).L();
-                    ngcVar.a(null);
-                    e S2 = LaunchActivity.S();
-                    if (S2 != null) {
-                        if (j4 >= 0 && j5 >= 0) {
-                            cv1 fa = cv1.fa(j4);
-                            fa.whenFullyVisible(new fwa(syaVar2, fa, j4, (byte) 1));
-                            S2.presentFragment(fa);
-                        } else {
-                            w21 I = e31.b0(S2).I(2131624029, xd6.M0(2131749835, null), hl.T2(xd6.a0(null, null, 2131749836, syaVar2.t1(), ig3.s(j4))));
-                            I.u = true;
-                            I.j();
-                        }
-                    }
-                    Utilities.d.c(new kwa(syaVar2, tL_payments_paymentResult, (byte) 1));
-                    return;
-                } else if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
-                    if (!ef7.s1(syaVar2.a).i5()) {
-                        syaVar2.f2.setLoading(false);
-                        e1b.d0(syaVar2.getContext(), syaVar2.J0);
-                        return;
-                    }
-                    e1b v = e1b.v(syaVar2.a, false);
-                    n30 n30Var = new n30(syaVar2, j6, j4, ngcVar, (byte) 15);
-                    v.e = false;
-                    v.n(n30Var, false, true);
-                    v.e = true;
-                    return;
-                } else {
-                    ngcVar.a(tL_error2);
-                    syaVar2.j().g0(tL_error2, false);
-                    return;
-                }
+    public final void a() {
+        int f;
+        d05 d05Var = this.c;
+        d05Var.A = null;
+        Integer num = this.h;
+        qm0 qm0Var = this.r;
+        TextView textView = this.f;
+        if (num != null) {
+            f = zsb.v(zsb.w0(null, zsb.d6, false), zsb.p1(gl.S1(0.15f, 1.0f, qm0Var.e), this.h.intValue()));
+            d05Var.A = this.h;
+            this.b.invalidate();
+            textView.setTextColor(yn2.f(qm0Var.e, this.h.intValue(), -1));
+        } else if (this.s) {
+            int i = zsb.d6;
+            int w0 = zsb.w0(null, i, false);
+            int i2 = zsb.G6;
+            int f2 = yn2.f(qm0Var.e, yn2.f(0.05f, w0, zsb.w0(null, i2, false)), zsb.w0(null, zsb.Fi, false));
+            textView.setTextColor(yn2.f(qm0Var.e, yn2.f(0.5f, zsb.w0(null, i, false), zsb.w0(null, i2, false)), -1));
+            f = f2;
+        } else {
+            f = yn2.f(0.5f, yn2.o(this.w.a.center_color, 255), yn2.o(this.w.a.pattern_color, 255));
+            textView.setTextColor(-1);
+        }
+        if (textView.getBackground() instanceof ShapeDrawable) {
+            ((ShapeDrawable) textView.getBackground()).getPaint().setColor(f);
+            textView.invalidate();
+        } else if (zsb.F1(textView.getBackground(), f, false)) {
+            textView.invalidate();
         }
     }
 
-    public zva(sya syaVar, TLObject tLObject, long j, long j2, ngc ngcVar, TLRPC.TL_error tL_error, long j3) {
-        this.b = syaVar;
-        this.c = tLObject;
-        this.d = j;
-        this.e = j2;
-        this.n = ngcVar;
-        this.f = tL_error;
-        this.h = j3;
+    public final void b(int i, Object obj, TLRPC.Document document, boolean z) {
+        String str;
+        ne0 ne0Var = this.d;
+        if (document == null) {
+            ne0Var.b();
+            this.n = null;
+        } else if (this.n == document) {
+        } else {
+            this.n = document;
+            TLRPC.PhotoSize x = ud4.x(document.thumbs, gl.M(100.0f), false, null, false);
+            flb f = rq3.f(document, zsb.a7, 0.3f, null);
+            StringBuilder sb = new StringBuilder();
+            sb.append(i);
+            sb.append("_");
+            sb.append(i);
+            if (z) {
+                str = "_nolimit_pcache";
+            } else {
+                str = "";
+            }
+            sb.append(str);
+            String sb2 = sb.toString();
+            int i2 = (80 - i) / 2;
+            ne0Var.setLayoutParams(rxe.d(i, i, 49, 0.0f, i2 + 17, 0.0f, i2));
+            ne0Var.k(iq5.b(document), sb2, iq5.c(x, document), sb2, f, obj);
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        xva xvaVar;
+        try {
+            if (this.f != null && this.b != null && this.c != null) {
+                if (this.h != null || this.s || ((xvaVar = this.w) != null && xvaVar.a != null)) {
+                    a();
+                }
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void v(int i, float f, float f2, z94 z94Var) {
+        a();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override
+    public final void D(float f, int i) {
     }
 }

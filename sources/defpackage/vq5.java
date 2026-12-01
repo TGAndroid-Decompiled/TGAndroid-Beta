@@ -1,25 +1,37 @@
 package defpackage;
-public final class vq5 {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public vq5(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class vq5 extends hh8 {
+    public final ArrayList a;
+    public final yq5 b;
+
+    public vq5(yq5 yq5Var, ArrayList arrayList) {
+        this.b = yq5Var;
+        this.a = arrayList;
     }
 
-    public final IllegalArgumentException a() {
-        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
-        Object obj = this.a;
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.b);
-        sb.append(" and ");
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.c);
-        return new IllegalArgumentException(sb.toString());
+    @Override
+    public final void L(int i, pjc pjcVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((rr6) this.a.get(0));
+    }
+
+    @Override
+    public final oh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        xq5 xq5Var = this.b.b;
+        if (xq5Var == null) {
+            return null;
+        }
+        return xq5Var.getCloseIntoObject();
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
     }
 }

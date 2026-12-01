@@ -1,187 +1,105 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class i2d implements Runnable {
-    public final byte a;
-    public final u84 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class i2d extends n54 {
+    public final Paint n;
+    private Path r;
 
-    public i2d(u84 u84Var, byte b) {
-        this.a = b;
-        this.b = u84Var;
+    public i2d(j2d j2dVar, Context context) {
+        super(j2dVar, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        final u84 u84Var = this.b;
-        switch (b) {
-            case 0:
-                if (!u84Var.c) {
-                    u84Var.c = true;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    final ArrayList arrayList = new ArrayList();
-                    for (l2d l2dVar : ((HashMap) u84Var.d).values()) {
-                        if (!TextUtils.isEmpty(l2dVar.b) && currentTimeMillis - l2dVar.a <= 604800000) {
-                            arrayList.add(0, l2dVar);
-                            if (arrayList.size() >= 100) {
-                                Utilities.e.c(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        ArrayList arrayList2 = arrayList;
-                                        u84 u84Var2 = u84Var;
-                                        switch (b2) {
-                                            case 0:
-                                                for (int i = 0; i < arrayList2.size(); i++) {
-                                                    l2d l2dVar2 = (l2d) arrayList2.get(i);
-                                                    ((HashMap) u84Var2.d).put(l2dVar2.b, l2dVar2);
-                                                }
-                                                u84Var2.a = true;
-                                                u84Var2.b = false;
-                                                return;
-                                            default:
-                                                File file = new File(zc4.A(4), "webmetacache.dat");
-                                                if (!file.exists()) {
-                                                    try {
-                                                        file.createNewFile();
-                                                    } catch (Exception e) {
-                                                        ed4.g(e, true);
-                                                        u84Var2.c = false;
-                                                        return;
-                                                    }
-                                                }
-                                                k2d k2dVar = new k2d();
-                                                k2dVar.a.addAll(arrayList2);
-                                                SerializedData serializedData = new SerializedData(k2dVar.getObjectSize());
-                                                k2dVar.serializeToStream(serializedData);
-                                                try {
-                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                                    fileOutputStream.write(serializedData.toByteArray());
-                                                    fileOutputStream.close();
-                                                } catch (Exception e2) {
-                                                    ed4.g(e2, true);
-                                                }
-                                                hl.d3(new i2d(u84Var2, (byte) 2));
-                                                return;
-                                        }
-                                    }
-                                });
-                                return;
-                            }
-                        }
-                    }
-                    Utilities.e.c(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b2 = r3;
-                            ArrayList arrayList2 = arrayList;
-                            u84 u84Var2 = u84Var;
-                            switch (b2) {
-                                case 0:
-                                    for (int i = 0; i < arrayList2.size(); i++) {
-                                        l2d l2dVar2 = (l2d) arrayList2.get(i);
-                                        ((HashMap) u84Var2.d).put(l2dVar2.b, l2dVar2);
-                                    }
-                                    u84Var2.a = true;
-                                    u84Var2.b = false;
-                                    return;
-                                default:
-                                    File file = new File(zc4.A(4), "webmetacache.dat");
-                                    if (!file.exists()) {
-                                        try {
-                                            file.createNewFile();
-                                        } catch (Exception e) {
-                                            ed4.g(e, true);
-                                            u84Var2.c = false;
-                                            return;
-                                        }
-                                    }
-                                    k2d k2dVar = new k2d();
-                                    k2dVar.a.addAll(arrayList2);
-                                    SerializedData serializedData = new SerializedData(k2dVar.getObjectSize());
-                                    k2dVar.serializeToStream(serializedData);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                        fileOutputStream.write(serializedData.toByteArray());
-                                        fileOutputStream.close();
-                                    } catch (Exception e2) {
-                                        ed4.g(e2, true);
-                                    }
-                                    hl.d3(new i2d(u84Var2, (byte) 2));
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                return;
-            case 1:
-                File file = new File(zc4.A(4), "webmetacache.dat");
-                if (!file.exists()) {
-                    u84Var.a = true;
-                    return;
-                }
-                final ArrayList arrayList2 = new ArrayList();
-                try {
-                    SerializedData serializedData = new SerializedData(file);
-                    k2d k2dVar = new k2d();
-                    k2dVar.readParams(serializedData, true);
-                    arrayList2.addAll(k2dVar.a);
-                } catch (Exception e) {
-                    ed4.g(e, true);
-                }
-                hl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ArrayList arrayList22 = arrayList2;
-                        u84 u84Var2 = u84Var;
-                        switch (b2) {
-                            case 0:
-                                for (int i = 0; i < arrayList22.size(); i++) {
-                                    l2d l2dVar2 = (l2d) arrayList22.get(i);
-                                    ((HashMap) u84Var2.d).put(l2dVar2.b, l2dVar2);
-                                }
-                                u84Var2.a = true;
-                                u84Var2.b = false;
-                                return;
-                            default:
-                                File file2 = new File(zc4.A(4), "webmetacache.dat");
-                                if (!file2.exists()) {
-                                    try {
-                                        file2.createNewFile();
-                                    } catch (Exception e2) {
-                                        ed4.g(e2, true);
-                                        u84Var2.c = false;
-                                        return;
-                                    }
-                                }
-                                k2d k2dVar2 = new k2d();
-                                k2dVar2.a.addAll(arrayList22);
-                                SerializedData serializedData2 = new SerializedData(k2dVar2.getObjectSize());
-                                k2dVar2.serializeToStream(serializedData2);
-                                try {
-                                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                                    fileOutputStream.write(serializedData2.toByteArray());
-                                    fileOutputStream.close();
-                                } catch (Exception e22) {
-                                    ed4.g(e22, true);
-                                }
-                                hl.d3(new i2d(u84Var2, (byte) 2));
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                u84Var.c = false;
-                return;
+    public final int a(float f, float f2) {
+        float M = gl.M(19.5f);
+        float M2 = gl.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float z = pp1.z(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > z - M && f < M2 + M && f2 < z + M) {
+            return 1;
         }
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > z - M && f < f4 + M && f2 < z + M) {
+            return 2;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float O = gl.O(5.66f);
+        float M = gl.M(2.0f) + O + gl.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = gl.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = gl.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (gl.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + gl.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

@@ -1,62 +1,46 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-public final class y98 extends h3d {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public ed d;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public final class y98 implements v89 {
+    public final ua8 a;
 
-    public static byte[] a(byte[] r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y98.a(byte[]):byte[]");
+    public y98(ua8 ua8Var) {
+        this.a = ua8Var;
     }
 
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i == 32768 || bArr.length < i) {
-            try {
-                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                Deflater deflater = new Deflater(-1, true);
-                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-                deflaterOutputStream.write(bArr, 0, bArr.length);
-                deflaterOutputStream.close();
-                deflater.end();
-                return a(byteArrayOutputStream.toByteArray());
-            } catch (Exception e2) {
-                throw new g3d(42, b00.i("Failed to compress the message: ", e2.getMessage()), e2);
-            }
+    @Override
+    public final void j(View view, k99 k99Var, boolean z, boolean z2) {
+        yg7 yg7Var = new yg7(this, k99Var, view, (byte) 28);
+        if (!z) {
+            this.a.d0(yg7Var);
+        } else {
+            yg7Var.run();
         }
-        return bArr;
     }
 
-    public final byte[] c(byte[] bArr) {
-        ed edVar = new ed(bArr.length + 4, (byte) 3);
-        edVar.n0(bArr);
-        edVar.n0(e);
-        ed edVar2 = this.d;
-        if (edVar2 == null) {
-            edVar2 = new ed(0, (byte) 3);
-            this.d = edVar2;
-        }
-        int i = edVar2.b;
-        try {
-            fe3.a(edVar, edVar2);
-            ed edVar3 = this.d;
-            byte[] s0 = edVar3.s0(i, edVar3.b);
-            ed edVar4 = this.d;
-            if (((ByteBuffer) edVar4.c).capacity() > 0) {
-                int i2 = edVar4.b;
-                byte[] s02 = edVar4.s0(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(s02);
-                edVar4.c = wrap;
-                wrap.position(s02.length);
-                edVar4.b = s02.length;
-            }
-            return s0;
-        } catch (Exception e2) {
-            throw new g3d(43, b00.i("Failed to decompress the message: ", e2.getMessage()), e2);
-        }
+    @Override
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final boolean l() {
+        ((bhb) this.a.G1).b(false);
+        return false;
+    }
+
+    @Override
+    public final boolean t() {
+        return false;
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

@@ -1,9 +1,21 @@
 package defpackage;
 
-import android.graphics.Color;
-public final class yk0 extends nx0 {
-    public static float m1 = 1.0f;
-    public static float n1 = 1.0f;
-    public static float o1 = 1.0f - (Color.alpha(xrb.w0(null, xrb.og, false)) / 255.0f);
-    public rqa l1;
+import android.view.View;
+import java.util.ArrayList;
+public final class yk0 {
+    public boolean a;
+    public int b;
+    public int c;
+    public final Object d;
+
+    public yk0(View view, ArrayList arrayList, mua muaVar) {
+        this.d = new sq3(view.getContext(), new lua(this, view, arrayList, muaVar));
+    }
+
+    public yk0(y1... y1VarArr) {
+        this.b = -1;
+        this.c = -1;
+        this.a = false;
+        this.d = y1VarArr;
+    }
 }

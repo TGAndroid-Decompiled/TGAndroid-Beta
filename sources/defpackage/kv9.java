@@ -1,47 +1,17 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-public final class kv9 implements iv9 {
-    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
-    public SurfaceTextureHelper b;
-    public Surface c;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class kv9 extends ViewOutlineProvider {
+    public final uv9 a;
 
-    public kv9() {
-        EglBase.Context context;
-        EglBase eglBase = VideoCapturerDevice.getEglBase();
-        if (eglBase != null) {
-            context = eglBase.getEglBaseContext();
-        } else {
-            context = null;
-        }
-        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", context);
-        this.b = create;
-        if (create != null) {
-            this.c = new Surface(this.b.getSurfaceTexture());
-            this.b.startListening(new d01(this, (byte) 1));
-        }
+    public kv9(uv9 uv9Var) {
+        this.a = uv9Var;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        if (surfaceTextureHelper != null) {
-            surfaceTextureHelper.setTextureSize(i, i2);
-            this.b.setFrameRotation(0);
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kv9.b():boolean");
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.c;
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * gl.M(12.0f));
     }
 }

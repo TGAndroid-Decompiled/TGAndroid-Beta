@@ -1,21 +1,24 @@
 package defpackage;
+public final class j45 implements Runnable {
+    public final byte a;
+    public final n45 b;
 
-import org.telegram.ui.PasscodeActivity;
-public final class j45 extends PasscodeActivity {
-    public final boolean[] X;
-    public final ngc Y;
-
-    public j45(boolean[] zArr, ngc ngcVar) {
-        super(3);
-        this.X = zArr;
-        this.Y = ngcVar;
+    public j45(n45 n45Var, byte b) {
+        this.a = b;
+        this.b = n45Var;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.X[0]) {
-            this.Y.a("PASSCODE_FAILED");
+    public final void run() {
+        byte b = this.a;
+        n45 n45Var = this.b;
+        switch (b) {
+            case 0:
+                o45.d(n45Var);
+                return;
+            default:
+                o45.d(n45Var);
+                return;
         }
     }
 }

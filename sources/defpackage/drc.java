@@ -1,35 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class drc implements ValueAnimator.AnimatorUpdateListener {
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+public final class drc implements Runnable {
     public final byte a;
-    public final grc b;
+    public final VoIPService b;
+    public final AudioManager c;
 
-    public drc(grc grcVar, byte b) {
+    public drc(VoIPService voIPService, AudioManager audioManager, byte b) {
         this.a = b;
-        this.b = grcVar;
+        this.b = voIPService;
+        this.c = audioManager;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        grc grcVar = this.b;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                grcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                grcVar.invalidate();
-                return;
-            case 1:
-                grcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                grcVar.invalidate();
-                return;
-            case 2:
-                grcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                grcVar.invalidate();
+                voIPService.lambda$configureDeviceForCall$108(audioManager);
                 return;
             default:
-                grcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                grcVar.invalidate();
+                voIPService.lambda$configureDeviceForCall$109(audioManager);
                 return;
         }
     }

@@ -1,39 +1,43 @@
 package defpackage;
-public final class ff7 implements wf3 {
-    public final if7 a;
 
-    public ff7(if7 if7Var) {
-        this.a = if7Var;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+public final class ff7 extends n71 {
+    public final fg7 e;
+
+    public ff7(fg7 fg7Var) {
+        this.e = fg7Var;
     }
 
     @Override
-    public final void k(ag3 ag3Var) {
-        if7 if7Var = this.a;
-        cv1 cv1Var = if7Var.f;
-        if (ef7.s1(if7Var.r).O1().J(ag3Var.getDialogId())) {
-            cv1Var.getOrCreateStoryViewer().getClass();
-            cv1Var.getOrCreateStoryViewer().H(if7Var.c, ag3Var.getDialogId(), hab.a((ra9) ag3Var.getParent()));
-        }
+    public final boolean b(Object obj) {
+        Integer num = (Integer) obj;
+        return true;
     }
 
     @Override
-    public final boolean m() {
-        return false;
+    public final void e(int i, Object obj, ihc ihcVar) {
+        Integer num = (Integer) obj;
+        this.e.getMessagesStorage().a.c(new bf7(i, (f) ihcVar, (byte) 1));
     }
 
     @Override
-    public final void o(ag3 ag3Var) {
+    public final void f(int i, Object obj, long j, m71 m71Var) {
+        Integer num = (Integer) obj;
+        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
+        tL_messages_getAvailableEffects.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new cf7(m71Var, (byte) 1));
     }
 
     @Override
-    public final void r() {
+    public final void g(int i, Object obj, Object obj2) {
+        Integer num = (Integer) obj;
+        ui7.a0(i).a.c(new lm3(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 26));
     }
 
     @Override
-    public final void u(ag3 ag3Var) {
-    }
-
-    @Override
-    public final void v(ag3 ag3Var) {
+    public final void h(int i, long j) {
+        SharedPreferences.Editor edit = this.e.Y3.edit();
+        edit.putLong("effects_last_" + i, j).apply();
     }
 }

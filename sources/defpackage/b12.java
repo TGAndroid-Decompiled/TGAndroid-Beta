@@ -1,32 +1,86 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class b12 implements x22 {
-    public final s12 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+public final class b12 extends View {
+    public final byte a;
+    public final j22 b;
 
-    public b12(s12 s12Var) {
-        this.a = s12Var;
+    public b12(j22 j22Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = j22Var;
     }
 
     @Override
-    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
-        ((cv1) this.a.Z1).Ab(arrayList, str, z, i, j, z2);
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.draw(canvas);
+                j22 j22Var = this.b;
+                p15 p15Var = j22Var.c1;
+                if (p15Var != null) {
+                    canvas.save();
+                    canvas.translate(-getLeft(), -getTop());
+                    j22Var.b4.a(canvas, j22Var.f3);
+                    canvas.translate(getLeft(), getTop());
+                    p15Var.draw(canvas);
+                    j22Var.d1.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            default:
+                super.draw(canvas);
+                return;
+        }
     }
 
     @Override
-    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
-        cv1 cv1Var = (cv1) this.a.Z1;
-        if (cv1Var.q5()) {
-            iba g = iba.g(tL_userContact_old2, cv1Var.l6, cv1Var.F5, cv1Var.m4, null, null, z, i, 0);
-            g.K = cv1Var.W6();
-            g.O = 0L;
-            g.L = false;
-            g.Q = j;
-            g.R = cv1Var.i7();
-            g.T = cv1Var.y5;
-            cv1Var.getSendMessagesHelper().q0(g);
-            cv1Var.D4();
+    public final boolean hasOverlappingRendering() {
+        switch (this.a) {
+            case 0:
+                return false;
+            default:
+                return super.hasOverlappingRendering();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                j22 j22Var = this.b;
+                String format = String.format("%d", Integer.valueOf(Math.max(1, j22Var.H1.getSelectedItemsCount())));
+                TextPaint textPaint = j22Var.S1;
+                int ceil = (int) Math.ceil(textPaint.measureText(format));
+                int max = Math.max(gl.M(16.0f) + ceil, gl.M(24.0f));
+                int measuredWidth = getMeasuredWidth() / 2;
+                int i = zsb.C5;
+                vsb vsbVar = j22Var.a;
+                int v0 = zsb.v0(i, vsbVar);
+                textPaint.setColor(yn2.o(v0, (int) (((j22Var.e2 * 0.42d) + 0.58d) * Color.alpha(v0))));
+                Paint paint = j22Var.U1;
+                paint.setColor(zsb.v0(zsb.h5, vsbVar));
+                RectF rectF = j22Var.T1;
+                int i2 = max / 2;
+                int i3 = measuredWidth - i2;
+                int i4 = i2 + measuredWidth;
+                rectF.set(i3, 0.0f, i4, getMeasuredHeight());
+                canvas.drawRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), paint);
+                paint.setColor(zsb.v0(zsb.W9, vsbVar));
+                rectF.set(gl.M(2.0f) + i3, gl.M(2.0f), i4 - gl.M(2.0f), getMeasuredHeight() - gl.M(2.0f));
+                canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), paint);
+                canvas.drawText(format, measuredWidth - (ceil / 2), gl.M(16.2f), textPaint);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
     }
 }

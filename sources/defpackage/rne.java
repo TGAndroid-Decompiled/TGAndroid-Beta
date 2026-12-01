@@ -1,12 +1,20 @@
 package defpackage;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.KeyEvent;
 public abstract class rne {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof c23) {
-            return new c23(i1Var, str);
+    public static KeyEvent a(Intent intent) {
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            try {
+                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
+                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
+                }
+            } catch (RuntimeException e) {
+                xkd.g("DefaultActionFactory", "Failed to get parcelable key event", e);
+            }
         }
-        if (exc instanceof ww4) {
-            return new ww4(i1Var, str);
-        }
-        throw new Exception();
+        return null;
     }
 }

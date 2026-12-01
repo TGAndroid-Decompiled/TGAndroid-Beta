@@ -1,54 +1,43 @@
 package defpackage;
-public final class zj7 implements di7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
 
-    public zj7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class zj7 implements Closeable, j66 {
+    public static final d23 e = new d23("MobileVisionBase", "", (byte) 1);
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final wl6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
+
+    public zj7(wl6 wl6Var, Executor executor) {
+        this.b = wl6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        wl6Var.b.incrementAndGet();
+        wl6Var.a(executor, uld.a, cancellationTokenSource.getToken()).addOnFailureListener(ncf.f);
     }
 
-    @Override
-    public final np4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final synchronized Task c(it5 it5Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new vj7("This detector is already closed!", 14));
+        } else if (it5Var.b >= 32 && it5Var.c >= 32) {
+            return this.b.a(this.d, new ipa(this, it5Var), this.c.getToken());
+        } else {
+            return Tasks.forException(new vj7("InputImage width and height should be at least 32!", 3));
         }
-        if (obj != null && zj7.class == obj.getClass()) {
-            zj7 zj7Var = (zj7) obj;
-            if (this.a == zj7Var.a && this.b == zj7Var.b && this.c == zj7Var.c && this.d == zj7Var.d && this.e == zj7Var.e) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int b = pxe.b(this.b);
-        int b2 = pxe.b(this.c);
-        int b3 = pxe.b(this.d);
-        return pxe.b(this.e) + ((b3 + ((b2 + ((b + ((pxe.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
     }
 
     @Override
-    public final void b(rv6 rv6Var) {
+    @iw7(a66.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.d(this.d);
+        }
     }
 }

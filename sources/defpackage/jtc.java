@@ -1,27 +1,108 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-public final class jtc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final zuc b;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.animation.LinearInterpolator;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class jtc {
+    public final tl a;
+    public ValueAnimator b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public final wrc k;
+    public final int l;
+    public int m = 0;
+    public float n = 0.0f;
+    public int o;
+    public int p;
+    public boolean q;
+    public ValueAnimator r;
 
-    public jtc(zuc zucVar, byte b) {
-        this.a = b;
-        this.b = zucVar;
+    public jtc(TLRPC.User user, wrc wrcVar, int i) {
+        this.k = wrcVar;
+        this.l = i;
+        boolean e = mb6.e(512);
+        long o = lgc.o(user);
+        if (e && o != 0) {
+            tl tlVar = new tl(i, 13, wrcVar, false);
+            this.a = tlVar;
+            tlVar.j(o, false);
+            tlVar.k(-16777216);
+            tlVar.w = this.m;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.b = ofFloat;
+            ofFloat.addUpdateListener(new ync(this, wrcVar, (byte) 4));
+            this.e = gl.M(12.0f) + this.c;
+            this.f = gl.M(12.0f) + this.d;
+            SecureRandom secureRandom = Utilities.b;
+            this.c = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
+            this.d = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
+            this.b.setInterpolator(new LinearInterpolator());
+            this.b.addListener(new itc(this));
+            this.b.setDuration(2000L);
+        }
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        zuc zucVar = this.b;
-        switch (b) {
-            case 0:
-                zucVar.R0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                zucVar.Q0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zucVar.a1();
-                return;
+    public final void a(Canvas canvas) {
+        tl tlVar = this.a;
+        if (tlVar == null) {
+            return;
+        }
+        canvas.save();
+        float f = this.n;
+        canvas.scale(f, f, this.o / 2.0f, gl.M(300.0f));
+        canvas.translate(this.i - this.p, this.j);
+        int i = this.g;
+        int i2 = this.h;
+        int i3 = this.l;
+        tlVar.setBounds(i, i2, i + i3, i3 + i2);
+        tlVar.w = this.m;
+        tlVar.draw(canvas);
+        canvas.restore();
+    }
+
+    public final void b(int i, int i2) {
+        int i3;
+        ml mlVar;
+        tl tlVar = this.a;
+        if (tlVar != null) {
+            this.i = i;
+            this.j = i2;
+            this.k.invalidate();
+            if (!this.q) {
+                Drawable drawable = tlVar.f[0];
+                if ((drawable instanceof vl) && ((mlVar = ((vl) drawable).k) == null || !mlVar.C())) {
+                    return;
+                }
+                this.q = true;
+                if (this.i > this.o / 2) {
+                    i3 = gl.M(12.0f);
+                } else {
+                    i3 = -gl.M(12.0f);
+                }
+                this.p = i3;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.setInterpolator(new q53(0.34d, 1.36d, 0.64d, 1.0d));
+                ofFloat.addUpdateListener(new htc(this, (byte) 0));
+                ofFloat.setDuration(350L);
+                ofFloat.setStartDelay(180L);
+                ofFloat.start();
+                ValueAnimator ofInt = ValueAnimator.ofInt(0, 255, 255);
+                ofInt.setInterpolator(q53.f);
+                ofInt.addUpdateListener(new htc(this, (byte) 1));
+                ofInt.setStartDelay(180L);
+                ofInt.setDuration(350L);
+                ofInt.start();
+            }
         }
     }
 }

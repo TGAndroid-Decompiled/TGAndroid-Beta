@@ -1,10 +1,13 @@
 package defpackage;
 
-import androidx.emoji2.text.EmojiCompatInitializer;
-public final class tx3 implements m56 {
-    public final f56 a;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class tx3 extends FrameLayout {
+    public ne0 a;
+    public int b;
 
-    public tx3(EmojiCompatInitializer emojiCompatInitializer, f56 f56Var) {
-        this.a = f56Var;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.max(gl.M(170.0f), (gl.q.y * 0.34999996f) - gl.M(142.0f)), 1073741824));
     }
 }

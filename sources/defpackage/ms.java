@@ -1,93 +1,151 @@
 package defpackage;
 
+import java.lang.reflect.Array;
+import java.util.Collection;
 import java.util.Iterator;
-public final class ms implements Iterator {
-    public int a;
-    public int b;
-    public boolean c;
-    public final byte d;
-    public final Object e;
+import java.util.Set;
+public final class ms implements Set {
+    public final os a;
 
-    public ms(ps psVar, byte b) {
-        this(psVar.c);
-        this.d = b;
-        switch (b) {
-            case 1:
-                this.e = psVar;
-                this(psVar.c);
-                return;
-            default:
-                this.e = psVar;
-                return;
-        }
+    public ms(os osVar) {
+        this.a = osVar;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        return this.a.j(collection);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        os osVar = this.a;
+        if (this != obj) {
+            if (obj instanceof Set) {
+                Set set = (Set) obj;
+                try {
+                    if (osVar.c == set.size()) {
+                        if (osVar.j(set)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                } catch (ClassCastException | NullPointerException unused) {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        os osVar = this.a;
+        int i = 0;
+        for (int i2 = osVar.c - 1; i2 >= 0; i2--) {
+            Object f = osVar.f(i2);
+            if (f == null) {
+                hashCode = 0;
+            } else {
+                hashCode = f.hashCode();
+            }
+            i += hashCode;
+        }
+        return i;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new ls(this.a, (byte) 0);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        os osVar = this.a;
+        int d = osVar.d(obj);
+        if (d >= 0) {
+            osVar.g(d);
             return true;
         }
         return false;
     }
 
     @Override
-    public final Object next() {
-        Object f;
-        if (hasNext()) {
-            int i = this.b;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    f = ((ps) obj).f(i);
-                    break;
-                case 1:
-                    f = ((ps) obj).i(i);
-                    break;
-                default:
-                    f = ((rs) obj).b[i];
-                    break;
-            }
-            this.b++;
-            this.c = true;
-            return f;
-        }
-        d85.m();
-        return null;
+    public final boolean removeAll(Collection collection) {
+        return this.a.k(collection);
     }
 
     @Override
-    public final void remove() {
-        if (this.c) {
-            int i = this.b - 1;
-            this.b = i;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    ((ps) obj).g(i);
-                    break;
-                case 1:
-                    ((ps) obj).g(i);
-                    break;
-                default:
-                    ((rs) obj).h(i);
-                    break;
+    public final boolean retainAll(Collection collection) {
+        os osVar = this.a;
+        int i = osVar.c;
+        for (int i2 = i - 1; i2 >= 0; i2--) {
+            if (!collection.contains(osVar.f(i2))) {
+                osVar.g(i2);
             }
-            this.a--;
-            this.c = false;
-            return;
         }
-        llb.g("Call next() before removing an element.");
+        if (i != osVar.c) {
+            return true;
+        }
+        return false;
     }
 
-    public ms(rs rsVar) {
-        this(rsVar.c);
-        this.d = (byte) 2;
-        this.e = rsVar;
+    @Override
+    public final int size() {
+        return this.a.c;
     }
 
-    public ms(int i) {
-        this.a = i;
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        os osVar = this.a;
+        int i = osVar.c;
+        if (objArr.length < i) {
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = osVar.f(i2);
+        }
+        if (objArr.length > i) {
+            objArr[i] = null;
+        }
+        return objArr;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        os osVar = this.a;
+        int i = osVar.c;
+        Object[] objArr = new Object[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = osVar.f(i2);
+        }
+        return objArr;
     }
 }

@@ -1,52 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-public final class tm extends wl4 {
+import android.graphics.drawable.Animatable;
+public final class tm extends hwd {
     public final byte a;
-    public final Object b;
+    public final Animatable b;
 
-    public tm(Object obj, byte b) {
+    public tm(Animatable animatable, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = animatable;
     }
 
     @Override
-    public final float a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
+    public final void c() {
+        switch (this.a) {
             case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                ArrayList arrayList = ((AnimatedPhoneNumberEditText) obj2).X1;
-                if (intValue < arrayList.size()) {
-                    return ((Float) arrayList.get(num.intValue())).floatValue() * 100.0f;
-                }
-                return 0.0f;
+                this.b.start();
+                return;
             default:
-                return ((yl4) obj2).a;
+                ((ln) this.b).start();
+                return;
         }
     }
 
     @Override
-    public final void b(Object obj, float f) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
+    public final void d() {
+        switch (this.a) {
             case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj2;
-                ArrayList arrayList = animatedPhoneNumberEditText.X1;
-                if (intValue < arrayList.size()) {
-                    arrayList.set(num.intValue(), Float.valueOf(f / 100.0f));
-                    animatedPhoneNumberEditText.invalidate();
-                    return;
-                }
+                this.b.stop();
                 return;
             default:
-                ((yl4) obj2).a = f;
+                ((ln) this.b).stop();
                 return;
         }
     }

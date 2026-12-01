@@ -1,41 +1,116 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-public final class e91 extends te5 {
-    public final int w0;
-    public final e x0;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.WallpapersListActivity;
+import org.telegram.ui.p;
+public final class e91 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
 
-    public e91(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.w0 = i;
-        this.x0 = eVar;
+    public e91(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
     @Override
-    public final void q0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.w0;
-        if (size == 1) {
-            TLRPC.User X1 = ef7.s1(i).X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = ef7.s1(i).Y1(X1.id);
-            if (Y1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = ef7.s1(i).o1(X1.id);
-                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new rd7(this, i, X1, (byte) 2));
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.Poll poll;
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                w91 w91Var = (w91) obj;
+                if (tLObject != null) {
+                    TLRPC.TL_messages_affectedFoundMessages tL_messages_affectedFoundMessages = (TLRPC.TL_messages_affectedFoundMessages) tLObject;
+                    TL_update.TL_updateDeleteMessages tL_updateDeleteMessages = new TL_update.TL_updateDeleteMessages();
+                    tL_updateDeleteMessages.messages = tL_messages_affectedFoundMessages.messages;
+                    tL_updateDeleteMessages.pts = tL_messages_affectedFoundMessages.pts;
+                    tL_updateDeleteMessages.pts_count = tL_messages_affectedFoundMessages.pts_count;
+                    TLRPC.TL_updates tL_updates = new TLRPC.TL_updates();
+                    tL_updates.updates.add(tL_updateDeleteMessages);
+                    w91Var.getMessagesController().Y3(tL_updates, false);
+                    if (tL_messages_affectedFoundMessages.offset != 0) {
+                        TLRPC.TL_messages_deletePhoneCallHistory tL_messages_deletePhoneCallHistory = new TLRPC.TL_messages_deletePhoneCallHistory();
+                        tL_messages_deletePhoneCallHistory.revoke = z;
+                        w91Var.getConnectionsManager().sendRequest(tL_messages_deletePhoneCallHistory, new e91((byte) 0, w91Var, z));
+                        return;
+                    }
+                    return;
+                }
                 return;
-            }
-            yoc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
-        } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new rd7(i, hashSet, this.x0, (byte) 3));
+            case 1:
+                gl.d3(new kd7((yu1) obj, tLObject, z, (byte) 10));
+                return;
+            case 2:
+                ha2 ha2Var = (ha2) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    ha2Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    gl.d3(new xfc((byte) 11, ha2Var, z));
+                    return;
+                }
+                gl.d3(new ca2(ha2Var, (byte) 3));
+                return;
+            case 3:
+                gl.d3(new kg((wa2) obj, tL_error, tLObject, this.b, (byte) 9));
+                return;
+            case 4:
+                gl.d3(new kd7((xv4) obj, tLObject, z, (byte) 21));
+                return;
+            case 5:
+                gl.d3(new kg((cg5) obj, tL_error, tLObject, this.b, (byte) 21));
+                return;
+            case 6:
+                fg7 fg7Var = (fg7) obj;
+                if (tL_error == null) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    if (z) {
+                        for (int i = 0; i < updates.updates.size(); i++) {
+                            TLRPC.Update update = updates.updates.get(i);
+                            if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
+                                fg7Var.D0 = System.currentTimeMillis() - 4000;
+                            }
+                        }
+                    }
+                    fg7Var.Y3(updates, false);
+                    return;
+                }
+                return;
+            case 7:
+                gl.d3(new we7((w48) obj, tL_error, tLObject, this.b, (byte) 7));
+                return;
+            case 8:
+                p pVar = (p) obj;
+                pVar.getClass();
+                gl.d3(new we7(pVar, tL_error, tLObject, this.b, (byte) 9));
+                return;
+            case 9:
+                gl.d3(new ma8((cb8) obj, tL_error, tLObject, z));
+                return;
+            case 10:
+                qd8 qd8Var = (qd8) obj;
+                if (tLObject != null) {
+                    gl.d3(new yu6(qd8Var, tLObject, z, (byte) 11));
+                    return;
+                }
+                return;
+            case 11:
+                pcc pccVar = (pcc) obj;
+                pccVar.getClass();
+                gl.d3(new we7(pccVar, tL_error, tLObject, this.b, (byte) 19));
+                return;
+            case 12:
+                ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
+                return;
+            default:
+                gl.d3(new f1d((WallpapersListActivity) obj, tLObject, z, (byte) 0));
+                return;
         }
-        finishFragment();
     }
 }

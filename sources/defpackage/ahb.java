@@ -1,10 +1,11 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public abstract class ahb {
-    public static final int a = 0;
+import android.content.Context;
+public final class ahb extends tl5 {
+    public final khb S0;
 
-    static {
-        Pattern.compile("\\$\\{(.*?)\\}");
+    public ahb(khb khbVar, int i, Context context, khb khbVar2, d73 d73Var) {
+        super(i, context, khbVar2, d73Var);
+        this.S0 = khbVar;
     }
 }

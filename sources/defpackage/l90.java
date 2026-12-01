@@ -1,31 +1,31 @@
 package defpackage;
 public final class l90 {
-    public int a;
+    public long a;
     public String b;
     public String c;
-    public boolean d;
-    public byte e;
+    public long d;
+    public int e;
+    public byte f;
 
     public final m90 a() {
         String str;
-        String str2;
-        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
-            return new m90(this.a, str, str2, this.d);
+        if (this.f == 7 && (str = this.b) != null) {
+            return new m90(str, this.e, this.c, this.a, this.d);
         }
         StringBuilder sb = new StringBuilder();
-        if ((this.e & 1) == 0) {
-            sb.append(" platform");
+        if ((this.f & 1) == 0) {
+            sb.append(" pc");
         }
         if (this.b == null) {
-            sb.append(" version");
+            sb.append(" symbol");
         }
-        if (this.c == null) {
-            sb.append(" buildVersion");
+        if ((this.f & 2) == 0) {
+            sb.append(" offset");
         }
-        if ((this.e & 2) == 0) {
-            sb.append(" jailbroken");
+        if ((this.f & 4) == 0) {
+            sb.append(" importance");
         }
-        llb.g(ls2.n("Missing required properties:", sb));
+        nmb.g(et2.n("Missing required properties:", sb));
         return null;
     }
 }

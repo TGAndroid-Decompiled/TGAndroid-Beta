@@ -1,32 +1,30 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-public class h3d {
-    public final String a;
-    public final LinkedHashMap b;
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
+public final class h3d implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
 
-    public h3d(String str) {
-        if (a5f.a(str)) {
-            this.a = str;
-            this.b = new LinkedHashMap();
-            return;
-        }
-        wd6.i("'name' is not a valid token.");
-        throw null;
+    public h3d(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
-            sb.append("; ");
-            sb.append((String) entry.getKey());
-            String str = (String) entry.getValue();
-            if (str != null && str.length() != 0) {
-                sb.append("=");
-                sb.append(str);
-            }
-        }
-        return sb.toString();
+    @Override
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
+    }
+
+    @Override
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
+    }
+
+    @Override
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override
+    public final int getType() {
+        return 1;
     }
 }

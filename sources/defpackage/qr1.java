@@ -1,50 +1,36 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class qr1 extends ov1 {
-    public final cv1 d;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class qr1 extends c3c {
+    public final ov1 e;
 
-    public qr1(cv1 cv1Var, Context context) {
-        super(context);
-        this.d = cv1Var;
+    public qr1(ov1 ov1Var, Context context, int i, vsb vsbVar) {
+        super(i, vsbVar, context);
+        this.e = ov1Var;
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() != 0.0f) {
+            ov1 ov1Var = this.e;
+            aVar = ((e) ov1Var).actionBar;
+            if (!aVar.C() && !ov1Var.a8()) {
+                return super.onTouchEvent(motionEvent);
+            }
+            return false;
+        }
         return false;
     }
 
     @Override
     public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
         super.setTranslationY(f);
-        cv1 cv1Var = this.d;
-        pr1 pr1Var = cv1Var.a0;
-        if (pr1Var != null) {
-            pr1Var.invalidate();
-        }
-        if (getVisibility() != 8) {
-            cv1Var.F7(true);
-            FrameLayout frameLayout = cv1Var.R;
-            if (frameLayout != null) {
-                frameLayout.setTranslationY(f);
-            }
-            cv1Var.M7();
-            cv1Var.O7();
-            View view = cv1Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
-            }
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        FrameLayout frameLayout;
-        super.setVisibility(i);
-        if (i == 8 && (frameLayout = this.d.R) != null) {
-            frameLayout.setTranslationY(0.0f);
-        }
     }
 }

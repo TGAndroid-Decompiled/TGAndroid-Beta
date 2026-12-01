@@ -1,6 +1,9 @@
 package defpackage;
+public final class e15 {
+    public boolean a;
+    public final j15 b;
 
-import android.graphics.Canvas;
-public interface e15 {
-    void e(float f, float f2, float f3, float f4, Canvas canvas);
+    public e15(j15 j15Var) {
+        this.b = j15Var;
+    }
 }

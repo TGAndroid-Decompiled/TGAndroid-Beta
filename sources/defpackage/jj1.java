@@ -1,87 +1,132 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-public final class jj1 extends FrameLayout {
-    public final trb a;
-    public final gm b;
-    public final TextView c;
-    public final TextView d;
-    public final DecimalFormat e;
-    public boolean f;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.p;
+public final class jj1 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
 
-    public jj1(Context context, trb trbVar) {
-        super(context);
-        this.a = trbVar;
-        LinearLayout i = jl9.i(context, 1);
-        addView(i, rwe.d(-1, -2.0f, 119, 17.0f, 9.0f, 130.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        vsb.X(textView, xrb.G6, trbVar);
-        i.addView(textView, rwe.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        vsb.X(textView2, xrb.y6, trbVar);
-        i.addView(textView2, rwe.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
-        gm gmVar = new gm(context);
-        this.b = gmVar;
-        gmVar.setTypeface(hl.o());
-        gmVar.setTextSize(1, 13.0f);
-        addView(gmVar, rwe.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-        decimalFormatSymbols.setDecimalSeparator('.');
-        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-        this.e = decimalFormat;
-        decimalFormat.setMinimumFractionDigits(2);
-        decimalFormat.setMaximumFractionDigits(12);
-        decimalFormat.setGroupingUsed(false);
+    public jj1(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint;
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.f) {
-            trb trbVar = this.a;
-            if (trbVar != null) {
-                paint = trbVar.d("paintDivider");
-            } else {
-                paint = xrb.j0;
-            }
-            Paint paint2 = paint;
-            if (paint2 != null) {
-                if (xd6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = hl.M(17.0f);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.TL_chatInviteExported tL_chatInviteExported;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                gl.d3(new ge7((wj1) obj2, tL_error, tLObject, (TwoStepVerificationActivity) obj, this.b, (byte) 6));
+                return;
+            case 1:
+                gl.d3(new kg((yd2) obj2, this.b, tLObject, (TL_phone.getGroupParticipants) obj, (byte) 12));
+                return;
+            case 2:
+                gl.d3(new ge7((jk3) obj2, tL_error, tLObject, (String) obj, this.b, (byte) 8));
+                return;
+            case 3:
+                gl.d3(new kg((px3) obj2, tLObject, (String) obj, this.b, (byte) 16));
+                return;
+            case 4:
+                gl.d3(new kg((jc5) obj2, tLObject, (TLRPC.ChatFull) obj, this.b, (byte) 20));
+                return;
+            case 5:
+                in6 in6Var = (in6) obj2;
+                TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) obj;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_exportedChatInvites tL_messages_exportedChatInvites = (TLRPC.TL_messages_exportedChatInvites) tLObject;
+                    if (tL_messages_exportedChatInvites.invites.size() > 0 && tL_chatInviteExported2 != null) {
+                        while (i < tL_messages_exportedChatInvites.invites.size()) {
+                            if (((TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvites.invites.get(i)).link.equals(tL_chatInviteExported2.link)) {
+                                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvites.invites.remove(i);
+                                gl.d3(new xm6(in6Var, tL_chatInviteExported, tL_error, tLObject, this.b, (byte) 0));
+                                return;
+                            }
+                            i++;
+                        }
+                    }
                 }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (xd6.a0) {
-                    i = hl.M(17.0f);
-                } else {
-                    i = 0;
+                tL_chatInviteExported = null;
+                gl.d3(new xm6(in6Var, tL_chatInviteExported, tL_error, tLObject, this.b, (byte) 0));
+                return;
+            case 6:
+                gl.d3(new kg((nv6) obj2, tL_error, tLObject, (String) obj, this.b));
+                return;
+            case 7:
+                gl.d3(new kg((nv6) obj2, tLObject, (SharedPreferences) obj, this.b, (byte) 27));
+                return;
+            case 8:
+                fg7 fg7Var = (fg7) obj2;
+                fg7Var.getClass();
+                gl.d3(new kg(fg7Var, tLObject, this.b, (TLRPC.TL_contacts_getBlocked) obj, (byte) 29));
+                return;
+            case 9:
+                gl.d3(new we7((jf7) obj2, (int[]) obj, tLObject, this.b, (byte) 1));
+                return;
+            case 10:
+                mq7 mq7Var = (mq7) obj2;
+                mq7Var.getClass();
+                gl.d3(new we7(mq7Var, tLObject, (dn1) obj, this.b, (byte) 3));
+                return;
+            case 11:
+                gl.d3(new ge7((p) obj2, tL_error, this.b, tLObject, (String) obj, (byte) 16));
+                return;
+            case 12:
+                i0a i0aVar = (i0a) obj2;
+                String str = (String) obj;
+                fl6 fl6Var = i0aVar.h;
+                ArrayList arrayList = i0aVar.g;
+                int i2 = i0aVar.m;
+                if (tL_error == null) {
+                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
+                    i0aVar.n = str.toLowerCase();
+                    fg7.s1(i2).j4(tL_channels_channelParticipants.users, false);
+                    fg7.s1(i2).c4(tL_channels_channelParticipants.chats, false);
+                    arrayList.clear();
+                    fl6Var.b();
+                    arrayList.addAll(tL_channels_channelParticipants.participants);
+                    long e = yfc.h(i2).e();
+                    int size = tL_channels_channelParticipants.participants.size();
+                    while (i < size) {
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        long B1 = z77.B1(channelParticipant.peer);
+                        if (!this.b && B1 == e) {
+                            arrayList.remove(channelParticipant);
+                        } else {
+                            fl6Var.k(B1, channelParticipant);
+                        }
+                        i++;
+                    }
+                    return;
                 }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
-            }
+                return;
+            case 13:
+                gl.d3(new we7((w1b) obj2, (int[]) obj, tLObject, this.b, (byte) 15));
+                return;
+            default:
+                gl.d3(new we7((f9b) obj2, tLObject, this.b, (hd) obj, (byte) 16));
+                return;
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public jj1(Object obj, boolean z, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
+        this.d = obj2;
     }
 }

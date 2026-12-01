@@ -1,16 +1,17 @@
 package defpackage;
-public interface b4e {
-    Object a();
+public final class b4e implements dv7 {
+    public static final b4e a = new Object();
 
-    void b(Object obj);
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, akd akdVar);
-
-    void d(bsd bsdVar, bsd bsdVar2);
-
-    int e(bsd bsdVar);
-
-    boolean f(bsd bsdVar, bsd bsdVar2);
-
-    boolean g(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

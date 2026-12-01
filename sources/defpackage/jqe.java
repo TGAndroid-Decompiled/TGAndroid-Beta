@@ -1,17 +1,27 @@
 package defpackage;
-public final class jqe implements cu7 {
-    public static final jqe a = new Object();
 
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(3)), 4)), 5)));
+import java.io.Serializable;
+public abstract class jqe {
+    public static String a(byte[] bArr) {
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        for (int i = 0; i < bArr.length; i++) {
+            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
+        }
+        return sb.toString();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public static long[] b(Serializable serializable) {
+        if (serializable instanceof int[]) {
+            int[] iArr = (int[]) serializable;
+            long[] jArr = new long[iArr.length];
+            for (int i = 0; i < iArr.length; i++) {
+                jArr[i] = iArr[i];
+            }
+            return jArr;
+        } else if (serializable instanceof long[]) {
+            return (long[]) serializable;
+        } else {
+            return null;
         }
-        throw new ClassCastException();
     }
 }

@@ -1,125 +1,85 @@
 package defpackage;
-public final class b4b {
-    public static final b4b f = new b4b(vxb.b, 0, 0, 0);
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class b4b extends LinearLayout {
     public final int a;
-    public final vxb b;
-    public final int c;
-    public final int d;
-    public final byte e;
+    public final vsb b;
+    public final ne0 c;
+    public final ara d;
+    public final TextView e;
+    public final TextView f;
+    public final TextView h;
+    public final TextView n;
+    public boolean r;
+    public boolean s;
 
-    public b4b(vxb vxbVar, int i, int i2, int i3) {
-        byte b;
-        this.b = vxbVar;
+    public b4b(int i, vsb vsbVar, Context context) {
+        super(context);
         this.a = i;
-        this.c = i2;
-        this.d = i3;
-        if (i2 > 62) {
-            b = 21;
-        } else if (i2 > 31) {
-            b = 20;
-        } else if (i2 > 0) {
-            b = 10;
+        this.b = vsbVar;
+        setOrientation(0);
+        ne0 ne0Var = new ne0(context);
+        this.c = ne0Var;
+        ne0Var.setRoundRadius(gl.M(46.0f));
+        addView(ne0Var, rxe.q(46, 46, 0.0f, 19, 13, 0, 13, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, rxe.q(-1, -2, 1.0f, 16, 0, 0, 0, 0));
+        ara araVar = new ara(context);
+        this.d = araVar;
+        int i2 = zsb.G6;
+        xtb.W(araVar, i2, vsbVar);
+        araVar.setTextSize(16);
+        araVar.setTypeface(gl.o());
+        kr7.i(araVar);
+        linearLayout.addView(araVar, rxe.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
+        TextView textView = new TextView(context);
+        this.e = textView;
+        xtb.X(textView, i2, vsbVar);
+        textView.setTextSize(1, 13.0f);
+        textView.setVisibility(8);
+        TextView m = vo8.m(linearLayout, textView, rxe.k(0.0f, 0.0f, 0.0f, 1.0f, -1, -2), context);
+        this.f = m;
+        int i3 = zsb.z6;
+        xtb.X(m, i3, vsbVar);
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, rxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        addView(linearLayout2, rxe.q(-2, -2, 0.0f, 16, 0, 0, 18, 0));
+        TextView textView2 = new TextView(context);
+        this.h = textView2;
+        nf4.x(textView2, i2, vsbVar, 1, 16.0f);
+        textView2.setGravity(5);
+        TextView m2 = vo8.m(linearLayout2, textView2, rxe.t(-1, -2, 5, 0, 0, 0, 1), context);
+        this.n = m2;
+        xtb.X(m2, i3, vsbVar);
+        m2.setTextSize(1, 13.0f);
+        m2.setGravity(5);
+        linearLayout2.addView(m2, rxe.t(-1, -2, 5, 0, 0, 0, 0));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.s) {
+            canvas.drawRect(gl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), zsb.j0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.r) {
+            f = 68.0f;
         } else {
-            b = 0;
+            f = 58.0f;
         }
-        this.e = b;
-    }
-
-    public final b4b a(int i) {
-        int i2;
-        vxb vxbVar = this.b;
-        int i3 = this.a;
-        int i4 = this.d;
-        if (i3 == 4 || i3 == 2) {
-            int[] iArr = di5.b[i3];
-            i3 = 0;
-            int i5 = iArr[0];
-            int i6 = 65535 & i5;
-            int i7 = i5 >> 16;
-            vxbVar.getClass();
-            i4 += i7;
-            vxbVar = new ypa(vxbVar, i6, i7);
-        }
-        int i8 = this.c;
-        if (i8 != 0 && i8 != 31) {
-            if (i8 == 62) {
-                i2 = 9;
-            } else {
-                i2 = 8;
-            }
-        } else {
-            i2 = 18;
-        }
-        int i9 = i8 + 1;
-        b4b b4bVar = new b4b(vxbVar, i3, i9, i4 + i2);
-        if (i9 == 2078) {
-            return b4bVar.b(i + 1);
-        }
-        return b4bVar;
-    }
-
-    public final b4b b(int i) {
-        int i2 = this.c;
-        if (i2 == 0) {
-            return this;
-        }
-        vxb vxbVar = this.b;
-        vxbVar.getClass();
-        return new b4b(new pi0(vxbVar, i - i2, i2), this.a, 0, this.d);
-    }
-
-    public final boolean c(b4b b4bVar) {
-        int i = this.d + (di5.b[this.a][b4bVar.a] >> 16);
-        int i2 = b4bVar.c;
-        int i3 = this.c;
-        if (i3 < i2) {
-            i += b4bVar.e - this.e;
-        } else if (i3 > i2 && i2 > 0) {
-            i += 10;
-        }
-        if (i <= b4bVar.d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final b4b d(int i, int i2) {
-        int i3;
-        int i4 = this.d;
-        vxb vxbVar = this.b;
-        int i5 = this.a;
-        if (i != i5) {
-            int i6 = di5.b[i5][i];
-            int i7 = 65535 & i6;
-            int i8 = i6 >> 16;
-            vxbVar.getClass();
-            i4 += i8;
-            vxbVar = new ypa(vxbVar, i7, i8);
-        }
-        if (i == 2) {
-            i3 = 4;
-        } else {
-            i3 = 5;
-        }
-        vxbVar.getClass();
-        return new b4b(new ypa(vxbVar, i2, i3), i, 0, i4 + i3);
-    }
-
-    public final b4b e(int i, int i2) {
-        int i3;
-        int i4 = this.a;
-        if (i4 == 2) {
-            i3 = 4;
-        } else {
-            i3 = 5;
-        }
-        int i5 = di5.d[i4][i];
-        vxb vxbVar = this.b;
-        vxbVar.getClass();
-        return new b4b(new ypa(new ypa(vxbVar, i5, i3), i2, 5), i4, 0, this.d + i3 + 5);
-    }
-
-    public final String toString() {
-        return String.format("%s bits=%d bytes=%d", di5.a[this.a], Integer.valueOf(this.d), Integer.valueOf(this.c));
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(f), 1073741824));
     }
 }

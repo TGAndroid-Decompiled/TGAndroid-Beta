@@ -6,16 +6,16 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 public final class q {
-    public ar4 b;
-    public ar4 c;
-    public ar4 d;
+    public wr4 b;
+    public wr4 c;
+    public wr4 d;
     public float e;
     public float f;
     public float g;
     public float h;
     public float i;
     public long j;
-    public final ar4[] a = new ar4[4];
+    public final wr4[] a = new wr4[4];
     public float k = 1.0f;
     public final ArrayList l = new ArrayList();
     public final Paint m = new Paint(1);
@@ -23,7 +23,7 @@ public final class q {
 
     public q() {
         for (int i = 0; i < 4; i++) {
-            this.a[i] = new ar4(i);
+            this.a[i] = new wr4(i);
         }
     }
 
@@ -35,9 +35,9 @@ public final class q {
     }
 
     public final void b(int i, boolean z) {
-        ar4 ar4Var;
-        ar4 ar4Var2 = this.b;
-        if (ar4Var2 != null && ar4Var2.i == i) {
+        wr4 wr4Var;
+        wr4 wr4Var2 = this.b;
+        if (wr4Var2 != null && wr4Var2.i == i) {
             return;
         }
         if (VoIPService.getSharedInstance() == null && this.b == null) {
@@ -45,13 +45,13 @@ public final class q {
             return;
         }
         if (z) {
-            ar4Var = this.b;
+            wr4Var = this.b;
         } else {
-            ar4Var = null;
+            wr4Var = null;
         }
-        this.c = ar4Var;
+        this.c = wr4Var;
         this.b = this.a[i];
-        if (ar4Var != null) {
+        if (wr4Var != null) {
             this.k = 0.0f;
         } else {
             this.k = 1.0f;
@@ -66,10 +66,10 @@ public final class q {
                 b(2, z);
                 return;
             }
-            ed2 ed2Var = sharedInstance.groupCall;
-            if (ed2Var != null) {
-                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) ed2Var.d.f(sharedInstance.getSelfId());
-                if ((groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !gd2.w(14, sharedInstance.getChat())) || sharedInstance.groupCall.b.rtmp_stream) {
+            yd2 yd2Var = sharedInstance.groupCall;
+            if (yd2Var != null) {
+                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) yd2Var.d.f(sharedInstance.getSelfId());
+                if ((groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !ae2.w(14, sharedInstance.getChat())) || sharedInstance.groupCall.b.rtmp_stream) {
                     sharedInstance.setMicMute(true, false, false);
                     b(3, z);
                     return;

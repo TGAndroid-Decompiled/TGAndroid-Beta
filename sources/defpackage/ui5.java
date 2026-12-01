@@ -1,37 +1,55 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.List;
-public final class ui5 extends wg0 {
-    public int h;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class ui5 extends f79 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
+
+    static {
+        String str = ghc.a;
+        d = "1";
+        e = "2";
+    }
+
+    public ui5() {
+        this.b = false;
+        this.c = false;
+    }
 
     @Override
-    public final void b(long j, long j2, long j3, List list, no6[] no6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!a(this.h, elapsedRealtime)) {
-            return;
-        }
-        for (int i = this.b - 1; i >= 0; i--) {
-            if (!a(i, elapsedRealtime)) {
-                this.h = i;
-                return;
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(f79.a, 0);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ui5) {
+            ui5 ui5Var = (ui5) obj;
+            if (this.c == ui5Var.c && this.b == ui5Var.b) {
+                return true;
             }
+            return false;
         }
-        llb.c();
+        return false;
     }
 
-    @Override
-    public final int d() {
-        return this.h;
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
     }
 
-    @Override
-    public final int o() {
-        return 0;
-    }
-
-    @Override
-    public final Object r() {
-        return null;
+    public ui5(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

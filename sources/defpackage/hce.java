@@ -1,7 +1,17 @@
 package defpackage;
+public final class hce implements dv7 {
+    public static final hce a = new Object();
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface hce extends List, RandomAccess {
-    hce zzd(int i);
+    static {
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,36 +1,37 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-public final class tm2 extends ScrollView {
-    public final LinearLayout a;
-    public final cn2 b;
+public final class tm2 extends bdc {
+    public static final int b = 0;
 
-    public tm2(cn2 cn2Var, Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = cn2Var;
-        this.a = linearLayout;
-        setWillNotDraw(false);
+    static {
+        bdc.h(new bdc());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float y = this.a.getY() + hl.M(1.0f);
-        int M = hl.M(36.0f);
-        RectF rectF = hl.P;
-        rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, hl.M(4.0f) + y);
-        xrb.s0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, hl.M(2.0f), hl.M(2.0f), xrb.s0);
+    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        view.requestLayout();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((LinearLayout.LayoutParams) this.b.l1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - hl.M(24.0f)) * 0.8333333f) + hl.M(88.0f));
+    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        um2 um2Var = new um2(context, vsbVar, (byte) 0);
+        um2Var.setIsSingleCell(true);
+        um2Var.setViewType(35);
+        return um2Var;
+    }
+
+    @Override
+    public final boolean e(cdc cdcVar, cdc cdcVar2) {
+        if (cdcVar.d == cdcVar2.d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

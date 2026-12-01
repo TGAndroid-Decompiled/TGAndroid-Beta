@@ -1,222 +1,249 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public final class uc9 extends hy6 implements ServiceConnection {
-    public static final int H = 0;
-    public oc9 E;
-    public boolean F;
-    public o28 G;
-    public final ComponentName r;
-    public final qc9 s;
-    public final ArrayList w;
-    public boolean x;
-    public boolean y;
+import android.view.animation.Interpolator;
+import android.widget.OverScroller;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.Arrays;
+import java.util.WeakHashMap;
+public final class uc9 implements Runnable {
+    public int a;
+    public int b;
+    public OverScroller c;
+    public Interpolator d;
+    public boolean e;
+    public boolean f;
+    public final RecyclerView h;
 
-    static {
-        Log.isLoggable("MediaRouteProviderProxy", 3);
+    public uc9(RecyclerView recyclerView) {
+        this.h = recyclerView;
+        ng3 ng3Var = RecyclerView.S0;
+        this.d = ng3Var;
+        this.e = false;
+        this.f = false;
+        this.c = new OverScroller(recyclerView.getContext(), ng3Var);
     }
 
-    public uc9(Context context, ComponentName componentName) {
-        super(context, new yj3(componentName, (byte) 20));
-        this.w = new ArrayList();
-        this.r = componentName;
-        this.s = new Handler();
-    }
-
-    @Override
-    public final fy6 c(String str) {
-        if (str != null) {
-            ip4 ip4Var = (ip4) this.n;
-            if (ip4Var != null) {
-                List list = ip4Var.b;
-                int size = list.size();
-                for (int i = 0; i < size; i++) {
-                    if (((kx6) list.get(i)).d().equals(str)) {
-                        sc9 sc9Var = new sc9(this, str);
-                        this.w.add(sc9Var);
-                        if (this.F) {
-                            sc9Var.b(this.E);
-                        }
-                        r();
-                        return sc9Var;
-                    }
-                }
-            }
-            return null;
+    public final void a() {
+        if (this.e) {
+            this.f = true;
+            return;
         }
-        wd6.i("initialMemberRouteId cannot be null.");
-        return null;
+        RecyclerView recyclerView = this.h;
+        recyclerView.removeCallbacks(this);
+        WeakHashMap weakHashMap = imc.a;
+        recyclerView.postOnAnimation(this);
     }
 
-    @Override
-    public final gy6 d(String str) {
-        if (str != null) {
-            return o(str, null);
-        }
-        wd6.i("routeId cannot be null");
-        return null;
-    }
-
-    @Override
-    public final gy6 e(String str, String str2) {
-        if (str != null) {
-            if (str2 != null) {
-                return o(str, str2);
-            }
-            wd6.i("routeGroupId cannot be null");
-            return null;
-        }
-        wd6.i("routeId cannot be null");
-        return null;
-    }
-
-    @Override
-    public final void f(mx6 mx6Var) {
-        Bundle bundle;
-        if (this.F) {
-            oc9 oc9Var = this.E;
-            int i = oc9Var.d;
-            oc9Var.d = i + 1;
-            if (mx6Var != null) {
-                bundle = mx6Var.a;
+    public final void b(int i, int i2, int i3, Interpolator interpolator) {
+        boolean z;
+        int height;
+        RecyclerView recyclerView = this.h;
+        if (i3 == Integer.MIN_VALUE) {
+            int abs = Math.abs(i);
+            int abs2 = Math.abs(i2);
+            if (abs > abs2) {
+                z = true;
             } else {
-                bundle = null;
+                z = false;
             }
-            oc9Var.b(10, i, 0, bundle, null);
+            if (z) {
+                height = recyclerView.getWidth();
+            } else {
+                height = recyclerView.getHeight();
+            }
+            float f = height;
+            if (!z) {
+                abs = abs2;
+            }
+            i3 = Math.min((int) (((abs / f) + 1.0f) * 300.0f), 2000);
         }
-        r();
+        int i4 = i3;
+        if (interpolator == null) {
+            interpolator = RecyclerView.S0;
+        }
+        if (this.d != interpolator) {
+            this.d = interpolator;
+            this.c = new OverScroller(recyclerView.getContext(), interpolator);
+        }
+        this.b = 0;
+        this.a = 0;
+        recyclerView.setScrollState(2);
+        this.c.startScroll(0, 0, i, i2, i4);
+        a();
     }
 
-    public final void n() {
+    @Override
+    public final void run() {
         int i;
-        if (!this.y) {
-            Intent intent = new Intent("android.media.MediaRouteProviderService");
-            intent.setComponent(this.r);
-            try {
-                if (Build.VERSION.SDK_INT >= 29) {
-                    i = 4097;
-                } else {
-                    i = 1;
-                }
-                this.y = this.a.bindService(intent, this, i);
-            } catch (SecurityException unused) {
-            }
+        int i2;
+        int i3;
+        int i4;
+        boolean awakenScrollBars;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i5;
+        RecyclerView recyclerView = this.h;
+        int[] iArr = recyclerView.K0;
+        if (recyclerView.y == null) {
+            recyclerView.P0 = true;
+            recyclerView.removeCallbacks(this);
+            this.c.abortAnimation();
+            return;
         }
-    }
-
-    public final tc9 o(String str, String str2) {
-        ip4 ip4Var = (ip4) this.n;
-        if (ip4Var != null) {
-            List list = ip4Var.b;
-            int size = list.size();
-            for (int i = 0; i < size; i++) {
-                if (((kx6) list.get(i)).d().equals(str)) {
-                    tc9 tc9Var = new tc9(this, str, str2);
-                    this.w.add(tc9Var);
-                    if (this.F) {
-                        tc9Var.b(this.E);
-                    }
-                    r();
-                    return tc9Var;
-                }
-            }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        Messenger messenger;
-        if (this.y) {
-            p();
-            if (iBinder != null) {
-                messenger = new Messenger(iBinder);
+        this.f = false;
+        this.e = true;
+        recyclerView.q();
+        OverScroller overScroller = this.c;
+        recyclerView.Q0 = true;
+        if (overScroller.computeScrollOffset()) {
+            int currX = overScroller.getCurrX();
+            int currY = overScroller.getCurrY();
+            int i6 = currX - this.a;
+            int i7 = currY - this.b;
+            this.a = currX;
+            this.b = currY;
+            int[] iArr2 = recyclerView.K0;
+            iArr2[0] = 0;
+            iArr2[1] = 0;
+            if (recyclerView.w(i6, i7, 1, iArr2, null)) {
+                i = i6 - iArr[0];
+                i2 = i7 - iArr[1];
             } else {
-                messenger = null;
+                i = i6;
+                i2 = i7;
             }
-            if (messenger != null) {
-                try {
-                    if (messenger.getBinder() != null) {
-                        oc9 oc9Var = new oc9(this, messenger);
-                        int i = oc9Var.d;
-                        oc9Var.d = i + 1;
-                        oc9Var.h = i;
-                        if (oc9Var.b(1, i, 4, null, null)) {
-                            try {
-                                oc9Var.a.getBinder().linkToDeath(oc9Var, 0);
-                                this.E = oc9Var;
-                                return;
-                            } catch (RemoteException unused) {
-                                oc9Var.binderDied();
-                                return;
+            if (recyclerView.getOverScrollMode() != 2) {
+                recyclerView.p(i, i2);
+            }
+            if (recyclerView.x != null) {
+                iArr[0] = 0;
+                iArr[1] = 0;
+                recyclerView.y0(i, i2, iArr);
+                i3 = iArr[0];
+                i4 = iArr[1];
+                i -= i3;
+                i2 -= i4;
+                rc9 rc9Var = recyclerView.y.e;
+                if (rc9Var != null && !rc9Var.d && rc9Var.e) {
+                    int b = recyclerView.v0.b();
+                    if (b == 0) {
+                        rc9Var.h();
+                    } else if (rc9Var.a >= b) {
+                        rc9Var.a = b - 1;
+                        rc9Var.c(i3, i4);
+                    } else {
+                        rc9Var.c(i3, i4);
+                    }
+                }
+            } else {
+                i3 = 0;
+                i4 = 0;
+            }
+            if (!recyclerView.E.isEmpty()) {
+                recyclerView.invalidate();
+            }
+            int[] iArr3 = recyclerView.K0;
+            iArr3[0] = 0;
+            iArr3[1] = 0;
+            recyclerView.x(i3, i4, i, i2, null, 1, iArr3);
+            int i8 = i - iArr[0];
+            int i9 = i2 - iArr[1];
+            if (i3 != 0 || i4 != 0) {
+                recyclerView.y(i3, i4);
+            }
+            awakenScrollBars = recyclerView.awakenScrollBars();
+            if (!awakenScrollBars) {
+                recyclerView.invalidate();
+            }
+            if (overScroller.getCurrX() == overScroller.getFinalX()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (overScroller.getCurrY() == overScroller.getFinalY()) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (!overScroller.isFinished() && ((!z && i8 == 0) || (!z2 && i9 == 0))) {
+                z3 = false;
+            } else {
+                z3 = true;
+            }
+            rc9 rc9Var2 = recyclerView.y.e;
+            if ((rc9Var2 == null || !rc9Var2.d) && z3) {
+                if (recyclerView.getOverScrollMode() != 2) {
+                    int currVelocity = (int) overScroller.getCurrVelocity();
+                    if (i8 < 0) {
+                        i5 = -currVelocity;
+                    } else if (i8 > 0) {
+                        i5 = currVelocity;
+                    } else {
+                        i5 = 0;
+                    }
+                    if (i9 < 0) {
+                        currVelocity = -currVelocity;
+                    } else if (i9 <= 0) {
+                        currVelocity = 0;
+                    }
+                    Integer num = recyclerView.J0;
+                    if (num == null || num.intValue() != 0) {
+                        if (i5 < 0) {
+                            recyclerView.A();
+                            if (recyclerView.W.isFinished()) {
+                                recyclerView.W.onAbsorb(-i5);
+                            }
+                        } else if (i5 > 0) {
+                            recyclerView.B();
+                            if (recyclerView.b0.isFinished()) {
+                                recyclerView.b0.onAbsorb(i5);
                             }
                         }
-                        return;
+                        if (currVelocity < 0) {
+                            recyclerView.C();
+                            if (recyclerView.a0.isFinished()) {
+                                recyclerView.a0.onAbsorb(-currVelocity);
+                            }
+                        } else if (currVelocity > 0) {
+                            recyclerView.z();
+                            if (recyclerView.c0.isFinished()) {
+                                recyclerView.c0.onAbsorb(currVelocity);
+                            }
+                        }
+                        if (i5 != 0 || currVelocity != 0) {
+                            WeakHashMap weakHashMap = imc.a;
+                            recyclerView.postInvalidateOnAnimation();
+                        }
                     }
-                } catch (NullPointerException unused2) {
+                }
+                on onVar = recyclerView.u0;
+                int[] iArr4 = onVar.b;
+                if (iArr4 != null) {
+                    Arrays.fill(iArr4, -1);
+                }
+                onVar.e = 0;
+            } else {
+                a();
+                qw4 qw4Var = recyclerView.t0;
+                if (qw4Var != null) {
+                    qw4Var.a(recyclerView, i3, i4);
                 }
             }
-            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
         }
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        p();
-    }
-
-    public final void p() {
-        if (this.E != null) {
-            g(null);
-            this.F = false;
-            ArrayList arrayList = this.w;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                ((pc9) arrayList.get(i)).c();
-            }
-            oc9 oc9Var = this.E;
-            oc9Var.b(2, 0, 0, null, null);
-            oc9Var.b.b.clear();
-            oc9Var.a.getBinder().unlinkToDeath(oc9Var, 0);
-            oc9Var.r.s.post(new nc9(oc9Var, (byte) 0));
-            this.E = null;
+        recyclerView.Q0 = false;
+        rc9 rc9Var3 = recyclerView.y.e;
+        if (rc9Var3 != null && rc9Var3.d) {
+            rc9Var3.c(0, 0);
         }
-    }
-
-    public final void q() {
-        if (this.y) {
-            this.y = false;
-            p();
-            try {
-                this.a.unbindService(this);
-            } catch (IllegalArgumentException e) {
-                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
-            }
+        this.e = false;
+        if (this.f) {
+            recyclerView.removeCallbacks(this);
+            WeakHashMap weakHashMap2 = imc.a;
+            recyclerView.postOnAnimation(this);
+            return;
         }
-    }
-
-    public final void r() {
-        if (this.x && (((mx6) this.h) != null || !this.w.isEmpty())) {
-            n();
-        } else {
-            q();
-        }
-    }
-
-    public final String toString() {
-        return "Service connection " + this.r.flattenToShortString();
+        recyclerView.setScrollState(0);
+        recyclerView.F0(1);
     }
 }

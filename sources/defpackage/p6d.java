@@ -1,19 +1,27 @@
 package defpackage;
-public final class p6d extends o6d {
-    public p6d() {
+
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
+public final class p6d implements hq4 {
+    public final Context a;
+
+    public p6d(Context context) {
+        this.a = context;
     }
 
     @Override
-    public void c(int i, os5 os5Var) {
-        this.c.setInsets(z6d.a(i), os5Var.d());
+    public final void a() {
+        x xVar = x.v;
+        synchronized (xVar.a) {
+            xVar.l = false;
+        }
+        xVar.b.removeCallbacks(xVar.u);
+        xVar.b.postDelayed(xVar.u, 30000L);
     }
 
     @Override
-    public void i(int i, boolean z) {
-        this.c.setVisible(z6d.a(i), z);
-    }
-
-    public p6d(a7d a7dVar) {
-        super(a7dVar);
+    public final void b() {
+        Utilities.e.c(new lg1(this.a, (byte) 29));
     }
 }

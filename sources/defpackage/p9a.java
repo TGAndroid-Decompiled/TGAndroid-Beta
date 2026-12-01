@@ -1,34 +1,24 @@
 package defpackage;
 
-import java.util.List;
-public final class p9a implements Runnable {
-    public final byte a;
-    public final kba b;
-    public final String c;
-    public final List d;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class p9a extends View {
+    public final TL_stars.StarGift a;
+    public final float b;
 
-    public p9a(kba kbaVar, String str, List list, byte b) {
-        this.a = b;
-        this.b = kbaVar;
-        this.c = str;
-        this.d = list;
+    public p9a(Context context, TL_stars.StarGift starGift, float f) {
+        super(context);
+        this.a = starGift;
+        this.b = f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        kba kbaVar = this.b;
-        switch (b) {
-            case 0:
-                kbaVar.r.remove(str);
-                list.remove(str);
-                return;
-            default:
-                kbaVar.r.remove(str);
-                list.remove(str);
-                return;
+    public final void onMeasure(int i, int i2) {
+        if (this.a == null) {
+            super.onMeasure(i, i2);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), 1073741824), i2);
         }
     }
 }

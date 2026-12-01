@@ -1,22 +1,32 @@
 package defpackage;
-public final class qv5 extends mx5 {
-    public static final long f = ex.a.objectFieldOffset(qv5.class.getDeclaredField("_invoked$volatile"));
-    private volatile int _invoked$volatile = 0;
-    public final ws4 e;
 
-    public qv5(ws4 ws4Var) {
-        this.e = ws4Var;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class qv5 extends ClickableSpan {
+    public final yx0[] a;
+    public final TLRPC.TL_chatInviteImporter b;
+
+    public qv5(yx0[] yx0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
+        this.a = yx0VarArr;
+        this.b = tL_chatInviteImporter;
     }
 
     @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        if (ex.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(ProfileActivity.P2(this.b.user_id));
         }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

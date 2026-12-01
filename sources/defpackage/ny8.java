@@ -1,6 +1,12 @@
 package defpackage;
-public interface ny8 {
-    void e(ys7 ys7Var);
+public final class ny8 extends vl {
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
 
-    void j();
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
 }

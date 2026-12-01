@@ -1,20 +1,28 @@
 package defpackage;
+public final class v93 {
+    public static final h13 b = new Object();
+    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
+    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
+    public static final kv2 e = new kv2((byte) 16);
+    public final jg9 a;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class v93 extends dia {
-    public final w93 U2;
-
-    public v93(w93 w93Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.U2 = w93Var;
+    public v93(jg9 jg9Var) {
+        this.a = jg9Var;
     }
 
-    @Override
-    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length >= 0 && length <= 1) {
+            StringBuilder sb = new StringBuilder(str2.length() + str.length());
+            for (int i = 0; i < str.length(); i++) {
+                sb.append(str.charAt(i));
+                if (str2.length() > i) {
+                    sb.append(str2.charAt(i));
+                }
+            }
+            return sb.toString();
         }
-        hl.e3(new mv2(this, ik6Var, i), 250L);
+        te6.j("Invalid input received");
+        return null;
     }
 }

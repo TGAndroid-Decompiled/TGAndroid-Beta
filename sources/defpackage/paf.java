@@ -1,23 +1,17 @@
 package defpackage;
-
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
-public abstract class paf {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = iud.b;
-            }
-        } else if (collection instanceof btd) {
-            obj = ((btd) collection).s;
-        } else {
-            return false;
+public final class paf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof paf)) {
+            return true;
         }
-        return comparator.equals(obj);
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1269983555;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
     }
 }

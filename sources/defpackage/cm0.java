@@ -1,332 +1,211 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class cm0 extends n7 {
-    public final byte a;
-    public Object b;
-    public final Object c;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import java.util.HashSet;
+public final class cm0 extends Drawable implements ssb {
+    public final Paint E;
+    public int F;
+    public boolean G;
+    public int H;
+    public final Paint a;
+    public final ul0 b;
+    public final Matrix c;
+    public LinearGradient d;
+    public final Matrix e;
+    public LinearGradient f;
+    public BitmapShader h;
+    public ComposeShader n;
+    public final Matrix r;
+    public final Paint s;
+    public Bitmap w;
+    public int x;
+    public boolean y;
 
-    public cm0(dm0 dm0Var) {
-        this.a = (byte) 0;
-        this.c = dm0Var;
-        this.b = new oz(this, (byte) 14);
+    public cm0(ul0 ul0Var) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = new Matrix();
+        this.e = new Matrix();
+        this.r = new Matrix();
+        Paint paint2 = new Paint(1);
+        this.s = paint2;
+        in inVar = new in(this, (byte) 1);
+        this.E = new Paint(1);
+        this.H = 255;
+        this.b = ul0Var;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        paint2.setFilterBitmap(true);
+        b(gl.M(40.0f), false);
+        ul0Var.setCallback(inVar);
     }
 
-    public static boolean n(String str, String str2) {
-        if (str != null && str2 != null) {
-            String lowerCase = str.toLowerCase();
-            String lowerCase2 = str2.toLowerCase();
-            if (!lowerCase.startsWith(lowerCase2) && !jl9.s(" ", lowerCase2, lowerCase) && !jl9.s(".", lowerCase2, lowerCase)) {
-                String J3 = hl.J3(lowerCase);
-                String J32 = hl.J3(lowerCase2);
-                if (J3.startsWith(J32) || J3.contains(" ".concat(J32)) || J3.contains(".".concat(J32))) {
-                    return true;
+    public static LinearGradient a(int i, boolean z) {
+        int alpha = Color.alpha(i);
+        if (z) {
+            return new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{yn2.o(i, 0), yn2.o(i, (alpha * 96) / 285), yn2.o(i, (alpha * 176) / 285), yn2.o(i, (alpha * 232) / 285)}, (float[]) null, Shader.TileMode.CLAMP);
+        }
+        return new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{yn2.o(i, 0), yn2.o(i, (alpha * 96) / 255), yn2.o(i, (alpha * 176) / 255), yn2.o(i, (alpha * 232) / 255), yn2.o(i, (alpha * 255) / 255)}, (float[]) null, Shader.TileMode.CLAMP);
+    }
+
+    public final void b(int i, boolean z) {
+        if (this.x == i && this.y == z) {
+            return;
+        }
+        this.x = i;
+        this.y = z;
+        LinearGradient a = a(-16777216, z);
+        this.d = a;
+        this.a.setShader(a);
+        this.E.setShader(null);
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, i);
+        if (i < 0) {
+            matrix.postTranslate(0.0f, -i);
+        }
+        this.d.setLocalMatrix(matrix);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int i;
+        boolean z;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty() && this.H != 0) {
+            ul0 ul0Var = this.b;
+            b25 w = ul0.w(ul0Var.r);
+            int i2 = 0;
+            if (!this.G) {
+                boolean z2 = w instanceof d25;
+                Matrix matrix = this.c;
+                Matrix matrix2 = this.e;
+                if (z2) {
+                    int i3 = ((d25) w).b;
+                    int i4 = this.F;
+                    Paint paint = this.E;
+                    if (i4 != i3 || this.f == null) {
+                        LinearGradient a = a(i3, this.y);
+                        this.f = a;
+                        this.F = i3;
+                        paint.setShader(a);
+                    }
+                    if (this.x < 0) {
+                        i2 = bounds.height() + this.x;
+                    }
+                    matrix2.set(matrix);
+                    matrix2.postTranslate(bounds.left, bounds.top + i2);
+                    this.f.setLocalMatrix(matrix2);
+                    paint.setAlpha(this.H);
+                    canvas.drawRect(bounds, paint);
+                    return;
+                } else if ((w instanceof c25) && (i = Build.VERSION.SDK_INT) >= 28) {
+                    c25 c25Var = (c25) w;
+                    Bitmap bitmap = c25Var.d;
+                    if (bitmap != null) {
+                        boolean z3 = true;
+                        if (this.F == -16777216 && this.f != null) {
+                            z = false;
+                        } else {
+                            this.f = a(-16777216, this.y);
+                            this.F = -16777216;
+                            z = true;
+                        }
+                        if (this.h != null && this.w == bitmap) {
+                            z3 = z;
+                        } else {
+                            this.w = bitmap;
+                            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                            BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                            this.h = bitmapShader;
+                            if (i >= 33) {
+                                bitmapShader.setFilterMode(2);
+                            }
+                        }
+                        Paint paint2 = this.s;
+                        if (z3 || this.n == null) {
+                            ComposeShader composeShader = new ComposeShader(this.h, this.f, PorterDuff.Mode.DST_IN);
+                            this.n = composeShader;
+                            paint2.setShader(composeShader);
+                        }
+                        if (this.x < 0) {
+                            i2 = bounds.height() + this.x;
+                        }
+                        matrix2.set(matrix);
+                        matrix2.postTranslate(bounds.left, bounds.top + i2);
+                        this.f.setLocalMatrix(matrix2);
+                        Matrix matrix3 = c25Var.b;
+                        Matrix matrix4 = this.r;
+                        matrix4.set(matrix3);
+                        matrix4.postTranslate(-ul0Var.d, -ul0Var.e);
+                        this.h.setLocalMatrix(matrix4);
+                        paint2.setAlpha(this.H);
+                        canvas.drawRect(bounds, paint2);
+                        return;
+                    }
+                    return;
                 }
-                return false;
             }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean b() {
-        switch (this.a) {
-            case 3:
-                ((qc8) this.c).finishFragment();
-                return false;
-            default:
-                return super.b();
+            int saveLayerAlpha = canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, this.H);
+            if (this.x < 0) {
+                i2 = bounds.height() + this.x;
+            }
+            ul0Var.draw(canvas);
+            canvas.translate(bounds.left, bounds.top + i2);
+            canvas.drawRect(0.0f, -i2, bounds.width(), bounds.height() - i2, this.a);
+            canvas.restoreToCount(saveLayerAlpha);
         }
     }
 
     @Override
-    public final void h() {
-        int i;
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                dm0 dm0Var = (dm0) obj;
-                dm0Var.w = null;
-                hl.r((oz) this.b);
-                db dbVar = dm0Var.f;
-                if (dbVar != null) {
-                    dbVar.c();
-                    dm0Var.f = null;
-                }
-                wa waVar = dm0Var.a;
-                if (waVar != null) {
-                    waVar.g3.O(true);
-                    dm0Var.a.f3.g1(0, 0);
-                    return;
-                }
-                return;
-            case 1:
-                cv4 cv4Var = (cv4) obj;
-                fu fuVar = cv4Var.d;
-                s52 s52Var = cv4Var.G;
-                AnimatorSet animatorSet = (AnimatorSet) this.b;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                }
-                ArrayList arrayList = new ArrayList();
-                s52Var.setVisibility(0);
-                Property property = View.SCALE_X;
-                arrayList.add(ObjectAnimator.ofFloat(s52Var, property, 1.0f));
-                Property property2 = View.SCALE_Y;
-                arrayList.add(ObjectAnimator.ofFloat(s52Var, property2, 1.0f));
-                Property property3 = View.ALPHA;
-                arrayList.add(ObjectAnimator.ofFloat(s52Var, property3, 1.0f));
-                EditTextBoldCursor searchField = cv4Var.H.getSearchField();
-                if (searchField != null) {
-                    arrayList.add(ObjectAnimator.ofFloat(searchField, property, 0.8f));
-                    arrayList.add(ObjectAnimator.ofFloat(searchField, property2, 0.8f));
-                    arrayList.add(ObjectAnimator.ofFloat(searchField, property3, 0.0f));
-                }
-                fuVar.setVisibility(0);
-                arrayList.add(ObjectAnimator.ofFloat(fuVar, property3, 1.0f));
-                fuVar.setFastScrollVisible(true);
-                arrayList.add(ObjectAnimator.ofFloat(cv4Var.h, property3, 0.0f));
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new su4(this, (byte) 1));
-                arrayList.add(ofFloat);
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                this.b = animatorSet2;
-                animatorSet2.setDuration(320L);
-                ((AnimatorSet) this.b).setInterpolator(v43.h);
-                ((AnimatorSet) this.b).playTogether(arrayList);
-                ((AnimatorSet) this.b).addListener(new v5(this, searchField, (byte) 24));
-                ((AnimatorSet) this.b).start();
-                return;
-            case 2:
-                ri5 ri5Var = (ri5) obj;
-                ri5Var.r = null;
-                ri5Var.n = false;
-                hl.r((ub5) this.b);
-                wa waVar2 = ri5Var.a;
-                if (waVar2 != null) {
-                    waVar2.g3.O(true);
-                    ri5Var.a.f3.g1(0, 0);
-                }
-                nta ntaVar = ri5Var.y.d;
-                if (TextUtils.isEmpty(ri5Var.r)) {
-                    i = 2131742468;
-                } else {
-                    i = 2131742467;
-                }
-                ntaVar.setText(xd6.M0(i, null));
-                return;
-            default:
-                return;
+    public final int getAlpha() {
+        return this.H;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.b.setBounds(rect);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.H = i;
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.b.updateColors();
+            invalidateSelf();
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
     }
 
     @Override
-    public final void i() {
-        switch (this.a) {
-            case 0:
-                return;
-            case 1:
-                cv4 cv4Var = (cv4) this.c;
-                fu fuVar = cv4Var.d;
-                FrameLayout frameLayout = cv4Var.h;
-                s52 s52Var = cv4Var.G;
-                AnimatorSet animatorSet = (AnimatorSet) this.b;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                }
-                ArrayList arrayList = new ArrayList();
-                Property property = View.SCALE_X;
-                arrayList.add(ObjectAnimator.ofFloat(s52Var, property, 0.8f));
-                Property property2 = View.SCALE_Y;
-                arrayList.add(ObjectAnimator.ofFloat(s52Var, property2, 0.8f));
-                Property property3 = View.ALPHA;
-                arrayList.add(ObjectAnimator.ofFloat(s52Var, property3, 0.0f));
-                EditTextBoldCursor searchField = cv4Var.H.getSearchField();
-                if (searchField != null) {
-                    searchField.setVisibility(0);
-                    searchField.setHandlesColor(-1);
-                    arrayList.add(ObjectAnimator.ofFloat(searchField, property, 1.0f));
-                    arrayList.add(ObjectAnimator.ofFloat(searchField, property2, 1.0f));
-                    arrayList.add(ObjectAnimator.ofFloat(searchField, property3, 1.0f));
-                }
-                frameLayout.setVisibility(0);
-                arrayList.add(ObjectAnimator.ofFloat(fuVar, property3, 0.0f));
-                fuVar.setFastScrollVisible(false);
-                arrayList.add(ObjectAnimator.ofFloat(frameLayout, property3, 1.0f));
-                cv4Var.s.setVisibility(0);
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new su4(this, (byte) 0));
-                arrayList.add(ofFloat);
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                this.b = animatorSet2;
-                animatorSet2.setDuration(320L);
-                ((AnimatorSet) this.b).setInterpolator(v43.h);
-                ((AnimatorSet) this.b).playTogether(arrayList);
-                ((AnimatorSet) this.b).addListener(new mn2(this, (byte) 24));
-                ((AnimatorSet) this.b).start();
-                return;
-            case 2:
-            default:
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
     }
 
     @Override
-    public final void k(EditTextBoldCursor editTextBoldCursor) {
-        switch (this.a) {
-            case 3:
-                ((qc8) this.c).f0(editTextBoldCursor);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                dm0 dm0Var = (dm0) obj;
-                boolean z = !TextUtils.isEmpty(dm0Var.w);
-                String obj2 = editTextBoldCursor.getText().toString();
-                if (!TextUtils.equals(dm0Var.w, obj2)) {
-                    dm0Var.w = obj2;
-                    db dbVar = dm0Var.f;
-                    if (dbVar != null) {
-                        dbVar.c();
-                    }
-                    db dbVar2 = new db(obj2, dm0.e0(dm0Var), new oz(dm0Var, (byte) 13));
-                    dm0Var.f = dbVar2;
-                    dbVar2.a();
-                    oz ozVar = (oz) this.b;
-                    hl.r(ozVar);
-                    hl.e3(ozVar, 500L);
-                }
-                wa waVar = dm0Var.a;
-                if (waVar != null) {
-                    waVar.g3.O(true);
-                    if (z != (!TextUtils.isEmpty(obj2))) {
-                        dm0Var.a.f3.g1(0, 0);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                String obj3 = editTextBoldCursor.getText().toString();
-                uu4 uu4Var = ((cv4) obj).r;
-                qm4 qm4Var = uu4Var.w;
-                if (!TextUtils.equals(uu4Var.f, obj3)) {
-                    if (uu4Var.e != -1) {
-                        ConnectionsManager.getInstance(uu4Var.x.a).cancelRequest(uu4Var.e, true);
-                        uu4Var.e = -1;
-                    }
-                    uu4Var.d = false;
-                    uu4Var.h = null;
-                }
-                uu4Var.f = obj3;
-                hl.r(qm4Var);
-                if (TextUtils.isEmpty(obj3)) {
-                    uu4Var.c.clear();
-                    uu4Var.F(false);
-                    uu4Var.f();
-                    return;
-                }
-                uu4Var.F(true);
-                hl.e3(qm4Var, 1500L);
-                return;
-            case 2:
-                ri5 ri5Var = (ri5) obj;
-                boolean z2 = !TextUtils.isEmpty(ri5Var.r);
-                String obj4 = editTextBoldCursor.getText().toString();
-                if (!TextUtils.equals(ri5Var.r, obj4)) {
-                    ri5Var.r = obj4;
-                    ri5Var.n = true;
-                    ub5 ub5Var = (ub5) this.b;
-                    hl.r(ub5Var);
-                    hl.e3(ub5Var, 500L);
-                    nta ntaVar = ri5Var.y.d;
-                    if (TextUtils.isEmpty(obj4)) {
-                        i = 2131742468;
-                    } else {
-                        i = 2131742467;
-                    }
-                    ntaVar.setText(xd6.M0(i, null));
-                }
-                wa waVar2 = ri5Var.a;
-                if (waVar2 != null) {
-                    waVar2.g3.O(true);
-                    if (z2 != (!TextUtils.isEmpty(obj4))) {
-                        ri5Var.a.f3.g1(0, 0);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                a68 a68Var = (a68) this.b;
-                qc8 qc8Var = (qc8) obj;
-                if (editTextBoldCursor.getText().length() == 0) {
-                    qc8Var.f.clear();
-                    qc8Var.h.clear();
-                    qc8Var.w = null;
-                    qc8Var.s = true;
-                    qc8Var.r = false;
-                    if (qc8Var.y != 0) {
-                        i2 = ((e) qc8Var).currentAccount;
-                        ConnectionsManager.getInstance(i2).cancelRequest(qc8Var.y, true);
-                        qc8Var.y = 0;
-                    }
-                    qc8Var.O.d.setText(xd6.M0(2131747892, null));
-                    qc8Var.O.e(false, true);
-                    qc8Var.n0();
-                    return;
-                }
-                hl.r(a68Var);
-                hl.e3(a68Var, 1200L);
-                return;
-        }
-    }
-
-    public cm0(cv4 cv4Var) {
-        this.a = (byte) 1;
-        this.c = cv4Var;
-    }
-
-    public cm0(ri5 ri5Var) {
-        this.a = (byte) 2;
-        this.c = ri5Var;
-        this.b = new ub5(this, (byte) 9);
-    }
-
-    public cm0(qc8 qc8Var) {
-        this.a = (byte) 3;
-        this.c = qc8Var;
-        this.b = new a68(this, (byte) 9);
-    }
-
-    private final void o() {
-    }
-
-    private final void p() {
-    }
-
-    private final void q() {
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

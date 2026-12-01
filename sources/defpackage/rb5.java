@@ -1,126 +1,83 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class rb5 extends qa9 {
-    public ed2 c;
-    public final int d;
-    public ArrayList h;
-    public h95 n;
-    public final lb5 r;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public boolean s = false;
+import java.util.HashSet;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.ui.LaunchActivity;
+public final class rb5 extends qb9 {
+    public final LongSparseIntArray f3;
+    public final jc5 g3;
 
-    public rb5(ed2 ed2Var, int i, lb5 lb5Var) {
-        this.c = ed2Var;
-        this.d = i;
-        this.r = lb5Var;
+    public rb5(jc5 jc5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.g3 = jc5Var;
+        this.f3 = new LongSparseIntArray();
     }
 
     @Override
-    public final boolean D(ub9 ub9Var) {
-        return false;
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rb5.dispatchDraw(android.graphics.Canvas):void");
     }
 
-    public final void E(ArrayList arrayList, h95 h95Var) {
-        this.h = arrayList;
-        this.n = h95Var;
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.g3.I4) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
     }
 
-    public final void F(d95 d95Var, boolean z) {
-        this.s = z;
-        for (int i = 0; i < d95Var.getChildCount(); i++) {
-            View childAt = d95Var.getChildAt(i);
-            if (childAt instanceof qb5) {
-                qb5 qb5Var = (qb5) childAt;
-                if (qb5Var.getVideoParticipant() != null) {
-                    qb5Var.b(z);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        zb5 zb5Var = this.g3.M1;
+        HashSet hashSet = zb5Var.I;
+        jc5 jc5Var = zb5Var.L;
+        HashSet hashSet2 = zb5Var.H;
+        if (zb5Var.G == null) {
+            hashSet2.clear();
+            hashSet2.addAll(zb5Var.q);
+            hashSet.clear();
+            hashSet.addAll(zb5Var.p);
+            zb5Var.J = 0.0f;
+            zb5Var.K = Float.MAX_VALUE;
+            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
+                return;
+            }
+            rb5 rb5Var = jc5Var.F1;
+            int childCount = rb5Var.getChildCount();
+            for (int i6 = 0; i6 < childCount; i6++) {
+                View childAt = rb5Var.getChildAt(i6);
+                vc9 H = rb5Var.H(childAt);
+                if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
+                    zb5Var.J = Math.max(zb5Var.J, childAt.getY() + childAt.getMeasuredHeight());
+                    zb5Var.K = Math.min(zb5Var.K, Math.max(0.0f, childAt.getY()));
+                }
+            }
+            zb5Var.F = 0.0f;
+            rb5Var.invalidate();
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        boolean z;
+        if (getVisibility() != i) {
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof qc5) {
+                    qc5 qc5Var = (qc5) childAt;
+                    if (childAt.isAttachedToWindow() && i == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    this.g3.z0(qc5Var, z);
                 }
             }
         }
-    }
-
-    public final void G(ra9 ra9Var, boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.f;
-        if (z) {
-            ArrayList arrayList3 = new ArrayList(arrayList2);
-            ArrayList arrayList4 = new ArrayList(arrayList);
-            arrayList2.clear();
-            ed2 ed2Var = this.c;
-            if (!ed2Var.b.rtmp_stream) {
-                arrayList2.addAll(ed2Var.g);
-            }
-            arrayList.clear();
-            ed2 ed2Var2 = this.c;
-            if (!ed2Var2.b.rtmp_stream) {
-                arrayList.addAll(ed2Var2.f);
-            }
-            g18.a(new ob5(this, arrayList4, arrayList3), true).c(this);
-            hl.W3(ra9Var);
-            return;
-        }
-        arrayList2.clear();
-        ed2 ed2Var3 = this.c;
-        if (!ed2Var3.b.rtmp_stream) {
-            arrayList2.addAll(ed2Var3.g);
-        }
-        arrayList.clear();
-        ed2 ed2Var4 = this.c;
-        if (!ed2Var4.b.rtmp_stream) {
-            arrayList.addAll(ed2Var4.f);
-        }
-        f();
-    }
-
-    @Override
-    public final int b() {
-        return this.f.size() + this.e.size();
-    }
-
-    @Override
-    public final void t(ub9 ub9Var, int i) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        fd2 fd2Var;
-        qb5 qb5Var = (qb5) ub9Var.a;
-        fd2 fd2Var2 = qb5Var.f;
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            fd2Var = (fd2) arrayList.get(i);
-            groupCallParticipant = ((fd2) arrayList.get(i)).a;
-        } else {
-            int size = i - arrayList.size();
-            ArrayList arrayList2 = this.f;
-            if (size < arrayList2.size()) {
-                groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList2.get(i - arrayList.size());
-                fd2Var = null;
-            } else {
-                return;
-            }
-        }
-        qb5Var.e(fd2Var, groupCallParticipant);
-        if (fd2Var2 != null && !fd2Var2.equals(fd2Var) && qb5Var.L && qb5Var.getRenderer() != null) {
-            qb5Var.b(false);
-            if (fd2Var != null) {
-                qb5Var.b(true);
-            }
-        } else if (qb5Var.L) {
-            if (qb5Var.getRenderer() == null && fd2Var != null && this.s) {
-                qb5Var.b(true);
-            } else if (qb5Var.getRenderer() != null && fd2Var == null) {
-                qb5Var.b(false);
-            }
-        }
-    }
-
-    @Override
-    public final ub9 x(ViewGroup viewGroup, int i) {
-        return new ub9(new qb5(this, viewGroup.getContext()));
+        super.setVisibility(i);
     }
 }

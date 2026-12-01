@@ -1,127 +1,41 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class pr4 extends mlc {
-    public static final jfe h = new Object();
-    public final boolean e;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
-    public boolean f = false;
-    public boolean g = false;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class pr4 implements Runnable {
+    public final FragmentContextView a;
 
-    public pr4(boolean z) {
-        this.e = z;
+    public pr4(FragmentContextView fragmentContextView) {
+        this.a = fragmentContextView;
     }
 
     @Override
-    public final void b() {
-        if (mr4.K(3)) {
-            Log.d("FragmentManager", "onCleared called for " + this);
-        }
-        this.f = true;
-    }
-
-    public final void c(jq4 jq4Var, boolean z) {
-        if (mr4.K(3)) {
-            Log.d("FragmentManager", "Clearing non-config state for " + jq4Var);
-        }
-        e(jq4Var.e, z);
-    }
-
-    public final void d(String str, boolean z) {
-        if (mr4.K(3)) {
-            Log.d("FragmentManager", "Clearing non-config state for saved state of Fragment " + str);
-        }
-        e(str, z);
-    }
-
-    public final void e(String str, boolean z) {
-        HashMap hashMap = this.c;
-        pr4 pr4Var = (pr4) hashMap.get(str);
-        if (pr4Var != null) {
-            if (z) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.addAll(pr4Var.c.keySet());
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    pr4Var.d((String) obj, true);
+    public final void run() {
+        String k0;
+        FragmentContextView fragmentContextView = this.a;
+        e eVar = fragmentContextView.h;
+        if (fragmentContextView.g0 != null && (eVar instanceof ov1)) {
+            yd2 groupCall = fragmentContextView.n.getGroupCall();
+            if (groupCall != null && groupCall.k()) {
+                int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
+                if (currentTime >= 86400) {
+                    k0 = ue6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]);
+                } else {
+                    k0 = gl.k0(currentTime);
                 }
-            }
-            pr4Var.b();
-            hashMap.remove(str);
-        }
-        HashMap hashMap2 = this.d;
-        qlc qlcVar = (qlc) hashMap2.get(str);
-        if (qlcVar != null) {
-            qlcVar.a();
-            hashMap2.remove(str);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && pr4.class == obj.getClass()) {
-                pr4 pr4Var = (pr4) obj;
-                if (this.b.equals(pr4Var.b) && this.c.equals(pr4Var.c) && this.d.equals(pr4Var.d)) {
-                    return true;
+                gn gnVar = fragmentContextView.j0;
+                if (!fragmentContextView.i0) {
+                    k0 = ue6.M0(2131743084, null);
                 }
-                return false;
+                gnVar.t(k0, true, true);
+                gl.e3(fragmentContextView.m0, 1000L);
+                fragmentContextView.r.invalidate();
+                return;
             }
-            return false;
+            fragmentContextView.h0 = false;
+            fragmentContextView.l0 = false;
+            return;
         }
-        return true;
-    }
-
-    public final void f(jq4 jq4Var) {
-        if (this.g) {
-            if (mr4.K(2)) {
-                Log.v("FragmentManager", "Ignoring removeRetainedFragment as the state is already saved");
-            }
-        } else if (this.b.remove(jq4Var.e) != null && mr4.K(2)) {
-            Log.v("FragmentManager", "Updating retained Fragments: Removed " + jq4Var);
-        }
-    }
-
-    public final int hashCode() {
-        int hashCode = this.c.hashCode();
-        return this.d.hashCode() + ((hashCode + (this.b.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FragmentManagerViewModel{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append("} Fragments (");
-        Iterator it = this.b.values().iterator();
-        while (it.hasNext()) {
-            sb.append(it.next());
-            if (it.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(") Child Non Config (");
-        Iterator it2 = this.c.keySet().iterator();
-        while (it2.hasNext()) {
-            sb.append((String) it2.next());
-            if (it2.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(") ViewModelStores (");
-        Iterator it3 = this.d.keySet().iterator();
-        while (it3.hasNext()) {
-            sb.append((String) it3.next());
-            if (it3.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(')');
-        return sb.toString();
+        fragmentContextView.l0 = false;
     }
 }

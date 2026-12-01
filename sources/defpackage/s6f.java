@@ -1,21 +1,19 @@
 package defpackage;
-public abstract class s6f {
-    public static final Object a(ay9 ay9Var, ay9 ay9Var2, kt4 kt4Var) {
-        Object iq2Var;
-        Object C;
-        try {
-            pbc.a(2, kt4Var);
-            iq2Var = kt4Var.invoke(ay9Var2, ay9Var);
-        } catch (Throwable th) {
-            iq2Var = new iq2(th, false);
-        }
-        gy2 gy2Var = gy2.a;
-        if (iq2Var != gy2Var && (C = ay9Var.C(iq2Var)) != sjd.b) {
-            if (!(C instanceof iq2)) {
-                return sjd.a(C);
-            }
-            throw ((iq2) C).a;
-        }
-        return gy2Var;
+public final class s6f {
+    public static final oh6 k = new oh6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final xgd a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
+
+    public s6f(xgd xgdVar) {
+        this.a = xgdVar;
     }
 }

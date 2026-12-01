@@ -1,36 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ol1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final cv1 b;
-    public final fl1 c;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public interface ol1 {
+    void C(rl1 rl1Var, int i);
 
-    public ol1(cv1 cv1Var, fl1 fl1Var, byte b) {
-        this.a = b;
-        this.b = cv1Var;
-        this.c = fl1Var;
-    }
+    void I(long j);
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        fl1 fl1Var = this.c;
-        cv1 cv1Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv1Var.Z9 = hl.M(30.0f) * floatValue;
-                cv1Var.M7();
-                fl1Var.setAlpha(floatValue);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv1Var.Z9 = hl.M(30.0f) * floatValue2;
-                cv1Var.M7();
-                cv1Var.O7();
-                fl1Var.setAlpha(floatValue2);
-                return;
-        }
-    }
+    void J(rl1 rl1Var);
+
+    long a();
+
+    void b0(rl1 rl1Var);
+
+    long c();
+
+    boolean g();
+
+    void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
+
+    void i(rl1 rl1Var);
+
+    boolean j0(rl1 rl1Var, float f, float f2);
+
+    void k(rl1 rl1Var, String str);
+
+    void n(rl1 rl1Var, int i, int i2);
+
+    void o(rl1 rl1Var);
+
+    void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+
+    e w();
+
+    void x(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+
+    void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
 }

@@ -1,156 +1,91 @@
 package defpackage;
 
+import android.util.SparseArray;
 import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 public final class gb7 implements Runnable {
-    public final byte a;
-    public final ef7 b;
+    public final byte a = 1;
+    public final fg7 b;
     public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayList f;
+    public final int d;
+    public final long e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public gb7(ef7 ef7Var, long j, int i, long j2, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = ef7Var;
-        this.c = j;
-        this.e = i;
-        this.d = j2;
+    public gb7(fg7 fg7Var, ArrayList arrayList, long j, TLRPC.updates_ChannelDifference updates_channeldifference, TLRPC.Chat chat, fl6 fl6Var, int i, long j2) {
+        this.b = fg7Var;
         this.f = arrayList;
+        this.c = j;
+        this.h = updates_channeldifference;
+        this.n = chat;
+        this.r = fl6Var;
+        this.d = i;
+        this.e = j2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        ef7 ef7Var = this.b;
-        switch (b) {
+        int i = 0;
+        switch (this.a) {
             case 0:
+                fg7 fg7Var = this.b;
+                boolean[] zArr = (boolean[]) this.f;
+                ui7 ui7Var = (ui7) this.h;
                 long j = this.c;
-                int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                long j2 = this.d;
-                int i2 = this.e;
-                if (i == 0) {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) ef7Var.R.f(j2);
-                    if (dialog == null) {
-                        ef7Var.getMessagesStorage().S1(j2, i2, true, false);
-                        return;
-                    }
-                    int i3 = dialog.unread_poll_votes_count + i2;
-                    dialog.unread_poll_votes_count = i3;
-                    if (i3 < 0) {
-                        dialog.unread_poll_votes_count = 0;
-                    }
-                    ef7Var.getMessagesStorage().j2(dialog.unread_poll_votes_count, j2, 0L, false);
-                    ef7Var.getNotificationCenter().k(306, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(dialog.unread_poll_votes_count), arrayList);
+                ?? r8 = (Runnable[]) this.n;
+                long j2 = this.e;
+                int i2 = this.d;
+                uf7 uf7Var = (uf7) this.r;
+                if (!zArr[0]) {
+                    gl.d3(new pe(fg7Var, zArr, ui7Var.P(j), r8, j2, i2, uf7Var, (byte) 3));
                     return;
                 }
-                int B = ef7Var.getMessagesController().h4.B(i2, j2, j, true);
-                if (B >= 0) {
-                    ef7Var.getMessagesStorage().j2(B, j2, j, true);
-                    ef7Var.getNotificationCenter().k(306, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(B), arrayList);
-                    return;
-                }
-                return;
-            case 1:
-                long j3 = this.c;
-                int i4 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
-                long j4 = this.d;
-                int i5 = this.e;
-                if (i4 == 0) {
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) ef7Var.R.f(j4);
-                    if (dialog2 == null) {
-                        ef7Var.getMessagesStorage().S1(j4, i5, true, true);
-                        return;
-                    }
-                    int i6 = dialog2.unread_reactions_count + i5;
-                    dialog2.unread_reactions_count = i6;
-                    if (i6 < 0) {
-                        dialog2.unread_reactions_count = 0;
-                    }
-                    ef7Var.getMessagesStorage().k2(dialog2.unread_reactions_count, j4, 0L, false);
-                    if (ef7Var.v2(j4) || ef7Var.B2(j4) || j4 > 0) {
-                        ef7Var.getNotificationCenter().k(305, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(dialog2.unread_reactions_count), arrayList);
-                        return;
-                    }
-                    return;
-                }
-                int C = ef7Var.getMessagesController().h4.C(i5, j4, j3, true);
-                if (C >= 0) {
-                    ef7Var.getMessagesStorage().k2(C, j4, j3, true);
-                    if (ef7Var.v2(j4) || ef7Var.B2(j4) || j4 > 0) {
-                        ef7Var.getNotificationCenter().k(305, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(C), arrayList);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                p2c p2cVar = ef7Var.getMessagesController().h4;
-                int i7 = this.e;
-                long j5 = this.c;
-                long j6 = this.d;
-                p2cVar.C(i7, j5, j6, false);
-                ef7Var.getMessagesStorage().k2(i7, j5, j6, false);
-                ef7Var.getNotificationCenter().k(305, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i7), arrayList);
-                return;
-            case 3:
-                p2c p2cVar2 = ef7Var.getMessagesController().h4;
-                int i8 = this.e;
-                long j7 = this.c;
-                long j8 = this.d;
-                p2cVar2.B(i8, j7, j8, false);
-                ef7Var.getMessagesStorage().j2(i8, j7, j8, false);
-                ef7Var.getNotificationCenter().k(306, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i8), arrayList);
-                return;
-            case 4:
-                ik6 ik6Var = ef7Var.R;
-                long j9 = this.c;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) ik6Var.f(j9);
-                int i9 = this.e;
-                if (dialog3 == null) {
-                    ef7Var.getMessagesStorage().S1(j9, i9, false, false);
-                    return;
-                }
-                dialog3.unread_poll_votes_count = i9;
-                uh7 messagesStorage = ef7Var.getMessagesStorage();
-                long j10 = this.d;
-                messagesStorage.j2(i9, j9, j10, false);
-                ef7Var.getNotificationCenter().k(306, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i9), arrayList);
-                return;
-            case 5:
-                p2c p2cVar3 = ef7Var.getMessagesController().h4;
-                int i10 = this.e;
-                long j11 = this.c;
-                long j12 = this.d;
-                p2cVar3.C(i10, j11, j12, false);
-                ef7Var.getMessagesStorage().k2(i10, j11, j12, false);
-                ef7Var.getNotificationCenter().k(305, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i10), arrayList);
                 return;
             default:
-                ik6 ik6Var2 = ef7Var.R;
-                long j13 = this.c;
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) ik6Var2.f(j13);
-                int i11 = this.e;
-                if (dialog4 == null) {
-                    ef7Var.getMessagesStorage().S1(j13, i11, false, true);
-                    return;
+                fg7 fg7Var2 = this.b;
+                ArrayList arrayList = (ArrayList) this.f;
+                long j3 = this.c;
+                TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) this.h;
+                TLRPC.Chat chat = (TLRPC.Chat) this.n;
+                fl6 fl6Var = (fl6) this.r;
+                int i3 = this.d;
+                long j4 = this.e;
+                if (!arrayList.isEmpty()) {
+                    SparseArray sparseArray = new SparseArray();
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        int i4 = i + 1;
+                        TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) obj;
+                        ArrayList arrayList2 = arrayList;
+                        long[] c2 = fg7Var2.getMessagesStorage().c2(tL_updateMessageID.random_id, -j3, null, tL_updateMessageID.id, 0, -1, 0);
+                        if (c2 != null) {
+                            sparseArray.put(tL_updateMessageID.id, c2);
+                        }
+                        i = i4;
+                        arrayList = arrayList2;
+                    }
+                    if (sparseArray.size() != 0) {
+                        gl.d3(new xc7(fg7Var2, sparseArray, (byte) 1));
+                    }
                 }
-                dialog4.unread_reactions_count = i11;
-                uh7 messagesStorage2 = ef7Var.getMessagesStorage();
-                long j14 = this.d;
-                messagesStorage2.k2(i11, j13, j14, false);
-                ef7Var.getNotificationCenter().k(305, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i11), arrayList);
+                Utilities.d.c(new rd7(fg7Var2, updates_channeldifference, j3, chat, fl6Var, i3, j4));
                 return;
         }
     }
 
-    public gb7(ef7 ef7Var, long j, long j2, int i, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = ef7Var;
+    public gb7(fg7 fg7Var, boolean[] zArr, ui7 ui7Var, long j, Runnable[] runnableArr, long j2, int i, uf7 uf7Var) {
+        this.b = fg7Var;
+        this.f = zArr;
+        this.h = ui7Var;
         this.c = j;
-        this.d = j2;
-        this.e = i;
-        this.f = arrayList;
+        this.n = runnableArr;
+        this.e = j2;
+        this.d = i;
+        this.r = uf7Var;
     }
 }

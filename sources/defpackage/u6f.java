@@ -1,17 +1,28 @@
 package defpackage;
-public final class u6f implements cu7 {
-    public static final u6f a = new Object();
+public final class u6f {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final opf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public u6f(v2f v2fVar) {
+        this.a = v2fVar.a;
+        this.b = v2fVar.b;
+        this.c = v2fVar.c;
+        this.d = v2fVar.d;
+        this.e = (opf) v2fVar.k;
+        this.f = v2fVar.e;
+        this.g = v2fVar.f;
+        this.h = v2fVar.g;
+        this.i = v2fVar.h;
+        this.j = v2fVar.i;
+        this.k = v2fVar.j;
     }
 }

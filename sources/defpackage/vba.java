@@ -1,201 +1,150 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class vba extends View implements qrb {
-    public static final upa x;
-    public ImageReceiver a;
-    public rb0 b;
-    public hf0 c;
-    public Paint d;
-    public Paint e;
-    public pta f;
-    public ValueAnimator h;
-    public float n;
+public final class vba {
+    public ArrayList A;
+    public ArrayList B;
+    public ArrayList C;
+    public ArrayList D;
+    public HashMap E;
+    public long F;
+    public int G;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public Object K;
+    public final kca L;
+    public final long a;
+    public ArrayList b;
+    public TLObject c;
+    public TLObject d;
+    public byte e;
+    public String f;
+    public TLRPC.PhotoSize g;
+    public TLObject h;
+    public TLRPC.PhotoSize i;
+    public TLRPC.InputFile j;
+    public boolean k;
+    public String l;
+    public z77 m;
+    public TLRPC.EncryptedChat n;
+    public pjc o;
+    public boolean p;
+    public boolean q;
     public boolean r;
-    public boolean s;
-    public int w;
+    public boolean[] s;
+    public TLRPC.InputMedia t;
+    public ArrayList u;
+    public ArrayList v;
+    public ArrayList w;
+    public ArrayList x;
+    public ArrayList y;
+    public ArrayList z;
 
-    static {
-        upa upaVar = new upa(new bv9((byte) 21), new bv9((byte) 22));
-        upaVar.c = 100.0f;
-        x = upaVar;
+    public vba(kca kcaVar, long j) {
+        this.L = kcaVar;
+        this.a = j;
     }
 
-    public final void a(boolean z, boolean z2, float f) {
-        if (z) {
-            pta ptaVar = this.f;
-            if (ptaVar != null) {
-                ptaVar.d();
+    public final void a(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, vba vbaVar, boolean z) {
+        ?? obj = new Object();
+        obj.a = tLObject;
+        obj.c = arrayList;
+        obj.e = arrayList2;
+        obj.g = vbaVar;
+        obj.f = arrayList3;
+        obj.i = z;
+        ArrayList arrayList4 = this.b;
+        if (arrayList4 == null) {
+            arrayList4 = new ArrayList();
+            this.b = arrayList4;
+        }
+        arrayList4.add(obj);
+    }
+
+    public final void b(long j) {
+        this.e = (byte) 4;
+        this.F = j;
+        this.x = new ArrayList();
+        this.z = new ArrayList();
+        this.A = new ArrayList();
+        this.B = new ArrayList();
+        this.y = new ArrayList();
+        this.E = new HashMap();
+        this.u = new ArrayList();
+        this.v = new ArrayList();
+        this.w = new ArrayList();
+        this.C = new ArrayList();
+        this.D = new ArrayList();
+    }
+
+    public final void c() {
+        byte b = this.e;
+        int i = kr7.L;
+        kca kcaVar = this.L;
+        if (b == 4) {
+            for (int i2 = 0; i2 < this.x.size(); i2++) {
+                z77 z77Var = (z77) this.x.get(i2);
+                kcaVar.getMessagesStorage().N0(z77Var.r1 ? 1 : 0, z77Var.k);
+                TLRPC.Message message = z77Var.k;
+                message.send_state = 2;
+                message.errorAllowedPriceStars = 0L;
+                message.errorNewPriceStars = 0L;
+                kcaVar.getNotificationCenter().k(i, Integer.valueOf(z77Var.e1()));
+                kcaVar.c0(z77Var.e1());
+                kcaVar.i0(z77Var.e1(), this.H);
             }
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            boolean z3 = false;
-            this.s = false;
-            this.r = false;
-            float f2 = this.n;
-            if (z2) {
-                float f3 = f2 * 100.0f;
-                pta ptaVar2 = new pta(this, x);
-                ptaVar2.b = f3;
-                ptaVar2.c = true;
-                this.f = ptaVar2;
-                if (f < this.n) {
-                    z3 = true;
+            kcaVar.a.remove("group_" + this.F);
+        } else {
+            ui7 messagesStorage = kcaVar.getMessagesStorage();
+            z77 z77Var2 = this.m;
+            messagesStorage.N0(z77Var2.r1 ? 1 : 0, z77Var2.k);
+            TLRPC.Message message2 = this.m.k;
+            message2.send_state = 2;
+            message2.errorAllowedPriceStars = 0L;
+            message2.errorNewPriceStars = 0L;
+            kcaVar.getNotificationCenter().k(i, Integer.valueOf(this.m.e1()));
+            kcaVar.c0(this.m.e1());
+            kcaVar.i0(this.m.e1(), this.H);
+        }
+        d();
+    }
+
+    public final void d() {
+        ArrayList arrayList = this.b;
+        if (arrayList != null) {
+            byte b = this.e;
+            if (b == 4 || b == 0) {
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    wba wbaVar = (wba) this.b.get(i);
+                    TLObject tLObject = wbaVar.a;
+                    boolean z = tLObject instanceof TLRPC.TL_messages_sendEncryptedMultiMedia;
+                    kca kcaVar = this.L;
+                    if (z) {
+                        kcaVar.getSecretChatHelper().k((TLRPC.TL_messages_sendEncryptedMultiMedia) wbaVar.a, this);
+                    } else if (tLObject instanceof TLRPC.TL_messages_sendMultiMedia) {
+                        kcaVar.O((TLRPC.TL_messages_sendMultiMedia) tLObject, wbaVar.c, wbaVar.e, wbaVar.f, wbaVar.g, wbaVar.i);
+                    } else {
+                        if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+                            TLRPC.TL_messages_sendMedia tL_messages_sendMedia = (TLRPC.TL_messages_sendMedia) tLObject;
+                            if (tL_messages_sendMedia.media instanceof TLRPC.TL_inputMediaPaidMedia) {
+                                kcaVar.O(tL_messages_sendMedia, wbaVar.c, wbaVar.e, wbaVar.f, wbaVar.g, wbaVar.i);
+                            } else {
+                                TLRPC.TL_messages_sendMedia tL_messages_sendMedia2 = (TLRPC.TL_messages_sendMedia) tLObject;
+                                if (tL_messages_sendMedia2.media instanceof TLRPC.TL_inputMediaPoll) {
+                                    kcaVar.O(tL_messages_sendMedia2, wbaVar.c, wbaVar.e, wbaVar.f, wbaVar.g, wbaVar.i);
+                                }
+                            }
+                        }
+                        kcaVar.M(tLObject, wbaVar.b, wbaVar.d, wbaVar.g, wbaVar.h, null, wbaVar.i);
+                    }
                 }
-                float f4 = f * 100.0f;
-                this.s = z3;
-                this.r = !z3;
-                qta qtaVar = new qta(f4);
-                qtaVar.i = f4;
-                qtaVar.b(450.0f);
-                qtaVar.a(1.0f);
-                ptaVar2.m = qtaVar;
-                this.f.b(new i02(this, z3, f3, f4));
-                this.f.a(new iw0(this, (byte) 9));
-                this.f.h();
-                return;
+                this.b = null;
             }
-            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
-            this.h = duration;
-            duration.setInterpolator(v43.f);
-            this.h.addUpdateListener(new q79(this, (byte) 23));
-            this.h.addListener(new gs9(this, (byte) 10));
-            this.h.start();
-            return;
         }
-        this.n = f;
-        invalidate();
-    }
-
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        this.c.setState(getDrawableState());
-    }
-
-    public float getProgress() {
-        return this.n;
-    }
-
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        this.c.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.d;
-        Paint paint2 = this.e;
-        canvas.save();
-        float f = 1.0f;
-        if (this.r) {
-            f = 1.0f - this.n;
-        } else if (this.s) {
-            f = this.n;
-        }
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.onDraw(canvas);
-        this.a.h(canvas, null);
-        int i = (int) (this.n * 255.0f);
-        paint.setAlpha(i);
-        canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth(), getHeight()) / 2.0f, paint);
-        canvas.save();
-        paint2.setAlpha(i);
-        float strokeWidth = paint2.getStrokeWidth() + hl.M(10.0f);
-        canvas.drawLine(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth, paint2);
-        canvas.drawLine(strokeWidth, getHeight() - strokeWidth, getWidth() - strokeWidth, strokeWidth, paint2);
-        canvas.restore();
-        this.c.setBounds(0, 0, getWidth(), getHeight());
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getLayoutParams().width, 1073741824), View.MeasureSpec.makeMeasureSpec(getLayoutParams().height, 1073741824));
-        this.a.i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-    }
-
-    public void setAvatar(TLObject tLObject) {
-        String str;
-        rb0 rb0Var = this.b;
-        if (tLObject instanceof TLRPC.User) {
-            str = jfc.k((TLRPC.User) tLObject, true);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            str = ((TLRPC.Chat) tLObject).title;
-        } else if (tLObject instanceof TLRPC.ChatInvite) {
-            str = ((TLRPC.ChatInvite) tLObject).title;
-        } else {
-            str = "";
-        }
-        setContentDescription(xd6.a0("AccDescrSendAsPeer", null, 2131754770, str));
-        rb0Var.k(tLObject);
-        this.a.U(tLObject, rb0Var, null);
-    }
-
-    public void setProgress(float f) {
-        boolean z;
-        if (f != 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        a(true, z, f);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.d.setColor(xrb.w0(null, xrb.Uf, false));
-        this.e.setColor(xrb.w0(null, xrb.Tf, false));
-        if (this.c != null) {
-            int p1 = xrb.p1(0.2f, xrb.w0(null, xrb.d6, false));
-            if (p1 != this.w) {
-                this.w = p1;
-                xrb.F1(this.c, p1, true);
-            }
-            invalidate();
-            return;
-        }
-        this.w = xrb.p1(0.2f, xrb.w0(null, xrb.d6, false));
-        int M = hl.M(18.0f);
-        int i = this.w;
-        hf0 i0 = xrb.i0(M, M, M, M, 0, i, i);
-        this.c = i0;
-        i0.setCallback(this);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && this.c != drawable) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

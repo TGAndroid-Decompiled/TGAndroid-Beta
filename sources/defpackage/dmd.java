@@ -1,18 +1,14 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class dmd implements zh9 {
-    public final byte a;
-    public final Status b;
+import android.os.Looper;
+public final class dmd {
+    public static final oh6 c = new oh6("MediaRouterOPTListener", null);
+    public final fod a;
+    public final rd9 b;
 
-    public dmd(Status status, byte b) {
-        this.a = b;
-        this.b = status;
-    }
-
-    @Override
-    public final Status a() {
-        byte b = this.a;
-        return this.b;
+    public dmd(fod fodVar) {
+        t1f.h(fodVar);
+        this.a = fodVar;
+        this.b = new rd9(Looper.getMainLooper(), (byte) 3);
     }
 }

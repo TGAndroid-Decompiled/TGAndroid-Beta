@@ -1,102 +1,166 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import org.telegram.ui.PrivacyControlActivity;
-public final class vq8 extends lne {
-    public int a;
-    public final SparseIntArray b = new SparseIntArray();
-    public final SparseIntArray c = new SparseIntArray();
-    public final PrivacyControlActivity d;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.Utilities;
+public final class vq8 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final lm r;
+    public boolean s;
+    public float w;
+    public ValueAnimator x;
+    public final wq8 y;
 
-    public vq8(PrivacyControlActivity privacyControlActivity) {
-        this.d = privacyControlActivity;
-    }
-
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    public vq8(wq8 wq8Var, Context context, String str, boolean z) {
+        super(context);
+        CharSequence upperCase;
+        float f;
+        this.y = wq8Var;
+        TextPaint textPaint = new TextPaint(1);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.r = new lm(this, 0L, 220L, q53.h);
+        this.s = true;
+        this.n = z;
+        paint.setColor(-15098625);
+        paint2.setColor(1610612736);
+        textPaint.setTextSize(gl.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(gl.o());
+        if (z) {
+            SpannableString spannableString = new SpannableString(">");
+            Drawable mutate = getResources().getDrawable(2131230878).mutate();
+            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            mutate.setBounds(0, 0, gl.M(12.0f), gl.M(12.0f));
+            spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
+            if (ue6.a0) {
+                upperCase = new SpannableStringBuilder(spannableString).append((CharSequence) "\u2009").append((CharSequence) str.toUpperCase());
+            } else {
+                upperCase = new SpannableStringBuilder(str.toUpperCase()).append((CharSequence) "\u2009").append((CharSequence) spannableString);
+            }
+        } else {
+            upperCase = str.toUpperCase();
         }
-    }
-
-    @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        int i3 = this.b.get(i, -1);
-        if (i3 == this.c.get(i2, -1) && i3 >= 0) {
-            return true;
+        StaticLayout staticLayout = new StaticLayout(upperCase, textPaint, gl.M(180.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            f = staticLayout.getLineLeft(0);
+        } else {
+            f = 0.0f;
         }
-        return false;
+        this.d = f;
+        float lineWidth = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = lineWidth;
+        int M = gl.M(48.0f) + ((int) lineWidth);
+        this.f = M;
+        if (!z) {
+            this.f = Math.max(gl.M(80.0f), M);
+        }
+        this.h = gl.M(40.0f);
+        setOnClickListener(new uu7(this, (byte) 28));
     }
 
     @Override
-    public final int c() {
-        return this.d.t0;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2 = 0.0f;
+        if (isPressed()) {
+            float f3 = this.w;
+            if (f3 != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / gl.r) / 80.0f) + f3;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
+            }
+        }
+        if (this.s) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        float e = this.r.e(false, f);
+        int saveCount = canvas.getSaveCount();
+        if (e < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
+        }
+        float f4 = ((1.0f - this.w) * 0.1f) + 0.9f;
+        canvas.save();
+        canvas.scale(f4, f4, getWidth() / 2.0f, getHeight() / 2.0f);
+        canvas.drawRect(gl.M(25.0f), gl.M(4.0f), getWidth() - gl.M(25.0f), getHeight() - gl.M(4.0f), this.b);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        RectF rectF = gl.P;
+        rectF.set(gl.M(10.0f), gl.M(4.0f), getWidth() - gl.M(10.0f), getHeight() - gl.M(4.0f));
+        canvas.drawRoundRect(rectF, gl.M(20.0f), gl.M(20.0f), this.a);
+        canvas.save();
+        float f5 = (this.f - this.e) / 2.0f;
+        if (this.n) {
+            f2 = 3.0f;
+        }
+        float M = (f5 + gl.M(f2)) - this.d;
+        int height = getHeight();
+        StaticLayout staticLayout = this.c;
+        canvas.translate(M, (height - staticLayout.getHeight()) / 2.0f);
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
     }
 
     @Override
-    public final int d() {
-        return this.a;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
     }
 
-    public final void e(SparseIntArray sparseIntArray) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        sparseIntArray.clear();
-        PrivacyControlActivity privacyControlActivity = this.d;
-        f(1, privacyControlActivity.O, sparseIntArray);
-        f(2, privacyControlActivity.P, sparseIntArray);
-        i = privacyControlActivity.everybodyRow;
-        f(3, i, sparseIntArray);
-        f(4, privacyControlActivity.Q, sparseIntArray);
-        i2 = privacyControlActivity.nobodyRow;
-        f(5, i2, sparseIntArray);
-        f(6, privacyControlActivity.i0, sparseIntArray);
-        f(7, privacyControlActivity.R, sparseIntArray);
-        f(8, privacyControlActivity.T, sparseIntArray);
-        f(9, privacyControlActivity.U, sparseIntArray);
-        f(10, privacyControlActivity.V, sparseIntArray);
-        f(11, privacyControlActivity.W, sparseIntArray);
-        f(12, privacyControlActivity.X, sparseIntArray);
-        f(13, privacyControlActivity.Y, sparseIntArray);
-        f(14, privacyControlActivity.Z, sparseIntArray);
-        f(15, privacyControlActivity.a0, sparseIntArray);
-        i3 = privacyControlActivity.photoForRestRow;
-        f(16, i3, sparseIntArray);
-        i4 = privacyControlActivity.currentPhotoForRestRow;
-        f(17, i4, sparseIntArray);
-        f(18, privacyControlActivity.b0, sparseIntArray);
-        f(19, privacyControlActivity.c0, sparseIntArray);
-        f(20, privacyControlActivity.d0, sparseIntArray);
-        f(21, privacyControlActivity.e0, sparseIntArray);
-        i5 = privacyControlActivity.readRow;
-        f(22, i5, sparseIntArray);
-        f(23, privacyControlActivity.f0, sparseIntArray);
-        f(24, privacyControlActivity.g0, sparseIntArray);
-        f(25, privacyControlActivity.h0, sparseIntArray);
-        f(26, privacyControlActivity.j0, sparseIntArray);
-        i6 = privacyControlActivity.priceRow;
-        f(27, i6, sparseIntArray);
-        f(28, privacyControlActivity.l0, sparseIntArray);
-        i7 = privacyControlActivity.showGiftIconRow;
-        f(29, i7, sparseIntArray);
-        f(30, privacyControlActivity.m0, sparseIntArray);
-        i8 = privacyControlActivity.giftTypesHeaderRow;
-        f(31, i8, sparseIntArray);
-        f(32, privacyControlActivity.o0, sparseIntArray);
-        f(33, privacyControlActivity.n0, sparseIntArray);
-        f(34, privacyControlActivity.p0, sparseIntArray);
-        f(35, privacyControlActivity.q0, sparseIntArray);
-        f(36, privacyControlActivity.r0, sparseIntArray);
-        f(37, privacyControlActivity.s0, sparseIntArray);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f, 1073741824), View.MeasureSpec.makeMeasureSpec(this.h, 1073741824));
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (!z) {
+                float f = this.w;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.x = ofFloat;
+                    ofFloat.addUpdateListener(new ss7(this, (byte) 17));
+                    this.x.addListener(new qa8(this, (byte) 19));
+                    m00.o(1.5f, this.x);
+                    this.x.setDuration(350L);
+                    this.x.start();
+                }
+            }
+        }
     }
 }

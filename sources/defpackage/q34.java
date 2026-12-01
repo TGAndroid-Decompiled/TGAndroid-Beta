@@ -1,76 +1,70 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.ViewGroup;
-import java.io.Serializable;
-public final class q34 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+public final class q34 implements Runnable {
+    public String a;
+    public int b;
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashMap f = new HashMap();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList(0);
+    public final ArrayList s = new ArrayList(0);
+    public final LongSparseArray w = new LongSparseArray(0);
+    public final r34 x;
 
-    public q34(ala alaVar, int i, dka dkaVar) {
-        this.a = (byte) 3;
-        this.c = alaVar;
-        this.b = i;
-        this.d = dkaVar;
+    public q34(r34 r34Var) {
+        this.x = r34Var;
+    }
+
+    public final void a(Runnable runnable, boolean z) {
+        String str;
+        String[] G0 = gl.G0();
+        if (G0.length == 0) {
+            str = "";
+        } else {
+            str = G0[0];
+        }
+        nv6.d0(this.x.R.d1).c2(false, str, this.a, new b62(this, z, runnable, (byte) 1), z);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
-        byte b = this.a;
-        Object obj = this.d;
-        int i = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                s34 s34Var = (s34) obj2;
-                float[] fArr = (float[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                for (int i2 = 0; i2 < 3; i2++) {
-                    float[] fArr2 = s34Var.f;
-                    float f2 = fArr[i2];
-                    if (i2 == i) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    fArr2[i2] = hl.S1(f2, f, floatValue);
-                }
-                s34Var.a();
-                return;
-            case 1:
-                b16 b16Var = (b16) obj2;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b16Var.A1.a = fn2.f(floatValue2, ((Integer) obj).intValue(), i);
-                x06 x06Var = b16Var.S0;
-                if (x06Var != null) {
-                    x06Var.invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                h08 h08Var = (h08) obj2;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h08Var.q1.a = fn2.f(floatValue3, ((Integer) obj).intValue(), i);
-                d08 d08Var = h08Var.J0;
-                if (d08Var != null) {
-                    d08Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                ((ala) obj2).e.S1.put(i, (Float) valueAnimator.getAnimatedValue());
-                ((dka) obj).invalidate();
-                return;
+    public final void run() {
+        r34 r34Var = this.x;
+        w34 w34Var = r34Var.R;
+        if (TextUtils.isEmpty(r34Var.O)) {
+            yb9 adapter = w34Var.E0.getAdapter();
+            o34 o34Var = w34Var.z0;
+            if (adapter != o34Var) {
+                w34Var.E0.setAdapter(o34Var);
+            }
+            r34Var.f();
+            return;
         }
-    }
-
-    public q34(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.d = serializable;
+        int i = r34Var.N + 1;
+        r34Var.N = i;
         this.b = i;
+        this.a = r34Var.O;
+        r34Var.E = false;
+        this.c.clear();
+        this.d.clear();
+        this.e.clear();
+        this.f.clear();
+        this.h.clear();
+        this.r.clear();
+        this.s.clear();
+        this.w.clear();
+        w34Var.H0.d(true);
+        if ("premium".equalsIgnoreCase(this.a)) {
+            Utilities.B(new d14(this, (byte) 1), new p34(this, (byte) 1));
+        } else {
+            Utilities.B(new d14(this, (byte) 1), new p34(this, (byte) 2), new p34(this, (byte) 3), new p34(this, (byte) 4), new p34(this, (byte) 5), new p34(this, (byte) 6), new p34(this, (byte) 7));
+        }
     }
 }

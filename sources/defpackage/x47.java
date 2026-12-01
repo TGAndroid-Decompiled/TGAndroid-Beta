@@ -1,9 +1,6 @@
 package defpackage;
-
-import android.graphics.Point;
-import android.view.Display;
-public abstract class x47 {
-    public static void a(Display display, Point point) {
-        display.getRealSize(point);
+public final class x47 implements xt3 {
+    @Override
+    public final void a(qua quaVar, boolean z, float f, float f2) {
     }
 }

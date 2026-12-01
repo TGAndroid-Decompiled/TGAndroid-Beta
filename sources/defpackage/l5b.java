@@ -1,88 +1,79 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.tgnet.tl.TL_stats;
-public final class l5b {
-    public String A;
-    public boolean B;
-    public boolean C;
-    public String D;
-    public String E;
-    public String F;
-    public boolean G;
-    public boolean H;
-    public String a;
-    public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public String p;
-    public String q;
-    public boolean r;
-    public boolean s;
-    public String t;
-    public String u;
-    public String v;
-    public boolean w;
-    public boolean x;
-    public String y;
-    public String z;
+import java.util.ArrayList;
+public final class l5b implements Runnable {
+    public final byte a;
+    public final s6b b;
+    public final ArrayList c;
 
-    public static a3d a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
-        float abs;
+    public l5b(s6b s6bVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = s6bVar;
+        this.c = arrayList;
+    }
+
+    @Override
+    public final void run() {
         boolean z;
-        double d = tL_statsAbsValueAndPrev.current;
-        double d2 = tL_statsAbsValueAndPrev.previous;
-        int i = (int) (d - d2);
-        if (d2 == 0.0d) {
-            abs = 0.0f;
-        } else {
-            abs = Math.abs((i / ((float) d2)) * 100.0f);
-        }
-        String p0 = hl.p0((int) tL_statsAbsValueAndPrev.current, 0);
-        boolean z2 = true;
-        String str = "";
-        if (i != 0 && abs != 0.0f) {
-            int i2 = (int) abs;
-            if (abs == i2) {
-                Locale locale = Locale.ENGLISH;
-                if (i > 0) {
-                    str = "+";
+        byte b = this.a;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        s6b s6bVar = this.b;
+        switch (b) {
+            case 0:
+                tab tabVar = s6bVar.D0;
+                tabVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!tabVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
                 }
-                str = (str + hl.p0(i, 0)) + " (" + i2 + "%)";
-            } else {
-                Locale locale2 = Locale.ENGLISH;
-                if (i > 0) {
-                    str = "+";
+                if (!tabVar.q(0, arrayList, z)) {
+                    s6bVar.l0();
+                    s6bVar.q0();
+                    return;
                 }
-                str = String.format(locale2, "%s (%.1f%s)", str + hl.p0(i, 0), Float.valueOf(abs), "%");
-            }
+                return;
+            default:
+                ArrayList arrayList2 = s6bVar.w0;
+                ArrayList arrayList3 = s6bVar.v0;
+                s6bVar.A0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        z77 z77Var = (z77) arrayList.get(i3);
+                        int i4 = s6bVar.t0.get(z77Var.e1(), -1);
+                        if (i4 >= 0 && ((p6b) arrayList3.get(i4)).b() == z77Var.e1()) {
+                            ((p6b) arrayList3.get(i4)).b = z77Var;
+                        }
+                    }
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            p6b p6bVar = (p6b) arrayList3.get(i);
+                            if (p6bVar.b == null) {
+                                s6bVar.s0 = p6bVar.b();
+                            } else {
+                                arrayList2.add(p6bVar);
+                                i++;
+                            }
+                        }
+                    }
+                    s6bVar.q0();
+                    s6bVar.T.setItemAnimator(null);
+                    s6bVar.C0.e();
+                    return;
+                }
+                return;
         }
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
-            z2 = false;
-        }
-        Boolean valueOf = Boolean.valueOf(z);
-        Boolean valueOf2 = Boolean.valueOf(z2);
-        a3d a3dVar = new a3d((byte) 15, false);
-        a3dVar.b = p0;
-        a3dVar.c = str;
-        a3dVar.d = valueOf;
-        a3dVar.e = valueOf2;
-        return a3dVar;
     }
 }

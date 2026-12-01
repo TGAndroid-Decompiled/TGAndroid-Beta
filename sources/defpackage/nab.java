@@ -1,105 +1,264 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class nab {
-    public final int a;
-    public final vc b;
-    public final g35 c;
-    public int d;
-    public int e;
-    public final ll f;
-    public final ll g;
-    public boolean h;
-    public ue7 i;
-    public int j;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_stories;
+public final class nab extends tab {
+    public boolean C;
+    public boolean D;
+    public final String E;
+    public int F;
+    public final ArrayList G;
+    public final ArrayList H;
+    public int I;
 
-    public nab(View view) {
-        vc vcVar = new vc(view, (byte) 6);
-        this.a = wec.t0;
-        this.b = vcVar;
-        v43 v43Var = v43.h;
-        this.f = new ll(vcVar, 350L, v43Var);
-        this.g = new ll(vcVar, 350L, v43Var);
-        g35 g35Var = new g35();
-        this.c = g35Var;
-        g35Var.a = true;
-        g35Var.b = true;
-        b(false);
-        float O = hl.O(2.0f);
-        Paint paint = g35Var.c;
-        paint.setStrokeWidth(O);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public nab(int i, long j, String str, fab fabVar) {
+        super(i, j, 4, -1, fabVar);
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.I = 0;
+        this.E = str;
     }
 
-    public final Paint a(RectF rectF) {
-        int m;
-        int n;
-        int i = this.j;
-        int i2 = vsb.b;
-        ll llVar = this.g;
-        ll llVar2 = this.f;
-        if (i != i2) {
-            this.j = i2;
-            try {
-                if (this.h) {
-                    m = xrb.w0(null, xrb.Yk, false);
-                    n = xrb.w0(null, xrb.Zk, false);
-                } else {
-                    ue7 ue7Var = this.i;
-                    if (ue7Var != null) {
-                        m = ue7Var.m(xrb.I.o());
-                        n = this.i.n(xrb.I.o());
-                    }
-                }
-                if (m != this.d || n != this.e) {
-                    this.d = m;
-                    this.e = n;
-                    llVar2.a(m, true);
-                    llVar.a(n, true);
-                }
-            } catch (Exception e) {
-                ed4.g(e, true);
+    @Override
+    public final void C(ArrayList arrayList, boolean z) {
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        TL_bots.reorderPreviewMedias reorderpreviewmedias = new TL_bots.reorderPreviewMedias();
+        int i = this.c;
+        reorderpreviewmedias.bot = fg7.s1(i).o1(this.d);
+        reorderpreviewmedias.lang_code = this.E;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Integer num = (Integer) obj;
+            z77 f = f(num.intValue());
+            if (f != null) {
+                reorderpreviewmedias.order.add(fg7.n5(f.l.media));
+                arrayList2.add(f);
+                arrayList3.add(num);
             }
         }
-        int a = llVar2.a(this.d, false);
-        int a2 = llVar.a(this.e, false);
-        g35 g35Var = this.c;
-        g35Var.d(a, a2, 0, 0);
-        g35Var.b(rectF.left, rectF.top, rectF.right, rectF.bottom);
-        return g35Var.c;
+        ConnectionsManager.getInstance(i).sendRequest(reorderpreviewmedias, null);
+        ArrayList arrayList4 = this.H;
+        if (arrayList4.isEmpty()) {
+            arrayList4.add(new ArrayList());
+        }
+        ((ArrayList) arrayList4.get(0)).clear();
+        ((ArrayList) arrayList4.get(0)).addAll(arrayList3);
+        ArrayList arrayList5 = this.i;
+        arrayList5.clear();
+        arrayList5.addAll(arrayList2);
     }
 
-    public final void b(boolean z) {
-        this.h = true;
-        this.i = null;
-        this.j = vsb.b;
-        d(xrb.w0(null, xrb.Yk, false), xrb.w0(null, xrb.Zk, false), z);
+    public final void F(ArrayList arrayList) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.i;
+            if (i >= arrayList2.size()) {
+                break;
+            }
+            z77 z77Var = (z77) arrayList2.get(i);
+            int i2 = 0;
+            while (true) {
+                if (i2 >= arrayList.size()) {
+                    break;
+                } else if (fg7.s0(z77Var.l.media, (TLRPC.MessageMedia) arrayList.get(i2))) {
+                    arrayList2.remove(i);
+                    ArrayList arrayList3 = this.H;
+                    if (!arrayList3.isEmpty() && z77Var.e1() < ((ArrayList) arrayList3.get(0)).size()) {
+                        ((ArrayList) arrayList3.get(0)).remove(z77Var.e1());
+                    }
+                    i--;
+                } else {
+                    i2++;
+                }
+            }
+            i++;
+        }
+        TL_bots.deletePreviewMedia deletepreviewmedia = new TL_bots.deletePreviewMedia();
+        int i3 = this.c;
+        deletepreviewmedia.bot = fg7.s1(i3).o1(this.d);
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            deletepreviewmedia.media.add(fg7.n5((TLRPC.MessageMedia) arrayList.get(i4)));
+        }
+        ConnectionsManager.getInstance(i3).sendRequest(deletepreviewmedia, null);
+        qab qabVar = this.q;
+        gl.r(qabVar);
+        gl.d3(qabVar);
     }
 
-    public final void c(ue7 ue7Var, boolean z) {
-        this.i = ue7Var;
-        this.j = vsb.b;
-        if (ue7Var != null) {
-            this.h = false;
-            d(ue7Var.m(xrb.I.o()), ue7Var.n(xrb.I.o()), z);
-            return;
+    public final void G(TLRPC.InputMedia inputMedia, TL_bots.botPreviewMedia botpreviewmedia) {
+        ArrayList arrayList;
+        z77 z77Var;
+        int e1;
+        TL_stories.StoryItem storyItem;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.Document document;
+        int i = 0;
+        while (true) {
+            arrayList = this.i;
+            if (i < arrayList.size()) {
+                z77Var = (z77) arrayList.get(i);
+                if (inputMedia != null && (storyItem = z77Var.l) != null && (messageMedia = storyItem.media) != null) {
+                    if (inputMedia instanceof TLRPC.TL_inputMediaPhoto) {
+                        TLRPC.Photo photo = messageMedia.photo;
+                        if (photo != null && photo.id == ((TLRPC.TL_inputMediaPhoto) inputMedia).id.id) {
+                            break;
+                        }
+                    } else if ((inputMedia instanceof TLRPC.TL_inputMediaDocument) && (document = messageMedia.document) != null && document.id == ((TLRPC.TL_inputMediaDocument) inputMedia).id.id) {
+                        break;
+                    }
+                }
+                i++;
+            } else {
+                z77Var = null;
+                i = 0;
+                break;
+            }
         }
-        b(z);
+        ArrayList arrayList2 = this.H;
+        if (z77Var != null) {
+            arrayList.remove(z77Var);
+            if (arrayList2.isEmpty()) {
+                arrayList2.add(new ArrayList());
+            }
+            if (i > 0 && i < ((ArrayList) arrayList2.get(0)).size()) {
+                ((ArrayList) arrayList2.get(0)).remove(i);
+            }
+        }
+        mab mabVar = new mab(this, this.d, botpreviewmedia);
+        z77 z77Var2 = new z77(this.c, mabVar);
+        TLRPC.Message message = z77Var2.k;
+        if (z77Var == null) {
+            e1 = this.I;
+            this.I = e1 + 1;
+        } else {
+            e1 = z77Var.e1();
+        }
+        message.id = e1;
+        mabVar.id = e1;
+        z77Var2.j = this;
+        z77Var2.r0(false);
+        if (arrayList2.isEmpty()) {
+            arrayList2.add(new ArrayList());
+        }
+        ((ArrayList) arrayList2.get(0)).add(i, Integer.valueOf(z77Var2.e1()));
+        arrayList.add(i, z77Var2);
+        qab qabVar = this.q;
+        gl.r(qabVar);
+        gl.d3(qabVar);
     }
 
-    public final void d(int i, int i2, boolean z) {
-        this.d = i;
-        this.e = i2;
-        if (!z) {
-            this.f.a(i, true);
-            this.g.a(i2, true);
+    public final boolean H(Runnable runnable) {
+        TL_bots.getPreviewMedias getpreviewmedias;
+        if (!this.C && !this.D) {
+            long j = this.d;
+            String str = this.E;
+            int i = this.c;
+            if (str != null) {
+                TL_bots.getPreviewInfo getpreviewinfo = new TL_bots.getPreviewInfo();
+                getpreviewinfo.bot = fg7.s1(i).o1(j);
+                getpreviewinfo.lang_code = str;
+                getpreviewmedias = getpreviewinfo;
+            } else {
+                TL_bots.getPreviewMedias getpreviewmedias2 = new TL_bots.getPreviewMedias();
+                getpreviewmedias2.bot = fg7.s1(i).o1(j);
+                getpreviewmedias = getpreviewmedias2;
+            }
+            this.C = true;
+            this.F = ConnectionsManager.getInstance(i).sendRequest(getpreviewmedias, new cxa(this, runnable, (byte) 9));
+            return true;
         }
-        vc vcVar = this.b;
-        if (vcVar != null) {
-            vcVar.run();
+        return false;
+    }
+
+    public final void I(TL_bots.botPreviewMedia botpreviewmedia) {
+        mab mabVar = new mab(this, this.d, botpreviewmedia);
+        z77 z77Var = new z77(this.c, mabVar);
+        TLRPC.Message message = z77Var.k;
+        int i = this.I;
+        this.I = i + 1;
+        message.id = i;
+        mabVar.id = i;
+        z77Var.j = this;
+        z77Var.r0(false);
+        ArrayList arrayList = this.H;
+        if (arrayList.isEmpty()) {
+            arrayList.add(new ArrayList());
         }
+        ((ArrayList) arrayList.get(0)).add(0, Integer.valueOf(z77Var.e1()));
+        this.i.add(0, z77Var);
+        qab qabVar = this.q;
+        gl.r(qabVar);
+        gl.d3(qabVar);
+    }
+
+    @Override
+    public final z77 f(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.i;
+            if (i2 < arrayList.size()) {
+                if (((z77) arrayList.get(i2)).e1() == i) {
+                    return (z77) arrayList.get(i2);
+                }
+                i2++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    @Override
+    public final int g() {
+        return this.i.size();
+    }
+
+    @Override
+    public final ArrayList h() {
+        return this.H;
+    }
+
+    @Override
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override
+    public final boolean k() {
+        return this.C;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final boolean q(int i, List list, boolean z) {
+        return H(null);
+    }
+
+    @Override
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void x() {
     }
 }

@@ -1,44 +1,29 @@
 package defpackage;
-public final class bxc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+public final class bxc implements Runnable {
+    public final byte a;
+    public final fxc b;
 
-    public bxc(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+    public bxc(fxc fxcVar, byte b) {
+        this.a = b;
+        this.b = fxcVar;
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
-    }
-
-    public final boolean b(float f) {
-        boolean z;
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = this.a;
-            float f4 = ((((f3 - this.b) * (-this.d)) - (sqrt * f2)) * min) + f2;
-            this.c = f4;
-            this.a = (f4 * min) + f3;
-            f -= min;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        fxc fxcVar = this.b;
+        switch (b) {
+            case 0:
+                fxcVar.i();
+                return;
+            default:
+                Runnable runnable = fxcVar.d0;
+                fxcVar.d0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-        if (Math.abs(this.a - this.b) <= 0.002f && Math.abs(this.c) <= 0.02f) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            a(this.b);
-        }
-        return z;
     }
 }

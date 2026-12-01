@@ -1,56 +1,46 @@
 package defpackage;
+public final class jed extends ked {
+    public final transient int r;
+    public final transient int s;
+    public final ked w;
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class jed {
-    public static final rg6 a = new rg6("MetadataUtils", null);
-    public static final String[] b;
-    public static final String c;
-
-    static {
-        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
-        b = strArr;
-        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
+    public jed(ked kedVar, int i, int i2) {
+        super((byte) 1);
+        this.w = kedVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static java.util.Calendar a(java.lang.String r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jed.a(java.lang.String):java.util.Calendar");
+    @Override
+    public final Object get(int i) {
+        j9f.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    public static JSONArray b(ArrayList arrayList) {
-        arrayList.getClass();
-        JSONArray jSONArray = new JSONArray();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            z1d z1dVar = (z1d) obj;
-            z1dVar.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", z1dVar.b.toString());
-                jSONObject.put("width", z1dVar.c);
-                jSONObject.put("height", z1dVar.d);
-            } catch (JSONException unused) {
-            }
-            jSONArray.put(jSONObject);
-        }
-        return jSONArray;
+    @Override
+    public final int m() {
+        return this.w.n() + this.r + this.s;
     }
 
-    public static void c(ArrayList arrayList, JSONArray jSONArray) {
-        try {
-            arrayList.clear();
-            for (int i = 0; i < jSONArray.length(); i++) {
-                try {
-                    arrayList.add(new z1d(jSONArray.getJSONObject(i)));
-                } catch (IllegalArgumentException unused) {
-                }
-            }
-        } catch (JSONException unused2) {
-        }
+    @Override
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final ked subList(int i, int i2) {
+        j9f.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

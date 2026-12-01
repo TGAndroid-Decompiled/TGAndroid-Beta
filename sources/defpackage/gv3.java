@@ -2,129 +2,86 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.widget.TextView;
-public final class gv3 extends nta {
-    public final s86 V;
-    public w86 W;
-    public boolean a0;
-    public boolean b0;
-    public boolean c0;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+public final class gv3 extends fv3 {
+    public final int f2;
+    public final vsb g2;
+    public final boolean h2;
+    public final hv3 i2;
 
-    public gv3(Context context) {
-        super(null, context, true);
-        this.V = new s86(this);
+    public gv3(hv3 hv3Var, Context context, vsb vsbVar, int i, vsb vsbVar2, boolean z) {
+        super(context, vsbVar);
+        this.i2 = hv3Var;
+        this.f2 = i;
+        this.g2 = vsbVar2;
+        this.h2 = z;
     }
 
     @Override
-    public final ClickableSpan a(int i, int i2) {
-        Layout layout = getLayout();
-        if (layout == null) {
-            return null;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        hv3 hv3Var = this.i2;
+        gn gnVar = hv3Var.y;
+        kl klVar = hv3Var.w;
+        if (hv3Var.x <= 0) {
+            i = zsb.p7;
+        } else {
+            i = zsb.P5;
         }
-        int paddingLeft = i - getPaddingLeft();
-        int paddingTop = i2 - getPaddingTop();
-        int lineForVertical = layout.getLineForVertical(paddingTop);
-        float f = paddingLeft;
-        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-        float lineLeft = getLayout().getLineLeft(lineForVertical);
-        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
-            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-            if (clickableSpanArr.length != 0 && !hl.B1()) {
-                return clickableSpanArr[0];
-            }
+        gnVar.u(klVar.a(zsb.v0(i, this.g2), false));
+        int min = Math.min(gl.M(52.0f), getHeight());
+        gnVar.setBounds(getScrollX(), getHeight() - min, gl.M(42.0f) + ((getWidth() + getScrollX()) - getPaddingRight()), getHeight());
+        gnVar.draw(canvas);
+    }
+
+    @Override
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (!this.h2 || menu.findItem(2131296493) != null) {
+            return;
         }
-        return null;
+        menu.removeItem(16908341);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131753656, null));
+        spannableStringBuilder.setSpan(new zcc(gl.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131748833, null));
+        spannableStringBuilder2.setSpan(new zcc(gl.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ue6.M0(2131744082, null));
+        ?? obj = new Object();
+        obj.a |= 8;
+        spannableStringBuilder3.setSpan(new srb(obj, 0), 0, spannableStringBuilder3.length(), 33);
+        menu.add(2131296498, 2131296511, 8, spannableStringBuilder3);
+        menu.add(2131296498, 2131296505, 9, ue6.M0(2131746056, null));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float paddingLeft;
         canvas.save();
-        if (!this.a0) {
-            float f = 0.0f;
-            if (this.b0) {
-                paddingLeft = 0.0f;
-            } else {
-                paddingLeft = getPaddingLeft();
-            }
-            if (!this.c0) {
-                f = getPaddingTop();
-            }
-            canvas.translate(paddingLeft, f);
-        }
-        if (this.V.g(canvas)) {
-            invalidate();
-        }
-        canvas.restore();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
         super.onDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        CharacterStyle characterStyle;
-        s86 s86Var = this.V;
-        if (s86Var != null) {
-            Layout layout = getLayout();
-            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
-            if (a != null && motionEvent.getAction() == 0) {
-                w86 w86Var = new w86(a, null, motionEvent.getX(), motionEvent.getY(), 0);
-                this.W = w86Var;
-                s86Var.a(w86Var, null);
-                SpannableString spannableString = new SpannableString(layout.getText());
-                int spanStart = spannableString.getSpanStart(this.W.i);
-                int spanEnd = spannableString.getSpanEnd(this.W.i);
-                l86 b = this.W.b();
-                b.d(layout, spanStart, getPaddingTop());
-                layout.getSelectionPath(spanStart, spanEnd, b);
-                hl.e3(new wm3(this, w86Var, a, (byte) 3), ViewConfiguration.getLongPressTimeout());
-                return true;
-            }
-            if (motionEvent.getAction() == 1) {
-                s86Var.e(true);
-                w86 w86Var2 = this.W;
-                if (w86Var2 != null && (characterStyle = w86Var2.i) == a) {
-                    if (characterStyle != null) {
-                        ((ClickableSpan) characterStyle).onClick(this);
-                    }
-                    this.W = null;
-                    return true;
-                }
-                this.W = null;
-            }
-            if (motionEvent.getAction() == 3) {
-                s86Var.e(true);
-                this.W = null;
-            }
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        hv3 hv3Var = this.i2;
+        gn gnVar = hv3Var.y;
+        if (gnVar != null && this.f2 > 0) {
+            gnVar.a();
+            hv3Var.c();
         }
-        if (this.W != null || super.onTouchEvent(motionEvent)) {
-            return true;
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.i2.y && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        return false;
-    }
-
-    @Override
-    public void setDisablePaddingsOffset(boolean z) {
-        this.a0 = z;
-    }
-
-    @Override
-    public void setDisablePaddingsOffsetX(boolean z) {
-        this.b0 = z;
-    }
-
-    @Override
-    public void setDisablePaddingsOffsetY(boolean z) {
-        this.c0 = z;
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+        return true;
     }
 }

@@ -1,93 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class oo2 extends zbc {
-    public static final int b = 0;
+import org.telegram.tgnet.tl.TL_communities;
+public final class oo2 implements ihc {
+    public final byte a;
+    public final to2 b;
 
-    static {
-        zbc.h(new zbc());
+    public oo2(to2 to2Var, byte b) {
+        this.a = b;
+        this.b = to2Var;
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+    public final void a(Object obj, Object obj2) {
+        String M0;
         int i;
-        String p0;
-        po2 po2Var = (po2) view;
-        no2 no2Var = (no2) accVar.H;
-        TLRPC.User user = no2Var.b;
-        long j = no2Var.a;
-        boolean z2 = no2Var.c;
-        boolean z3 = !accVar.j;
-        int i2 = po2.I;
-        TextView textView = po2Var.d;
-        po2Var.F = (mo2) accVar.I;
-        po2Var.G = j;
-        po2Var.H = user.id;
-        int i3 = po2Var.b;
-        TLRPC.Chat M0 = ef7.s1(i3).M0(Long.valueOf(-j));
-        TLRPC.User X1 = ef7.s1(i3).X1(Long.valueOf(j));
-        po2Var.f.setText(ig3.k(wec.t0, j));
-        TextView textView2 = po2Var.h;
-        if (X1 != null) {
-            i = 2131751855;
-        } else if (gd2.V(M0)) {
-            i = 2131751854;
-        } else {
-            i = 2131751853;
+        byte b = this.a;
+        to2 to2Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                lec lecVar = (lec) obj2;
+                arrayList.add(cdc.l(0, to2Var.h));
+                cdc c = cdc.c(1, 2131232184, ue6.M0(2131751896, null));
+                c.r = true;
+                arrayList.add(c);
+                arrayList.add(cdc.E(2, gl.M(14.0f)));
+                ArrayList arrayList2 = to2Var.n;
+                if (arrayList2 != null && !arrayList2.isEmpty()) {
+                    arrayList.add(cdc.t(3, ue6.M0(2131751926, null)));
+                    ArrayList arrayList3 = to2Var.n;
+                    int size = arrayList3.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj3 = arrayList3.get(i2);
+                        i2++;
+                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                        TLRPC.ChatFull N0 = to2Var.getMessagesController().N0(chat.id);
+                        cdc w = cdc.w(chat);
+                        long j = chat.id;
+                        w.d = (int) (j ^ (j >>> 32));
+                        if (N0 != null) {
+                            ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
+                            if (arrayList4 != null) {
+                                i = arrayList4.size();
+                            } else {
+                                i = 0;
+                            }
+                            M0 = ue6.G(i, "Chats", new Object[0]);
+                        } else {
+                            M0 = ue6.M0(2131748525, null);
+                        }
+                        w.n = M0;
+                        arrayList.add(w);
+                    }
+                    return;
+                }
+                return;
+            default:
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    p31.b0(to2Var).g0(tL_error, false);
+                    return;
+                } else {
+                    jq2.d(0, to2Var.b, to2Var);
+                    return;
+                }
         }
-        textView2.setText(hl.N2(xd6.a0(null, null, i, ig3.t(user)), xrb.Zl, null, new kc((byte) 10), false));
-        if (X1 != null) {
-            textView.setVisibility(8);
-        } else if (M0 != null && M0.participants_count > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
-            spannableStringBuilder.setSpan(po2Var.s, 0, 1, 33);
-            long j2 = M0.participants_count;
-            if (j2 < 1000000) {
-                p0 = xd6.E(j2, ',');
-            } else {
-                p0 = hl.p0((int) j2, 1000000);
-            }
-            spannableStringBuilder.append((CharSequence) p0);
-            textView.setText(spannableStringBuilder);
-            textView.setVisibility(0);
-        } else {
-            textView.setVisibility(8);
-        }
-        TextView textView3 = po2Var.n;
-        if (z2) {
-            textView3.setVisibility(0);
-        } else {
-            textView3.setVisibility(8);
-        }
-        po2Var.y = z3;
-        de0 de0Var = po2Var.c;
-        if (X1 != null) {
-            de0Var.g(X1, new rb0(0, X1));
-        } else {
-            de0Var.g(M0, new rb0(M0));
-        }
-        po2Var.e.g(user, new rb0(0, user));
-    }
-
-    @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        po2 po2Var = new po2(i, trbVar, context);
-        po2Var.setLayoutParams(new gb9(-1, -2));
-        po2Var.setClickable(false);
-        return po2Var;
-    }
-
-    @Override
-    public final boolean e(acc accVar, acc accVar2) {
-        no2 no2Var = (no2) accVar.H;
-        no2 no2Var2 = (no2) accVar2.H;
-        if (no2Var.a == no2Var2.a && ig3.d(no2Var.b) == ig3.d(no2Var2.b)) {
-            return true;
-        }
-        return false;
     }
 }

@@ -3,86 +3,124 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-public final class hk9 extends rqa {
-    public boolean m0;
-    public final Paint n0;
-    private final Path o0;
-    public final RectF p0;
-    public final nk9 q0;
+import android.text.Layout;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.AnimatedArrowDrawable;
+public final class hk9 extends FrameLayout implements ssb, arb {
+    public final vsb a;
+    public final ev8 b;
+    public final AnimatedArrowDrawable c;
+    public final tk9 d;
+    public final Paint e;
+    public xk0 f;
+    public nm9 h;
+    public boolean n;
 
-    public hk9(nk9 nk9Var, Context context) {
-        super(context, null);
-        this.q0 = nk9Var;
-        this.n0 = new Paint(1);
-        this.o0 = new Path();
-        this.p0 = new RectF();
+    public hk9(Context context, vsb vsbVar) {
+        super(context);
+        this.e = new Paint();
+        this.a = vsbVar;
+        setClipToPadding(false);
+        setWillNotDraw(false);
+        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(zsb.v0(zsb.ul, vsbVar));
+        this.c = animatedArrowDrawable;
+        animatedArrowDrawable.setCallback(new in(this, (byte) 9));
+        ev8 ev8Var = new ev8((byte) 1, context, this);
+        this.b = ev8Var;
+        ev8Var.setOnClickListener(new ds8(this, (byte) 9));
+        addView(ev8Var, rxe.e(53, -1, 51));
+        tk9 tk9Var = new tk9(context, vsbVar);
+        this.d = tk9Var;
+        tk9Var.setAllowNewlines(false);
+        tk9Var.setTextSize(1, sja.S0);
+        tk9Var.setHint(ue6.M0(2131754003, null));
+        tk9Var.setPadding(0, gl.M(14.0f), 0, gl.M(12.66f));
+        tk9Var.setListener(new ek9(this));
+        tk9Var.setDelegate(new cg9(this, (byte) 2));
+        addView(tk9Var, rxe.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
+        updateColors();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(zsb.ul));
+        hashSet.add(Integer.valueOf(zsb.wl));
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        nk9 nk9Var = this.q0;
-        Rect rect = nk9Var.x;
-        int p1 = xrb.p1(nk9Var.J, nk9Var.getThemedColor(xrb.d6));
-        Paint paint = this.n0;
-        paint.setColor(p1);
-        if (nk9Var.F && nk9Var.y != null) {
-            RectF rectF = this.p0;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            rectF.inset(-hl.M(7.0f), -hl.M(7.0f));
-            float S1 = hl.S1(hl.O(22.0f), 0.0f, nk9Var.J);
-            hl.W1(nk9Var.J, nk9Var.E, rectF, rectF);
-            rect.set(nk9Var.y.getBounds());
-            nk9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            nk9Var.y.s(S1);
-            nk9Var.y.setAlpha((int) ((1.0f - nk9Var.J) * 255.0f));
-            nk9Var.y.draw(canvas);
-            nk9Var.y.setBounds(rect);
-            rectF.inset(hl.M(7.0f), hl.M(7.0f));
-            canvas.drawRoundRect(rectF, S1, S1, paint);
-            if (nk9Var.w != null) {
+        brb brbVar;
+        nm9 nm9Var = this.h;
+        if (nm9Var != null) {
+            brbVar = nm9Var.a.getTextSelectionHelper();
+        } else {
+            brbVar = null;
+        }
+        if (brbVar != null) {
+            tk9 tk9Var = this.d;
+            if (tk9Var.getLayout() != null) {
                 canvas.save();
-                canvas.translate(hl.V1(nk9Var.J, nk9Var.H[0], nk9Var.I[0]), hl.V1(nk9Var.J, nk9Var.H[1], nk9Var.I[1]));
-                canvas.saveLayerAlpha(0.0f, 0.0f, nk9Var.w.getWidth(), nk9Var.w.getHeight(), (int) ((1.0f - nk9Var.J) * 255.0f), 31);
-                nk9Var.w.draw(canvas);
-                canvas.restore();
-                canvas.restore();
-                canvas.save();
-                canvas.translate(hl.S1(rectF.right, (nk9Var.z0.getX() + (nk9Var.b0.getX() + (nk9Var.a0.getX() + nk9Var.Z.getX()))) + nk9Var.z0.getWidth(), nk9Var.J) - nk9Var.w.p2.getWidth(), hl.S1(rectF.bottom, (nk9Var.z0.getY() + (nk9Var.b0.getY() + (nk9Var.a0.getY() + nk9Var.Z.getY()))) + nk9Var.z0.getHeight(), nk9Var.J) - nk9Var.w.p2.getHeight());
-                canvas.saveLayerAlpha(-hl.M(6.0f), -hl.M(6.0f), nk9Var.w.p2.getWidth(), nk9Var.w.p2.getHeight(), (int) ((1.0f - nk9Var.J) * 255.0f), 31);
-                nk9Var.w.p2.draw(canvas);
-                canvas.restore();
+                canvas.translate(tk9Var.getPaddingLeft() + tk9Var.getLeft(), tk9Var.getPaddingTop() + tk9Var.getTop());
+                brbVar.Y(canvas, this, 0);
                 canvas.restore();
             }
-            canvas.save();
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
         }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         super.dispatchDraw(canvas);
     }
 
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        int action = keyEvent.getAction();
-        nk9 nk9Var = this.q0;
-        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
-            if (nk9Var.r0()) {
-                ls2.u(null, 2131745722, new e31(nk9Var.Y, nk9Var.getResourceProvider()), 2131623990, 36);
-                return true;
-            }
-        } else if (!nk9Var.Q.g3(keyEvent)) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        return true;
+    public tk9 getEditText() {
+        return this.d;
+    }
+
+    public xk0 getRow() {
+        return this.f;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hk9.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    public final void k(ArrayList arrayList) {
+        tk9 tk9Var = this.d;
+        Layout layout = tk9Var.getLayout();
+        if (layout == null) {
+            return;
+        }
+        arrayList.add(new fk9(this, layout, tk9Var.getPaddingLeft() + tk9Var.getLeft(), tk9Var.getPaddingTop() + tk9Var.getTop()));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        xk0 xk0Var = this.f;
+        if (xk0Var != null) {
+            TL_iv.PageBlock pageBlock = xk0Var.b;
+            if ((pageBlock instanceof TL_iv.pageBlockDetails) && ((TL_iv.pageBlockDetails) pageBlock).open) {
+                return;
+            }
+        }
+        int measuredHeight = getMeasuredHeight();
+        canvas.drawRect(0.0f, measuredHeight - 1, getMeasuredWidth(), measuredHeight, this.e);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setLocked(boolean z) {
+        this.d.setLocked(z);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.d.updateColors();
+        int i = zsb.ul;
+        vsb vsbVar = this.a;
+        int v0 = zsb.v0(i, vsbVar);
+        AnimatedArrowDrawable animatedArrowDrawable = this.c;
+        animatedArrowDrawable.a.setColor(v0);
+        animatedArrowDrawable.invalidateSelf();
+        this.e.setColor(zsb.v0(zsb.wl, vsbVar));
     }
 }

@@ -1,22 +1,24 @@
 package defpackage;
+public final class ee5 implements cnc {
+    public final fb5 a;
 
-import android.app.Activity;
-public final class ee5 extends s66 {
-    public final fe5 S2;
-
-    public ee5(fe5 fe5Var, fe5 fe5Var2, Activity activity, int i, int i2, trb trbVar) {
-        super(i, i2, trbVar, activity, fe5Var2);
-        this.S2 = fe5Var;
+    public ee5(fb5 fb5Var) {
+        this.a = fb5Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.S2.C0 = false;
+    public final void b(float f, int i, int i2) {
+        fb5 fb5Var = this.a;
+        fb5Var.m1 = i;
+        fb5Var.l1 = f;
+        fb5Var.y0();
     }
 
     @Override
-    public final void w() {
-        this.S2.C0 = false;
+    public final void a(int i) {
+    }
+
+    @Override
+    public final void c(int i) {
     }
 }

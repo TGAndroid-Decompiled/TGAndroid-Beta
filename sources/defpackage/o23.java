@@ -1,70 +1,53 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-public abstract class o23 {
-    public Object a;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+public final class o23 implements Runnable {
+    public final byte a;
+    public final l33 b;
 
-    public o23(byte b) {
+    public o23(l33 l33Var, byte b) {
+        this.a = b;
+        this.b = l33Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        l33 l33Var = this.b;
         switch (b) {
+            case 0:
+                l33Var.a(new y13((CharSequence) null, (byte) 2));
+                return;
+            case 1:
+                l33Var.a(new y13((CharSequence) null, (byte) 2));
+                return;
             case 2:
-                this.a = new Object();
+                CredentialProviderPlayServicesImpl.$r8$lambda$33t67ADGbdHQ3I8DmDG2pssxk8c(l33Var);
                 return;
             case 3:
-            default:
-                this.a = new LinkedHashMap();
+                CredentialProviderPlayServicesImpl.m0$r8$lambda$AHEPAGD45gIS5fVQxoF8ULIdY(l33Var);
                 return;
             case 4:
-                this.a = new HashMap();
+                CredentialProviderPlayServicesImpl.m1$r8$lambda$CzTvhVIglA1BRk85Mc5RmIPn9A(l33Var);
+                return;
+            case 5:
+                CredentialProviderPlayServicesImpl.$r8$lambda$5b_NZniORttBMkbFQZx_nT7Z9tM(l33Var);
+                return;
+            case 6:
+                CredentialProviderPlayServicesImpl.m2$r8$lambda$VaWGKHMq8i7ItapkClFK107fk(l33Var);
+                return;
+            case 7:
+                CredentialProviderPlayServicesImpl.$r8$lambda$DfT1zIu2fR0eiSNwtnuBSJy7kq8(l33Var);
+                return;
+            case 8:
+                CredentialProviderPlayServicesImpl.$r8$lambda$4jXvrTRoERmCISXRfwXYkLdVeEA(l33Var);
+                return;
+            case 9:
+                l33Var.a(new lx4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                return;
+            default:
+                l33Var.a(new lx4("No provider data returned.", (byte) 2));
                 return;
         }
-    }
-
-    public abstract Object a(Object obj);
-
-    public Object b(n23 n23Var) {
-        return null;
-    }
-
-    public final Object c(Object obj) {
-        synchronized (((HashMap) this.a)) {
-            if (((HashMap) this.a).containsKey(obj)) {
-                return ((HashMap) this.a).get(obj);
-            }
-            Object a = a(obj);
-            ((HashMap) this.a).put(obj, a);
-            return a;
-        }
-    }
-
-    public void d() {
-        synchronized (this.a) {
-        }
-    }
-
-    public final void e() {
-        synchronized (this) {
-        }
-    }
-
-    public final void f() {
-        synchronized (this) {
-        }
-        e();
-    }
-
-    public final void g() {
-        synchronized (this) {
-        }
-    }
-
-    public o23(String str, Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
-
-    public o23(f3d f3dVar, String str, sh5 sh5Var) {
-        this.a = f3dVar;
     }
 }

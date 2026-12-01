@@ -1,102 +1,226 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.ui.o;
-public final class kv extends View implements qrb {
-    public final byte a = 0;
-    public Object b;
-    public Drawable c;
+import android.widget.LinearLayout;
+import org.telegram.messenger.Intro;
+public final class kv implements cnc {
+    public final byte a;
+    public final Object b;
 
-    public kv(Activity activity, al5 al5Var) {
-        super(activity);
-        this.b = al5Var;
-        jn2 jn2Var = new jn2(new ColorDrawable(xrb.w0(null, xrb.Hl, false)), xrb.V0(activity, 2131231236, -16777216));
-        this.c = jn2Var;
-        jn2Var.x = true;
-        setBackgroundDrawable(jn2Var);
-        setImportantForAccessibility(2);
+    public kv(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        switch (this.a) {
+    public final void a(int i) {
+        boolean z;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                hashSet.add(Integer.valueOf(xrb.Hl));
+                ov ovVar = (ov) obj;
+                ovVar.x = i;
+                ovVar.d.invalidate();
                 return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
             case 1:
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, (Paint) this.b);
-                mo8.d().f(-hl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - hl.M(2.0f), mo8.d().e());
-                float M = hl.M(18.0f) / 2.0f;
-                Drawable drawable = this.c;
-                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
-                drawable.draw(canvas);
+                ((yu5) obj).I = i;
+                return;
+            case 2:
+                cz7 cz7Var = (cz7) obj;
+                LinearLayout linearLayout = cz7Var.d;
+                cnc cncVar = cz7Var.c;
+                if (cncVar != null) {
+                    cncVar.a(i);
+                }
+                for (int i2 = 0; i2 < linearLayout.getChildCount(); i2++) {
+                    View childAt = linearLayout.getChildAt(i2);
+                    if (i2 == i) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    childAt.setSelected(z);
+                }
+                return;
+            case 3:
+            case 4:
                 return;
             default:
-                super.onDraw(canvas);
+                ((pvb) obj).c0.invalidate();
                 return;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
+    public final void b(float f, int i, int i2) {
+        LinearLayout linearLayout;
+        int i3;
+        int i4;
+        float f2;
+        int i5;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), hl.M(12.0f));
-                int i3 = xrb.Hl;
-                ((o) ((al5) this.b)).getClass();
-                xrb.z1((jn2) this.c, xrb.u0(i3), false);
+                ov ovVar = (ov) obj;
+                float measuredWidth = ovVar.b.getMeasuredWidth();
+                if (measuredWidth != 0.0f) {
+                    ovVar.w = m00.c(ovVar.x, measuredWidth, (i * measuredWidth) + i2, measuredWidth);
+                    ovVar.d.invalidate();
+                    return;
+                }
                 return;
-            default:
-                super.onMeasure(i, i2);
+            case 1:
+                yu5 yu5Var = (yu5) obj;
+                kx0 kx0Var = yu5Var.e;
+                kx0Var.b = f;
+                kx0Var.c = i;
+                kx0Var.invalidate();
+                float measuredWidth2 = yu5Var.d.getMeasuredWidth();
+                if (measuredWidth2 != 0.0f) {
+                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (yu5Var.I * measuredWidth2)) / measuredWidth2);
+                    return;
+                }
                 return;
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        switch (this.a) {
-            case 0:
-                try {
-                    jn2 jn2Var = (jn2) this.c;
-                    if (jn2Var != null && ((al5) this.b) != null) {
-                        xrb.z1(jn2Var, xrb.w0(null, xrb.Hl, false), false);
-                        invalidate();
+            case 2:
+                cz7 cz7Var = (cz7) obj;
+                cz7Var.h = i;
+                cz7Var.n = f;
+                if (cz7Var.d.getChildAt(i) != null) {
+                    cz7Var.d(i, (int) (linearLayout.getChildAt(i).getWidth() * f));
+                    cz7Var.invalidate();
+                    cnc cncVar = cz7Var.c;
+                    if (cncVar != null) {
+                        cncVar.b(f, i, i2);
                         return;
                     }
                     return;
-                } catch (Exception e) {
-                    ed4.g(e, true);
+                }
+                return;
+            case 3:
+                lx8 lx8Var = (lx8) obj;
+                if (!lx8Var.a && Math.abs(i - lx8Var.x) == 1) {
+                    int i6 = lx8Var.x;
+                    if (i > i6) {
+                        lx8Var.i(0, 1, 1);
+                    } else if (i < i6) {
+                        lx8Var.i(1, 0, 0);
+                        lx8Var.i(2, 0, -1);
+                    }
+                }
+                int i7 = lx8Var.x;
+                int i8 = lx8Var.y;
+                lx8Var.x = i;
+                lx8Var.y = i2;
+                if (i7 != i || i8 != i2) {
+                    lx8Var.I = true;
+                    lx8Var.postInvalidateOnAnimation();
                     return;
                 }
+                return;
+            case 4:
+                y8a y8aVar = (y8a) obj;
+                if (y8aVar.x) {
+                    s8a s8aVar = y8aVar.h;
+                    s8aVar.d.abortAnimation();
+                    if (Math.abs(f) <= 1.0f) {
+                        ValueAnimator valueAnimator = s8aVar.N;
+                        if (valueAnimator != null) {
+                            valueAnimator.cancel();
+                            s8aVar.N = null;
+                        }
+                        float f3 = (s8aVar.s / 2.0f) + ((-s8aVar.getMeasuredWidth()) / 2.0f) + ((i3 + s8aVar.n) * i);
+                        if (f > 0.0f) {
+                            f2 = (s8aVar.s / 2.0f) + ((-s8aVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (i5 + s8aVar.n));
+                        } else {
+                            f2 = (s8aVar.s / 2.0f) + ((-s8aVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (i4 + s8aVar.n));
+                            f = -f;
+                        }
+                        if (f == 0.0f) {
+                            s8aVar.e = f3;
+                        } else {
+                            s8aVar.e = gl.S1(f3, f2, f);
+                        }
+                        s8aVar.M = false;
+                        s8aVar.invalidate();
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                ((Paint) this.b).setColor(xrb.w0(null, xrb.h5, false));
-                invalidate();
                 return;
         }
     }
 
-    private final void a(HashSet hashSet) {
+    @Override
+    public final void c(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return;
+            case 1:
+                yu5 yu5Var = (yu5) obj;
+                if (i == 1) {
+                    yu5Var.L = true;
+                    yu5Var.d.getCurrentItem();
+                    yu5Var.d.getMeasuredWidth();
+                    return;
+                } else if (i == 0 || i == 2) {
+                    if (yu5Var.L) {
+                        yu5Var.L = false;
+                    }
+                    if (yu5Var.x != yu5Var.d.getCurrentItem()) {
+                        yu5Var.x = yu5Var.d.getCurrentItem();
+                        return;
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            case 2:
+                cz7 cz7Var = (cz7) obj;
+                if (i == 0) {
+                    cz7Var.d(cz7Var.e.getCurrentItem(), 0);
+                }
+                cnc cncVar = cz7Var.c;
+                if (cncVar != null) {
+                    cncVar.c(i);
+                    return;
+                }
+                return;
+            case 3:
+                return;
+            case 4:
+                y8a y8aVar = (y8a) obj;
+                if (i == 1) {
+                    y8aVar.x = true;
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 
-    public kv(Context context) {
-        super(context);
+    private final void d(int i) {
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(int i) {
+    }
+
+    private final void h(int i) {
+    }
+
+    private final void i(int i) {
+    }
+
+    private final void g(float f, int i, int i2) {
     }
 }

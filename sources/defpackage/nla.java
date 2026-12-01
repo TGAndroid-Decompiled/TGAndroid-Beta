@@ -1,19 +1,46 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public interface nla {
-    void H();
+import androidx.recyclerview.widget.RecyclerView;
+public final class nla extends lc9 {
+    public final dla a;
+    public final ela b;
+    public final coa c;
 
-    void U();
+    public nla(coa coaVar, dla dlaVar, ela elaVar) {
+        this.c = coaVar;
+        this.a = dlaVar;
+        this.b = elaVar;
+    }
 
-    boolean W();
+    @Override
+    public final void a(RecyclerView recyclerView, int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c.e1 = z;
+    }
 
-    ra9 d();
-
-    TLRPC.Chat e();
-
-    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
-
-    boolean t();
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        coa coaVar = this.c;
+        rna[] rnaVarArr = coaVar.w1;
+        ela elaVar = this.b;
+        dla dlaVar = this.a;
+        coaVar.z(dlaVar, (qb9) recyclerView, elaVar);
+        if (i2 != 0 && ((i4 = coaVar.n0[0].F) == 0 || i4 == 5)) {
+            rnaVarArr[0].a.isEmpty();
+        }
+        if (i2 != 0 && ((i3 = dlaVar.F) == 0 || coa.j0(i3))) {
+            coa.m1(dlaVar, rnaVarArr, true);
+        }
+        dlaVar.h.P0(true);
+        if (dlaVar.G != null) {
+            dlaVar.invalidate();
+        }
+    }
 }

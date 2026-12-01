@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class flf {
+
+import android.os.IInterface;
+public interface flf extends IInterface {
 }

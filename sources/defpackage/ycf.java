@@ -1,37 +1,83 @@
 package defpackage;
-public abstract class ycf {
-    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
-        if (!d(b2)) {
-            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
-                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
-                cArr[i] = (char) ((i2 >>> 10) + 55232);
-                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
-                return;
-            }
-        }
-        throw mye.c();
-    }
 
-    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
-        if (!d(b2) && ((b != -32 || b2 >= -96) && ((b != -19 || b2 < -96) && !d(b3)))) {
-            cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
+import java.util.ListIterator;
+public final class ycf extends vec implements ListIterator {
+    public final int b;
+    public int c;
+    public final khf d;
+
+    public ycf(khf khfVar, int i) {
+        super((byte) 3);
+        int size = khfVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = khfVar;
             return;
         }
-        throw mye.c();
+        dt3.g(acf.c(i, size, "index"));
+        throw null;
     }
 
-    public static void c(byte b, byte b2, char[] cArr, int i) {
-        if (b >= -62 && !d(b2)) {
-            cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
-            return;
-        }
-        throw mye.c();
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    public static boolean d(byte b) {
-        if (b > -65) {
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

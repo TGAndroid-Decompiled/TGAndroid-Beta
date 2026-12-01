@@ -1,83 +1,26 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class idd extends tdc implements ListIterator {
-    public final int b;
-    public int c;
-    public final ldd d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class idd extends c4 {
+    public static final Parcelable.Creator<idd> CREATOR = new hbd((byte) 12);
+    public final int a;
+    public final zt2 b;
+    public final rdd c;
 
-    public idd(ldd lddVar, int i) {
-        super((byte) 2);
-        int size = lddVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = lddVar;
-            return;
-        }
-        js3.g(i8f.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public idd(int i, zt2 zt2Var, rdd rddVar) {
+        this.a = i;
+        this.b = zt2Var;
+        this.c = rddVar;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        d85.m();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        d85.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u3f.k(parcel, 2, this.b, i);
+        u3f.k(parcel, 3, this.c, i);
+        u3f.s(parcel, r);
     }
 }

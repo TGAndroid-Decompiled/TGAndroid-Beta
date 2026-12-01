@@ -1,17 +1,11 @@
 package defpackage;
-public final class t7e implements cu7 {
-    public static final t7e a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public abstract class t7e {
+    public static final int a = 0;
 
     static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Map map = Collections.EMPTY_MAP;
     }
 }

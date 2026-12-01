@@ -1,177 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class we4 extends View {
-    public final Paint a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public int e;
-    public mob[] f;
-    public RectF[] h;
-    public float n;
-    public k68 r;
-    public int s;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Map;
+public final class we4 extends c26 implements st4 {
+    public static final we4 c = new we4(1, (byte) 0);
+    public static final we4 d = new we4(1, (byte) 1);
+    public static final we4 e = new we4(1, (byte) 2);
+    public final byte b;
 
-    public we4(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = -1;
-        this.e = -1;
-        this.s = -1;
-    }
-
-    public final void a(float f, int i, int i2, Canvas canvas) {
-        mob[] mobVarArr = this.f;
-        int length = mobVarArr.length;
-        int i3 = 0;
-        float f2 = f;
-        while (i3 < length) {
-            mob mobVar = mobVarArr[i3];
-            int i4 = i2;
-            mobVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
-            f2 += mobVar.j() + hl.M(24.0f);
-            i3++;
-            i2 = i4;
-        }
+    public we4(int i, byte b) {
+        super(i);
+        this.b = b;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (this.f == null) {
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        float f2 = 4.0f;
-        int M = hl.M(4.0f) + jl9.y(24.0f, this.f.length, hl.M(4.0f));
-        int i = 0;
-        while (true) {
-            mob[] mobVarArr = this.f;
-            if (i >= mobVarArr.length) {
-                break;
-            }
-            M = (int) (mobVarArr[i].j() + M);
-            i++;
-        }
-        float M2 = (height - hl.M(36.0f)) / 2.0f;
-        float M3 = (hl.M(36.0f) + height) / 2.0f;
-        float f3 = (width - M) / 2.0f;
-        float M4 = hl.M(16.0f) + f3;
-        RectF rectF = hl.P;
-        rectF.set(f3, M2, M + f3, M3);
-        canvas.drawRoundRect(rectF, hl.M(18.0f), hl.M(18.0f), this.a);
-        float M5 = f3 + hl.M(16.0f);
-        int i2 = 0;
-        while (i2 < this.f.length) {
-            this.h[i2].set(M5 - hl.M(16.0f), M2, this.f[i2].j() + M5 + hl.M(16.0f), M3);
-            M5 += this.f[i2].j() + hl.M(24.0f);
-            i2++;
-            f2 = f2;
-        }
-        hl.M(f2);
-        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
-        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
-        float M6 = this.h[j].left + hl.M(f);
-        float M7 = this.h[j2].left + hl.M(f);
-        float f4 = this.n;
-        float S1 = hl.S1(M6, M7, (float) (f4 - Math.floor(f4)));
-        float M8 = this.h[j].right - hl.M(f);
-        float M9 = this.h[j2].right - hl.M(f);
-        float f5 = this.n;
-        float S12 = hl.S1(M8, M9, (float) (f5 - Math.floor(f5)));
-        RectF rectF2 = hl.P;
-        rectF2.set(S1, (height - hl.M(28.0f)) / 2.0f, S12, (hl.M(28.0f) + height) / 2.0f);
-        this.c.rewind();
-        this.c.addRoundRect(rectF2, hl.M(15.0f), hl.M(15.0f), Path.Direction.CW);
-        canvas.drawRoundRect(rectF2, hl.M(15.0f), hl.M(15.0f), this.b);
-        a(M4, height, this.d, canvas);
-        canvas.save();
-        canvas.clipPath(this.c);
-        a(M4, height, this.e, canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        kr1 kr1Var;
-        int i = 0;
-        if (this.f == null || this.h == null) {
-            return false;
-        }
-        while (true) {
-            RectF[] rectFArr = this.h;
-            if (i < rectFArr.length) {
-                if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
-                    break;
+    public final Object invoke(Object obj) {
+        String valueOf;
+        byte[] bArr;
+        int i;
+        switch (this.b) {
+            case 0:
+                File file = (File) obj;
+                file.getClass();
+                String absolutePath = file.getCanonicalFile().getAbsolutePath();
+                absolutePath.getClass();
+                return new gra(absolutePath);
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                entry.getClass();
+                Object value = entry.getValue();
+                if (value instanceof byte[]) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append((CharSequence) "[");
+                    int i2 = 0;
+                    for (byte b : (byte[]) value) {
+                        i2++;
+                        if (i2 > 1) {
+                            sb.append((CharSequence) ", ");
+                        }
+                        sb.append((CharSequence) String.valueOf((int) b));
+                    }
+                    sb.append((CharSequence) "]");
+                    valueOf = sb.toString();
+                } else {
+                    valueOf = String.valueOf(entry.getValue());
                 }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
+                return rw6.p(((mo8) entry.getKey()).a, " = ", valueOf, new StringBuilder("  "));
+            default:
+                ArrayList arrayList = ((lad) obj).a;
+                ArrayList arrayList2 = new ArrayList(xm2.c(arrayList, 10));
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj2 = arrayList.get(i3);
+                    i3++;
+                    had hadVar = (had) obj2;
+                    int i4 = hadVar.c;
+                    if (i4 != 0) {
+                        if (i4 != 1) {
+                            i = 2;
+                            if (i4 != 2) {
+                                i = 3;
+                                if (i4 != 3) {
+                                    i = 4;
+                                    if (i4 != 4) {
+                                        p5d.g(hadVar.c, "Unknown capability status: ");
+                                        return null;
+                                    }
+                                } else {
+                                    continue;
+                                }
+                            } else {
+                                continue;
+                            }
+                        } else {
+                            i = 1;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    arrayList2.add(new wic(hadVar.a, i, hadVar.b));
+                }
+                return arrayList2;
         }
-        if (i >= 0 && i != this.s) {
-            this.s = i;
-            k68 k68Var = this.r;
-            if (k68Var != null && (kr1Var = k68Var.b.J) != null) {
-                kr1Var.F(i);
-            }
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            this.s = -1;
-        }
-        if (motionEvent.getAction() == 0 && i >= 0) {
-            return true;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public void setBackgroundColor(int i) {
-        this.a.setColor(i);
-        invalidate();
-    }
-
-    public void setSelected(float f) {
-        if (Math.abs(f - this.n) > 0.001f) {
-            invalidate();
-        }
-        this.n = f;
-    }
-
-    public void setSelectedColor(int i) {
-        this.b.setColor(i);
-        invalidate();
-    }
-
-    public void setSelectedTextColor(int i) {
-        this.e = i;
-        invalidate();
-    }
-
-    public void setTabs(CharSequence... charSequenceArr) {
-        this.f = new mob[charSequenceArr.length];
-        this.h = new RectF[charSequenceArr.length];
-        for (int i = 0; i < charSequenceArr.length; i++) {
-            this.f[i] = new mob(charSequenceArr[i], 14.0f, hl.o());
-            this.h[i] = new RectF();
-        }
-        invalidate();
-    }
-
-    public void setTextColor(int i) {
-        this.d = i;
-        invalidate();
     }
 }

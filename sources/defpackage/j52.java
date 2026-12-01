@@ -1,33 +1,26 @@
 package defpackage;
-public final class j52 implements ngc {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
 
-    public j52(Object obj, Object obj2, boolean z, byte b) {
+import android.location.Location;
+public final class j52 implements su2 {
+    public final byte a;
+    public final p52 b;
+
+    public j52(p52 p52Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
+        this.b = p52Var;
     }
 
     @Override
-    public final void a(java.lang.Object r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j52.a(java.lang.Object):void");
-    }
-
-    public j52(Object obj, boolean z, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
-        this.d = obj2;
-    }
-
-    public j52(boolean z, Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = obj;
-        this.d = obj2;
+    public final void accept(Object obj) {
+        byte b = this.a;
+        p52 p52Var = this.b;
+        switch (b) {
+            case 0:
+                p52Var.h0((m35) obj);
+                return;
+            default:
+                p52Var.o0((Location) obj);
+                return;
+        }
     }
 }

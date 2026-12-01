@@ -1,24 +1,11 @@
 package defpackage;
-public final class fo4 implements pn4 {
-    public final byte a;
-    public final ec9 b;
 
-    public fo4(ec9 ec9Var, byte b) {
-        this.a = b;
-        this.b = ec9Var;
-    }
+import android.view.animation.Interpolator;
+public final class fo4 implements Interpolator {
+    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
 
     @Override
-    public final Object c(Object obj, kx2 kx2Var) {
-        byte b = this.a;
-        ec9 ec9Var = this.b;
-        switch (b) {
-            case 0:
-                ec9Var.a = obj;
-                throw new j1(this);
-            default:
-                ec9Var.a = obj;
-                throw new j1(this);
-        }
+    public final float getInterpolation(float f) {
+        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
     }
 }

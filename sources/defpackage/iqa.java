@@ -1,12 +1,22 @@
 package defpackage;
 public final class iqa {
+    public static final iqa a;
     public static final iqa b;
-    public final kl4 a = new kl4((byte) 0);
+    public static final iqa[] c;
 
     static {
-        iqa iqaVar = new iqa();
-        synchronized (iqa.class) {
-            b = iqaVar;
-        }
+        ?? r0 = new Enum("ICON", 0);
+        a = r0;
+        ?? r1 = new Enum("TEXT", 1);
+        b = r1;
+        c = new iqa[]{r0, r1};
+    }
+
+    public static iqa valueOf(String str) {
+        return (iqa) Enum.valueOf(iqa.class, str);
+    }
+
+    public static iqa[] values() {
+        return (iqa[]) c.clone();
     }
 }

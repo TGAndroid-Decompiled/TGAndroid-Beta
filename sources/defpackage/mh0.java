@@ -1,54 +1,84 @@
 package defpackage;
+public final class mh0 implements za6 {
+    public final za6 a;
+    public byte b = 0;
+    public int c = -1;
+    public int d = -1;
 
-import android.util.Log;
-import java.util.Locale;
-public final class mh0 {
-    public int a;
-    public String b;
-    public String c;
+    public mh0(za6 za6Var) {
+        this.a = za6Var;
+    }
 
-    public mh0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
-                }
-                sb2.append(str2);
+    @Override
+    public final void J(int i, int i2) {
+        int i3;
+        if (this.b == 1 && i >= (i3 = this.c)) {
+            int i4 = this.d;
+            if (i <= i3 + i4) {
+                this.d = i4 + i2;
+                this.c = Math.min(i, i3);
+                return;
             }
-            sb2.append("] ");
-            sb = sb2.toString();
         }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        r0f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
-        }
-        this.a = i;
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 1;
     }
 
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
+    @Override
+    public final void X(int i, int i2) {
+        int i3;
+        if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
+            this.d += i2;
+            this.c = i;
+            return;
         }
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 2;
     }
 
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
+    public final void a() {
+        byte b = this.b;
+        if (b == 0) {
+            return;
         }
-        return this.c.concat(str);
+        za6 za6Var = this.a;
+        if (b != 1) {
+            if (b != 2) {
+                if (b == 3) {
+                    za6Var.g0(this.c, this.d);
+                }
+            } else {
+                za6Var.X(this.c, this.d);
+            }
+        } else {
+            za6Var.J(this.c, this.d);
+        }
+        this.b = (byte) 0;
     }
 
-    public mh0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
+    @Override
+    public final void g0(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        if (this.b == 3 && i <= (i4 = this.d + (i3 = this.c)) && (i5 = i + i2) >= i3) {
+            this.c = Math.min(i, i3);
+            this.d = Math.max(i4, i5) - this.c;
+            return;
+        }
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 3;
+    }
+
+    @Override
+    public final void r(int i, int i2) {
+        a();
+        this.a.r(i, i2);
     }
 }

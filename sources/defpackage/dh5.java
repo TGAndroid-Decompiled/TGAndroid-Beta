@@ -1,32 +1,36 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
 public final class dh5 {
-    public final long a;
-    public final int b;
+    public final x6c a;
+    public final boolean b;
+    public final boolean c;
+    public final iv4 f;
+    public byte[] g;
+    public int h;
+    public int i;
+    public long j;
+    public long l;
+    public long p;
+    public long q;
+    public boolean r;
+    public boolean s;
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public ch5 m = new Object();
+    public ch5 n = new Object();
+    public boolean k = false;
+    public boolean o = false;
 
-    public dh5(TLRPC.Message message) {
-        long B0 = a77.B0(message);
-        int i = message.id;
-        this.a = B0;
-        this.b = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && dh5.class == obj.getClass()) {
-            dh5 dh5Var = (dh5) obj;
-            if (this.a == dh5Var.a && this.b == dh5Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
+    public dh5(x6c x6cVar, boolean z, boolean z2) {
+        this.a = x6cVar;
+        this.b = z;
+        this.c = z2;
+        byte[] bArr = new byte[128];
+        this.g = bArr;
+        this.f = new iv4(bArr, 0, 0);
+        ch5 ch5Var = this.n;
+        ch5Var.b = false;
+        ch5Var.a = false;
     }
 }

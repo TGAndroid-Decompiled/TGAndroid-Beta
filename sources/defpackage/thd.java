@@ -1,54 +1,30 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class thd extends zgd {
-    public final transient ngd r;
-    public final transient Object[] s;
-    public final transient int w;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class thd extends c4 {
+    public static final Parcelable.Creator<thd> CREATOR = new bfd((byte) 20);
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
 
-    public thd(ngd ngdVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = ngdVar;
-        this.s = objArr;
-        this.w = i;
+    public thd(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        zfd zfdVar = this.n;
-        if (zfdVar == null) {
-            zfdVar = new phd(this);
-            this.n = zfdVar;
-        }
-        return zfdVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        zfd zfdVar = this.n;
-        if (zfdVar == null) {
-            zfdVar = new phd(this);
-            this.n = zfdVar;
-        }
-        return zfdVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.l(parcel, 2, this.a);
+        u3f.l(parcel, 3, this.b);
+        u3f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        u3f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        u3f.s(parcel, r);
     }
 }

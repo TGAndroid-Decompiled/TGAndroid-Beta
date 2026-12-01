@@ -1,69 +1,41 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.View;
-import java.util.ArrayList;
-public final class fp1 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final de0 c;
-    public final bv1 d;
-    public final xpa e;
-    public final boolean f;
-    public final qu1 h;
-    public final cv1 n;
+import org.telegram.tgnet.TLRPC;
+public final class fp1 implements Runnable {
+    public final byte a = 1;
+    public final ov1 b;
+    public final TLRPC.TL_attachMenuBot c;
+    public final TLRPC.TL_error d;
+    public final TLRPC.User e;
 
-    public fp1(cv1 cv1Var, boolean z, boolean z2, de0 de0Var, bv1 bv1Var, xpa xpaVar, boolean z3, qu1 qu1Var) {
-        this.n = cv1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = de0Var;
-        this.d = bv1Var;
-        this.e = xpaVar;
-        this.f = z3;
-        this.h = qu1Var;
+    public fp1(ov1 ov1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
+        this.b = ov1Var;
+        this.c = tL_attachMenuBot;
+        this.d = tL_error;
+        this.e = user;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        cv1 cv1Var = this.n;
-        cv1Var.W2[1] = null;
-        cv1Var.Q2[1].setTranslationY(0.0f);
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        Object[] objArr = this.n.W2;
-        if (animator.equals(objArr[1])) {
-            de0 de0Var = this.c;
-            boolean z = this.b;
-            boolean z2 = this.a;
-            if (!z2 && !z && de0Var == null) {
-                objArr[1] = null;
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.e;
+        TLRPC.TL_error tL_error = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        ov1 ov1Var = this.b;
+        switch (b) {
+            case 0:
+                ov1Var.j9(tL_attachMenuBot, tL_error, user);
                 return;
-            }
-            objArr[1] = new AnimatorSet();
-            objArr[1].setInterpolator(v43.h);
-            objArr[1].setDuration(360L);
-            ArrayList arrayList = new ArrayList();
-            if (z2) {
-                arrayList.add(ObjectAnimator.ofFloat(this.d, View.TRANSLATION_Y, 0.0f));
-            }
-            if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.e, View.TRANSLATION_Y, 0.0f));
-            }
-            if (this.f) {
-                arrayList.add(ObjectAnimator.ofFloat(this.h, View.TRANSLATION_Y, 0.0f));
-            }
-            if (de0Var != null) {
-                arrayList.add(ObjectAnimator.ofFloat(de0Var, View.TRANSLATION_Y, 0.0f));
-            }
-            objArr[1].addListener(new lb1(this, (byte) 5));
-            objArr[1].playTogether(arrayList);
-            objArr[1].start();
+            default:
+                ov1Var.h9(tL_attachMenuBot, tL_error, user);
+                return;
         }
+    }
+
+    public fp1(ov1 ov1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
+        this.b = ov1Var;
+        this.d = tL_error;
+        this.c = tL_attachMenuBot;
+        this.e = user;
     }
 }

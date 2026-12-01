@@ -1,57 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class dx8 extends dia {
-    public final e U2;
-    public final wja V2;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
+public final class dx8 implements b25, k15 {
+    public final wl0 a;
 
-    public dx8(wja wjaVar, Context context, String str, String str2, trb trbVar, e eVar) {
-        super(context, null, str, false, str2, false, trbVar);
-        this.V2 = wjaVar;
-        this.U2 = eVar;
+    public dx8(wl0 wl0Var) {
+        this.a = wl0Var;
     }
 
     @Override
-    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        e31 b0;
-        String str;
-        if (z && (b0 = e31.b0(this.U2)) != null) {
-            if (ik6Var.m() == 1) {
-                long j = ik6Var.j(0);
-                if (j == wec.h(this.a).n) {
-                    w21 G = b0.G(2131624187, 5000, hl.T2(xd6.a0(null, null, 2131749740, new Object[0])));
-                    G.s = false;
-                    G.j();
-                } else {
-                    int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                    int i3 = this.a;
-                    if (i2 < 0) {
-                        TLRPC.Chat M0 = ef7.s1(i3).M0(Long.valueOf(-j));
-                        if (tL_forumTopic != null) {
-                            str = tL_forumTopic.title;
-                        } else {
-                            str = M0.title;
-                        }
-                        w21 G2 = b0.G(2131624029, 5000, hl.T2(xd6.a0(null, null, 2131749744, str)));
-                        G2.s = false;
-                        G2.j();
-                    } else {
-                        w21 G3 = b0.G(2131624029, 5000, hl.T2(xd6.a0(null, null, 2131749744, ef7.s1(i3).X1(Long.valueOf(j)).first_name)));
-                        G3.s = false;
-                        G3.j();
-                    }
-                }
-            } else {
-                w21 Q = b0.Q(2131624029, 36, hl.T2(xd6.G(ik6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(ik6Var.m()))));
-                Q.s = false;
-                Q.j();
-            }
-            try {
-                this.V2.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
+    public final int a() {
+        return ((k15) b()).a();
+    }
+
+    public final b25 b() {
+        a25 f = j15.f();
+        boolean z = f.a;
+        wl0 wl0Var = this.a;
+        if (!z) {
+            return wl0Var.c;
         }
+        if (f.b && Build.VERSION.SDK_INT >= 33) {
+            return wl0Var.a;
+        }
+        return wl0Var.b;
+    }
+
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        ((k15) b()).d(f, f2, i, canvas, rectF);
+    }
+
+    @Override
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        b().e(f, f2, f3, f4, canvas);
+    }
+
+    @Override
+    public final int f() {
+        return ((k15) b()).f();
+    }
+
+    @Override
+    public final int g() {
+        return ((k15) b()).g();
+    }
+
+    @Override
+    public final boolean h() {
+        b25 b = b();
+        if ((b instanceof k15) && ((k15) b).h()) {
+            return true;
+        }
+        return false;
     }
 }

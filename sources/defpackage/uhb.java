@@ -1,72 +1,49 @@
 package defpackage;
-
-import android.os.SystemClock;
-import j$.util.Objects;
-public final class uhb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public boolean e;
+public abstract class uhb {
+    public x6c b;
+    public m94 c;
+    public pv7 d;
+    public long e;
     public long f;
-    public final q90 g;
+    public long g;
+    public byte h;
+    public int i;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public final nv7 a = new nv7();
+    public thb j = new thb((byte) 0, false);
 
-    public uhb(q90 q90Var, int i) {
-        this.g = q90Var;
-        this.a = i;
+    public void a(long j) {
+        this.g = j;
     }
 
-    public final void a() {
-        Object l;
-        long j;
-        q90 q90Var = this.g;
-        uvb uvbVar = (uvb) q90Var.e;
-        ukb ukbVar = (ukb) q90Var.f;
-        d74 d74Var = (d74) q90Var.a;
-        xvb y0 = d74Var.y0();
-        if (y0.p()) {
-            l = null;
-        } else {
-            l = y0.l(d74Var.A());
-        }
-        int k0 = d74Var.k0();
-        int L = d74Var.L();
-        long k = d74Var.k();
-        if (l != null && k0 == -1) {
-            y0.g(l, uvbVar);
-            k -= egc.i0(uvbVar.e);
-            j = egc.i0(uvbVar.d);
-        } else if (k0 != -1) {
-            j = d74Var.getDuration();
-        } else {
-            j = -9223372036854775807L;
-        }
-        boolean i = d74Var.i();
-        if (i && j != -9223372036854775807L && k >= j) {
-            ((skb) q90Var.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.e;
-            int i2 = this.a;
-            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-                if (elapsedRealtime - this.f >= i2) {
-                    ((y64) q90Var.c).a.t1(new p64(2, new whb(3, i2), 1003));
-                    return;
-                }
-                return;
+    public long b(j28 j28Var) {
+        byte[] bArr = j28Var.a;
+        if (bArr[0] == -1) {
+            int i = (bArr[2] & 255) >> 4;
+            if (i == 6 || i == 7) {
+                j28Var.O(4);
+                j28Var.I();
             }
-            this.e = true;
-            this.f = elapsedRealtime;
-            this.b = l;
-            this.c = k0;
-            this.d = L;
-            ukbVar.g(3);
-            ukbVar.a.sendEmptyMessageDelayed(3, i2);
-            return;
+            int b = hre.b(i, j28Var);
+            j28Var.N(0);
+            return b;
         }
-        ukbVar.g(3);
-        if (i && j != -9223372036854775807L) {
-            ukbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil(((float) (j - k)) / d74Var.f().a));
+        return -1L;
+    }
+
+    public abstract boolean c(j28 j28Var, long j, thb thbVar);
+
+    public void d(boolean z) {
+        if (z) {
+            this.j = new thb((byte) 0, false);
+            this.f = 0L;
+            this.h = (byte) 0;
+        } else {
+            this.h = (byte) 1;
         }
-        this.e = false;
+        this.e = -1L;
+        this.g = 0L;
     }
 }

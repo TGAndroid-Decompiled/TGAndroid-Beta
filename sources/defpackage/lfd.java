@@ -1,26 +1,45 @@
 package defpackage;
-public final class lfd implements ogd {
-    public final byte a;
 
-    public lfd(int i) {
-        this.a = i;
+import java.util.Collection;
+import java.util.Iterator;
+public final class lfd extends zfa {
+    public final oq2 b;
+    public final rhd c;
+
+    public lfd(rhd rhdVar, oq2 oq2Var) {
+        super((byte) 2);
+        this.c = rhdVar;
+        oq2Var.getClass();
+        this.b = oq2Var;
     }
 
     @Override
-    public final Class annotationType() {
-        return ogd.class;
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (d3Var.hasNext()) {
+                d3Var.next();
+                d3Var.remove();
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
     }
 
     @Override
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ogd) {
-                ogd ogdVar = (ogd) obj;
-                if (this.a == ogdVar.zza() && ggd.a.equals(ogdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
+        if (this != obj && !this.b.keySet().equals(obj)) {
             return false;
         }
         return true;
@@ -28,21 +47,36 @@ public final class lfd implements ogd {
 
     @Override
     public final int hashCode() {
-        return (this.a ^ 14552422) + (ggd.a.hashCode() ^ 2041407134);
+        return this.b.keySet().hashCode();
     }
 
     @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ggd.a + ')';
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final Iterator iterator() {
+        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
     }
 
     @Override
-    public final ggd zzb() {
-        return ggd.a;
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection != null) {
+            int size = collection.size();
+            collection.clear();
+            this.c.d -= size;
+            if (size > 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 }

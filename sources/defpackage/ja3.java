@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class ja3 extends tf0 {
+
+import android.widget.FrameLayout;
+public final class ja3 extends FrameLayout {
 }

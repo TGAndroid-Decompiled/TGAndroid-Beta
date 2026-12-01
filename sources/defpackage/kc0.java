@@ -1,55 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class kc0 implements f96, hf3 {
-    public final ImageReceiver a;
-    public final rb0 b;
-    public long c;
-    public boolean d;
-    public final lc0 e;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class kc0 {
+    public final jc0 a = new jc0(this, (byte) 0);
+    public final kr7 b = kr7.f(yfc.t0);
+    public final TLObject c;
+    public final int d;
+    public final int e;
+    public mc0 f;
+    public boolean g;
 
-    public kc0(lc0 lc0Var, View view) {
-        this.e = lc0Var;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.q0(lc0Var.e / 2);
-        rb0 rb0Var = new rb0((trb) null);
-        this.b = rb0Var;
-        rb0Var.s(hl.M(22.0f));
+    public kc0(int i, int i2, TLObject tLObject) {
+        this.c = tLObject;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override
-    public final void a() {
-        if (this.d) {
-            this.d = false;
-            this.a.K();
+    public void a() {
+        fg7.s1(yfc.t0).e3(this.d, ((TLRPC.Chat) this.c).id, false);
+    }
+
+    public void b(Object... objArr) {
+        boolean z;
+        TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
+        if (chatFull != null && chatFull.id == ((TLRPC.Chat) this.c).id && (z = this.g)) {
+            if (z) {
+                this.g = false;
+                this.b.n(this.a, this.e);
+            }
+            this.f.accept(chatFull);
         }
-        this.c = 0L;
-    }
-
-    @Override
-    public final int b(boolean z) {
-        if (z) {
-            return 0;
-        }
-        return -this.e.f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kc0) || this.c != ((kc0) obj).c) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.e.e;
-    }
-
-    @Override
-    public final int getWidth() {
-        return this.e.e;
     }
 }

@@ -1,20 +1,25 @@
 package defpackage;
-public final class eo4 extends lx2 {
-    public zn4 a;
-    public Object b;
-    public int c;
-    public final zn4 d;
-    public Object e;
 
-    public eo4(zn4 zn4Var, kx2 kx2Var) {
-        super(kx2Var);
-        this.d = zn4Var;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class eo4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final io4 b;
+
+    public eo4(io4 io4Var, byte b) {
+        this.a = b;
+        this.b = io4Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                kr7.f(yfc.t0).d(new lj4(this, (byte) 7));
+                return;
+            default:
+                kr7.f(yfc.t0).d(new lj4(this, (byte) 8));
+                return;
+        }
     }
 }

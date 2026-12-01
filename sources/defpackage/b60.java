@@ -1,35 +1,29 @@
 package defpackage;
-public final class b60 implements cu7 {
+public final class b60 implements dv7 {
     public static final b60 a = new Object();
-    public static final ub4 b = ub4.c("generator");
-    public static final ub4 c = ub4.c("identifier");
-    public static final ub4 d = ub4.c("appQualitySessionId");
-    public static final ub4 e = ub4.c("startedAt");
-    public static final ub4 f = ub4.c("endedAt");
-    public static final ub4 g = ub4.c("crashed");
-    public static final ub4 h = ub4.c("app");
-    public static final ub4 i = ub4.c("user");
-    public static final ub4 j = ub4.c("os");
-    public static final ub4 k = ub4.c("device");
-    public static final ub4 l = ub4.c("events");
-    public static final ub4 m = ub4.c("generatorType");
+    public static final pc4 b = pc4.c("pid");
+    public static final pc4 c = pc4.c("processName");
+    public static final pc4 d = pc4.c("reasonCode");
+    public static final pc4 e = pc4.c("importance");
+    public static final pc4 f = pc4.c("pss");
+    public static final pc4 g = pc4.c("rss");
+    public static final pc4 h = pc4.c("timestamp");
+    public static final pc4 i = pc4.c("traceFile");
+    public static final pc4 j = pc4.c("buildIdMappingForArch");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        l03 l03Var = (l03) obj;
-        du7 du7Var = (du7) obj2;
-        du7Var.a(b, ((n80) l03Var).a);
-        n80 n80Var = (n80) l03Var;
-        du7Var.a(c, n80Var.b.getBytes(m03.a));
-        du7Var.a(d, n80Var.c);
-        du7Var.g(e, n80Var.d);
-        du7Var.a(f, n80Var.e);
-        du7Var.d(g, n80Var.f);
-        du7Var.a(h, n80Var.g);
-        du7Var.a(i, n80Var.h);
-        du7Var.a(j, n80Var.i);
-        du7Var.a(k, n80Var.j);
-        du7Var.a(l, n80Var.k);
-        du7Var.e(m, n80Var.l);
+        f03 f03Var = (f03) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.e(b, ((p80) f03Var).a);
+        p80 p80Var = (p80) f03Var;
+        ev7Var.a(c, p80Var.b);
+        ev7Var.e(d, p80Var.c);
+        ev7Var.e(e, p80Var.d);
+        ev7Var.g(f, p80Var.e);
+        ev7Var.g(g, p80Var.f);
+        ev7Var.g(h, p80Var.g);
+        ev7Var.a(i, p80Var.h);
+        ev7Var.a(j, p80Var.i);
     }
 }

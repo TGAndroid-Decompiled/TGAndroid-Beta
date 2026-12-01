@@ -1,106 +1,94 @@
 package defpackage;
-public final class cw2 extends pg0 {
-    public final int F;
-    public final long G;
-    public final p31 H;
-    public long I;
-    public volatile boolean J;
-    public boolean K;
 
-    public cw2(t73 t73Var, z73 z73Var, np4 np4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5, int i2, long j6, p31 p31Var) {
-        super(t73Var, z73Var, np4Var, i, obj, j, j2, j3, j4, j5);
-        this.F = i2;
-        this.G = j6;
-        this.H = p31Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class cw2 implements RequestDelegate {
+    public final byte a;
+    public final long b;
+    public final Object c;
+
+    public cw2(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
     @Override
-    public final void a() {
-        boolean z;
-        boolean z2;
-        pw9[] pw9VarArr;
-        long j;
-        uh2 uh2Var = this.y;
-        uh2Var.getClass();
-        if (this.I == 0) {
-            long j2 = this.G;
-            for (pw9 pw9Var : (pw9[]) uh2Var.c) {
-                if (pw9Var.I != j2) {
-                    pw9Var.I = j2;
-                    pw9Var.C = true;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                pw2 pw2Var = (pw2) obj;
+                ArrayList arrayList = pw2Var.x;
+                if (tL_error == null) {
+                    TLRPC.contacts_Contacts contacts_contacts = (TLRPC.contacts_Contacts) tLObject;
+                    if (j != 0 && (contacts_contacts instanceof TLRPC.TL_contacts_contactsNotModified)) {
+                        pw2Var.h = true;
+                        if (!arrayList.isEmpty() && pw2Var.r) {
+                            pw2Var.c(arrayList, null, null, null);
+                            arrayList.clear();
+                        }
+                        pw2Var.getUserConfig().r = (int) (System.currentTimeMillis() / 1000);
+                        pw2Var.getUserConfig().u(false);
+                        gl.d3(new tv2(pw2Var, (byte) 7));
+                        if (r11.a) {
+                            zd4.b("load contacts don't change");
+                            return;
+                        }
+                        return;
+                    }
+                    pw2Var.getUserConfig().h = contacts_contacts.saved_count;
+                    pw2Var.getUserConfig().u(false);
+                    gl.d3(new ew2((byte) 0, 0, contacts_contacts.contacts, pw2Var, contacts_contacts.users));
+                    return;
                 }
-            }
-            p31 p31Var = this.H;
-            long j3 = this.w;
-            long j4 = -9223372036854775807L;
-            if (j3 == -9223372036854775807L) {
-                j = -9223372036854775807L;
-            } else {
-                j = j3 - this.G;
-            }
-            long j5 = this.x;
-            if (j5 != -9223372036854775807L) {
-                j4 = j5 - this.G;
-            }
-            p31Var.b(uh2Var, j, j4);
+                return;
+            case 1:
+                ag6 ag6Var = (ag6) obj;
+                if (tLObject != null) {
+                    gl.d3(new xf2(ag6Var, tLObject, this.b, (byte) 28));
+                    return;
+                }
+                return;
+            case 2:
+                og6 og6Var = (og6) obj;
+                if (tL_error == null) {
+                    gl.d3(new xf2(og6Var, this.b, tLObject, (byte) 1));
+                    return;
+                }
+                return;
+            case 3:
+                gl.d3(new ft6((dy9) obj, tLObject, this.b, (byte) 24));
+                return;
+            case 4:
+                n2a n2aVar = (n2a) obj;
+                if (j != 0) {
+                    n2aVar.getMessagesStorage().r1(j);
+                    return;
+                }
+                return;
+            case 5:
+                kca kcaVar = (kca) obj;
+                if (tL_error == null) {
+                    kcaVar.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    kcaVar.getMessagesStorage().r1(j);
+                    return;
+                }
+                return;
+            case 6:
+                gl.d3(new hab((abb) obj, this.b, tLObject, (byte) 0));
+                return;
+            default:
+                s3c s3cVar = (s3c) obj;
+                s3cVar.getClass();
+                gl.d3(new hab(s3cVar, this.b, tLObject, (byte) 7));
+                return;
         }
-        try {
-            z73 b = this.b.b(this.I);
-            v5b v5bVar = this.r;
-            ob3 ob3Var = new ob3(v5bVar, b.e, v5bVar.open(b));
-            while (!this.J) {
-                int b2 = this.H.a.b(ob3Var, p31.s);
-                if (b2 != 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                u0f.p(z);
-                if (b2 == 0) {
-                    z2 = true;
-                    continue;
-                } else {
-                    z2 = false;
-                    continue;
-                }
-                if (!z2) {
-                    break;
-                }
-            }
-            np4 np4Var = this.d;
-            String str = np4Var.s;
-            int i = np4Var.V;
-            int i2 = np4Var.W;
-            if (oi7.k(str) && ((i > 1 || i2 > 1) && i != -1 && i2 != -1)) {
-                v5c X = uh2Var.X(4);
-                int i3 = i * i2;
-                long j6 = (this.n - this.h) / i3;
-                for (int i4 = 1; i4 < i3; i4++) {
-                    X.e(0, new i18());
-                    X.a(i4 * j6, 0, 0, 0, null);
-                }
-            }
-            this.I = ob3Var.d - this.b.e;
-            tle.a(this.r);
-            this.K = !this.J;
-        } catch (Throwable th) {
-            tle.a(this.r);
-            throw th;
-        }
-    }
-
-    @Override
-    public final long b() {
-        return this.s + this.F;
-    }
-
-    @Override
-    public final void c() {
-        this.J = true;
-    }
-
-    @Override
-    public final boolean d() {
-        return this.K;
     }
 }

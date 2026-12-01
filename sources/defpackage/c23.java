@@ -1,9 +1,6 @@
 package defpackage;
-public final class c23 extends g13 {
-    public static final int b = 0;
-    public static final int c = 0;
-
-    public c23(defpackage.i1 r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c23.<init>(i1, java.lang.String):void");
+public final class c23 extends z13 {
+    public c23(CharSequence charSequence) {
+        super(charSequence, "android.credentials.CreateCredentialException.TYPE_NO_CREATE_OPTIONS");
     }
 }

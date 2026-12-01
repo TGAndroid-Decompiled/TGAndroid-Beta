@@ -1,41 +1,54 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class re0 extends c4 {
-    public static final Parcelable.Creator<re0> CREATOR = new w7e((byte) 24);
-    public String E;
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public String s;
-    public String w;
-    public String x;
-    public String y;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class re0 implements Runnable {
+    public final byte a;
+    public final vsb b;
+    public final Context c;
+
+    public re0(ql3 ql3Var, vsb vsbVar, Context context) {
+        this.a = (byte) 1;
+        this.b = vsbVar;
+        this.c = context;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.l(parcel, 3, this.b);
-        u2f.l(parcel, 4, this.c);
-        u2f.l(parcel, 5, this.d);
-        u2f.l(parcel, 6, this.e);
-        u2f.l(parcel, 7, this.f);
-        u2f.l(parcel, 8, this.h);
-        u2f.l(parcel, 9, this.n);
-        u2f.l(parcel, 10, this.r);
-        u2f.l(parcel, 11, this.s);
-        u2f.l(parcel, 12, this.w);
-        u2f.l(parcel, 13, this.x);
-        u2f.l(parcel, 14, this.y);
-        u2f.l(parcel, 15, this.E);
-        u2f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        vsb vsbVar = this.b;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                new z3b(context, vsbVar).show();
+                return;
+            case 1:
+                hd[] hdVarArr = new hd[1];
+                SpannableStringBuilder R2 = gl.R2(gl.I2(ue6.M0(2131754160, null), vsbVar, new hi0(hdVarArr, (byte) 8)));
+                Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(R2);
+                while (matcher.find()) {
+                    R2.setSpan(new tk(hdVarArr, context, matcher.group(1)), matcher.start(), matcher.end(), 33);
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vsbVar, context);
+                String M0 = ue6.M0(2131754159, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = R2;
+                alertDialog$Builder.j(ue6.M0(2131754161, null), null);
+                hdVarArr[0] = alertDialog$Builder.o();
+                return;
+            default:
+                zvc.M0(context, vsbVar);
+                return;
+        }
+    }
+
+    public re0(Context context, vsb vsbVar, byte b) {
+        this.a = b;
+        this.c = context;
+        this.b = vsbVar;
     }
 }

@@ -1,59 +1,58 @@
 package defpackage;
-public abstract class k54 extends ay2 {
-    public static final int f = 0;
-    public long c;
-    public boolean d;
-    public ks e;
 
-    public final void f(boolean z) {
-        long j;
-        long j2 = this.c;
-        if (z) {
-            j = 4294967296L;
-        } else {
-            j = 1;
-        }
-        long j3 = j2 - j;
-        this.c = j3;
-        if (j3 <= 0 && this.d) {
-            shutdown();
-        }
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
+public final class k54 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final o54 b;
+
+    public k54(o54 o54Var, byte b) {
+        this.a = b;
+        this.b = o54Var;
     }
 
-    public final void g(boolean z) {
-        long j;
-        long j2 = this.c;
-        if (z) {
-            j = 4294967296L;
-        } else {
-            j = 1;
-        }
-        this.c = j + j2;
-        if (!z) {
-            this.d = true;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        o54 o54Var = this.b;
+        switch (b) {
+            case 0:
+                o54Var.g(gl.a2(o54Var.N, o54Var.k0, o54Var.S.getAnimatedFraction()));
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o54Var.p0 = floatValue;
+                o54Var.setAlpha(floatValue);
+                n54 n54Var = o54Var.J;
+                if (n54Var != null) {
+                    n54Var.setScaleX(Utilities.i(o54Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, o54Var.l0));
+                    o54Var.J.setScaleY(Utilities.i(o54Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, o54Var.l0));
+                    o54Var.J.setAlpha(Math.max(0.0f, o54Var.p0 - 0.8f) * o54Var.l0 * 5.0f);
+                }
+                o54Var.invalidate();
+                return;
+            case 2:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o54Var.l0 = floatValue2;
+                n54 n54Var2 = o54Var.J;
+                if (n54Var2 != null) {
+                    n54Var2.setScaleX(Utilities.i(o54Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, floatValue2));
+                    o54Var.J.setScaleY(Utilities.i(o54Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, o54Var.l0));
+                    o54Var.J.setAlpha(Math.max(0.0f, o54Var.p0 - 0.8f) * o54Var.l0 * 5.0f);
+                    return;
+                }
+                return;
+            case 3:
+                o54Var.k();
+                return;
+            case 4:
+                o54Var.k();
+                return;
+            default:
+                float a2 = gl.a2(o54Var.k0, o54Var.N, valueAnimator.getAnimatedFraction());
+                o54Var.Q = a2;
+                o54Var.g(a2);
+                return;
         }
     }
-
-    public abstract long h();
-
-    public final boolean i() {
-        Object removeFirst;
-        ks ksVar = this.e;
-        if (ksVar == null) {
-            return false;
-        }
-        if (ksVar.isEmpty()) {
-            removeFirst = null;
-        } else {
-            removeFirst = ksVar.removeFirst();
-        }
-        np3 np3Var = (np3) removeFirst;
-        if (np3Var == null) {
-            return false;
-        }
-        np3Var.run();
-        return true;
-    }
-
-    public abstract void shutdown();
 }

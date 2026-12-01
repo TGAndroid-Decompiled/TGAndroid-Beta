@@ -1,16 +1,26 @@
 package defpackage;
+public final class y48 implements ed {
+    public final byte a;
+    public final d58 b;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class y48 extends c4 {
-    public static final Parcelable.Creator<y48> CREATOR = new cpf((byte) 16);
-    public PendingIntent a;
+    public y48(d58 d58Var, byte b) {
+        this.a = b;
+        this.b = d58Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.k(parcel, 1, this.a, i);
-        u2f.s(parcel, r);
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        d58 d58Var = this.b;
+        switch (b) {
+            case 0:
+                d58Var.c(true);
+                d58Var.R.M1(null, 0, true);
+                return;
+            default:
+                d58Var.c(true);
+                d58Var.R.finishFragment();
+                return;
+        }
     }
 }

@@ -1,176 +1,128 @@
 package defpackage;
 
-import java.util.Locale;
-public abstract class uxb extends mw5 {
-    public String e;
-    public String f;
-    public String g;
-    public final StringBuilder h;
-    public String i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public fy m;
+import java.math.RoundingMode;
+public final class uxb {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
 
-    public uxb(int i) {
-        super(i, (byte) 2);
-        this.h = new StringBuilder();
-        this.j = false;
-        this.k = false;
-        this.l = false;
+    public uxb(long j) {
+        g(j);
     }
 
-    public final void A() {
-        String str;
-        if (this.m == null) {
-            this.m = new fy();
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-        String str2 = this.g;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            String trim = str2.trim();
-            this.g = trim;
-            if (trim.length() > 0) {
-                if (this.k) {
-                    if (sb.length() > 0) {
-                        str = sb.toString();
-                    } else {
-                        str = this.i;
-                    }
-                } else if (this.j) {
-                    str = "";
-                } else {
-                    str = null;
-                }
-                fy fyVar = this.m;
-                String str3 = this.g;
-                int h = fyVar.h(str3);
-                if (h != -1) {
-                    fyVar.c[h] = str;
-                } else {
-                    int i = fyVar.a;
-                    int i2 = i + 1;
-                    if (i2 >= i) {
-                        String[] strArr = fyVar.b;
-                        int length = strArr.length;
-                        if (length < i2) {
-                            int i3 = 4;
-                            if (length >= 4) {
-                                i3 = i << 1;
-                            }
-                            if (i2 <= i3) {
-                                i2 = i3;
-                            }
-                            String[] strArr2 = new String[i2];
-                            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
-                            fyVar.b = strArr2;
-                            String[] strArr3 = fyVar.c;
-                            String[] strArr4 = new String[i2];
-                            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-                            fyVar.c = strArr4;
-                        }
-                        String[] strArr5 = fyVar.b;
-                        int i4 = fyVar.a;
-                        strArr5[i4] = str3;
-                        fyVar.c[i4] = str;
-                        fyVar.a = i4 + 1;
-                    } else {
-                        wd6.i("Must be true");
-                        return;
-                    }
-                }
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
+        }
+        this.c = j;
+        return j + this.b;
+    }
+
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = ghc.a;
+            long b0 = ghc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + b0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            if (Math.abs(j4 - b0) < Math.abs(j5 - b0)) {
+                j = j4;
+            } else {
+                j = j5;
             }
         }
-        this.g = null;
-        this.j = false;
-        this.k = false;
-        mw5.t(sb);
-        this.i = null;
+        long j6 = j;
+        String str2 = ghc.a;
+        return a(ghc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
-    @Override
-    public uxb s() {
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        mw5.t(this.h);
-        this.i = null;
-        this.j = false;
-        this.k = false;
-        this.l = false;
-        this.m = null;
-        return this;
-    }
-
-    public final void u(char c) {
-        String valueOf = String.valueOf(c);
-        String str = this.g;
-        if (str != null) {
-            valueOf = str.concat(valueOf);
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-        this.g = valueOf;
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = ghc.a;
+            long b0 = ghc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = b0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            long j5 = ((j3 + 1) * 8589934592L) + j;
+            if (j4 >= b0) {
+                j = j4;
+            } else {
+                j = j5;
+            }
+        }
+        long j6 = j;
+        String str2 = ghc.a;
+        return a(ghc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
-    public final void v(char c) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        sb.append(c);
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        return (j == Long.MAX_VALUE || j == 9223372036854775806L) ? -9223372036854775807L : -9223372036854775807L;
     }
 
-    public final void w(String str) {
-        this.k = true;
-        String str2 = this.i;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            sb.append(str2);
-            this.i = null;
-        }
-        if (sb.length() == 0) {
-            this.i = str;
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        boolean z;
+        if (this.b != -9223372036854775807L) {
+            z = true;
         } else {
-            sb.append(str);
+            z = false;
         }
+        return z;
     }
 
-    public final void x(int[] iArr) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        for (int i : iArr) {
-            sb.appendCodePoint(i);
-        }
-    }
-
-    public final void y(String str) {
-        String str2;
-        String str3 = this.e;
-        if (str3 != null) {
-            str = str3.concat(str);
-        }
-        this.e = str;
-        if (str != null) {
-            str2 = str.toLowerCase(Locale.ENGLISH);
+    public final synchronized void g(long j) {
+        long j2;
+        this.a = j;
+        if (j == Long.MAX_VALUE) {
+            j2 = 0;
         } else {
-            str2 = "";
+            j2 = -9223372036854775807L;
         }
-        this.f = str2;
+        this.b = j2;
+        this.c = -9223372036854775807L;
     }
 
-    public final String z() {
-        String str = this.e;
-        if (str != null && str.length() != 0) {
-            return this.e;
+    public final synchronized void h(long j, boolean z) {
+        boolean z2;
+        if (this.a == 9223372036854775806L) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        wd6.i("Must be false");
-        return null;
+        u1f.p(z2);
+        if (f()) {
+            return;
+        }
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
+            }
+        }
     }
 }

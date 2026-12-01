@@ -1,156 +1,32 @@
 package defpackage;
+public enum nt8 {
+    d(2131231159, 2131232513, "MESSAGE"),
+    e(2131231160, 2131232514, "NOTIFICATION_MUTE"),
+    f(2131231166, 2131232519, "NOTIFICATION_UNMUTE"),
+    h(2131231159, 2131232513, "DISCUSS"),
+    n(2131231222, 2131231510, "GIFT"),
+    r(2131230863, 2131232371, "SHARE"),
+    s(2131231156, 2131232510, "CALL"),
+    w(2131231167, 2131232520, "VIDEO"),
+    x(2131231158, 2131232512, "JOIN"),
+    y(2131232694, 2131232341, "REPORT"),
+    E(2131231627, 2131231627, "LEAVE"),
+    F(2131231640, 2131231640, "VOICE_CHAT"),
+    G(2131231640, 2131231640, "STREAM"),
+    H(2131231165, 2131232518, "STORY"),
+    I(2131231164, 2131232517, "STOP"),
+    J(2131231161, 2131232515, "SET_PHOTO"),
+    EF16(2131231157, 2131232511, "EDIT_USERNAME"),
+    K(2131231157, 2131232511, "EDIT_INFO"),
+    L(2131231163, 2131232516, "SETTINGS");
+    
+    public final int a;
+    public final int b;
+    public final int c;
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class nt8 extends ra9 implements fab {
-    public final ProfileActivity f3;
-    public VelocityTracker g3;
-    public final ProfileActivity h3;
-
-    public nt8(ProfileActivity profileActivity, Context context, trb trbVar) {
-        super(context, trbVar);
-        this.h3 = profileActivity;
-        this.f3 = profileActivity;
-    }
-
-    @Override
-    public final boolean I0(View view) {
-        if (view != this.h3.O) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean K0(View view, float f, float f2) {
-        return !(view instanceof t1);
-    }
-
-    @Override
-    public final void b(int[] iArr) {
-        a aVar;
-        aVar = ((e) this.f3).actionBar;
-        iArr[0] = aVar.getMeasuredHeight();
-        iArr[1] = getMeasuredHeight() - getPaddingBottom();
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        View view = this.h3.fragmentView;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        ProfileActivity profileActivity = this.h3;
-        vu8 vu8Var = profileActivity.O;
-        if (vu8Var != null) {
-            if (vu8Var.p()) {
-                vu8 vu8Var2 = profileActivity.O;
-                if (vu8Var2.F1 && vu8Var2.getClosestTab() == 13) {
-                    return false;
-                }
-            }
-            if (profileActivity.O.p()) {
-                vu8 vu8Var3 = profileActivity.O;
-                if (vu8Var3.F1 && (vu8Var3.getClosestTab() == 8 || yma.t0(profileActivity.O.getClosestTab()))) {
-                    return false;
-                }
-            }
-            wja wjaVar = profileActivity.O.b0;
-            if (wjaVar == null || !wjaVar.g()) {
-                zja zjaVar = profileActivity.O.c0;
-                if (zjaVar != null && zjaVar.f) {
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        RectF rectF = ProfileActivity.Z6;
-        this.h3.I3();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View m;
-        a aVar;
-        int i;
-        int W1;
-        int action = motionEvent.getAction();
-        ProfileActivity profileActivity = this.h3;
-        if (action == 0) {
-            VelocityTracker velocityTracker2 = this.g3;
-            if (velocityTracker2 == null) {
-                this.g3 = VelocityTracker.obtain();
-            } else {
-                velocityTracker2.clear();
-            }
-            this.g3.addMovement(motionEvent);
-        } else if (action == 2) {
-            VelocityTracker velocityTracker3 = this.g3;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-                this.g3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.g3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-        } else if ((action == 1 || action == 3) && (velocityTracker = this.g3) != null) {
-            if (action == 1) {
-                velocityTracker.addMovement(motionEvent);
-                this.g3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.g3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-            this.g3.recycle();
-            this.g3 = null;
-        }
-        boolean onTouchEvent = super.onTouchEvent(motionEvent);
-        if (action == 2) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight();
-            aVar = ((e) profileActivity).actionBar;
-            if (aVar.getOccupyStatusBar()) {
-                i = hl.m;
-            } else {
-                i = 0;
-            }
-            int i2 = currentActionBarHeight + i;
-            if (profileActivity.o2 && !profileActivity.J0) {
-                W1 = profileActivity.c2();
-            } else {
-                i2 = profileActivity.a.getMeasuredWidth();
-                W1 = profileActivity.W1();
-            }
-            if (profileActivity.Q1 >= (W1 + i2) - 1.0f) {
-                profileActivity.Z2(true);
-                onTouchEvent = false;
-            }
-        }
-        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
-            if (profileActivity.O1) {
-                profileActivity.O1 = false;
-                profileActivity.a.P0 = true;
-            }
-            profileActivity.z3(m, profileActivity.j2);
-        }
-        return onTouchEvent;
-    }
-
-    @Override
-    public final void u0(View view, View view2) {
+    nt8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

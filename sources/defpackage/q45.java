@@ -1,61 +1,88 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.a;
 import org.telegram.ui.Wallet.c;
-public final class q45 implements ggc {
+public final class q45 implements ihc {
     public final byte a;
-    public final a b;
+    public final c b;
 
-    public q45(a aVar, byte b) {
+    public q45(c cVar, byte b) {
         this.a = b;
-        this.b = aVar;
+        this.b = cVar;
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         String str = "NULL_ERROR";
-        a aVar = this.b;
+        c cVar = this.b;
         switch (b) {
             case 0:
-                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
-                String str2 = (String) obj2;
-                c cVar = aVar.d;
-                if (importedWalletProof == null) {
-                    if (str2 != null) {
-                        str = str2;
-                    }
-                    c.m("disable backup: failed to prove challenge: ".concat(str));
+                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cVar.E = -1;
+                if (existingbalance != null) {
+                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
+                    cVar.j = existingbalance.url;
+                }
+                Boolean bool = cVar.i;
+                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
+                    cVar.W();
                     return;
                 }
-                TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
-                disablebackup.new_public_key = aVar.c;
-                TL_wallet.walletOwnershipProof walletownershipproof = new TL_wallet.walletOwnershipProof();
-                disablebackup.proof = walletownershipproof;
-                walletownershipproof.signature = importedWalletProof.signature;
-                walletownershipproof.timestamp = importedWalletProof.timestamp;
-                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(disablebackup, new ic((byte) 0), new q45(aVar, (byte) 1));
                 return;
-            default:
+            case 1:
                 TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                ?? r5 = (TLRPC.TL_error) obj2;
-                c cVar2 = aVar.d;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                cVar.C = -1;
                 if (walletState == null) {
-                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
-                    if (r5 != 0) {
-                        str = r5;
+                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
+                    if (tL_error2 != null) {
+                        str = tL_error2.text;
                     }
-                    sb.append((Object) str);
+                    sb.append(str);
                     c.m(sb.toString());
                     return;
                 }
-                cVar2.C0(walletState);
-                cVar2.c0();
-                hl.e3(new wm3((byte) 10), 1000L);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (walletState instanceof TL_wallet.TL_walletState) {
+                    TL_wallet.WalletState walletState2 = cVar.e;
+                    if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
+                        TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
+                        TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
+                        if (currentTimeMillis - cVar.k < 30000) {
+                            tL_walletState2.balance = tL_walletState.balance;
+                        } else {
+                            cVar.l = false;
+                        }
+                        cVar.e = walletState;
+                        cVar.Y();
+                        cVar.W();
+                        return;
+                    }
+                }
+                cVar.l = false;
+                cVar.e = walletState;
+                cVar.Y();
+                cVar.W();
+                return;
+            default:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                cVar.D = -1;
+                if (updates == null) {
+                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
+                    if (tL_error3 != null) {
+                        str = tL_error3.text;
+                    }
+                    sb2.append(str);
+                    c.m(sb2.toString());
+                    return;
+                }
+                Utilities.d.c(new nh4(cVar, updates, (byte) 14));
                 return;
         }
     }

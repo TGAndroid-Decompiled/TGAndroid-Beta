@@ -1,28 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-public final class kuc extends jk3 {
-    public final ShapeDrawable H;
-    public final zuc I;
+import android.view.View;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class kuc implements phc {
+    public final byte a;
+    public final zvc b;
 
-    public kuc(zuc zucVar, Context context) {
-        super(context);
-        this.I = zucVar;
-        this.H = xrb.b0(hl.M(22.0f), zucVar.getThemedColor(xrb.d6));
+    public kuc(zvc zvcVar, byte b) {
+        this.a = b;
+        this.b = zvcVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.H;
-            shapeDrawable.getPaint().setColor(this.I.getThemedColor(xrb.d6));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = 0;
+        zvc zvcVar = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                zvcVar.J0.setClickable(!bool.booleanValue());
+                zvcVar.K0.setClickable(!bool.booleanValue());
+                if (bool.booleanValue()) {
+                    zvcVar.k0 = 1;
+                    zvcVar.x0.setPosition(1);
+                    zvcVar.x0.post(new guc(zvcVar, (byte) 9));
+                    return;
+                }
+                return;
+            case 1:
+                zvcVar.q0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
+                qec[] qecVarArr = zvcVar.z0;
+                qec qecVar = qecVarArr[1];
+                if (qecVar != null) {
+                    zvc.f1(qecVar, true);
+                    qecVarArr[1].z0(0);
+                    qecVarArr[1].post(new guc(zvcVar, (byte) 9));
+                    return;
+                }
+                return;
+            case 2:
+                float floatValue = ((Float) obj).floatValue();
+                if (zvcVar.I0 != floatValue) {
+                    zvcVar.I0 = floatValue;
+                    float x = pp1.x(floatValue, 0.6f, 1.0f, 0.0f);
+                    int i2 = 0;
+                    while (true) {
+                        int childCount = zvcVar.H0.getChildCount();
+                        ntb ntbVar = zvcVar.H0;
+                        if (i2 < childCount) {
+                            View childAt = ntbVar.getChildAt(i2);
+                            childAt.setAlpha(x);
+                            childAt.setPivotY(0.0f);
+                            childAt.setScaleY(1.0f - floatValue);
+                            i2++;
+                        } else {
+                            if (floatValue != 0.0f) {
+                                i = 4;
+                            }
+                            ntbVar.setImportantForAccessibility(i);
+                            zvcVar.H0.requestLayout();
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
+            case 3:
+                zvcVar.G0((String) obj);
+                return;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!zvcVar.isFinished) {
+                    if (user == null) {
+                        gl.d3(new guc(zvcVar, (byte) 17));
+                        return;
+                    } else {
+                        zvcVar.presentFragment(new kzc(user));
+                        return;
+                    }
+                }
+                return;
         }
-        super.dispatchDraw(canvas);
     }
 }

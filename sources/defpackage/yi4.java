@@ -1,10 +1,14 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Comparator;
-public final class yi4 implements Comparator, Serializable {
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return Float.compare(((xi4) obj).c, ((xi4) obj2).c);
-    }
+import android.view.View;
+public interface yi4 {
+    boolean f(ri4 ri4Var);
+
+    void i();
+
+    boolean j0();
+
+    void s(z77 z77Var, View view, int i);
+
+    void w(z77 z77Var);
 }

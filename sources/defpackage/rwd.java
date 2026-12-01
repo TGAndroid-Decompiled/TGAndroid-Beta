@@ -1,7 +1,15 @@
 package defpackage;
-public final class rwd extends zi7 implements aib {
-    @Override
-    public final l94[] a() {
-        return new l94[]{cx7.c};
+
+import android.view.View;
+import android.view.ViewParent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.TextView;
+public abstract class rwd {
+    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
+        if (inputConnection != null && editorInfo.hintText == null) {
+            for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
+            }
+        }
     }
 }

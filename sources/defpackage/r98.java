@@ -1,92 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-public final class r98 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ColorDrawable f;
-    public final ep g = new ep((byte) 1);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public final Paint l = new Paint();
-    public final Drawable m;
-    public final Drawable n;
-    public final Drawable o;
-    public final Drawable p;
-    public final Drawable q;
-    public final Drawable r;
-    public final Drawable s;
-    public final p59 t;
-    public final p59 u;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class r98 implements f42 {
+    public final ua8 a;
 
-    public r98(Context context) {
-        this.m = context.getDrawable(2131231764);
-        this.o = context.getDrawable(2131231750);
-        this.n = context.getDrawable(2131231761);
-        Drawable drawable = context.getDrawable(2131231751);
-        this.p = drawable;
-        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
-        this.q = context.getDrawable(2131231756);
-        this.r = context.getDrawable(2131231903);
-        this.s = context.getDrawable(2131232116);
-        this.u = new p59(2131624089, hl.M(28.0f), hl.M(28.0f), true, null);
-        p59 p59Var = new p59(2131624089, hl.M(28.0f), hl.M(28.0f), true, null);
-        this.t = p59Var;
-        p59Var.I(20, false, true);
-        p59Var.stop();
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(1442840575);
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(-1);
-        int o = fn2.o(-16777216, 102);
-        this.d = context.getDrawable(2131232741);
-        this.e = context.getDrawable(2131232740);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(o);
-        this.f = new ColorDrawable(fn2.f(0.1f, -16777216, -1));
+    public r98(ua8 ua8Var) {
+        this.a = ua8Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        int i;
-        int i2 = 20;
-        p59 p59Var = this.u;
-        if (!z2) {
-            if (z) {
-                i = 20;
+    @Override
+    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        k5 accountInstance;
+        boolean z3;
+        ua8 ua8Var = this.a;
+        TL_stories.StoryItem storyItem = ua8Var.E1.a;
+        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            accountInstance = ua8Var.getAccountInstance();
+            kca.U(i, ua8Var.r1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
+            if (j2 <= 0) {
+                z3 = true;
             } else {
-                i = 0;
+                z3 = false;
             }
-            p59Var.I(i, false, false);
-            if (!z) {
-                i2 = 0;
-            }
-            p59Var.K(i2);
-        } else if (z) {
-            if (p59Var.b0 > 20) {
-                p59Var.I(0, false, false);
-            }
-            p59Var.K(20);
-            p59Var.start();
-        } else {
-            int i3 = p59Var.b0;
-            if (i3 != 0 && i3 < 43) {
-                p59Var.K(43);
-                p59Var.start();
-            }
+            ua8Var.a0(z3);
         }
+    }
+
+    @Override
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+            intent.setType("*/*");
+            e eVar = this.a.z0.f;
+            if (eVar.getParentActivity() == null) {
+                return;
+            }
+            eVar.getParentActivity().startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void S() {
+    }
+
+    @Override
+    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

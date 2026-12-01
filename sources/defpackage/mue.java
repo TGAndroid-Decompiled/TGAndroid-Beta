@@ -1,14 +1,12 @@
 package defpackage;
-public abstract class mue {
-    public static final due a = new Object();
-    public static final due b;
 
-    static {
-        due dueVar = null;
-        try {
-            dueVar = (due) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class mue {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        b = dueVar;
+        return null;
     }
 }

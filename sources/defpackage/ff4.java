@@ -1,38 +1,61 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ff4 implements fd {
-    public final byte a;
-    public final EditTextBoldCursor b;
+import java.nio.ByteBuffer;
+import java.util.LinkedList;
+public final class ff4 extends z1 {
+    public static final li4 d;
+    public static final li4 e;
+    public String a;
+    public long b;
+    public LinkedList c;
 
-    public ff4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    static {
+        aa4 aa4Var = new aa4(ff4.class, "FileTypeBox.java");
+        d = aa4Var.e(aa4Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
+        aa4Var.e(aa4Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
+        aa4Var.e(aa4Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
+        e = aa4Var.e(aa4Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
+        aa4Var.e(aa4Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
+        aa4Var.e(aa4Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
     }
 
     @Override
-    public final void u(id idVar, int i) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                hl.u1(editTextBoldCursor);
-                return;
-            case 1:
-                hl.u1(editTextBoldCursor);
-                return;
-            case 2:
-                hl.u1(editTextBoldCursor);
-                return;
-            case 3:
-                hl.u1(editTextBoldCursor);
-                return;
-            case 4:
-                hl.u1(editTextBoldCursor);
-                return;
-            default:
-                hl.u1(editTextBoldCursor);
-                return;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        this.a = tve.b(byteBuffer);
+        this.b = tve.g(byteBuffer);
+        int remaining = byteBuffer.remaining() / 4;
+        this.c = new LinkedList();
+        for (int i = 0; i < remaining; i++) {
+            this.c.add(tve.b(byteBuffer));
         }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        byteBuffer.put(rw5.d(this.a));
+        byteBuffer.putInt((int) this.b);
+        for (String str : this.c) {
+            byteBuffer.put(rw5.d(str));
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.c.size() << 2) + 8;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
+        pp1.r(aa4.b(d, this, this));
+        sb.append(this.a);
+        sb.append(";minorVersion=");
+        pp1.r(aa4.b(e, this, this));
+        sb.append(this.b);
+        for (String str : this.c) {
+            sb.append(";compatibleBrand=");
+            sb.append(str);
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

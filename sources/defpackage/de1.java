@@ -1,26 +1,24 @@
 package defpackage;
-public final class de1 extends lib implements Comparable {
-    public long s;
+
+import android.database.ContentObserver;
+import android.os.Handler;
+public final class de1 extends ContentObserver {
+    public final byte a;
+
+    public de1(Handler handler, byte b) {
+        super(handler);
+        this.a = b;
+    }
 
     @Override
-    public final int compareTo(Object obj) {
-        de1 de1Var = (de1) obj;
-        if (isEndOfStream() != de1Var.isEndOfStream()) {
-            if (isEndOfStream()) {
-                return 1;
-            }
-            return -1;
+    public final void onChange(boolean z) {
+        switch (this.a) {
+            case 0:
+                fo.C(fo.g());
+                return;
+            default:
+                urf.e.set(true);
+                return;
         }
-        long j = this.e - de1Var.e;
-        if (j == 0) {
-            j = this.s - de1Var.s;
-            if (j == 0) {
-                return 0;
-            }
-        }
-        if (j > 0) {
-            return 1;
-        }
-        return -1;
     }
 }

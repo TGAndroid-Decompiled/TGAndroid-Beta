@@ -1,23 +1,17 @@
 package defpackage;
+public final class w5e implements dv7 {
+    public static final w5e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class w5e extends c4 {
-    public static final Parcelable.Creator<w5e> CREATOR = new xyd((byte) 27);
-    public final int a;
-    public final gie b;
-
-    public w5e(int i, gie gieVar) {
-        this.a = i;
-        this.b = gieVar;
+    static {
+        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        u2f.k(parcel, 3, this.b, i);
-        u2f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

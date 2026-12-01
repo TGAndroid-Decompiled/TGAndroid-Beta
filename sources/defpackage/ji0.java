@@ -1,29 +1,23 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ji0 extends zn5 {
-    public final byte[] b;
+import java.util.List;
+public final class ji0 implements mi0, w29 {
+    public final byte a;
+    public final ni0 b;
 
-    public ji0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    public ji0(ni0 ni0Var, byte b) {
+        this.a = b;
+        this.b = ni0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ji0.class == obj.getClass()) {
-                ji0 ji0Var = (ji0) obj;
-                if (this.a.equals(ji0Var.a) && Arrays.equals(this.b, ji0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void a(ri0 ri0Var, List list) {
+        this.b.m(ri0Var, list, null);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + ls2.j(527, 31, this.a);
+    @Override
+    public final void b(ri0 ri0Var, List list) {
+        byte b = this.a;
+        this.b.n(ri0Var, list);
     }
 }

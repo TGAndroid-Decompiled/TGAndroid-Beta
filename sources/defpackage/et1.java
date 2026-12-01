@@ -1,48 +1,101 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class et1 implements Runnable {
-    public final byte a;
-    public final a77 b;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class et1 implements yt1 {
+    public final ov1 a;
+    public final ov1 b;
 
-    public et1(kba kbaVar, a77 a77Var) {
-        this.a = (byte) 2;
-        this.b = a77Var;
+    public et1(ov1 ov1Var, ov1 ov1Var2) {
+        this.b = ov1Var;
+        this.a = ov1Var2;
     }
 
     @Override
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        a77 a77Var = this.b;
-        switch (b) {
-            case 0:
-                a77Var.q = false;
-                return;
-            case 1:
-                s6c.f(a77Var);
-                return;
-            case 2:
-                if (a77Var != null && (message = a77Var.k) != null) {
-                    message.reqId = 0;
-                    return;
+    public final void b(boolean z, boolean z2) {
+        int a7;
+        o21 o21Var;
+        int i;
+        ov1 ov1Var = this.b;
+        if (z) {
+            ArrayList arrayList = new ArrayList(ov1Var.V4);
+            ArrayList arrayList2 = new ArrayList(ov1Var.X4.values());
+            h31 h31Var = null;
+            if (z2) {
+                i = ((e) ov1Var).currentAccount;
+                SharedPreferences sharedPreferences = fg7.s1(i).X3;
+                if (ov1Var.V4.isEmpty()) {
+                    SharedPreferences.Editor edit = sharedPreferences.edit();
+                    edit.remove("pin_" + ov1Var.l6).commit();
+                } else {
+                    SharedPreferences.Editor edit2 = sharedPreferences.edit();
+                    edit2.putInt("pin_" + ov1Var.l6, ((Integer) ov1Var.V4.get(0)).intValue()).commit();
                 }
-                return;
-            case 3:
-                o40 o40Var = (o40) xrb.e5.remove(a77Var);
-                if (o40Var != null) {
-                    o40Var.i = null;
-                    return;
+                ov1Var.ed(0, true);
+            } else {
+                ov1Var.getNotificationCenter().k(kr7.t0, Long.valueOf(ov1Var.l6), arrayList, Boolean.FALSE, 0, 0, 0, 0, Boolean.TRUE);
+            }
+            h31 h31Var2 = ov1Var.P3;
+            if (h31Var2 != null) {
+                h31Var2.b();
+            }
+            ov1Var.Q3 = true;
+            int i2 = ov1Var.R3 + 1;
+            ov1Var.R3 = i2;
+            boolean z3 = ov1Var.x4;
+            ov1 ov1Var2 = this.a;
+            if (z3) {
+                a7 = ov1Var2.a7();
+            } else {
+                a7 = ov1Var.a7();
+            }
+            int i3 = a7;
+            if (!ov1Var.x4) {
+                ov1Var2 = ov1Var;
+            }
+            ArrayList arrayList3 = new ArrayList(ov1Var2.V4);
+            daa daaVar = new daa(this, z2, arrayList, arrayList2, i3, i2);
+            dt1 dt1Var = new dt1(this, z2, arrayList3, i2);
+            mv1 mv1Var = ov1Var.Da;
+            if (ov1Var.getParentActivity() == null) {
+                dt1Var.run();
+            } else {
+                if (z2) {
+                    ?? e31Var = new e31(ov1Var.getParentActivity(), mv1Var);
+                    e31Var.g(2131624061, 28, 28, "Pin", "Line");
+                    e31Var.b.setText(ue6.M0(2131746943, null));
+                    e31Var.c.setText(ue6.M0(2131746942, null));
+                    o21Var = e31Var;
+                } else {
+                    o21 o21Var2 = new o21(ov1Var.getParentActivity(), mv1Var);
+                    o21Var2.g(2131624061, 28, 28, "Pin", "Line");
+                    o21Var2.b.setText(ue6.G(i3, "MessagesUnpinned", new Object[0]));
+                    o21Var = o21Var2;
                 }
-                return;
-            default:
-                lq7.f(a77Var.K1).k(116, a77Var);
-                return;
+                f31 f31Var = new f31(mv1Var, ov1Var.getParentActivity(), true);
+                f31Var.b = daaVar;
+                f31Var.c = dt1Var;
+                o21Var.setButton(f31Var);
+                h31Var = h31.g(ov1Var, o21Var, 5000);
+            }
+            ov1Var.P3 = h31Var;
+            return;
         }
+        z77 z77Var = (z77) ov1Var.X4.get(Integer.valueOf(ov1Var.Z4));
+        if (z77Var == null) {
+            z77Var = (z77) ov1Var.G6[0].get(ov1Var.Z4);
+        }
+        ov1Var.Hc(z77Var);
     }
 
-    public et1(a77 a77Var, byte b) {
-        this.a = b;
-        this.b = a77Var;
+    @Override
+    public final void h(String str) {
+        this.b.ra(str, false);
+    }
+
+    @Override
+    public final void m(int i) {
+        this.b.J(i, 0, 0, 0, true, true);
     }
 }

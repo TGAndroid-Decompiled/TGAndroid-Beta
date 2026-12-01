@@ -1,86 +1,93 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class mc7 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final hq7 d;
+import org.telegram.tgnet.tl.TL_bots;
+public final class mc7 implements phc {
+    public final byte a = 1;
+    public final fg7 b;
+    public final int c;
+    public final Object d;
     public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+    public final TLObject f;
+    public final Runnable g;
 
-    public mc7(hq7 hq7Var, Object obj, Object obj2, Object obj3, Object obj4, boolean z, boolean z2, Object obj5, byte b) {
-        this.a = b;
-        this.d = hq7Var;
-        this.e = obj;
-        this.f = obj2;
-        this.h = obj3;
-        this.n = obj4;
-        this.b = z;
-        this.c = z2;
-        this.r = obj5;
+    public mc7(fg7 fg7Var, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, TLRPC.Chat chat, ma8 ma8Var) {
+        this.b = fg7Var;
+        this.d = tL_messages_invitedUsers;
+        this.e = iArr;
+        this.c = i;
+        this.f = chat;
+        this.g = ma8Var;
     }
 
     @Override
-    public final void run() {
-        boolean z;
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.r;
-        boolean z2 = this.c;
-        boolean z3 = this.b;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        hq7 hq7Var = this.d;
+        Runnable runnable = this.g;
+        TLObject tLObject = this.f;
+        int i = this.c;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        fg7 fg7Var = this.b;
         switch (b) {
             case 0:
-                ef7 ef7Var = (ef7) hq7Var;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
-                e eVar = (e) obj3;
-                TLObject tLObject = (TLObject) obj2;
-                TLRPC.InputUser inputUser = (TLRPC.InputUser) obj;
-                if (((qe7) obj5) == null) {
-                    int i = ef7Var.currentAccount;
-                    if (z3 && !z2) {
-                        z = true;
-                    } else {
-                        z = false;
+                boolean[] zArr = (boolean[]) obj3;
+                TL_bots.BotInfo[] botInfoArr = (TL_bots.BotInfo[]) obj2;
+                TLRPC.User user = (TLRPC.User) tLObject;
+                lc7 lc7Var = (lc7) runnable;
+                TL_bots.BotInfo botInfo = (TL_bots.BotInfo) obj;
+                if (!zArr[0]) {
+                    botInfoArr[0] = botInfo;
+                    if (botInfo == null) {
+                        TLRPC.UserFull Y1 = fg7Var.Y1(user.id);
+                        if (Y1 == null) {
+                            if (!zArr[0]) {
+                                fg7Var.f3(user, i, true, new et(zArr, botInfoArr, lc7Var, (byte) 29));
+                                return;
+                            }
+                            return;
+                        }
+                        botInfoArr[0] = Y1.bot_info;
+                        lc7Var.run();
+                        return;
                     }
-                    jj.c0(i, tL_error, eVar, tLObject, Boolean.valueOf(z));
-                }
-                if (z3 && (inputUser instanceof TLRPC.TL_inputUserSelf)) {
-                    ef7Var.getNotificationCenter().k(2, 8192);
+                    lc7Var.run();
                     return;
                 }
                 return;
             default:
-                cv1 cv1Var = (cv1) hq7Var;
-                String str = (String) obj5;
-                CharacterStyle characterStyle = (CharacterStyle) obj4;
-                a77 a77Var = (a77) obj3;
-                fc2 fc2Var = (fc2) obj2;
-                tu0 tu0Var = (tu0) obj;
-                if (str.startsWith("video?")) {
-                    cv1Var.l6(characterStyle, false, a77Var, fc2Var);
-                    return;
-                } else if (z3 && !z2) {
-                    tu0Var.run();
-                    cv1Var.getParentActivity();
-                    n01.p(str);
-                    return;
-                } else {
-                    cv1Var.X9(a77Var, false, false);
-                    tu0Var.run();
-                    cv1Var.na(characterStyle, str, false, fc2Var, a77Var);
+                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj3;
+                int[] iArr = (int[]) obj2;
+                TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                ma8 ma8Var = (ma8) runnable;
+                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
+                fg7Var.getClass();
+                if (tL_messages_invitedUsers2 != null) {
+                    tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
+                }
+                int i2 = iArr[0] + 1;
+                iArr[0] = i2;
+                if (i2 >= i) {
+                    if (!tL_messages_invitedUsers.missing_invitees.isEmpty()) {
+                        gl.d3(new gv6(fg7Var, chat, tL_messages_invitedUsers, (byte) 2));
+                    }
+                    if (ma8Var != null) {
+                        ma8Var.run();
+                        return;
+                    }
                     return;
                 }
+                return;
         }
+    }
+
+    public mc7(fg7 fg7Var, boolean[] zArr, TL_bots.BotInfo[] botInfoArr, TLRPC.User user, int i, lc7 lc7Var) {
+        this.b = fg7Var;
+        this.d = zArr;
+        this.e = botInfoArr;
+        this.f = user;
+        this.c = i;
+        this.g = lc7Var;
     }
 }

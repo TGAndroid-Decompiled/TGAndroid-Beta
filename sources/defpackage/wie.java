@@ -1,17 +1,19 @@
 package defpackage;
-public final class wie implements cu7 {
-    public static final wie a = new Object();
+
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class wie {
+    public static final Comparator a;
 
     static {
-        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(wie.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = rie.a;
         }
-        throw new ClassCastException();
+        a = comparator;
     }
 }

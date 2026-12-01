@@ -1,27 +1,19 @@
 package defpackage;
+public final class b19 {
+    public static final b19 a;
+    public static final b19[] b;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class b19 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public b19(Context context, TL_stars.StarsTransaction starsTransaction) {
-        this.a = (byte) 21;
-        this.b = context;
-        this.c = starsTransaction;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new b19[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void onClick(android.view.View r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b19.onClick(android.view.View):void");
+    public static b19 valueOf(String str) {
+        return (b19) Enum.valueOf(b19.class, str);
     }
 
-    public b19(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public static b19[] values() {
+        return (b19[]) b.clone();
     }
 }

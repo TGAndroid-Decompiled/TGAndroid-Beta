@@ -1,5 +1,9 @@
 package defpackage;
+public final class el5 extends sk0 {
+    public String g;
 
-import android.os.IInterface;
-public interface el5 extends IInterface {
+    @Override
+    public final void a(yvd yvdVar) {
+        yvdVar.h(this);
+    }
 }

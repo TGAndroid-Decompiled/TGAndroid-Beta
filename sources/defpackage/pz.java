@@ -1,23 +1,34 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-public final class pz extends BroadcastReceiver {
-    public final y64 a;
-    public final ukb b;
-    public final zi4 c;
+import org.telegram.tgnet.tl.TL_stars;
+public final class pz extends d6 {
+    public final TL_stars.StarGift a;
+    public final Context b;
+    public final vsb c;
 
-    public pz(zi4 zi4Var, ukb ukbVar, y64 y64Var) {
-        this.c = zi4Var;
-        this.b = ukbVar;
-        this.a = y64Var;
+    public pz(vsb vsbVar, Context context, TL_stars.StarGift starGift) {
+        this.a = starGift;
+        this.b = context;
+        this.c = vsbVar;
     }
 
     @Override
-    public final void onReceive(Context context, Intent intent) {
-        if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
-            this.b.e(new oz(this, (byte) 0));
+    public final void b(int i) {
+        Context context = this.b;
+        TL_stars.StarGift starGift = this.a;
+        if (i != 3 && i != 2) {
+            if (i == 4) {
+                qz.W0(this.c, context, starGift);
+                return;
+            }
+            return;
+        }
+        String str = fg7.s1(yfc.t0).N2 + "/auction/" + starGift.auction_slug;
+        if (i == 3) {
+            gl.g(str);
+        } else {
+            fja.B0(context, null, str, false, str).show();
         }
     }
 }

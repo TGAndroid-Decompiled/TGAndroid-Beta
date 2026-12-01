@@ -1,36 +1,69 @@
 package defpackage;
 
-import android.os.StrictMode;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.util.Collections;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-public final class fr2 implements k09 {
-    public final byte a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class fr2 extends c4 {
+    public static final Parcelable.Creator<fr2> CREATOR = new oqd((byte) 6);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public fr2(byte b) {
-        this.a = b;
+    public fr2(int i, int i2, int i3, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof fr2)) {
+            return false;
+        }
+        fr2 fr2Var = (fr2) obj;
+        if (this.a != fr2Var.a || this.b != fr2Var.b || this.c != fr2Var.c || this.d != fr2Var.d) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        int i2 = this.b;
+        int length2 = String.valueOf(i2).length();
+        int i3 = this.c;
+        int length3 = String.valueOf(i3).length();
+        boolean z = this.d;
+        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
+        sb.append("ComplianceOptions{callerProductId=");
+        sb.append(i);
+        sb.append(", dataOwnerProductId=");
+        sb.append(i2);
+        sb.append(", processingReason=");
+        sb.append(i3);
+        sb.append(", isUserData=");
+        sb.append(z);
+        sb.append("}");
+        return sb.toString();
     }
 
     @Override
-    public final Object get() {
-        switch (this.a) {
-            case 0:
-                return Collections.EMPTY_SET;
-            case 1:
-                return ExecutorsRegistrar.a();
-            case 2:
-                n46 n46Var = ExecutorsRegistrar.a;
-                return new ne3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new b63("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 3:
-                n46 n46Var2 = ExecutorsRegistrar.a;
-                return new ne3(Executors.newCachedThreadPool(new b63("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
-            case 4:
-                n46 n46Var3 = ExecutorsRegistrar.a;
-                return Executors.newSingleThreadScheduledExecutor(new b63("Firebase Scheduler", 0, null));
-            case 5:
-            default:
-                return null;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        u3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        u3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        u3f.s(parcel, r);
     }
 }

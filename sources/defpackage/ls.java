@@ -1,96 +1,93 @@
 package defpackage;
 
-import java.util.AbstractSet;
 import java.util.Iterator;
-import java.util.Map;
-public final class ls extends AbstractSet {
-    public final byte a;
-    public final Map b;
+public final class ls implements Iterator {
+    public int a;
+    public int b;
+    public boolean c;
+    public final byte d;
+    public final Object e;
 
-    public ls(Map map, byte b) {
-        this.a = b;
-        this.b = map;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
+    public ls(os osVar, byte b) {
+        this(osVar.c);
+        this.d = b;
+        switch (b) {
             case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                if (!contains(entry)) {
-                    ((jra) this.b).put((Comparable) entry.getKey(), entry.getValue());
-                    return true;
-                }
-                return false;
-            default:
-                return super.add(obj);
-        }
-    }
-
-    @Override
-    public final void clear() {
-        switch (this.a) {
-            case 1:
-                ((jra) this.b).clear();
+                this.e = osVar;
+                this(osVar.c);
                 return;
             default:
-                super.clear();
+                this.e = osVar;
                 return;
         }
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((jra) this.b).get(entry.getKey());
-                Object value = entry.getValue();
-                if (obj2 != value && (obj2 == null || !obj2.equals(value))) {
-                    return false;
-                }
-                return true;
-            default:
-                return super.contains(obj);
+    public final boolean hasNext() {
+        if (this.b < this.a) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        Map map = this.b;
-        switch (b) {
-            case 0:
-                return new os((ps) map);
-            default:
-                return new lra((jra) map);
+    public final Object next() {
+        Object f;
+        if (hasNext()) {
+            int i = this.b;
+            byte b = this.d;
+            Object obj = this.e;
+            switch (b) {
+                case 0:
+                    f = ((os) obj).f(i);
+                    break;
+                case 1:
+                    f = ((os) obj).i(i);
+                    break;
+                default:
+                    f = ((qs) obj).b[i];
+                    break;
+            }
+            this.b++;
+            this.c = true;
+            return f;
         }
+        a95.m();
+        return null;
     }
 
     @Override
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                if (contains(entry)) {
-                    ((jra) this.b).remove(entry.getKey());
-                    return true;
-                }
-                return false;
-            default:
-                return super.remove(obj);
+    public final void remove() {
+        if (this.c) {
+            int i = this.b - 1;
+            this.b = i;
+            byte b = this.d;
+            Object obj = this.e;
+            switch (b) {
+                case 0:
+                    ((os) obj).g(i);
+                    break;
+                case 1:
+                    ((os) obj).g(i);
+                    break;
+                default:
+                    ((qs) obj).h(i);
+                    break;
+            }
+            this.a--;
+            this.c = false;
+            return;
         }
+        nmb.g("Call next() before removing an element.");
     }
 
-    @Override
-    public final int size() {
-        byte b = this.a;
-        Map map = this.b;
-        switch (b) {
-            case 0:
-                return ((ps) map).c;
-            default:
-                return ((jra) map).size();
-        }
+    public ls(qs qsVar) {
+        this(qsVar.c);
+        this.d = (byte) 2;
+        this.e = qsVar;
+    }
+
+    public ls(int i) {
+        this.a = i;
     }
 }

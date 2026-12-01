@@ -1,15 +1,18 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class ea4 {
-    public final ArrayList a;
-    public final HashSet b;
-    public final uk7 c;
+import java.util.HashMap;
+public final class ea4 extends ex9 {
+    public final HashMap e = new HashMap();
 
-    public ea4(ArrayList arrayList, HashSet hashSet, uk7 uk7Var) {
-        this.a = new ArrayList(arrayList);
-        this.b = new HashSet(hashSet);
-        this.c = uk7Var;
+    @Override
+    public final bx9 h(Object obj) {
+        return (bx9) this.e.get(obj);
+    }
+
+    @Override
+    public final Object i(Object obj) {
+        Object i = super.i(obj);
+        this.e.remove(obj);
+        return i;
     }
 }

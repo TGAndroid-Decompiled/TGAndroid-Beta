@@ -1,6 +1,3 @@
 package defpackage;
-public interface yt4 {
-    void j(Throwable th);
-
-    void onSuccess(Object obj);
+public interface yt4 extends hu4 {
 }

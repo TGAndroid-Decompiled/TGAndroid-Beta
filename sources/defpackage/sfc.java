@@ -1,41 +1,44 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum sfc implements Parcelable {
-    USER_VERIFICATION_REQUIRED("required"),
-    USER_VERIFICATION_PREFERRED("preferred"),
-    USER_VERIFICATION_DISCOURAGED("discouraged");
-    
-    public static final Parcelable.Creator<sfc> CREATOR = new rid((byte) 21);
-    public final String a;
+import j$.util.Objects;
+public final class sfc extends wo5 {
+    public final String b;
+    public final String c;
 
-    sfc(String str) {
-        this.a = str;
+    public sfc(String str, String str2, String str3) {
+        super(str);
+        this.b = str2;
+        this.c = str3;
     }
 
-    public static sfc a(String str) {
-        sfc[] values;
-        for (sfc sfcVar : values()) {
-            if (str.equals(sfcVar.a)) {
-                return sfcVar;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && sfc.class == obj.getClass()) {
+                sfc sfcVar = (sfc) obj;
+                if (this.a.equals(sfcVar.a) && Objects.equals(this.b, sfcVar.b) && this.c.equals(sfcVar.c)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        throw new Exception(uv6.o("User verification requirement ", str, " not supported"));
+        return true;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public final int hashCode() {
+        int i;
+        int j = et2.j(527, 31, this.a);
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return this.c.hashCode() + ((j + i) * 31);
     }
 
     @Override
     public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+        return this.a + ": url=" + this.c;
     }
 }

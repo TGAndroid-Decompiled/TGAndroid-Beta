@@ -1,55 +1,128 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class xq8 implements ngc {
-    public final byte a;
-    public final zq8 b;
+public final class xq8 extends FrameLayout {
+    public final int a;
+    public int b;
+    public final o81 c;
+    public final FrameLayout d;
+    public final ecb e;
+    public boolean f;
+    public boolean h;
 
-    public xq8(zq8 zq8Var, byte b) {
-        this.a = b;
-        this.b = zq8Var;
+    public xq8(Activity activity, int i, d73 d73Var) {
+        super(activity);
+        this.b = 1;
+        this.f = false;
+        this.h = false;
+        this.a = i;
+        TLRPC.User f = yfc.h(i).f();
+        o81 o81Var = new o81(this, getContext());
+        this.c = o81Var;
+        ra8 ra8Var = new ra8(getContext(), null);
+        wb0 wb0Var = ra8Var.a;
+        wb0Var.getAvatarDrawable().q(f);
+        wb0Var.g(f, wb0Var.getAvatarDrawable());
+        String r = lgc.r(f);
+        pf0 pf0Var = ra8Var.b;
+        pf0Var.l(yw3.m(r, pf0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
+        ra8Var.b(ue6.M0(2131745717, null), false);
+        o81Var.addView(ra8Var, rxe.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231275).mutate());
+        imageView.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
+        o81Var.addView(imageView, rxe.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
+        addView(o81Var, rxe.c(-2.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.d = frameLayout;
+        ecb ecbVar = new ecb(getContext(), d73Var);
+        this.e = ecbVar;
+        ecbVar.s0 = true;
+        ecbVar.setTranslationY(gl.M(8.0f));
+        frameLayout.addView(ecbVar, rxe.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(2131232371);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout.addView(imageView2, rxe.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        frameLayout2.setBackground(zsb.b0(gl.M(22.0f), yn2.o(-16777216, 122)));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 18.0f);
+        textView.setTextColor(1694498815);
+        textView.setText(ue6.M0(2131745974, null));
+        frameLayout2.addView(textView, rxe.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
+        ImageView imageView3 = new ImageView(activity);
+        imageView3.setImageResource(2131231501);
+        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout2.addView(imageView3, rxe.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
+        frameLayout.addView(frameLayout2, rxe.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
+        addView(frameLayout, rxe.c(-1.0f, -1));
+        o81Var.setAlpha(0.0f);
+        frameLayout.setAlpha(0.0f);
+        setImportantForAccessibility(4);
+    }
+
+    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
+        View view;
+        float f;
+        if (z) {
+            if (this.f != z2) {
+                this.f = z2;
+                view = this.c;
+            } else {
+                return;
+            }
+        } else if (this.h != z2) {
+            this.h = z2;
+            view = this.d;
+        } else {
+            return;
+        }
+        view.clearAnimation();
+        ViewPropertyAnimator animate = view.animate();
+        float f2 = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 0.5f;
+            } else {
+                f = 0.2f;
+            }
+        } else {
+            f = 0.0f;
+        }
+        animate.alpha(f).start();
+        if (frameLayout != null) {
+            frameLayout.clearAnimation();
+            ViewPropertyAnimator animate2 = frameLayout.animate();
+            if (!z2) {
+                f2 = 1.0f;
+            }
+            animate2.alpha(f2).start();
+        }
+    }
+
+    public final void b(CharSequence charSequence) {
+        this.e.b0.b(gm.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
     }
 
     @Override
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        int i;
-        int i2;
-        byte b = this.a;
-        zq8 zq8Var = this.b;
-        switch (b) {
-            case 0:
-                PrivacyControlActivity privacyControlActivity = zq8Var.d;
-                privacyControlActivity.N = ((Integer) obj).intValue();
-                hl.V3(privacyControlActivity.l0, privacyControlActivity.c);
-                privacyControlActivity.N0();
-                return;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                PrivacyControlActivity privacyControlActivity2 = zq8Var.d;
-                TLRPC.UserFull Y1 = privacyControlActivity2.getMessagesController().Y1(privacyControlActivity2.getUserConfig().e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                    privacyControlActivity2.getMessagesStorage().l2(Y1, false);
-                } else {
-                    tL_birthday = null;
-                }
-                privacyControlActivity2.getMessagesController().j2();
-                privacyControlActivity2.getConnectionsManager().sendRequest(updatebirthday, new yq8(zq8Var, Y1, tL_birthday, (byte) 0), 1024);
-                i = ((e) privacyControlActivity2).currentAccount;
-                ef7.s1(i).v4(0L, "BIRTHDAY_SETUP");
-                i2 = ((e) privacyControlActivity2).currentAccount;
-                lq7.f(i2).k(313, new Object[0]);
-                privacyControlActivity2.P0(true);
-                return;
-        }
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

@@ -3,27 +3,23 @@ package defpackage;
 import android.animation.ValueAnimator;
 public final class ufb implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final xfb b;
+    public final rgb b;
 
-    public ufb(xfb xfbVar, byte b) {
+    public ufb(rgb rgbVar, byte b) {
         this.a = b;
-        this.b = xfbVar;
+        this.b = rgbVar;
     }
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        xfb xfbVar = this.b;
+        rgb rgbVar = this.b;
         switch (b) {
             case 0:
-                jgb jgbVar = xfbVar.y0;
-                jgbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jgbVar.V();
+                rgbVar.d1.m();
                 return;
             default:
-                jgb jgbVar2 = xfbVar.y0;
-                jgbVar2.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jgbVar2.V();
+                rgbVar.n0();
                 return;
         }
     }

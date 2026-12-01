@@ -1,42 +1,22 @@
 package defpackage;
-public enum uzb extends p0c {
+public enum uzb extends s1c {
     public uzb() {
-        super("BeforeDoctypeName", 51);
+        super("ScriptDataEscapedEndTagOpen", 25);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        qxb qxbVar = zxbVar.m;
-        boolean o = kk1Var.o();
-        vzb vzbVar = p0c.q0;
-        if (o) {
-            qxbVar.s();
-            zxbVar.c = vzbVar;
+    public final void c(czb czbVar, wk1 wk1Var) {
+        if (wk1Var.o()) {
+            czbVar.d(false);
+            xyb xybVar = czbVar.i;
+            char i = wk1Var.i();
+            xybVar.getClass();
+            xybVar.y(String.valueOf(i));
+            czbVar.h.append(wk1Var.i());
+            czbVar.a(s1c.Q);
             return;
         }
-        char d = kk1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != 65535) {
-                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                        qxbVar.s();
-                        qxbVar.e.append(d);
-                        zxbVar.c = vzbVar;
-                        return;
-                    }
-                    return;
-                }
-                zxbVar.l(this);
-                qxbVar.s();
-                zxbVar.j();
-                zxbVar.c = p0c.a;
-                return;
-            }
-            return;
-        }
-        zxbVar.m(this);
-        qxbVar.s();
-        qxbVar.e.append((char) 65533);
-        zxbVar.c = vzbVar;
+        czbVar.h("</");
+        czbVar.c = s1c.L;
     }
 }

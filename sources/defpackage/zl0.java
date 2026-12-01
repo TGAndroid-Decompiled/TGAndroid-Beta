@@ -1,95 +1,101 @@
 package defpackage;
+public class zl0 implements ml0 {
+    public final vsb a;
+    public yl0 b;
+    public yl0 c;
+    public yl0 d;
+    public yl0 e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-import java.util.List;
-public final class zl0 implements p84 {
-    public final byte a;
-    public final eqa b;
+    public zl0(vsb vsbVar) {
+        this.a = vsbVar;
+        float O = gl.O(1.0f);
+        float O2 = gl.O(0.33333334f);
+        this.n = O;
+        this.r = O2;
+        float O3 = gl.O(1.0f);
+        float O4 = gl.O(0.6666667f);
+        this.f = O3;
+        this.h = O4;
+    }
 
-    public zl0(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new eqa(35152, 2, "image/png");
-                return;
-            default:
-                this.b = new eqa(16973, 2, "image/bmp");
-                return;
+    @Override
+    public final int K1() {
+        return a(this.e);
+    }
+
+    @Override
+    public int V() {
+        return a(this.c);
+    }
+
+    public final int a(yl0 yl0Var) {
+        boolean z = false;
+        if (yl0Var == null) {
+            return 0;
         }
-    }
-
-    @Override
-    public final p84 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final int b(q84 q84Var, w11 w11Var) {
-        byte b = this.a;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                return eqaVar.b(q84Var, w11Var);
-            default:
-                return eqaVar.b(q84Var, w11Var);
+        vsb vsbVar = this.a;
+        if ((vsbVar instanceof d73) || (vsbVar == null ? zsb.I.o() : vsbVar.b())) {
+            z = true;
         }
+        return yl0Var.l(vsbVar, z);
+    }
+
+    public float b() {
+        return this.r;
+    }
+
+    public float c() {
+        return this.n;
+    }
+
+    public final void d(int i, int i2) {
+        this.b = new xl0(i2, i, (byte) 0);
+    }
+
+    public final void e(int i, int i2) {
+        this.d = new xl0(i2, i, (byte) 0);
+    }
+
+    public final void f(int i, int i2) {
+        this.c = new xl0(i2, i, (byte) 0);
     }
 
     @Override
-    public final boolean c(q84 q84Var) {
-        byte b = this.a;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                return eqaVar.c(q84Var);
-            default:
-                return eqaVar.c(q84Var);
-        }
+    public int g0() {
+        return 0;
     }
 
     @Override
-    public final void d(long j, long j2) {
-        byte b = this.a;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                eqaVar.d(j, j2);
-                return;
-            default:
-                eqaVar.d(j, j2);
-                return;
-        }
+    public float g1() {
+        return 0.0f;
     }
 
     @Override
-    public final List e() {
-        byte b = this.a;
-        qq5 qq5Var = sq5.b;
-        return yc9.e;
+    public int h1() {
+        return 0;
     }
 
     @Override
-    public final void f(r84 r84Var) {
-        byte b = this.a;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                eqaVar.f(r84Var);
-                return;
-            default:
-                eqaVar.f(r84Var);
-                return;
-        }
+    public int r1() {
+        return a(this.b);
     }
 
     @Override
-    public final void release() {
-        byte b = this.a;
+    public int u0() {
+        return a(this.d);
     }
 
-    private final void g() {
+    @Override
+    public final float w0() {
+        return -1.0f;
     }
 
-    private final void h() {
+    @Override
+    public final float y0() {
+        return -1.0f;
     }
 }

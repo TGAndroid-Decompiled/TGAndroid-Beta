@@ -1,32 +1,25 @@
 package defpackage;
-public abstract class bi9 {
-    public final float a;
-    public final float b;
+public final class bi9 implements Runnable {
+    public final byte a;
+    public final ei9 b;
 
-    public bi9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    public bi9(ei9 ei9Var, byte b) {
+        this.a = b;
+        this.b = ei9Var;
     }
 
-    public static float a(bi9 bi9Var, bi9 bi9Var2) {
-        return vxe.a(bi9Var.a, bi9Var.b, bi9Var2.a, bi9Var2.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof bi9) {
-            bi9 bi9Var = (bi9) obj;
-            if (this.a == bi9Var.a && this.b == bi9Var.b) {
-                return true;
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ei9 ei9Var = this.b;
+        switch (b) {
+            case 0:
+                ei9Var.T0();
+                return;
+            default:
+                ei9Var.Z1.O(true);
+                gl.e3(new bi9(ei9Var, (byte) 0), 150L);
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
     }
 }

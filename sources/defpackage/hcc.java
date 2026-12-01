@@ -1,34 +1,70 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class hcc extends ecc {
-    public final int e;
-    public final pqb f;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hcc implements RequestDelegate {
+    public final byte a;
+    public final pcc b;
 
-    public hcc(String str, int i, pqb pqbVar) {
-        super(str, (pqb) null);
-        this.e = i;
-        this.f = pqbVar;
+    public hcc(pcc pccVar, byte b) {
+        this.a = b;
+        this.b = pccVar;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(xrb.w0(null, xrb.J6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(xrb.w0(null, xrb.Yc, false));
-        } else {
-            textPaint.setColor(xrb.w0(null, xrb.Xc, false));
-        }
-        pqb pqbVar = this.f;
-        if (pqbVar != null) {
-            pqbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final pcc pccVar = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        pcc pccVar2 = pccVar;
+                        switch (b2) {
+                            case 0:
+                                pccVar2.o0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                pccVar2.p0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                gl.d3(new kcc(pccVar, tL_error, (byte) 0));
+                return;
+            case 2:
+                gl.d3(new kcc(pccVar, tL_error, (byte) 1));
+                return;
+            case 3:
+                gl.d3(new kcc(pccVar, tL_error, (byte) 2));
+                return;
+            default:
+                pccVar.getClass();
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        pcc pccVar2 = pccVar;
+                        switch (b2) {
+                            case 0:
+                                pccVar2.o0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                pccVar2.p0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
     }
 }

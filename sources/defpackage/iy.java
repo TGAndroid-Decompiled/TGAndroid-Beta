@@ -1,36 +1,51 @@
 package defpackage;
+public final class iy {
+    public static final iy j = new iy(0, 0, 0, 0, 0, 0, 0, 0, false);
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
 
-import android.view.View;
-public final class iy implements View.OnClickListener {
-    public final byte a;
-    public final ty b;
-
-    public iy(ty tyVar, byte b) {
-        this.a = b;
-        this.b = tyVar;
+    public iy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        ty tyVar = this.b;
-        switch (b) {
-            case 0:
-                tyVar.dismiss();
-                return;
-            case 1:
-                int value = tyVar.X1.getValue();
-                int e = (int) tyVar.g2.e();
-                if (value < e) {
-                    hl.A3(tyVar.V1);
-                    b00.v(xd6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new e31(tyVar.c, tyVar.J0), 2131624068, 36);
-                    return;
-                }
-                tyVar.c1(value);
-                return;
-            default:
-                tyVar.X1.setValueAnimated((int) tyVar.g2.e());
-                return;
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("SheetInsets{");
+        sb.append(this.b);
+        sb.append(",");
+        sb.append(this.c);
+        sb.append(",");
+        sb.append(this.d);
+        sb.append(",");
+        sb.append(this.e);
+        sb.append(" nav=");
+        sb.append(this.f);
+        sb.append(" ime=");
+        sb.append(this.g);
+        sb.append(" corners=");
+        sb.append(this.h);
+        sb.append(",");
+        sb.append(this.i);
+        if (this.a) {
+            str = "";
+        } else {
+            str = " none";
         }
+        return m00.k(sb, str, "}");
     }
 }

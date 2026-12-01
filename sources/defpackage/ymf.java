@@ -1,23 +1,17 @@
 package defpackage;
-public final class ymf extends cnf {
+public final class ymf extends dff {
+    public final mof n;
+
+    public ymf(mof mofVar) {
+        this.n = mofVar;
+    }
+
     @Override
-    public final byte h(int i) {
-        if (((47 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(jl9.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(se4.o(i, "Index > length: ", ", 47"));
+    public final String a() {
+        mhf mhfVar = (mhf) this.n.a.get();
+        if (mhfVar == null) {
+            return "Completer object has been garbage collected, future will fail soon";
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return 47;
+        return rw6.o("tag=[", String.valueOf(mhfVar.a), "]");
     }
 }

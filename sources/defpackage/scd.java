@@ -2,20 +2,16 @@ package defpackage;
 
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.Objects;
-import java.util.Map;
-public final class scd implements w98 {
-    public final BasePendingResult a;
-    public final ylc b;
+public final class scd extends BasePendingResult {
+    public final Status o;
 
-    public scd(ylc ylcVar, BasePendingResult basePendingResult) {
-        this.a = basePendingResult;
-        Objects.requireNonNull(ylcVar);
-        this.b = ylcVar;
+    public scd(Status status) {
+        super(null);
+        this.o = status;
     }
 
     @Override
-    public final void a(Status status) {
-        ((Map) this.b.b).remove(this.a);
+    public final aj9 d(Status status) {
+        return this.o;
     }
 }

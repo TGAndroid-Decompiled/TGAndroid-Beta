@@ -1,19 +1,17 @@
 package defpackage;
+public final class wqe implements dv7 {
+    public static final wqe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wqe extends c4 {
-    public static final Parcelable.Creator<wqe> CREATOR = new xqe((byte) 6);
-    public final byte[] a;
-
-    public wqe(byte[] bArr) {
-        this.a = bArr;
+    static {
+        ksb.z(ksb.r(rud.class, new jtd(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.c(parcel, 2, this.a);
-        u2f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

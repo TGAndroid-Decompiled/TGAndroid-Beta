@@ -1,41 +1,44 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class e9c {
-    public final ta0 a;
-    public final String b;
-    public final z34 c;
-    public final w6c d;
-    public final f9c e;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ScrollView;
+public final class e9c extends ScrollView {
+    public Drawable a;
+    public lm b;
+    public boolean c;
 
-    public e9c(ta0 ta0Var, String str, z34 z34Var, w6c w6cVar, f9c f9cVar) {
-        this.a = ta0Var;
-        this.b = str;
-        this.c = z34Var;
-        this.d = w6cVar;
-        this.e = f9cVar;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        lm lmVar = this.b;
+        if (canScrollVertically(-1)) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float e = lmVar.e(false, f) * 0.5f;
+        if (e > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(2131231243);
+                this.a = drawable;
+            }
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (e * 255.0f));
+            this.a.draw(canvas);
+        }
     }
 
-    public final void a(p90 p90Var, g9c g9cVar) {
-        w6c w6cVar = this.d;
-        if (w6cVar != null) {
-            f9c f9cVar = this.e;
-            dd3 dd3Var = f9cVar.c;
-            ta0 b = this.a.b(p90Var.c);
-            ?? obj = new Object();
-            obj.h = new HashMap();
-            obj.f = Long.valueOf(f9cVar.a.e());
-            obj.g = Long.valueOf(f9cVar.b.e());
-            obj.a = this.b;
-            obj.e = new v34(this.c, (byte[]) w6cVar.apply(p90Var.b));
-            obj.c = p90Var.a;
-            ja0 ja0Var = p90Var.d;
-            if (ja0Var != null) {
-                obj.d = ja0Var.a;
-            }
-            dd3Var.b.execute(new co1(dd3Var, b, g9cVar, obj.b(), (byte) 12));
-            return;
+    @Override
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
         }
-        p4d.j("Null transformer");
     }
 }

@@ -1,98 +1,74 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class be7 implements RequestDelegate {
-    public final byte a;
-    public final b71 b;
+    public final byte a = 1;
+    public final int b;
+    public final boolean c;
+    public final gr7 d;
+    public final Object e;
+    public final Object f;
 
-    public be7(b71 b71Var, byte b) {
-        this.a = b;
-        this.b = b71Var;
+    public be7(fg7 fg7Var, int i, TLRPC.Chat chat, TLRPC.User user, boolean z) {
+        this.d = fg7Var;
+        this.b = i;
+        this.e = chat;
+        this.f = user;
+        this.c = z;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        TLRPC.TL_help_appConfig tL_help_appConfig;
-        int i2;
-        TLRPC.TL_messages_availableEffects tL_messages_availableEffects;
-        TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups;
+        long j;
         byte b = this.a;
-        boolean z = true;
-        String str = "";
-        b71 b71Var = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        gr7 gr7Var = this.d;
         switch (b) {
             case 0:
-                if (tLObject instanceof TLRPC.TL_help_appConfigNotModified) {
-                    Boolean bool = Boolean.TRUE;
-                    b71Var.a(bool, null, 0L, bool);
-                    return;
-                } else if (tLObject instanceof TLRPC.TL_help_appConfig) {
-                    b71Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(tL_help_appConfig.hash), Boolean.TRUE);
-                    return;
-                } else {
-                    if (tL_error != null) {
-                        str = tL_error.code + " " + tL_error.text;
+                fg7 fg7Var = (fg7) gr7Var;
+                TLRPC.Chat chat = (TLRPC.Chat) obj2;
+                TLRPC.User user = (TLRPC.User) obj;
+                fg7Var.getClass();
+                if (tL_error == null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Integer.valueOf(this.b));
+                    ui7 messagesStorage = fg7Var.getMessagesStorage();
+                    if (chat != null) {
+                        j = -chat.id;
+                    } else {
+                        j = user.id;
                     }
-                    ed4.d("getting appconfig error ".concat(str));
-                    Boolean bool2 = Boolean.FALSE;
-                    if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
-                        z = false;
-                    }
-                    b71Var.a(bool2, null, 0L, Boolean.valueOf(z));
+                    messagesStorage.e2(j, arrayList, !this.c, -1, 0, false, null);
+                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
                     return;
                 }
+                return;
             case 1:
-                if (tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified) {
-                    Boolean bool3 = Boolean.TRUE;
-                    b71Var.a(bool3, null, 0L, bool3);
-                    return;
-                } else if (tLObject instanceof TLRPC.TL_messages_availableEffects) {
-                    b71Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(tL_messages_availableEffects.hash), Boolean.TRUE);
-                    return;
-                } else {
-                    if (tL_error != null) {
-                        str = tL_error.code + " " + tL_error.text;
-                    }
-                    ed4.d("getting available effects error ".concat(str));
-                    Boolean bool4 = Boolean.FALSE;
-                    if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
-                        z = false;
-                    }
-                    b71Var.a(bool4, null, 0L, Boolean.valueOf(z));
-                    return;
-                }
-            case 2:
-                if (tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified) {
-                    Boolean bool5 = Boolean.TRUE;
-                    b71Var.a(bool5, null, 0L, bool5);
-                    return;
-                }
-                boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
-                Boolean bool6 = Boolean.FALSE;
-                if (z2) {
-                    b71Var.a(bool6, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(tL_messages_emojiGroups.hash), Boolean.TRUE);
-                    return;
-                }
-                b71Var.a(bool6, null, 0L, Boolean.TRUE);
+                gl.d3(new f55((dq7) gr7Var, (aq7) obj2, this.b, (String) obj, this.c, tLObject, (byte) 1));
                 return;
             default:
-                if (tLObject instanceof TLRPC.TL_emojiListNotModified) {
-                    Boolean bool7 = Boolean.TRUE;
-                    b71Var.a(bool7, null, 0L, bool7);
-                    return;
-                }
-                boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
-                Boolean bool8 = Boolean.FALSE;
-                if (z3) {
-                    TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
-                    b71Var.a(bool8, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
-                    return;
-                }
-                b71Var.a(bool8, null, 0L, Boolean.TRUE);
+                gl.d3(new f55((qd8) gr7Var, (String) obj2, this.b, tLObject, this.c, (TLRPC.User) obj, (byte) 2));
                 return;
         }
+    }
+
+    public be7(dq7 dq7Var, aq7 aq7Var, int i, String str, boolean z) {
+        this.d = dq7Var;
+        this.e = aq7Var;
+        this.b = i;
+        this.f = str;
+        this.c = z;
+    }
+
+    public be7(qd8 qd8Var, String str, int i, boolean z, TLRPC.User user) {
+        this.d = qd8Var;
+        this.e = str;
+        this.b = i;
+        this.c = z;
+        this.f = user;
     }
 }

@@ -1,4 +1,8 @@
 package defpackage;
-public final class q25 implements zl5 {
-    public tm6 a;
+public final class q25 {
+    public final aab a;
+
+    public q25(aab aabVar) {
+        this.a = aabVar;
+    }
 }

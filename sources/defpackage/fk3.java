@@ -1,88 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class fk3 extends FrameLayout {
-    public static final int M = 0;
-    public w99 E;
-    public boolean F;
-    public vi3 G;
-    public rk3 H;
-    public boolean I;
-    public final fi3 J;
-    public final fi3 K;
-    public final gk3 L;
-    public ck3 a;
-    public kp b;
-    public gi3 c;
-    public ki3 d;
-    public pw5 e;
-    public ek3 f;
-    public int h;
-    public ji3 n;
-    public my6 r;
-    public int s;
-    public byte w;
-    public ul4 x;
-    public ei3 y;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class fk3 extends f2a {
+    public final c45 b1;
+    public final c45 c1;
+    public final yk3 d1;
 
-    public fk3(gk3 gk3Var, Context context) {
-        super(context);
-        this.L = gk3Var;
-        this.J = new fi3(this, (byte) 1);
-        this.K = new fi3(this, (byte) 2);
+    public fk3(yk3 yk3Var, Activity activity, yk3 yk3Var2, int i, int i2, int i3, long j, l25 l25Var) {
+        super(activity, yk3Var2, i, i2, i3, j, l25Var);
+        this.d1 = yk3Var;
+        this.b1 = new c45(2);
+        this.c1 = new c45(8);
     }
 
-    public final boolean a() {
-        int i = this.s;
-        if (i != 0 && i != 7 && i != 8) {
-            return false;
-        }
-        return true;
+    public final void T() {
+        j15 j15Var;
+        j15Var = ((e) this.d1).glassEngine;
+        j15Var.g++;
     }
 
-    public final void b(boolean z) {
-        if (!gk3.U0(this.L)) {
-            fi3 fi3Var = this.K;
-            if (z) {
-                hl.r(fi3Var);
-                this.a.setItemAnimator(this.y);
-                fi3Var.run();
-            } else if (this.I) {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        int i;
+        int i2;
+        super.dispatchDraw(canvas);
+        yk3 yk3Var = this.d1;
+        if (yk3Var.b0 != null || yk3Var.a3 != 0) {
+            int M = gl.M(54.0f);
+            aVar = ((e) yk3Var).actionBar;
+            int M2 = (gl.M(yk3Var.a) + aVar.getMeasuredHeight()) - gl.M(2.0f);
+            if (yk3Var.a3 != 0) {
+                i = M;
             } else {
-                this.I = true;
-                if (!this.y.k()) {
-                    this.a.setItemAnimator(null);
-                }
-                hl.e3(fi3Var, 36L);
+                i = 0;
             }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public void setTranslationX(float f) {
-        fk3 fk3Var;
-        if (getTranslationX() != f) {
-            super.setTranslationX(f);
-            gk3 gk3Var = this.L;
-            if (gk3Var.j3 && (fk3Var = gk3Var.f0[0]) == this) {
-                gk3Var.A0.j(Math.abs(fk3Var.getTranslationX()) / gk3Var.f0[0].getMeasuredWidth(), gk3Var.f0[1].h);
+            int i3 = M2 - i;
+            bl3 bl3Var = yk3Var.L1;
+            if (bl3Var != null) {
+                i2 = (int) bl3Var.c(gl.M(7.0f));
+            } else {
+                i2 = 0;
             }
-            gk3.Z(gk3Var).g();
+            int i4 = i3 + i2;
+            int p1 = zsb.p1(0.7f, yk3Var.getThemedColor(zsb.d6));
+            c45 c45Var = this.b1;
+            c45Var.b(p1);
+            c45Var.c(i4, 0);
+            c45Var.setBounds(0, 0, getMeasuredWidth(), i4 + M);
+            c45Var.draw(canvas);
+        }
+        if (yk3Var.m4 > gl.M(32.0f)) {
+            int p12 = zsb.p1(0.9f, yk3Var.getThemedColor(zsb.d6));
+            c45 c45Var2 = this.c1;
+            c45Var2.b(p12);
+            c45Var2.setBounds(0, getMeasuredHeight() - yk3Var.m4, getMeasuredWidth(), getMeasuredHeight());
+            c45Var2.draw(canvas);
         }
     }
 
     @Override
-    public void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            gk3.Y(this.L).g();
-        }
+    public final void setAlpha(float f) {
+        j15 j15Var;
+        super.setAlpha(f);
+        j15Var = ((e) this.d1).glassEngine;
+        j15Var.g();
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
         super.setTranslationY(f);
+        v0a v0aVar = this.d1.a0;
+        if (v0aVar != null) {
+            v0aVar.setTranslationY(f);
+        }
+    }
+
+    @Override
+    public final void y(int i) {
+        boolean z;
+        mn0 mn0Var = this.W;
+        if (mn0Var != null && mn0Var.h(i) == 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d1.z5(z);
     }
 }

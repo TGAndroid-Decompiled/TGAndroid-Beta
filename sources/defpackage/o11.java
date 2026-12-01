@@ -1,50 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class o11 extends FrameLayout {
-    public final p11 a;
+import android.os.Build;
+import java.util.Locale;
+public abstract class o11 {
+    public static final int a = 0;
 
-    public o11(p11 p11Var, Context context) {
-        super(context);
-        this.a = p11Var;
-    }
-
-    @Override
-    public final void addView(View view) {
-        super.addView(view);
-        this.a.show();
-    }
-
-    public WindowManager.LayoutParams getLayout() {
-        return this.a.b;
-    }
-
-    @Override
-    public final void removeView(View view) {
-        p11 p11Var = this.a;
-        super.removeView(view);
-        try {
-            p11Var.dismiss();
-        } catch (Exception unused) {
+    static {
+        if (Build.VERSION.SDK_INT >= 30) {
+            jpa.f(30);
+            jpa.f(31);
+            jpa.f(33);
+            jpa.f(1000000);
         }
-        w21.h(p11Var.a);
     }
 
-    public void setTouchable(boolean z) {
-        p11 p11Var = this.a;
-        WindowManager.LayoutParams layoutParams = p11Var.b;
-        if (layoutParams == null) {
-            return;
+    public static final boolean a() {
+        Integer num;
+        Integer num2 = 0;
+        int i = Build.VERSION.SDK_INT;
+        if (i < 33) {
+            if (i >= 32) {
+                String str = Build.VERSION.CODENAME;
+                str.getClass();
+                if (!"REL".equals(str)) {
+                    Locale locale = Locale.ROOT;
+                    String upperCase = str.toUpperCase(locale);
+                    upperCase.getClass();
+                    if (upperCase.equals("BAKLAVA")) {
+                        num = num2;
+                    } else {
+                        num = null;
+                    }
+                    String upperCase2 = "Tiramisu".toUpperCase(locale);
+                    upperCase2.getClass();
+                    if (!upperCase2.equals("BAKLAVA")) {
+                        num2 = null;
+                    }
+                    if (num != null) {
+                        if (num2 == null || num.intValue() >= num2.intValue()) {
+                            return true;
+                        }
+                    } else if (num2 == null) {
+                        String upperCase3 = str.toUpperCase(locale);
+                        upperCase3.getClass();
+                        String upperCase4 = "Tiramisu".toUpperCase(locale);
+                        upperCase4.getClass();
+                        if (upperCase3.compareTo(upperCase4) >= 0) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
         }
-        int i = layoutParams.flags;
-        if (!z) {
-            layoutParams.flags = i | 16;
-        } else {
-            layoutParams.flags = i & (-17);
-        }
-        p11Var.getWindow().setAttributes(layoutParams);
+        return true;
     }
 }

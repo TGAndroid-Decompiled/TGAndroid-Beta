@@ -1,11 +1,17 @@
 package defpackage;
-public final class gqe {
-    public static final s9 a;
+public final class gqe implements dv7 {
+    public static final gqe a = new Object();
 
     static {
-        int i = srd.r;
-        Object[] objArr = bvd.F;
-        new fwd("FIDO");
-        a = new s9(Boolean.FALSE);
+        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

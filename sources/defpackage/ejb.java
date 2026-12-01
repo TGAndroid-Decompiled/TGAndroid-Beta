@@ -1,95 +1,161 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class ejb extends Drawable {
-    public boolean a;
-    public final mm b;
-    public final Drawable c;
-    public final Drawable d;
-    public int e = 255;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class ejb implements rjb {
+    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
+    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
+    public final StringBuilder a = new StringBuilder();
+    public final ArrayList b = new ArrayList();
+    public final j28 c = new j28();
 
-    public ejb(fc2 fc2Var) {
-        this.b = new mm(420L, fc2Var, v43.h);
-        this.c = fc2Var.getContext().getResources().getDrawable(2131232795);
-        this.d = fc2Var.getContext().getResources().getDrawable(2131232796);
+    public static defpackage.s53 a(android.text.Spanned r21, java.lang.String r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ejb.a(android.text.Spanned, java.lang.String):s53");
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.d;
-        drawable.setBounds(bounds);
-        drawable.setAlpha(this.e);
-        drawable.draw(canvas);
-        float d = this.b.d(this.a);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        canvas.save();
-        if (d < 0.5f) {
-            float abs = Math.abs(d - 0.5f) + 0.5f;
-            canvas.scale(abs, abs, centerX, centerY);
+    public static long b(Matcher matcher, int i) {
+        long j;
+        String group = matcher.group(i + 1);
+        if (group != null) {
+            j = Long.parseLong(group) * 3600000;
+        } else {
+            j = 0;
         }
-        canvas.save();
-        int i = (d > 0.5f ? 1 : (d == 0.5f ? 0 : -1));
-        if (i > 0) {
-            float abs2 = Math.abs(d - 0.5f) + 0.5f;
-            float f = -abs2;
-            float f2 = width * 0.32f;
-            canvas.scale(f, f, getBounds().left + f2, getBounds().bottom - f2);
-            float f3 = 1.0f - abs2;
-            canvas.translate((-width) * f3 * 0.4f, f3 * width * 0.4f);
+        String group2 = matcher.group(i + 2);
+        group2.getClass();
+        long parseLong = (Long.parseLong(group2) * 60000) + j;
+        String group3 = matcher.group(i + 3);
+        group3.getClass();
+        long parseLong2 = (Long.parseLong(group3) * 1000) + parseLong;
+        String group4 = matcher.group(i + 4);
+        if (group4 != null) {
+            parseLong2 += Long.parseLong(group4);
         }
-        Rect bounds2 = getBounds();
-        Drawable drawable2 = this.c;
-        drawable2.setBounds(bounds2);
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        if (i > 0) {
-            float f4 = -(Math.abs(d - 0.5f) + 0.5f);
-            float f5 = 0.32f * width;
-            canvas.scale(f4, f4, getBounds().right - f5, getBounds().top + f5);
+        return parseLong2 * 1000;
+    }
+
+    @Override
+    public final void B(byte[] bArr, int i, int i2, qjb qjbVar, ru2 ru2Var) {
+        ArrayList arrayList;
+        String n;
+        String str;
+        ejb ejbVar = this;
+        long j = qjbVar.a;
+        j28 j28Var = ejbVar.c;
+        j28Var.L(i + i2, bArr);
+        j28Var.N(i);
+        Charset J = j28Var.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
         }
-        canvas.rotate(180.0f, centerX, centerY);
-        if (i > 0) {
-            float abs3 = 1.0f - (Math.abs(d - 0.5f) + 0.5f);
-            canvas.translate((-width) * abs3 * 0.4f, width * abs3 * 0.4f);
+        long j2 = -9223372036854775807L;
+        if (j != -9223372036854775807L && qjbVar.b) {
+            arrayList = new ArrayList();
+        } else {
+            arrayList = null;
         }
-        drawable2.setBounds(getBounds());
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
+        while (true) {
+            String n2 = j28Var.n(J);
+            if (n2 == null) {
+                break;
+            } else if (!n2.isEmpty()) {
+                try {
+                    Integer.parseInt(n2);
+                    n = j28Var.n(J);
+                } catch (NumberFormatException unused) {
+                    xkd.f("SubripParser", "Skipping invalid index: ".concat(n2));
+                }
+                if (n == null) {
+                    xkd.f("SubripParser", "Unexpected end");
+                    break;
+                }
+                Matcher matcher = d.matcher(n);
+                if (matcher.matches()) {
+                    long b = b(matcher, 1);
+                    long b2 = b(matcher, 6);
+                    StringBuilder sb = ejbVar.a;
+                    sb.setLength(0);
+                    long j3 = j2;
+                    ArrayList arrayList2 = ejbVar.b;
+                    arrayList2.clear();
+                    for (String n3 = j28Var.n(J); !TextUtils.isEmpty(n3); n3 = j28Var.n(J)) {
+                        if (sb.length() > 0) {
+                            sb.append("<br>");
+                        }
+                        String trim = n3.trim();
+                        StringBuilder sb2 = new StringBuilder(trim);
+                        Matcher matcher2 = e.matcher(trim);
+                        int i3 = 0;
+                        while (matcher2.find()) {
+                            String group = matcher2.group();
+                            arrayList2.add(group);
+                            int start = matcher2.start() - i3;
+                            int length = group.length();
+                            sb2.replace(start, start + length, "");
+                            i3 += length;
+                            j = j;
+                        }
+                        sb.append(sb2.toString());
+                    }
+                    long j4 = j;
+                    Spanned fromHtml = Html.fromHtml(sb.toString());
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < arrayList2.size()) {
+                            str = (String) arrayList2.get(i4);
+                            if (str.matches("\\{\\\\an[1-9]\\}")) {
+                                break;
+                            }
+                            i4++;
+                        } else {
+                            str = null;
+                            break;
+                        }
+                    }
+                    if (j4 != j3 && b2 < j4) {
+                        if (arrayList != null) {
+                            arrayList.add(new v53(b, b2 - b, or5.u(a(fromHtml, str))));
+                        }
+                    } else {
+                        ru2Var.accept(new v53(b, b2 - b, or5.u(a(fromHtml, str))));
+                    }
+                    ejbVar = this;
+                    j2 = j3;
+                    j = j4;
+                } else {
+                    xkd.f("SubripParser", "Skipping invalid timing: ".concat(n));
+                    ejbVar = this;
+                }
+            }
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList.get(i5);
+                i5++;
+                ru2Var.accept((v53) obj);
+            }
+        }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return this.c.getIntrinsicHeight();
+    public final int L() {
+        return 1;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return this.c.getIntrinsicWidth();
+    public final hjb s(int i, int i2, byte[] bArr) {
+        return jm9.c(this, bArr, i2);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.e = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
+    public final void reset() {
     }
 }

@@ -1,177 +1,193 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class qz1 extends vfc {
-    public final int N1;
-    public final z27 O1;
-    public final ul4 P1;
-    public final u6b Q1;
-    public final u6b R1;
-    public float S1;
-    public boolean T1;
-    public int U1;
-    public final sz1 V1;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
+public final class qz1 extends FrameLayout {
+    public final byte a = 0;
+    public boolean b;
+    public final View c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public qz1(sz1 sz1Var, e eVar, long j) {
-        super(eVar.getCurrentAccount(), eVar.getResourceProvider(), eVar.getParentActivity());
-        this.V1 = sz1Var;
-        this.N1 = ViewConfiguration.get(getContext()).getScaledTouchSlop();
-        int i = xrb.a7;
-        t0(xrb.v0(i, this.J0));
-        this.F1 = i;
-        this.E1 = i;
-        I0(0.0f);
-        L(i);
-        this.A1 = false;
-        this.B1 = false;
-        z27 z27Var = new z27(this, eVar, this.c, j);
-        this.O1 = z27Var;
-        z27Var.B = false;
-        this.q0 = (byte) 75;
-        this.v1.L.setHint(xd6.M0(2131745478, null));
-        d37 d37Var = z27Var.f;
-        this.p1 = d37Var;
-        this.o1 = d37Var;
-        this.n1.setAdapter(d37Var);
-        this.n1.u1();
-        yz9 yz9Var = this.n1;
-        z27Var.p = yz9Var;
-        yz9Var.setOnItemClickListener(new di4(z27Var, (byte) 10));
-        kb9 onScrollListener = yz9Var.getOnScrollListener();
-        if (onScrollListener == null) {
-            yz9Var.setOnScrollListener(z27Var.D);
-        } else {
-            yz9Var.setOnScrollListener(new dj1(z27Var, onScrollListener, (byte) 5));
-        }
-        int indexOfChild = ((ViewGroup) this.n1.getParent()).indexOfChild(this.n1);
-        ul4 b = z27Var.b();
-        this.P1 = b;
-        this.b.addView(b, indexOfChild, rwe.c(-1.0f, -1));
-        u6b a = z27Var.a();
-        this.Q1 = a;
-        this.b.addView(a, indexOfChild, rwe.c(-1.0f, -1));
-        u6b c = z27Var.c();
-        this.R1 = c;
-        this.b.addView(c, indexOfChild, rwe.c(-1.0f, -1));
-        z27Var.e();
-    }
-
-    @Override
-    public final void F0(MotionEvent motionEvent, l7 l7Var) {
-        e eVar;
-        long j;
-        int action = motionEvent.getAction();
-        z27 z27Var = this.O1;
-        if (action == 0) {
-            this.S1 = this.x1;
-            z27Var.i(false);
-        } else if (motionEvent.getAction() == 1 && Math.abs(this.x1 - this.S1) < this.N1 && !this.T1) {
-            Activity X = hl.X(getContext());
-            if (X instanceof LaunchActivity) {
-                LaunchActivity launchActivity = (LaunchActivity) X;
-                eVar = (e) launchActivity.N().getFragmentStack().get(launchActivity.N().getFragmentStack().size() - 1);
-            } else {
-                eVar = null;
-            }
-            if (eVar instanceof cv1) {
-                boolean da = ((cv1) eVar).da();
-                this.T1 = true;
-                vp6 vp6Var = new vp6(this, l7Var, (byte) 16);
-                if (da) {
-                    j = 200;
-                } else {
-                    j = 0;
-                }
-                hl.e3(vp6Var, j);
-            } else {
-                this.T1 = true;
-                w0(true);
-                l7Var.requestFocus();
-                hl.d3(new fv5(l7Var, (byte) 2));
-            }
-        }
-        if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            return;
-        }
-        z27Var.i(true);
-    }
-
-    @Override
-    public final void H0(String str) {
-        this.O1.j(str);
-    }
-
-    @Override
-    public final void J0(int i) {
-        super.J0(i);
-        this.P1.setTranslationY(this.m1.getMeasuredHeight() + i);
-        float f = i;
-        this.Q1.setTranslationY(f);
-        this.R1.setTranslationY(f);
-    }
-
-    @Override
-    public final void M0() {
+    public qz1(Activity activity, boolean z) {
+        super(activity);
         int i;
-        yz9 yz9Var = this.n1;
-        if (yz9Var.getChildCount() <= 0) {
-            if (yz9Var.getVisibility() == 0) {
-                i = yz9Var.getPaddingTop() - hl.M(8.0f);
-            } else {
-                i = 0;
-            }
-            if (this.x1 != i) {
-                this.x1 = i;
-                J0(i);
-                return;
-            }
-            return;
-        }
-        super.M0();
-    }
-
-    @Override
-    public final void dismiss() {
-        sz1 sz1Var = this.V1;
-        qz1 qz1Var = sz1Var.i;
-        if (qz1Var != null && !qz1Var.O1.b) {
-            sz1Var.i = null;
-        }
-        super.dismiss();
-    }
-
-    @Override
-    public final void onBackPressed() {
-        j37 j37Var = this.O1.s;
-        if (j37Var != null) {
-            j37Var.e(false);
+        int i2;
+        this.b = false;
+        ImageView imageView = new ImageView(activity);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, rxe.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, rxe.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(2, 16.0f);
+        textView.setGravity(3);
+        xtb.X(textView, zsb.G6, null);
+        if (z) {
+            i = 64;
         } else {
-            super.onBackPressed();
+            i = 0;
+        }
+        linearLayout.addView(textView, rxe.t(-1, -2, 0, 0, 0, i, 0));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(2, 13.0f);
+        textView2.setGravity(3);
+        xtb.X(textView2, zsb.y6, null);
+        if (z) {
+            i2 = 64;
+        } else {
+            i2 = 0;
+        }
+        linearLayout.addView(textView2, rxe.t(-1, -2, 0, 0, 4, i2, 0));
+        setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
+        if (z) {
+            Switch r3 = new Switch(activity, null);
+            this.f = r3;
+            r3.setDrawIconType(1);
+            addView(r3, rxe.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
         }
     }
 
     @Override
-    public final void q0() {
-        super.q0();
-        int v0 = xrb.v0(xrb.a7, this.J0);
-        if (v0 != this.U1) {
-            this.U1 = v0;
-            t0(v0);
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
+                if (this.b) {
+                    canvas.drawRect(gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), zsb.j0);
+                    return;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
     @Override
-    public final void show() {
-        z27 z27Var = this.O1;
-        if (z27Var.b && this.x1 == 0) {
-            this.x1 = hl.M(8.0f);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                if ((view instanceof ara) && this.b) {
+                    ara araVar = (ara) view;
+                    canvas.save();
+                    canvas.scale(0.8f, 0.8f);
+                    canvas.translate(-gl.M(12.0f), gl.M(6.0f));
+                    int color = araVar.getTextPaint().getColor();
+                    araVar.getTextPaint().setColor(-1);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    araVar.getTextPaint().setColor(color);
+                    canvas.restore();
+                    return drawChild;
+                }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        super.show();
-        z27Var.b = false;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = (Drawable) this.f;
+                RectF rectF = (RectF) this.d;
+                if (this.b) {
+                    canvas.save();
+                    int M = gl.M(26.0f);
+                    canvas.translate(gl.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
+                    float f = M;
+                    rectF.set(-gl.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
+                    float f2 = f / 2.0f;
+                    canvas.drawRoundRect(rectF, f2, f2, (Paint) this.e);
+                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - gl.M(6.0f)) - drawable.getIntrinsicWidth(), gl.M(5.0f));
+                    drawable.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                Switch r0 = (Switch) this.f;
+                if (r0 != null) {
+                    accessibilityNodeInfo.setClassName("android.widget.Switch");
+                    accessibilityNodeInfo.setCheckable(true);
+                    accessibilityNodeInfo.setChecked(r0.h);
+                    StringBuilder sb = new StringBuilder();
+                    sb.append((Object) ((TextView) this.d).getText());
+                    sb.append("\n");
+                    sb.append((Object) ((TextView) this.e).getText());
+                    sb.append("\n");
+                    if (r0.h) {
+                        i = 2131747611;
+                    } else {
+                        i = 2131747613;
+                    }
+                    sb.append(ue6.M0(i, null));
+                    accessibilityNodeInfo.setText(sb.toString());
+                    return;
+                }
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                ((Paint) this.e).setShader(new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{-9071617, -5999873}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    public qz1(Activity activity) {
+        super(activity);
+        this.d = new RectF();
+        this.e = new Paint(1);
+        this.b = false;
+        ara araVar = new ara(activity);
+        this.c = araVar;
+        addView(araVar, rxe.c(-1.0f, -1));
+        setWillNotDraw(false);
+        Drawable drawable = activity.getDrawable(2131232243);
+        this.f = drawable;
+        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        setClipToPadding(false);
+        setClipChildren(false);
+        c4f.a(this);
     }
 }

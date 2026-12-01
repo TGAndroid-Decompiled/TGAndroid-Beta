@@ -1,36 +1,17 @@
 package defpackage;
-public enum yzb extends p0c {
+public enum yzb extends s1c {
     public yzb() {
-        super("BeforeDoctypePublicIdentifier", 55);
+        super("CharacterReferenceInData", 1);
     }
 
     @Override
-    public final void c(zxb zxbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    kyb kybVar = p0c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            zxbVar.m(this);
-                            zxbVar.c = p0c.D0;
-                            return;
-                        }
-                        zxbVar.l(this);
-                        zxbVar.j();
-                        zxbVar.c = kybVar;
-                        return;
-                    }
-                    zxbVar.m(this);
-                    zxbVar.j();
-                    zxbVar.c = kybVar;
-                    return;
-                }
-                zxbVar.c = p0c.v0;
-                return;
-            }
-            zxbVar.c = p0c.u0;
+    public final void c(czb czbVar, wk1 wk1Var) {
+        int[] c = czbVar.c(null, false);
+        if (c == null) {
+            czbVar.f('&');
+        } else {
+            czbVar.h(new String(c, 0, c.length));
         }
+        czbVar.c = s1c.a;
     }
 }

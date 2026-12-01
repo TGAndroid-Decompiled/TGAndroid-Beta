@@ -1,37 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class tg6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ak6 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+public final class tg6 extends c4 {
+    public static final Parcelable.Creator<tg6> CREATOR = new bqf((byte) 15);
+    public final ArrayList a;
+    public final boolean b;
+    public final boolean c;
 
-    public tg6(ak6 ak6Var, byte b) {
-        this.a = b;
-        this.b = ak6Var;
+    public tg6(ArrayList arrayList, boolean z, boolean z2) {
+        this.a = arrayList;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ak6 ak6Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ak6Var.c.setAlpha(floatValue);
-                ak6Var.c.setTranslationY((1.0f - floatValue) * hl.M(230.0f));
-                return;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ak6Var.c.setAlpha(floatValue2);
-                ak6Var.c.setTranslationY((1.0f - floatValue2) * hl.M(230.0f));
-                return;
-            default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                ak6Var.W.setScaleX(f);
-                ak6Var.W.setScaleY(f);
-                ak6Var.W.setAlpha(floatValue3);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
+        u3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        u3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        u3f.s(parcel, r);
     }
 }

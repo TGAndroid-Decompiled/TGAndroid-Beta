@@ -2,124 +2,95 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.text.Layout;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.k;
 import org.telegram.ui.o;
-public final class pv extends FrameLayout implements xpb, qrb {
-    public final o E;
-    public int a;
-    public final k b;
-    public final nv c;
-    public final ov d;
-    public TL_iv.pageBlockSlideshow e;
-    public bw f;
-    public bw h;
-    public final int n;
-    public int r;
-    public int s;
-    public float w;
-    public int x;
-    public final dx y;
+public final class pv extends View implements arb, cw {
+    public final xl5 a;
+    public final cx b;
+    public aw c;
+    public int d;
+    public int e;
+    public TL_iv.pageBlockSubheader f;
 
-    public pv(o oVar, Activity activity, dx dxVar) {
+    public pv(Activity activity, xl5 xl5Var, cx cxVar) {
         super(activity);
-        this.E = oVar;
-        this.n = hl.M(18.0f);
-        this.y = dxVar;
-        if (o.D1 == null) {
-            Paint paint = new Paint(1);
-            o.D1 = paint;
-            paint.setColor(-1);
-        }
-        k kVar = new k(this, activity);
-        this.b = kVar;
-        kVar.b(new lv(this, (byte) 0));
-        nv nvVar = new nv(this);
-        this.c = nvVar;
-        kVar.setAdapter(nvVar);
-        int w0 = xrb.w0(null, xrb.d6, false);
-        this.a = w0;
-        hl.x3(kVar, w0);
-        addView(kVar);
-        ov ovVar = new ov(this, activity);
-        this.d = ovVar;
-        addView(ovVar);
-        setWillNotDraw(false);
+        this.a = xl5Var;
+        this.b = cxVar;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xrb.d6));
+    public int getBoundLeft() {
+        aw awVar = this.c;
+        if (awVar == null) {
+            return -1;
+        }
+        int i = awVar.s;
+        return vo8.h(this.a, 18.0f, awVar.m() + i);
+    }
+
+    @Override
+    public int getBoundRight() {
+        aw awVar = this.c;
+        if (awVar == null) {
+            return -1;
+        }
+        int i = awVar.s;
+        return vo8.C(this.a, 18.0f, awVar.n() + i);
+    }
+
+    @Override
+    public int getLastLineBoundRight() {
+        aw awVar = this.c;
+        if (awVar == null) {
+            return -1;
+        }
+        int i = awVar.s;
+        return vo8.C(this.a, 18.0f, awVar.o() + i);
+    }
+
+    public int getMinWidth() {
+        return vo8.a(this);
     }
 
     @Override
     public final void k(ArrayList arrayList) {
-        bw bwVar = this.f;
-        if (bwVar != null) {
-            arrayList.add(bwVar);
-        }
-        bw bwVar2 = this.h;
-        if (bwVar2 != null) {
-            arrayList.add(bwVar2);
+        aw awVar = this.c;
+        if (awVar != null) {
+            arrayList.add(awVar);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        bw bwVar = this.f;
-        if (bwVar != null) {
-            bwVar.k(this);
-        }
-        bw bwVar2 = this.h;
-        if (bwVar2 != null) {
-            bwVar2.k(this);
+        aw awVar = this.c;
+        if (awVar != null) {
+            awVar.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        bw bwVar = this.f;
-        if (bwVar != null) {
-            bwVar.h(this);
-        }
-        bw bwVar2 = this.h;
-        if (bwVar2 != null) {
-            bwVar2.h(this);
+        aw awVar = this.c;
+        if (awVar != null) {
+            awVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (this.e != null) {
-            bw bwVar = this.f;
-            o oVar = this.E;
-            int i = this.n;
-            int i2 = 0;
-            if (bwVar != null) {
-                canvas.save();
-                canvas.translate(i, this.r);
-                o.s(oVar, canvas, this, 0);
-                this.f.d(canvas, this);
-                canvas.restore();
-                i2 = 1;
-            }
-            if (this.h != null) {
-                canvas.save();
-                canvas.translate(i, this.r + this.s);
-                o.s(oVar, canvas, this, i2);
-                this.h.d(canvas, this);
-                canvas.restore();
-            }
+        if (this.f != null && this.c != null) {
+            canvas.save();
+            canvas.translate(this.d, this.e);
+            o.s(this.a, canvas, this, 0);
+            this.c.d(canvas, this);
+            canvas.restore();
         }
     }
 
@@ -127,74 +98,49 @@ public final class pv extends FrameLayout implements xpb, qrb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(xd6.M0(2131754851, null));
-        if (this.f != null) {
-            sb.append(", ");
-            sb.append(this.f.d.getText());
+        aw awVar = this.c;
+        if (awVar == null) {
+            return;
         }
-        if (this.h != null) {
-            sb.append(", ");
-            sb.append(this.h.d.getText());
-        }
-        accessibilityNodeInfo.setText(sb);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M = hl.M(8.0f);
-        k kVar = this.b;
-        kVar.layout(0, M, kVar.getMeasuredWidth(), kVar.getMeasuredHeight() + hl.M(8.0f));
-        int bottom = kVar.getBottom() - hl.M(23.0f);
-        ov ovVar = this.d;
-        ovVar.layout(0, bottom, ovVar.getMeasuredWidth(), ovVar.getMeasuredHeight() + bottom);
+        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, awVar)));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
         pv pvVar;
         int i3;
+        Layout.Alignment alignment;
         int size = View.MeasureSpec.getSize(i);
-        if (this.e != null) {
-            int M = hl.M(310.0f);
-            this.b.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(M, 1073741824));
-            this.e.items.size();
-            this.d.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(10.0f), 1073741824));
-            int M2 = size - hl.M(36.0f);
-            int M3 = hl.M(16.0f) + M;
-            this.r = M3;
-            TL_iv.pageBlockSlideshow pageblockslideshow = this.e;
-            TL_iv.RichText richText = pageblockslideshow.caption.text;
-            HashSet hashSet = o.d1;
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            o oVar = this.E;
-            pvVar = this;
-            bw n = o.n(oVar, pvVar, null, richText, M2, M3, pageblockslideshow, alignment, 0, this.y);
-            pvVar.f = n;
-            int i4 = pvVar.n;
-            if (n != null) {
-                int height = pvVar.f.d.getHeight() + hl.M(4.0f);
-                pvVar.s = height;
-                M = jl9.v(4.0f, height, M);
-                bw bwVar = pvVar.f;
-                bwVar.s = i4;
-                bwVar.w = pvVar.r;
+        xl5 xl5Var = this.a;
+        xl5Var.getClass();
+        this.d = gl.M(18.0f);
+        xl5Var.getClass();
+        this.e = gl.M(8.0f);
+        TL_iv.pageBlockSubheader pageblocksubheader = this.f;
+        if (pageblocksubheader != null) {
+            TL_iv.RichText richText = pageblocksubheader.text;
+            xl5 xl5Var2 = this.a;
+            int h = vo8.h(xl5Var2, 36.0f, size);
+            TL_iv.pageBlockSubheader pageblocksubheader2 = this.f;
+            cx cxVar = this.b;
+            if (cxVar != null && cxVar.H) {
+                alignment = j5b.a();
             } else {
-                pvVar.s = 0;
+                alignment = Layout.Alignment.ALIGN_NORMAL;
             }
-            TL_iv.pageBlockSlideshow pageblockslideshow2 = pvVar.e;
-            TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
-            if (pvVar.y.H) {
-                alignment = i4b.a();
+            pvVar = this;
+            aw n = o.n(xl5Var2, pvVar, null, richText, h, 0, pageblocksubheader2, alignment, 0, this.b);
+            pvVar.c = n;
+            if (n != null) {
+                int height = n.d.getHeight() + pvVar.e;
+                int i4 = pvVar.e;
+                i3 = height + i4;
+                aw awVar = pvVar.c;
+                awVar.s = pvVar.d;
+                awVar.w = i4;
+            } else {
+                i3 = 0;
             }
-            bw n2 = o.n(oVar, pvVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, pvVar.y);
-            pvVar.h = n2;
-            if (n2 != null) {
-                M += pvVar.h.d.getHeight() + hl.M(4.0f);
-                bw bwVar2 = pvVar.h;
-                bwVar2.s = i4;
-                bwVar2.w = pvVar.r + pvVar.s;
-            }
-            i3 = hl.M(16.0f) + M;
         } else {
             pvVar = this;
             i3 = 1;
@@ -204,32 +150,14 @@ public final class pv extends FrameLayout implements xpb, qrb {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        bw bwVar = this.f;
-        int i = this.n;
-        int i2 = this.r;
-        o oVar = this.E;
-        if (!o.i(oVar, this.y, motionEvent, this, bwVar, i, i2)) {
-            if (!o.i(oVar, this.y, motionEvent, this, this.h, this.n, this.r + this.s) && !super.onTouchEvent(motionEvent)) {
-                return false;
-            }
-            return true;
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
+            return false;
         }
         return true;
     }
 
-    @Override
-    public final void updateColors() {
-        k kVar = this.b;
-        if (kVar != null) {
-            try {
-                int w0 = xrb.w0(null, xrb.d6, false);
-                if (w0 != this.a) {
-                    this.a = w0;
-                    hl.x3(kVar, w0);
-                }
-            } catch (Exception e) {
-                ed4.g(e, true);
-            }
-        }
+    public void setBlock(TL_iv.pageBlockSubheader pageblocksubheader) {
+        this.f = pageblocksubheader;
+        requestLayout();
     }
 }

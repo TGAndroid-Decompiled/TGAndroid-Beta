@@ -1,34 +1,42 @@
 package defpackage;
-
-import android.text.style.CharacterStyle;
-public final class rm1 implements ggc {
+public final class rm1 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final cz9 b;
 
-    public rm1(cv1 cv1Var, eq1 eq1Var, fc2 fc2Var, String str, CharacterStyle characterStyle) {
-        this.a = (byte) 1;
-        this.b = cv1Var;
-        this.c = eq1Var;
-        this.d = fc2Var;
-        this.e = str;
-        this.f = characterStyle;
+    public rm1(cz9 cz9Var, byte b) {
+        this.a = b;
+        this.b = cz9Var;
     }
 
     @Override
-    public final void a(java.lang.Object r31, java.lang.Object r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rm1.a(java.lang.Object, java.lang.Object):void");
-    }
-
-    public rm1(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = obj3;
-        this.e = obj4;
-        this.f = obj5;
+    public final void run() {
+        byte b = this.a;
+        cz9 cz9Var = this.b;
+        switch (b) {
+            case 0:
+                if (!cz9Var.N) {
+                    cz9Var.N = true;
+                    cz9Var.a(new rm1(cz9Var, (byte) 2), false);
+                    cz9Var.s.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                cz9Var.dismiss();
+                return;
+            case 2:
+                cz9Var.getClass();
+                gl.d3(new rm1(cz9Var, (byte) 4));
+                return;
+            case 3:
+                gl.d3(new rm1(cz9Var, (byte) 5));
+                return;
+            case 4:
+                cz9Var.c();
+                return;
+            default:
+                cz9Var.b();
+                return;
+        }
     }
 }

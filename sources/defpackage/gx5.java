@@ -1,10 +1,11 @@
 package defpackage;
 
-import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
-public final class gx5 {
-    public final JsReplyProxyBoundaryInterface a;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface gx5 {
+    void e(RectF rectF);
 
-    public gx5(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
-        this.a = jsReplyProxyBoundaryInterface;
-    }
+    void f(Canvas canvas, float f);
+
+    void setScrimHidden(boolean z);
 }

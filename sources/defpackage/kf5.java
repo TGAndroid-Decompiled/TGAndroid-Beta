@@ -1,14 +1,22 @@
 package defpackage;
 
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class kf5 {
-    public final boolean a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final pf5 c;
+public final class kf5 implements Comparator {
+    public static String a(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.User) {
+            TLRPC.User user = (TLRPC.User) tLObject;
+            return pw2.m(0, user.first_name, user.last_name);
+        } else if (tLObject instanceof TLRPC.Chat) {
+            return ((TLRPC.Chat) tLObject).title;
+        } else {
+            return "";
+        }
+    }
 
-    public kf5(pf5 pf5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        this.c = pf5Var;
-        this.a = z;
-        this.b = tL_messages_stickerSet;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return a((TLObject) obj).compareTo(a((TLObject) obj2));
     }
 }

@@ -1,33 +1,40 @@
 package defpackage;
+public final class k2d implements Runnable {
+    public final byte a;
+    public final vt b;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class k2d extends TLObject {
-    public final ArrayList a = new ArrayList();
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        for (int i = 0; i < readInt32; i++) {
-            l2d l2dVar = new l2d();
-            l2dVar.readParams(inputSerializedData, z);
-            if (!TextUtils.isEmpty(l2dVar.b)) {
-                this.a.add(l2dVar);
-            } else {
-                return;
-            }
-        }
+    public k2d(vt vtVar, byte b) {
+        this.a = b;
+        this.b = vtVar;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        ArrayList arrayList = this.a;
-        outputSerializedData.writeInt32(arrayList.size());
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((l2d) arrayList.get(i)).serializeToStream(outputSerializedData);
+    public final void run() {
+        byte b = this.a;
+        vt vtVar = this.b;
+        switch (b) {
+            case 0:
+                boolean z = vtVar.a0;
+                jt0 jt0Var = vtVar.c0;
+                if (z) {
+                    jt0Var.requestFocus();
+                    gl.F3(jt0Var);
+                    return;
+                }
+                jt0Var.clearFocus();
+                gl.u1(jt0Var);
+                return;
+            default:
+                vtVar.B0 = true;
+                if (vtVar.getParent() != null) {
+                    vtVar.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                try {
+                    vtVar.performHapticFeedback(0, 1);
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
         }
     }
 }

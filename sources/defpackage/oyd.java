@@ -1,56 +1,21 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public abstract class oyd {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
+import java.nio.charset.Charset;
+public final class oyd {
+    public static final zsd b = new zsd((byte) 1);
+    public final czd a;
 
-    public static ArrayList a(ngc ngcVar) {
-        boolean z;
-        if (ngcVar != null && !b) {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
-            }
-            arrayList.add(ngcVar);
-            z = true;
-        } else {
-            z = false;
+    public oyd() {
+        u0e u0eVar;
+        try {
+            u0eVar = (u0e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            u0eVar = b;
         }
-        b();
-        if (z) {
-            return null;
-        }
-        return c;
-    }
-
-    public static void b() {
-        if (!a && !b) {
-            a = true;
-            c = new ArrayList();
-            d = new LongSparseArray();
-            Utilities.e.c(new kc((byte) 12));
-        }
-    }
-
-    public static void c(o01 o01Var) {
-        if (o01Var != null && o01Var.d != null) {
-            b();
-            o01 o01Var2 = (o01) d.get(o01Var.a);
-            if (o01Var2 != null) {
-                o01Var2.d = o01Var.d;
-            } else {
-                c.add(o01Var);
-                d.put(o01Var.a, o01Var);
-            }
-            hl.r(new kc((byte) 11));
-            hl.e3(new kc((byte) 11), 1000L);
-        }
+        u0e[] u0eVarArr = {zsd.b, u0eVar};
+        ?? obj = new Object();
+        obj.a = u0eVarArr;
+        Charset charset = ltd.a;
+        this.a = obj;
     }
 }

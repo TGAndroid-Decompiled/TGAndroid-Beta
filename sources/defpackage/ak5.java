@@ -1,72 +1,11 @@
 package defpackage;
+public final class ak5 extends dk5 {
+    public final boolean x;
+    public final boolean y;
 
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class ak5 implements di7 {
-    public final String a;
-    public final String b;
-    public final List c;
-
-    public ak5(String str, String str2, List list) {
-        this.a = str;
-        this.b = str2;
-        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
-    }
-
-    @Override
-    public final np4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ak5.class == obj.getClass()) {
-            ak5 ak5Var = (ak5) obj;
-            if (TextUtils.equals(this.a, ak5Var.a) && TextUtils.equals(this.b, ak5Var.b) && this.c.equals(ak5Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i3 = i * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return this.c.hashCode() + ((i3 + i2) * 31);
-    }
-
-    public final String toString() {
-        String str;
-        String str2 = this.a;
-        if (str2 != null) {
-            str = b00.k(tn8.p(" [", str2, ", "), this.b, "]");
-        } else {
-            str = "";
-        }
-        return "HlsTrackMetadataEntry".concat(str);
-    }
-
-    @Override
-    public final void b(rv6 rv6Var) {
+    public ak5(String str, ck5 ck5Var, long j, int i, long j2, os3 os3Var, String str2, String str3, long j3, long j4, boolean z, boolean z2, boolean z3) {
+        super(str, ck5Var, j, i, j2, os3Var, str2, str3, j3, j4, z);
+        this.x = z2;
+        this.y = z3;
     }
 }

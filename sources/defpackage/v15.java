@@ -1,10 +1,16 @@
 package defpackage;
+public final class v15 {
+    public final u15 a;
+    public final u15 b;
+    public float c;
+    public float d;
 
-import java.util.Set;
-public abstract class v15 extends hg0 {
-    public final Set E;
+    static {
+        u15 u15Var = u15.c;
+    }
 
-    public v15(int r11, defpackage.ie4 r12, defpackage.b25 r13, defpackage.c25 r14, android.content.Context r15, android.os.Looper r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v15.<init>(int, ie4, b25, c25, android.content.Context, android.os.Looper):void");
+    public v15(u15 u15Var, u15 u15Var2) {
+        this.a = u15Var;
+        this.b = u15Var2;
     }
 }

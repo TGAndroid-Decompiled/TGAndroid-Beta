@@ -1,21 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class gf7 extends zbc {
-    public static final int b = 0;
+import org.telegram.tgnet.tl.TL_account;
+public final class gf7 extends n71 {
+    public final fg7 e;
 
-    static {
-        zbc.h(new zbc());
+    public gf7(fg7 fg7Var) {
+        super(3600000);
+        this.e = fg7Var;
     }
 
     @Override
-    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
-        ((hf7) view).a((n9b) accVar.H);
+    public final void e(int i, Object obj, ihc ihcVar) {
+        Void r3 = (Void) obj;
+        ui7.a0(i).a.c(new lm3(i, ihcVar, (byte) 27));
     }
 
     @Override
-    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
-        return new hf7(context, trbVar);
+    public final void f(int i, Object obj, long j, m71 m71Var) {
+        Void r2 = (Void) obj;
+        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
+        getwebbrowsersettings.hash = j;
+        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new hc((byte) 0), new ew4(m71Var, (byte) 21));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Void r3 = (Void) obj;
+        ui7.a0(i).a.c(new lm3(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 28));
+    }
+
+    @Override
+    public final boolean j(Object obj) {
+        Void r1 = (Void) obj;
+        return false;
     }
 }

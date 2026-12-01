@@ -1,17 +1,14 @@
 package defpackage;
+public final class cp4 extends ey2 {
+    public fd9 a;
+    public bp4 b;
+    public Object c;
+    public int d;
 
-import android.graphics.Typeface;
-public final class cp4 {
-    public final Typeface a;
-    public final int b;
-
-    public cp4(int i) {
-        this.a = null;
-        this.b = i;
-    }
-
-    public cp4(Typeface typeface) {
-        this.a = typeface;
-        this.b = 0;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= Integer.MIN_VALUE;
+        return ose.a(null, this);
     }
 }

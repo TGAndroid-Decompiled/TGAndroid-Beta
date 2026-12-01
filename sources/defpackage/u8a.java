@@ -1,13 +1,11 @@
 package defpackage;
-public final class u8a {
-    public static final u8a d = new u8a(new Object());
-    public final long a;
-    public final String b;
-    public final int c;
 
-    public u8a(td1 td1Var) {
-        this.a = td1Var.b;
-        this.b = (String) td1Var.c;
-        this.c = td1Var.a;
+import android.content.Context;
+public final class u8a extends r8a {
+    public final v8a d0;
+
+    public u8a(v8a v8aVar, khb khbVar, Context context, f8a f8aVar, hm9 hm9Var) {
+        super(khbVar, context, f8aVar, hm9Var);
+        this.d0 = v8aVar;
     }
 }

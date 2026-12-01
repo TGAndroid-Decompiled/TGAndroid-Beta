@@ -1,153 +1,104 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.os.Build;
-import android.text.InputFilter;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.GestureDetector;
-import android.view.Menu;
-import android.view.MotionEvent;
-import java.util.HashSet;
-public abstract class x53 extends lu3 implements qrb {
-    public final trb f2;
-    public final bj4 g2;
-    public Runnable h2;
-    public int i2;
+import java.io.InputStream;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class x53 implements Runnable {
+    public final byte a;
+    public final y53 b;
+    public final TL_wallet.currencyRates c;
 
-    public x53(int i, trb trbVar, Context context) {
-        super(context, trbVar);
-        this.f2 = trbVar;
-        this.g2 = new bj4(getContext(), new GestureDetector.SimpleOnGestureListener());
-        setBackground(null);
-        setIncludeFontPadding(true);
-        setShowSoftInputOnFocus(false);
-        setSingleLine(false);
-        setMaxLines(50);
-        this.i2 = i;
-        setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
-        setTextSize(1, 22.0f);
-        setGravity(80);
-        setPadding(hl.M(18.0f), hl.M(4.0f), hl.M(18.0f), hl.M(12.0f));
-        vsb.X(this, xrb.Le, trbVar);
-        vsb.G(this, xrb.Yc, trbVar);
-        vsb.C(this, xrb.lg, trbVar);
-        int i2 = xrb.Me;
-        vsb.l(this, 34, i2, trbVar);
-        vsb.D(this, i2, trbVar);
-        vsb.l(this, 30, xrb.Ne, trbVar);
-        vsb.l(this, 36, xrb.mg, trbVar);
-        if (Build.VERSION.SDK_INT >= 28) {
-            setFallbackLineSpacing(false);
-        }
-        setOnFocusChangeListener(new ts0((x82) this, (byte) 4));
-        setTextIsSelectable(true);
-        setLongClickable(false);
-        setFocusableInTouchMode(false);
-    }
-
-    public final void J() {
-        setLongClickable(false);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(getText());
-        if (((qa[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), qa.class)).length == 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x");
-            qa qaVar = new qa(this.f2);
-            ValueAnimator ofInt = ValueAnimator.ofInt(qaVar.f, 255);
-            ofInt.addUpdateListener(new pa(qaVar, this, (byte) 0));
-            ofInt.setDuration(200L);
-            ofInt.start();
-            spannableStringBuilder2.setSpan(qaVar, 0, spannableStringBuilder2.length(), 33);
-            setText(getText().append((CharSequence) spannableStringBuilder2));
-        }
-    }
-
-    public final void K(boolean z) {
-        qa[] qaVarArr;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(getText());
-        for (qa qaVar : (qa[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), qa.class)) {
-            mv2 mv2Var = new mv2(this, qaVar, (byte) 23);
-            if (z) {
-                setCursorVisible(false);
-                ValueAnimator ofInt = ValueAnimator.ofInt(qaVar.f, 0);
-                ofInt.addUpdateListener(new pa(qaVar, this, (byte) 1));
-                ofInt.addListener(new h0(mv2Var, (byte) 4));
-                ofInt.setDuration(200L);
-                ofInt.start();
-            } else {
-                mv2Var.run();
-            }
-        }
+    public x53(y53 y53Var, TL_wallet.currencyRates currencyrates, byte b) {
+        this.a = b;
+        this.b = y53Var;
+        this.c = currencyrates;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (((GestureDetector) this.g2.b).onTouchEvent(motionEvent) && !isLongClickable()) {
-            return false;
+    public final void run() {
+        byte b;
+        boolean z;
+        String str;
+        switch (this.a) {
+            case 0:
+                y53 y53Var = this.b;
+                TL_wallet.currencyRates currencyrates = this.c;
+                boolean z2 = true;
+                if (currencyrates != null && currencyrates.rates != null) {
+                    try {
+                        InputStream open = a.b.getAssets().open("currencies.json");
+                        String str2 = ghc.a;
+                        JSONObject jSONObject = new JSONObject(new String(v51.b(open), zk1.a));
+                        ArrayList<TL_wallet.currencyRate> arrayList = currencyrates.rates;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            TL_wallet.currencyRate currencyrate = arrayList.get(i);
+                            i++;
+                            TL_wallet.currencyRate currencyrate2 = currencyrate;
+                            if (currencyrate2 != null) {
+                                JSONObject optJSONObject = jSONObject.optJSONObject(currencyrate2.currency);
+                                if (optJSONObject == null) {
+                                    String str3 = currencyrate2.currency;
+                                    currencyrate2.title = str3;
+                                    currencyrate2.symbol = str3;
+                                    currencyrate2.thousandsSeparator = ",";
+                                    currencyrate2.decimalSeparator = ".";
+                                    currencyrate2.spaceBetween = z2;
+                                    currencyrate2.exp = 2;
+                                } else {
+                                    currencyrate2.title = optJSONObject.optString("title", currencyrate2.currency);
+                                    String optString = optJSONObject.optString("native", currencyrate2.currency);
+                                    String optString2 = optJSONObject.optString("symbol", currencyrate2.currency);
+                                    if (("$".equals(optString) && !"USD".equals(currencyrate2.currency)) || "kr".equals(optString)) {
+                                        z = true;
+                                    } else {
+                                        z = false;
+                                    }
+                                    if ("AED".equals(currencyrate2.currency)) {
+                                        str = "\u20c3";
+                                    } else if ("GEL".equals(currencyrate2.currency)) {
+                                        str = "₾";
+                                    } else if (z) {
+                                        str = optString2;
+                                    } else {
+                                        str = optString;
+                                    }
+                                    currencyrate2.symbol = str;
+                                    currencyrate2.thousandsSeparator = optJSONObject.optString("thousands_sep", ",");
+                                    currencyrate2.decimalSeparator = optJSONObject.optString("decimal_sep", ".");
+                                    currencyrate2.symbolLeft = optJSONObject.optBoolean("symbol_left");
+                                    currencyrate2.spaceBetween = optJSONObject.optBoolean("space_between");
+                                    currencyrate2.dropZeros = optJSONObject.optBoolean("drop_zeros");
+                                    currencyrate2.exp = optJSONObject.optInt("exp", 2);
+                                    if ("AED".equals(currencyrate2.currency)) {
+                                        currencyrate2.title = currencyrate2.title.replace("United Arab Emirates", "UAE");
+                                    } else if ("USD".equalsIgnoreCase(currencyrate2.currency)) {
+                                        currencyrate2.title = currencyrate2.title.replace("United States", "US");
+                                    }
+                                    z2 = true;
+                                }
+                            }
+                        }
+                        open.close();
+                        b = 1;
+                    } catch (Exception e) {
+                        b = 1;
+                        zd4.g(e, true);
+                    }
+                } else {
+                    b = 1;
+                }
+                gl.d3(new x53(y53Var, currencyrates, b));
+                return;
+            default:
+                y53 y53Var2 = this.b;
+                y53Var2.d = this.c;
+                y53Var2.c = false;
+                y53Var2.b.W();
+                return;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public int getEditTextSelectionEnd() {
-        int selectionEnd = getSelectionEnd();
-        if (selectionEnd < 0) {
-            return 0;
-        }
-        return selectionEnd;
-    }
-
-    public int getEditTextSelectionStart() {
-        int selectionStart = getSelectionStart();
-        if (selectionStart < 0) {
-            return 0;
-        }
-        return selectionStart;
-    }
-
-    public Paint.FontMetricsInt getFontMetricsInt() {
-        return getPaint().getFontMetricsInt();
-    }
-
-    @Override
-    public final void o(ActionMode actionMode, Menu menu) {
-        menu.clear();
-        menu.add(2131296496, 2131296496, 0, xd6.M0(2131751555, null));
-    }
-
-    @Override
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (hasSelection() && ((qa[]) getText().getSpans(i, i2, qa.class)).length != 0) {
-            setSelection(i, i2 - 1);
-        }
-    }
-
-    public void setMaxLength(int i) {
-        if (this.i2 != i) {
-            this.i2 = i;
-            setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
-        }
-    }
-
-    public void setOnFocused(Runnable runnable) {
-        this.h2 = runnable;
-    }
-
-    @Override
-    public final void updateColors() {
-        trb trbVar = this.f2;
-        try {
-            setHintColor(xrb.v0(xrb.Me, trbVar));
-            setCursorColor(xrb.v0(xrb.Ne, trbVar));
-            setHandlesColor(xrb.v0(xrb.mg, trbVar));
-            invalidate();
-        } catch (Exception e) {
-            ed4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

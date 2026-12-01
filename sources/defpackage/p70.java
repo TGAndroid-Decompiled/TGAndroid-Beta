@@ -1,24 +1,14 @@
 package defpackage;
-public final class p70 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+public final class p70 implements dv7 {
+    public static final p70 a = new Object();
+    public static final pc4 b = new pc4("eventsDroppedCount", m00.n(m00.m(c19.class, new ux(1))));
+    public static final pc4 c = new pc4("reason", m00.n(m00.m(c19.class, new ux(3))));
 
-    public final float a(long j) {
-        long j2 = this.d;
-        if (j < j2) {
-            return 0.0f;
-        }
-        long j3 = this.f;
-        if (j3 >= 0 && j >= j3) {
-            float f = this.g;
-            return (ca6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
-        }
-        return ca6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        jh6 jh6Var = (jh6) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.g(b, jh6Var.a);
+        ev7Var.a(c, jh6Var.b);
     }
 }

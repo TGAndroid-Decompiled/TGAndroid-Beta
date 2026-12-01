@@ -1,7 +1,7 @@
 package defpackage;
-public final class s5b extends xpa {
+public final class s5b extends fd3 {
     @Override
-    public final boolean k(CharSequence charSequence) {
-        return l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+    public final long K(long j, long j2, long j3) {
+        return j;
     }
 }

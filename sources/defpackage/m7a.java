@@ -1,24 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class m7a extends s69 {
-    public final n7a M;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class m7a extends ReplacementSpan {
+    public final byte a;
 
-    public m7a(int i, j63 j63Var, n7a n7aVar, Context context) {
-        super(1, i, j63Var, context, false, true);
-        this.M = n7aVar;
+    public m7a(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void b(long j) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
-        }
-        jgb createOverlayStoryViewer = Q.createOverlayStoryViewer();
-        createOverlayStoryViewer.getClass();
-        createOverlayStoryViewer.H(getContext(), j, hab.a(this.M.d.r));
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return gl.M(this.a);
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

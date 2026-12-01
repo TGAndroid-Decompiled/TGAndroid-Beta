@@ -1,31 +1,50 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class jeb implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final qfb b;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class jeb extends seb {
+    public final qeb N;
 
-    public jeb(qfb qfbVar, byte b) {
-        this.a = b;
-        this.b = qfbVar;
+    public jeb(qeb qebVar, Context context, vsb vsbVar, geb gebVar) {
+        super(context, vsbVar, gebVar);
+        this.N = qebVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        qfb qfbVar = this.b;
-        switch (b) {
-            case 0:
-                qfbVar.Y0.x(3, false);
-                qfbVar.r0 = null;
-                return;
-            default:
-                ffb ffbVar = qfbVar.Y0;
-                if (ffbVar != null) {
-                    ffbVar.x(4, false);
-                    return;
-                }
-                return;
+    public final void setContainerHeight(float f) {
+        int paddingTop;
+        super.setContainerHeight(f);
+        qeb qebVar = this.N;
+        m85 m85Var = qebVar.E;
+        float y = getY();
+        FrameLayout frameLayout = qebVar.e;
+        if (frameLayout == null) {
+            paddingTop = 0;
+        } else {
+            paddingTop = frameLayout.getPaddingTop();
+        }
+        m85Var.setTranslationY((Math.min(gl.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        int paddingTop;
+        super.setTranslationY(f);
+        qeb qebVar = this.N;
+        m85 m85Var = qebVar.E;
+        float y = getY();
+        FrameLayout frameLayout = qebVar.e;
+        if (frameLayout == null) {
+            paddingTop = 0;
+        } else {
+            paddingTop = frameLayout.getPaddingTop();
+        }
+        m85Var.setTranslationY((Math.min(gl.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
         }
     }
 }

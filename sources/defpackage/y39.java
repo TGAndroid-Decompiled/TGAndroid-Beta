@@ -1,41 +1,24 @@
 package defpackage;
-public final class y39 {
-    public final Class a;
-    public final Class b;
 
-    public y39(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+public final class y39 implements ed {
+    public final g49 a;
+
+    public y39(g49 g49Var) {
+        this.a = g49Var;
     }
 
-    public static y39 a(Class cls) {
-        return new y39(x39.class, cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void r(hd hdVar, int i) {
+        g49 g49Var = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            g49Var.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
-        if (obj != null && y39.class == obj.getClass()) {
-            y39 y39Var = (y39) obj;
-            if (this.b.equals(y39Var.b)) {
-                return this.a.equals(y39Var.a);
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + (this.b.hashCode() * 31);
-    }
-
-    public final String toString() {
-        Class cls = this.b;
-        Class cls2 = this.a;
-        if (cls2 == x39.class) {
-            return cls.getName();
-        }
-        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

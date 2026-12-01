@@ -1,15 +1,30 @@
 package defpackage;
-public final class sj6 implements igc {
+public final class sj6 implements Runnable {
     public final byte a;
-    public final hq7 b;
+    public final ak6 b;
+    public final int c;
 
-    public sj6(hq7 hq7Var, byte b) {
+    public sj6(ak6 ak6Var, int i, byte b) {
         this.a = b;
-        this.b = hq7Var;
+        this.b = ak6Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(java.lang.Object r18, java.lang.Object r19, java.lang.Object r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj6.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ak6 ak6Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new sj6(ak6Var, i, (byte) 1));
+                return;
+            case 1:
+                ak6Var.z(i);
+                return;
+            default:
+                ak6Var.f.f[i].D(1.0f);
+                return;
+        }
     }
 }

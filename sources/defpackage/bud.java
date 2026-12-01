@@ -1,12 +1,10 @@
 package defpackage;
+public final class bud {
+    public static final bud c = new Object();
+    public volatile Thread a;
+    public volatile bud b;
 
-import java.io.IOException;
-public final class bud extends IOException {
-    public static bud a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-    }
-
-    public static bud b() {
-        return new IOException("Failed to parse the message.");
+    public bud() {
+        hud.h.d(this, Thread.currentThread());
     }
 }

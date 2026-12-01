@@ -1,19 +1,15 @@
 package defpackage;
+public final class pk6 implements khc {
+    public final byte a;
+    public final gr7 b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pk6 extends c4 {
-    public static final Parcelable.Creator<pk6> CREATOR = new xqe((byte) 10);
-    public String a;
-    public qk6 b;
-    public mvb c;
+    public pk6(gr7 gr7Var, byte b) {
+        this.a = b;
+        this.b = gr7Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 2, this.a);
-        u2f.k(parcel, 3, this.b, i);
-        u2f.k(parcel, 5, this.c, i);
-        u2f.s(parcel, r);
+    public final void a(java.lang.Object r18, java.lang.Object r19, java.lang.Object r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk6.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
     }
 }

@@ -1,82 +1,71 @@
 package defpackage;
 
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class sl2 extends VideoPlayerHolderBase {
-    public final byte a;
-    public final Object b;
+import android.media.MediaFormat;
+import j$.util.DesugarCollections;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+public final class sl2 {
+    public static final sl2 b = new sl2(new HashMap());
+    public final Map a;
 
-    public sl2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public sl2(HashMap hashMap) {
+        this.a = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    @Override
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((tl2) this.b).p.o0;
-            default:
-                return super.needRepeat();
-        }
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                tl2 tl2Var = (tl2) obj;
-                tl2Var.f = true;
-                tl2Var.p.invalidate();
-                return;
-            default:
-                xjc xjcVar = (xjc) obj;
-                TextureView textureView = xjcVar.K;
-                if (textureView != null && !xjcVar.G) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new mqb(this, (byte) 15)).setDuration(200L);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
-            case 1:
-                xjc xjcVar = (xjc) this.b;
-                sl2 sl2Var = xjcVar.I;
-                if (sl2Var != null) {
-                    if (i == 4) {
-                        sl2Var.seekTo(0L);
-                        xjcVar.I.play();
-                        return;
-                    } else if (i == 1) {
-                        sl2Var.play();
-                        return;
+    public static qr9 a(MediaFormat mediaFormat, Set set) {
+        qr9 qr9Var = new qr9((byte) 22);
+        HashMap hashMap = (HashMap) qr9Var.b;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (mediaFormat.containsKey(str)) {
+                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
+                if (valueTypeForKey != 1) {
+                    if (valueTypeForKey != 2) {
+                        if (valueTypeForKey != 3) {
+                            if (valueTypeForKey != 4) {
+                                if (valueTypeForKey == 5) {
+                                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
+                                    if (byteBuffer == null) {
+                                        hashMap.put(str, null);
+                                    } else {
+                                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
+                                        allocate.put(byteBuffer.duplicate());
+                                        allocate.flip();
+                                        hashMap.put(str, allocate);
+                                    }
+                                }
+                            } else {
+                                hashMap.put(str, mediaFormat.getString(str));
+                            }
+                        } else {
+                            hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
+                        }
                     } else {
-                        return;
+                        hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
                     }
+                } else {
+                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
                 }
-                return;
-            default:
-                super.onStateChanged(z, i);
-                return;
+            }
         }
+        return qr9Var;
     }
 
-    @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                hl.d3(new rl2(this, i, i2, i3, (byte) 0));
-                return;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof sl2)) {
+            return false;
+        }
+        return this.a.equals(((sl2) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

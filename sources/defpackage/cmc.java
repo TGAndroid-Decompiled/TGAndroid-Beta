@@ -1,8 +1,12 @@
 package defpackage;
-public interface cmc {
-    void a(int i);
 
-    void b(float f, int i, int i2);
+import android.view.View;
+public abstract class cmc {
+    public static int a(View view) {
+        return view.getImportantForAutofill();
+    }
 
-    void c(int i);
+    public static void b(View view, int i) {
+        view.setImportantForAutofill(i);
+    }
 }

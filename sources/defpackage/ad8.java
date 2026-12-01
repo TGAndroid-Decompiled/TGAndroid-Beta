@@ -1,64 +1,229 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class ad8 {
-    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
-        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
-        boolean z2 = false;
-        TLRPC.PhotoSize x = zc4.x(arrayList, 100, false, null, false);
-        TLRPC.PhotoSize x2 = zc4.x(arrayList, 1000, false, null, false);
-        user.flags |= 32;
-        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
-        user.photo = tL_userProfilePhoto;
-        tL_userProfilePhoto.personal = z;
-        tL_userProfilePhoto.photo_id = photo.id;
-        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
-        if (arrayList2 != null && arrayList2.size() > 0) {
-            z2 = true;
-        }
-        tL_userProfilePhoto.has_video = z2;
-        if (x != null) {
-            user.photo.photo_small = x.location;
-        }
-        if (x2 != null) {
-            user.photo.photo_big = x2.location;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.Locale;
+public final class ad8 extends View {
+    public int a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public final na9 e;
+    public final Paint f;
+    public final Paint h;
+    public final Paint n;
+    public final TextPaint r;
+    private Path s;
+    public zc8 w;
+    public final ow4 x;
+
+    public ad8(Context context, ow4 ow4Var) {
+        super(context);
+        this.a = 0;
+        this.c = true;
+        this.e = new Object();
+        Paint paint = new Paint(1);
+        this.f = paint;
+        Paint paint2 = new Paint(1);
+        this.h = paint2;
+        Paint paint3 = new Paint(1);
+        this.n = paint3;
+        TextPaint textPaint = new TextPaint(1);
+        this.r = textPaint;
+        this.s = new Path();
+        setWillNotDraw(false);
+        this.x = ow4Var;
+        paint.setColor(-1711276033);
+        paint.setStrokeWidth(gl.M(1.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setColor(-1711276033);
+        paint2.setStrokeWidth(gl.M(2.0f));
+        paint2.setStyle(style);
+        paint3.setColor(-1);
+        paint3.setStrokeWidth(gl.M(2.0f));
+        paint3.setStyle(style);
+        textPaint.setColor(-4210753);
+        textPaint.setTextSize(gl.M(13.0f));
+    }
+
+    public final void a(int i, MotionEvent motionEvent) {
+        fd8 fd8Var;
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        if (i != 1) {
+            if (i != 2) {
+                if ((i == 3 || i == 4 || i == 5) && this.a != 0) {
+                    this.a = 0;
+                    return;
+                }
+                return;
+            }
+            float min = Math.min(2.0f, (this.d - y) / 8.0f);
+            ow4 ow4Var = this.x;
+            int i2 = ow4Var.a;
+            if (i2 != 0) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        if (i2 != 3) {
+                            fd8Var = null;
+                        } else {
+                            fd8Var = (fd8) ow4Var.e;
+                        }
+                    } else {
+                        fd8Var = (fd8) ow4Var.d;
+                    }
+                } else {
+                    fd8Var = (fd8) ow4Var.c;
+                }
+            } else {
+                fd8Var = (fd8) ow4Var.b;
+            }
+            int i3 = this.a;
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 3) {
+                        if (i3 != 4) {
+                            if (i3 == 5) {
+                                fd8Var.e = ksb.f(fd8Var.e, min, 100.0f, 0.0f);
+                            }
+                        } else {
+                            fd8Var.d = ksb.f(fd8Var.d, min, 100.0f, 0.0f);
+                        }
+                    } else {
+                        fd8Var.c = ksb.f(fd8Var.c, min, 100.0f, 0.0f);
+                    }
+                } else {
+                    fd8Var.b = ksb.f(fd8Var.b, min, 100.0f, 0.0f);
+                }
+            } else {
+                fd8Var.a = ksb.f(fd8Var.a, min, 100.0f, 0.0f);
+            }
+            invalidate();
+            zc8 zc8Var = this.w;
+            if (zc8Var != null) {
+                id8 id8Var = ((bd8) zc8Var).a;
+                id8Var.d();
+                qh4 qh4Var = id8Var.m0;
+                if (qh4Var != null) {
+                    qh4Var.b(false, false, false);
+                }
+            }
+            this.d = y;
+        } else if (this.a != 0) {
+        } else {
+            na9 na9Var = this.e;
+            this.a = (int) Math.floor(pp1.z(x, na9Var.a, na9Var.c / 5.0f, 1.0f));
         }
     }
 
-    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
-        TLRPC.PhotoSize x = zc4.x(photo.sizes, 100, false, null, false);
-        TLRPC.PhotoSize x2 = zc4.x(photo.sizes, 1000, false, null, false);
-        TLRPC.PhotoSize x3 = zc4.x(photo2.sizes, 100, false, null, false);
-        TLRPC.PhotoSize x4 = zc4.x(photo2.sizes, 1000, false, null, false);
-        if (x3 != null && x != null) {
-            zc4.H(i);
-            File K = zc4.K(x3, null, true, true);
-            zc4.H(i);
-            zc4.K(x, null, true, true).renameTo(K);
-            StringBuilder sb = new StringBuilder();
-            sb.append(x.location.volume_id);
-            sb.append("_");
-            String k = jl9.k(sb, x.location.local_id, "@50_50");
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(x3.location.volume_id);
-            sb2.append("_");
-            lp5.z().O(k, jl9.k(sb2, x3.location.local_id, "@50_50"), mp5.i(x, photo));
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        fd8 fd8Var;
+        String format;
+        na9 na9Var = this.e;
+        float f2 = na9Var.c / 5.0f;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            f = na9Var.a;
+            if (i2 >= 4) {
+                break;
+            }
+            float f3 = f + f2 + (i2 * f2);
+            float f4 = na9Var.b;
+            canvas.drawLine(f3, f4, f3, f4 + na9Var.d, this.f);
+            i2++;
         }
-        if (x4 != null && x2 != null) {
-            zc4.H(i);
-            File K2 = zc4.K(x4, null, true, true);
-            zc4.H(i);
-            zc4.K(x2, null, true, true).renameTo(K2);
-            StringBuilder sb3 = new StringBuilder();
-            sb3.append(x2.location.volume_id);
-            sb3.append("_");
-            String k2 = jl9.k(sb3, x2.location.local_id, "@150_150");
-            StringBuilder sb4 = new StringBuilder();
-            sb4.append(x4.location.volume_id);
-            sb4.append("_");
-            lp5.z().O(k2, jl9.k(sb4, x4.location.local_id, "@150_150"), mp5.i(x2, photo));
+        float f5 = na9Var.b;
+        canvas.drawLine(f, f5 + na9Var.d, f + na9Var.c, f5, this.h);
+        ow4 ow4Var = this.x;
+        int i3 = ow4Var.a;
+        int i4 = 3;
+        Paint paint = this.n;
+        if (i3 != 0) {
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 3) {
+                        fd8Var = null;
+                    } else {
+                        paint.setColor(-13404165);
+                        fd8Var = (fd8) ow4Var.e;
+                    }
+                } else {
+                    paint.setColor(-15667555);
+                    fd8Var = (fd8) ow4Var.d;
+                }
+            } else {
+                paint.setColor(-1229492);
+                fd8Var = (fd8) ow4Var.c;
+            }
+        } else {
+            paint.setColor(-1);
+            fd8Var = (fd8) ow4Var.b;
         }
+        int i5 = 0;
+        while (i5 < 5) {
+            if (i5 != 0) {
+                if (i5 != 1) {
+                    if (i5 != 2) {
+                        if (i5 != i4) {
+                            if (i5 != 4) {
+                                format = "";
+                            } else {
+                                format = String.format(Locale.US, "%.2f", Float.valueOf(fd8Var.e / 100.0f));
+                            }
+                        } else {
+                            format = String.format(Locale.US, "%.2f", Float.valueOf(fd8Var.d / 100.0f));
+                        }
+                    } else {
+                        format = String.format(Locale.US, "%.2f", Float.valueOf(fd8Var.c / 100.0f));
+                    }
+                } else {
+                    format = String.format(Locale.US, "%.2f", Float.valueOf(fd8Var.b / 100.0f));
+                }
+            } else {
+                format = String.format(Locale.US, "%.2f", Float.valueOf(fd8Var.a / 100.0f));
+            }
+            TextPaint textPaint = this.r;
+            canvas.drawText(format, (i5 * f2) + pp1.z(f2, textPaint.measureText(format), 2.0f, na9Var.a), (na9Var.b + na9Var.d) - gl.M(4.0f), textPaint);
+            i5++;
+            i4 = 3;
+        }
+        float[] a = fd8Var.a();
+        invalidate();
+        this.s.reset();
+        while (true) {
+            int length = a.length / 2;
+            Path path = this.s;
+            if (i < length) {
+                float f6 = na9Var.a;
+                int i6 = i << 1;
+                if (i == 0) {
+                    path.moveTo((a[i6] * na9Var.c) + f6, ((1.0f - a[i6 + 1]) * na9Var.d) + na9Var.b);
+                } else {
+                    path.lineTo((a[i6] * na9Var.c) + f6, ((1.0f - a[i6 + 1]) * na9Var.d) + na9Var.b);
+                }
+                i++;
+            } else {
+                canvas.drawPath(path, paint);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ad8.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setDelegate(zc8 zc8Var) {
+        this.w = zc8Var;
     }
 }

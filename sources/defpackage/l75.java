@@ -1,52 +1,313 @@
 package defpackage;
 
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.widget.ImageView;
+import java.util.Arrays;
 import org.telegram.tgnet.TLRPC;
-public final class l75 implements m75 {
-    public final boolean[] a;
-    public final v4d b;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class l75 implements phc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public l75(boolean[] zArr, v4d v4dVar) {
-        this.a = zArr;
-        this.b = v4dVar;
+    public l75(o51 o51Var, o51 o51Var2, eo7 eo7Var, vsb vsbVar, tg4 tg4Var, t75 t75Var) {
+        this.a = (byte) 1;
+        this.b = o51Var;
+        this.c = o51Var2;
+        this.e = eo7Var;
+        this.d = vsbVar;
+        this.f = tg4Var;
+        this.g = t75Var;
     }
 
     @Override
-    public final void a() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final void a(Object obj) {
+        boolean z;
+        qj3 qj3Var;
+        final TLRPC.UserFull userFull;
+        SpannableString spannableString;
+        byte b;
+        SpannableString spannableString2;
+        byte b2 = this.a;
+        Object obj2 = this.g;
+        Object obj3 = this.d;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        Object obj6 = this.c;
+        Object obj7 = this.b;
+        boolean z2 = false;
+        switch (b2) {
+            case 0:
+                vo7 vo7Var = (vo7) obj4;
+                vsb vsbVar = (vsb) obj3;
+                rt6 rt6Var = (rt6) obj2;
+                String str = (String) obj;
+                ((o51) obj7).setLoading(false);
+                ((o51) obj6).setEnabled(true);
+                ((ImageView) obj5).setEnabled(true);
+                if (str == null) {
+                    vo7Var.dismiss();
+                    return;
+                }
+                p31.d0(str, vo7Var.E, vsbVar);
+                rt6Var.run();
+                return;
+            case 1:
+                o51 o51Var = (o51) obj6;
+                eo7 eo7Var = (eo7) obj5;
+                vsb vsbVar2 = (vsb) obj3;
+                tg4 tg4Var = (tg4) obj4;
+                t75 t75Var = (t75) obj2;
+                String str2 = (String) obj;
+                ((o51) obj7).setLoading(false);
+                o51Var.setLoading(false);
+                if (str2 == null) {
+                    eo7Var.dismiss();
+                    return;
+                }
+                p31.d0(str2, eo7Var.E, vsbVar2);
+                tg4Var.run();
+                if (!t75Var.n && !t75Var.o) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                o51Var.setEnabled(z);
+                return;
+            case 2:
+                LaunchActivity launchActivity = (LaunchActivity) obj7;
+                x01 x01Var = (x01) obj6;
+                tj5 tj5Var = (tj5) obj5;
+                lh1 lh1Var = (lh1) obj4;
+                Long l = (Long) obj3;
+                yc2 yc2Var = (yc2) obj2;
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                String str3 = LaunchActivity.C1;
+                if (tL_premium_boostsStatus == null) {
+                    if (x01Var != null) {
+                        x01Var.b();
+                    }
+                    if (tj5Var != null) {
+                        tj5Var.run();
+                        return;
+                    }
+                    return;
+                }
+                lh1Var.b(l.longValue(), tL_premium_boostsStatus, new l75(launchActivity, x01Var, l, tL_premium_boostsStatus, yc2Var, tj5Var, (byte) 3));
+                return;
+            case 3:
+                LaunchActivity launchActivity2 = (LaunchActivity) obj7;
+                x01 x01Var2 = (x01) obj6;
+                Long l2 = (Long) obj5;
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = (TL_stories.TL_premium_boostsStatus) obj4;
+                yc2 yc2Var2 = (yc2) obj3;
+                tj5 tj5Var2 = (tj5) obj2;
+                kh1 kh1Var = (kh1) obj;
+                String str4 = LaunchActivity.C1;
+                if (x01Var2 != null) {
+                    x01Var2.b();
+                }
+                e Q = LaunchActivity.Q();
+                if (Q instanceof lm6) {
+                    Q = ((lm6) Q).b0();
+                }
+                e eVar = Q;
+                if (eVar != null) {
+                    vsb resourceProvider = eVar.getResourceProvider();
+                    if (eVar.getLastStoryViewer() != null && eVar.getLastStoryViewer().K0) {
+                        resourceProvider = eVar.getLastStoryViewer().E;
+                    }
+                    o76 o76Var = new o76(19, launchActivity2.P, resourceProvider, launchActivity2, eVar);
+                    o76Var.m1(kh1Var);
+                    if (!(eVar instanceof ov1) ? !(!(eVar instanceof yk3) || (qj3Var = ((yk3) eVar).H3) == null || qj3Var.getCurrentFragmetDialogId() != l2.longValue()) : ((ov1) eVar).a() == l2.longValue()) {
+                        z2 = true;
+                    }
+                    o76Var.l1(tL_premium_boostsStatus2, z2);
+                    o76Var.n1(l2.longValue());
+                    o76Var.X1 = yc2Var2;
+                    eVar.showDialog(o76Var);
+                    if (tj5Var2 != null) {
+                        try {
+                            tj5Var2.run();
+                            return;
+                        } catch (Exception e) {
+                            zd4.g(e, true);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                final mq7 mq7Var = (mq7) obj7;
+                t96 t96Var = (t96) obj6;
+                String str5 = (String) obj5;
+                TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) obj4;
+                pw2 pw2Var = (pw2) obj3;
+                CharacterStyle characterStyle = (CharacterStyle) obj2;
+                final TLRPC.User user = (TLRPC.User) obj;
+                dq7 dq7Var = mq7Var.a;
+                if (dq7Var.getParentActivity() != null) {
+                    if (user != null) {
+                        userFull = mq7Var.a().Y1(user.id);
+                    } else {
+                        userFull = null;
+                    }
+                    hx5 L = hx5.L(dq7Var, t96Var);
+                    cz9 cz9Var = new cz9(dq7Var.getParentActivity(), mq7Var.b);
+                    L.p = new rm1(cz9Var, (byte) 1);
+                    iq7 iq7Var = new iq7(mq7Var, user, str5, (byte) 0);
+                    hx5 M = L.M();
+                    M.b(2131231246, ue6.M0(2131753741, null), new jo1(L, (byte) 0), false);
+                    M.k();
+                    M.b(2131232052, ue6.M0(2131751674, null), new yg7(mq7Var, L, str5, (byte) 12), false);
+                    M.b(2131231787, ue6.M0(2131754368, null), new ja7(iq7Var, (byte) 12), false);
+                    if (tL_contact == null && (user == null || !pw2Var.g0.containsKey(Long.valueOf(user.id)))) {
+                        L.b(2131232107, ue6.M0(2131754370, null), new m10(L, M, (byte) 7), false);
+                        L.k();
+                    }
+                    if (user == null) {
+                        spannableString = null;
+                        L.b(2131231843, ue6.M0(2131748853, null), new yg7(mq7Var, str5, pw2Var, (byte) 13), false);
+                        L.b(2131232093, ue6.M0(2131743166, null), new hq7(mq7Var, str5, (byte) 2), false);
+                        L.b(2131232111, ue6.M0(2131751717, null), new hq7(mq7Var, str5, (byte) 3), false);
+                        L.k();
+                        L.p(13, -1, ue6.M0(2131747552, null));
+                    } else {
+                        spannableString = null;
+                        L.b(2131232121, ue6.M0(2131745321, null), new bp7(mq7Var, user, (byte) 3), false);
+                        if (!lgc.D(user)) {
+                            L.b(2131232091, ue6.M0(2131743165, null), new Runnable() {
+                                @Override
+                                public final void run() {
+                                    boolean z3;
+                                    boolean z4;
+                                    byte b3 = r4;
+                                    mq7 mq7Var2 = mq7Var;
+                                    switch (b3) {
+                                        case 0:
+                                            dq7 dq7Var2 = mq7Var2.a;
+                                            TLRPC.UserFull userFull2 = userFull;
+                                            if (userFull2 != null && userFull2.video_calls_available) {
+                                                z3 = true;
+                                            } else {
+                                                z3 = false;
+                                            }
+                                            aqc.m(user, false, z3, dq7Var2.getParentActivity(), userFull2, dq7Var2.getAccountInstance());
+                                            return;
+                                        default:
+                                            dq7 dq7Var3 = mq7Var2.a;
+                                            TLRPC.UserFull userFull3 = userFull;
+                                            if (userFull3 != null && userFull3.video_calls_available) {
+                                                z4 = true;
+                                            } else {
+                                                z4 = false;
+                                            }
+                                            aqc.m(user, true, z4, dq7Var3.getParentActivity(), userFull3, dq7Var3.getAccountInstance());
+                                            return;
+                                    }
+                                }
+                            }, false);
+                            b = 1;
+                            L.b(2131232427, ue6.M0(2131743255, null), new Runnable() {
+                                @Override
+                                public final void run() {
+                                    boolean z3;
+                                    boolean z4;
+                                    byte b3 = r4;
+                                    mq7 mq7Var2 = mq7Var;
+                                    switch (b3) {
+                                        case 0:
+                                            dq7 dq7Var2 = mq7Var2.a;
+                                            TLRPC.UserFull userFull2 = userFull;
+                                            if (userFull2 != null && userFull2.video_calls_available) {
+                                                z3 = true;
+                                            } else {
+                                                z3 = false;
+                                            }
+                                            aqc.m(user, false, z3, dq7Var2.getParentActivity(), userFull2, dq7Var2.getAccountInstance());
+                                            return;
+                                        default:
+                                            dq7 dq7Var3 = mq7Var2.a;
+                                            TLRPC.UserFull userFull3 = userFull;
+                                            if (userFull3 != null && userFull3.video_calls_available) {
+                                                z4 = true;
+                                            } else {
+                                                z4 = false;
+                                            }
+                                            aqc.m(user, true, z4, dq7Var3.getParentActivity(), userFull3, dq7Var3.getAccountInstance());
+                                            return;
+                                    }
+                                }
+                            }, false);
+                        } else {
+                            b = 1;
+                        }
+                        L.b(2131232093, ue6.M0(2131743166, null), new hq7(mq7Var, str5, (byte) 0), false);
+                        L.b(2131232111, ue6.M0(2131751717, null), new hq7(mq7Var, str5, b), false);
+                        L.k();
+                        L.n(user, ue6.M0(2131743190, null), new yg7(mq7Var, cz9Var, user, (byte) 11));
+                    }
+                    if (characterStyle instanceof idc) {
+                        String url = ((idc) characterStyle).getURL();
+                        if (url == null) {
+                            url = "";
+                        }
+                        String trim = url.trim();
+                        if (trim.startsWith("tel:")) {
+                            trim = trim.substring(4);
+                        }
+                        if (trim.length() > 204) {
+                            trim = trim.substring(0, 204).concat("…");
+                        }
+                        SpannableString spannableString3 = new SpannableString(trim);
+                        spannableString3.setSpan(characterStyle, 0, spannableString3.length(), 33);
+                        spannableString2 = spannableString3;
+                    } else {
+                        spannableString2 = spannableString;
+                    }
+                    mq7Var.h(cz9Var, L, t96Var, characterStyle, spannableString2);
+                    return;
+                }
+                return;
+            default:
+                TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = (TL_wallet.inputTonConnectOauthSession[]) obj5;
+                TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) obj4;
+                yx0 yx0Var = (yx0) obj3;
+                se seVar = (se) obj2;
+                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = (TL_wallet.inputTonConnectOauthSession) obj;
+                ((yx0[]) obj7)[0] = null;
+                yu7.a = null;
+                if (((boolean[]) obj6)[0]) {
+                    Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
+                    return;
+                }
+                inputtonconnectoauthsessionArr[0] = inputtonconnectoauthsession;
+                if (!tL_urlAuthResultRequest.request_write_access && !tL_urlAuthResultRequest.request_phone_number) {
+                    seVar.run();
+                    return;
+                }
+                yu7.a = yx0Var;
+                yx0Var.show();
+                return;
         }
-        zArr[0] = true;
-        this.b.a();
     }
 
-    @Override
-    public final void b() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        this.b.b();
-    }
-
-    public final void c() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        v4d v4dVar = this.b;
-        v4dVar.b.b(4, null, v4dVar.c);
-    }
-
-    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        v4d v4dVar = this.b;
-        z4d.x(v4dVar.a, v4dVar.b, v4dVar.c, widgetQueryType, v4dVar.d);
+    public l75(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.d = obj5;
+        this.g = obj6;
     }
 }

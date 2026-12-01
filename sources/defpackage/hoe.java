@@ -1,17 +1,55 @@
 package defpackage;
-public final class hoe implements cu7 {
-    public static final hoe a = new Object();
 
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)), 5)));
+import java.util.Arrays;
+public final class hoe extends xpe {
+    public final boolean a;
+
+    public hoe(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
+    public final int compareTo(Object obj) {
+        int i;
+        xpe xpeVar = (xpe) obj;
+        int zza = xpeVar.zza();
+        int c = xpe.c((byte) -32);
+        if (c != zza) {
+            return c - xpeVar.zza();
         }
-        throw new ClassCastException();
+        hoe hoeVar = (hoe) xpeVar;
+        int i2 = 21;
+        if (true != this.a) {
+            i = 20;
+        } else {
+            i = 21;
+        }
+        if (true != hoeVar.a) {
+            i2 = 20;
+        }
+        return i - i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && hoe.class == obj.getClass() && this.a == ((hoe) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(xpe.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        return xpe.c((byte) -32);
     }
 }

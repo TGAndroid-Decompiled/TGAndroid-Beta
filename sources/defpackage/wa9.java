@@ -1,41 +1,50 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class wa9 implements Runnable {
-    public final byte a;
-    public final RecyclerView b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class wa9 extends Drawable {
+    public final Paint a = new Paint(1);
+    public final View b;
+    final Path c;
+    public final RectF d;
+    public final qb9 e;
 
-    public wa9(RecyclerView recyclerView, byte b) {
-        this.a = b;
-        this.b = recyclerView;
+    public wa9(qb9 qb9Var, View view, Path path, RectF rectF) {
+        this.e = qb9Var;
+        this.b = view;
+        this.c = path;
+        this.d = rectF;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        RecyclerView recyclerView = this.b;
-        switch (b) {
-            case 0:
-                if (recyclerView.J && !recyclerView.isLayoutRequested()) {
-                    if (!recyclerView.H) {
-                        recyclerView.requestLayout();
-                        return;
-                    } else if (recyclerView.M) {
-                        recyclerView.L = true;
-                        return;
-                    } else {
-                        recyclerView.q();
-                        return;
-                    }
-                }
-                return;
-            default:
-                cb9 cb9Var = recyclerView.d0;
-                if (cb9Var != null) {
-                    cb9Var.m();
-                }
-                recyclerView.B0 = false;
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        canvas.clipPath(this.c);
+        int v0 = zsb.v0(zsb.d6, this.e.o2);
+        Paint paint = this.a;
+        paint.setColor(yn2.o(v0, paint.getAlpha()));
+        canvas.drawRect(this.d, paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

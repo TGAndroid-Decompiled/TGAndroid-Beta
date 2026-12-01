@@ -1,3 +1,3 @@
 package defpackage;
-public final class o2 extends fud {
+public final class o2 extends gvd {
 }

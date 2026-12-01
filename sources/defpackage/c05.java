@@ -1,60 +1,21 @@
 package defpackage;
 
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-public abstract class c05 extends Drawable {
-    public final Rect a = new Rect();
-    public d15 b = n05.f();
-    public int c = 255;
-    public float d;
-    public float e;
+import android.view.ViewGroup;
+public final class c05 extends tl {
+    public final d05 N;
 
-    public abstract void a();
-
-    public void b(Rect rect) {
-        rect.set(getBounds());
+    public c05(d05 d05Var, ViewGroup viewGroup, int i) {
+        super(i, viewGroup);
+        this.N = d05Var;
     }
-
-    public int c() {
-        return 0;
-    }
-
-    public int d() {
-        return 0;
-    }
-
-    public abstract boolean e();
-
-    public abstract void f(int i);
-
-    public abstract void g(d15 d15Var);
 
     @Override
-    public final int getAlpha() {
-        return this.c;
-    }
-
-    public final void i(float f, float f2) {
-        if (this.d == f && this.e == f2) {
-            return;
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.N;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
         }
-        this.d = f;
-        this.e = f2;
-        h();
-    }
-
-    public abstract boolean j();
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            f(i);
-        }
-    }
-
-    public abstract void updateColors();
-
-    public void h() {
     }
 }

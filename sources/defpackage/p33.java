@@ -1,22 +1,16 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class p33 extends c4 {
-    public static final Parcelable.Creator<p33> CREATOR = new h31((byte) 14);
-    public final Bundle a;
+import android.content.Context;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
+public interface p33 {
+    boolean isAvailableOnDevice();
 
-    public p33(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
+    void onCreateCredential(Context context, f23 f23Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u2f.r(parcel, 20293);
-        u2f.b(parcel, 1, this.a);
-        u2f.s(parcel, r);
-    }
+    void onGetCredential(Context context, ox4 ox4Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
+
+    void onGetCredential(Context context, tq8 tq8Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
+
+    void onPrepareCredential(ox4 ox4Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
 }

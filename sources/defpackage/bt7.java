@@ -1,45 +1,19 @@
 package defpackage;
+public final class bt7 implements Runnable {
+    public final byte a;
+    public final lt7 b;
+    public final long c;
+    public final int d;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
-public final class bt7 {
-    public boolean a;
-    public boolean b;
-    public int c;
-    public int d;
-    public TLRPC.Document e;
-    public String f;
-    public String g;
+    public bt7(lt7 lt7Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = lt7Var;
+        this.c = j;
+        this.d = i;
+    }
 
-    public final Uri a(int i) {
-        if (!TextUtils.isEmpty(this.g)) {
-            return Uri.fromFile(new File(this.g));
-        }
-        TLRPC.Document document = this.e;
-        if (document != null) {
-            String str = document.file_name_fixed;
-            String B = zc4.B(document);
-            if (B != null) {
-                String lowerCase = B.toLowerCase();
-                if (!str.endsWith(lowerCase)) {
-                    str = uv6.o(str, ".", lowerCase);
-                }
-                File file = new File(hl.E0(), str);
-                if (!file.exists()) {
-                    try {
-                        zc4.H(i);
-                        hl.E(zc4.J(this.e), file);
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
-                return Uri.fromFile(file);
-            }
-            return null;
-        }
-        return null;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bt7.run():void");
     }
 }

@@ -1,99 +1,121 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.Iterator;
-public class ll0 {
-    public final e15 a;
-    public final e15 b;
-    public final e15 c;
-    public int d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
+public final class ll0 extends Drawable {
+    public final kl0 b;
+    public Bitmap c;
+    public Canvas d;
     public int e;
-    public gc9 f;
-    public gc9 g;
-    public xmc h;
-    public ViewGroup i;
-    public n05 j;
-    public boolean k;
+    public float f;
+    public int g;
+    public int h;
+    public final Paint a = new Paint(2);
+    public int i = 255;
 
-    public ll0(e15 e15Var, e15 e15Var2, e15 e15Var3) {
-        this.a = e15Var;
-        this.b = e15Var2;
-        this.c = e15Var3;
+    public ll0(kl0 kl0Var) {
+        this.b = kl0Var;
     }
 
-    public final jl0 a(View view) {
-        return c(view, null, false);
+    public final void a() {
+        Bitmap bitmap = this.c;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.c = null;
+        }
     }
 
-    public final jl0 b(View view, bl0 bl0Var) {
-        return c(view, bl0Var, false);
-    }
-
-    public jl0 c(View view, bl0 bl0Var, boolean z) {
-        jl0 jl0Var;
-        e15 e15Var = this.c;
-        e15 e15Var2 = this.a;
-        e15 e15Var3 = this.b;
-        if (e15Var2 == e15Var3 && e15Var3 == e15Var) {
-            if (e15Var2 instanceof kl0) {
-                jl0Var = ((kl0) e15Var2).b();
-            } else {
-                jl0Var = new jl0(e15Var2, e15Var2, e15Var2);
-            }
+    public final void b(int i, int i2, float f, int i3) {
+        int i4 = i3 << 1;
+        int i5 = (int) ((i + i4) / f);
+        int i6 = (int) ((i2 + i4) / f);
+        Bitmap bitmap = this.c;
+        if (bitmap != null && bitmap.getWidth() == i5 && this.c.getHeight() == i6) {
+            this.c.eraseColor(0);
         } else {
-            jl0 jl0Var2 = new jl0(e15Var2, e15Var3, e15Var);
-            if (e15Var2 instanceof kl0) {
-                ((kl0) e15Var2).c(jl0Var2);
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
             }
-            if (e15Var3 != e15Var2 && (e15Var3 instanceof kl0)) {
-                ((kl0) e15Var3).c(jl0Var2);
-            }
-            if (e15Var != e15Var2 && e15Var != e15Var3 && (e15Var instanceof kl0)) {
-                ((kl0) e15Var).c(jl0Var2);
-            }
-            jl0Var = jl0Var2;
+            this.c = Bitmap.createBitmap(i5, i6, Bitmap.Config.ARGB_8888);
+            this.d = new Canvas(this.c);
         }
-        if (this.k && !jl0Var.Y) {
-            jl0Var.Y = true;
-            jl0Var.b0 = true;
-        }
-        jl0Var.q(bl0Var);
-        int i = this.d;
-        int i2 = this.e;
-        jl0Var.L = i;
-        jl0Var.M = i2;
-        gc9 gc9Var = this.g;
-        if (gc9Var != null && view != null) {
-            gc9Var.add(view);
-        }
-        n05 n05Var = this.j;
-        if (n05Var != null && view != null) {
-            n05Var.c.add(new m05(view, jl0Var));
-        }
-        if (this.h != null && this.i != null && view != null) {
-            this.h.d(view, this.i, new o(jl0Var, new WeakReference(view), (byte) 17), z);
-        }
-        gc9 gc9Var2 = this.f;
-        if (gc9Var2 != null) {
-            gc9Var2.add(jl0Var);
-        }
-        return jl0Var;
+        this.f = f;
+        this.e = i3;
+        this.d.save();
+        float f2 = i3 / f;
+        this.d.translate(f2, f2);
+        float f3 = 1.0f / f;
+        this.d.scale(f3, f3);
+        this.b.n(this.d, 255);
+        Utilities.stackBlurBitmap(this.c, (int) f2);
+        this.d.restore();
     }
 
-    public final void d() {
-        gc9 gc9Var = this.g;
-        if (gc9Var != null) {
-            Iterator it = gc9Var.iterator();
-            while (it.hasNext()) {
-                ((View) it.next()).invalidate();
+    @Override
+    public final void draw(Canvas canvas) {
+        int i = this.i;
+        kl0 kl0Var = this.b;
+        if (i == 255) {
+            canvas.save();
+            canvas.translate(this.g, this.h);
+            kl0Var.n(canvas, 255);
+            canvas.restore();
+        } else if (i != 0) {
+            double d = i / 255.0d;
+            double d2 = d / ((1.0d - d) * 6.0d);
+            double d3 = 1.0d + d2;
+            double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
+            int b = xye.b((int) (d2 * sqrt * 255.0d), 0, 255);
+            int b2 = xye.b((int) (sqrt * 255.0d), 0, 255);
+            if (b2 > 0 && this.c != null) {
+                Paint paint = this.a;
+                paint.setAlpha(b2);
+                canvas.save();
+                int i2 = this.g;
+                int i3 = this.e;
+                canvas.translate(i2 - i3, this.h - i3);
+                float f = this.f;
+                canvas.scale(f, f);
+                canvas.drawBitmap(this.c, 0.0f, 0.0f, paint);
+                canvas.restore();
+            }
+            if (b > 0) {
+                canvas.save();
+                canvas.translate(this.g, this.h);
+                kl0Var.n(canvas, b);
+                canvas.restore();
             }
         }
     }
 
-    public final void e(xmc xmcVar, ViewGroup viewGroup) {
-        this.h = xmcVar;
-        this.i = viewGroup;
+    @Override
+    public final int getAlpha() {
+        return this.i;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.i = i;
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        this.g = i;
+        this.h = i2;
+        super.setBounds(i, i2, i3, i4);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

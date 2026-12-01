@@ -1,196 +1,150 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.os.Trace;
-import java.util.ArrayDeque;
-public final class wp5 extends vg0 {
-    public final vj0 K;
-    public final ea3 L;
-    public final ArrayDeque M;
-    public boolean N;
-    public boolean O;
-    public vp5 P;
-    public long Q;
-    public long R;
-    public byte S;
-    public int T;
-    public np4 U;
-    public wj0 V;
-    public ea3 W;
-    public g74 X;
-    public Bitmap Y;
-    public boolean Z;
-    public td1 a0;
-    public td1 b0;
-    public int c0;
-    public boolean d0;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class wp5 implements Runnable {
+    public Thread a;
+    public final Object b = new Object();
+    public final vp5 c;
+    public boolean d;
+    public final hq5 e;
 
-    public wp5(vj0 vj0Var) {
-        super(4);
-        this.K = vj0Var;
-        this.L = new ea3(0, 0);
-        this.P = vp5.c;
-        this.M = new ArrayDeque();
-        this.R = -9223372036854775807L;
-        this.Q = -9223372036854775807L;
-        this.S = (byte) 0;
-        this.T = 1;
+    public wp5(hq5 hq5Var, vp5 vp5Var) {
+        this.e = hq5Var;
+        this.c = vp5Var;
     }
 
-    @Override
-    public final void B(long j, long j2) {
-        if (!this.O) {
-            if (this.U == null) {
-                ao4 ao4Var = this.c;
-                ao4Var.s();
-                ea3 ea3Var = this.L;
-                ea3Var.clear();
-                int A = A(ao4Var, ea3Var, 2);
-                if (A == -5) {
-                    np4 np4Var = (np4) ao4Var.c;
-                    np4Var.getClass();
-                    this.U = np4Var;
-                    this.d0 = true;
-                } else if (A == -4) {
-                    u0f.p(ea3Var.isEndOfStream());
-                    this.N = true;
-                    this.O = true;
-                    return;
+    public static Bitmap a(Bitmap bitmap, TLRPC.WallPaper wallPaper) {
+        int o;
+        int g;
+        if (wallPaper.pattern && wallPaper.settings != null) {
+            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
+            boolean z = true;
+            if (wallPaperSettings.second_background_color == 0) {
+                g = gl.V0(wallPaperSettings.background_color, false);
+                canvas.drawColor(yn2.o(wallPaper.settings.background_color, 255));
+            } else {
+                int i = wallPaperSettings.third_background_color;
+                int i2 = wallPaperSettings.background_color;
+                if (i == 0) {
+                    int o2 = yn2.o(i2, 255);
+                    int o3 = yn2.o(wallPaper.settings.second_background_color, 255);
+                    int x0 = gl.x0(o2, o3);
+                    GradientDrawable gradientDrawable = new GradientDrawable(ie0.c(wallPaper.settings.rotation), new int[]{o2, o3});
+                    gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                    gradientDrawable.draw(canvas);
+                    g = x0;
                 } else {
-                    return;
+                    int o4 = yn2.o(i2, 255);
+                    int o5 = yn2.o(wallPaper.settings.second_background_color, 255);
+                    int o6 = yn2.o(wallPaper.settings.third_background_color, 255);
+                    int i3 = wallPaper.settings.fourth_background_color;
+                    if (i3 == 0) {
+                        o = 0;
+                    } else {
+                        o = yn2.o(i3, 255);
+                    }
+                    g = sk7.g(o4, o5, o6, o);
+                    sk7 sk7Var = new sk7();
+                    sk7Var.n(true, o4, o5, o6, o);
+                    sk7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                    sk7Var.r(wallPaper.settings.intensity, bitmap);
+                    sk7Var.draw(canvas);
+                    z = false;
                 }
             }
-            if (this.V == null) {
-                M();
+            if (z) {
+                Paint paint = new Paint(2);
+                paint.setColorFilter(new PorterDuffColorFilter(g, PorterDuff.Mode.SRC_IN));
+                paint.setAlpha((int) ((wallPaper.settings.intensity / 100.0f) * 255.0f));
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
             }
-            try {
-                Trace.beginSection("drainAndFeedDecoder");
-                do {
-                } while (K(j));
-                do {
-                } while (L(j));
-                Trace.endSection();
-            } catch (io5 e) {
-                throw e(e, null, false, 4003);
+            return createBitmap;
+        }
+        TLRPC.WallPaperSettings wallPaperSettings2 = wallPaper.settings;
+        if (wallPaperSettings2 != null && wallPaperSettings2.blur) {
+            return Utilities.e(bitmap);
+        }
+        return bitmap;
+    }
+
+    public final void b(o69 o69Var, int i, int i2, boolean z, boolean z2) {
+        Bitmap.Config config;
+        Bitmap createBitmap;
+        Canvas canvas;
+        int i3;
+        BitmapDrawable bitmapDrawable;
+        if (z && z2) {
+            float f = i * 1.2f;
+            float f2 = i2 * 1.2f;
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
+            canvas = new Canvas(createBitmap);
+            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
+        } else {
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap(i, i2, config);
+            canvas = new Canvas(createBitmap);
+        }
+        o69Var.b();
+        Bitmap createBitmap2 = Bitmap.createBitmap(o69Var.b, o69Var.c, config);
+        if (z) {
+            i3 = o69Var.e[0] - 1;
+        } else {
+            i3 = 0;
+        }
+        o69Var.D0 = i3;
+        o69Var.a(createBitmap2);
+        o69Var.c();
+        canvas.save();
+        if (!z || !z2) {
+            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
+        }
+        Paint paint = new Paint(1);
+        paint.setFilterBitmap(true);
+        if (z && z2) {
+            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
+        } else {
+            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
+        }
+        o69Var.x(false);
+        createBitmap2.recycle();
+        c(bitmapDrawable);
+    }
+
+    public final void c(BitmapDrawable bitmapDrawable) {
+        gl.d3(new tj5(this, bitmapDrawable, (byte) 7));
+    }
+
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp5.d():void");
+    }
+
+    @Override
+    public final void run() {
+        try {
+            d();
+            synchronized (this.b) {
+                this.a = null;
+            }
+            Thread.interrupted();
+        } catch (Throwable th) {
+            synchronized (this.b) {
+                this.a = null;
+                Thread.interrupted();
+                throw th;
             }
         }
-    }
-
-    @Override
-    public final int G(np4 np4Var) {
-        return vj0.f(np4Var);
-    }
-
-    public final boolean K(long r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp5.K(long):boolean");
-    }
-
-    public final boolean L(long r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp5.L(long):boolean");
-    }
-
-    public final void M() {
-        if (!this.d0) {
-            return;
-        }
-        np4 np4Var = this.U;
-        np4Var.getClass();
-        int f = vj0.f(np4Var);
-        if (f != uv6.a(4, 0, 0, 0) && f != uv6.a(3, 0, 0, 0)) {
-            throw e(new Exception("Provided decoder factory can't create decoder for format."), this.U, false, 4005);
-        }
-        wj0 wj0Var = this.V;
-        if (wj0Var != null) {
-            wj0Var.release();
-        }
-        this.V = new wj0(this.K.a);
-        this.d0 = false;
-    }
-
-    public final void N() {
-        this.W = null;
-        this.S = (byte) 0;
-        this.R = -9223372036854775807L;
-        wj0 wj0Var = this.V;
-        if (wj0Var != null) {
-            wj0Var.release();
-            this.V = null;
-        }
-    }
-
-    @Override
-    public final void d(int i, Object obj) {
-        if (i == 15 || i != 23) {
-            return;
-        }
-        this.X = (g74) obj;
-    }
-
-    @Override
-    public final String l() {
-        return "ImageRenderer";
-    }
-
-    @Override
-    public final boolean n() {
-        return this.O;
-    }
-
-    @Override
-    public final boolean o() {
-        int i = this.T;
-        if (i != 3) {
-            if (i != 0 || !this.Z) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void q() {
-        this.U = null;
-        this.P = vp5.c;
-        this.M.clear();
-        N();
-    }
-
-    @Override
-    public final void r(boolean z, boolean z2) {
-        this.T = z2 ? 1 : 0;
-    }
-
-    @Override
-    public final void s(long j, boolean z, boolean z2) {
-        this.T = Math.min(this.T, 1);
-        this.O = false;
-        this.N = false;
-        this.Y = null;
-        this.a0 = null;
-        this.b0 = null;
-        this.Z = false;
-        this.W = null;
-        wj0 wj0Var = this.V;
-        if (wj0Var != null) {
-            wj0Var.flush();
-        }
-        this.M.clear();
-    }
-
-    @Override
-    public final void t() {
-        N();
-    }
-
-    @Override
-    public final void v() {
-        N();
-        this.T = Math.min(this.T, 1);
-    }
-
-    @Override
-    public final void y(defpackage.np4[] r5, long r6, long r8, defpackage.a27 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp5.y(np4[], long, long, a27):void");
     }
 }

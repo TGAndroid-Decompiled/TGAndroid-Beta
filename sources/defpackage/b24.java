@@ -1,60 +1,60 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.ColorFilter;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public interface b24 {
-    boolean A();
+public final class b24 extends f04 {
+    public final w34 g0;
 
-    long a();
+    public b24(w34 w34Var, Context context, vsb vsbVar, boolean z, o04 o04Var, boolean z2) {
+        super(context, vsbVar, true, false, true, z, 0, o04Var, zsb.v0(zsb.v6, vsbVar), z2);
+        this.g0 = w34Var;
+    }
 
-    boolean b();
+    @Override
+    public final boolean d() {
+        return this.g0.V0;
+    }
 
-    boolean c();
+    @Override
+    public final void e() {
+        w34 w34Var = this.g0;
+        ArrayList arrayList = w34Var.o1;
+        if (arrayList.size() > 0 && ((TLRPC.StickerSetCovered) arrayList.get(0)).set != null && fg7.s1(w34Var.d1).Z3.getLong("emoji_featured_hidden", 0L) != ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
+            yfc.h(yfc.t0);
+        }
+    }
 
-    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
+    @Override
+    public final boolean g(k24 k24Var) {
+        if (!k24Var.f && !this.g0.q1.contains(Long.valueOf(k24Var.b.id))) {
+            return false;
+        }
+        return true;
+    }
 
-    void e(Object obj, Object obj2);
+    @Override
+    public final ColorFilter getEmojiColorFilter() {
+        return this.g0.f2;
+    }
 
-    int f();
+    @Override
+    public final boolean h(int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b24.h(int):boolean");
+    }
 
-    void g(aac aacVar);
-
-    boolean h();
-
-    void i(TLRPC.StickerSetCovered stickerSetCovered);
-
-    void j(int i);
-
-    boolean k();
-
-    boolean l();
-
-    void m(String str);
-
-    void n();
-
-    float o();
-
-    void p();
-
-    void q(TLRPC.StickerSetCovered stickerSetCovered);
-
-    void r(int i);
-
-    void s(ArrayList arrayList);
-
-    void t();
-
-    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
-
-    void v();
-
-    void w(long j, TLRPC.Document document, String str, boolean z);
-
-    void x(View view, TLRPC.Document document, String str, Object obj, w67 w67Var, boolean z, int i);
-
-    void y(long j);
-
-    boolean z();
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            w34 w34Var = this.g0;
+            View view = w34Var.P;
+            if (view != null) {
+                view.setTranslationY(f);
+            }
+            w34Var.K.invalidate();
+        }
+    }
 }

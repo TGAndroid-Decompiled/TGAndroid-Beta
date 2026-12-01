@@ -1,40 +1,45 @@
 package defpackage;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public final class p88 implements e47 {
-    public final t98 a;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class p88 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+    public final byte a;
+    public final PeerConnection b;
+    public final MediaStream c;
 
-    public p88(t98 t98Var) {
-        this.a = t98Var;
+    public p88(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = mediaStream;
     }
 
     @Override
-    public final void B0(TLRPC.TL_document tL_document, String str, Object obj) {
-        t98 t98Var = this.a;
-        jj.X(t98Var.s2, t98Var.r1, 1, new ku0(this, tL_document, str, obj, (byte) 13));
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
     }
 
     @Override
-    public final void W0(int i, int i2, CharSequence charSequence, boolean z) {
-        this.a.R1.y1(i, i2, charSequence, z);
+    public final void run() {
+        byte b = this.a;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$removeStream$19(mediaStream);
+                return;
+            default:
+                peerConnection.lambda$dispose$47(mediaStream);
+                return;
+        }
     }
 
     @Override
-    public final void e1(String str) {
-        m88 m88Var = this.a.R1;
-        m88Var.a0();
-        m88Var.V0.d(str);
-    }
-
-    @Override
-    public final Paint.FontMetricsInt p0() {
-        return this.a.R1.getEditField().getPaint().getFontMetricsInt();
-    }
-
-    @Override
-    public final void v(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
-        t98 t98Var = this.a;
-        jj.X(t98Var.s2, t98Var.r1, 1, new l32(this, i, botInlineResult, z, (byte) 1));
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

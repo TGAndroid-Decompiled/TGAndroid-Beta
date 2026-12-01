@@ -1,16 +1,66 @@
 package defpackage;
 
-import android.media.MediaCodec;
-public final class q43 {
-    public final MediaCodec.CryptoInfo a;
-    public final MediaCodec.CryptoInfo.Pattern b = a3.b();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.BubbleActivity;
+public final class q43 extends View {
+    public final Paint a;
+    private final Path b;
+    public final RectF c;
+    public final Matrix d;
+    public final Matrix e;
+    public final Matrix f;
+    public final Matrix h;
+    public final Matrix n;
+    public final Matrix r;
+    public final r43 s;
 
-    public q43(MediaCodec.CryptoInfo cryptoInfo) {
-        this.a = cryptoInfo;
+    public q43(r43 r43Var, Context context) {
+        super(context);
+        this.s = r43Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = new Matrix();
+        this.e = new Matrix();
+        this.f = new Matrix();
+        this.h = new Matrix();
+        this.n = new Matrix();
+        this.r = new Matrix();
     }
 
-    public final void a(int i, int i2) {
-        this.b.set(i, i2);
-        this.a.setPattern(this.b);
+    private float getContainerHeight() {
+        float f;
+        if (!(getContext() instanceof BubbleActivity)) {
+            f = gl.m;
+        } else {
+            f = 0.0f;
+        }
+        return ((getHeight() - f) - this.s.f.E) - gl.M(32.0f);
+    }
+
+    private float getContainerWidth() {
+        return getWidth() - gl.M(32.0f);
+    }
+
+    public final void a(android.graphics.Matrix r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q43.a(android.graphics.Matrix, boolean):void");
+    }
+
+    public final void b(android.graphics.Canvas r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q43.b(android.graphics.Canvas, boolean):void");
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.s.y == null) {
+            return;
+        }
+        b(canvas, false);
     }
 }

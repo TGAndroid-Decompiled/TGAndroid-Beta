@@ -2,34 +2,46 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
-public final class x54 extends c4 {
-    public static final Parcelable.Creator<x54> CREATOR = new rid((byte) 12);
-    public String a;
-    public String b;
+import java.util.Locale;
+public enum x54 implements Parcelable {
+    NOT_SUPPORTED_ERR(9),
+    INVALID_STATE_ERR(11),
+    SECURITY_ERR(18),
+    NETWORK_ERR(19),
+    ABORT_ERR(20),
+    TIMEOUT_ERR(23),
+    ENCODING_ERR(27),
+    UNKNOWN_ERR(28),
+    CONSTRAINT_ERR(29),
+    DATA_ERR(30),
+    NOT_ALLOWED_ERR(35),
+    ATTESTATION_NOT_PRIVATE_ERR(36);
+    
+    public static final Parcelable.Creator<x54> CREATOR = new bqf((byte) 7);
+    public final byte a;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof x54) {
-            x54 x54Var = (x54) obj;
-            if (nze.a(this.a, x54Var.a) && nze.a(this.b, x54Var.b)) {
-                return true;
-            }
-        }
-        return false;
+    x54(int i) {
+        this.a = i;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public static x54 a(int i) {
+        x54[] values;
+        for (x54 x54Var : values()) {
+            if (i == x54Var.a) {
+                return x54Var;
+            }
+        }
+        Locale locale = Locale.US;
+        throw new Exception(nf4.o(i, "Error code ", " is not supported"));
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.l(parcel, 1, this.a);
-        u2f.l(parcel, 2, this.b);
-        u2f.s(parcel, r);
+        parcel.writeInt(this.a);
     }
 }

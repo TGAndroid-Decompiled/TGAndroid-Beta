@@ -1,32 +1,38 @@
 package defpackage;
 
+import android.os.Bundle;
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.util.LinkedHashMap;
 public abstract class b4f {
-    public static HashMap a(bd1 bd1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", c4f.e((String) bd1Var.a));
-        hashMap2.put("cvc", c4f.e((String) bd1Var.b));
-        hashMap2.put("exp_month", (Integer) bd1Var.m);
-        hashMap2.put("exp_year", (Integer) bd1Var.n);
-        hashMap2.put("name", c4f.e((String) bd1Var.c));
-        hashMap2.put("currency", c4f.e((String) bd1Var.l));
-        hashMap2.put("address_line1", c4f.e((String) bd1Var.d));
-        hashMap2.put("address_line2", c4f.e((String) bd1Var.e));
-        hashMap2.put("address_city", c4f.e((String) bd1Var.f));
-        hashMap2.put("address_zip", c4f.e((String) bd1Var.h));
-        hashMap2.put("address_state", c4f.e((String) bd1Var.g));
-        hashMap2.put("address_country", c4f.e((String) bd1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
+    public static ey9 a(Bundle bundle, Bundle bundle2) {
+        if (bundle == null) {
+            if (bundle2 == null) {
+                return new ey9();
             }
+            HashMap hashMap = new HashMap();
+            for (String str : bundle2.keySet()) {
+                str.getClass();
+                hashMap.put(str, bundle2.get(str));
+            }
+            return new ey9(hashMap);
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+        ClassLoader classLoader = ey9.class.getClassLoader();
+        classLoader.getClass();
+        bundle.setClassLoader(classLoader);
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
+        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
+        if (parcelableArrayList != null && parcelableArrayList2 != null && parcelableArrayList.size() == parcelableArrayList2.size()) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            int size = parcelableArrayList.size();
+            for (int i = 0; i < size; i++) {
+                Object obj = parcelableArrayList.get(i);
+                obj.getClass();
+                linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
+            }
+            return new ey9(linkedHashMap);
+        }
+        nmb.g("Invalid bundle passed as restored state");
+        return null;
     }
 }

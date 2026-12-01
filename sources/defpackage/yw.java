@@ -1,11 +1,7 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 public final class yw extends TL_iv.PageBlock {
-    public final ArrayList a = new ArrayList();
+    public TL_iv.pageBlockRelatedArticles a;
     public int b;
-    public int c;
-    public int d;
-    public int e;
 }

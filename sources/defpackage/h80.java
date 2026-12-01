@@ -1,18 +1,23 @@
 package defpackage;
-public final class h80 extends nz2 {
-    public final String a;
-    public final String b;
+public final class h80 {
+    public final int a;
+    public final long b;
 
-    public h80(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public h80(int i, long j) {
+        if (i != 0) {
+            this.a = i;
+            this.b = j;
+            return;
+        }
+        p5d.j("Null status");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof nz2) {
-                h80 h80Var = (h80) ((nz2) obj);
-                if (this.a.equals(h80Var.a) && this.b.equals(h80Var.b)) {
+            if (obj instanceof h80) {
+                h80 h80Var = (h80) obj;
+                if (vo8.c(this.a, h80Var.a) && this.b == h80Var.b) {
                     return true;
                 }
                 return false;
@@ -23,13 +28,33 @@ public final class h80 extends nz2 {
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        long j = this.b;
+        return ((vo8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
-        sb.append(this.a);
-        sb.append(", value=");
-        return b00.k(sb, this.b, "}");
+        String str;
+        StringBuilder sb = new StringBuilder("BackendResponse{status=");
+        int i = this.a;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        str = "null";
+                    } else {
+                        str = "INVALID_PAYLOAD";
+                    }
+                } else {
+                    str = "FATAL_ERROR";
+                }
+            } else {
+                str = "TRANSIENT_ERROR";
+            }
+        } else {
+            str = "OK";
+        }
+        sb.append(str);
+        sb.append(", nextRequestWaitMillis=");
+        return rw6.q(sb, this.b, "}");
     }
 }

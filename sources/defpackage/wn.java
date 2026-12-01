@@ -1,4 +1,3 @@
 package defpackage;
-public interface wn {
-    public static final vn g = new Object();
+public final class wn {
 }

@@ -1,91 +1,103 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.Display;
-import android.view.Gravity;
-import android.view.View;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-public class y47 {
-    public final Context a;
-    public final l47 b;
-    public final boolean c;
-    public final int d;
-    public View e;
-    public boolean g;
-    public e57 h;
-    public v47 i;
-    public w47 j;
-    public int f = 8388611;
-    public final w47 k = new w47(this);
+import org.telegram.tgnet.TLRPC;
+public final class y47 extends w84 {
+    public final mra X;
+    public final f57 Y;
 
-    public y47(Context context, l47 l47Var, View view, boolean z, int i, int i2) {
-        this.a = context;
-        this.b = l47Var;
-        this.e = view;
-        this.c = z;
-        this.d = i;
+    public y47(f57 f57Var) {
+        super(100, false);
+        this.Y = f57Var;
+        this.X = new Object();
     }
 
-    public final v47 a() {
-        v47 v47Var = this.i;
-        if (v47Var == null) {
-            Context context = this.a;
-            Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
-            Point point = new Point();
-            x47.a(defaultDisplay, point);
-            int min = Math.min(point.x, point.y);
-            int dimensionPixelSize = context.getResources().getDimensionPixelSize(2131165206);
-            Context context2 = this.a;
-            if (min >= dimensionPixelSize) {
-                v47Var = new hd1(context2, this.e, this.d, this.c);
+    @Override
+    public final mra B1(int i) {
+        f57 f57Var;
+        TLRPC.PhotoSize x;
+        float f;
+        v47 v47Var = this.Y.f;
+        mra mraVar = this.X;
+        int i2 = 0;
+        mraVar.c = false;
+        if (i == 0) {
+            mraVar.a = this.m;
+            mraVar.b = f57Var.e.h;
+            mraVar.c = true;
+            return mraVar;
+        }
+        int i3 = i - 1;
+        if (v47Var.I() == null && v47Var.V == null) {
+            i = i3;
+        }
+        mraVar.a = 0.0f;
+        mraVar.b = 0.0f;
+        Object J = v47Var.J(i);
+        if (J instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) J;
+            TLRPC.Document document = botInlineResult.document;
+            if (document != null) {
+                TLRPC.PhotoSize x2 = ud4.x(document.thumbs, 90, false, null, false);
+                float f2 = 100.0f;
+                if (x2 != null) {
+                    f = x2.w;
+                } else {
+                    f = 100.0f;
+                }
+                mraVar.a = f;
+                if (x2 != null) {
+                    f2 = x2.h;
+                }
+                mraVar.b = f2;
+                while (i2 < botInlineResult.document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute = botInlineResult.document.attributes.get(i2);
+                    if (!(documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2++;
+                    } else {
+                        mraVar.a = documentAttribute.w;
+                        mraVar.b = documentAttribute.h;
+                        return mraVar;
+                    }
+                }
+            } else if (botInlineResult.content != null) {
+                while (i2 < botInlineResult.content.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = botInlineResult.content.attributes.get(i2);
+                    if (!(documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2++;
+                    } else {
+                        mraVar.a = documentAttribute2.w;
+                        mraVar.b = documentAttribute2.h;
+                        return mraVar;
+                    }
+                }
+            } else if (botInlineResult.thumb != null) {
+                while (i2 < botInlineResult.thumb.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute3 = botInlineResult.thumb.attributes.get(i2);
+                    if (!(documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2++;
+                    } else {
+                        mraVar.a = documentAttribute3.w;
+                        mraVar.b = documentAttribute3.h;
+                        return mraVar;
+                    }
+                }
             } else {
-                v47Var = new pua(context2, this.b, this.e, this.d, this.c);
+                TLRPC.Photo photo = botInlineResult.photo;
+                if (photo != null && (x = ud4.x(photo.sizes, gl.Z0(false), false, null, false)) != null) {
+                    mraVar.a = x.w;
+                    mraVar.b = x.h;
+                }
             }
-            v47Var.l(this.b);
-            v47Var.r(this.k);
-            v47Var.n(this.e);
-            v47Var.h(this.h);
-            v47Var.o(this.g);
-            v47Var.p(this.f);
-            this.i = v47Var;
         }
-        return v47Var;
+        return mraVar;
     }
 
-    public final boolean b() {
-        v47 v47Var = this.i;
-        if (v47Var != null && v47Var.a()) {
-            return true;
+    @Override
+    public final int z() {
+        v47 v47Var = this.Y.f;
+        if (v47Var.I() == null && v47Var.V == null) {
+            return A();
         }
-        return false;
-    }
-
-    public void c() {
-        this.i = null;
-        w47 w47Var = this.j;
-        if (w47Var != null) {
-            w47Var.onDismiss();
-        }
-    }
-
-    public final void d(int i, int i2, boolean z, boolean z2) {
-        v47 a = a();
-        a.s(z2);
-        if (z) {
-            int i3 = this.f;
-            View view = this.e;
-            WeakHashMap weakHashMap = hlc.a;
-            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
-                i -= this.e.getWidth();
-            }
-            a.q(i);
-            a.t(i2);
-            int i4 = (int) ((this.a.getResources().getDisplayMetrics().density * 48.0f) / 2.0f);
-            a.a = new Rect(i - i4, i2 - i4, i + i4, i2 + i4);
-        }
-        a.g();
+        return A() - 1;
     }
 }

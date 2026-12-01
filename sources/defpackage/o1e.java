@@ -1,32 +1,17 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class o1e {
-    public final sef a;
-    public final Boolean b;
-    public final tlf c;
-
-    public o1e(jwd jwdVar) {
-        this.a = (sef) jwdVar.b;
-        this.b = (Boolean) jwdVar.c;
-        this.c = (tlf) jwdVar.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+public abstract class o1e {
+    public static final boolean a(char c, char c2, boolean z) {
+        if (c == c2) {
             return true;
         }
-        if (!(obj instanceof o1e)) {
+        if (!z) {
             return false;
         }
-        o1e o1eVar = (o1e) obj;
-        if (nze.a(this.a, o1eVar.a) && nze.a(this.b, o1eVar.b) && nze.a(null, null) && nze.a(this.c, o1eVar.c)) {
+        char upperCase = Character.toUpperCase(c);
+        char upperCase2 = Character.toUpperCase(c2);
+        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
             return true;
         }
         return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

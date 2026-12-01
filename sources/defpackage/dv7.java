@@ -1,3 +1,3 @@
 package defpackage;
-public interface dv7 {
+public interface dv7 extends t44 {
 }

@@ -1,21 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class k9b implements RequestDelegate {
-    public final long a;
-    public final ngc b;
-    public final z9b c;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class k9b extends FrameLayout implements ssb {
+    public vsb a;
+    public ShapeDrawable b;
+    public View c;
 
-    public k9b(z9b z9bVar, long j, ngc ngcVar) {
-        this.c = z9bVar;
-        this.a = j;
-        this.b = ngcVar;
+    @Override
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                zsb.A1(zsb.p1(0.12f, zsb.v0(zsb.Ef, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        hl.d3(new n49(this, tLObject, this.a, this.b, (byte) 12));
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

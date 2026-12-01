@@ -1,157 +1,121 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.PixelCopy;
+import android.view.Surface;
+import android.view.SurfaceView;
 import android.view.View;
-import android.widget.TextView;
-public final class pn6 extends TextView {
-    public final Matrix a;
-    public LinearGradient b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public long h;
-    public final hb6 n;
-    public boolean r;
-    public int s;
+import android.view.ViewGroup;
+public final class pn6 {
+    public final Runnable a;
+    public SurfaceView d;
+    public Bitmap e;
+    public Bitmap f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public final Handler b = new Handler(Looper.getMainLooper());
+    public final Paint c = new Paint(2);
+    public final ht4 m = new ht4(this, (byte) 1);
+    public final f96 n = new f96(this, (byte) 16);
 
-    public pn6(Context context) {
-        super(context);
-        this.a = new Matrix();
-        this.n = new hb6(this, (byte) 14);
+    public pn6(Runnable runnable) {
+        this.a = runnable;
     }
 
-    public final void a() {
-        float min = Math.min(hl.M(10.0f) / this.c, 0.49f);
-        int currentTextColor = getCurrentTextColor();
-        int i = 1048575 & currentTextColor;
-        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
-        if (this.d) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
+    public static View b(View view, Class cls) {
+        if (cls.isInstance(view)) {
+            return (View) cls.cast(view);
         }
-        this.b.setLocalMatrix(this.a);
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        boolean z;
-        long j;
-        boolean z2;
-        int measuredWidth = getMeasuredWidth();
-        int M = hl.M(40.0f);
-        float f2 = this.f;
-        float f3 = measuredWidth;
-        if (f2 < f3) {
-            f = xxe.a(f2 / hl.M(10.0f), 0.0f, 1.0f);
-        } else {
-            f = 0.0f;
-        }
-        Matrix matrix = this.a;
-        matrix.reset();
-        float f4 = this.c;
-        matrix.postScale(se4.A(1.0f, f, hl.M(10.0f) / f4, 1.0f), 1.0f, f4, 0.0f);
-        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
-        matrix.postTranslate(this.f, 0.0f);
-        this.b.setLocalMatrix(matrix);
-        canvas.save();
-        canvas.translate(-this.f, 0.0f);
-        super.onDraw(canvas);
-        canvas.restore();
-        if (measuredWidth > 0) {
-            float f5 = this.f;
-            if (f5 > 0.0f && f5 + getWidth() > f3 && this.d && this.e) {
-                float f6 = -this.f;
-                float f7 = M;
-                matrix.postTranslate(f6 - ((f6 + f3) + f7), 0.0f);
-                this.b.setLocalMatrix(matrix);
-                canvas.save();
-                canvas.translate((-this.f) + f3 + f7, 0.0f);
-                super.onDraw(canvas);
-                canvas.restore();
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                View b = b(viewGroup.getChildAt(i), cls);
+                if (b != null) {
+                    return b;
+                }
             }
+            return null;
         }
-        if (this.f < 1.0E-4d) {
-            z = true;
-        } else {
-            z = false;
+        return null;
+    }
+
+    public final void a(Canvas canvas, RectF rectF, float f) {
+        Bitmap bitmap = this.e;
+        if (bitmap != null && !bitmap.isRecycled() && f > 0.0f) {
+            Paint paint = this.c;
+            paint.setAlpha((int) (Math.min(1.0f, f) * 255.0f));
+            canvas.drawBitmap(bitmap, (Rect) null, rectF, paint);
         }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j2 = this.h;
-        if (j2 != 0 && !z) {
-            j = Math.min(uptimeMillis - j2, 120L);
-        } else {
-            j = 16;
+    }
+
+    public final void c() {
+        this.l = SystemClock.uptimeMillis() + 1500;
+        if (this.k) {
+            this.b.removeCallbacks(this.n);
+            this.k = false;
         }
-        this.h = uptimeMillis;
-        boolean z3 = this.d;
-        hb6 hb6Var = this.n;
-        if ((z3 && this.e) || !z) {
-            float B = b00.B((float) j, 1000.0f, hl.M(60.0f), this.f);
-            this.f = B;
-            if (B > measuredWidth + M) {
-                hl.r(hb6Var);
-                this.r = false;
-                this.e = false;
-                this.f = 0.0f;
+        d();
+    }
+
+    public final void d() {
+        if (this.g && !this.i && this.d != null && !this.j && !this.k) {
+            if (SystemClock.uptimeMillis() < this.l) {
+                this.j = true;
+                Choreographer.getInstance().postFrameCallback(this.m);
+                return;
             }
-            invalidate();
-        }
-        if (this.d && !this.e && !(z2 = this.r) && !z2) {
-            this.r = true;
-            hl.e3(hb6Var, 1500L);
+            this.k = true;
+            this.b.postDelayed(this.n, 400L);
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z = false;
-        super.onMeasure(0, i2);
-        this.c = View.MeasureSpec.getSize(i);
-        if (getMeasuredWidth() > this.c - this.s) {
-            z = true;
+    public final void e() {
+        Surface surface;
+        if (this.g && !this.i) {
+            if (!this.h) {
+                SurfaceView surfaceView = this.d;
+                if (Build.VERSION.SDK_INT >= 24 && surfaceView != null && surfaceView.isAttachedToWindow() && surfaceView.getWidth() > 0 && surfaceView.getHeight() > 0 && (surface = surfaceView.getHolder().getSurface()) != null && surface.isValid()) {
+                    int max = Math.max(1, surfaceView.getWidth() / 4);
+                    int max2 = Math.max(1, surfaceView.getHeight() / 4);
+                    Bitmap bitmap = this.f;
+                    if (bitmap == null || bitmap.getWidth() != max || this.f.getHeight() != max2) {
+                        this.f = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+                    }
+                    Bitmap bitmap2 = this.f;
+                    this.h = true;
+                    try {
+                        PixelCopy.request(surfaceView, bitmap2, new ok(this, bitmap2, (byte) 2), this.b);
+                    } catch (Exception e) {
+                        this.h = false;
+                        zd4.g(e, true);
+                    }
+                }
+            }
+            d();
         }
-        this.d = z;
-        a();
     }
 
-    public void setCustomPaddingRight(int i) {
-        boolean z;
-        this.s = i;
-        if (getMeasuredWidth() > this.c - this.s) {
-            z = true;
-        } else {
-            z = false;
+    public final void f() {
+        if (this.j) {
+            Choreographer.getInstance().removeFrameCallback(this.m);
+            this.j = false;
         }
-        this.d = z;
-        if (z) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
+        if (this.k) {
+            this.b.removeCallbacks(this.n);
+            this.k = false;
         }
-        invalidate();
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        hl.r(this.n);
-        this.r = false;
-        this.e = false;
-        this.f = 0.0f;
-    }
-
-    @Override
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        a();
     }
 }

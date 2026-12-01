@@ -1,15 +1,35 @@
 package defpackage;
-public final class y68 implements ngc {
-    public final byte a;
-    public final z68 b;
 
-    public y68(z68 z68Var, byte b) {
-        this.a = b;
-        this.b = z68Var;
+import android.os.AsyncTask;
+import org.telegram.ui.p;
+public final class y68 extends AsyncTask {
+    public final nd1 a;
+    public final p b;
+
+    public y68(p pVar, nd1 nd1Var) {
+        this.b = pVar;
+        this.a = nd1Var;
     }
 
     @Override
-    public final void a(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y68.a(java.lang.Object):void");
+    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y68.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        p pVar = this.b;
+        if (pVar.R0) {
+            return;
+        }
+        if (str == null) {
+            ij.t0(ue6.M0(2131747123, null), pVar);
+        } else {
+            pVar.x0 = str;
+            pVar.h0();
+        }
+        pVar.M0(true, false);
+        pVar.I0(false);
     }
 }

@@ -1,31 +1,62 @@
 package defpackage;
 
 import android.content.DialogInterface;
-public final class df implements DialogInterface.OnShowListener {
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class df implements DialogInterface.OnCancelListener {
     public final byte a;
-    public final ij b;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public df(ij ijVar, byte b) {
-        this.a = b;
-        this.b = ijVar;
+    public df(int i, int[] iArr, tj5 tj5Var) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = iArr;
+        this.d = tj5Var;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
+    public final void onCancel(DialogInterface dialogInterface) {
+        int[] iArr;
         byte b = this.a;
-        ij ijVar = this.b;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                ijVar.requestFocus();
-                hl.F3(ijVar);
+                vm1 vm1Var = (vm1) obj;
+                for (int i2 : (int[]) obj2) {
+                    if (i2 != 0) {
+                        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
+                    }
+                }
+                if (vm1Var != null) {
+                    vm1Var.run();
+                    return;
+                }
                 return;
             case 1:
-                ijVar.requestFocus();
-                hl.F3(ijVar);
+                tj5 tj5Var = (tj5) obj;
+                String str = LaunchActivity.C1;
+                ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
+                if (tj5Var != null) {
+                    tj5Var.run();
+                    return;
+                }
                 return;
             default:
-                hl.d3(new c1(ijVar, (byte) 10));
+                ((fg7) obj2).getConnectionsManager().cancelRequest(i, true);
+                ((e) obj).setVisibleDialog(null);
                 return;
         }
+    }
+
+    public df(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

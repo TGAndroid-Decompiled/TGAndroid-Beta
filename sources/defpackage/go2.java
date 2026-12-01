@@ -1,40 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class go2 extends FrameLayout implements qrb {
-    public final de0 a;
+import j$.util.Objects;
+public final class go2 extends wo5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-    public go2(Context context) {
-        super(context);
-        de0 de0Var = new de0(context);
-        this.a = de0Var;
-        de0Var.setRoundRadius(hl.M(20.0f));
-        addView(de0Var, rwe.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+    public go2(String str, String str2, String str3) {
+        super("COMM");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && go2.class == obj.getClass()) {
+                go2 go2Var = (go2) obj;
+                if (this.c.equals(go2Var.c) && this.b.equals(go2Var.b) && Objects.equals(this.d, go2Var.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int j = et2.j(et2.j(527, 31, this.b), 31, this.c);
+        String str = this.d;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return j + i;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = xrb.R0;
-        de0 de0Var = this.a;
-        or3.a(canvas, drawable, (de0Var.getWidth() / 2.0f) + de0Var.getLeft(), (de0Var.getHeight() / 2.0f) + de0Var.getTop(), de0Var.getHeight());
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(136.0f), 1073741824));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override
-    public final void updateColors() {
+    public final String toString() {
+        return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
     }
 }

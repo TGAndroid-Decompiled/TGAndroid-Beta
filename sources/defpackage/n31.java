@@ -1,65 +1,17 @@
 package defpackage;
-public final class n31 implements v5c {
+public enum n31 {
+    SAVED_TO_DOWNLOADS(2131624053, 2, "Box", "Arrow"),
+    SAVED_TO_GALLERY(2131624056, 0, "Box", "Arrow", "Mask", "Arrow 2", "Splash"),
+    SAVED_TO_MUSIC(2131624058, 2, "Box", "Arrow"),
+    SAVED_TO_GIFS(2131624057, 0, "gif");
+    
     public final int a;
-    public final np4 b;
-    public final cp3 c = new cp3();
-    public np4 d;
-    public v5c e;
-    public long f;
+    public final String[] b;
+    public final byte c;
 
-    public n31(int i, int i2, np4 np4Var) {
-        this.a = i2;
-        this.b = np4Var;
-    }
-
-    @Override
-    public final void a(long j, int i, int i2, int i3, u5c u5cVar) {
-        long j2 = this.f;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            this.e = this.c;
-        }
-        v5c v5cVar = this.e;
-        String str = egc.a;
-        v5cVar.a(j, i, i2, i3, u5cVar);
-    }
-
-    @Override
-    public final void b(i18 i18Var, int i, int i2) {
-        v5c v5cVar = this.e;
-        String str = egc.a;
-        v5cVar.e(i, i18Var);
-    }
-
-    @Override
-    public final int c(l73 l73Var, int i, boolean z) {
-        v5c v5cVar = this.e;
-        String str = egc.a;
-        return v5cVar.f(l73Var, i, z);
-    }
-
-    @Override
-    public final void e(int i, i18 i18Var) {
-        irb.b(this, i18Var, i);
-    }
-
-    @Override
-    public final int f(l73 l73Var, int i, boolean z) {
-        return c(l73Var, i, z);
-    }
-
-    @Override
-    public final void g(np4 np4Var) {
-        np4 np4Var2 = this.b;
-        if (np4Var2 != null) {
-            np4Var = np4Var.d(np4Var2);
-        }
-        this.d = np4Var;
-        v5c v5cVar = this.e;
-        String str = egc.a;
-        v5cVar.g(np4Var);
-    }
-
-    @Override
-    public final void d(long j) {
+    n31(int i, int i2, String... strArr) {
+        this.a = i;
+        this.c = i2;
+        this.b = strArr;
     }
 }

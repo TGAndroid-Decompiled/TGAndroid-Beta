@@ -1,78 +1,68 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class g0e extends AbstractCollection implements Serializable {
-    public static final Object[] a = new Object[0];
-
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+import sun.misc.Unsafe;
+public abstract class g0e {
+    public static ze3 a(yy2 yy2Var, gu4 gu4Var) {
+        ?? c2Var = new c2(mje.b(yy2Var, c44.a), true);
+        c2Var.R(bz2.a, c2Var, gu4Var);
+        return c2Var;
     }
 
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
+    public static pva b(yy2 yy2Var, gu4 gu4Var) {
+        ?? c2Var = new c2(mje.b(yy2Var, c44.a), true);
+        c2Var.R(bz2.a, c2Var, gu4Var);
+        return c2Var;
     }
 
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public abstract int i();
-
-    public int j() {
-        return 0;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public abstract Object[] l();
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] l = l();
-            if (l == null) {
-                objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size);
-            } else {
-                return Arrays.copyOfRange(l, j(), i(), objArr.getClass());
-            }
-        } else if (length > size) {
-            objArr[size] = null;
+    public static final Object c(qy2 qy2Var, gu4 gu4Var, dy2 dy2Var) {
+        qy2 a;
+        Unsafe unsafe;
+        long j;
+        qy2 context = dy2Var.getContext();
+        if (!((Boolean) qy2Var.fold(Boolean.FALSE, new ao2((byte) 2))).booleanValue()) {
+            a = context.plus(qy2Var);
+        } else {
+            a = mje.a(context, qy2Var, false);
         }
-        h(objArr);
-        return objArr;
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return toArray(a);
+        bwe.a(a);
+        if (a == context) {
+            zy9 zy9Var = new zy9(dy2Var, a);
+            return s7f.a(zy9Var, zy9Var, gu4Var);
+        }
+        tk2 tk2Var = tk2.b;
+        if (uu5.a(a.get(tk2Var), context.get(tk2Var))) {
+            ydc ydcVar = new ydc(dy2Var, a);
+            qy2 qy2Var2 = ydcVar.d;
+            Object c = tnd.c(qy2Var2, null);
+            try {
+                return s7f.a(ydcVar, ydcVar, gu4Var);
+            } finally {
+                tnd.a(qy2Var2, c);
+            }
+        }
+        zy9 zy9Var2 = new zy9(dy2Var, a);
+        try {
+            rcc.c(pve.a(((ag0) gu4Var).create(zy9Var2, zy9Var2)), gec.a);
+            do {
+                unsafe = dx.a;
+                j = fq3.f;
+                int intVolatile = unsafe.getIntVolatile(zy9Var2, j);
+                if (intVolatile != 0) {
+                    if (intVolatile == 2) {
+                        Object a2 = skd.a(zy9Var2.v());
+                        if (a2 instanceof br2) {
+                            throw ((br2) a2).a;
+                        }
+                        return a2;
+                    }
+                    nmb.g("Already suspended");
+                    return null;
+                }
+            } while (!unsafe.compareAndSwapInt(zy9Var2, j, 0, 1));
+            return zy2.a;
+        } catch (Throwable th) {
+            zy9Var2.resumeWith(new yi9(th));
+            throw th;
+        }
     }
 }

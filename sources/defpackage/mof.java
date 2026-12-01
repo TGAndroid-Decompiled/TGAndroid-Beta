@@ -1,31 +1,55 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class mof extends c4 {
-    public static final Parcelable.Creator<mof> CREATOR = new cpf((byte) 4);
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+public final class mof implements exd {
+    public final WeakReference a;
+    public final ymf b = new ymf(this);
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mof)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.FALSE});
-    }
-
-    public final String toString() {
-        return "DevicePublicKeyExtension{devicePublicKey=false}";
+    public mof(mhf mhfVar) {
+        this.a = new WeakReference(mhfVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u2f.r(parcel, 20293);
-        u2f.q(parcel, 1, 4);
-        parcel.writeInt(0);
-        u2f.s(parcel, r);
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        mhf mhfVar = (mhf) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && mhfVar != null) {
+            mhfVar.a = null;
+            mhfVar.b = null;
+            mhfVar.c.i(null);
+            return true;
+        }
+        return cancel;
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.a instanceof m3e;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

@@ -1,33 +1,66 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class oz0 {
-    public final long a;
-    public int b;
-    public mz0 c;
-    public mz0 d;
-    public int e;
-    public long f;
-    public boolean g;
-    public byte[] h;
-    public int i;
-    public int j;
-    public final LinkedHashMap k = new LinkedHashMap();
-    public long l;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public abstract class oz0 extends FrameLayout {
+    public final byte a;
+    public final ImageView b;
+    public final ImageView c;
+    public final nz0 d;
 
-    public oz0(long j) {
-        this.a = j;
+    public oz0(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, rxe.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        nz0 nz0Var = new nz0(context, true, null, (byte) 0);
+        this.d = nz0Var;
+        nz0Var.setReportChanges(true);
+        nz0Var.setDelegate(new xl6(this, (byte) 12));
+        nz0Var.setImportantForAccessibility(2);
+        addView(nz0Var, rxe.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        addView(imageView2, rxe.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        imageView.setImageResource(2131232083);
+        imageView2.setImageResource(2131232082);
+        this.a = (byte) 48;
     }
 
-    public final boolean a() {
-        if (this.h != null) {
-            for (wz0 wz0Var : this.k.values()) {
-                if (wz0Var.i == null) {
-                    return false;
-                }
-            }
-            return true;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = zsb.m6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        xtb.s(this.b, i, null, mode);
+        xtb.s(this.c, i, null, mode);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(this.a), 1073741824));
+    }
+
+    @Override
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (!super.performAccessibilityAction(i, bundle) && !this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
+            return false;
         }
-        return false;
+        return true;
+    }
+
+    public void setProgress(float f) {
+        this.d.setProgress(f);
     }
 }

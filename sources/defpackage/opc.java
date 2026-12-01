@@ -1,39 +1,51 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class opc implements RequestDelegate {
-    public final byte a;
-    public final VoIPService b;
-    public final long c;
-    public final HashSet d;
-    public final AtomicInteger e;
-    public final int f;
-    public final String g;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class opc extends View {
+    public final Paint a;
+    public final sc0 b;
+    public ppb c;
 
-    public opc(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = j;
-        this.d = hashSet;
-        this.e = atomicInteger;
-        this.f = i;
-        this.g = str;
+    public opc(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-14538189);
+        sc0 sc0Var = new sc0(this, false);
+        this.b = sc0Var;
+        sc0Var.p = gl.M(100.0f);
+        sc0Var.o = gl.M(30.0f);
+        sc0Var.x = false;
+        sc0Var.s = gl.M(24.0f);
+        sc0Var.h(gl.M(18.0f));
+        sc0Var.t = 0.58f;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
-                return;
-            default:
-                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            return;
         }
+        sc0 sc0Var = this.b;
+        float c = sc0Var.c() + gl.M(4.0f) + gl.M(7.0f) + this.c.c + gl.M(13.0f);
+        RectF rectF = gl.P;
+        rectF.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
+        float M = gl.M(30.0f) / 2.0f;
+        canvas.drawRoundRect(rectF, M, M, this.a);
+        canvas.save();
+        canvas.translate(rectF.left + gl.M(4.0f), 0.0f);
+        sc0Var.g(canvas);
+        canvas.translate(sc0Var.A + gl.M(7.0f), 0.0f);
+        this.c.c(0.0f, M, 1.0f, -1, canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(30.0f));
     }
 }

@@ -1,18 +1,24 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class gy5 extends FrameLayout {
-    public View a;
-    public TextView b;
+import java.util.concurrent.CancellationException;
+public interface gy5 extends oy2 {
+    zh2 attachChild(ci2 ci2Var);
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(80.0f), 1073741824));
-    }
+    void cancel(CancellationException cancellationException);
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
+    CancellationException getCancellationException();
+
+    zca getChildren();
+
+    kq3 invokeOnCompletion(st4 st4Var);
+
+    kq3 invokeOnCompletion(boolean z, boolean z2, st4 st4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(dy2 dy2Var);
+
+    boolean start();
 }

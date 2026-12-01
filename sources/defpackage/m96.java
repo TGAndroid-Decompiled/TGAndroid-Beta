@@ -1,8 +1,11 @@
 package defpackage;
-public final class m96 extends eg6 {
-    public final byte d;
+public final class m96 extends em6 {
+    public String g;
+    public String h;
+    public String i;
 
-    public m96(int i) {
-        this.d = i;
+    @Override
+    public final void a(yvd yvdVar) {
+        yvdVar.v(this);
     }
 }

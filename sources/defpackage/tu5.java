@@ -1,32 +1,22 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class tu5 extends ClickableSpan {
-    public final nx0[] a;
-    public final TLRPC.TL_chatInviteImporter b;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+public final class tu5 extends AbstractOwnableSynchronizer implements Runnable {
+    public final gbc a;
 
-    public tu5(nx0[] nx0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
-        this.a = nx0VarArr;
-        this.b = tL_chatInviteImporter;
+    public tu5(gbc gbcVar) {
+        this.a = gbcVar;
+    }
+
+    public final void a(Thread thread) {
+        setExclusiveOwnerThread(thread);
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 
     @Override
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            S.presentFragment(ProfileActivity.P2(this.b.user_id));
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    public final void run() {
     }
 }

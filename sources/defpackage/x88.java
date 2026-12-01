@@ -1,29 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-public final class x88 extends scb {
-    public final jgb I;
-    public final t98 J;
+import org.webrtc.AudioTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.VideoTrack;
+public final class x88 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final long b;
+    public final String c;
 
-    public x88(t98 t98Var, Context context, z88 z88Var, j63 j63Var, jgb jgbVar) {
-        super(context, z88Var, j63Var);
-        this.J = t98Var;
-        this.I = jgbVar;
+    public x88(long j, String str, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = str;
     }
 
     @Override
-    public final void b(boolean z) {
-        p98 p98Var = this.J.G1;
-        if (p98Var != null) {
-            jgb jgbVar = ((agb) p98Var).d;
-            jgbVar.i1 = z;
-            jgbVar.U();
+    public final Object call(long j) {
+        AudioTrack lambda$createAudioTrack$6;
+        VideoTrack lambda$createVideoTrack$3;
+        switch (this.a) {
+            case 0:
+                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
+                return lambda$createAudioTrack$6;
+            default:
+                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
+                return lambda$createVideoTrack$3;
         }
-    }
-
-    @Override
-    public final Bitmap getPlayingBitmap() {
-        return this.J.getPlayingBitmap();
     }
 }

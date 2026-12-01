@@ -1,30 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class pu9 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final vu9 b;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_phone;
+public final class pu9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final tu9 a;
 
-    public pu9(vu9 vu9Var, byte b) {
-        this.a = b;
-        this.b = vu9Var;
+    public pu9(tu9 tu9Var) {
+        this.a = tu9Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vu9 vu9Var = this.b;
-        switch (b) {
-            case 0:
-                vu9Var.Y = null;
-                return;
-            case 1:
-                vu9Var.V = null;
-                return;
-            default:
-                vu9Var.p0 = null;
-                return;
+    public final void run(long j, int[] iArr) {
+        tu9 tu9Var = this.a;
+        if (tu9Var.P == null) {
+            return;
         }
+        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
+        getgroupparticipants.call = tu9Var.f;
+        getgroupparticipants.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = nf4.g(iArr[i], i, 1, getgroupparticipants.sources);
+        }
+        ConnectionsManager.getInstance(tu9Var.e).sendRequest(getgroupparticipants, new zb7(tu9Var, iArr, j, (byte) 15));
+    }
+
+    @Override
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

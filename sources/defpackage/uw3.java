@@ -1,12 +1,11 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public abstract class uw3 extends FrameLayout {
-    public int a;
+import android.graphics.drawable.Drawable;
+public abstract class uw3 extends Drawable {
+    public boolean a = false;
+    public int b = 268435456;
 
-    public abstract void a(int i);
+    public abstract boolean a();
 
-    public abstract float b();
-
-    public abstract void c();
+    public abstract void b();
 }

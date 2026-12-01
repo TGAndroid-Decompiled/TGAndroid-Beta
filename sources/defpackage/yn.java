@@ -1,30 +1,12 @@
 package defpackage;
-
-import android.window.BackEvent;
 public final class yn {
-    public static final yn a = new Object();
+    public final ru5 a;
+    public final wn b;
+    public final String c;
 
-    public final BackEvent a(float f, float f2, float f3, int i) {
-        return new BackEvent(f, f2, f3, i);
-    }
-
-    public final float b(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getProgress();
-    }
-
-    public final int c(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getSwipeEdge();
-    }
-
-    public final float d(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchX();
-    }
-
-    public final float e(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchY();
+    public yn(String str, ru5 ru5Var, wn wnVar) {
+        this.c = str;
+        this.a = ru5Var;
+        this.b = wnVar;
     }
 }

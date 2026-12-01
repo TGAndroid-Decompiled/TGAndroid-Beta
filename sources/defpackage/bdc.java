@@ -1,38 +1,57 @@
 package defpackage;
 
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.method.LinkMovementMethod;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.UndoView;
-public final class bdc extends LinkMovementMethod {
-    public final UndoView a;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
+public abstract class bdc {
+    public final int a;
 
-    public bdc(UndoView undoView) {
-        this.a = undoView;
+    public bdc() {
+        int i = cdc.K;
+        cdc.K = i + 1;
+        this.a = i;
     }
 
-    @Override
-    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
-        CharacterStyle[] characterStyleArr;
-        try {
-            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
-                return false;
-            }
-            if (motionEvent.getAction() == 1) {
-                CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
-                if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
-                    this.a.b(characterStyleArr2[0]);
-                }
-                Selection.removeSelection(spannable);
-                return true;
-            }
-            return super.onTouchEvent(textView, spannable, motionEvent);
-        } catch (Exception e) {
-            ed4.g(e, true);
-            return false;
+    public static void h(bdc bdcVar) {
+        if (cdc.M == null) {
+            cdc.M = new HashMap();
         }
+        if (cdc.L == null) {
+            cdc.L = new LongSparseArray();
+        }
+        Class<?> cls = bdcVar.getClass();
+        if (!cdc.M.containsKey(cls)) {
+            cdc.M.put(cls, bdcVar);
+            cdc.L.put(bdcVar.a, bdcVar);
+        }
+    }
+
+    public boolean c(cdc cdcVar, cdc cdcVar2) {
+        return cdcVar.I(cdcVar2);
+    }
+
+    public View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
+        o5 o5Var = new o5(i, vsbVar, context);
+        o5Var.setLayoutParams(rxe.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(cdc cdcVar, cdc cdcVar2) {
+        return cdcVar.J(cdcVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof no9);
+    }
+
+    public boolean g() {
+        return this instanceof r22;
+    }
+
+    public void a(qb9 qb9Var, View view, cdc cdcVar) {
+    }
+
+    public void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
     }
 }

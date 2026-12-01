@@ -1,9 +1,6 @@
 package defpackage;
-public final class k21 implements et3 {
-    @Override
-    public final void a(pta ptaVar, float f, float f2) {
-        if (f <= 0.0f) {
-            ptaVar.d();
-        }
-    }
+public interface k21 {
+    void c(l21 l21Var, v11 v11Var, gs0 gs0Var, w52 w52Var);
+
+    void v(l21 l21Var, v11 v11Var, w11 w11Var, fw fwVar);
 }

@@ -1,34 +1,18 @@
 package defpackage;
+public final class e5d {
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = Integer.MIN_VALUE;
+    public float j = 1.0f;
+    public int k = Integer.MIN_VALUE;
 
-import org.telegram.utils.twidget.z;
-public final class e5d implements Runnable {
-    public final byte a;
-    public final f5d b;
-
-    public e5d(f5d f5dVar, byte b) {
-        this.a = b;
-        this.b = f5dVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        f5d f5dVar = this.b;
-        switch (b) {
-            case 0:
-                z zVar = f5dVar.e;
-                if (zVar != null) {
-                    zVar.f(f5dVar.w);
-                    return;
-                }
-                return;
-            default:
-                z zVar2 = f5dVar.e;
-                if (zVar2 != null) {
-                    zVar2.f(f5dVar.w);
-                    return;
-                }
-                return;
-        }
+    public final defpackage.r53 a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e5d.a():r53");
     }
 }

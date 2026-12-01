@@ -1,30 +1,27 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class meb extends yl7 {
-    private final Path O;
-    public final qfb P;
+import android.animation.ValueAnimator;
+public final class meb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final oeb b;
 
-    public meb(qfb qfbVar, Activity activity, j63 j63Var, tl0 tl0Var) {
-        super(activity, j63Var, tl0Var);
-        this.P = qfbVar;
-        this.O = new Path();
+    public meb(oeb oebVar, byte b) {
+        this.a = b;
+        this.b = oebVar;
     }
 
     @Override
-    public final void a(xl0 xl0Var, Canvas canvas, RectF rectF, float f) {
-        if (!canvas.isHardwareAccelerated()) {
-            return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        oeb oebVar = this.b;
+        switch (b) {
+            case 0:
+                oebVar.b(valueAnimator);
+                return;
+            default:
+                oebVar.getClass();
+                oebVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
-        canvas.save();
-        this.O.rewind();
-        this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.O);
-        canvas.translate(0.0f, 0.0f);
-        xl0Var.b(canvas, true);
-        canvas.restore();
     }
 }

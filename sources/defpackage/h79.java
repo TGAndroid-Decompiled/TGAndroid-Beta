@@ -1,44 +1,87 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class h79 implements fa9 {
-    public final byte a;
-    public final Object b;
+import android.media.Rating;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class h79 implements Parcelable {
+    public static final Parcelable.Creator<h79> CREATOR = new p07((byte) 12);
+    public final int a;
+    public final float b;
+    public Rating c;
 
-    public h79(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public h79(int i, float f) {
+        this.a = i;
+        this.b = f;
     }
 
-    private final void a(int i, View view) {
-        Boolean bool;
-        l4c l4cVar = (l4c) this.b;
-        ArrayList arrayList = l4cVar.U;
-        if (i >= 0 && i < arrayList.size()) {
-            i4c i4cVar = (i4c) arrayList.get(i);
-            long j = i4cVar.a;
-            if (j != 0) {
-                if (l4cVar.V == j) {
-                    j = 0;
-                }
-                l4cVar.V = j;
-            } else {
-                if (i4cVar.b.equals(l4cVar.W)) {
-                    bool = null;
-                } else {
-                    bool = i4cVar.b;
-                }
-                l4cVar.W = bool;
-            }
-            hl.e0(l4cVar.S, new z3c((byte) 0));
-            l4cVar.l(false);
-            l4cVar.n();
+    public static h79 c(float f) {
+        if (f >= 0.0f && f <= 100.0f) {
+            return new h79(6, f);
         }
+        xkd.c("Rating", "Invalid percentage-based rating value");
+        return null;
+    }
+
+    public static h79 d(float f, int i) {
+        float f2;
+        if (i != 3) {
+            if (i != 4) {
+                if (i != 5) {
+                    xkd.c("Rating", "Invalid rating style (" + i + ") for a star rating");
+                    return null;
+                }
+                f2 = 5.0f;
+            } else {
+                f2 = 4.0f;
+            }
+        } else {
+            f2 = 3.0f;
+        }
+        if (f >= 0.0f && f <= f2) {
+            return new h79(i, f);
+        }
+        xkd.c("Rating", "Trying to set out of range star-based rating");
+        return null;
+    }
+
+    public final float a() {
+        int i = this.a;
+        if ((i == 3 || i == 4 || i == 5) && b()) {
+            return this.b;
+        }
+        return -1.0f;
+    }
+
+    public final boolean b() {
+        if (this.b >= 0.0f) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void d(int r26, android.view.View r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h79.d(int, android.view.View):void");
+    public final int describeContents() {
+        return this.a;
+    }
+
+    public final String toString() {
+        String valueOf;
+        StringBuilder sb = new StringBuilder("Rating:style=");
+        sb.append(this.a);
+        sb.append(" rating=");
+        float f = this.b;
+        if (f < 0.0f) {
+            valueOf = "unrated";
+        } else {
+            valueOf = String.valueOf(f);
+        }
+        sb.append(valueOf);
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeFloat(this.b);
     }
 }

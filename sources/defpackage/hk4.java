@@ -1,3 +1,26 @@
 package defpackage;
-public interface hk4 {
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
+public final class hk4 extends BroadcastReceiver {
+    public static final AtomicReference b = new AtomicReference();
+    public final Context a;
+
+    public hk4(Context context) {
+        this.a = context;
+    }
+
+    @Override
+    public final void onReceive(Context context, Intent intent) {
+        synchronized (ik4.k) {
+            Iterator it = ((is) ik4.l.values()).iterator();
+            while (it.hasNext()) {
+                ((ik4) it.next()).e();
+            }
+        }
+        this.a.unregisterReceiver(this);
+    }
 }

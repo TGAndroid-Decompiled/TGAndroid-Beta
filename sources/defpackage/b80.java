@@ -1,43 +1,24 @@
 package defpackage;
-public final class b80 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public n80 j;
-    public i80 k;
-    public f80 l;
-    public byte m;
 
-    public final c80 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new c80(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
-        }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
-        }
-        if (this.b == null) {
-            sb.append(" gmpAppId");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
-        }
-        if (this.d == null) {
-            sb.append(" installationUuid");
-        }
-        if (this.h == null) {
-            sb.append(" buildVersion");
-        }
-        if (this.i == null) {
-            sb.append(" displayVersion");
-        }
-        llb.g(ls2.n("Missing required properties:", sb));
-        return null;
+import android.os.Build;
+public final class b80 implements dv7 {
+    public static final b80 a = new Object();
+    public static final pc4 b = pc4.c("appId");
+    public static final pc4 c = pc4.c("deviceModel");
+    public static final pc4 d = pc4.c("sessionSdkVersion");
+    public static final pc4 e = pc4.c("osVersion");
+    public static final pc4 f = pc4.c("logEnvironment");
+    public static final pc4 g = pc4.c("androidAppInfo");
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        rr rrVar = (rr) obj;
+        ev7 ev7Var = (ev7) obj2;
+        ev7Var.a(b, rrVar.a);
+        ev7Var.a(c, Build.MODEL);
+        ev7Var.a(d, "3.0.8");
+        ev7Var.a(e, Build.VERSION.RELEASE);
+        ev7Var.a(f, gh6.LOG_ENVIRONMENT_PROD);
+        ev7Var.a(g, rrVar.b);
     }
 }

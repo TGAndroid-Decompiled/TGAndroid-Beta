@@ -1,17 +1,16 @@
 package defpackage;
-public final class b5e implements cu7 {
-    public static final b5e a = new Object();
+public interface b5e {
+    Object a();
 
-    static {
-        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)), 5)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            du7 du7Var = (du7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, ald aldVar);
+
+    void d(ctd ctdVar, ctd ctdVar2);
+
+    int e(ctd ctdVar);
+
+    boolean f(ctd ctdVar, ctd ctdVar2);
+
+    boolean g(Object obj);
 }

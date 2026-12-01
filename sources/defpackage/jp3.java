@@ -1,31 +1,22 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.PriorityBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class jp3 extends ThreadPoolExecutor implements AutoCloseable {
-    public final dx2 a;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class jp3 extends CharacterStyle implements UpdateAppearance {
+    public long a;
 
-    public jp3(dx2 dx2Var, PriorityBlockingQueue priorityBlockingQueue) {
-        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
-        this.a = dx2Var;
-    }
-
-    @Override
-    public final void beforeExecute(Thread thread, Runnable runnable) {
-        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
-        if (countDownLatch != null) {
-            try {
-                countDownLatch.await();
-            } catch (InterruptedException e) {
-                ed4.g(e, true);
-            }
+    public final float a(long j) {
+        long j2 = this.a;
+        if (j2 == 0) {
+            return 0.5f;
         }
+        return (np3.b(Math.max(0.0f, Math.min(1.0f, ((float) (j - j2)) / 300.0f))) * 0.5f) + 0.5f;
     }
 
     @Override
-    public final void close() {
-        a3.d(this);
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
     }
 }

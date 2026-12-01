@@ -1,88 +1,48 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
-public final class vpf {
-    public static final vpf c = new vpf();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final pdd a = new pdd((byte) 2);
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vpf extends c4 {
+    public static final Parcelable.Creator<vpf> CREATOR = new haf((byte) 28);
+    public final float[] a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int h;
 
-    public final ypf a(Class cls) {
-        boolean z;
-        ypf j;
-        Class cls2;
-        Charset charset = jof.a;
-        if (cls != null) {
-            ConcurrentHashMap concurrentHashMap = this.b;
-            ypf ypfVar = (ypf) concurrentHashMap.get(cls);
-            if (ypfVar == null) {
-                Class cls3 = zpf.a;
-                if (!aof.class.isAssignableFrom(cls) && (cls2 = zpf.a) != null && !cls2.isAssignableFrom(cls)) {
-                    wd6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-                    return null;
-                }
-                xpf zzb = ((fpf) this.a.b).zzb(cls);
-                if ((zzb.d & 2) == 2) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    if (aof.class.isAssignableFrom(cls)) {
-                        j = new rpf(zpf.c, unf.a, zzb.a);
-                    } else {
-                        iqf iqfVar = zpf.b;
-                        tnf tnfVar = unf.b;
-                        if (tnfVar != null) {
-                            j = new rpf(iqfVar, tnfVar, zzb.a);
-                        } else {
-                            llb.g("Protobuf runtime is not correctly loaded.");
-                            return null;
-                        }
-                    }
-                } else if (aof.class.isAssignableFrom(cls)) {
-                    if (zzb.a() - 1 != 1) {
-                        int i = tpf.a;
-                        bpf bpfVar = dpf.b;
-                        iqf iqfVar2 = zpf.c;
-                        tnf tnfVar2 = unf.a;
-                        int i2 = hpf.a;
-                        j = qpf.j(zzb, bpfVar, iqfVar2, tnfVar2);
-                    } else {
-                        int i3 = tpf.a;
-                        bpf bpfVar2 = dpf.b;
-                        iqf iqfVar3 = zpf.c;
-                        int i4 = hpf.a;
-                        j = qpf.j(zzb, bpfVar2, iqfVar3, null);
-                    }
-                } else if (zzb.a() - 1 != 1) {
-                    int i5 = tpf.a;
-                    zof zofVar = dpf.a;
-                    iqf iqfVar4 = zpf.b;
-                    tnf tnfVar3 = unf.b;
-                    if (tnfVar3 != null) {
-                        int i6 = hpf.a;
-                        j = qpf.j(zzb, zofVar, iqfVar4, tnfVar3);
-                    } else {
-                        llb.g("Protobuf runtime is not correctly loaded.");
-                        return null;
-                    }
-                } else {
-                    int i7 = tpf.a;
-                    zof zofVar2 = dpf.a;
-                    iqf iqfVar5 = zpf.b;
-                    int i8 = hpf.a;
-                    j = qpf.j(zzb, zofVar2, iqfVar5, null);
-                }
-                ypf ypfVar2 = (ypf) concurrentHashMap.putIfAbsent(cls, j);
-                if (ypfVar2 == null) {
-                    return j;
-                }
-                return ypfVar2;
-            }
-            return ypfVar;
+    public vpf(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
+        this.a = fArr;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = i5;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        float[] fArr = this.a;
+        if (fArr != null) {
+            int r2 = u3f.r(parcel, 1);
+            parcel.writeFloatArray(fArr);
+            u3f.s(parcel, r2);
         }
-        p4d.j("messageType");
-        return null;
+        u3f.k(parcel, 2, this.b, i);
+        u3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        u3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        u3f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        u3f.q(parcel, 6, 4);
+        parcel.writeInt(this.f);
+        u3f.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        u3f.s(parcel, r);
     }
 }

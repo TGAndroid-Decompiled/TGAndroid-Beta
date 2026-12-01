@@ -1,16 +1,17 @@
 package defpackage;
+public final class wwd implements dv7 {
+    public static final wwd a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class wwd extends lkd implements h2e {
-    public static h2e asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    static {
+        ksb.z(ksb.o(ohd.class, new lgd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ev7 ev7Var = (ev7) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        if (queryLocalInterface instanceof h2e) {
-            return (h2e) queryLocalInterface;
-        }
-        return new oqd(iBinder);
+        throw new ClassCastException();
     }
 }

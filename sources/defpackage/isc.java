@@ -1,28 +1,71 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-public final class isc extends AnimatorListenerAdapter {
-    public final jsc a;
+import android.graphics.Rect;
+import java.util.Arrays;
+public final class isc {
+    public boolean d;
+    public boolean e;
+    public int[] f;
+    public int g;
+    public int h;
+    public Rect i;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public final int[] a = new int[4];
+    public int j = -1;
+    public int k = -1;
 
-    public isc(jsc jscVar) {
-        this.a = jscVar;
+    public static int a(int[] iArr, int i) {
+        if (i >= 0 && i < iArr.length) {
+            return iArr[i];
+        }
+        return iArr[0];
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator, boolean z) {
-        jsc jscVar = this.a;
-        jscVar.e = jscVar.c;
-        jscVar.f = jscVar.d;
-        SecureRandom secureRandom = Utilities.b;
-        jscVar.c = hl.M(12.0f) + secureRandom.nextInt(hl.M(16.0f));
-        jscVar.d = hl.M(12.0f) + secureRandom.nextInt(hl.M(16.0f));
-        ValueAnimator valueAnimator = jscVar.b;
-        if (valueAnimator != null) {
-            valueAnimator.start();
+    public static int c(int i, int i2) {
+        return (i & 16777215) | ((i2 * 17) << 24);
+    }
+
+    public final void b(ne1 ne1Var, boolean z, Rect rect, int[] iArr) {
+        int i;
+        int i2;
+        int width = rect.width();
+        int height = rect.height();
+        int i3 = !z ? 1 : 0;
+        int i4 = i3 * width;
+        while (true) {
+            int i5 = 0;
+            do {
+                int i6 = 0;
+                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
+                    if (ne1Var.b() < 4) {
+                        i = -1;
+                        i2 = 0;
+                        break;
+                    }
+                    i6 = (i6 << 4) | ne1Var.f(4);
+                }
+                i = i6 & 3;
+                if (i6 < 4) {
+                    i2 = width;
+                } else {
+                    i2 = i6 >> 2;
+                }
+                int min = Math.min(i2, width - i5);
+                if (min > 0) {
+                    int i8 = i4 + min;
+                    Arrays.fill(iArr, i4, i8, this.a[i]);
+                    i5 += min;
+                    i4 = i8;
+                    continue;
+                }
+            } while (i5 < width);
+            i3 += 2;
+            if (i3 >= height) {
+                return;
+            }
+            i4 = i3 * width;
+            ne1Var.c();
         }
     }
 }

@@ -1,73 +1,49 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class fl2 {
-    public int a;
-    public cf0 b;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class fl2 implements Runnable {
+    public final byte a = 2;
+    public final boolean b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public abstract void a(int i);
+    public fl2(ol2 ol2Var, long j, ll2 ll2Var, int i, int i2, boolean z, zo4 zo4Var) {
+        this.f = ol2Var;
+        this.d = j;
+        this.h = ll2Var;
+        this.c = i;
+        this.e = i2;
+        this.b = z;
+        this.n = zo4Var;
+    }
 
-    public abstract int b();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fl2.run():void");
+    }
 
-    public abstract boolean c();
+    public fl2(nv6 nv6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
+        this.f = nv6Var;
+        this.b = z;
+        this.h = arrayList;
+        this.c = i;
+        this.d = j;
+        this.e = i2;
+        this.n = runnable;
+    }
 
-    public abstract void d(int i);
-
-    public abstract int e(int i);
-
-    public abstract boolean f();
-
-    public abstract o51 g();
-
-    public abstract double h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract long k();
-
-    public abstract float l();
-
-    public abstract int m();
-
-    public abstract long n();
-
-    public abstract int o();
-
-    public abstract long p();
-
-    public abstract int q();
-
-    public abstract long r();
-
-    public abstract String s();
-
-    public abstract String t();
-
-    public abstract int u();
-
-    public abstract int v();
-
-    public abstract long w();
-
-    public abstract boolean x(int i);
-
-    public final void y() {
-        int u;
-        do {
-            u = u();
-            if (u != 0) {
-                int i = this.a;
-                if (i < 100) {
-                    this.a = i + 1;
-                    this.a--;
-                } else {
-                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-                }
-            } else {
-                return;
-            }
-        } while (x(u));
+    public fl2(lt7 lt7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
+        this.f = lt7Var;
+        this.h = longSparseIntArray;
+        this.n = arrayList;
+        this.d = j;
+        this.c = i;
+        this.e = i2;
+        this.b = z;
     }
 }

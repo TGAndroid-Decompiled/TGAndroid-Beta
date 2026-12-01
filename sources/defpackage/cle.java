@@ -1,20 +1,38 @@
 package defpackage;
+public final class cle extends zof {
+    private static final cle zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private cke zzi;
+    private int zzj;
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-public abstract class cle {
-    public static z73 a(lf9 lf9Var, String str, b69 b69Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = w6f.d(str, b69Var.c);
-        long j = b69Var.a;
-        long j2 = b69Var.b;
-        String a = lf9Var.a();
-        if (a == null) {
-            a = w6f.d(((xg0) lf9Var.b.get(0)).a, b69Var.c).toString();
+    static {
+        ?? zofVar = new zof();
+        zzb = zofVar;
+        zof.e(cle.class, zofVar);
+    }
+
+    @Override
+    public final Object h(int i, zof zofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new yof(zzb);
+                }
+                return new zof();
+            }
+            return new wqf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", pi5.h, "zzg", "zzh", "zzi", "zzj", tk2.h});
         }
-        String str2 = a;
-        u0f.l(d, "The uri must be set.");
-        return new z73(d, 1, null, dd9.h, j, j2, str2, i);
+        return (byte) 1;
     }
 }

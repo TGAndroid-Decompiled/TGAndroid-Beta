@@ -1,38 +1,28 @@
 package defpackage;
-
-import android.database.Observable;
-public final class ya9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+public abstract class ya9 extends pb9 {
+    public boolean E(qb9 qb9Var) {
+        return true;
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((za9) ((Observable) this).mObservers.get(size)).a();
-        }
+    public String F(int i) {
+        return null;
     }
 
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((za9) ((Observable) this).mObservers.get(size)).e(i, i2);
-        }
+    public void G(qb9 qb9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
     }
 
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((za9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
-        }
+    public float H(qb9 qb9Var) {
+        return qb9Var.computeVerticalScrollOffset() / ((e() * qb9Var.getChildAt(0).getMeasuredHeight()) - qb9Var.getMeasuredHeight());
     }
 
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((za9) ((Observable) this).mObservers.get(size)).d(i, i2);
-        }
+    public void I() {
     }
 
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((za9) ((Observable) this).mObservers.get(size)).f(i, i2);
-        }
+    public void K() {
+    }
+
+    public void J(qb9 qb9Var) {
     }
 }

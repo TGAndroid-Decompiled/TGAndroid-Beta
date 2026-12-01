@@ -1,31 +1,42 @@
 package defpackage;
-public final class z34 {
-    public final String a;
 
-    public z34(String str) {
-        if (str != null) {
-            this.a = str;
-        } else {
-            p4d.j("name is null");
-            throw null;
-        }
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public abstract class z34 implements Application.ActivityLifecycleCallbacks {
+    @Override
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof z34)) {
-            return false;
-        }
-        return this.a.equals(((z34) obj).a);
+    @Override
+    public void onActivityDestroyed(Activity activity) {
+        activity.getClass();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() ^ 1000003;
+    @Override
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
     }
 
-    public final String toString() {
-        return b00.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
+    @Override
+    public void onActivityResumed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

@@ -1,24 +1,16 @@
 package defpackage;
-public final class bpa implements Runnable {
-    public final byte a;
-    public final xpa b;
 
-    public bpa(xpa xpaVar, byte b) {
-        this.a = b;
-        this.b = xpaVar;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class bpa extends c4 {
+    public static final Parcelable.Creator<bpa> CREATOR = new bfd((byte) 22);
+    public ArrayList a;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xpa xpaVar = this.b;
-        switch (b) {
-            case 0:
-                xpaVar.setVisibility(8);
-                return;
-            default:
-                xpaVar.setVisibility(8);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u3f.r(parcel, 20293);
+        u3f.n(parcel, 1, this.a);
+        u3f.s(parcel, r);
     }
 }

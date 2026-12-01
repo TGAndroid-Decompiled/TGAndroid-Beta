@@ -1,23 +1,41 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
-public final class idc extends ColorDrawable {
-    public final int a;
-    public final trb b;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class idc extends URLSpan {
+    public final rrb a;
+    public boolean b;
 
-    public idc(int i, trb trbVar) {
-        super(xrb.v0(i, trbVar));
-        this.a = i;
-        this.b = trbVar;
+    public idc(String str, rrb rrbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = rrbVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int v0 = xrb.v0(this.a, this.b);
-        if (getColor() != v0) {
-            setColor(v0);
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).X0 = true;
         }
-        super.draw(canvas);
+        y01.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        rrb rrbVar = this.a;
+        if (rrbVar != null) {
+            rrbVar.a(textPaint);
+            if (textPaint.linkColor == color) {
+                z = true;
+            } else {
+                z = false;
+            }
+            textPaint.setUnderlineText(z);
+        }
     }
 }

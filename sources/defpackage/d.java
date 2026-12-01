@@ -1,5 +1,5 @@
 package defpackage;
-public final class d implements j16 {
+public final class d implements g26 {
     public final byte a;
     public final b1 b;
 
@@ -14,12 +14,12 @@ public final class d implements j16 {
         b1 b1Var = this.b;
         switch (b) {
             case 0:
-                b1Var.m2 = str;
-                b1Var.Q2.O(true);
+                b1Var.i2 = str;
+                b1Var.M2.O(true);
                 return;
             default:
-                b1Var.m2 = str;
-                b1Var.Q2.O(true);
+                b1Var.i2 = str;
+                b1Var.M2.O(true);
                 return;
         }
     }
